@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const repositoryRoot = resolve(root, "../..");
+
+async function json(name) {
+  return JSON.parse(await readFile(resolve(root, name), "utf8"));
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+function unique(values, label) {
+  assert(new Set(values).size === values.length, `${label} must be unique`);
+}
+
+function keysExact(value, expected, label) {
+  const actual = Object.keys(value).sort();
+  const wanted = [...expected].sort();
+  assert(JSON.stringify(actual) === JSON.stringify(wanted), `${label} keys differ: ${actual.join(", ")}`);
+}
+
+const baseline = await json("baseline.json");
+const ledger = await json("capability-ledger.seed.json");
+const providers = await json("providers.json");
+const taxonomy = await json("taxonomy.json");
+
+assert(baseline.schemaVersion === 1, "baseline schemaVersion must be 1");
+assert(baseline.sage.version === "10.9", "baseline must pin Sage 10.9");
+assert(baseline.sage.sourceCommit === "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50", "unexpected Sage source commit");
+assert(baseline.sage.census.referenceAreas === 78, "unexpected reference-area count");
+assert(baseline.sage.census.documentedModuleTargets === 2361, "unexpected documented-module count");
+assert(baseline.sage.census.pythonAndCythonFiles === 2999, "unexpected Sage source count");
+assert(Object.values(baseline.sage.census.packageTypes).reduce((a, b) => a + b, 0) === baseline.sage.census.effectivePackageManifests, "package type counts must sum to package total");
+assert(Object.values(baseline.sagejs.capabilityDashboard.states).reduce((a, b) => a + b, 0) === baseline.sagejs.capabilityDashboard.records, "capability states must sum to dashboard total");
+assert(Object.values(baseline.sagejs.capabilityDashboard.evidenceQualities).reduce((a, b) => a + b, 0) === baseline.sagejs.capabilityDashboard.records, "capability evidence qualities must sum to dashboard total");
+assert(Object.values(baseline.sagejs.nativeExports.dispositions).reduce((a, b) => a + b, 0) === baseline.sagejs.nativeExports.total, "native dispositions must sum to export total");
+
+assert(ledger.schemaVersion === 1, "ledger schemaVersion must be 1");
+assert(ledger.ledgerKind === "portfolio-seed", "the committed seed must say it is not an exhaustive census");
+assert(ledger.edgePolicy === "advisory-portfolio-seed", "portfolio edges must not be executable scheduling blockers");
+assert(ledger.target.sageCommit === baseline.sage.sourceCommit, "ledger and baseline Sage commits differ");
+assert(ledger.target.sagejsCommit === baseline.sagejs.sourceCommit, "ledger and baseline Sage.js commits differ");
+unique(ledger.records.map(({ id }) => id), "record IDs");
+const recordIds = new Set(ledger.records.map(({ id }) => id));
+const providerIds = new Set(providers.decisions.map(({ id }) => id));
+unique([...providerIds], "provider IDs");
+unique(providers.dependencyEdges.map(({ from, to }) => `${from}|${to}`), "provider dependency edges");
+for (const edge of providers.dependencyEdges) {
+  assert(providerIds.has(edge.from), `unknown provider dependency source ${edge.from}`);
+  assert(providerIds.has(edge.to), `unknown provider dependency target ${edge.to}`);
+  assert(edge.from !== edge.to, `self provider dependency ${edge.from}`);
+}
+assert(taxonomy.schemaVersion === 1, "taxonomy schemaVersion must be 1");
+assert(taxonomy.sageCommit === baseline.sage.sourceCommit, "taxonomy and baseline Sage commits differ");
+assert(taxonomy.areas.length === baseline.sage.census.referenceAreas, "taxonomy must cover every reference area");
+unique(taxonomy.areas.map(({ id }) => id), "reference area IDs");
+const taxonomyIds = new Set(taxonomy.areas.map(({ id }) => id));
+for (const area of taxonomy.areas) assert(recordIds.has(area.portfolio), `taxonomy area ${area.id} has unknown portfolio ${area.portfolio}`);
+for (const area of taxonomy.areas) {
+  const owner = ledger.records.find(({ id }) => id === area.portfolio);
+  assert(owner.sageReferenceAreas.includes(area.id), `taxonomy owner ${area.portfolio} does not cite primary area ${area.id}`);
+}
+
+const states = new Set(["absent", "stub", "partial", "implemented"]);
+const grades = new Set(["E0", "E1", "E2", "E3", "E4"]);
+const readiness = new Set(["unknown", "missing", "partial", "ready"]);
+const readinessKeys = ["correctness", "oracles", "performance", "portability", "serialization", "documentation", "provenance"];
+const scoreKeys = ["userValue", "fanout", "oracleQuality", "effort", "nativeRisk", "licenseRisk", "distributionCost", "parallelizability", "uncertainty"];
+
+for (const record of ledger.records) {
+  assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id), `invalid record ID ${record.id}`);
+  assert(states.has(record.current.state), `${record.id}: invalid state`);
+  assert(grades.has(record.current.bestObservedEvidenceGrade), `${record.id}: invalid evidence grade`);
+  assert(record.current.evidence.length > 0, `${record.id}: missing evidence reference`);
+  for (const evidence of record.current.evidence) {
+    if (typeof evidence !== "string") continue;
+    if (/^https:\/\//.test(evidence)) continue;
+    const localPath = evidence.split("#", 1)[0];
+    assert(existsSync(resolve(repositoryRoot, localPath)), `${record.id}: local evidence does not exist: ${localPath}`);
+  }
+  for (const area of record.sageReferenceAreas) assert(taxonomyIds.has(area), `${record.id}: unknown Sage reference area ${area}`);
+  keysExact(record.readiness, readinessKeys, `${record.id} readiness`);
+  for (const [key, value] of Object.entries(record.readiness)) assert(readiness.has(value), `${record.id}: invalid readiness ${key}`);
+  keysExact(record.priority.score, scoreKeys, `${record.id} score`);
+  for (const [key, value] of Object.entries(record.priority.score)) assert(Number.isInteger(value) && value >= 0 && value <= 5, `${record.id}: invalid score ${key}`);
+  for (const provider of record.implementation.providerDecisions) assert(providerIds.has(provider), `${record.id}: unknown provider ${provider}`);
+  if (record.current.state === "absent") assert(record.current.bestObservedEvidenceGrade === "E0", `${record.id}: absent portfolios must be E0 in the seed`);
+  if (record.current.bestObservedEvidenceGrade === "E0") assert(record.current.state === "absent", `${record.id}: E0 must be absent in the seed`);
+}
+
+const edgeTypes = new Set(["semantic_requires", "representation_requires", "algorithm_requires", "accelerates_with", "oracle_uses", "distribution_requires"]);
+unique(ledger.edges.map(({ from, to, type }) => `${from}|${to}|${type}`), "dependency edges");
+for (const edge of ledger.edges) {
+  assert(recordIds.has(edge.from), `unknown edge source ${edge.from}`);
+  assert(recordIds.has(edge.to), `unknown edge target ${edge.to}`);
+  assert(edge.from !== edge.to, `self edge ${edge.from}`);
+  assert(edgeTypes.has(edge.type), `invalid edge type ${edge.type}`);
+}
+
+for (const provider of providers.decisions) {
+  for (const key of ["id", "name", "category", "decision", "priority", "route", "publicBoundary", "windows", "portable", "license", "sources"]) {
+    assert(provider[key] !== undefined, `${provider.id ?? "provider"}: missing ${key}`);
+  }
+  assert(Array.isArray(provider.sources) && provider.sources.length > 0, `${provider.id}: missing primary sources`);
+  for (const source of provider.sources) assert(/^https:\/\//.test(source), `${provider.id}: source must be HTTPS`);
+}
+
+process.stdout.write(
+  `Sage compatibility survey: ${taxonomy.areas.length} reference areas, ${ledger.records.length} seed portfolios, ` +
+  `${ledger.edges.length} typed edges, ${providers.decisions.length} provider decisions; baseline checks passed.\n`,
+);

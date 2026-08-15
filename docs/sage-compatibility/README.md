@@ -1,0 +1,90 @@
+# Sage compatibility survey
+
+Status: survey design and seed inventory, 2026-08-15
+
+This directory defines how Sage.js will measure and plan functional
+compatibility with Sage. It is deliberately isolated from the Sage.js 0.2.0
+release work. The survey branch changes only this directory and its parallel
+project contract.
+
+The reference target is the stable SageMath 10.9 source release:
+
+- annotated tag object: `04d12b14b6439193a942b92ccaff5e02347e3bf8`;
+- source commit: `686dc1a8d420c2e0aabadd4f602d9a0aa4690c50`;
+- release date in the tag: 2026-05-04;
+- official [reference manual](https://doc.sagemath.org/html/en/reference/)
+  and [source repository](https://github.com/sagemath/sage/tree/10.9).
+
+The Sage.js comparison snapshot is `950f0134dd51ca66776dc3d6290a5807cf3fd77f`,
+the `origin/main` commit from which this survey worktree was created. Later
+measurements must name their own Sage.js commit; they do not silently update
+this baseline.
+
+## Deliverables
+
+The initial survey consists of:
+
+- [`methodology.md`](methodology.md): scope, evidence model, capability unit,
+  census procedure, and honest progress rules;
+- [`baseline.json`](baseline.json): pinned, reproducible census facts for Sage
+  and the starting Sage.js tree;
+- [`taxonomy.json`](taxonomy.json): complete unique primary mapping of all 78
+  Sage 10.9 reference areas into the portfolio seed. Ledger records may cite
+  additional cross-cutting areas without changing that denominator;
+- [`capability-ledger.schema.json`](capability-ledger.schema.json): the
+  machine-readable contract for exhaustive capability records;
+- [`capability-ledger.seed.json`](capability-ledger.seed.json): a reviewed
+  portfolio-level map used to bootstrap the method, not a claim of exhaustive
+  method coverage;
+- [`providers.json`](providers.json) and [`providers.md`](providers.md):
+  library and foreign-engine decisions, portability constraints, and questions
+  that require prototypes;
+- [`roadmap.md`](roadmap.md): dependency critical path, three prioritization
+  queues, parallel work lanes, milestones, and phase exit criteria;
+- [`validate.mjs`](validate.mjs): structural and cross-reference validation for
+  the committed machine-readable data.
+
+The strategic baseline is the earlier roadmap at Sage.js commit `bb6b5440`.
+This directory makes its immediate “Capability Ledger v1” deliverable
+operational, updates the moving Sage beta reference to stable Sage 10.9, and
+does not duplicate the release plan.
+
+## What this survey promises
+
+“Reproduce Sage” means reproduce documented mathematical behavior behind the
+Sage.js object model. It does not mean preserving Sage's choice of PARI,
+Singular, GAP, Maxima, or another backend, nor exposing those systems' internal
+objects. A capability is complete only when its semantics, oracles,
+performance envelope, platforms, fallback, provenance, documentation, and
+serialization obligations are satisfied.
+
+The seed ledger is intentionally coarse. The first program milestone expands
+it into an exhaustive, generated census of documented modules, public symbols,
+signatures, and doctests, then groups those facts into reviewed clusters of
+roughly 5–30 related operations. No percentage should be reported until the
+ledger version, denominator, weighting policy, exclusions, and evidence cutoff
+are named.
+
+The seed uses 23 portfolios rather than forcing an approximate 15–20 target.
+That small increase keeps user-visible plotting, optional data, distribution,
+generic algebra, and the four long-pole domains from sharing incompatible
+scope, representation, provider, or oracle policies. Scheduling occurs at the
+smaller capability-cluster level, so portfolio count is not a concurrency cap.
+
+## Validate
+
+From the repository root:
+
+```sh
+node docs/sage-compatibility/validate.mjs
+pnpm parallel:check
+```
+
+The validator performs manual structural and cross-reference checks over the
+committed seed, including unique identities, taxonomy ownership, dependency
+and provider references, evidence-grade consistency, and pinned snapshot totals.
+The JSON Schemas remain the contract for generated census records; M1 should
+wire a standards-compliant JSON Schema validator into the generated-ledger
+pipeline.
+It does not prove the factual judgments in the seed ledger; those require the
+independent review and executable evidence described in the methodology.

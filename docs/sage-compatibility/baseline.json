@@ -1,0 +1,131 @@
+{
+  "$schema": "./baseline.schema.json",
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-15",
+  "sage": {
+    "version": "10.9",
+    "tagObject": "04d12b14b6439193a942b92ccaff5e02347e3bf8",
+    "sourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "releaseDate": "2026-05-04",
+    "source": "https://github.com/sagemath/sage/tree/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "referenceManualSource": "https://github.com/sagemath/sage/blob/686dc1a8d420c2e0aabadd4f602d9a0aa4690c50/src/doc/en/reference/index.rst",
+    "referenceManualConvenienceUrl": "https://doc.sagemath.org/html/en/reference/",
+    "census": {
+      "referenceAreas": 78,
+      "documentedModuleTargets": 2361,
+      "topLevelSourceRoots": 55,
+      "pythonAndCythonFiles": 2999,
+      "doctestPromptLines": {
+        "pyAndPyx": 435109,
+        "pyPyxAndPxd": 435223,
+        "allTestableFilesUnderSrc": 440622
+      },
+      "selectedSourceFileKinds": {
+        "py": 2429,
+        "pyx": 570,
+        "pyi": 61,
+        "pxd": 682,
+        "pxi": 49,
+        "cpp": 61,
+        "cc": 3,
+        "c": 8,
+        "h": 88,
+        "hpp": 4
+      },
+      "effectivePackageManifests": 437,
+      "packageTypes": {
+        "base": 1,
+        "standard": 271,
+        "optional": 157,
+        "experimental": 8
+      },
+      "mathematicalPackageMarkers": { "standard": 61, "optional": 94 }
+    },
+    "reproduction": [
+      "git ls-remote https://github.com/sagemath/sage.git refs/tags/10.9 refs/tags/10.9^{}",
+      "export LC_ALL=C; find src/doc/en/reference -mindepth 2 -maxdepth 2 -name index.rst -printf '%h\\n' | sed 's@.*/@@' | sort",
+      "export LC_ALL=C; find src/doc/en/reference -type f -name '*.rst' -print0 | sort -z | xargs -0 sed -n -E 's@^[[:space:]]+(sage[/\\.][A-Za-z0-9_/.]+).*@\\1@p; s@^\\.\\. automodule::[[:space:]]+(sage\\.[A-Za-z0-9_.]+).*@\\1@p' | sed 's@/@.@g' | sort -u",
+      "export LC_ALL=C; find src/sage -mindepth 1 -maxdepth 1 -type d -printf '%f\\n' | sort",
+      "export LC_ALL=C; find src/sage -type f \\( -name '*.py' -o -name '*.pyx' \\) -printf '%P\\n' | sort",
+      "export LC_ALL=C; for d in build/pkgs/*; do test -f \"$d/type\" || continue; printf '%s\\t%s\\n' \"$(basename \"$d\")\" \"$(tr -d '[:space:]' < \"$d/type\")\"; done | sort",
+      "export LC_ALL=C; find src/sage -type f -printf '%f\\n' | awk 'match($0,/\\.[^.]+$/){print substr($0,RSTART+1)} !match($0,/\\./){print \"[no-extension]\"}' | sort | uniq -c",
+      "rg --no-filename -o '^ *sage:' src/sage -g '*.py' -g '*.pyx' | wc -l",
+      "rg --no-filename -o '^ *sage:' src/sage -g '*.py' -g '*.pyx' -g '*.pxd' | wc -l",
+      "rg --no-filename -o '^ *sage:' src -g '*.py' -g '*.pyx' -g '*.pxd' -g '*.pxi' -g '*.rst' | wc -l",
+      "export LC_ALL=C; for d in build/pkgs/*; do test -f \"$d/type\" && test -f \"$d/math\" || continue; printf '%s\\t%s\\n' \"$(tr -d '[:space:]' < \"$d/type\")\" \"$(basename \"$d\")\"; done | sort"
+    ],
+    "expectedGeneratedArtifactDigests": {
+      "reference-areas.txt": { "rows": 78, "sha256": "c26e57f0a016cb765cc9fb182a67195153fe50f920ea4b7b3b749c89237d6c17" },
+      "documented-module-targets.txt": { "rows": 2361, "sha256": "e91d80f2387f4fcd85716d40c5ca3b4820ccf17d1b3f9a625a91a8d55e11875d" },
+      "source-roots.txt": { "rows": 55, "sha256": "82de63b936bea756470ce9624f0a36ffec9e61030e11097b620b0bd31f9e33bd" },
+      "python-cython-files.txt": { "rows": 2999, "sha256": "086db933441cb24a8c779676cccb10b111f27abdd814909e33643d97b5e3bfdb" },
+      "package-manifests.tsv": { "rows": 437, "sha256": "35b37f102e500fd5dc95e336f8d3735cdb6ff70fbdbff11ecb1ec3bc66ef887a" }
+    },
+    "excludedPackageDirectoriesWithoutManifests": ["_python3.12", "palettable", "pint"],
+    "notes": [
+      "Counts describe the exact pinned tree and are not compatibility units.",
+      "The expected artifact digests are regeneration targets, not embedded copies; M1 will commit generated JSONL inventories.",
+      "Selected source-kind counts are not an exhaustive extension inventory; M1 must classify every source, declaration, provider-language, generated, and build file.",
+      "Direct backend-reference counts are lower bounds, not a transitive call graph."
+    ]
+  },
+  "sagejs": {
+    "sourceCommit": "950f0134dd51ca66776dc3d6290a5807cf3fd77f",
+    "source": "https://github.com/sagemathinc/sagejs",
+    "capabilityDashboard": {
+      "path": "website/capabilities.json",
+      "records": 40,
+      "states": {
+        "available": 21,
+        "partial": 16,
+        "planned": 3
+      },
+      "evidenceQualities": {
+        "certified": 8,
+        "tested": 25,
+        "prototype": 4,
+        "planned": 3
+      },
+      "warning": "These are coarse product records, not an exhaustive Sage denominator."
+    },
+    "tutorialCorpus": {
+      "fixture": "upstream-tests/sage/tutorial/guided-tour.doctests.json",
+      "fixtureSageCommit": "09472ff530d280d0c9f44fdc5a9c3e856ed95b37",
+      "examples": 662,
+      "statefulSourceGroups": 12,
+      "explicitRunOverridesForUpstreamSkips": 6,
+      "currentExpectedFailures": 0,
+      "currentExplicitSkips": 0,
+      "warning": "This is the executable classification at the snapshot, not a recorded test result, and its Sage source predates the frozen 10.9 commit. Regenerate or publish a drift comparison before using it as Sage 10.9 evidence. Older README and BOUNDARIES prose is stale."
+    },
+    "nativeExports": {
+      "path": "architecture/native-exports.json",
+      "total": 292,
+      "dispositions": {
+        "declared-ffi": 7,
+        "migrate-to-declared-ffi": 213,
+        "migrate-to-typed-python": 34,
+        "retain-differential-oracle": 1,
+        "retain-host-adapter": 8,
+        "retain-representation-primitive": 29
+      }
+    },
+    "packageGraph": {
+      "path": "architecture/package-graph.json",
+      "packages": 18
+    }
+  },
+  "backendReferenceLowerBounds": {
+    "method": "literal direct references to Sage interface/library module names in src/sage .py, .pyx, and .pxd files",
+    "reproduction": {
+      "pariOrGpFiles": "rg -l 'sage\\.(libs\\.pari|interfaces\\.gp)' src/sage -g '*.py' -g '*.pyx' -g '*.pxd' | wc -l",
+      "singularFiles": "rg -l 'sage\\.(libs\\.singular|interfaces\\.singular)' src/sage -g '*.py' -g '*.pyx' -g '*.pxd' | wc -l",
+      "gapFiles": "rg -l 'sage\\.(libs\\.gap|interfaces\\.gap)' src/sage -g '*.py' -g '*.pyx' -g '*.pxd' | wc -l",
+      "maximaFiles": "rg -l 'sage\\.interfaces\\.maxima' src/sage -g '*.py' -g '*.pyx' -g '*.pxd' | wc -l"
+    },
+    "pariOrGpFiles": 313,
+    "singularFiles": 160,
+    "gapFiles": 194,
+    "maximaFiles": 21
+  }
+}
