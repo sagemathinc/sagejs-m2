@@ -25,7 +25,9 @@ Every run returned conductor 1953, label `1953c1`, rank 1 and torsion order 2
 for `[1,-1,1,31,128]`. Tuple and one-shot generator inputs were equivalent.
 Every full-data run returned generators for `100467a2`. The selected execution
 imported no PARI/cypari2 modules and profiled zero calls through those provider
-boundaries.
+boundaries. The receipt also exposes provider modules preloaded by Sage's
+general bootstrap and proves that the loaded set does not change during the
+selected method.
 
 The implementation is tractable but crosses shared resource loading, npm/SEA
 packaging and elliptic-curve integration. Sage.js currently exposes only a

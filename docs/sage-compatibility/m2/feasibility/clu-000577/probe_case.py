@@ -76,6 +76,14 @@ def main() -> None:
                 provider_calls[provider] = provider_calls.get(provider, 0) + 1
 
     modules_before = set(sys.modules)
+    provider_modules_before = sorted(
+        module
+        for module in modules_before
+        if module == "sage.libs.pari"
+        or module.startswith("sage.libs.pari.")
+        or module == "cypari2"
+        or module.startswith("cypari2.")
+    )
     sys.setprofile(profiler)
     started = time.perf_counter_ns()
     selected = database.data_from_coefficients([1, -1, 1, 31, 128])
@@ -147,6 +155,15 @@ def main() -> None:
         "optional": optional_result,
         "providerObservation": {
             "profiledCalls": provider_calls,
+            "providerModulesLoadedBeforeSelection": provider_modules_before,
+            "providerModulesLoadedAfterSelection": sorted(
+                module
+                for module in modules_after
+                if module == "sage.libs.pari"
+                or module.startswith("sage.libs.pari.")
+                or module == "cypari2"
+                or module.startswith("cypari2.")
+            ),
             "providerModulesImportedDuringSelection": sorted(
                 module
                 for module in modules_after - modules_before

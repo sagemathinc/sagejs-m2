@@ -106,6 +106,10 @@ class CremonaFeasibilityTests(unittest.TestCase):
             self.assertTrue(run["selected"]["generatorEquivalent"])
             self.assertEqual(run["providerObservation"]["profiledCalls"], {})
             self.assertEqual(run["providerObservation"]["providerModulesImportedDuringSelection"], [])
+            self.assertEqual(
+                run["providerObservation"]["providerModulesLoadedBeforeSelection"],
+                run["providerObservation"]["providerModulesLoadedAfterSelection"],
+            )
         for run in by_mode["full-optional-data"]:
             self.assertTrue(run["optional"]["containsGens"])
             self.assertEqual(run["optional"]["ainvs"], [0, 0, 1, 0, -93459427])

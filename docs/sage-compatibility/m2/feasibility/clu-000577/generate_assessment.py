@@ -139,6 +139,8 @@ def build() -> dict[str, Any]:
         run["providerObservation"]["profiledCalls"] == {}
         and run["providerObservation"]["providerModulesImportedDuringSelection"]
         == []
+        and run["providerObservation"]["providerModulesLoadedBeforeSelection"]
+        == run["providerObservation"]["providerModulesLoadedAfterSelection"]
         for run in oracle["runs"]
     )
     data_consistent = all(
@@ -236,6 +238,7 @@ def build() -> dict[str, Any]:
             ],
             "providerCalls": 0,
             "providerModulesImported": [],
+            "preloadedProviderModulesExplicitlyReported": True,
             "historicalPariClues": len(scope["historicalClueDispositions"]),
             "historicalCluesAtSelectedCallsite": 0,
             "pilotWorkflowExercisesSelectedOperation": scope[
