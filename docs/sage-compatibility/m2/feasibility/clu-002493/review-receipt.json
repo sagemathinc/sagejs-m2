@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-independent-review-receipt",
+  "clusterId": "clu-002493",
+  "reviewedCommit": "2c91fea9fa392047cac6393035ec0b6e7566c058",
+  "reviewedBranch": "agent/m2-clu-002493",
+  "decision": "approved",
+  "reviewMode": "independent-read-only",
+  "blockers": [],
+  "supersededCandidate": {
+    "commit": "381b722617e1b95e3ed0ca884521d419db4698b7",
+    "decision": "blocked",
+    "reason": "A single-run GMP total was incorrectly used as a reproducibility gate; two fresh traces differed by one allocator-sensitive __gmpz_realloc call."
+  },
+  "checks": {
+    "focusedTests": {"passed": 16, "failed": 0},
+    "parallelContract": "passed",
+    "scope": "29 unique public operations and 29 unique occurrences across 12 modules; the passing pilot is neighboring BIBD_201_6_1 only",
+    "sourceAuthority": "pinned Sage commit 686dc1a8, 12 files and 29 exact definitions; all 58 GAP clues are selected-module neighbors and none lies inside a selected definition",
+    "sageOracle": "fresh five-process Sage 10.9 reproduction matched all 29 semantic hashes and both four-size benchmark ladders; the absent optional GAP design package is honestly retained for HigmanSimsDesign",
+    "providerMeasurement": "fresh 145-call reproduction matched every semantic hash and every provider/native-function presence set; operation presence is gap=1, gmp=17, ntl=1, pari=4, singular=2 over the 2089-symbol d2b9eab1 frame",
+    "providerVariability": "fresh totals happened to be constant at gap=133, gmp=165485, ntl=370, pari=3741, singular=348; committed largest_available_k GMP 147145-147219 and whole-run GMP 165411-165485 remain valid non-gating allocator/cache-sensitive diagnostic ranges",
+    "sagejsBaseline": "fresh five-process built Sage.js reproduction matched hash 4dbf461bb1c64e5b76376e866ed3aefa51f0858088ec50b6ba27af28861e59b5; 12 modules and 29 symbols are missing while finite-field and matrix prerequisites are present",
+    "packages": "seven finite packages partition operations 11/5/7/4/2/0/0 exactly once; DAG derives 86-150 total days and 62-108 critical path with 900s/8-core/16GiB/8GiB envelopes, four platforms, same-source fallback, and forbidden whole-CAS policy",
+    "schema": "recursive exact schema has 207 closed objects, 82 fixed arrays, and 859 constant leaves; generators are current",
+    "worktree": "clean detached read-only review with no edits, commits, merges, or pushes"
+  },
+  "verdict": "APPROVE exact immutable candidate 2c91fea9fa392047cac6393035ec0b6e7566c058; no blockers."
+}

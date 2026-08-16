@@ -32,6 +32,7 @@ Use `/home/user/sagejs-m2-integration` on `compute-vm`.
 | `clu-001307` | Plot helpers FastCallablePlotWrapper, get_matplotlib_linestyle, setup_for_eval_on_grid, and unify_arguments | `get_matplotlib_linestyle('--', 'long'); x=var('x'); setup_for_eval_on_grid(sin(x), [(x,-1,1)], plot_points=9)` |
 | `clu-000073` | Complete Conway polynomial database, Sage mapping API, provenance, pickle behavior, and deterministic no-filesystem capability error | `from sage.databases.conway import ConwayPolynomials; c=ConwayPolynomials(); len(c); c.polynomial(3, 21)` |
 | `clu-005118` | Provider-free PQ trees, P/PQ/Q nodes, reductions, ordering, and `reorder_sets` | `from sage.graphs.pq_trees import reorder_sets; reorder_sets([{1,2},{2,3}])` |
+| `clu-004868` | Puiseux series rings and elements with rational exponents, precision, ring changes, and provider-free dynamic fallback | `P=PuiseuxSeriesRing(QQ,'x'); x=P.gen(); (1+x^(1/2))^2` |
 
 ## Implemented candidates still awaiting a gate
 

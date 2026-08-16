@@ -1,0 +1,75 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "polynomial-ideal-protocol-feasibility",
+  "title": "M2 clu-001063 polynomial ideal protocol",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "codex-resume-conway",
+  "objective": "Resolve frozen cluster clu-001063 at its exact 30-operation/30-occurrence polynomial ideal protocol boundary, disposition every Singular/msolve clue row, capture pinned Sage semantics and resources, and implement only if the complete four-platform provider-safe surface is portable; otherwise deliver reviewed finite fail-closed packages.",
+  "base_commit": "11ebde7e3b59995d16d5ed03795634f45e06cf9d",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-001063/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Pinned Sage 10.9 source and executable authority"
+  ],
+  "architecture": {
+    "strategy": "mixed",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 signatures/results plus independently checked ideal and Groebner invariants"
+    ],
+    "exceptions": [
+      "Selected APIs mix portable ring protocol, Groebner algorithms, Singular/msolve integration, completions, Weyl algebras, and resultants; evidence must separate these before architecture selection."
+    ]
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-001063/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.31,
+      "started_at": "2026-08-16T19:59:47.488Z",
+      "commit": "7020fc5249b46f52341a23e9ffc62931d19a7681",
+      "workspace_fingerprint": "dc5a1da38cbc93d8f5ba4f5be3564080c276b747a10a0a2568695296eddb5e91",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 20.069,
+      "started_at": "2026-08-16T19:59:52.806Z",
+      "commit": "7020fc5249b46f52341a23e9ffc62931d19a7681",
+      "workspace_fingerprint": "dc5a1da38cbc93d8f5ba4f5be3564080c276b747a10a0a2568695296eddb5e91",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 964.858,
+      "started_at": "2026-08-16T20:00:19.163Z",
+      "commit": "7020fc5249b46f52341a23e9ffc62931d19a7681",
+      "workspace_fingerprint": "dc5a1da38cbc93d8f5ba4f5be3564080c276b747a10a0a2568695296eddb5e91",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently accepted fail-closed disposition of the exact 30-operation/30-occurrence polynomial ideal protocol, all 75 authoritative provider clues, representative Sage evidence, exact prerequisite audit, and recursively closed 17+8+5 package DAG.",
+    "risks": ["Pinned Sage 10.9.post1 lacks a usable Singular runtime, so Groebner execution fails and cannot serve as a complete oracle.", "The 71 Singular and 4 msolve rows are static clues only; provider-free fallback remains mandatory.", "Only linux-x64 validation exists for this evidence lane; implementation packages require all four platform receipts."],
+    "next_steps": ["Implement the provider-free multivariate ring protocol package first.", "Implement a portable Groebner fallback before optional Singular/msolve acceleration.", "Satisfy every finite API, provider differential, benchmark, resource, effort, and four-platform exit gate in package-contracts.json."]
+  }
+}

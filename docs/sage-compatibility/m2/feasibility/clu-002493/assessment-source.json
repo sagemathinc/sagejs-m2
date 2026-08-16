@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-002493",
+  "decision": "bounded-feasibility-only",
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "reason": "The selected surface comprises twenty-nine absent APIs across twelve design-theory modules. Complete semantics require several representation layers, construction families, validators, provider closures, and a positive Higman-Sims authority unavailable in the pinned Sage installation; a partial API would be misleading."
+  },
+  "authorityQualification": {
+    "sageVersion": "10.9",
+    "sageGitCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "higmanSimsPositiveCase": "unresolved-package-gated",
+    "exactObservedFailure": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+    "acceptanceRequirement": "A future implementation package must add an independently pinned positive Higman-Sims oracle and certificate without making GAP or Sage a runtime dependency."
+  },
+  "providerPolicy": {
+    "runtimeDecision": "reject-forbidden-whole-cas-runtime-and-fallback",
+    "forbiddenRuntimeProviders": [
+      "GAP or libgap",
+      "PARI/GP whole-CAS dispatch",
+      "Singular whole-CAS dispatch",
+      "SageMath",
+      "subprocess CAS services",
+      "network CAS services"
+    ],
+    "allowedBoundaries": [
+      "ordinary CPython-parseable same-source algorithms",
+      "existing Sage.js exact integer, rational, finite-field, matrix, and graph primitives",
+      "source-transparent native lowering with the same dynamic body",
+      "a narrowly scoped mature NTL adapter only after all four platform artifacts and a tested correct dynamic fallback exist"
+    ],
+    "observedBoundaryDisposition": "The Linux trace is evidence of Sage 10.9 internals, not permission to reproduce whole-CAS runtime dependencies. Selected GAP, PARI, and Singular paths must be replaced by provider-free algorithms or fail closed behind an explicit capability."
+  },
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "sizes": [1, 2, 4, 8, 16],
+      "repetitions": 5,
+      "warmupRuns": 1,
+      "fixedSeed": 2493,
+      "requirements": [
+        "record normalized output hashes and independent certificates",
+        "record wall time and peak resident memory",
+        "include one adversarial invalid-input case at every supported scale",
+        "compare the ordinary dynamic body with every declared accelerated route"
+      ]
+    },
+    "resourceEnvelopePerLargestCase": {
+      "timeoutSeconds": 900,
+      "cpuCores": 8,
+      "ramGibibytes": 16,
+      "temporaryDiskGibibytes": 8,
+      "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+    },
+    "platformPolicy": {
+      "linuxX64": "required",
+      "linuxArm64": "required",
+      "nativeWindowsX64": "required",
+      "macosArm64": "required",
+      "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+      "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+    }
+  },
+  "workPackages": [
+    {
+      "id": "wp1-incidence-core-and-verifiers",
+      "title": "Incidence representations and design verifiers",
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 18, "high": 30},
+      "operations": [
+        "sage.combinat.designs.designs_pyx.is_covering_array",
+        "sage.combinat.designs.designs_pyx.is_difference_matrix",
+        "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+        "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+        "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+        "sage.combinat.designs.designs_pyx.is_projective_plane",
+        "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+        "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+        "sage.combinat.designs.twographs.is_twograph"
+      ],
+      "deliverables": [
+        "canonical incidence, block, group, and array normalization with Sage-compatible parents and errors",
+        "ordinary-source validators with independent pair-count, coverage, orthogonality, group, and two-graph certificates",
+        "adversarial duplicate, malformed-shape, nonuniform, and invalid-ground-set fixtures"
+      ]
+    },
+    {
+      "id": "wp2-latin-mols-and-covering",
+      "title": "Latin squares, MOLS tables, and covering construction",
+      "dependsOn": ["wp1-incidence-core-and-verifiers"],
+      "estimateImplementerDays": {"low": 10, "high": 18},
+      "operations": [
+        "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+        "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+        "sage.combinat.designs.database.MOLS_10_2",
+        "sage.combinat.designs.database.MOLS_12_5",
+        "sage.combinat.designs.latin_squares.latin_square_product"
+      ],
+      "deliverables": [
+        "receipt-bound handbook and explicit MOLS data with exact boundary behavior",
+        "Kleitman-Spenser-Katona construction with deterministic row ordering",
+        "Latin-square products and pairwise orthogonality certificates"
+      ]
+    },
+    {
+      "id": "wp3-difference-families",
+      "title": "Difference-family predicates and constructions",
+      "dependsOn": ["wp1-incidence-core-and-verifiers"],
+      "estimateImplementerDays": {"low": 16, "high": 28},
+      "operations": [
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+        "sage.combinat.designs.difference_family.is_difference_family",
+        "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+        "sage.combinat.designs.difference_family.is_relative_difference_set",
+        "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+        "sage.combinat.designs.difference_family.mcfarland_1973_construction"
+      ],
+      "deliverables": [
+        "Sage-compatible finite-group element and parameter normalization",
+        "Hadamard and McFarland constructions without GAP, PARI, or Sage runtime dispatch",
+        "independent multiset-of-differences, forbidden-subgroup, and parameter certificates"
+      ]
+    },
+    {
+      "id": "wp4-orthogonal-recursion-and-kirkman",
+      "title": "Orthogonal-array recursion and Kirkman systems",
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers",
+        "wp2-latin-mols-and-covering"
+      ],
+      "estimateImplementerDays": {"low": 14, "high": 24},
+      "operations": [
+        "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+        "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+        "sage.combinat.designs.resolvable_bibd.kirkman_triple_system"
+      ],
+      "deliverables": [
+        "bounded deterministic recursive-construction registry with no hidden Singular or PARI fallback",
+        "incomplete-array hole and completion certificates",
+        "Kirkman block, pair, parallel-class, existence-query, and failure certificates"
+      ]
+    },
+    {
+      "id": "wp5-generalized-geometry",
+      "title": "Higman-Sims and generalized-quadrangle geometry",
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers",
+        "wp3-difference-families"
+      ],
+      "estimateImplementerDays": {"low": 12, "high": 22},
+      "operations": [
+        "sage.combinat.designs.database.HigmanSimsDesign",
+        "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread"
+      ],
+      "deliverables": [
+        "provider-free Higman-Sims construction with a newly pinned positive authority",
+        "generalized-quadrangle spread validation with incidence certificates",
+        "exact optional-capability failure behavior when any construction data is deliberately disabled"
+      ]
+    },
+    {
+      "id": "wp6-provider-and-platform-closure",
+      "title": "Provider replacement and four-platform closure",
+      "dependsOn": [
+        "wp2-latin-mols-and-covering",
+        "wp3-difference-families",
+        "wp4-orthogonal-recursion-and-kirkman",
+        "wp5-generalized-geometry"
+      ],
+      "estimateImplementerDays": {"low": 9, "high": 16},
+      "operations": [],
+      "deliverables": [
+        "zero forbidden whole-CAS runtime or fallback paths under provider tracing",
+        "four required platform receipts plus forced same-source dynamic fallback",
+        "fixed-seed benchmark, memory, disk, timeout, and determinism receipts"
+      ]
+    },
+    {
+      "id": "wp7-differential-acceptance",
+      "title": "Full differential and certificate acceptance",
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers",
+        "wp2-latin-mols-and-covering",
+        "wp3-difference-families",
+        "wp4-orthogonal-recursion-and-kirkman",
+        "wp5-generalized-geometry",
+        "wp6-provider-and-platform-closure"
+      ],
+      "estimateImplementerDays": {"low": 7, "high": 12},
+      "operations": [],
+      "deliverables": [
+        "all twenty-nine selected APIs differentially match pinned Sage fixtures and public errors",
+        "every normalized result passes an independent mathematical certificate",
+        "all exact scope, provider, platform, fallback, performance, and schema gates pass together"
+      ]
+    }
+  ]
+}

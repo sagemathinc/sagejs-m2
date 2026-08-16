@@ -1,0 +1,944 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-002719",
+  "dispositionCandidate": "bounded-feasibility",
+  "effort": {
+    "estimateBasis": "Exact 8-operation/8-occurrence/65-clue authority; Sage 10.9.post1 semantic and source receipts; focused provider measurement; five fresh Sage and Sage.js processes; and seven closed packages with explicit platform/resource ladders.",
+    "implementationForecast": {
+      "acyclic": true,
+      "criticalPathPersonDays": {
+        "high": 222,
+        "low": 124
+      },
+      "dependencyIdsClosed": true,
+      "packageCount": 7,
+      "perPackageCumulativePathPersonDays": {
+        "wp-002719-composita-and-embeddings": {
+          "high": 146,
+          "low": 82
+        },
+        "wp-002719-integration": {
+          "high": 222,
+          "low": 124
+        },
+        "wp-002719-p-adic-lll-reduction": {
+          "high": 154,
+          "low": 86
+        },
+        "wp-002719-primitive-totally-real-enumeration": {
+          "high": 150,
+          "low": 84
+        },
+        "wp-002719-provider-free-number-field-algorithms": {
+          "high": 106,
+          "low": 60
+        },
+        "wp-002719-relative-number-field-foundation": {
+          "high": 48,
+          "low": 28
+        },
+        "wp-002719-relative-totally-real-enumeration": {
+          "high": 198,
+          "low": 110
+        }
+      },
+      "totalPersonDays": {
+        "high": 310,
+        "low": 172
+      }
+    },
+    "implementationStatus": "blocked on absent relative-number-field, compositum/embedding, integer LLL, p-adic logarithm, totally-real enumeration, and portable provider-replacement prerequisites"
+  },
+  "gates": {
+    "exactScope": true,
+    "fiveRunSemanticStability": true,
+    "focusedProviderFrameQualified": true,
+    "fourPlatformFallbackPlanned": true,
+    "occurrencePartitionExact": true,
+    "operationPartitionExact": true,
+    "oracleComplete": true,
+    "packageDagClosed": true,
+    "resourceArtifactCeilingBound": true,
+    "reviewedDispositionCandidate": true,
+    "sagejsGapStable": true,
+    "sourceDefinitionsComplete": true,
+    "staticCluesDisposed": true
+  },
+  "implementationReceipts": {
+    "fallback": "source-identical ordinary CPython-parseable Python; Sage/PARI/GAP/Singular/process fallback forbidden",
+    "platforms": {
+      "linux-arm64": "implementation receipt pending",
+      "linux-x64": "feasibility evidence only; implementation receipt pending",
+      "macos-arm64": "implementation receipt pending",
+      "windows-x64-native": "implementation receipt pending"
+    },
+    "status": "not-run-no-complete-sagejs-implementation"
+  },
+  "independentReview": {
+    "acceptedLimitations": [
+      "implementation-platform-receipts-pending",
+      "native-symbol-frame-limited",
+      "no-sagejs-performance-comparison",
+      "post1-oracle-versus-frozen-source"
+    ],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-002719",
+    "currentDecision": "accepted",
+    "disposition": "bounded-feasibility",
+    "findings": [
+      {
+        "id": "review-receipt-gate-hardening",
+        "resolutionCommit": "11156535012c4685debf0de5cef144067dcbdd80",
+        "status": "resolved"
+      }
+    ],
+    "reviewedCommit": "5afd320499b0113dea5d985799e0b1eac4e7ef18",
+    "reviewedFileSha256": {
+      "docs/sage-compatibility/m2/feasibility/clu-002719/README.md": "64883488a1dc9ef83e5b541b28073ff81f52c264678d738367407dda1fb0dc5a",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.json": "bf9dae3f2900196af168a0d20ccba52634597dd1996f9a490e1c827202bbf4ac",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.schema.json": "481c5283f1ac43b4cfe674fb40c26d316fd6c8838192fe7eaa065d8f00c450f7",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.source.json": "1aef1305322e98287cefc4a3e9bac63d8d09ca023e41f48987f1ba5227f24c4f",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/capture_sage.py": "08c128ebbafac03aac3e9a70b407d66a82d9aaea5680f23be932aeefb405f3a1",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/capture_source_authority.py": "31b55d9aea6620473b78e9e966ec0ee8f3a60c19d653e938af854df6ab19bda5",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/generate_assessment.py": "fb4feeeb1b2a7fdf9873c5aa5ac8289f7756bce8c0ab08137c0de00071de394f",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/generate_scope.py": "fec9584ee053b45bb4419d8819b1301c3092893c8dc5247118c8b8ec23838249",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/measure_providers.py": "3f950b88fa42576d81d66471bb06869c0f04063841354f1b830f5d0562064664",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/probe_sagejs.py": "95aae4117ffc2be0c42431498db03bf0511da4c21f1b0bf124ac1c42f8d20890",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/provider-measurement.json": "de814efc350a880729bd74383d3b30319d93108a916accc513bb2e8d222e3ee7",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/run_sage_repetitions.py": "99c9aa3d286d65d54f4f140f672bee73272820e34ffda2dbadcd583589cf7e39",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/run_sagejs_probe.py": "2349ab74a090ded3a36d517ea913f12c3df4c22aadb3acd99c8c564f0fe9ed76",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/sage-oracle.json": "aaebfc3c599a909c7d5c72aa55eb76245caf667ddf7cd972e2b9e9a8e4aaaa6c",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/sage-repetitions.json": "4ed05bd152a7dabb71bfc013fa5b19aa610d5a9e2ed475ce67f672b10e1a6426",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/sagejs-baseline.json": "0c77fe49dcca02ade46d6d6298ae2ed88daf08978a73246daebd4a455015d1f9",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/scope.json": "9b192b4f5cc3d24b1001f0232d14403d555586afe6234e17c41343977544c351",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/source-authority.json": "46439a4726021fe5a4f4af817dc7cb56f3cdccd01d1289f93e72749f62db504a",
+      "docs/sage-compatibility/m2/feasibility/clu-002719/test_feasibility.py": "1bd27364b84d4ec8bb96d78f0fe31b68a44364241f238e9952c9c855c31fa8ce"
+    },
+    "reviewer": "/root/review_cremona_final/review_designs_002493",
+    "reviewerRole": "independent-feasibility-reviewer",
+    "schemaVersion": 1,
+    "verdict": "APPROVE"
+  },
+  "measuredFacts": {
+    "comparisonQualification": "Sage and Sage.js ran on the same compute-vm, but Sage.js lacks the selected surface. No cross-runtime performance ratio is inferred.",
+    "occurrences": 8,
+    "operations": 8,
+    "providers": {
+      "coveredProviders": [
+        "gap",
+        "pari",
+        "singular"
+      ],
+      "initializationCallsByProvider": {
+        "pari": 11,
+        "singular": 4
+      },
+      "perOperation": [
+        {
+          "callsByProvider": {
+            "pari": 68
+          },
+          "distinctFunctions": 12,
+          "operationId": "op-22dbf15f1e4d92689f66bc17"
+        },
+        {
+          "callsByProvider": {
+            "pari": 4952
+          },
+          "distinctFunctions": 54,
+          "operationId": "op-58c7ddabde52c9026b680432"
+        },
+        {
+          "callsByProvider": {
+            "pari": 7668
+          },
+          "distinctFunctions": 73,
+          "operationId": "op-61479065df34cb43685a274a"
+        },
+        {
+          "callsByProvider": {
+            "pari": 541
+          },
+          "distinctFunctions": 36,
+          "operationId": "op-861bf00ae4389ec3d5aa03f7"
+        },
+        {
+          "callsByProvider": {
+            "pari": 24
+          },
+          "distinctFunctions": 14,
+          "operationId": "op-b914a69ae03d24d1d02c5968"
+        },
+        {
+          "callsByProvider": {
+            "pari": 34
+          },
+          "distinctFunctions": 9,
+          "operationId": "op-be1d1e9728a5f81dfece519f"
+        },
+        {
+          "callsByProvider": {
+            "pari": 107
+          },
+          "distinctFunctions": 16,
+          "operationId": "op-d30b6941974fbfb78c207b1e"
+        },
+        {
+          "callsByProvider": {
+            "pari": 570
+          },
+          "distinctFunctions": 38,
+          "operationId": "op-df9e33cb5c868cc09e31d1ed"
+        }
+      ],
+      "postrunCallsByProvider": {
+        "pari": 9
+      },
+      "processExecutions": {
+        "$EXTERNAL/python": 1,
+        "$EXTERNAL/uname": 5
+      },
+      "selectedCallsByProvider": {
+        "pari": 13964
+      }
+    },
+    "sageOracle": {
+      "freshProcessRuns": 5,
+      "medianWallNanoseconds": 2225994749,
+      "peakRssKilobytes": 254556,
+      "stableSemanticSha256": "1bd633ce02cfcf3977306d43f0c60fbf6b696d1b6d24be30dca7a0634560e665",
+      "version": "10.9.post1",
+      "wallNanoseconds": [
+        3182735860,
+        2881120103,
+        2166694564,
+        2084633480,
+        2225994749
+      ]
+    },
+    "sagejs": {
+      "freshProcessRuns": 5,
+      "medianElapsedNanoseconds": 1276941326,
+      "moduleImports": [
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "module": "sage.rings.number_field.S_unit_solver",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "module": "sage.rings.number_field.number_field",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "module": "sage.rings.number_field.number_field_rel",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "module": "sage.rings.number_field.totallyreal",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "module": "sage.rings.number_field.totallyreal_rel",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        }
+      ],
+      "peakChildRssKilobytes": 387868,
+      "prerequisites": {
+        "absoluteCompositeMethod": {
+          "message": "The attribute composite_fields is not present",
+          "status": "missing",
+          "type": "<class 'AttributeError'>"
+        },
+        "absoluteNumberField": {
+          "status": "present",
+          "type": "<class 'dict'>",
+          "value": "{'degree': 2, 'generator': 'a', 'square': '2'}"
+        },
+        "integerLll": {
+          "message": "The attribute LLL is not present",
+          "status": "missing",
+          "type": "<class 'AttributeError'>"
+        },
+        "pAdicField": {
+          "status": "present",
+          "type": "<class 'PAdicParent'>",
+          "value": "3-adic Field with capped relative precision 50"
+        },
+        "relativeTowerConstructor": {
+          "message": "a number field needs a univariate exact polynomial",
+          "status": "missing",
+          "type": "<function TypeError>"
+        }
+      },
+      "runtimeCommit": "d6141ffc3fac9ad0181e721b1c81f541f71891a3",
+      "selectedSurface": [
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound_one_prime",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.number_field.NumberField_generic.composite_fields",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.number_field_rel.NumberField_relative.composite_fields",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.totallyreal.weed_fields",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_all",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        {
+          "message": "No module named 'sage.rings.number_field'",
+          "publicName": "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        }
+      ],
+      "stableResultSha256": "d4368b92eb9331d20163fe16b9999b9cc61226405d866d078dc61fb2d552591c"
+    },
+    "sourceAuthority": {
+      "files": {
+        "src/sage/rings/number_field/S_unit_solver.py": {
+          "bytes": 105175,
+          "lines": 2848,
+          "sha256": "96a0bb41d34b9d3ce45f06014c3bfb63cbc0351c76f2227a20971afa77908c87"
+        },
+        "src/sage/rings/number_field/number_field.py": {
+          "bytes": 473215,
+          "lines": 12743,
+          "sha256": "45b65fb02f052501fb7a22aff0f7db06b1d1206cdf36b813a5cafee0af7a6f1d"
+        },
+        "src/sage/rings/number_field/number_field_rel.py": {
+          "bytes": 105800,
+          "lines": 2701,
+          "sha256": "f336b8aea20ef2a741c35c6beb96f3d4dc6f657001ad6533028ee358948a5b50"
+        },
+        "src/sage/rings/number_field/totallyreal.pyx": {
+          "bytes": 17062,
+          "lines": 506,
+          "sha256": "4af6b15a58a187624ba08d1f47f0fbd1997ba4424b6460b1769f759cc1efc612"
+        },
+        "src/sage/rings/number_field/totallyreal_rel.py": {
+          "bytes": 41471,
+          "lines": 1009,
+          "sha256": "8048eec0b1eff79d10b17c54c5d082495e39c15b020bded3b34456e4ea8efd83"
+        }
+      },
+      "qualification": "The executable oracle is SageMath 10.9.post1. Frozen M2 clue rows remain bound to their checked-in Sage 10.9 sourceBlob hashes; this receipt binds the exact post1 implementation measured here.",
+      "runtimeRelease": "SageMath 10.9.post1",
+      "sourceCommit": "acc8c18d6a620c940df09d3791c5b8e939e146ae"
+    },
+    "staticClues": {
+      "byProvider": {
+        "gap": 7,
+        "pari": 58
+      },
+      "directClues": [
+        {
+          "clueId": "backend-clue:183d1ad94a07df98a0d0d662",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_all"
+          ]
+        },
+        {
+          "clueId": "backend-clue:19c686254b056108b3dedee8",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:236ece1d1cc216de1d93e517",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:35e4c4ffb2b37345461b522e",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:42755ace276d8668e27b1723",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:42b2c94ce127cf7bb0398f16",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:5305fb95fd4217340333b752",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:578b14622c896742a96b0f15",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:5a4bbfe09d5c5ebc87398602",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:64fc472866fbabe70642bbdc",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:6c8a57d48a03d2a0d9ecc207",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:795dec4568ee080bb7ad2a19",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:7a7b8e5cdc4face026607421",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:7fdee90b92d2211277bd8e35",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:a7cecc041b3e6b357f9020bc",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:b3d8c0ea9e14534e5ca87a75",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_all"
+          ]
+        },
+        {
+          "clueId": "backend-clue:c09a9cdef8e502ee78bc43d4",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:cf3e46b84df853e9385aa310",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:d726598fcd8bd030ee14c311",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:d769c0f277d4cee711680449",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:e128ffe9ce547d9f6c98fcb1",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        },
+        {
+          "clueId": "backend-clue:eb092c43a7c77652e75a2a30",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:f9254084a7217b5849553c73",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+          ]
+        },
+        {
+          "clueId": "backend-clue:f9b26f9e41a92e76a5734fca",
+          "providerId": "pari",
+          "selectedDefinitions": [
+            "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim"
+          ]
+        }
+      ],
+      "insideSelectedDefinitions": 24,
+      "insideSelectedDefinitionsByProvider": {
+        "pari": 24
+      },
+      "moduleNeighborOnly": 41,
+      "total": 65
+    }
+  },
+  "measurementReceipts": {
+    "generators": {
+      "assessment": {
+        "bytes": 19312,
+        "path": "generate_assessment.py",
+        "sha256": "8f6622096971cb2a73ab7dff9ef570d5c058a5848e2c553f2ec5f313244690f8"
+      },
+      "oracle": {
+        "bytes": 7990,
+        "path": "capture_sage.py",
+        "sha256": "08c128ebbafac03aac3e9a70b407d66a82d9aaea5680f23be932aeefb405f3a1"
+      },
+      "providers": {
+        "bytes": 7966,
+        "path": "measure_providers.py",
+        "sha256": "3f950b88fa42576d81d66471bb06869c0f04063841354f1b830f5d0562064664"
+      },
+      "sageRepetitions": {
+        "bytes": 4144,
+        "path": "run_sage_repetitions.py",
+        "sha256": "99c9aa3d286d65d54f4f140f672bee73272820e34ffda2dbadcd583589cf7e39"
+      },
+      "sagejs": {
+        "bytes": 3605,
+        "path": "run_sagejs_probe.py",
+        "sha256": "2349ab74a090ded3a36d517ea913f12c3df4c22aadb3acd99c8c564f0fe9ed76"
+      },
+      "sagejsProbe": {
+        "bytes": 2421,
+        "path": "probe_sagejs.py",
+        "sha256": "95aae4117ffc2be0c42431498db03bf0511da4c21f1b0bf124ac1c42f8d20890"
+      },
+      "scope": {
+        "bytes": 7609,
+        "path": "generate_scope.py",
+        "sha256": "fec9584ee053b45bb4419d8819b1301c3092893c8dc5247118c8b8ec23838249"
+      },
+      "sourceAuthority": {
+        "bytes": 5860,
+        "path": "capture_source_authority.py",
+        "sha256": "31b55d9aea6620473b78e9e966ec0ee8f3a60c19d653e938af854df6ab19bda5"
+      }
+    },
+    "oracle": {
+      "bytes": 4709,
+      "path": "sage-oracle.json",
+      "sha256": "aaebfc3c599a909c7d5c72aa55eb76245caf667ddf7cd972e2b9e9a8e4aaaa6c"
+    },
+    "providers": {
+      "bytes": 105420,
+      "path": "provider-measurement.json",
+      "sha256": "de814efc350a880729bd74383d3b30319d93108a916accc513bb2e8d222e3ee7"
+    },
+    "review": {
+      "bytes": 3545,
+      "path": "review-receipt.json",
+      "sha256": "37a02756ff469284c1f6fde439cf90a1bcced8c214d7885d246d641a62ed2ac8"
+    },
+    "sageRepetitions": {
+      "bytes": 6642,
+      "path": "sage-repetitions.json",
+      "sha256": "4ed05bd152a7dabb71bfc013fa5b19aa610d5a9e2ed475ce67f672b10e1a6426"
+    },
+    "sagejs": {
+      "bytes": 25166,
+      "path": "sagejs-baseline.json",
+      "sha256": "0c77fe49dcca02ade46d6d6298ae2ed88daf08978a73246daebd4a455015d1f9"
+    },
+    "scope": {
+      "bytes": 177281,
+      "path": "scope.json",
+      "sha256": "9b192b4f5cc3d24b1001f0232d14403d555586afe6234e17c41343977544c351"
+    },
+    "sourceAuthority": {
+      "bytes": 4098,
+      "path": "source-authority.json",
+      "sha256": "46439a4726021fe5a4f4af817dc7cb56f3cdccd01d1289f93e72749f62db504a"
+    }
+  },
+  "platformContract": {
+    "currentStatus": "No complete Sage.js implementation exists; implementation receipts are pending on all four required platforms.",
+    "dynamicFallback": "Source-identical ordinary CPython-parseable Python is required on every platform.",
+    "forbiddenRoutes": [
+      "Sage runtime",
+      "PARI runtime",
+      "GAP runtime",
+      "Singular runtime",
+      "shell adapter",
+      "network service",
+      "WSL",
+      "MSYS2",
+      "MinGW"
+    ],
+    "requiredPlatforms": [
+      "linux-x64",
+      "linux-arm64",
+      "windows-x64-native",
+      "macos-arm64"
+    ]
+  },
+  "providerPolicy": {
+    "qualification": "The focused x86-64 interposer measures Sage extension references to GAP, PARI, and Singular. Every selected semantic case crosses PARI; no selected case crosses GAP or Singular. The frame does not establish absence of Python, GMP, NTL, Arb, or FLINT work, and the 65 static clues remain lexical evidence rather than dynamic callsite proof.",
+    "runtimeDecision": "No Sage, PARI, GAP, Singular, shell, whole-CAS, or network runtime/fallback is permitted. Mature project-owned portable libraries may be used only behind an explicit capability contract with an ordinary CPython-parseable dynamic fallback."
+  },
+  "resourceContract": {
+    "artifactPolicy": "Commit only compact JSON, Markdown, generators, and tests. Keep native traces, temporary prefixes, source trees, and build products outside Git.",
+    "derivation": "Package ceilings reserve at least 8 GiB RSS and scratch for exact lattice, embedding, root-isolation, and enumeration growth, with 16 GiB for relative enumeration and integration stress ladders. These are finite planning ceilings, not implementation measurements.",
+    "observedBaseline": "Five fresh Sage 10.9.post1 processes preserve one semantic hash, peak at 254556 KiB RSS, and complete the eight-case corpus in 2.08--3.18 seconds. Focused selected calls range from 24 to 7668 PARI calls by operation."
+  },
+  "resourceObservations": {
+    "largeArtifactsCommitted": false,
+    "largestCommittedEvidenceArtifact": {
+      "bytes": 177281,
+      "path": "scope.json",
+      "sha256": "9b192b4f5cc3d24b1001f0232d14403d555586afe6234e17c41343977544c351"
+    },
+    "providerLibraryBytes": {
+      "gap": 18709737,
+      "pari": 78652769,
+      "singular": 4939721
+    },
+    "sagePeakRssKilobytes": 254556,
+    "sagejsPeakChildRssKilobytes": 387868
+  },
+  "reviewState": "independently-reviewed-awaiting-integration",
+  "schemaVersion": 1,
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The eight operations are a coherent number-field construction and embedding boundary. Delivery is partitioned by composita, p-adic reduction, primitive enumeration, and relative enumeration while preserving every frozen operation, occurrence, and provider clue."
+  },
+  "workPackages": [
+    {
+      "benchmarkLadder": "Absolute degrees [2,4,8,16], tower heights [1,2,3,4], coefficient bits [8,64,512,4096], map batches [1,16,256,4096], two warmups and seven repetitions.",
+      "clueModules": [],
+      "deliverable": "Canonical relative number-field towers, base/absolute presentations, embeddings and maps, exact parent/coercion identity, defining polynomials, ideals and places needed by the selected APIs.",
+      "dependsOn": [],
+      "effortBandPersonDays": [
+        28,
+        48
+      ],
+      "id": "wp-002719-relative-number-field-foundation",
+      "kind": "shared-prerequisite",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oracleAndInvariants": "Tower degree multiplication, base/absolute round trips, generator relations, map homomorphism and composition, canonical parent identity, exact repr/error fixtures, and CPython/Sage.js differential tests.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is mandatory when optional acceleration is unavailable.",
+      "publicNames": [],
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 3600 seconds per platform job.",
+      "staticClueIds": []
+    },
+    {
+      "benchmarkLadder": "Degrees [2,4,8,16,32], coefficient bits [8,64,512,4096], lattice dimensions [2,8,32,128], precision bits [53,106,424,1696].",
+      "clueModules": [],
+      "deliverable": "Provider-free exact factorization, irreducibility, integral basis/discriminant, field isomorphism, real-root isolation, lattice reduction, local embeddings, and certificate interfaces required by all selected packages.",
+      "dependsOn": [
+        "wp-002719-relative-number-field-foundation"
+      ],
+      "effortBandPersonDays": [
+        32,
+        58
+      ],
+      "id": "wp-002719-provider-free-number-field-algorithms",
+      "kind": "shared-provider-replacement",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oracleAndInvariants": "Factor/certificate multiplication, irreducibility witnesses, trace-discriminant equality, ideal-basis certificates, embedding root intervals, unimodular lattice transforms, and independent low-degree enumeration oracles.",
+      "platformAndFallback": "Ordinary CPython-parseable algorithms on Linux x64, Linux arm64, native Windows x64, and macOS arm64; optional FLINT/native acceleration must retain the same-source dynamic fallback.",
+      "publicNames": [],
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per largest exact-algebra job.",
+      "staticClueIds": []
+    },
+    {
+      "benchmarkLadder": "Input degree pairs [(2,2),(2,4),(4,4),(4,8),(8,8)], intersection degrees [1,2,4,8], coefficient bits [8,64,512,4096].",
+      "clueModules": [
+        "sage.rings.number_field.number_field",
+        "sage.rings.number_field.number_field_rel"
+      ],
+      "deliverable": "Absolute and relative composita with all Sage-compatible fields, compatible embeddings/maps, names, both_maps tuples, generator coefficients, and preserve_embedding behavior.",
+      "dependsOn": [
+        "wp-002719-relative-number-field-foundation",
+        "wp-002719-provider-free-number-field-algorithms"
+      ],
+      "effortBandPersonDays": [
+        22,
+        40
+      ],
+      "id": "wp-002719-composita-and-embeddings",
+      "kind": "selected-operations-and-provider-replacement",
+      "occurrenceIds": [
+        "occ-symbol-0c5afc0dc18304e2a8892cee",
+        "occ-symbol-b0a58299acd38ffa48eb3e4a"
+      ],
+      "operationIds": [
+        "op-861bf00ae4389ec3d5aa03f7",
+        "op-d30b6941974fbfb78c207b1e"
+      ],
+      "oracleAndInvariants": "Both selected normalized fixtures; degree and defining-polynomial identities; both embeddings satisfy source relations; generated target equality; compatible/incompatible ambient embeddings; equal/subfield/disjoint/adversarial towers.",
+      "platformAndFallback": "Ordinary Python semantics on Linux x64, Linux arm64, native Windows x64, and macOS arm64; PARI/GAP/Sage/process fallback is forbidden.",
+      "publicNames": [
+        "sage.rings.number_field.number_field.NumberField_generic.composite_fields",
+        "sage.rings.number_field.number_field_rel.NumberField_relative.composite_fields"
+      ],
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per largest compositum job.",
+      "staticClueIds": [
+        "backend-clue:08d5f25673d23eaf678f6da1",
+        "backend-clue:0ce954f8df0eb006b2130a7c",
+        "backend-clue:0f4c083ce08b5371f8bfb3cd",
+        "backend-clue:11fa93b00f2e47ac1aad8708",
+        "backend-clue:15baae11d73c393b561f7aac",
+        "backend-clue:27ba74a67a5a244511310963",
+        "backend-clue:2db736d71ca3be5b58215ca8",
+        "backend-clue:2e3d9cfa709502fe9eed98fa",
+        "backend-clue:3507ea078ab48a49d85916f6",
+        "backend-clue:3888a76e97794219950d0de0",
+        "backend-clue:3eef4057ecf0e5f9ae5249f9",
+        "backend-clue:3fac865eaaa6d88ccc8afc63",
+        "backend-clue:4faaa8a22f2faf985f2ff01f",
+        "backend-clue:4fc1b84adf2223984e994dbe",
+        "backend-clue:574888ae23ad1d7ee1f4beb0",
+        "backend-clue:5d4912e58a595843ebf8d8d8",
+        "backend-clue:610a7acf61d90ac542b3e3e2",
+        "backend-clue:633127b4303aee8337b1cec2",
+        "backend-clue:71e6ec8e5bf98e5d70f435f5",
+        "backend-clue:7429dd172859b198babfb21b",
+        "backend-clue:80e3994c0501b524e415197b",
+        "backend-clue:988e379afd82c5331e507897",
+        "backend-clue:9ebca5d5329f483cb85c9e07",
+        "backend-clue:ac69f99e02dc3fd202887f10",
+        "backend-clue:ad05eea57a9d9081661fde52",
+        "backend-clue:b1d694d6117bbeafbb4ba975",
+        "backend-clue:b9fc8f5c09db1da04e3f4c58",
+        "backend-clue:ba0201528c6a987a7f64ec4c",
+        "backend-clue:c89e034ccde5480ce47bfd82",
+        "backend-clue:d13f4dd763d536ad6fa8abce",
+        "backend-clue:d168e03ce7328b2161ba8c4f",
+        "backend-clue:d2ac5147f8dcc5cae32daab6",
+        "backend-clue:d806cfdcea2d098d44144c63",
+        "backend-clue:d9f0c0776796b05028f8a7a6",
+        "backend-clue:dc187f7f95065348e890186f",
+        "backend-clue:de11a17785a14635bbb00cf7",
+        "backend-clue:e5131c61fd43f596ac11eeac"
+      ]
+    },
+    {
+      "benchmarkLadder": "Field degrees [2,3,4,8], S-primes [1,2,4,8], unit ranks [1,2,4,8], precision [50,106,212,424], bound bits [32,64,128,256].",
+      "clueModules": [],
+      "deliverable": "Certified p-adic logarithms, integer LLL and finite-place bound reduction with Sage-compatible precision escalation, integer/boolean results, errors, and deterministic extremal-place aggregation.",
+      "dependsOn": [
+        "wp-002719-relative-number-field-foundation",
+        "wp-002719-provider-free-number-field-algorithms"
+      ],
+      "effortBandPersonDays": [
+        26,
+        48
+      ],
+      "id": "wp-002719-p-adic-lll-reduction",
+      "kind": "selected-operations-and-provider-replacement",
+      "occurrenceIds": [
+        "occ-symbol-0afdad25d3d0a23c3de8d919",
+        "occ-symbol-1030f5a2f240e8e9dfd2fa93"
+      ],
+      "operationIds": [
+        "op-61479065df34cb43685a274a",
+        "op-df9e33cb5c868cc09e31d1ed"
+      ],
+      "oracleAndInvariants": "Selected bounds 89 and (0, True); valuation/log precision congruences; LLL unimodular transform and Lovasz conditions; monotonic bound reduction; forced precision escalation and stable multi-prime maxima.",
+      "platformAndFallback": "Ordinary Python fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; no PARI/Sage/whole-CAS runtime.",
+      "publicNames": [
+        "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound",
+        "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound_one_prime"
+      ],
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per highest-precision job.",
+      "staticClueIds": []
+    },
+    {
+      "benchmarkLadder": "Degrees [2,3,4,5,6], discriminant bounds [10,100,1000,10000], coefficient prefixes [0,1,2,3], return modes [PARI-compatible-normalized,Sage objects,sequences].",
+      "clueModules": [
+        "sage.rings.number_field.totallyreal"
+      ],
+      "deliverable": "Complete primitive totally-real field enumeration, coefficient-prefix constraints, discriminant ordering, isomorphism weeding, return representation modes, and deterministic output without PARI.",
+      "dependsOn": [
+        "wp-002719-provider-free-number-field-algorithms"
+      ],
+      "effortBandPersonDays": [
+        24,
+        44
+      ],
+      "id": "wp-002719-primitive-totally-real-enumeration",
+      "kind": "selected-operations-and-provider-replacement",
+      "occurrenceIds": [
+        "occ-symbol-3a92d468bb9f93b6ca745c23",
+        "occ-symbol-df00f5c5b8e63e303e48c7ac"
+      ],
+      "operationIds": [
+        "op-b914a69ae03d24d1d02c5968",
+        "op-be1d1e9728a5f81dfece519f"
+      ],
+      "oracleAndInvariants": "Selected discriminants 5 and 8; weed size/mutation fixture; Sturm/root-isolation total-reality certificates; discriminant bounds; no duplicate isomorphism classes; independent complete quadratic/cubic tables.",
+      "platformAndFallback": "Ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; PARI/Sage/process fallback is forbidden.",
+      "publicNames": [
+        "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim",
+        "sage.rings.number_field.totallyreal.weed_fields"
+      ],
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per largest enumeration job.",
+      "staticClueIds": [
+        "backend-clue:19c686254b056108b3dedee8",
+        "backend-clue:236ece1d1cc216de1d93e517",
+        "backend-clue:35e4c4ffb2b37345461b522e",
+        "backend-clue:42755ace276d8668e27b1723",
+        "backend-clue:5305fb95fd4217340333b752",
+        "backend-clue:5a4bbfe09d5c5ebc87398602",
+        "backend-clue:71995e9084c05ee2c3e3e372",
+        "backend-clue:7a7b8e5cdc4face026607421",
+        "backend-clue:7fdee90b92d2211277bd8e35",
+        "backend-clue:a7cecc041b3e6b357f9020bc",
+        "backend-clue:c09a9cdef8e502ee78bc43d4",
+        "backend-clue:cf3e46b84df853e9385aa310",
+        "backend-clue:d5166829b7b95ac8925f097e",
+        "backend-clue:e128ffe9ce547d9f6c98fcb1",
+        "backend-clue:f9b26f9e41a92e76a5734fca"
+      ]
+    },
+    {
+      "benchmarkLadder": "Base degrees [1,2,4,8], relative degrees [1,2,3,4], discriminant bounds [10,100,2000,10000], return modes and primitive/imprimitive mixtures.",
+      "clueModules": [
+        "sage.rings.number_field.totallyreal_rel"
+      ],
+      "deliverable": "Relative and all-field totally-real enumeration with absolute/relative polynomial relations, sequence counters, primitive/imprimitive union, sorting, return modes, and exact bound semantics.",
+      "dependsOn": [
+        "wp-002719-composita-and-embeddings",
+        "wp-002719-primitive-totally-real-enumeration"
+      ],
+      "effortBandPersonDays": [
+        26,
+        48
+      ],
+      "id": "wp-002719-relative-totally-real-enumeration",
+      "kind": "selected-operations-and-provider-replacement",
+      "occurrenceIds": [
+        "occ-symbol-481325320bbbd0c38daf53b6",
+        "occ-symbol-da3a4964b0075a7109719323"
+      ],
+      "operationIds": [
+        "op-22dbf15f1e4d92689f66bc17",
+        "op-58c7ddabde52c9026b680432"
+      ],
+      "oracleAndInvariants": "Selected quadratic table and relative degree-two sequence/counter fixture; absolute-relative degree/discriminant identities; embedding total-reality certificates; union completeness and duplicate-free ordering.",
+      "platformAndFallback": "Ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; PARI/GAP/Sage/process fallback is forbidden.",
+      "publicNames": [
+        "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_all",
+        "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+      ],
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 10800 seconds per largest relative enumeration job.",
+      "staticClueIds": [
+        "backend-clue:183d1ad94a07df98a0d0d662",
+        "backend-clue:42b2c94ce127cf7bb0398f16",
+        "backend-clue:498c56dc66fe00f7c2e2d5be",
+        "backend-clue:578b14622c896742a96b0f15",
+        "backend-clue:64fc472866fbabe70642bbdc",
+        "backend-clue:6c8a57d48a03d2a0d9ecc207",
+        "backend-clue:795dec4568ee080bb7ad2a19",
+        "backend-clue:b3d8c0ea9e14534e5ca87a75",
+        "backend-clue:d726598fcd8bd030ee14c311",
+        "backend-clue:d769c0f277d4cee711680449",
+        "backend-clue:e5bd913468e7b459f8968518",
+        "backend-clue:eb092c43a7c77652e75a2a30",
+        "backend-clue:f9254084a7217b5849553c73"
+      ]
+    },
+    {
+      "benchmarkLadder": "Corpus batches [1,8,80,800], every package maximum, two warmups and seven repetitions, cold/warm timing separated.",
+      "clueModules": [],
+      "deliverable": "Publish all eight APIs and close all eight occurrences and 65 clues with strict source, differential/adversarial tests, provider scans, performance/resource thresholds, documentation, and four-platform receipts.",
+      "dependsOn": [
+        "wp-002719-composita-and-embeddings",
+        "wp-002719-p-adic-lll-reduction",
+        "wp-002719-relative-totally-real-enumeration"
+      ],
+      "effortBandPersonDays": [
+        14,
+        24
+      ],
+      "id": "wp-002719-integration",
+      "kind": "integration-acceptance",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oracleAndInvariants": "Full eight-case differential corpus, expanded package certificates, canonical import/identity checks, exact errors and return modes, fail-closed provider/process scans, and forced dynamic fallback.",
+      "platformAndFallback": "Required Linux x64, Linux arm64, native Windows x64, and macOS arm64 receipts; ordinary Python is the only fallback and Sage/PARI/GAP/Singular/shell/network/WSL/MSYS2/MinGW routes are forbidden.",
+      "publicNames": [],
+      "resourceEnvelope": "32 CPUs, 32 GiB RSS, 32 GiB scratch, 14400 seconds per platform integration job; committed artifacts remain below 2 MiB each.",
+      "staticClueIds": []
+    }
+  ]
+}

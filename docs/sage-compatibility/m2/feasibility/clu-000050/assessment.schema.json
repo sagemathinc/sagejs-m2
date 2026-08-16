@@ -1,0 +1,1058 @@
+{
+  "$id": "https://sagejs.org/schemas/m2/clu-000050-assessment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptedLimitations": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "const": "maxima-unmeasured"
+        },
+        {
+          "const": "focused-provider-representatives-not-exhaustive"
+        },
+        {
+          "const": "implementation-platform-receipts-pending"
+        }
+      ],
+      "type": "array"
+    },
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-source"
+    },
+    "clusterId": {
+      "const": "clu-000050"
+    },
+    "decisionReason": {
+      "const": "The complete 15-operation cuspidal-subgroup surface is not a leaf port. Sage.js already provides congruence subgroups, modular cusps, modular symbols, boundary/cuspidal/new/decomposition operations, and exact matrix HNF/SNF/kernel/row-space machinery. Eight higher-level prerequisite families remain absent: modular abelian-variety parents, free-module/lattice parent protocols, finite subgroup protocols, abelian-variety homology, quotient maps, the selected cuspidal subgroup algorithms, rational torsion integration, and canonical publication. Partial implementation would still invent incompatible lattice-parent, subgroup identity, coercion, caching, or representation semantics."
+    },
+    "disposition": {
+      "const": "bounded-feasibility"
+    },
+    "estimate": {
+      "additionalProperties": false,
+      "properties": {
+        "criticalPathPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "maximum": {
+              "const": 61
+            },
+            "minimum": {
+              "const": 36
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "type": "object"
+        },
+        "totalPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "maximum": {
+              "const": 66
+            },
+            "minimum": {
+              "const": 39
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "totalPersonDays",
+        "criticalPathPersonDays"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark-sage-10.9.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "181f6ec6822e6c8d7c79dc971ff70507951127585d818225a33f45dcc5ccb526"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisite-audit.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "aefa0f6a684cd0d8a6ee40d475e55c9cd4ffea14d9ce046a0c430c917616c92f"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "provider-measurement.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "a0adc2eb40450610249ffbc6d93f6f7894675adb9ffd7831c56426bc0be8753f"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sage-10.9-oracle.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "6b97b40dc3f57486b7342f6c483ebaa92db4730ece087d905e602839fd46e3ea"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "a330a4bb141728ab4cb380411a3b462f27b65eee1e8744fa52e94168525bd3a9"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope.json",
+        "sage-10.9-oracle.json",
+        "benchmark-sage-10.9.json",
+        "provider-measurement.json",
+        "prerequisite-audit.json"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkBounded": {
+          "const": true
+        },
+        "emptyStaticClueFramesQualified": {
+          "const": true
+        },
+        "estimateArithmetic": {
+          "const": true
+        },
+        "exactScope": {
+          "const": true
+        },
+        "fourPlatformPlanPresent": {
+          "const": true
+        },
+        "independentReviewAccepted": {
+          "const": true
+        },
+        "oracleComplete": {
+          "const": true
+        },
+        "packageDagClosedAcyclic": {
+          "const": true
+        },
+        "packagePartitionClosed": {
+          "const": true
+        },
+        "prerequisiteAuditClosed": {
+          "const": true
+        },
+        "providerQualified": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactScope",
+        "emptyStaticClueFramesQualified",
+        "packagePartitionClosed",
+        "packageDagClosedAcyclic",
+        "estimateArithmetic",
+        "oracleComplete",
+        "benchmarkBounded",
+        "providerQualified",
+        "prerequisiteAuditClosed",
+        "fourPlatformPlanPresent",
+        "independentReviewAccepted"
+      ],
+      "type": "object"
+    },
+    "packages": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "modular abelian-variety J0/J1 parent and homology bridge"
+                },
+                {
+                  "const": "reuse of existing modular symbols, cusps, and decomposition"
+                },
+                {
+                  "const": "exact coercion and cache boundaries"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "abvar-parent-and-homology"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "op-42e6d75f48ffa19e4e83c95c"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 15
+                },
+                "minimum": {
+                  "const": 9
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "free-module and lattice parent protocols over existing exact matrix kernels"
+                },
+                {
+                  "const": "finite subgroup identity, containment, order, and truthiness"
+                },
+                {
+                  "const": "cuspidal subgroup construction and cached lattice semantics"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "abvar-parent-and-homology"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "lattice-and-finite-subgroup-core"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-05d42f5b47a592b5d7775b40"
+                },
+                {
+                  "const": "op-0ab9f1860e1645f54cc7e12e"
+                },
+                {
+                  "const": "op-16277740c508b5f3776e6c73"
+                },
+                {
+                  "const": "op-802e597a1da8b57c4e3e89e0"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 15
+                },
+                "minimum": {
+                  "const": 9
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "rational cusp subgroup construction"
+                },
+                {
+                  "const": "rational cuspidal subgroup construction"
+                },
+                {
+                  "const": "exact rational lattice distinctions and invariants"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "lattice-and-finite-subgroup-core"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "rational-subgroup-variants"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-36d46be9a8b0798104adfd45"
+                },
+                {
+                  "const": "op-42dc74dff8ee579f7dd79639"
+                },
+                {
+                  "const": "op-6d0e408cd3bbd6f53e1ccdc3"
+                },
+                {
+                  "const": "op-b66e044d73d213c7bae264f4"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 12
+                },
+                "minimum": {
+                  "const": 7
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "ambient cuspidal subgroup integration"
+                },
+                {
+                  "const": "public cuspidal and rational cuspidal accessors"
+                },
+                {
+                  "const": "quotient-map and parent/coercion parity"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "lattice-and-finite-subgroup-core"
+                },
+                {
+                  "const": "rational-subgroup-variants"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "abelian-variety-integration"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "op-0863dd86de8ae42a4fa7935a"
+                },
+                {
+                  "const": "op-c00e63fa5e12e589fc87848b"
+                },
+                {
+                  "const": "op-f89ba2198fd7a60bfb4f9fdf"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 12
+                },
+                "minimum": {
+                  "const": 7
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "Sage-compatible subgroup representations"
+                },
+                {
+                  "const": "canonical class and parent identity"
+                },
+                {
+                  "const": "stable deterministic display receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "lattice-and-finite-subgroup-core"
+                },
+                {
+                  "const": "rational-subgroup-variants"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "representations-and-identity"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "op-696aa27492adedc06fa0768e"
+                },
+                {
+                  "const": "op-6bf89170e2b1c7ea290949e8"
+                },
+                {
+                  "const": "op-d3c9566d85c1466e24b2fb45"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 5
+                },
+                "minimum": {
+                  "const": 3
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "canonical modular.abvar publication"
+                },
+                {
+                  "const": "four-platform differential and resource receipts"
+                },
+                {
+                  "const": "forbidden-provider and deterministic capability assertions"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "abvar-parent-and-homology"
+                },
+                {
+                  "const": "lattice-and-finite-subgroup-core"
+                },
+                {
+                  "const": "rational-subgroup-variants"
+                },
+                {
+                  "const": "abelian-variety-integration"
+                },
+                {
+                  "const": "representations-and-identity"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "publication-and-portability"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 7
+                },
+                "minimum": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "platformPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "linux-arm64": {
+          "const": "Repeat the identical ordinary-Python corpus with no x64-only provider dependency."
+        },
+        "linux-x64": {
+          "const": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, and forbidden-provider assertions."
+        },
+        "macos-arm64": {
+          "const": "Repeat the identical corpus and do not transfer Linux ELF claims to Mach-O."
+        },
+        "windows-x64-native": {
+          "const": "Run natively with ordinary-Python lattice and modular-symbol algorithms and no WSL/MSYS2/MinGW."
+        }
+      },
+      "required": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64-native",
+        "macos-arm64"
+      ],
+      "type": "object"
+    },
+    "providerConclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "clues": {
+          "const": "Both the historical and source-local authority frames contain exactly zero static provider clues. This absence is not provider-freedom evidence: the selected initial workflow and focused oracle both record native provider activity."
+        },
+        "runtimePolicy": {
+          "const": "PARI, Singular, GAP, and Maxima are forbidden runtime dependencies. Lattice normal forms, torsion invariants, cusp arithmetic, and modular-symbol decomposition require ordinary-Python algorithms or explicit tested capability failures. Maxima is unmeasured by the ELF collector."
+        },
+        "traces": {
+          "const": "The initial selected workflow records 59 PARI and three Singular calls. The focused 15-case oracle records 460 PARI and three Singular selected calls after an exact native-token round trip, plus 11 PARI and four Singular initialization calls. This bounded trace confirms direct provider activity but is not exhaustive for every level or input family."
+        }
+      },
+      "required": [
+        "clues",
+        "traces",
+        "runtimePolicy"
+      ],
+      "type": "object"
+    },
+    "resourcePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "deterministicLadders": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "ambient cuspidal subgroup at levels 11/14/15/20"
+            },
+            {
+              "const": "cuspidal lattice at levels 11/14/15/20"
+            },
+            {
+              "const": "rational cusp lattice at levels 11/14/15/20"
+            },
+            {
+              "const": "rational cuspidal lattice at levels 11/14/15/20"
+            }
+          ],
+          "type": "array"
+        },
+        "failurePolicy": {
+          "const": "Return explicit deterministic capability/resource errors for unsupported levels or missing portable algorithms; never delegate to a forbidden CAS."
+        },
+        "implementationEnvelopes": {
+          "additionalProperties": false,
+          "properties": {
+            "caseTimeoutSeconds": {
+              "const": 180
+            },
+            "maximumLevel": {
+              "const": 20
+            },
+            "memoryLimitMiB": {
+              "const": 512
+            }
+          },
+          "required": [
+            "maximumLevel",
+            "caseTimeoutSeconds",
+            "memoryLimitMiB"
+          ],
+          "type": "object"
+        },
+        "observedSageEnvelope": {
+          "additionalProperties": false,
+          "properties": {
+            "maximumPeakRssKilobytes": {
+              "const": 234164
+            },
+            "rows": {
+              "const": 16
+            }
+          },
+          "required": [
+            "rows",
+            "maximumPeakRssKilobytes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deterministicLadders",
+        "implementationEnvelopes",
+        "observedSageEnvelope",
+        "failurePolicy"
+      ],
+      "type": "object"
+    },
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptedLimitations": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "maxima-unmeasured"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "focused-provider-representatives-not-exhaustive"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "implementation-platform-receipts-pending"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "artifactKind": {
+          "const": "sagejs-m2-independent-review-receipt"
+        },
+        "clusterId": {
+          "const": "clu-000050"
+        },
+        "currentDecision": {
+          "const": "accepted"
+        },
+        "disposition": {
+          "const": "bounded-feasibility"
+        },
+        "findings": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "reviewedCommit": {
+          "const": "c358b90f14d59c7cbf820b450d343371f56a924e"
+        },
+        "reviewedFileSha256": {
+          "additionalProperties": false,
+          "properties": {
+            "README.md": {
+              "const": "cf04ece98fdd6325f9f3debfb72964dd55506f9eeabaa0755d99bf880e2761f5"
+            },
+            "assessment.source.json": {
+              "const": "55b309b8bb7de4a636bffc45c6fb6aec21cf3082e5757340f3380006acd1368e"
+            },
+            "audit_prerequisites.py": {
+              "const": "1ed0e911d59c20d59c74cb6ad13b98f49cc38f4e38466f2ef11e0ddafa7d9172"
+            },
+            "benchmark-sage-10.9.json": {
+              "const": "181f6ec6822e6c8d7c79dc971ff70507951127585d818225a33f45dcc5ccb526"
+            },
+            "benchmark_sage_10_9.py": {
+              "const": "e286a8e68a0da9138a2c76b0536c60bef34008693b1dd3708aad4e6b7f0dbf59"
+            },
+            "capture_sage_10_9.py": {
+              "const": "2024867909074ac96da3aaf85a3834e4201a2fe237afe6d1953e35ebaaf6630c"
+            },
+            "generate_assessment.py": {
+              "const": "e8488b0980e1bd38c9cc279886ffaa2ed66959ec4eba6fc762b2e663e043c279"
+            },
+            "generate_scope.py": {
+              "const": "308f8bde8f9a3e7663e33cc746b32952c699f9d0afc716f2196d158768ecfa17"
+            },
+            "measure_providers.py": {
+              "const": "0d762a68681e75c35455006b1429065abaa27d268fed562c4e37c0547ede0307"
+            },
+            "prerequisite-audit.json": {
+              "const": "aefa0f6a684cd0d8a6ee40d475e55c9cd4ffea14d9ce046a0c430c917616c92f"
+            },
+            "provider-measurement.json": {
+              "const": "a0adc2eb40450610249ffbc6d93f6f7894675adb9ffd7831c56426bc0be8753f"
+            },
+            "sage-10.9-oracle.json": {
+              "const": "6b97b40dc3f57486b7342f6c483ebaa92db4730ece087d905e602839fd46e3ea"
+            },
+            "scope.json": {
+              "const": "a330a4bb141728ab4cb380411a3b462f27b65eee1e8744fa52e94168525bd3a9"
+            },
+            "test_feasibility.py": {
+              "const": "2f254451e2167580bef60e30da10963204e7f837cae43edf508e750b5d523805"
+            }
+          },
+          "required": [
+            "README.md",
+            "assessment.source.json",
+            "audit_prerequisites.py",
+            "benchmark-sage-10.9.json",
+            "benchmark_sage_10_9.py",
+            "capture_sage_10_9.py",
+            "generate_assessment.py",
+            "generate_scope.py",
+            "measure_providers.py",
+            "prerequisite-audit.json",
+            "provider-measurement.json",
+            "sage-10.9-oracle.json",
+            "scope.json",
+            "test_feasibility.py"
+          ],
+          "type": "object"
+        },
+        "reviewer": {
+          "const": "/root/resume_lazy_species/review_abvar_000050"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "artifactKind",
+        "clusterId",
+        "currentDecision",
+        "disposition",
+        "reviewer",
+        "reviewedCommit",
+        "reviewedFileSha256",
+        "acceptedLimitations",
+        "findings"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "const": 87
+        },
+        "occurrenceCoverage": {
+          "const": 87
+        },
+        "occurrences": {
+          "const": 87
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 15,
+          "minItems": 15,
+          "prefixItems": [
+            {
+              "const": "op-05d42f5b47a592b5d7775b40"
+            },
+            {
+              "const": "op-0863dd86de8ae42a4fa7935a"
+            },
+            {
+              "const": "op-0ab9f1860e1645f54cc7e12e"
+            },
+            {
+              "const": "op-16277740c508b5f3776e6c73"
+            },
+            {
+              "const": "op-36d46be9a8b0798104adfd45"
+            },
+            {
+              "const": "op-42dc74dff8ee579f7dd79639"
+            },
+            {
+              "const": "op-42e6d75f48ffa19e4e83c95c"
+            },
+            {
+              "const": "op-696aa27492adedc06fa0768e"
+            },
+            {
+              "const": "op-6bf89170e2b1c7ea290949e8"
+            },
+            {
+              "const": "op-6d0e408cd3bbd6f53e1ccdc3"
+            },
+            {
+              "const": "op-802e597a1da8b57c4e3e89e0"
+            },
+            {
+              "const": "op-b66e044d73d213c7bae264f4"
+            },
+            {
+              "const": "op-c00e63fa5e12e589fc87848b"
+            },
+            {
+              "const": "op-d3c9566d85c1466e24b2fb45"
+            },
+            {
+              "const": "op-f89ba2198fd7a60bfb4f9fdf"
+            }
+          ],
+          "type": "array"
+        },
+        "operations": {
+          "const": 15
+        }
+      },
+      "required": [
+        "operations",
+        "occurrences",
+        "assignments",
+        "operationIds",
+        "occurrenceCoverage"
+      ],
+      "type": "object"
+    },
+    "title": {
+      "const": "Abvar capability (part 1)"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "title",
+    "disposition",
+    "decisionReason",
+    "providerConclusion",
+    "packages",
+    "estimate",
+    "resourcePlan",
+    "platformPlan",
+    "acceptedLimitations",
+    "scope",
+    "evidence",
+    "review",
+    "gates"
+  ],
+  "type": "object"
+}

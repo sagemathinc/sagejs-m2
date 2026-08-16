@@ -1,0 +1,1426 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "authorityQualification": {
+    "acceptanceRequirement": "A future implementation package must add an independently pinned positive Higman-Sims oracle and certificate without making GAP or Sage a runtime dependency.",
+    "exactObservedFailure": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+    "higmanSimsPositiveCase": "unresolved-package-gated",
+    "sageGitCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9"
+  },
+  "clusterId": "clu-002493",
+  "compatibilityGap": {
+    "reason": "The selected surface comprises twenty-nine absent APIs across twelve design-theory modules. Complete semantics require several representation layers, construction families, validators, provider closures, and a positive Higman-Sims authority unavailable in the pinned Sage installation; a partial API would be misleading.",
+    "status": "preserved-not-implemented"
+  },
+  "decision": "bounded-feasibility-only",
+  "effort": {
+    "criticalPathPackageIds": {
+      "high": [
+        "wp1-incidence-core-and-verifiers",
+        "wp3-difference-families",
+        "wp5-generalized-geometry",
+        "wp6-provider-and-platform-closure",
+        "wp7-differential-acceptance"
+      ],
+      "low": [
+        "wp1-incidence-core-and-verifiers",
+        "wp3-difference-families",
+        "wp5-generalized-geometry",
+        "wp6-provider-and-platform-closure",
+        "wp7-differential-acceptance"
+      ]
+    },
+    "derivedTotalImplementerDays": {
+      "high": 150,
+      "low": 86
+    },
+    "estimationQualifier": "Implementer-days are finite package bounds, not elapsed-time promises; platform queue and independent review are excluded.",
+    "forecastCriticalPathImplementerDays": {
+      "high": 108,
+      "low": 62
+    }
+  },
+  "evidenceReceipts": {
+    "assessmentSource": {
+      "bytes": 9625,
+      "path": "assessment-source.json",
+      "sha256": "d6236f9da5488ad2cfe2fa787ea6e4b56f3d3a5c351daffa4628e8e50192df77"
+    },
+    "independentReview": {
+      "bytes": 2548,
+      "path": "review-receipt.json",
+      "sha256": "28c797ede0e1de1e7716426c9b03ff81c4238851f84f6f7cb9a13979d7b16618"
+    },
+    "providerBuilder": {
+      "bytes": 798,
+      "path": "build_provider_interposer.py",
+      "sha256": "500e5fcb5cb431c9b344cdded0804384b7b0af60ba8ecc353962fefb4c3a720b"
+    },
+    "providerRunner": {
+      "bytes": 8370,
+      "path": "run_provider_probes.py",
+      "sha256": "ec11cf90ec274eecd03f35ceeb868d702c7f31f887a6d8446662871572ac293a"
+    },
+    "providers": {
+      "bytes": 236662,
+      "path": "provider-measurement.json",
+      "sha256": "7cf4cdf6d720f693ad1deff480a75da6bdcac61bcfd9f236abc4a3be12fdc00a"
+    },
+    "sageOracle": {
+      "bytes": 89721,
+      "path": "sage-10.9.json",
+      "sha256": "aa6593e1c2d03ed271647ab86da97b6ccd0ef10a4c5761e8642047f24bf13e16"
+    },
+    "sageProbe": {
+      "bytes": 25704,
+      "path": "probe_case.py",
+      "sha256": "0cf0b609303006977f983dbfcfe3c9b592dfe4d0ad6b57a3e8a40a8874c5183e"
+    },
+    "sageRunner": {
+      "bytes": 2550,
+      "path": "run_sage_probes.py",
+      "sha256": "25b3eceb2754a432e3c1f24b3db0a6c1f36094a64ecffa2d764251089867d92d"
+    },
+    "sagejsBaseline": {
+      "bytes": 38868,
+      "path": "sagejs-baseline.json",
+      "sha256": "c9bcf11f65767dd98fe9f04b7346dd1508655008d5392fdc97a6ddcfd59005bd"
+    },
+    "sagejsProbe": {
+      "bytes": 4416,
+      "path": "probe_sagejs.py",
+      "sha256": "fc1d207df2afd6c1a55576075f268fe45db074b7fe6a299d8d5971301bf68f27"
+    },
+    "sagejsRunner": {
+      "bytes": 3415,
+      "path": "run_sagejs_probe.py",
+      "sha256": "e030701897d489136b4eaf2a3bd604e037afb0f0588c23959ee2f4c67e4cb784"
+    },
+    "scope": {
+      "bytes": 137572,
+      "path": "scope.json",
+      "sha256": "f76a918eaf9aee4f3ae7e59352e5b9e92e8fc5039b9969bd97a4d1c338d7ef0a"
+    },
+    "scopeGenerator": {
+      "bytes": 9097,
+      "path": "generate_scope.py",
+      "sha256": "c3bf17e4f343d7ea4c149c140b799c93c1892d15d52bf22f05d38543829dc371"
+    },
+    "sourceAuthority": {
+      "bytes": 29295,
+      "path": "source-authority.json",
+      "sha256": "97319bb3d25709099617df90a23fe7457a16b906bacaa60beaefc84c8ff5aba3"
+    },
+    "sourceCollector": {
+      "bytes": 6779,
+      "path": "collect_source_authority.py",
+      "sha256": "bd4306da69df0862c68a055b42e749408106556e6740a243d6d6e59bd47a4866"
+    }
+  },
+  "gates": {
+    "allCluesDisposedAsNeighbors": true,
+    "benchmarkLaddersStable": true,
+    "compatibilityGapPreserved": true,
+    "exactScopeBound": true,
+    "exactSourceBound": true,
+    "finitePackagesClosed": true,
+    "forbiddenWholeCasRejected": true,
+    "higmanSimsAuthorityFailsClosed": true,
+    "independentlyReviewed": true,
+    "operationsAccountedExactlyOnce": true,
+    "pilotNeighborNotMisreported": true,
+    "providerTraceCompleteAndVariabilitySafe": true,
+    "sageOracleCompleteAndStable": true,
+    "sagejsBaselineStable": true,
+    "sagejsGapReproduced": true
+  },
+  "measuredFacts": {
+    "measurementQualifier": "Sage and Sage.js ran on the same compute-vm, but Sage.js lacks the selected surface; no cross-runtime speed ratio is inferred.",
+    "occurrenceCount": 29,
+    "operationCount": 29,
+    "pilotWorkflow": {
+      "coverageKind": "historical-clue-neighbor",
+      "neighborOperation": "sage.combinat.designs.database.BIBD_201_6_1",
+      "reason": "The frozen pilot workflow executes the neighboring BIBD_201_6_1 doctest and none of the twenty-nine selected public symbols.",
+      "selectedSurfaceExercised": false
+    },
+    "providers": {
+      "acceptanceSignal": "stable provider and native-function presence plus stable semantic result hashes",
+      "countQualification": "exact native call counts are allocator- and cache-sensitive intensity observations, not reproducibility gates",
+      "coveredSymbols": 2089,
+      "coveredSymbolsByProvider": {
+        "gap": 51,
+        "gmp": 182,
+        "mpfr": 184,
+        "ntl": 436,
+        "pari": 1204,
+        "singular": 32
+      },
+      "evidenceKind": "linux-elf-symbol-interposition-boundary-count",
+      "linuxArchitecture": "x86_64-sysv-elf",
+      "perOperationCountRanges": {
+        "sage.combinat.designs.MOLS_handbook_data.lower_bound": {},
+        "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+          "gmp": {
+            "maximum": 2,
+            "minimum": 2
+          }
+        },
+        "sage.combinat.designs.database.HigmanSimsDesign": {
+          "gap": {
+            "maximum": 133,
+            "minimum": 133
+          },
+          "gmp": {
+            "maximum": 8,
+            "minimum": 8
+          }
+        },
+        "sage.combinat.designs.database.MOLS_10_2": {},
+        "sage.combinat.designs.database.MOLS_12_5": {},
+        "sage.combinat.designs.designs_pyx.is_covering_array": {},
+        "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+          "gmp": {
+            "maximum": 10,
+            "minimum": 10
+          }
+        },
+        "sage.combinat.designs.designs_pyx.is_group_divisible_design": {},
+        "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+          "gmp": {
+            "maximum": 5,
+            "minimum": 5
+          }
+        },
+        "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {},
+        "sage.combinat.designs.designs_pyx.is_projective_plane": {},
+        "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+          "gmp": {
+            "maximum": 6,
+            "minimum": 6
+          }
+        },
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+          "gmp": {
+            "maximum": 194,
+            "minimum": 194
+          }
+        },
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+          "gmp": {
+            "maximum": 1173,
+            "minimum": 1173
+          },
+          "ntl": {
+            "maximum": 370,
+            "minimum": 370
+          },
+          "pari": {
+            "maximum": 4,
+            "minimum": 4
+          }
+        },
+        "sage.combinat.designs.difference_family.is_difference_family": {
+          "gmp": {
+            "maximum": 12,
+            "minimum": 12
+          }
+        },
+        "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+          "gmp": {
+            "maximum": 1534,
+            "minimum": 1534
+          }
+        },
+        "sage.combinat.designs.difference_family.is_relative_difference_set": {
+          "gmp": {
+            "maximum": 2394,
+            "minimum": 2394
+          },
+          "pari": {
+            "maximum": 2,
+            "minimum": 2
+          }
+        },
+        "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+          "gmp": {
+            "maximum": 4,
+            "minimum": 4
+          }
+        },
+        "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+          "gmp": {
+            "maximum": 664,
+            "minimum": 664
+          }
+        },
+        "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+          "gmp": {
+            "maximum": 9140,
+            "minimum": 9140
+          }
+        },
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {},
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {},
+        "sage.combinat.designs.latin_squares.latin_square_product": {
+          "gmp": {
+            "maximum": 201,
+            "minimum": 201
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+          "gmp": {
+            "maximum": 2916,
+            "minimum": 2916
+          },
+          "pari": {
+            "maximum": 102,
+            "minimum": 102
+          },
+          "singular": {
+            "maximum": 17,
+            "minimum": 17
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+          "gmp": {
+            "maximum": 3,
+            "minimum": 3
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+          "gmp": {
+            "maximum": 147219,
+            "minimum": 147145
+          },
+          "pari": {
+            "maximum": 3633,
+            "minimum": 3633
+          },
+          "singular": {
+            "maximum": 331,
+            "minimum": 331
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {},
+        "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {},
+        "sage.combinat.designs.twographs.is_twograph": {}
+      },
+      "qualification": "Linux x86_64 ELF interposition measures selected Sage calls only; stable semantic hashes and provider/native-function presence are accepted, while exact allocator-sensitive counts are diagnostic ranges and are not a four-platform Sage.js provider receipt.",
+      "selectedOperationsByProvider": {
+        "gap": [
+          "sage.combinat.designs.database.HigmanSimsDesign"
+        ],
+        "gmp": [
+          "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+          "sage.combinat.designs.database.HigmanSimsDesign",
+          "sage.combinat.designs.designs_pyx.is_difference_matrix",
+          "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+          "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+          "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+          "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+          "sage.combinat.designs.difference_family.is_difference_family",
+          "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+          "sage.combinat.designs.difference_family.is_relative_difference_set",
+          "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+          "sage.combinat.designs.difference_family.mcfarland_1973_construction",
+          "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread",
+          "sage.combinat.designs.latin_squares.latin_square_product",
+          "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+          "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+          "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+        ],
+        "ntl": [
+          "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters"
+        ],
+        "pari": [
+          "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+          "sage.combinat.designs.difference_family.is_relative_difference_set",
+          "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+          "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+        ],
+        "singular": [
+          "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+          "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+        ]
+      },
+      "symbolFrameSha256": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab",
+      "totalsByRepetition": [
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165411,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        }
+      ],
+      "variableCountOperations": [
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+      ]
+    },
+    "sageOracle": {
+      "benchmark": [
+        {
+          "constructionExcluded": true,
+          "maximumNanoseconds": 29560,
+          "medianNanoseconds": 26530,
+          "minimumNanoseconds": 25310,
+          "order": 31,
+          "rows": 961,
+          "samples": 5,
+          "stableOutputSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "workload": "is_orthogonal_array"
+        },
+        {
+          "constructionExcluded": true,
+          "maximumNanoseconds": 112880,
+          "medianNanoseconds": 85650,
+          "minimumNanoseconds": 85091,
+          "order": 61,
+          "rows": 3721,
+          "samples": 5,
+          "stableOutputSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "workload": "is_orthogonal_array"
+        },
+        {
+          "constructionExcluded": true,
+          "maximumNanoseconds": 417600,
+          "medianNanoseconds": 409150,
+          "minimumNanoseconds": 404110,
+          "order": 127,
+          "rows": 16129,
+          "samples": 5,
+          "stableOutputSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "workload": "is_orthogonal_array"
+        },
+        {
+          "constructionExcluded": true,
+          "maximumNanoseconds": 1760330,
+          "medianNanoseconds": 1620840,
+          "minimumNanoseconds": 1610470,
+          "order": 251,
+          "rows": 63001,
+          "samples": 5,
+          "stableOutputSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "workload": "is_orthogonal_array"
+        },
+        {
+          "columns": 210,
+          "maximumNanoseconds": 190380,
+          "medianNanoseconds": 164000,
+          "minimumNanoseconds": 158370,
+          "rows": 11,
+          "samples": 5,
+          "stableOutputSha256": "424a243eb5b171ac9d056ae92e109087f24b5f31b176c5db21b74e1611f581b8",
+          "workload": "Kleitman_Spencer_Katona"
+        },
+        {
+          "columns": 792,
+          "maximumNanoseconds": 614850,
+          "medianNanoseconds": 590030,
+          "minimumNanoseconds": 554160,
+          "rows": 13,
+          "samples": 5,
+          "stableOutputSha256": "57dbf718a8c8016b0173615429395c9abb386649da158feffe5b0b05e666001d",
+          "workload": "Kleitman_Spencer_Katona"
+        },
+        {
+          "columns": 3003,
+          "maximumNanoseconds": 2905620,
+          "medianNanoseconds": 2525610,
+          "minimumNanoseconds": 2377280,
+          "rows": 15,
+          "samples": 5,
+          "stableOutputSha256": "b385fb6d1886aee1309513f2dd05a259b23b60cd65f0465e3530c1717e7b419e",
+          "workload": "Kleitman_Spencer_Katona"
+        },
+        {
+          "columns": 11440,
+          "maximumNanoseconds": 11763070,
+          "medianNanoseconds": 11247120,
+          "minimumNanoseconds": 11148680,
+          "rows": 17,
+          "samples": 5,
+          "stableOutputSha256": "2aa415f34d5b244486a3cd944b3fcc95d296892d874e964eb0ef1b9fabf0b8eb",
+          "workload": "Kleitman_Spencer_Katona"
+        }
+      ],
+      "casesPerRun": [
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "freshProcessRuns": 5,
+      "higmanSimsObservedResults": [
+        {
+          "message": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+          "status": "error",
+          "type": "RuntimeError"
+        },
+        {
+          "message": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+          "status": "error",
+          "type": "RuntimeError"
+        },
+        {
+          "message": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+          "status": "error",
+          "type": "RuntimeError"
+        },
+        {
+          "message": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+          "status": "error",
+          "type": "RuntimeError"
+        },
+        {
+          "message": "Error loading GAP package design.  You may want to install gap_packages SPKG.",
+          "status": "error",
+          "type": "RuntimeError"
+        }
+      ],
+      "peakRssKilobytes": 361928,
+      "stableResultSha256": {
+        "sage.combinat.designs.MOLS_handbook_data.lower_bound": "8592389d9a237cee6d1b1072056fc252d91bda4425e8879aa5314489c65d7c0c",
+        "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": "37f4f336827b5e672f398d8501a11e9f4b009b75cd2c08be46531921ca50de42",
+        "sage.combinat.designs.database.HigmanSimsDesign": "57d3356ec631cff90ce698a00c89b27ab1878c11849efe6a2261e55c83eb1964",
+        "sage.combinat.designs.database.MOLS_10_2": "345f0990ca7214c0774e8e7a09deafb83ffe0aaa798f98fbcf571e8fe4154513",
+        "sage.combinat.designs.database.MOLS_12_5": "b68bfce5c67451ff89029c3b387687ecb87ed2167e58f7ace0aed58b573dc6cf",
+        "sage.combinat.designs.designs_pyx.is_covering_array": "f9f0553dc33a1c9f4036bad54623a9aa1fa15f04487afec975281a949b40cb77",
+        "sage.combinat.designs.designs_pyx.is_difference_matrix": "97c7b98ac519e9881e3bce849c9ba68ec6c55038e31718f185796d2b389a03ce",
+        "sage.combinat.designs.designs_pyx.is_group_divisible_design": "8450e99812c96ca3afafbcead3341b1806244e1e658828b40e289156c701ea8d",
+        "sage.combinat.designs.designs_pyx.is_orthogonal_array": "62e2241734f4009a9d4360ccc4c6dbd53dfe462aaf0b4dc6868d0b2acd9b02ad",
+        "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": "2899a7c44516193d1fc827f54865a4f2fdfc44df7e2b26258f8a483f42f8b4bd",
+        "sage.combinat.designs.designs_pyx.is_projective_plane": "eac9119ad4252b28706824dee483f8ffe589c39cfc374fef1dcd7943be06be8b",
+        "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": "da6e7ee2fd6fa34772191a2dec02ec936bc26784166fc42b222f33cc6469a70a",
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product": "45ad54102637262f3052fca5a84d98ec1518e72b2b5531a6828a968287b79013",
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": "1cbfc6f6c3d6fa2f7a4e9f032067e6f2ab768654d852ddb04effc12a94e83fb9",
+        "sage.combinat.designs.difference_family.is_difference_family": "47cdac653a7e31b7d37b1801777dc3332de74cc0b712f3efc0cf2c065a5c6679",
+        "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": "c9059af09bd597f6850f7cd42d325e33886d0b8337ddf3f29db41353898cc295",
+        "sage.combinat.designs.difference_family.is_relative_difference_set": "c3e994c32c4798d2e18227ad3048e92c5d6833bb71d7d4d2ab9ea6900b3c19ff",
+        "sage.combinat.designs.difference_family.is_supplementary_difference_set": "c1f9c4a55dc485d0abcf7b9e7a47327b9a29d598197460c648b782ad737890e6",
+        "sage.combinat.designs.difference_family.mcfarland_1973_construction": "284198cbe1c8a48b2a733507a243b3454dbb7a75fb3dbe2663c33093ab37b4a7",
+        "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": "9a989cefefb907557c2a99f2c9dc2fbe7f04ef78de86b045017e30daeb77623e",
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": "98513017ec241244bbf2136dfc6a533ffb05b6fe33211d8a17a44335e9ab4328",
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": "a1d2cb2a5fc4dac6a769e500374e86b58fe6b799854daf73f6f249190e6b025a",
+        "sage.combinat.designs.latin_squares.latin_square_product": "b2e2b4da1a02fc570667ff1dcf3dd8c8d3989977aafb32c6909d26c29258e0b0",
+        "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": "48ed511b9b806dec223767d1e2f5aa57f5391fbf2aff5697ead0cf14bd3b29a3",
+        "sage.combinat.designs.orthogonal_arrays.is_transversal_design": "05e7dd6cf86afda167832f6ff578e5c1edebff35f14b4be52472a1f347de445d",
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k": "416b35dbcd5a60c82005da091a544e3b31856815f3ed19d30d6cfdbcd59efca0",
+        "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": "63cf199adc668a2585a08eb9c9426b6391f575ab39b2f9bf6e00dec72f8830ce",
+        "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": "7a3fe78f71869483616b1fe3877a6734379026bdb515b444c6c99121e00c81e2",
+        "sage.combinat.designs.twographs.is_twograph": "a9c5fe56088ef815beb63fdd7ff890b2ec9c0b33681b5ff270b6618ad3404242"
+      }
+    },
+    "sagejsBaseline": {
+      "freshProcessRuns": 5,
+      "medianElapsedNanoseconds": 771526490,
+      "moduleStatuses": {
+        "sage.combinat.designs.MOLS_handbook_data": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.covering_array": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.database": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.gen_quadrangles_with_spread": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.group_divisible_designs": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.latin_squares": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.orthogonal_arrays": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.orthogonal_arrays_find_recursive": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.resolvable_bibd": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.twographs": {
+          "message": "level is not defined",
+          "status": "missing"
+        }
+      },
+      "peakChildRssKilobytes": 256388,
+      "prerequisites": {
+        "finiteField": {
+          "arithmetic": "1",
+          "status": "present",
+          "value": "Finite Field of size 7"
+        },
+        "matrix": {
+          "shape": [
+            2,
+            2
+          ],
+          "status": "present",
+          "value": "[1 2]\n[3 4]"
+        }
+      },
+      "stableResultSha256": [
+        "4dbf461bb1c64e5b76376e866ed3aefa51f0858088ec50b6ba27af28861e59b5"
+      ],
+      "symbolStatuses": {
+        "sage.combinat.designs.MOLS_handbook_data.lower_bound": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.database.HigmanSimsDesign": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.database.MOLS_10_2": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.database.MOLS_12_5": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_covering_array": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_group_divisible_design": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_projective_plane": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.is_difference_family": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.is_relative_difference_set": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.latin_squares.latin_square_product": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {
+          "message": "level is not defined",
+          "status": "missing"
+        },
+        "sage.combinat.designs.twographs.is_twograph": {
+          "message": "level is not defined",
+          "status": "missing"
+        }
+      }
+    },
+    "selectedDefinitionCount": 29,
+    "sourceFileCount": 12,
+    "staticClues": {
+      "byProvider": {
+        "gap": 58
+      },
+      "dispositions": {
+        "selected-module-neighbor": 58
+      },
+      "insideSelectedDefinitions": 0,
+      "total": 58
+    }
+  },
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "fixedSeed": 2493,
+      "repetitions": 5,
+      "requirements": [
+        "record normalized output hashes and independent certificates",
+        "record wall time and peak resident memory",
+        "include one adversarial invalid-input case at every supported scale",
+        "compare the ordinary dynamic body with every declared accelerated route"
+      ],
+      "sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "warmupRuns": 1
+    },
+    "platformPolicy": {
+      "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+      "linuxArm64": "required",
+      "linuxX64": "required",
+      "macosArm64": "required",
+      "nativeWindowsX64": "required",
+      "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+    },
+    "resourceEnvelopePerLargestCase": {
+      "cpuCores": 8,
+      "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+      "ramGibibytes": 16,
+      "temporaryDiskGibibytes": 8,
+      "timeoutSeconds": 900
+    }
+  },
+  "providerPolicy": {
+    "allowedBoundaries": [
+      "ordinary CPython-parseable same-source algorithms",
+      "existing Sage.js exact integer, rational, finite-field, matrix, and graph primitives",
+      "source-transparent native lowering with the same dynamic body",
+      "a narrowly scoped mature NTL adapter only after all four platform artifacts and a tested correct dynamic fallback exist"
+    ],
+    "forbiddenRuntimeProviders": [
+      "GAP or libgap",
+      "PARI/GP whole-CAS dispatch",
+      "Singular whole-CAS dispatch",
+      "SageMath",
+      "subprocess CAS services",
+      "network CAS services"
+    ],
+    "observedBoundaryDisposition": "The Linux trace is evidence of Sage 10.9 internals, not permission to reproduce whole-CAS runtime dependencies. Selected GAP, PARI, and Singular paths must be replaced by provider-free algorithms or fail closed behind an explicit capability.",
+    "runtimeDecision": "reject-forbidden-whole-cas-runtime-and-fallback"
+  },
+  "schemaVersion": 1,
+  "workPackages": [
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp1-incidence-core-and-verifiers",
+        "operations": [
+          "sage.combinat.designs.designs_pyx.is_covering_array",
+          "sage.combinat.designs.designs_pyx.is_difference_matrix",
+          "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+          "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+          "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+          "sage.combinat.designs.designs_pyx.is_projective_plane",
+          "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+          "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+          "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+          "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+          "sage.combinat.designs.twographs.is_twograph"
+        ],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "canonical incidence, block, group, and array normalization with Sage-compatible parents and errors",
+        "ordinary-source validators with independent pair-count, coverage, orthogonality, group, and two-graph certificates",
+        "adversarial duplicate, malformed-shape, nonuniform, and invalid-ground-set fixtures"
+      ],
+      "dependsOn": [],
+      "estimateImplementerDays": {
+        "high": 30,
+        "low": 18
+      },
+      "id": "wp1-incidence-core-and-verifiers",
+      "operations": [
+        "sage.combinat.designs.designs_pyx.is_covering_array",
+        "sage.combinat.designs.designs_pyx.is_difference_matrix",
+        "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+        "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+        "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+        "sage.combinat.designs.designs_pyx.is_projective_plane",
+        "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+        "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+        "sage.combinat.designs.twographs.is_twograph"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Incidence representations and design verifiers",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "canonical incidence, block, group, and array normalization with Sage-compatible parents and errors",
+          "ordinary-source validators with independent pair-count, coverage, orthogonality, group, and two-graph certificates",
+          "adversarial duplicate, malformed-shape, nonuniform, and invalid-ground-set fixtures"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp2-latin-mols-and-covering",
+        "operations": [
+          "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+          "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+          "sage.combinat.designs.database.MOLS_10_2",
+          "sage.combinat.designs.database.MOLS_12_5",
+          "sage.combinat.designs.latin_squares.latin_square_product"
+        ],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "receipt-bound handbook and explicit MOLS data with exact boundary behavior",
+        "Kleitman-Spenser-Katona construction with deterministic row ordering",
+        "Latin-square products and pairwise orthogonality certificates"
+      ],
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers"
+      ],
+      "estimateImplementerDays": {
+        "high": 18,
+        "low": 10
+      },
+      "id": "wp2-latin-mols-and-covering",
+      "operations": [
+        "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+        "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+        "sage.combinat.designs.database.MOLS_10_2",
+        "sage.combinat.designs.database.MOLS_12_5",
+        "sage.combinat.designs.latin_squares.latin_square_product"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Latin squares, MOLS tables, and covering construction",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "receipt-bound handbook and explicit MOLS data with exact boundary behavior",
+          "Kleitman-Spenser-Katona construction with deterministic row ordering",
+          "Latin-square products and pairwise orthogonality certificates"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp3-difference-families",
+        "operations": [
+          "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+          "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+          "sage.combinat.designs.difference_family.is_difference_family",
+          "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+          "sage.combinat.designs.difference_family.is_relative_difference_set",
+          "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+          "sage.combinat.designs.difference_family.mcfarland_1973_construction"
+        ],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "Sage-compatible finite-group element and parameter normalization",
+        "Hadamard and McFarland constructions without GAP, PARI, or Sage runtime dispatch",
+        "independent multiset-of-differences, forbidden-subgroup, and parameter certificates"
+      ],
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers"
+      ],
+      "estimateImplementerDays": {
+        "high": 28,
+        "low": 16
+      },
+      "id": "wp3-difference-families",
+      "operations": [
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+        "sage.combinat.designs.difference_family.is_difference_family",
+        "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+        "sage.combinat.designs.difference_family.is_relative_difference_set",
+        "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+        "sage.combinat.designs.difference_family.mcfarland_1973_construction"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Difference-family predicates and constructions",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "Sage-compatible finite-group element and parameter normalization",
+          "Hadamard and McFarland constructions without GAP, PARI, or Sage runtime dispatch",
+          "independent multiset-of-differences, forbidden-subgroup, and parameter certificates"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp4-orthogonal-recursion-and-kirkman",
+        "operations": [
+          "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+          "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+          "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+          "sage.combinat.designs.resolvable_bibd.kirkman_triple_system"
+        ],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "bounded deterministic recursive-construction registry with no hidden Singular or PARI fallback",
+        "incomplete-array hole and completion certificates",
+        "Kirkman block, pair, parallel-class, existence-query, and failure certificates"
+      ],
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers",
+        "wp2-latin-mols-and-covering"
+      ],
+      "estimateImplementerDays": {
+        "high": 24,
+        "low": 14
+      },
+      "id": "wp4-orthogonal-recursion-and-kirkman",
+      "operations": [
+        "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+        "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+        "sage.combinat.designs.resolvable_bibd.kirkman_triple_system"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Orthogonal-array recursion and Kirkman systems",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "bounded deterministic recursive-construction registry with no hidden Singular or PARI fallback",
+          "incomplete-array hole and completion certificates",
+          "Kirkman block, pair, parallel-class, existence-query, and failure certificates"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp5-generalized-geometry",
+        "operations": [
+          "sage.combinat.designs.database.HigmanSimsDesign",
+          "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread"
+        ],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "provider-free Higman-Sims construction with a newly pinned positive authority",
+        "generalized-quadrangle spread validation with incidence certificates",
+        "exact optional-capability failure behavior when any construction data is deliberately disabled"
+      ],
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers",
+        "wp3-difference-families"
+      ],
+      "estimateImplementerDays": {
+        "high": 22,
+        "low": 12
+      },
+      "id": "wp5-generalized-geometry",
+      "operations": [
+        "sage.combinat.designs.database.HigmanSimsDesign",
+        "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Higman-Sims and generalized-quadrangle geometry",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "provider-free Higman-Sims construction with a newly pinned positive authority",
+          "generalized-quadrangle spread validation with incidence certificates",
+          "exact optional-capability failure behavior when any construction data is deliberately disabled"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp6-provider-and-platform-closure",
+        "operations": [],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "zero forbidden whole-CAS runtime or fallback paths under provider tracing",
+        "four required platform receipts plus forced same-source dynamic fallback",
+        "fixed-seed benchmark, memory, disk, timeout, and determinism receipts"
+      ],
+      "dependsOn": [
+        "wp2-latin-mols-and-covering",
+        "wp3-difference-families",
+        "wp4-orthogonal-recursion-and-kirkman",
+        "wp5-generalized-geometry"
+      ],
+      "estimateImplementerDays": {
+        "high": 16,
+        "low": 9
+      },
+      "id": "wp6-provider-and-platform-closure",
+      "operations": [],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Provider replacement and four-platform closure",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "zero forbidden whole-CAS runtime or fallback paths under provider tracing",
+          "four required platform receipts plus forced same-source dynamic fallback",
+          "fixed-seed benchmark, memory, disk, timeout, and determinism receipts"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:wp7-differential-acceptance",
+        "operations": [],
+        "requiredEvidence": [
+          "sage-10.9-differential",
+          "independent-certificate",
+          "provider-boundary",
+          "benchmark-resource-ladder",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64",
+          "forced-dynamic-fallback"
+        ]
+      },
+      "benchmarkLadder": {
+        "fixedSeed": 2493,
+        "repetitions": 5,
+        "requirements": [
+          "record normalized output hashes and independent certificates",
+          "record wall time and peak resident memory",
+          "include one adversarial invalid-input case at every supported scale",
+          "compare the ordinary dynamic body with every declared accelerated route"
+        ],
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "all twenty-nine selected APIs differentially match pinned Sage fixtures and public errors",
+        "every normalized result passes an independent mathematical certificate",
+        "all exact scope, provider, platform, fallback, performance, and schema gates pass together"
+      ],
+      "dependsOn": [
+        "wp1-incidence-core-and-verifiers",
+        "wp2-latin-mols-and-covering",
+        "wp3-difference-families",
+        "wp4-orthogonal-recursion-and-kirkman",
+        "wp5-generalized-geometry",
+        "wp6-provider-and-platform-closure"
+      ],
+      "estimateImplementerDays": {
+        "high": 12,
+        "low": 7
+      },
+      "id": "wp7-differential-acceptance",
+      "operations": [],
+      "platformPolicy": {
+        "dynamicFallback": "required and force-tested from the same ordinary Python source on every platform",
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required",
+        "unsupportedProviderPolicy": "disable only the optional acceleration capability and retain correct dynamic semantics"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "failurePolicy": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS.",
+        "ramGibibytes": 16,
+        "temporaryDiskGibibytes": 8,
+        "timeoutSeconds": 900
+      },
+      "title": "Full differential and certificate acceptance",
+      "verificationPlan": {
+        "independentOracle": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency.",
+        "invariants": [
+          "all twenty-nine selected APIs differentially match pinned Sage fixtures and public errors",
+          "every normalized result passes an independent mathematical certificate",
+          "all exact scope, provider, platform, fallback, performance, and schema gates pass together"
+        ],
+        "outputEquivalence": [
+          "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally",
+          "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates",
+          "the forced dynamic body and every optional accelerated route return equal normalized results"
+        ]
+      }
+    }
+  ]
+}
