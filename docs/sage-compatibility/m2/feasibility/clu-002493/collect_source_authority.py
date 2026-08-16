@@ -69,7 +69,6 @@ def boundary(
         if next_indent <= indent:
             end = next_index
             break
-    body = "".join(lines[start:end])
     mentions = [
         {"line": line_number, "text": lines[line_number - 1].strip()}
         for line_number in range(start + 1, end + 1)
