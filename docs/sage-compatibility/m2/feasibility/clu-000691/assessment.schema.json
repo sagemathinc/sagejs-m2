@@ -1,0 +1,681 @@
+{
+  "$id": "https://sagejs.org/schemas/clu-000691-assessment-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "const": {
+    "acceptance": [
+      "All 25 operations and all 150 authoritative occurrences remain covered by generated gates.",
+      "Five fresh Sage 10.9 processes agree on every deterministic core and provider result.",
+      "The portable 31-bit stream and Python Random child seeding match Sage 10.9 exactly for zero, positive, negative, and wide seeds.",
+      "Nested contexts restore the outer state on normal and exceptional exits; NTL retains only Sage's documented partial-isolation behavior.",
+      "Every provider has a real differential test and a forced capability-off test that fails closed without mutating another provider's state.",
+      "The existing Sage.js binary64 random surface is migrated coherently or retained behind an explicitly distinct API; no silent stream split is allowed.",
+      "Linux x64, Linux arm64, macOS arm64, and native Windows x64 produce resource and performance receipts; libc values are never compared across platforms."
+    ],
+    "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+    "clusterId": "clu-000691",
+    "decisionReasons": [
+      "The exact selected surface is 25 operations and 150 runnable occurrences, not only the public set_random_seed and random names.",
+      "Sage 10.9 random() is a portable GMP-backed 31-bit integer stream, while the existing Sage.js public random() is a binary64 LCG stream used throughout matrix and other mathematical code.",
+      "The selected surface synchronizes and restores state across GMP, Python Random, NTL, PARI, GP, GAP, libGAP, and libc, including nested context and exception restoration.",
+      "A correct change requires shared baselib/runtime APIs and provider integrations outside this lane's evidence-only claim; a partial compatibility wrapper would silently split global random state.",
+      "Sage explicitly documents libc random output as nonportable, so cross-platform acceptance must test capability and state behavior without asserting a common numeric stream."
+    ],
+    "finalDisposition": "bounded-feasibility-candidate",
+    "forbiddenShortcuts": [
+      "Do not map Sage randstate to Math.random or the existing binary64 LCG.",
+      "Do not expose set_random_seed while leaving GMP, Python, NTL, PARI, GP, GAP, or libGAP on unrelated state.",
+      "Do not implement only the five representative operations from pilot-selection.json.",
+      "Do not claim cross-platform libc numeric reproducibility.",
+      "Do not make whole Sage, a subprocess CAS, WSL, MSYS2, or MinGW the supported fallback."
+    ],
+    "gates": {
+      "allMeasuredProvidersAvailable": true,
+      "allOccurrencesRunnable": true,
+      "boundedPlanAcyclic": true,
+      "contextExceptionalExitRestored": true,
+      "contextNormalExitIsolated": true,
+      "currentPublicStreamConflicts": true,
+      "currentSageJsModuleAbsent": true,
+      "deterministicCoreSemantics": true,
+      "deterministicProviderSemantics": true,
+      "exactScope150Occurrences": true,
+      "exactScope25Operations": true,
+      "fiveFreshOracleProcesses": true,
+      "oracleBindsCurrentProbe": true,
+      "workPackagesCoverEveryOccurrence": true,
+      "workPackagesCoverEveryOperation": true
+    },
+    "implementationDecision": {
+      "implementedInThisLane": false,
+      "reason": "The full selected state/provider surface crosses shared runtime and optional provider ownership; an evidence-only lane cannot safely change it atomically."
+    },
+    "planning": {
+      "criticalPathPersonDays": {
+        "high": 38,
+        "low": 22
+      },
+      "totalPersonDays": {
+        "high": 65,
+        "low": 36
+      }
+    },
+    "providerContracts": [
+      {
+        "id": "gmp",
+        "policy": "required-core",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "python-random",
+        "policy": "required-core",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "ntl",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "documented-partial-isolation"
+      },
+      {
+        "id": "pari",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "gp",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "per-process-exact"
+      },
+      {
+        "id": "gap",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "libgap",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "libc",
+        "policy": "tested-capability",
+        "portableStream": false,
+        "stateRestoration": "seed-owner-only"
+      }
+    ],
+    "receipts": [
+      {
+        "bytes": 2650,
+        "path": "README.md",
+        "sha256": "f554ef571e7b7ab531cafa90e0599fcd312e9c8c31653c5dfdb2a8172f7cc0c8"
+      },
+      {
+        "bytes": 181665,
+        "path": "scope.json",
+        "sha256": "1138bd949c98b19068c1593ecac5c439bf0bdec8a3fa77d5d9a2972572a1cabe"
+      },
+      {
+        "bytes": 191306,
+        "path": "scope.schema.json",
+        "sha256": "06db46a1e5f60c388d100cf621a73e2e46d2c3216cc185092b07e24b27ec250d"
+      },
+      {
+        "bytes": 40554,
+        "path": "sage-10.9.json",
+        "sha256": "5aa99901404d5c1e369756ba187ae40c0fda50ce004b83f45d54fbbf21f97f58"
+      },
+      {
+        "bytes": 1605,
+        "path": "sagejs-baseline.json",
+        "sha256": "5bf41cb46a74aaf2021d363103cb4abc0b8972d3ba3753d0f45cac83e13cd0dc"
+      },
+      {
+        "bytes": 6737,
+        "path": "assessment-source.json",
+        "sha256": "a6f0fd8d928f4c9b00e478573bf8a11341790156806622d44a0901876023e08d"
+      },
+      {
+        "bytes": 6686,
+        "path": "generate_scope.py",
+        "sha256": "27a0d744b862bb043954e2eca6f57664cc0873a3ec8ae320d21fa74d31bb9f97"
+      },
+      {
+        "bytes": 7196,
+        "path": "probe_case.py",
+        "sha256": "09369adc70d04cf915b8bc0b2934fded28d03fbd4329746a0a602656420a3978"
+      },
+      {
+        "bytes": 1879,
+        "path": "run_sage_probes.py",
+        "sha256": "07c70e041f98364232e678602b78475e082726cea207e3e20ce6d8d1bc9db1ea"
+      },
+      {
+        "bytes": 3067,
+        "path": "collect_sagejs_baseline.py",
+        "sha256": "f9f60c847c0290e2201e2e88f9897b22df462c1cf6b19b27eb81c70dd3c22626"
+      },
+      {
+        "bytes": 8383,
+        "path": "generate_assessment.py",
+        "sha256": "e848bc86fe5c8217979645a36fecb53c03847b9a35d0d776276a1ba3e6369851"
+      },
+      {
+        "bytes": 8813,
+        "path": "test_feasibility.py",
+        "sha256": "84891f39a9e288124b47ab3d2616490cc6f24385d4fd3043f91351a9a396ef62"
+      }
+    ],
+    "sage109Evidence": {
+      "benchmarks": {
+        "benchmarkLibc100000": {
+          "maximumNanoseconds": 523160,
+          "medianNanoseconds": 499140,
+          "minimumNanoseconds": 490920,
+          "samples": 25
+        },
+        "benchmarkMt100000": {
+          "maximumNanoseconds": 678650,
+          "medianNanoseconds": 654250,
+          "minimumNanoseconds": 642030,
+          "samples": 25
+        },
+        "moduleRandom100000": {
+          "maximumNanoseconds": 8286410,
+          "medianNanoseconds": 6538470,
+          "minimumNanoseconds": 6397570,
+          "samples": 25
+        },
+        "pythonRandom100000": {
+          "maximumNanoseconds": 10827380,
+          "medianNanoseconds": 10600029,
+          "minimumNanoseconds": 10357050,
+          "samples": 25
+        }
+      },
+      "core": {
+        "cRandomEqualsModuleRandom": {
+          "direct": 2008037228,
+          "equal": true,
+          "module": 2008037228
+        },
+        "contextIsolation": {
+          "after": [
+            891959955,
+            1280291834,
+            1102985375,
+            411435011
+          ],
+          "before": 1527565919,
+          "enterIdentity": true,
+          "inner": [
+            935901756,
+            1651553309
+          ],
+          "matchesReference": true,
+          "reference": [
+            1527565919,
+            891959955,
+            1280291834,
+            1102985375,
+            411435011
+          ],
+          "restoredAfterException": true
+        },
+        "doubleSequence": [
+          0.22437207488974298,
+          0.0350128835277268,
+          0.896369805079125,
+          0.759338949852345
+        ],
+        "explicitPythonSeed": [
+          0.32383276483316237,
+          323946139
+        ],
+        "initialSeed": 17,
+        "longSeedSequence": [
+          256056279774514099508607350947089272595,
+          139480515404391439980278156870895660987,
+          329203979432121923823208598867059759937
+        ],
+        "pythonRandom": {
+          "cachedIdentity": true,
+          "getrandbits37": 29981811329,
+          "random": 0.013558022446944151,
+          "randrange1000": 557
+        },
+        "randomSequences": {
+          "-12345": [
+            2092109815,
+            1031976728,
+            814094032,
+            2096529494
+          ],
+          "0": [
+            968665204,
+            1490187595,
+            43003183,
+            1984426947,
+            1745599944,
+            347717857
+          ],
+          "1": [
+            41400635,
+            1189998798,
+            1570822098,
+            102330983,
+            395371631,
+            1657570907
+          ]
+        },
+        "seedAliasIdentity": true,
+        "zzSeedSequence": [
+          48314508034782595865062786044921182484,
+          7497086257641698555926418311766340035,
+          92566492846713370208896410057953427714
+        ]
+      },
+      "coreDeterministic": true,
+      "probeRuns": 5,
+      "providerStatus": {
+        "gap": "available",
+        "gp": "available",
+        "libc": "available",
+        "libgap": "available",
+        "ntl": "available",
+        "pari": "available"
+      },
+      "providers": {
+        "gap": {
+          "status": "available",
+          "value": {
+            "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, \n  1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+            "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+          }
+        },
+        "gp": {
+          "status": "available",
+          "value": {
+            "random": "23289294"
+          }
+        },
+        "libc": {
+          "documentedNonPortable": true,
+          "values": [
+            1070075918,
+            1795195376,
+            63528819,
+            1904535505
+          ]
+        },
+        "libgap": {
+          "status": "available",
+          "value": {
+            "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+            "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+          }
+        },
+        "ntl": {
+          "status": "available",
+          "value": {
+            "ZZRandom10Pow40": "1495283511775355459459209288047895196007"
+          }
+        },
+        "pari": {
+          "status": "available",
+          "value": {
+            "random": "1821882730",
+            "seedType": "t_INT"
+          }
+        }
+      },
+      "providersDeterministic": true
+    },
+    "sageJsGap": {
+      "contextStateStackPresent": false,
+      "currentPublicRandomStreamConflictsWithSage109": true,
+      "currentRandstatePresent": false,
+      "initialSeedPresent": false,
+      "providerSynchronizationPresent": false,
+      "publicRandomPresent": true,
+      "publicRandomReturnsBinary64": true,
+      "publicSetRandomSeedPresent": true,
+      "randstateClassPresent": false,
+      "sageMiscRandstateModulePresent": false,
+      "sageOracleRandomReturns31BitInteger": true
+    },
+    "schemaVersion": 1,
+    "scope": {
+      "counts": {
+        "occurrences": 150,
+        "operations": 25,
+        "runnableOccurrences": 150,
+        "staticProviderClues": 18,
+        "staticProviderCluesByProvider": {
+          "gap": 10,
+          "gmp": 1,
+          "ntl": 2,
+          "pari": 5
+        }
+      },
+      "occurrenceIds": [
+        "00a5cd4b6d7fdde5c9d95532ca874bef2234ee4552fcd386b7d9c56388fdad00",
+        "01f3906e89a12ae1e4f52ddb206dff51eb8a378efb03d8460ce048d2a7ea3aca",
+        "02ada46c9c56d8e3acb79fd74afbb6a0c6dfa71ada3612405a8b73c78db11bd6",
+        "06db6b9de5ab1be5dfcf414cec18beb69db89c0d89ba353cc4d2c65bc0c10d61",
+        "06e706c1ca39b3d1e9a2887a5b34303d7049c564f815f0ff8a9efd13a2c39dfe",
+        "07c751d968c0a12083726cff2a2a1f33fd3ab4a76f3a1e12eb24b3362d2a248c",
+        "08020496686f0e5d5a775ee4bdcd49dfc2b8e9eab538c67d83604cc662f0e5c2",
+        "0808e6b9786a168fb93c39f179e48c53aad73eb0888cbcbb286b7d6bccb0bcb3",
+        "0b41284b051b7668df10662243f2e53a4af8b079ef8451a7f3d86fdc495db894",
+        "0b6ce48f63ea1ad5e2a437916c293ed0eb2c6cfa4617870f8d63a0ad9257161d",
+        "0e7d88629105c0215af49b3bbdf7d9619471fb7ee783fe82d0b69453d0c57f30",
+        "1341d612806a011bd0dbf8d26cc9a63a8d622d2fc78b6dc0a53c919b7251ecd2",
+        "148fc8f3e540394de984ead66d76a5906d76dd843f0a35719cb1be4b23ef35e8",
+        "16e67f4f49492a0507f1008658b5bb0412f48dd95be742681a96cf3b8f90708f",
+        "19c037946f9ad8d02c3ae90787bf8d8bb36fc80306521347ad7c0f4b8323232c",
+        "1a3055e9b8f9aac122225cb562a1e2095ff6a1ce7fe7ec010f861274fc817f88",
+        "1a7fa3df8e894dede9954921f7e54684388722182157c5be871cc6e248682696",
+        "1c9bd7f753230c2899b75ec043a11409b89f880949e802fde39a68fa64c29c12",
+        "1fca139ebdea52eaec1d69b9cd103390e93f1e6fa98262e426caa6a483c8c320",
+        "202c23df7c58ab92c01c37ca03a7f9196ae81d839fa15fbbfbe86f9321ad9b2e",
+        "2103d669e54f8775d19a305311ad0082519b4f91b8368633fef48fbe2caacdd1",
+        "21a6e18e5f5ba94bc93b5b0a3eff028a9ee3195e80f27aca864328275283ef4c",
+        "21b6fed2025886851a2650488498f137ed4acac32ad58ae9a99a0cbe40121ea3",
+        "2333c63a1991b90b3b3944b596fd871dc9a8f91ddc7deb986eeaa51b3a7e071b",
+        "23f449387138b7a28e57ed358602af262e17c3844917d6205a6c2c6a44d28e62",
+        "2567904c64787da8c4b751fa6fd091930f0798652e873b8a15691562fc07ced8",
+        "28d8cc32bb7af77c49cb7905daa070c6c93328c9177464d647812e7477c6276b",
+        "294d02979372958424d9713f7b9a082c38aee2216f7ca3003497e1449b976421",
+        "2a5831634c288f62250fd2d7e665f485b22010a49752edeb7c14a9d77525c661",
+        "2ae0316a34895568bd4e78f04093427b0d8404fa939b77ed49313bd485651c4c",
+        "2e7b96def446cc6c1af139a1b43b03dd9b4f97d3fc956bc69a7ad24dd5fc07a4",
+        "2fd05197284811770f603fb057d4c622d6b72f69c94866de7a04d70cc9d0ef44",
+        "3217d98af955c0d3e53a47ae70371f39622c0f0be24c38e601391bd6364817c0",
+        "3222cd736d3bb94e8384544ff659d04c256c25a2397f2d9278bf5100a190483a",
+        "32fa70717c2a2a018deb99d846a0afd35833eb18a34f0f4a8bb2eb132a8205a1",
+        "35506249622b5f157103d13357c36517045f5819e069c79855e344047cbeead9",
+        "37f257f84750c3e4782e493324930b68ceaa8bf9de21dfec97fdff47be90b5fa",
+        "3aa56e980ceae107e9f56f0d721321f597dc0e9fc80c1c10fb700a29a56dc581",
+        "3d071e9efaa7ae6a50b20c89671a9abba34b97426e8a16073dfa128cf7d5a730",
+        "3e17f2aed0a46609211c28091bdaaaa087960b0d38b8c25e2e625acc44e621a7",
+        "40bf974795335f958c5d447094f47422e6b5d95889fc721fb77c3c2ca2a30ddd",
+        "439d530db4cdedf532bb338aa0dd4a7e4ce5a328ec94547ba1b9402a1e40a03e",
+        "44c54772e27cbfc6f10b1b229b9c4328373db746a25a2e1d87ffc728f92f32c1",
+        "44d7b4c437d9f09bd7b1e0d8297de6833d1b90716e2aee7902b3754d716bc8a5",
+        "45b055f988f4a6eb63225ab5fc78d956696743e59229056a4b68ea70e2facbb8",
+        "4754c8bb520247079e6e1dae27cfa3d46b71142ab52f10cbdb3591e178607341",
+        "4b46aa9d581dec9a7de100d2eae2121ce8fb5085be72571482c4b46c98ae84e2",
+        "4bd5ebe9f2e62dc122986d4dad7f5e9b0a4f47a3e2cf01fca4562242388f8bf0",
+        "4c2d62f5654c0c44fae503988d13b763819c0b6dc4c78560e8db677c40df31fc",
+        "50ecf28ba234a7e9d9fb56eb99330b5fd8492200bd7d63cee0f52b5201298c39",
+        "5461f3b0d2e5200b2837985d0458024e4fd859f2ebc29502dc0db43f2188199a",
+        "54b86ad61b93a2e9c69f3e8c059e9bc183bb84b4adf24bb5f64d7c52aede4e18",
+        "5501cf7d6ff9016c80c52c012295a25565b23bcef05d7da88ab3d42829cba1f4",
+        "5634fcc54b0736458d9a9cef21affa7b9acd14ca16287b57afecae0202f01254",
+        "5a9cff2640ad99179f2a664051ab540f46c3be7591a12c9a62ac947daa423414",
+        "5c4a3c79998656c03a13253f5ee8631c90a871a55c1625e14dc538013d3ad4e5",
+        "5da16954eac6f6ebf9d11ed11a1804744cc6100d46cd2dd25c1e4c47ba1523e0",
+        "5e5f8e11022b4e945e45ef6842f87e9ee8a081ab199ee4d0970b0f70f9c41b6b",
+        "63b96490c79f4140bf019dab76d12f0581cd2a35c39da68fcf7a922d05e2ebd2",
+        "64d6e296c9944325b22b64b18b474c99fee58a775b034387490b6d87e83dacfd",
+        "658394ad263ca728a62230b1244f0fc8810e4776c99087868b74fe40495132af",
+        "6583fbc1ea8d20677a0fb0ff5c8a84fedb18ad105e6302a469ebd0741b93010f",
+        "6753586b19658300372b33584f79583b39fb525273e126bb7a78e5109513a00a",
+        "67691f01072f9ed4b58d1007e084c08268a93a3b4ca9c72953228b27c63e8c59",
+        "67fb2b9dafd3d36183dc1b00cc19dc411e9e2fef907db8e11db5d43608b832ef",
+        "69f2a629260fbe89606d35e5aa2fc9b0a8cb0f3a699bed62f4b88962cfeb439b",
+        "6b7031abc6199f2ae44d2ac8e3e9ed81c6065a01dc8d85aa6d89fb5d953c09cc",
+        "6de0adc960b72a50c6fad745326fb12cf90035f9387a512bf77cf4e02fc89d8e",
+        "6f49293a6259eeb0485483626dd7f259ca6ab1c9c23c06e27f5ad2f5d8a6adab",
+        "728b71b74ce5dc488c97b8955e5c8cd72a141d94cd574d62b1ea73d6afd82f81",
+        "73f83875c9ff6ef90e778cc2269896e65bea8c335ed46c5145c6f004038c33e1",
+        "753b84831e8db9cc6f9fa59fbadbc7e2e37ed91e05c5ef8df92ff90223ed4895",
+        "75c91ba349960ca09e063c00a4243f2756f25522d030552980678ef6fa7f439e",
+        "7695c83e035289e4da022d6bb333d58f6bde93f8f4e681bbc1354535a67a131a",
+        "7ac93c71ae30fc196dc5428c0d3b37bdf9969445a19884c0442394f27772c364",
+        "7bcf50658f14cb8c30331cbf4eb64a1c5dd15ff3a0c6808d0790974e62308dfa",
+        "7d97a356c6e4a99161efb8263d348a3462d034c5e8d6c02e8885a64eb341f004",
+        "8361edb48f111bbd30f49f479766160fee720b3079644aa31820622bb525dac4",
+        "84a78c7e4c61466fd667e6bb87a7c37c906411d280a055914fae4cf5719e6f38",
+        "877804982ff46326531e9d8eb16b2a32d9b4c58af388283b5ffdafa0dfdb3289",
+        "87b43ed40dad6e0ab67d7a045e87de6f671a14278cde0f464f1b31e04b5a7a61",
+        "8c65a0b0ef10a4d20b1aae4919f3ef4390c9d28e4be6acc8e2c53df23f902b6b",
+        "8e2214731eeb67f5f56c49bdeb63fcebf0a6069b859854eb2c65692ecbdffb31",
+        "8e928c77747cd7809e07337fe295e4d60248494780043b58ca12cf1ea292444f",
+        "8ee50a11f085f5f009717a91fb8c3384e6d05dd8f5bcc055a656d6d94414e204",
+        "8f86d4cbb5b766003693337f372ab4f19146f1358522e5649064ccb58484e33e",
+        "8fba7b3374ea410c3cf3a057f60b18eae907de4820e8f36560dba4658aadddac",
+        "9016f2f964486520b11ecd8e8ac2624f0761caf94a72546c5592da18c3221f5b",
+        "951146b6ce73af9ab9b853a7fb883672fcf19ee7360b34700dcd9c6e6526dd2d",
+        "98b67ee03f9c6e5055f36175dc4c076eef5b40f44a505abbd712ee4e8ee612a6",
+        "998a79eb8bf5d68eb674f63c8bc79eb8ad0de94383d8e7b1b51264584897bdf0",
+        "9a86e781e90d22765328e0548896094be038c11d14bb477434bfa5207bc2b602",
+        "9f05eb9bee07ccaa526b7e4cd5d11fad68a684631cd2f0e96961694ebeb8814b",
+        "a1cc0ab4f89adb9ee8e1e1f08f7a32a7ae30efdbae00840b348d5275a193439b",
+        "a31fc6198c833894ee83db6b84a1c5bde597def7f440b94c5d89fb9a503e3253",
+        "a427633d06a4e70430cf53d9b9e8640a0fa52cca8e1cfd67121c00251b6ca01c",
+        "a620632ce05248eaa18953fda74ed376f2c63082d02cc5d8364e6d53a6a9647e",
+        "a6cc82233e1eaf743c8f82e5c88dd7ac1859e214c3a1f7942acaf13163d70a8c",
+        "a77a752461ee65c0ff6f105296b2f3fcdf355b8e2729226b8e1fe2791abef18f",
+        "a83628a3e532d3b7cfdcfd4c702fa30f1ceb98c3801ee650241e0646197a4181",
+        "aa39f326d64d92ba15a1c45d71f00ff06a6afc30e256b758cf97b1b550f3c55b",
+        "aa785ad5e19daeb14634ee3702b3250d865b34ed358bad52c748ad373bef9a57",
+        "af16633b67d3c8b8d5703112bbb1365de6dc36014ace4fc31c3d406d91c92bfb",
+        "b2351505807185a7f9a54d1d87ec2bbd7bf685ffc9132c7a422d6547d425c53f",
+        "b335350c44476c1eb03b6a93e7de9512695b26653e2f5f6d0f2e7777b65bd25b",
+        "bace6798ac6f7c404800e37f83c5d46929e9674f68af1c8cc588dc366a569451",
+        "bdd4ccb30f06e1fe9a8a59db0315ccfcc7c194dbf3ade29a89311cea4e75f42d",
+        "bf4449a63f27fe7666b16bdcb31c9be305437a163740003d7a994369678c3847",
+        "c01803c8cec8846f2aa4beabad10c5b3d97c67afeae754d7f3cd0fc6d1197714",
+        "c0e02c722b934f9fa03ca6185c95ebea189b2f69627841cbed5cd42beb0fdf79",
+        "c19c15ebaad37bc42e6e9dcef119216730474c1cbcde1a03309b23516e54c974",
+        "c3cd5c0e089c6d778c511eecdde89780a3960ce79c508ffc575b3fc73912f2b7",
+        "c4e4b8ae10d9e9c557ebc9c1689faadb3d577661a700bedd47b36d37d5d153ed",
+        "c78dcd0ec6675ee54df395c203325c191cdfdd6b6f82a3a23e6c723eb048bf19",
+        "c94b4432edfc058015cd56d9affad2b6e03abb4be26a4b10c584e3aa099d1101",
+        "ca5904c5410656039fd74b61c3377ac8b66a7c7bdaee6a0a4716eb0cade0b422",
+        "cc6fe81556114baf30d5323d61f5c6867809cf646a9358a226b59aaa5d753ff0",
+        "cd9848aaa867f427e0c235a73bee8b32745fd781ebb50bef4719c6540e65e6a0",
+        "ce9054e84e57a8151aee56bacd227e6d6bae6fb5e100fec317db5bd00bb656f2",
+        "d088789ad5bf5a1ea87fcb9a280d27d3a0879d9eecb2c44301b1efe6c866a89d",
+        "d1c7aefa0bd48f7e3a7f2e344c77a72fa9c503064812f4dd03f82f061b1b6985",
+        "d3ca9f2727f41af8cc7f23763688d0e7db8ce7dc5c3c5ecb1a958c5ba9978648",
+        "d3ef82043180d71df135396ba1a924bed31539a61367b2e37f95213c30d41bdc",
+        "d5944ad24c19dd7ec8eabc1e1668dc718be4a6ee95a0f6d77f2bac20a3ed1ac5",
+        "d5d3635322ea410cbc45b7fad581168adfb623d9a55c084c96c9d3352b6f977b",
+        "d68b1070bec37364590c929c3941d7459d8f7109b3b71ce9fb32a9ed508737b7",
+        "d717959c993188a8cff0981db821375922f5b9975fccca29346e4a98273fe4cf",
+        "d71d4cc8e034cf246a651a1241b7cf8bc96ab712aafcf9aca020f41ef703301c",
+        "d797463aa3b9079a5eabbb1bb6a8a24d00e654601154fda2d98230ab81936de0",
+        "d7fe96db115c88e29d7b716d1b5328839cf5863d6e5b865a82cd42a526c9912b",
+        "d837d0bcc712271f25d93ca9fabbb3efc606c772f7aa1f24cd19bee1b97b9a04",
+        "da8d113eaa95b56046033a725c0446a780282dbcae25c179f1ece08f4d8a7666",
+        "dfcd790fd2d7ae01a4dd58658b982ad26550dfaf44c65d74eb0a206c2ccf650f",
+        "e12fbf9db413980a51dd9829cc9368be5c19a8677ccff15366924dd2fdccee05",
+        "e2d7db2a8fdee7b65bbfb8bfffca73e77259f57ff40ce4dce61c58e1296918c5",
+        "e374f0f5091aa10d989b3fa454d8f46522db404d204e4520958fe67583dd2dda",
+        "e766a4d24777a42b91d108410327e1e56d21bdbb6b5890a693c6fd35c3aaaa62",
+        "e7b195d8d2b4e3c76988041f361c2a9e0d62686e42b4bb22d22f51744e1f8428",
+        "e8602cd8cc4e9c60192866b165b3ed24593d44bab3544b5fa50f0144639dc1cc",
+        "eac5e989d2d2f81b0d95e42595fbb5c23a7aa704e4e298b77a1050463e272344",
+        "eb73fe4feda053c7bfc05ced2f87c19b0a43277f49e070cd62ad60b5fb0e26f1",
+        "ee447c3ff0b3fe31b9ac271d297d5bd76cc50271adafee46db41a989dd5572f1",
+        "ef412ace3cd637ef2dc5377c5d3a44b299230e5e6aaef2e8916ca93eebcd8804",
+        "efadec1934dc6a684b68da0ec206b513c565488851f77b1e22bf4d58d805eaac",
+        "f06518e748b61a2482560c0467a2b5d3a57544c43525b5be30c39848cb6c0bc7",
+        "f75d1e029e2d18b12bf7dc25c5d8c448efd594bc62ca967c89a8eceec4889a46",
+        "f9882a637ed3bfdf4eede60478ba5276d58a48770196fcdaa6877a5c8977e33e",
+        "fb743f19e7aba9641cdd2cde4e137036a8cde4f10c9408a2057db17684bf8075",
+        "fe50b77f169175e4b20069e7f2ab57642eaa720c1d4438efb9676e8fc3bc2de0",
+        "ffebc102b8e417ee048b5c4020380a3b9900f3f2ddfc23c798fd9fdedb2b8c7f"
+      ],
+      "operationIds": [
+        "op-04cdec86f53af1d734b11cf6",
+        "op-0bcf8b3dcc11a7ec98dfc847",
+        "op-1138170d070c481da071a035",
+        "op-123ec5f54c58b1e22b882478",
+        "op-200ef6b7b222833c5349a00e",
+        "op-58d6c442c3d43d695789c2e9",
+        "op-5c39811bd744184b76d15045",
+        "op-65c05b2169008ce3dafa19ca",
+        "op-6bd257e136fa93bfaaa4fbab",
+        "op-7766c1d675f1667574494f88",
+        "op-7e9dce7dd4b0095e4353fb26",
+        "op-7ff30125417f1f5cc62a7b19",
+        "op-82726d696ad5406774f37894",
+        "op-904a8401876d6a97bed34452",
+        "op-972f24ed9abcfed355dfacd2",
+        "op-9a9b6dbbf3850f7e93599cda",
+        "op-a1b3ef969ced10ffd9fd75ed",
+        "op-a37836e2dcbf6cb5a127892b",
+        "op-a521c94a6286c6a1e550cda7",
+        "op-b3521fb58c6f086970c17308",
+        "op-d9b82fa35b7d17547e5e1cd9",
+        "op-ed8e32fa66f689f4e60482af",
+        "op-f29cd7c8dc6140719056de83",
+        "op-f785e8d258856dc27aa65c51",
+        "op-f9a5e81b9f93d5f04b5da199"
+      ]
+    },
+    "workPackages": [
+      {
+        "deliverable": "Ordinary Python randstate ownership plus a portable GMP-compatible 31-bit stream and exact seed coercion.",
+        "dependsOn": [],
+        "effortPersonDays": {
+          "high": 14,
+          "low": 8
+        },
+        "id": "wp1-canonical-state",
+        "operationIds": [
+          "op-04cdec86f53af1d734b11cf6",
+          "op-0bcf8b3dcc11a7ec98dfc847",
+          "op-1138170d070c481da071a035",
+          "op-123ec5f54c58b1e22b882478",
+          "op-58d6c442c3d43d695789c2e9",
+          "op-5c39811bd744184b76d15045",
+          "op-7ff30125417f1f5cc62a7b19",
+          "op-82726d696ad5406774f37894",
+          "op-a1b3ef969ced10ffd9fd75ed",
+          "op-b3521fb58c6f086970c17308",
+          "op-ed8e32fa66f689f4e60482af",
+          "op-f9a5e81b9f93d5f04b5da199"
+        ]
+      },
+      {
+        "deliverable": "Lazy cached Python Random instances seeded from the current canonical state without changing CPython-compatible random module behavior.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 5,
+          "low": 3
+        },
+        "id": "wp2-python-random",
+        "operationIds": [
+          "op-f29cd7c8dc6140719056de83"
+        ]
+      },
+      {
+        "deliverable": "Nested and exception-safe current-state routing plus migration of every shared random consumer.",
+        "dependsOn": [
+          "wp1-canonical-state",
+          "wp2-python-random"
+        ],
+        "effortPersonDays": {
+          "high": 7,
+          "low": 4
+        },
+        "id": "wp3-context-and-global-routing",
+        "operationIds": [
+          "op-65c05b2169008ce3dafa19ca",
+          "op-7766c1d675f1667574494f88",
+          "op-9a9b6dbbf3850f7e93599cda",
+          "op-a521c94a6286c6a1e550cda7"
+        ]
+      },
+      {
+        "deliverable": "Declared NTL seed bridge with the documented partial-isolation contract and forced capability-off tests.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 6,
+          "low": 3
+        },
+        "id": "wp4-ntl-capability",
+        "operationIds": [
+          "op-a37836e2dcbf6cb5a127892b"
+        ]
+      },
+      {
+        "deliverable": "Declared PARI state bridge and weakly owned per-GP-process save/restore integration.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 8,
+          "low": 4
+        },
+        "id": "wp5-pari-and-gp-capabilities",
+        "operationIds": [
+          "op-7e9dce7dd4b0095e4353fb26",
+          "op-f785e8d258856dc27aa65c51"
+        ]
+      },
+      {
+        "deliverable": "GAP and libGAP Mersenne/classical state save/restore with independent capability-off behavior.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 8,
+          "low": 4
+        },
+        "id": "wp6-gap-capabilities",
+        "operationIds": [
+          "op-904a8401876d6a97bed34452",
+          "op-972f24ed9abcfed355dfacd2"
+        ]
+      },
+      {
+        "deliverable": "Explicit nonportable libc capability, portable MT benchmark, and four-platform performance receipts.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 5,
+          "low": 3
+        },
+        "id": "wp7-libc-and-benchmarks",
+        "operationIds": [
+          "op-200ef6b7b222833c5349a00e",
+          "op-6bd257e136fa93bfaaa4fbab",
+          "op-d9b82fa35b7d17547e5e1cd9"
+        ]
+      },
+      {
+        "deliverable": "Differential seeded streams, provider boundaries, SEA packaging, resource accounting, and Linux x64/arm64, macOS arm64, and native Windows x64 receipts.",
+        "dependsOn": [
+          "wp3-context-and-global-routing",
+          "wp4-ntl-capability",
+          "wp5-pari-and-gp-capabilities",
+          "wp6-gap-capabilities",
+          "wp7-libc-and-benchmarks"
+        ],
+        "effortPersonDays": {
+          "high": 12,
+          "low": 7
+        },
+        "id": "wp8-integration-and-platform-acceptance",
+        "operationIds": []
+      }
+    ]
+  },
+  "title": "assessment-v1"
+}

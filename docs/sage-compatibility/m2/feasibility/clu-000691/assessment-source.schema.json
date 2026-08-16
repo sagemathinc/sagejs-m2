@@ -1,0 +1,217 @@
+{
+  "$id": "https://sagejs.org/schemas/clu-000691-assessment-source-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "const": {
+    "acceptance": [
+      "All 25 operations and all 150 authoritative occurrences remain covered by generated gates.",
+      "Five fresh Sage 10.9 processes agree on every deterministic core and provider result.",
+      "The portable 31-bit stream and Python Random child seeding match Sage 10.9 exactly for zero, positive, negative, and wide seeds.",
+      "Nested contexts restore the outer state on normal and exceptional exits; NTL retains only Sage's documented partial-isolation behavior.",
+      "Every provider has a real differential test and a forced capability-off test that fails closed without mutating another provider's state.",
+      "The existing Sage.js binary64 random surface is migrated coherently or retained behind an explicitly distinct API; no silent stream split is allowed.",
+      "Linux x64, Linux arm64, macOS arm64, and native Windows x64 produce resource and performance receipts; libc values are never compared across platforms."
+    ],
+    "artifactKind": "sagejs-m2-randstate-assessment-source",
+    "clusterId": "clu-000691",
+    "decision": "bounded-feasibility",
+    "decisionReasons": [
+      "The exact selected surface is 25 operations and 150 runnable occurrences, not only the public set_random_seed and random names.",
+      "Sage 10.9 random() is a portable GMP-backed 31-bit integer stream, while the existing Sage.js public random() is a binary64 LCG stream used throughout matrix and other mathematical code.",
+      "The selected surface synchronizes and restores state across GMP, Python Random, NTL, PARI, GP, GAP, libGAP, and libc, including nested context and exception restoration.",
+      "A correct change requires shared baselib/runtime APIs and provider integrations outside this lane's evidence-only claim; a partial compatibility wrapper would silently split global random state.",
+      "Sage explicitly documents libc random output as nonportable, so cross-platform acceptance must test capability and state behavior without asserting a common numeric stream."
+    ],
+    "forbiddenShortcuts": [
+      "Do not map Sage randstate to Math.random or the existing binary64 LCG.",
+      "Do not expose set_random_seed while leaving GMP, Python, NTL, PARI, GP, GAP, or libGAP on unrelated state.",
+      "Do not implement only the five representative operations from pilot-selection.json.",
+      "Do not claim cross-platform libc numeric reproducibility.",
+      "Do not make whole Sage, a subprocess CAS, WSL, MSYS2, or MinGW the supported fallback."
+    ],
+    "providerContracts": [
+      {
+        "id": "gmp",
+        "policy": "required-core",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "python-random",
+        "policy": "required-core",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "ntl",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "documented-partial-isolation"
+      },
+      {
+        "id": "pari",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "gp",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "per-process-exact"
+      },
+      {
+        "id": "gap",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "libgap",
+        "policy": "tested-capability",
+        "portableStream": true,
+        "stateRestoration": "exact"
+      },
+      {
+        "id": "libc",
+        "policy": "tested-capability",
+        "portableStream": false,
+        "stateRestoration": "seed-owner-only"
+      }
+    ],
+    "schemaVersion": 1,
+    "workPackages": [
+      {
+        "deliverable": "Ordinary Python randstate ownership plus a portable GMP-compatible 31-bit stream and exact seed coercion.",
+        "dependsOn": [],
+        "effortPersonDays": {
+          "high": 14,
+          "low": 8
+        },
+        "id": "wp1-canonical-state",
+        "operationIds": [
+          "op-04cdec86f53af1d734b11cf6",
+          "op-0bcf8b3dcc11a7ec98dfc847",
+          "op-1138170d070c481da071a035",
+          "op-123ec5f54c58b1e22b882478",
+          "op-58d6c442c3d43d695789c2e9",
+          "op-5c39811bd744184b76d15045",
+          "op-7ff30125417f1f5cc62a7b19",
+          "op-82726d696ad5406774f37894",
+          "op-a1b3ef969ced10ffd9fd75ed",
+          "op-b3521fb58c6f086970c17308",
+          "op-ed8e32fa66f689f4e60482af",
+          "op-f9a5e81b9f93d5f04b5da199"
+        ]
+      },
+      {
+        "deliverable": "Lazy cached Python Random instances seeded from the current canonical state without changing CPython-compatible random module behavior.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 5,
+          "low": 3
+        },
+        "id": "wp2-python-random",
+        "operationIds": [
+          "op-f29cd7c8dc6140719056de83"
+        ]
+      },
+      {
+        "deliverable": "Nested and exception-safe current-state routing plus migration of every shared random consumer.",
+        "dependsOn": [
+          "wp1-canonical-state",
+          "wp2-python-random"
+        ],
+        "effortPersonDays": {
+          "high": 7,
+          "low": 4
+        },
+        "id": "wp3-context-and-global-routing",
+        "operationIds": [
+          "op-65c05b2169008ce3dafa19ca",
+          "op-7766c1d675f1667574494f88",
+          "op-9a9b6dbbf3850f7e93599cda",
+          "op-a521c94a6286c6a1e550cda7"
+        ]
+      },
+      {
+        "deliverable": "Declared NTL seed bridge with the documented partial-isolation contract and forced capability-off tests.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 6,
+          "low": 3
+        },
+        "id": "wp4-ntl-capability",
+        "operationIds": [
+          "op-a37836e2dcbf6cb5a127892b"
+        ]
+      },
+      {
+        "deliverable": "Declared PARI state bridge and weakly owned per-GP-process save/restore integration.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 8,
+          "low": 4
+        },
+        "id": "wp5-pari-and-gp-capabilities",
+        "operationIds": [
+          "op-7e9dce7dd4b0095e4353fb26",
+          "op-f785e8d258856dc27aa65c51"
+        ]
+      },
+      {
+        "deliverable": "GAP and libGAP Mersenne/classical state save/restore with independent capability-off behavior.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 8,
+          "low": 4
+        },
+        "id": "wp6-gap-capabilities",
+        "operationIds": [
+          "op-904a8401876d6a97bed34452",
+          "op-972f24ed9abcfed355dfacd2"
+        ]
+      },
+      {
+        "deliverable": "Explicit nonportable libc capability, portable MT benchmark, and four-platform performance receipts.",
+        "dependsOn": [
+          "wp1-canonical-state"
+        ],
+        "effortPersonDays": {
+          "high": 5,
+          "low": 3
+        },
+        "id": "wp7-libc-and-benchmarks",
+        "operationIds": [
+          "op-200ef6b7b222833c5349a00e",
+          "op-6bd257e136fa93bfaaa4fbab",
+          "op-d9b82fa35b7d17547e5e1cd9"
+        ]
+      },
+      {
+        "deliverable": "Differential seeded streams, provider boundaries, SEA packaging, resource accounting, and Linux x64/arm64, macOS arm64, and native Windows x64 receipts.",
+        "dependsOn": [
+          "wp3-context-and-global-routing",
+          "wp4-ntl-capability",
+          "wp5-pari-and-gp-capabilities",
+          "wp6-gap-capabilities",
+          "wp7-libc-and-benchmarks"
+        ],
+        "effortPersonDays": {
+          "high": 12,
+          "low": 7
+        },
+        "id": "wp8-integration-and-platform-acceptance",
+        "operationIds": []
+      }
+    ]
+  },
+  "title": "assessment-source-v1"
+}
