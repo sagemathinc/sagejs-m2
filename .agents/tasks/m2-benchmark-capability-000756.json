@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-benchmark-capability-000756",
+  "title": "M2 benchmark capability feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Close frozen M2 cluster clu-000756 with exact operation, occurrence, provider, Sage runtime, Sage.js prerequisite, package-DAG, platform, and resource evidence",
+  "base_commit": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000756/"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "docs/sage-compatibility/cluster-m1.review.json",
+    "Pinned Sage 10.9 oracle at /home/user/opt/sage-10.9"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 semantic and provider-boundary probes",
+      "Frozen M1 operation and M2 clue authorities"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "artifactKind": "sagejs-m2-pinned-sage-import-oracle",
+  "clusterId": "clu-000756",
+  "computeVmResources": {
+    "externalExecutables": {
+      "M2": null,
+      "Singular": null,
+      "gap": null,
+      "gp": "/usr/bin/gp",
+      "magma": null,
+      "maple": null,
+      "math": null,
+      "maxima": null,
+      "wolframscript": null
+    },
+    "providerLibraries": {
+      "gap": [
+        {
+          "bytes": 18709737,
+          "name": "libgap-9d8050b1.so.10",
+          "sha256": "98b800148b325c9394c92ad0310190d915e7cc2ca486f30bcf6d101daa8b1201"
+        }
+      ],
+      "pari": [
+        {
+          "bytes": 78652769,
+          "name": "libpari-gmp-tls-971b2aa1.so.2.17.1",
+          "sha256": "b0bcd3218ca8513699a35cb3b04ac92facb523e7637a2cb3250cc41f866f9597"
+        }
+      ],
+      "singular": [
+        {
+          "bytes": 4939721,
+          "name": "libSingular-4-38101ed4.4.1.so",
+          "sha256": "186ef4c613c858201f430975589c9c7d52f2245d80d5bc4715ba6f7c068fccb1"
+        }
+      ]
+    }
+  },
+  "gates": {
+    "exactRuntimeSourceVersion": true,
+    "fiveFreshProcesses": true,
+    "priorImportWorkflowPassed": true,
+    "stableMaximaImportFailure": true,
+    "stableSemantics": true
+  },
+  "priorFrozenImportWorkflow": {
+    "nativeCallsByProvider": {},
+    "processExecEvents": 6,
+    "qualification": "The frozen pilot measured import success in its then-provisioned Sage environment. The five fresh runs bind the current compute-vm package state and fail during Maxima library initialization; neither observation is promoted to all-method provider coverage.",
+    "statementComparisons": {
+      "exact-hash-match": 1
+    },
+    "workflowId": "workflow-5bb31501ce311f171fa7e09f",
+    "workflowStatus": "passed",
+    "workflowWallNanoseconds": 2867891597
+  },
+  "runs": [
+    {
+      "elapsedNanoseconds": 1506906951,
+      "index": 1,
+      "maxChildRssKilobytes": 222128,
+      "result": {
+        "outcome": {
+          "exceptionClass": "builtins.ImportError",
+          "message": "Maxima library mode is unavailable in this Sage installation: ECL says: Module error: Don't know how to REQUIRE MAXIMA.",
+          "status": "raised"
+        },
+        "sageVersion": "10.9.post1"
+      },
+      "semanticSha256": "558e5c3e09424f465ad016f9e2f15a92a2fc64787cc090580d5057837b9b4d83",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 1490252591,
+      "index": 2,
+      "maxChildRssKilobytes": 222848,
+      "result": {
+        "outcome": {
+          "exceptionClass": "builtins.ImportError",
+          "message": "Maxima library mode is unavailable in this Sage installation: ECL says: Module error: Don't know how to REQUIRE MAXIMA.",
+          "status": "raised"
+        },
+        "sageVersion": "10.9.post1"
+      },
+      "semanticSha256": "558e5c3e09424f465ad016f9e2f15a92a2fc64787cc090580d5057837b9b4d83",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 1379706489,
+      "index": 3,
+      "maxChildRssKilobytes": 222848,
+      "result": {
+        "outcome": {
+          "exceptionClass": "builtins.ImportError",
+          "message": "Maxima library mode is unavailable in this Sage installation: ECL says: Module error: Don't know how to REQUIRE MAXIMA.",
+          "status": "raised"
+        },
+        "sageVersion": "10.9.post1"
+      },
+      "semanticSha256": "558e5c3e09424f465ad016f9e2f15a92a2fc64787cc090580d5057837b9b4d83",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 1296362085,
+      "index": 4,
+      "maxChildRssKilobytes": 222848,
+      "result": {
+        "outcome": {
+          "exceptionClass": "builtins.ImportError",
+          "message": "Maxima library mode is unavailable in this Sage installation: ECL says: Module error: Don't know how to REQUIRE MAXIMA.",
+          "status": "raised"
+        },
+        "sageVersion": "10.9.post1"
+      },
+      "semanticSha256": "558e5c3e09424f465ad016f9e2f15a92a2fc64787cc090580d5057837b9b4d83",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 1503182971,
+      "index": 5,
+      "maxChildRssKilobytes": 222848,
+      "result": {
+        "outcome": {
+          "exceptionClass": "builtins.ImportError",
+          "message": "Maxima library mode is unavailable in this Sage installation: ECL says: Module error: Don't know how to REQUIRE MAXIMA.",
+          "status": "raised"
+        },
+        "sageVersion": "10.9.post1"
+      },
+      "semanticSha256": "558e5c3e09424f465ad016f9e2f15a92a2fc64787cc090580d5057837b9b4d83",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runtime": {
+    "prefix": "/opt/cocalc-webdev-python",
+    "python": "/opt/cocalc-webdev-python/bin/python",
+    "pythonVersion": "Python 3.14.4"
+  },
+  "schemaVersion": 1
+}

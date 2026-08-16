@@ -1,0 +1,1641 @@
+{
+  "artifactKind": "sagejs-m2-benchmark-prerequisite-baseline",
+  "clusterId": "clu-000756",
+  "execution": {
+    "host": {
+      "logicalCpus": 16,
+      "machine": "x86_64",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "processIsolation": "fresh Sage.js process per repetition",
+    "repetitions": 5,
+    "sagejsCommit": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931"
+  },
+  "probe": {
+    "bytes": 2762,
+    "path": "probe_sagejs.py",
+    "sha256": "7f151e06dba2a249912ad4955beeb1179d1a477addee550796db5547c85eec32"
+  },
+  "qualification": "Top-level Sage.js modules named magma.py and maple.py implement source-language conveniences; they are not the Sage external-CAS interfaces selected by this cluster and are not counted as provider prerequisites.",
+  "runs": [
+    {
+      "elapsedNanoseconds": 5696481755,
+      "maxChildRssKilobytes": 383276,
+      "repetition": 0,
+      "result": {
+        "artifactKind": "sagejs-m2-benchmark-prerequisite-probe",
+        "clusterId": "clu-000756",
+        "moduleImport": {
+          "message": "No module named 'sage.tests'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        "prerequisites": {
+          "alarm": {
+            "message": "No module named 'cysignals'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "cpuTime": {
+            "message": "cputime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          },
+          "ellipticCurve": {
+            "status": "present",
+            "type": "<class 'EllipticCurveParent'>",
+            "value": "Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over Rational Field"
+          },
+          "finiteField": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.finite_field_prime_modn.FiniteField_prime_modn_with_category'>",
+            "value": "Finite Field of size 5"
+          },
+          "largeIntegerSquare": {
+            "status": "present",
+            "type": "<class 'int'>",
+            "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "multivariatePolynomialRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x0, x1 over Rational Field"
+          },
+          "univariatePolynomialFactor": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "(x + 1)^2"
+          },
+          "univariatePolynomialSquare": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "9*x^4 + 12*x^3 + 10*x^2 + 4*x + 1"
+          },
+          "wallTime": {
+            "message": "walltime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          }
+        },
+        "providerModules": [
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.gp",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.macaulay2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.magma",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maple",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.mathematica",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maxima_lib",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.singular",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.gap.libgap",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.pari",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedSurface": [
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-00c45aec007d25606a41a616",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-045f1c9f3c36659b9c456aa4",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0c96bdd380cf0059753ef0e2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0d3835794c53dfaa2b9d1165",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.python",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0db2d90195a721184181e2eb",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-1211122ddfedc2164fae9008",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-226ddd1893a0402d8b3a13ee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-228f0df505b34375e627b9dd",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-292174ab6656d03482d055f5",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-300563bad21e3b23c1241bb6",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-3e78d2f1196249335ff00f98",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-636174e3f446a8cad9afe0e7",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-877a7b4d811ded0109db7d6a",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8916f1ae90862742578f6d2b",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8c8c8e504534bd589c43e76d",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-91a5ae68df9dc3ef6b0beba3",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-a2fd3b8a4b0ab322f2008558",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.libgap",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-aabc4ea3b75abd745ad17038",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-adce2033419e85eb29317dbc",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b016ee74cc499a9664e0c25c",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b32e5e318b0741e0e3058caf",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.macaulay2",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b847e76ba2c9e8b6de4c3438",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-bdd2e0b24f75f311bcb52543",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-d8d4b98185759b51e14fca30",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df21f53b5d5befffb101348e",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df489a4c13a4973ae70737d0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-e3c74a0de965afa4e6e84ee0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-fc97b80a226375ae77b45aee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ]
+      },
+      "resultSha256": "f4ecf158a589086f4aab0a46405ca6baaf90e378bde836ff5f95b7c0d7cb39a3",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 911004834,
+      "maxChildRssKilobytes": 383276,
+      "repetition": 1,
+      "result": {
+        "artifactKind": "sagejs-m2-benchmark-prerequisite-probe",
+        "clusterId": "clu-000756",
+        "moduleImport": {
+          "message": "No module named 'sage.tests'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        "prerequisites": {
+          "alarm": {
+            "message": "No module named 'cysignals'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "cpuTime": {
+            "message": "cputime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          },
+          "ellipticCurve": {
+            "status": "present",
+            "type": "<class 'EllipticCurveParent'>",
+            "value": "Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over Rational Field"
+          },
+          "finiteField": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.finite_field_prime_modn.FiniteField_prime_modn_with_category'>",
+            "value": "Finite Field of size 5"
+          },
+          "largeIntegerSquare": {
+            "status": "present",
+            "type": "<class 'int'>",
+            "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "multivariatePolynomialRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x0, x1 over Rational Field"
+          },
+          "univariatePolynomialFactor": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "(x + 1)^2"
+          },
+          "univariatePolynomialSquare": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "9*x^4 + 12*x^3 + 10*x^2 + 4*x + 1"
+          },
+          "wallTime": {
+            "message": "walltime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          }
+        },
+        "providerModules": [
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.gp",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.macaulay2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.magma",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maple",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.mathematica",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maxima_lib",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.singular",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.gap.libgap",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.pari",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedSurface": [
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-00c45aec007d25606a41a616",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-045f1c9f3c36659b9c456aa4",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0c96bdd380cf0059753ef0e2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0d3835794c53dfaa2b9d1165",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.python",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0db2d90195a721184181e2eb",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-1211122ddfedc2164fae9008",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-226ddd1893a0402d8b3a13ee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-228f0df505b34375e627b9dd",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-292174ab6656d03482d055f5",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-300563bad21e3b23c1241bb6",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-3e78d2f1196249335ff00f98",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-636174e3f446a8cad9afe0e7",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-877a7b4d811ded0109db7d6a",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8916f1ae90862742578f6d2b",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8c8c8e504534bd589c43e76d",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-91a5ae68df9dc3ef6b0beba3",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-a2fd3b8a4b0ab322f2008558",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.libgap",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-aabc4ea3b75abd745ad17038",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-adce2033419e85eb29317dbc",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b016ee74cc499a9664e0c25c",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b32e5e318b0741e0e3058caf",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.macaulay2",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b847e76ba2c9e8b6de4c3438",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-bdd2e0b24f75f311bcb52543",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-d8d4b98185759b51e14fca30",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df21f53b5d5befffb101348e",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df489a4c13a4973ae70737d0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-e3c74a0de965afa4e6e84ee0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-fc97b80a226375ae77b45aee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ]
+      },
+      "resultSha256": "f4ecf158a589086f4aab0a46405ca6baaf90e378bde836ff5f95b7c0d7cb39a3",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 931553272,
+      "maxChildRssKilobytes": 383276,
+      "repetition": 2,
+      "result": {
+        "artifactKind": "sagejs-m2-benchmark-prerequisite-probe",
+        "clusterId": "clu-000756",
+        "moduleImport": {
+          "message": "No module named 'sage.tests'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        "prerequisites": {
+          "alarm": {
+            "message": "No module named 'cysignals'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "cpuTime": {
+            "message": "cputime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          },
+          "ellipticCurve": {
+            "status": "present",
+            "type": "<class 'EllipticCurveParent'>",
+            "value": "Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over Rational Field"
+          },
+          "finiteField": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.finite_field_prime_modn.FiniteField_prime_modn_with_category'>",
+            "value": "Finite Field of size 5"
+          },
+          "largeIntegerSquare": {
+            "status": "present",
+            "type": "<class 'int'>",
+            "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "multivariatePolynomialRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x0, x1 over Rational Field"
+          },
+          "univariatePolynomialFactor": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "(x + 1)^2"
+          },
+          "univariatePolynomialSquare": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "9*x^4 + 12*x^3 + 10*x^2 + 4*x + 1"
+          },
+          "wallTime": {
+            "message": "walltime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          }
+        },
+        "providerModules": [
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.gp",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.macaulay2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.magma",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maple",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.mathematica",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maxima_lib",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.singular",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.gap.libgap",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.pari",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedSurface": [
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-00c45aec007d25606a41a616",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-045f1c9f3c36659b9c456aa4",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0c96bdd380cf0059753ef0e2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0d3835794c53dfaa2b9d1165",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.python",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0db2d90195a721184181e2eb",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-1211122ddfedc2164fae9008",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-226ddd1893a0402d8b3a13ee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-228f0df505b34375e627b9dd",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-292174ab6656d03482d055f5",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-300563bad21e3b23c1241bb6",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-3e78d2f1196249335ff00f98",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-636174e3f446a8cad9afe0e7",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-877a7b4d811ded0109db7d6a",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8916f1ae90862742578f6d2b",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8c8c8e504534bd589c43e76d",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-91a5ae68df9dc3ef6b0beba3",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-a2fd3b8a4b0ab322f2008558",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.libgap",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-aabc4ea3b75abd745ad17038",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-adce2033419e85eb29317dbc",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b016ee74cc499a9664e0c25c",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b32e5e318b0741e0e3058caf",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.macaulay2",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b847e76ba2c9e8b6de4c3438",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-bdd2e0b24f75f311bcb52543",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-d8d4b98185759b51e14fca30",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df21f53b5d5befffb101348e",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df489a4c13a4973ae70737d0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-e3c74a0de965afa4e6e84ee0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-fc97b80a226375ae77b45aee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ]
+      },
+      "resultSha256": "f4ecf158a589086f4aab0a46405ca6baaf90e378bde836ff5f95b7c0d7cb39a3",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 924610283,
+      "maxChildRssKilobytes": 383276,
+      "repetition": 3,
+      "result": {
+        "artifactKind": "sagejs-m2-benchmark-prerequisite-probe",
+        "clusterId": "clu-000756",
+        "moduleImport": {
+          "message": "No module named 'sage.tests'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        "prerequisites": {
+          "alarm": {
+            "message": "No module named 'cysignals'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "cpuTime": {
+            "message": "cputime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          },
+          "ellipticCurve": {
+            "status": "present",
+            "type": "<class 'EllipticCurveParent'>",
+            "value": "Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over Rational Field"
+          },
+          "finiteField": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.finite_field_prime_modn.FiniteField_prime_modn_with_category'>",
+            "value": "Finite Field of size 5"
+          },
+          "largeIntegerSquare": {
+            "status": "present",
+            "type": "<class 'int'>",
+            "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "multivariatePolynomialRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x0, x1 over Rational Field"
+          },
+          "univariatePolynomialFactor": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "(x + 1)^2"
+          },
+          "univariatePolynomialSquare": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "9*x^4 + 12*x^3 + 10*x^2 + 4*x + 1"
+          },
+          "wallTime": {
+            "message": "walltime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          }
+        },
+        "providerModules": [
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.gp",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.macaulay2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.magma",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maple",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.mathematica",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maxima_lib",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.singular",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.gap.libgap",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.pari",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedSurface": [
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-00c45aec007d25606a41a616",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-045f1c9f3c36659b9c456aa4",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0c96bdd380cf0059753ef0e2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0d3835794c53dfaa2b9d1165",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.python",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0db2d90195a721184181e2eb",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-1211122ddfedc2164fae9008",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-226ddd1893a0402d8b3a13ee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-228f0df505b34375e627b9dd",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-292174ab6656d03482d055f5",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-300563bad21e3b23c1241bb6",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-3e78d2f1196249335ff00f98",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-636174e3f446a8cad9afe0e7",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-877a7b4d811ded0109db7d6a",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8916f1ae90862742578f6d2b",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8c8c8e504534bd589c43e76d",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-91a5ae68df9dc3ef6b0beba3",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-a2fd3b8a4b0ab322f2008558",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.libgap",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-aabc4ea3b75abd745ad17038",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-adce2033419e85eb29317dbc",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b016ee74cc499a9664e0c25c",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b32e5e318b0741e0e3058caf",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.macaulay2",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b847e76ba2c9e8b6de4c3438",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-bdd2e0b24f75f311bcb52543",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-d8d4b98185759b51e14fca30",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df21f53b5d5befffb101348e",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df489a4c13a4973ae70737d0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-e3c74a0de965afa4e6e84ee0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-fc97b80a226375ae77b45aee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ]
+      },
+      "resultSha256": "f4ecf158a589086f4aab0a46405ca6baaf90e378bde836ff5f95b7c0d7cb39a3",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 894428105,
+      "maxChildRssKilobytes": 383276,
+      "repetition": 4,
+      "result": {
+        "artifactKind": "sagejs-m2-benchmark-prerequisite-probe",
+        "clusterId": "clu-000756",
+        "moduleImport": {
+          "message": "No module named 'sage.tests'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        "prerequisites": {
+          "alarm": {
+            "message": "No module named 'cysignals'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "cpuTime": {
+            "message": "cputime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          },
+          "ellipticCurve": {
+            "status": "present",
+            "type": "<class 'EllipticCurveParent'>",
+            "value": "Elliptic Curve defined by y^2 + x*y + 3*y = x^3 + 2*x^2 + 4*x + 5 over Rational Field"
+          },
+          "finiteField": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.finite_field_prime_modn.FiniteField_prime_modn_with_category'>",
+            "value": "Finite Field of size 5"
+          },
+          "largeIntegerSquare": {
+            "status": "present",
+            "type": "<class 'int'>",
+            "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "multivariatePolynomialRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x0, x1 over Rational Field"
+          },
+          "univariatePolynomialFactor": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "(x + 1)^2"
+          },
+          "univariatePolynomialSquare": {
+            "status": "present",
+            "type": "<class 'str'>",
+            "value": "9*x^4 + 12*x^3 + 10*x^2 + 4*x + 1"
+          },
+          "wallTime": {
+            "message": "walltime is not defined",
+            "status": "missing",
+            "type": "<function ReferenceError>"
+          }
+        },
+        "providerModules": [
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.gp",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.macaulay2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.magma",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maple",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.mathematica",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.maxima_lib",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.interfaces'",
+            "module": "sage.interfaces.singular",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.gap.libgap",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "message": "No module named 'sage.libs'",
+            "module": "sage.libs.pari",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedSurface": [
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-00c45aec007d25606a41a616",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-045f1c9f3c36659b9c456aa4",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0c96bdd380cf0059753ef0e2",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0d3835794c53dfaa2b9d1165",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.python",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-0db2d90195a721184181e2eb",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-1211122ddfedc2164fae9008",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-226ddd1893a0402d8b3a13ee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-228f0df505b34375e627b9dd",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.gp",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-292174ab6656d03482d055f5",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-300563bad21e3b23c1241bb6",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolyFactor.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-3e78d2f1196249335ff00f98",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-636174e3f446a8cad9afe0e7",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-877a7b4d811ded0109db7d6a",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SEA.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8916f1ae90862742578f6d2b",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-8c8c8e504534bd589c43e76d",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-91a5ae68df9dc3ef6b0beba3",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-a2fd3b8a4b0ab322f2008558",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.libgap",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-aabc4ea3b75abd745ad17038",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-adce2033419e85eb29317dbc",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b016ee74cc499a9664e0c25c",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.SquareInts.mathematica",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b32e5e318b0741e0e3058caf",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.macaulay2",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-b847e76ba2c9e8b6de4c3438",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.maple",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-bdd2e0b24f75f311bcb52543",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-d8d4b98185759b51e14fca30",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.magma",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df21f53b5d5befffb101348e",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.PolySquare.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-df489a4c13a4973ae70737d0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialMult2.maxima",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-e3c74a0de965afa4e6e84ee0",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          {
+            "doctestName": "sage.tests.benchmark.MPolynomialPower.sage",
+            "message": "No module named 'sage.tests'",
+            "operationId": "op-fc97b80a226375ae77b45aee",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        ]
+      },
+      "resultSha256": "f4ecf158a589086f4aab0a46405ca6baaf90e378bde836ff5f95b7c0d7cb39a3",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "bytes": 198368,
+    "path": "scope.json",
+    "sha256": "8b137ed828c0b793094600afa2570910803ea1d0bd7a28eaea10d6bca82c3c4c"
+  },
+  "sourceReceipts": [
+    {
+      "bytes": 216784,
+      "path": "src/baselib/polynomial.py",
+      "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+    },
+    {
+      "bytes": 41260,
+      "path": "src/baselib/finite_fields.py",
+      "sha256": "1866bdfc0a636f2c23cda296fb68bb6cd8c0691c01eaeab3079bc290d3985a11"
+    },
+    {
+      "bytes": 50624,
+      "path": "src/baselib/elliptic_curves.py",
+      "sha256": "22eb8e39fe50b05a629d950334a25fff556e1727dd50ddc793b5476dae2567db"
+    }
+  ]
+}
