@@ -1,0 +1,261 @@
+{
+  "architectureDecision": {
+    "policy": "Implement the combinatorial and parent core in ordinary CPython-parseable Python. Singular may not be a hidden runtime fallback. Fundamental-group and plotting packages require explicit portable capability boundaries and correct capability-off behavior.",
+    "result": "ordinary-python-core-with-explicit-provider-and-renderer-boundaries"
+  },
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-001714",
+  "compatibilityGap": {
+    "reason": "The exact selected surface contains 27 symbols spanning hyperplane-arrangement parents, six named families, ordered arrangements and fundamental groups, freeness, and plotting. Sage.js has no corresponding module implementation, while the frozen pilot exercises only five basic parent symbols.",
+    "status": "preserved-not-implemented"
+  },
+  "dispositionCandidate": "bounded-feasibility",
+  "effort": {
+    "derivedTotalImplementerDays": {
+      "high": 71,
+      "low": 39
+    },
+    "qualifier": "Finite implementer-day package bounds, not elapsed-time promises."
+  },
+  "evidenceReceipts": {
+    "assessmentSource": {
+      "bytes": 2624,
+      "path": "assessment-source.json",
+      "sha256": "5fffe975c39db4541fcc8c2091a6e4c14ed00945912c1ba82e9640e2008142a8"
+    },
+    "scope": {
+      "bytes": 104739,
+      "path": "scope.json",
+      "sha256": "6d5740d3cff5c601362de950dafc34b0b437c22ce74b3ee49293efaae6ca785c"
+    },
+    "scopeGenerator": {
+      "bytes": 9435,
+      "path": "generate_scope.py",
+      "sha256": "d545639244131512dd831edb2002bed3427d0bc056fd2c825de07c98cb86b5cf"
+    },
+    "sourceAuthority": {
+      "bytes": 13152,
+      "path": "source-authority.json",
+      "sha256": "c9725e869c333b39bf8a6590a40457e3a6ae90f0b3c5dcf231cd5d6d8381a865"
+    },
+    "sourceCollector": {
+      "bytes": 6346,
+      "path": "collect_source_authority.py",
+      "sha256": "6fcab4224a990a7188dabc83f870a29b290cb36cac9512805851dba720f8e1d3"
+    }
+  },
+  "gates": {
+    "compatibilityGapPreserved": true,
+    "exactScopeBound": true,
+    "exactSourceBound": true,
+    "finitePackagesClosed": true,
+    "forbiddenWholeCasRejected": true,
+    "operationsAccountedExactlyOnce": true
+  },
+  "measuredBlockers": [
+    {
+      "id": "surface-mostly-unexercised",
+      "summary": "The pilot exercises 5 of 27 selected symbols and leaves 22 without workflow coverage."
+    },
+    {
+      "id": "module-surface-absent",
+      "summary": "No sage.geometry.hyperplane_arrangement implementation exists in src/baselib."
+    },
+    {
+      "id": "deep-prerequisite-stack",
+      "summary": "Selected semantics require polynomial and linear algebra parents, graphs, matroids/posets, polyhedra, fundamental-group algebra, and 2D/3D rendering."
+    },
+    {
+      "id": "provider-boundary",
+      "summary": "The exact pinned source binds all three historical Singular clues, so freeness and group algorithms require an explicit replacement rather than accidental provider dependence."
+    }
+  ],
+  "measuredFacts": {
+    "historicalClues": {
+      "byProvider": {
+        "singular": 3
+      },
+      "total": 3
+    },
+    "moduleCount": 5,
+    "occurrenceCount": 27,
+    "operationCount": 27,
+    "pilotSelectedSymbolsExercised": 5,
+    "pilotSelectedSymbolsNotExercised": 22,
+    "sourceFiles": 5
+  },
+  "schemaVersion": 1,
+  "workPackages": [
+    {
+      "dependsOn": [],
+      "estimateImplementerDays": {
+        "high": 12,
+        "low": 7
+      },
+      "id": "clu-001714-wp1-parent-core",
+      "operations": [
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.Element",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.ambient_space",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.base_ring",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.change_ring",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.gen",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.gens",
+        "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.ngens"
+      ],
+      "platforms": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "requiredEvidence": [
+        "sage-10.9-differential",
+        "dynamic-fallback",
+        "benchmark-resource",
+        "independent-review"
+      ]
+    },
+    {
+      "dependsOn": [
+        "clu-001714-wp1-parent-core"
+      ],
+      "estimateImplementerDays": {
+        "high": 9,
+        "low": 5
+      },
+      "id": "clu-001714-wp2-library",
+      "operations": [
+        "sage.geometry.hyperplane_arrangement.library.HyperplaneArrangementLibrary.Ish",
+        "sage.geometry.hyperplane_arrangement.library.HyperplaneArrangementLibrary.IshB",
+        "sage.geometry.hyperplane_arrangement.library.HyperplaneArrangementLibrary.Shi",
+        "sage.geometry.hyperplane_arrangement.library.HyperplaneArrangementLibrary.bigraphical",
+        "sage.geometry.hyperplane_arrangement.library.HyperplaneArrangementLibrary.braid",
+        "sage.geometry.hyperplane_arrangement.library.HyperplaneArrangementLibrary.graphical",
+        "sage.geometry.hyperplane_arrangement.library.make_parent"
+      ],
+      "platforms": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "requiredEvidence": [
+        "sage-10.9-differential",
+        "dynamic-fallback",
+        "benchmark-resource",
+        "independent-review"
+      ]
+    },
+    {
+      "dependsOn": [
+        "clu-001714-wp1-parent-core"
+      ],
+      "estimateImplementerDays": {
+        "high": 22,
+        "low": 12
+      },
+      "id": "clu-001714-wp3-ordered-groups",
+      "operations": [
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangementElement",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangementElement.affine_fundamental_group",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangementElement.affine_meridians",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangementElement.hyperplane_section",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangementElement.projective_fundamental_group",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangementElement.projective_meridians",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangements",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement.OrderedHyperplaneArrangements.Element"
+      ],
+      "platforms": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "requiredEvidence": [
+        "sage-10.9-differential",
+        "dynamic-fallback",
+        "benchmark-resource",
+        "independent-review"
+      ]
+    },
+    {
+      "dependsOn": [
+        "clu-001714-wp1-parent-core"
+      ],
+      "estimateImplementerDays": {
+        "high": 8,
+        "low": 4
+      },
+      "id": "clu-001714-wp4-freeness",
+      "operations": [
+        "sage.geometry.hyperplane_arrangement.check_freeness.less_generators"
+      ],
+      "platforms": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "requiredEvidence": [
+        "sage-10.9-differential",
+        "dynamic-fallback",
+        "benchmark-resource",
+        "independent-review"
+      ]
+    },
+    {
+      "dependsOn": [
+        "clu-001714-wp1-parent-core"
+      ],
+      "estimateImplementerDays": {
+        "high": 11,
+        "low": 6
+      },
+      "id": "clu-001714-wp5-plotting",
+      "operations": [
+        "sage.geometry.hyperplane_arrangement.plot.legend_3d",
+        "sage.geometry.hyperplane_arrangement.plot.plot",
+        "sage.geometry.hyperplane_arrangement.plot.plot_hyperplane"
+      ],
+      "platforms": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "requiredEvidence": [
+        "sage-10.9-differential",
+        "dynamic-fallback",
+        "benchmark-resource",
+        "independent-review"
+      ]
+    },
+    {
+      "dependsOn": [
+        "clu-001714-wp2-library",
+        "clu-001714-wp3-ordered-groups",
+        "clu-001714-wp4-freeness",
+        "clu-001714-wp5-plotting"
+      ],
+      "estimateImplementerDays": {
+        "high": 9,
+        "low": 5
+      },
+      "id": "clu-001714-wp6-acceptance",
+      "operations": [],
+      "platforms": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "requiredEvidence": [
+        "sage-10.9-differential",
+        "dynamic-fallback",
+        "benchmark-resource",
+        "independent-review"
+      ]
+    }
+  ]
+}
