@@ -40,7 +40,7 @@
     "estimateArithmetic": true,
     "exactScope": true,
     "fourPlatformPlanPresent": true,
-    "independentReviewAccepted": false,
+    "independentReviewAccepted": true,
     "oracleComplete": true,
     "packageDagClosedAcyclic": true,
     "packagePartitionClosed": true,
@@ -204,15 +204,42 @@
     }
   },
   "review": {
-    "acceptedLimitations": [],
+    "acceptedLimitations": [
+      {
+        "id": "maxima-unmeasured",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "focused-provider-representatives-not-exhaustive",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "implementation-platform-receipts-pending",
+        "status": "accepted-qualified-limitation"
+      }
+    ],
     "artifactKind": "sagejs-m2-independent-review-receipt",
     "clusterId": "clu-000906",
-    "currentDecision": "pending",
+    "currentDecision": "accepted",
     "disposition": "bounded-feasibility",
     "findings": [],
-    "reviewedCommit": null,
-    "reviewedFileSha256": {},
-    "reviewer": null,
+    "reviewedCommit": "0829fcc42180ba1b7158e2b4a54ee22c102b00be",
+    "reviewedFileSha256": {
+      "assessment.source.json": "598222116a4be3ee31f0a8fc632069edd53e786575b882f4afb1ac3d572434c0",
+      "audit_prerequisites.py": "1af06a99f3303bc84261e6658fc8be0f9d635983d579c21a0d999d0dca2ddf64",
+      "benchmark-sage-10.9.json": "6f92aa952143ebd14a8c99c977ef93a8eadefc773f660c8360229670a1b4c3dd",
+      "benchmark_sage_10_9.py": "5eaa4309065b11c63b7597d907e82a4089605909f02f217767dfd61076417fd6",
+      "capture_sage_10_9.py": "b75f9e42c0d630f7cd0566dca979b232b426f1b9cb655f3097ec68a552f14ab6",
+      "generate_assessment.py": "d9272df057323d15b74a045a6f60b5c19c8fea6623d6e54a98e638fddd142bb8",
+      "generate_scope.py": "abe2e15569b7ba7993078cf090f437c2603787294d11ef71cf3962249f85f99d",
+      "measure_providers.py": "48e9e1ecbadb77050a61b819ebe509fc42f6b2f49ebdd47345251b0e39ca99d2",
+      "prerequisite-audit.json": "1f94e793a9e71bbbcf34c9db0a440c1b7ffab0abbe38722fdcb5a9b9ee344e20",
+      "provider-measurement.json": "6fde10e33e2d27695ce3b857e9df7b6f79338f32f0aab680cff83d72f4bd30b2",
+      "sage-10.9-oracle.json": "3339fb81e34c70a122b4a63378b8507739133c7ddb3e0921646fff244969d38f",
+      "scope.json": "9f28a9f8c0968b38ad914eba02e56f1f27ba9cb3771cc94a4257932537bae33e",
+      "test_feasibility.py": "c210b710546a8392759323424e24d6a12de0b6c8244b43b2872c7890aff20b98"
+    },
+    "reviewer": "/root/m2_clu_002494",
     "schemaVersion": 1
   },
   "schemaVersion": 1,
