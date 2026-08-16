@@ -5,10 +5,13 @@ from __future__ import annotations
 
 import copy
 import json
+import sys
 import unittest
+from pathlib import Path
 
 import jsonschema
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_platform_ci as checker
 
 
