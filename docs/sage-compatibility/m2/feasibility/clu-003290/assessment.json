@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-003290",
+  "portfolioId": "manifolds-tensors",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "ready-for-integration-review",
+  "evidenceAuthority": {
+    "sageOracle": "Sage 10.9, commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "workflow": "frozen M2 representative workflow workflow-826e134bd5b5dda2b7b84418",
+    "measurements": "fresh Sage process per mode and repetition on compute-vm with an external process-group timeout",
+    "sageJsSurface": "owner-symbol scan of src/ at Sage.js commit 91fb6599eed80705df180f38897d975411cf6004",
+    "boundary": "reviewed M1 operation and occurrence frame"
+  },
+  "scopeReceipt": {
+    "path": "scope.json",
+    "bytes": 15089,
+    "sha256": "56f42b895628db8cc0894cb53aaf00f42536b698ec5014303bb9deba2d42baa2"
+  },
+  "measurementReceipt": {
+    "path": "measurement.json",
+    "bytes": 43635,
+    "sha256": "0a63d6fc1f3f04f0230792d2e30d65b9b7277315494bb45db271199804984651"
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster-boundary",
+    "comparisonClusterId": "clu-001090",
+    "operationOverlap": [],
+    "occurrenceOverlap": [],
+    "representation": "A local basis and dual basis of a finite-rank vector bundle over a topological manifold domain, including restriction, point evaluation, basis changes, and trivialization-derived frames.",
+    "rationale": "This is one source module and one vector-bundle frame representation, distinct from clu-001090's differentiable maps, scalar fields, and forms. The clusters have no operation or occurrence overlap. Finite-rank and vector-bundle prerequisites can be delivered without changing the reviewed boundary."
+  },
+  "compatibilityGap": {
+    "status": "selected-api-absent",
+    "operationCount": 15,
+    "occurrenceCount": 15,
+    "preservedBy": "scope.json",
+    "sageJsOwnerSymbolMatches": [],
+    "requiredBehavior": "Construct local frames/coframes with Sage-compatible ownership, naming, restriction, duality, changes of frame, point evaluation, caching, and trivialization identity."
+  },
+  "measuredBlockers": [
+    {
+      "id": "clu-003290-blocker-representation-stack",
+      "category": "missing-sagejs-representation-and-dependency-stack",
+      "measurement": "All four selected owner families are absent from Sage.js. The directly selected local_frame module contains 1489 physical lines and imports Sage finite-rank free-module/basis, manifold trivialization, and typesetting infrastructure that Sage.js does not expose as a manifold/vector-bundle representation.",
+      "selectedSourceModules": ["sage.manifolds.local_frame"],
+      "selectedSourcePhysicalLines": 1489,
+      "whyBounded": "A faithful local-frame implementation first needs explicit manifold-domain, vector-bundle/trivialization, and finite-rank-basis contracts."
+    },
+    {
+      "id": "clu-003290-blocker-trace-overhead",
+      "category": "instrumentation-induced-timeout",
+      "measurement": {
+        "baselineWorkflowWallNanoseconds": {
+          "minimum": 274823540,
+          "median": 279727821,
+          "maximum": 290100930,
+          "repetitions": 3
+        },
+        "countOnlyMedianPythonCalls": 174606,
+        "countOnlySelectedCalls": 17,
+        "currentProfilerCapSeconds": 20,
+        "currentProfilerLastProgressEvents": 250000,
+        "currentProfilerLastProgressWallNanoseconds": 17791369555,
+        "currentProfilerStatementsCompleted": 0,
+        "prefilteredProfilerWallNanoseconds": {
+          "minimum": 2964288901,
+          "median": 2991468570,
+          "maximum": 3018573010,
+          "repetitions": 3,
+          "selectedCallsRetained": 17,
+          "selectedEdgeKinds": 16
+        }
+      },
+      "diagnosis": "BoundaryProfiler resolves caller and callee paths before excluding irrelevant Python calls. The prefiltered control completes all statements, preserves all 17 selected-module calls in 16 edge kinds, and observes no provider boundary. The original 180-second result is not evidence that LocalFrame construction is slow.",
+      "timeoutAuthority": "The external OS process-group cap is authoritative. BoundaryProfiler catches Exception, so a StatementTimeout delivered inside its callback can be swallowed as a callback error."
+    }
+  ],
+  "historicalProviderResolution": [
+    { "providerId": "pari", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" },
+    { "providerId": "singular", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" },
+    { "providerId": "gap", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" },
+    { "providerId": "maxima", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCasRuntimes": ["pari", "singular", "gap", "maxima"],
+    "selectedSourceProviderTerms": [],
+    "countOnlyDynamicProviderCallsAcrossRuns": 0,
+    "prefilteredDynamicProviderRecordsAcrossRuns": 0,
+    "replacementFactsRequired": [],
+    "sageJsRuntimeEligibility": "forbidden",
+    "conclusion": "No historical-provider boundary is present in this selected frame. Follow-up packages remain Sage.js-owned and may not introduce a whole CAS runtime."
+  },
+  "workPackages": [
+    {
+      "id": "clu-003290-prereq-manifold-bundle-stack",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "dependsOn": [],
+      "deliverable": "Topological manifolds, open subsets, points, finite-rank vector bundles, fibers, local trivializations, and transition maps.",
+      "exitCriteria": "Domain identity/restriction, point membership, bundle fibers, and trivialization transition cocycles pass Sage differential tests."
+    },
+    {
+      "id": "clu-003290-prereq-basis-stack",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "dependsOn": ["clu-000438"],
+      "deliverable": "Finite-rank free modules, bases/dual bases, components, and change-of-basis automorphisms.",
+      "exitCriteria": "Basis duality, invertible change matrices, and component transport are implemented with exact identity/caching semantics."
+    },
+    {
+      "id": "clu-003290-wp-frame-representation",
+      "kind": "implementation",
+      "operationIds": [
+        "op-0f2ab7a536f8526a7d23dd7e",
+        "op-2568c47a5f4d8fe53950e4ef",
+        "op-2ac76de98ca67718ace8da43",
+        "op-40a54c88dff6a9f7af2f3bc1",
+        "op-a00c7090e8dfe0082bb7418c",
+        "op-ca21ced4bc57274603440bcf",
+        "op-cd9d8390e326720795203b84",
+        "op-d1fbe35dbceef761561dd292",
+        "op-f5aaa8a270aeee2d7b29eb25"
+      ],
+      "dependsOn": ["clu-003290-prereq-manifold-bundle-stack", "clu-003290-prereq-basis-stack"],
+      "deliverable": "Core LocalFrame/LocalCoFrame construction, ownership, naming, duality, and restriction.",
+      "exitCriteria": "Frame/coframe identity, owning bundle/domain/base space, canonical restrictions, names, indices, and repr agree with Sage."
+    },
+    {
+      "id": "clu-003290-wp-change-of-frame",
+      "kind": "implementation",
+      "operationIds": ["op-886dd195f473d61229942226"],
+      "dependsOn": ["clu-003290-wp-frame-representation"],
+      "deliverable": "LocalFrame.new_frame and registered inverse changes.",
+      "exitCriteria": "Invertibility is validated and components transform consistently in both directions."
+    },
+    {
+      "id": "clu-003290-wp-point-evaluation",
+      "kind": "implementation",
+      "operationIds": [
+        "op-0578eba91e8950fd696e1f15",
+        "op-b92ca85b7244e9e4dcfb1f1c"
+      ],
+      "dependsOn": ["clu-003290-wp-frame-representation"],
+      "deliverable": "Frame and coframe evaluation at points.",
+      "exitCriteria": "Evaluation returns cached fiber bases and dual bases, preserves restriction identity, and rejects out-of-domain points."
+    },
+    {
+      "id": "clu-003290-wp-trivialization-frames",
+      "kind": "implementation",
+      "operationIds": [
+        "op-345a570cbca6b1142cc893cb",
+        "op-e42d5e7ec02958b8db048f41",
+        "op-f06f1746f889d29685c7cb94"
+      ],
+      "dependsOn": ["clu-003290-wp-frame-representation", "clu-003290-prereq-manifold-bundle-stack"],
+      "deliverable": "TrivializationFrame, TrivializationCoFrame, and source-trivialization identity.",
+      "exitCriteria": "Derived frames retain their trivialization and agree with bundle transition maps."
+    },
+    {
+      "id": "clu-003290-wp-platform-integration",
+      "kind": "integration",
+      "operationIds": [],
+      "dependsOn": ["clu-003290-wp-change-of-frame", "clu-003290-wp-point-evaluation", "clu-003290-wp-trivialization-frames"],
+      "deliverable": "Frozen oracle fixtures, deterministic size ladders, documentation, and platform receipts.",
+      "exitCriteria": "Dynamic and compiled Sage.js, Sage 10.9, Linux, native Windows, and macOS receipts pass without a whole CAS runtime."
+    }
+  ],
+  "resourceObservations": {
+    "computeNanoseconds": 43708661384,
+    "sampledPeakRssKilobytes": 260032,
+    "measurementBytes": 43635,
+    "computeHost": "x86_64 AMD EPYC, 60 logical CPUs, 247402584 KiB RAM",
+    "diskRequirementConclusion": "The feasibility probe used negligible persistent disk beyond the 44 KiB receipt; the implementation blocker is missing representation layers, not compute-vm memory or disk capacity."
+  },
+  "effort": {
+    "elapsedImplementerSecondsAtAssessment": 1022,
+    "computeSeconds": 43.708661384,
+    "model": "Codex agent; exact runtime model identifier not exposed to this lane",
+    "reasoningClass": "agentic implementation and adversarial boundary review",
+    "reviewCycles": 1,
+    "failedApproaches": [
+      "The original production trace ran for 180 seconds and retained no statement result.",
+      "The controlled current-profiler run hit its 20-second OS cap before completing statement zero."
+    ]
+  },
+  "risks": [
+    "Frame, restriction, fiber-basis, and dual-basis caches expose object identity, not only mathematical equality.",
+    "A locally correct basis change can still violate bundle transition cocycles across overlaps.",
+    "Topological LocalFrame and differentiable VectorFrame are related but are not interchangeable representations.",
+    "The tiny repr workflow does not estimate the implementation cost of the missing bundle and finite-rank prerequisites."
+  ],
+  "dispositionRationale": "The representative LocalFrame workflow completes in under 0.30 seconds without the pathological profiler, disproving a Sage runtime resource blocker. Sage.js has none of the selected owner families or their manifold/vector-bundle/basis foundations. The exact compatibility gap is preserved, the boundary remains distinct from clu-001090, and every selected operation is assigned once to a finite package; bounded-feasibility is therefore the honest M2 disposition candidate.",
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsAccounted": true,
+    "allOccurrencesAccounted": true,
+    "everyHistoricalClueResolved": true,
+    "concreteMeasuredBlocker": true,
+    "compatibilityGapPreserved": true,
+    "finiteWorkPackages": true,
+    "forbiddenWholeCasRejected": true,
+    "deterministicEvidenceValidated": true,
+    "reviewedDispositionCandidate": true
+  }
+}
