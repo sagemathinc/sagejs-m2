@@ -1,7 +1,7 @@
 {
   "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
   "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
-  "assessmentFactSha256": "001f6fd49ac44d612e8101347274fba562f9c0b08f99f7be6e4c928f2a51ecbc",
+  "assessmentFactSha256": "3e5258eacccde28e1ddc1c0bd2c2036a7b5ada822d5e752f748f01104b7b9487",
   "clusterId": "clu-001909",
   "compatibilityGap": {
     "occurrenceCount": 218,
@@ -51,7 +51,7 @@
     "implementerElapsedSeconds": 2100,
     "integrationSeconds": 0,
     "modelClass": "Codex delegated coding agent; exact service model not exposed to the child runtime",
-    "oracleMeasurementSeconds": 7.534,
+    "oracleMeasurementSeconds": 7.665,
     "reasoningClass": "inherited parent setting; exact label not exposed to the child runtime",
     "reviewCycles": 1
   },
@@ -59,6 +59,7 @@
     "dynamicTrace": "checked-in Linux x64 ELF interposition trace",
     "operationsAndOccurrences": "canonical M1 operation and occurrence frames",
     "oracle": "pinned Sage 10.9 source, semantic probes, and fixed-seed doctests",
+    "platform": "This documentation-only feasibility lane has no shipped runtime and therefore marks Windows x64 not applicable in its task contract. Every follow-up implementation package independently requires native Windows x64 evidence or a tested same-source capability fallback.",
     "resourceMeasurement": "dedicated AMD EPYC compute-vm; raw observations retained in measurement.json",
     "selection": "frozen M2 pilot selection and reviewed M1 assignment",
     "staticClues": "one generated row per clue, preserving module-level rather than line-level trace authority"
@@ -132,10 +133,12 @@
       "kind": "architecture-and-provider-coupling",
       "measurement": {
         "cpythonParseableFiles": 0,
-        "directLinkedLibraries": 20,
-        "directLinkedLibraryBytes": 136775008,
+        "directNeededLibraries": 11,
+        "directNeededLibraryBytes": 59838152,
         "extensionModuleBytes": 625928,
         "extensionModules": 4,
+        "resolvedDependencyClosureBytes": 136775008,
+        "resolvedDependencyClosureLibraries": 20,
         "sourceBytes": 140596,
         "sourceFiles": 7,
         "sourceLines": 4402
@@ -169,11 +172,11 @@
   ],
   "measurementReceipt": {
     "cpuModel": "AMD EPYC 7B13",
-    "measurementFactSha256": "4d11496c2381f8eec3ed27f80f587d090692363ad217752bc04cf915474441ba",
+    "measurementFactSha256": "08f7fc0edc9f5f71d3da23c8bf86804fb34cf5be1b0e049d61cf12804bbc6a15",
     "path": "docs/sage-compatibility/m2/feasibility/clu-001909/measurement.json",
     "sageSourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
     "sageVersion": "10.9",
-    "sha256": "e8b540ef66f2b9222f957899a7a03a5a3a7f43818094128010d0f3d3a42e9594"
+    "sha256": "a869d7e21a905839fdd3e985214ee4dcd4311bc07eacb5190b162706c0401ed1"
   },
   "portfolioId": "interfaces-distribution",
   "providerPolicy": {
@@ -193,76 +196,76 @@
       {
         "evaluationAtOne": "100",
         "inputTermsEach": 4,
-        "maximumNanoseconds": 1229,
-        "medianNanoseconds": 831,
-        "minimumNanoseconds": 760,
+        "maximumNanoseconds": 1190,
+        "medianNanoseconds": 790,
+        "minimumNanoseconds": 700,
         "outputTerms": 16,
         "resultReprSha256": "333bfcb33c5a9240e08dc03456e503b851c933386e22a1a65f3b0316cd26a023",
         "samplesNanoseconds": [
           980,
-          1229,
-          951,
-          831,
-          809,
-          811,
-          760
+          1190,
+          870,
+          790,
+          720,
+          720,
+          700
         ],
         "totalDegree": 8
       },
       {
         "evaluationAtOne": "18496",
         "inputTermsEach": 16,
-        "maximumNanoseconds": 10560,
-        "medianNanoseconds": 3580,
-        "minimumNanoseconds": 3429,
+        "maximumNanoseconds": 13990,
+        "medianNanoseconds": 3760,
+        "minimumNanoseconds": 3550,
         "outputTerms": 256,
         "resultReprSha256": "94e4e00b7660f8d2db9079015f836747335eee80ea9c95dc917654bdd7c19f24",
         "samplesNanoseconds": [
-          7340,
-          10560,
-          3589,
-          3449,
-          3429,
-          3580,
-          3429
+          8150,
+          9990,
+          3760,
+          3620,
+          3550,
+          13990,
+          3550
         ],
         "totalDegree": 32
       },
       {
         "evaluationAtOne": "4326400",
         "inputTermsEach": 64,
-        "maximumNanoseconds": 340720,
-        "medianNanoseconds": 252000,
-        "minimumNanoseconds": 247020,
+        "maximumNanoseconds": 471820,
+        "medianNanoseconds": 310490,
+        "minimumNanoseconds": 254640,
         "outputTerms": 4096,
         "resultReprSha256": "af954d7bbfd0c7acac5cdb538d3e780d51eda4cb7a6c8f6269b0f0d8986a4de1",
         "samplesNanoseconds": [
-          305520,
-          340720,
-          247430,
-          252000,
-          247020,
-          259110,
-          247249
+          302070,
+          322070,
+          471820,
+          323770,
+          310490,
+          264970,
+          254640
         ],
         "totalDegree": 128
       },
       {
         "evaluationAtOne": "68161536",
         "inputTermsEach": 128,
-        "maximumNanoseconds": 1355751,
-        "medianNanoseconds": 1033430,
-        "minimumNanoseconds": 1027490,
+        "maximumNanoseconds": 1306530,
+        "medianNanoseconds": 990360,
+        "minimumNanoseconds": 983180,
         "outputTerms": 16384,
         "resultReprSha256": "6e040958205154cf56b9173513a2e8445450061243a0b80b6ee936da84f623d9",
         "samplesNanoseconds": [
-          1177350,
-          1355751,
-          1032440,
-          1027490,
-          1032850,
-          1044550,
-          1033430
+          1112130,
+          1306530,
+          997330,
+          983180,
+          987820,
+          990360,
+          985180
         ],
         "totalDegree": 256
       }
@@ -274,10 +277,21 @@
       "peakDiskGiB": 5.0,
       "peakMemoryGiB": 4.0
     },
-    "measurementPeakRssKilobytes": 228192,
-    "measurementWallNanoseconds": 7534202743,
+    "measurementParentMaxRssKilobytes": 228192,
+    "measurementRssAuthority": "RUSAGE_SELF for the measurement parent only; excludes the four-process Sage doctest subprocess tree",
+    "measurementWallNanoseconds": 7665458258,
     "oracleDoctestCount": 481,
-    "oracleDoctestWallNanoseconds": 7426249782
+    "oracleDoctestWallNanoseconds": 7539984049,
+    "packageDependencyDag": {
+      "acyclic": true,
+      "edgeCount": 1,
+      "topologicalOrder": [
+        "clu-001909-wp-options",
+        "clu-001909-wp-resource",
+        "clu-001909-wp-ring",
+        "clu-001909-wp-polynomial"
+      ]
+    }
   },
   "reviewState": "lane-reviewed-awaiting-integration",
   "risks": [

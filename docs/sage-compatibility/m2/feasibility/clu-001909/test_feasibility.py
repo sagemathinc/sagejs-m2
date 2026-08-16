@@ -125,6 +125,23 @@ class SingularInterfaceFeasibilityTest(unittest.TestCase):
         )
         self.assertTrue(measurement["doctestObservation"]["allTestsPassed"])
         self.assertEqual(measurement["doctestObservation"]["totalTests"], 481)
+        binary = measurement["binaryFootprint"]
+        self.assertEqual(len(binary["uniqueDirectNeededLibraries"]), 11)
+        self.assertEqual(binary["uniqueDirectNeededLibraryBytes"], 59838152)
+        self.assertEqual(len(binary["uniqueResolvedDependencyClosureLibraries"]), 20)
+        self.assertEqual(binary["uniqueResolvedDependencyClosureBytes"], 136775008)
+        self.assertTrue(
+            all(
+                any(
+                    soname.startswith("libSingular")
+                    for soname in row["directNeededSonames"]
+                )
+                for row in binary["extensionModules"]
+            )
+        )
+        resources = measurement["resourceObservations"]
+        self.assertIn("parent only", resources["rssAuthority"])
+        self.assertIn("excludes", resources["rssAuthority"])
         self.assertTrue(all(measurement["semanticProbes"]["invariants"].values()))
         for row in measurement["benchmark"]:
             size = row["inputTermsEach"]
@@ -166,6 +183,20 @@ class SingularInterfaceFeasibilityTest(unittest.TestCase):
         self.assertTrue(
             all(set(row["dependencies"]).issubset(package_ids) for row in packages)
         )
+        pending = {row["id"]: set(row["dependencies"]) for row in packages}
+        observed_order = []
+        while pending:
+            ready = sorted(package_id for package_id, deps in pending.items() if not deps)
+            self.assertTrue(ready, f"cyclic package dependency graph: {pending}")
+            observed_order.extend(ready)
+            for package_id in ready:
+                del pending[package_id]
+            for dependencies in pending.values():
+                dependencies.difference_update(ready)
+        dag = self.assessment["resourceObservations"]["packageDependencyDag"]
+        self.assertTrue(dag["acyclic"])
+        self.assertEqual(dag["topologicalOrder"], observed_order)
+        self.assertEqual(dag["edgeCount"], 1)
         self.assertTrue(
             all(row["platformPlan"]["windowsX64"] == "required" for row in packages)
         )

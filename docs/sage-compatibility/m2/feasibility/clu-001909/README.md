@@ -12,10 +12,13 @@ provider-free packages.
 The selected cluster cannot be implemented by migrating the Sage source or by
 wrapping its current runtime. Its 25 operations and 218 occurrences come from
 seven Cython `.pyx`/`.pxd` files (4,402 lines, 140,596 bytes); none parses as
-ordinary CPython. The four installed extension modules are 625,928 bytes and
-directly link 20 shared libraries totaling 136,775,008 bytes on the measured
-Sage environment, including `libSingular`. That route violates both the M2
-whole-CAS prohibition and Sage.js's ordinary-Python-first architecture.
+ordinary CPython. The four installed extension modules are 625,928 bytes. Their
+ELF `DT_NEEDED` entries directly name 11 unique libraries resolving to
+59,838,152 bytes on the measured Sage environment; every extension directly
+needs `libSingular`. The full resolved `ldd` dependency closure contains 20
+unique libraries totaling 136,775,008 bytes. That provider-backed route
+violates both the M2 whole-CAS prohibition and Sage.js's ordinary-Python-first
+architecture.
 
 The checked-in pilot trace is useful but insufficient to infer a replacement.
 The three-statement workflow observed five Singular calls, all to
@@ -38,6 +41,10 @@ Their combined planning envelope is 12.5 implementer-days, 13.5 compute-hours,
 not performance claims. Each package requires Sage 10.9 differential fixtures,
 an independent invariant, a deterministic benchmark ladder, Linux x64, and
 native Windows x64 validation without Singular as runtime or test dependency.
+The task contract marks Windows x64 not applicable only for this documentation-
+and-measurement lane, which ships no runtime code. It does not waive Sage.js's
+Windows requirement: every follow-up implementation package explicitly requires
+native Windows x64 evidence or a tested same-source capability fallback.
 
 ## Evidence
 
@@ -48,6 +55,9 @@ binary footprint, fixed-seed execution of 481 passing doctests, semantic
 invariants, and a seven-repetition sparse-multiplication ladder. The healthy
 oracle is evidence about Sage behavior; it is not evidence that the provider
 representation is admissible.
+Its maximum-RSS observation is explicitly the measurement parent's
+`RUSAGE_SELF`; it excludes the four-process doctest subprocess tree and is not a
+whole-tree peak-memory claim.
 
 [`assessment.json`](assessment.json) is generated from those receipts and
 validates against [`assessment.schema.json`](assessment.schema.json). Rebuild
