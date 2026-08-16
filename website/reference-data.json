@@ -11183,9 +11183,9 @@
         "name": "animate",
         "qualified": "animate",
         "path": "src/baselib/graphics.py",
-        "line": 3421,
+        "line": 3731,
         "excerpt": {
-          "start_line": 3409,
+          "start_line": 3719,
           "text": "        \"\"\"Save an animated HTML/JSON file through the host graphics hook.\"\"\"\n        hook = runtime.reflect.get(\n            runtime.global_object, \"__sagejs_graphics_save_hook__\"\n        )\n        if hook is runtime.undefined:\n            raise NotImplementedError(\n                \"graphics file export is not available in this host\"\n            )\n        runtime.reflect.apply(hook, runtime.undefined, [self, filename, options])\n        return self\n\n\ndef animate(frames: Any, **options: Any) -> Animation:\n    r\"\"\"\n    Animate an iterable of Sage graphics or plottable symbolic objects.\n\n    The optional `delay` is measured in hundredths of a second, matching\n    SageMath.  `iterations=0` denotes unrestricted interactive replay.\n    \"\"\"\n    return Animation(frames, **options)\n\n\n@runtime.sequence_class\nclass GraphicsArray:\n    \"\"\"A rectangular array of independently rendered graphics objects.\"\"\""
         }
       },
@@ -11243,9 +11243,9 @@
         "name": "arc",
         "qualified": "arc",
         "path": "src/baselib/graphics.py",
-        "line": 2449,
+        "line": 2759,
         "excerpt": {
-          "start_line": 2437,
+          "start_line": 2747,
           "text": "    fill = bool(_option_pop(options, \"fill\", False))\n    if _option_has(options, \"rgbcolor\"):\n        options[\"color\"] = _option_get(options, \"rgbcolor\")\n    elif fill and _option_has(options, \"facecolor\"):\n        options[\"color\"] = _option_pop(options, \"facecolor\")\n    elif not fill and _option_has(options, \"edgecolor\"):\n        options[\"color\"] = _option_pop(options, \"edgecolor\")\n    if fill:\n        return polygon(points[:-1], **options)\n    return line(points, **options)\n\n\ndef arc(\n    center: Any,\n    r1: Any,\n    r2: Any = None,\n    angle: Any = 0.0,\n    sector: Any = None,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Return a circular or elliptical arc over an angular sector.\"\"\"\n    options = _copy_options(options)\n    if not _option_has(options, \"aspect_ratio\"):\n        options[\"aspect_ratio\"] = 1.0\n    if r2 is None:"
         }
       },
@@ -11303,9 +11303,9 @@
         "name": "arrow",
         "qualified": "arrow",
         "path": "src/baselib/graphics.py",
-        "line": 2835,
+        "line": 3145,
         "excerpt": {
-          "start_line": 2823,
+          "start_line": 3133,
           "text": "        graphic.add_primitive(CurveArrow(path, defaults))\n    elif tailpoint is None and headpoint is None:\n        return graphic\n    else:\n        raise TypeError(\n            \"arrow requires either both headpoint and tailpoint or a path parameter\"\n        )\n    if _option_get(defaults, \"legend_label\"):\n        graphic.legend(True)\n    return graphic\n\n\ndef arrow(\n    tailpoint: Any = None,\n    headpoint: Any = None,\n    **options: Any,\n) -> Any:\n    \"\"\"Return a two- or three-dimensional arrow according to its points.\"\"\"\n    try:\n        return arrow2d(tailpoint, headpoint, **options)\n    except ValueError:\n        if _option_has(options, \"path\"):\n            raise\n        from graphics3d import arrow3d\n"
         }
       },
@@ -11363,9 +11363,9 @@
         "name": "arrow2d",
         "qualified": "arrow2d",
         "path": "src/baselib/graphics.py",
-        "line": 2772,
+        "line": 3082,
         "excerpt": {
-          "start_line": 2760,
+          "start_line": 3070,
           "text": "        ) / denominator_norm\n        vertices.append(\n            runtime.math_tuple(\n                [\n                    center_point[0] + center_point[1] * real_part,\n                    center_point[1] * imaginary_part,\n                ]\n            )\n        )\n    return hyperbolic_polygon(vertices, model=\"UHP\", **options)\n\n\ndef arrow2d(\n    tailpoint: Any = None,\n    headpoint: Any = None,\n    path: Any = None,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Return a two-dimensional straight or Bézier-path arrow.\"\"\"\n    options = _copy_options(options)\n    defaults = {\n        \"rgbcolor\": [0, 0, 1],\n        \"width\": 2,\n        \"zorder\": 2,\n        \"head\": 1,"
         }
       },
@@ -11468,9 +11468,9 @@
         "name": "axes",
         "qualified": "Graphics.axes",
         "path": "src/baselib/graphics.py",
-        "line": 1581,
+        "line": 1891,
         "excerpt": {
-          "start_line": 1569,
+          "start_line": 1879,
           "text": "    def set_aspect_ratio(self, ratio: Any) -> None:\n        if ratio in (\"auto\", \"automatic\"):\n            self._extra_kwds[\"aspect_ratio\"] = \"automatic\"\n            return\n        numeric_ratio = float(ratio)\n        if numeric_ratio <= 0:\n            raise ValueError(\"the aspect ratio must be positive or 'automatic'\")\n        self._extra_kwds[\"aspect_ratio\"] = numeric_ratio\n\n    def aspect_ratio(self) -> Any:\n        return _option_get(self._extra_kwds, \"aspect_ratio\", \"automatic\")\n\n    def axes(self, show: Any = runtime.undefined) -> bool:\n        if show is runtime.undefined:\n            return bool(_option_get(self._extra_kwds, \"axes\", True))\n        self._extra_kwds[\"axes\"] = bool(show)\n        return bool(show)\n\n    def _axis_bound(self, name: str, value: Any) -> Any:\n        if value is not runtime.undefined:\n            self._extra_kwds[name] = float(value)\n            return float(value)\n        if _option_has(self._extra_kwds, name):\n            return _option_get(self._extra_kwds, name)\n        axis = \"xdata\" if name[0] == \"x\" else \"ydata\""
         }
       },
@@ -11528,9 +11528,9 @@
         "name": "bar_chart",
         "qualified": "bar_chart",
         "path": "src/baselib/graphics.py",
-        "line": 2883,
+        "line": 3193,
         "excerpt": {
-          "start_line": 2871,
+          "start_line": 3181,
           "text": "        Point(\n            [value[0] for value in normalized],\n            [value[1] for value in normalized],\n            defaults,\n        )\n    )\n    return graphic\n\n\npoints = point\n\n\ndef bar_chart(values: Any, **options: Any) -> Graphics:\n    \"\"\"Return a graphics object containing a vertical bar chart.\"\"\"\n    options = _copy_options(options)\n    defaults = {\n        \"alpha\": 1,\n        \"rgbcolor\": [0, 0, 1],\n        \"width\": 0.8,\n    }\n    if _option_has(options, \"color\") and not _option_has(options, \"rgbcolor\"):\n        options[\"rgbcolor\"] = _option_pop(options, \"color\")\n    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()"
         }
       },
@@ -11588,9 +11588,9 @@
         "name": "bezier_path",
         "qualified": "bezier_path",
         "path": "src/baselib/graphics.py",
-        "line": 2521,
+        "line": 2831,
         "excerpt": {
-          "start_line": 2509,
+          "start_line": 2819,
           "text": "            next_points.append(\n                (\n                    (1.0 - parameter) * points[index][0]\n                    + parameter * points[index + 1][0],\n                    (1.0 - parameter) * points[index][1]\n                    + parameter * points[index + 1][1],\n                )\n            )\n        points = next_points\n    return points[0]\n\n\ndef bezier_path(path: Any, **options: Any) -> Graphics:\n    r\"\"\"\n    Return the Bézier path described by Sage's list-of-curves format.\n\n    The first curve contains both endpoints. Each later curve inherits its\n    first endpoint from the preceding curve and supplies zero, one, or two\n    control points followed by its new endpoint.\n    \"\"\"\n    curves = [list(curve) for curve in path]\n    if len(curves) == 0 or len(curves[0]) < 2:\n        raise ValueError(\"a Bezier path needs an initial curve and endpoints\")\n    count = int(_option_pop(options, \"plot_points\", 25))\n    if count < 2:"
         }
       },
@@ -11734,9 +11734,9 @@
         "name": "circle",
         "qualified": "circle",
         "path": "src/baselib/graphics.py",
-        "line": 2357,
+        "line": 2667,
         "excerpt": {
-          "start_line": 2345,
+          "start_line": 2655,
           "text": "        \"#00ff00\",\n        \"#00ffff\",\n        \"#0000ff\",\n        \"#ff00ff\",\n        \"#ff0000\",\n    ],\n}\ncolormaps = Colormaps(_COLORMAP_VALUES)\nfor _colormap_name in _COLORMAP_VALUES:\n    colormaps[_colormap_name] = _option_get(_COLORMAP_VALUES, _colormap_name)\n\n\ndef circle(\n    center: Any,\n    radius: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Return a circle centered at `center` with the given radius.\"\"\"\n    options = _copy_options(options)\n    if not _option_has(options, \"aspect_ratio\"):\n        options[\"aspect_ratio\"] = 1.0\n    coordinates = _point_pair(center)\n    numeric_radius = float(radius)\n    if numeric_radius < 0:\n        raise ValueError(\"circle radius must be nonnegative\")"
         }
       },
@@ -11847,16 +11847,16 @@
         "name": "complex_plot",
         "qualified": "complex_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4835,
+        "line": 5145,
         "excerpt": {
-          "start_line": 4823,
+          "start_line": 5133,
           "text": "        \"interpolation\": \"catrom\",\n        \"colorbar\": False,\n        \"alpha\": 1,\n    }\n    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(Density(xvalues, yvalues, zvalues, defaults))\n    return graphic\n\n\ndef complex_plot(\n    function_value: Any,\n    x_range: Any,\n    y_range: Any,\n    contoured: bool = False,\n    tiled: bool = False,\n    cmap: Any = None,\n    contour_type: str = \"logarithmic\",\n    contour_base: Any = None,\n    dark_rate: float = 0.5,\n    nphases: int = 10,\n    **options: Any,\n) -> Graphics:"
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#f39e2c7290ff6bae-441459f59cccc537",
-          "line": 4858,
+          "line": 5168,
           "source": "complex_plot(lambda z: z^5 + z - 1 + 1/z,\n             (-3, 3), (-3, 3))",
           "want": "Graphics object consisting of 1 graphics primitive\n",
           "tags": [],
@@ -11926,16 +11926,16 @@
         "name": "complex_to_cmap_rgb",
         "qualified": "complex_to_cmap_rgb",
         "path": "src/baselib/graphics.py",
-        "line": 4156,
+        "line": 4466,
         "excerpt": {
-          "start_line": 4144,
+          "start_line": 4454,
           "text": "    dark_rate: float,\n) -> list[float]:\n    \"\"\"Apply Sage's smooth or HLS contour lightness adjustment.\"\"\"\n    if contoured or tiled:\n        hue_value, lightness, saturation = Color(rgb).hls()\n        lightness = max(0.0, min(1.0, lightness + float(dark_rate) * delta))\n        return list(_hls_to_rgb(hue_value, lightness, saturation))\n    if delta >= 0:\n        return [(1.0 - delta) * float(component) + delta for component in rgb]\n    return [(1.0 + delta) * float(component) for component in rgb]\n\n\ndef complex_to_cmap_rgb(\n    z_values: Any,\n    cmap: Any = \"turbo\",\n    contoured: bool = False,\n    tiled: bool = False,\n    contour_type: str = \"logarithmic\",\n    contour_base: Any = None,\n    dark_rate: float = 0.5,\n    nphases: int = 10,\n) -> list[list[list[float]]]:\n    r\"\"\"Convert complex values to RGB using a Sage-compatible colormap.\n\n    The argument selects a point in the colormap and the magnitude controls"
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#46152e6532be6dff-f73279a4a86d135a",
-          "line": 4177,
+          "line": 4487,
           "source": "complex_to_cmap_rgb([[0, 1]], cmap='viridis')[0][0]",
           "want": "[0.0, 0.0, 0.0]\n",
           "tags": [],
@@ -11951,7 +11951,7 @@
         },
         {
           "id": "src/baselib/graphics.py#4d2343fcf039e18a-4e07408562bedb8b",
-          "line": 4179,
+          "line": 4489,
           "source": "len(complex_to_cmap_rgb([[1 + I]], cmap='plasma')[0][0])",
           "want": "3\n",
           "tags": [],
@@ -12020,16 +12020,16 @@
         "name": "complex_to_rgb",
         "qualified": "complex_to_rgb",
         "path": "src/baselib/graphics.py",
-        "line": 3994,
+        "line": 4304,
         "excerpt": {
-          "start_line": 3982,
+          "start_line": 4292,
           "text": "        return [\n            bottom + (hue_value - 4.0) * (top - bottom),\n            bottom,\n            top,\n        ]\n    return [\n        top,\n        bottom,\n        bottom + (6.0 - hue_value) * (top - bottom),\n    ]\n\n\ndef complex_to_rgb(\n    z_values: Any,\n    contoured: bool = False,\n    tiled: bool = False,\n    contour_type: str = \"logarithmic\",\n    contour_base: Any = None,\n    dark_rate: float = 0.5,\n    nphases: int = 10,\n) -> list[list[list[float]]]:\n    r\"\"\"\n    Convert a rectangular grid of complex values to Sage domain colors.\n\n    Argument determines hue. Magnitude determines lightness, either smoothly"
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#9289b0a4b0fd8aa0-e3b0c44298fc1c14",
-          "line": 4012,
+          "line": 4322,
           "source": "colors = complex_to_rgb([[0, 1, 10]])[0]",
           "want": "",
           "tags": [],
@@ -12045,7 +12045,7 @@
         },
         {
           "id": "src/baselib/graphics.py#890cc4163e199259-739ef7d6d304c0a4",
-          "line": 4013,
+          "line": 4323,
           "source": "len(colors), colors[0], len(colors[1])",
           "want": "(3, [0.0, 0.0, 0], 3)\n",
           "tags": [],
@@ -12113,9 +12113,9 @@
         "name": "contour_plot",
         "qualified": "contour_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4783,
+        "line": 5093,
         "excerpt": {
-          "start_line": 4771,
+          "start_line": 5081,
           "text": "        for index in range(len(primitive.xdata)):\n            theta = primitive.xdata[index]\n            radius = primitive.ydata[index]\n            points.append(\n                (radius * runtime.math.cos(theta), radius * runtime.math.sin(theta))\n            )\n        primitive_options = primitive.options()\n        answer = answer + line(points, **primitive_options)\n    answer.set_extra_kwds(radial.get_extra_kwds())\n    return answer\n\n\ndef contour_plot(\n    function_value: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot a sampled scalar function as a filled contour grid.\"\"\"\n    options = _copy_options(options)\n    plot_points = _option_pop(options, \"plot_points\", 50)\n    xvalues, yvalues, zvalues = _sample_grid_2d(\n        function_value, xrange, yrange, plot_points\n    )\n    defaults = {"
         }
       },
@@ -12380,9 +12380,9 @@
         "name": "density_plot",
         "qualified": "density_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4809,
+        "line": 5119,
         "excerpt": {
-          "start_line": 4797,
+          "start_line": 5107,
           "text": "        \"colorbar\": True,\n        \"cmap\": \"Viridis\",\n        \"alpha\": 1,\n    }\n    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(Contour(xvalues, yvalues, zvalues, defaults))\n    return graphic\n\n\ndef density_plot(\n    function_value: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot the values of a function of two variables as a color density.\"\"\"\n    options = _copy_options(options)\n    plot_points = _option_pop(options, \"plot_points\", 25)\n    xvalues, yvalues, zvalues = _sample_grid_2d(\n        function_value, xrange, yrange, plot_points\n    )\n    defaults = {"
         }
       },
@@ -13380,9 +13380,9 @@
         "name": "disk",
         "qualified": "disk",
         "path": "src/baselib/graphics.py",
-        "line": 2474,
+        "line": 2784,
         "excerpt": {
-          "start_line": 2462,
+          "start_line": 2772,
           "text": "        r2 = r1\n    if sector is None:\n        sector = (0.0, 2.0 * runtime.math.PI)\n    count = int(_option_pop(options, \"plot_points\", 75))\n    if count < 2:\n        raise ValueError(\"arc plot_points must be at least 2\")\n    return line(\n        _ellipse_points(center, r1, r2, angle, sector, count),\n        **options,\n    )\n\n\ndef disk(\n    center: Any,\n    radius: Any,\n    angle: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Return a filled or outlined circular/elliptical sector.\"\"\"\n    options = _copy_options(options)\n    coordinates = _point_pair(center)\n    if isinstance(radius, (list, tuple)):\n        if len(radius) != 2:\n            raise ValueError(\"disk radius must be a number or a pair\")\n        r1 = radius[0]"
         }
       },
@@ -13782,9 +13782,9 @@
         "name": "ellipse",
         "qualified": "ellipse",
         "path": "src/baselib/graphics.py",
-        "line": 2422,
+        "line": 2732,
         "excerpt": {
-          "start_line": 2410,
+          "start_line": 2720,
           "text": "        parameter = start + (end - start) * index / count\n        local_x = radius1 * runtime.math.cos(parameter)\n        local_y = radius2 * runtime.math.sin(parameter)\n        points.append(\n            (\n                coordinates[0] + local_x * cosine_rotation - local_y * sine_rotation,\n                coordinates[1] + local_x * sine_rotation + local_y * cosine_rotation,\n            )\n        )\n    return points\n\n\ndef ellipse(\n    center: Any,\n    r1: Any,\n    r2: Any,\n    angle: Any = 0,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Return an optionally rotated ellipse centered at `(x, y)`.\"\"\"\n    options = _copy_options(options)\n    if not _option_has(options, \"aspect_ratio\"):\n        options[\"aspect_ratio\"] = 1.0\n    count = int(_option_pop(options, \"plot_points\", 100))\n    if count < 4:"
         }
       },
@@ -19310,7 +19310,7 @@
       "examples": [
         {
           "id": "src/baselib/graphics.py#e95372572f18dc14-e3b0c44298fc1c14",
-          "line": 4641,
+          "line": 4951,
           "source": "g = plot(sin(x), (x, 0, 2*pi), color='navy')",
           "want": "",
           "tags": [],
@@ -19326,7 +19326,7 @@
         },
         {
           "id": "src/baselib/graphics.py#130e66d323a7c490-6b86b273ff34fce1",
-          "line": 4642,
+          "line": 4952,
           "source": "len(g)",
           "want": "1\n",
           "tags": [],
@@ -21547,16 +21547,16 @@
         "name": "graphics_array",
         "qualified": "graphics_array",
         "path": "src/baselib/graphics.py",
-        "line": 3539,
+        "line": 3849,
         "excerpt": {
-          "start_line": 3527,
+          "start_line": 3837,
           "text": "        if hook is runtime.undefined:\n            raise NotImplementedError(\n                \"graphics file export is not available in this host\"\n            )\n        runtime.reflect.apply(\n            hook,\n            runtime.undefined,\n            [self, filename, options],\n        )\n        return self\n\n\ndef graphics_array(\n    graphics: Any,\n    rows: Any = None,\n    columns: Any = None,\n) -> GraphicsArray:\n    r\"\"\"\n    Arrange several two-dimensional graphics objects in a rectangular grid.\n\n    The input may already be a nested list of rows. For a flat list, specify\n    either `rows` or `columns`; omitting both creates one horizontal row.\n\n    ### Examples\n"
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#55d251b726925a2a-e3b0c44298fc1c14",
-          "line": 3553,
+          "line": 3863,
           "source": "G = graphics_array([plot(sin(x), (x, 0, 2*pi)), circle((0, 0), 1)])",
           "want": "",
           "tags": [],
@@ -21572,7 +21572,7 @@
         },
         {
           "id": "src/baselib/graphics.py#b4bac3d2ef3ddf50-cf4dabed2ce0f4fc",
-          "line": 3554,
+          "line": 3864,
           "source": "G.nrows(), G.ncols()",
           "want": "(1, 2)\n",
           "tags": [],
@@ -21634,7 +21634,7 @@
       "examples": [
         {
           "id": "src/baselib/graphics.py#e95372572f18dc14-e3b0c44298fc1c14",
-          "line": 4641,
+          "line": 4951,
           "source": "g = plot(sin(x), (x, 0, 2*pi), color='navy')",
           "want": "",
           "tags": [],
@@ -21650,7 +21650,7 @@
         },
         {
           "id": "src/baselib/graphics.py#130e66d323a7c490-6b86b273ff34fce1",
-          "line": 4642,
+          "line": 4952,
           "source": "len(g)",
           "want": "1\n",
           "tags": [],
@@ -24448,16 +24448,16 @@
         "name": "histogram",
         "qualified": "histogram",
         "path": "src/baselib/graphics.py",
-        "line": 2901,
+        "line": 3211,
         "excerpt": {
-          "start_line": 2889,
+          "start_line": 3199,
           "text": "        \"width\": 0.8,\n    }\n    if _option_has(options, \"color\") and not _option_has(options, \"rgbcolor\"):\n        options[\"rgbcolor\"] = _option_pop(options, \"color\")\n    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(Bar([float(value) for value in values], defaults))\n    return graphic\n\n\ndef histogram(datalist: Any, **options: Any) -> Graphics:\n    r\"\"\"\n    Compute and draw a histogram of numerical data.\n\n    Common Sage options include `bins`, `range`, `density`, `cumulative`,\n    `color`, `edgecolor`, `alpha`, and `label`.\n\n    ### Examples\n\n    ```sage\n    sage: histogram([1, 1, 2, 3], bins=3)\n    Graphics object consisting of 1 graphics primitive\n    ```"
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#17671abe261ba66e-441459f59cccc537",
-          "line": 2911,
+          "line": 3221,
           "source": "histogram([1, 1, 2, 3], bins=3)",
           "want": "Graphics object consisting of 1 graphics primitive\n",
           "tags": [],
@@ -24525,9 +24525,9 @@
         "name": "hue",
         "qualified": "hue",
         "path": "src/baselib/graphics.py",
-        "line": 2012,
+        "line": 2322,
         "excerpt": {
-          "start_line": 2000,
+          "start_line": 2310,
           "text": "    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(\n        Line(\n            [value[0] for value in normalized],\n            [value[1] for value in normalized],\n            defaults,\n        )\n    )\n    return graphic\n\n\ndef hue(\n    value: Any,\n    saturation: Any = 1,\n    brightness: Any = 1,\n) -> tuple[float, float, float]:\n    \"\"\"Return an RGB triple from hue, saturation, and brightness.\"\"\"\n    h = float(value) % 1.0\n    s = max(0.0, min(1.0, float(saturation)))\n    v = max(0.0, min(1.0, float(brightness)))\n    scaled = h * 6.0\n    sector = int(runtime.math.floor(scaled))\n    fraction = scaled - sector\n    p = v * (1.0 - s)"
         }
       },
@@ -24585,9 +24585,9 @@
         "name": "hyperbolic_arc",
         "qualified": "hyperbolic_arc",
         "path": "src/baselib/graphics.py",
-        "line": 2647,
+        "line": 2957,
         "excerpt": {
-          "start_line": 2635,
+          "start_line": 2945,
           "text": "        angle = start_angle + delta * index / float(resolution)\n        points.append(\n            runtime.math_tuple(\n                [\n                    center_x + radius * runtime.math.cos(angle),\n                    center_y + radius * runtime.math.sin(angle),\n                ]\n            )\n        )\n    return points\n\n\ndef hyperbolic_arc(\n    a: Any,\n    b: Any,\n    model: str = \"UHP\",\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot the hyperbolic geodesic from `a` to `b`.\"\"\"\n    options = _copy_options(options)\n    resolution = int(_option_pop(options, \"resolution\", 100))\n    points = _hyperbolic_geodesic_points(a, b, model, resolution)\n    answer = line(points, **options)\n    if str(model).upper() in (\"PD\", \"KM\"):\n        answer = answer + circle((0, 0), 1, axes=False, color=\"black\")"
         }
       },
@@ -24645,9 +24645,9 @@
         "name": "hyperbolic_polygon",
         "qualified": "hyperbolic_polygon",
         "path": "src/baselib/graphics.py",
-        "line": 2664,
+        "line": 2974,
         "excerpt": {
-          "start_line": 2652,
+          "start_line": 2962,
           "text": ") -> Graphics:\n    r\"\"\"Plot the hyperbolic geodesic from `a` to `b`.\"\"\"\n    options = _copy_options(options)\n    resolution = int(_option_pop(options, \"resolution\", 100))\n    points = _hyperbolic_geodesic_points(a, b, model, resolution)\n    answer = line(points, **options)\n    if str(model).upper() in (\"PD\", \"KM\"):\n        answer = answer + circle((0, 0), 1, axes=False, color=\"black\")\n        answer.set_aspect_ratio(1)\n    return answer\n\n\ndef hyperbolic_polygon(\n    points: Any,\n    model: str = \"UHP\",\n    resolution: int = 100,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot a polygon whose sides are hyperbolic geodesics.\"\"\"\n    vertices = list(points)\n    if len(vertices) == 0:\n        raise ValueError(\"cannot plot the empty polygon\")\n    if len(vertices) < 2:\n        raise ValueError(\"a hyperbolic polygon needs at least two vertices\")\n    sampled = []"
         }
       },
@@ -24705,9 +24705,9 @@
         "name": "hyperbolic_regular_polygon",
         "qualified": "hyperbolic_regular_polygon",
         "path": "src/baselib/graphics.py",
-        "line": 2711,
+        "line": 3021,
         "excerpt": {
-          "start_line": 2699,
+          "start_line": 3009,
           "text": "\ndef hyperbolic_triangle(\n    a: Any,\n    b: Any,\n    c: Any,\n    model: str = \"UHP\",\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot a hyperbolic triangle with vertices `a`, `b`, and `c`.\"\"\"\n    return hyperbolic_polygon([a, b, c], model=model, **options)\n\n\ndef hyperbolic_regular_polygon(\n    sides: int,\n    i_angle: Any,\n    center: Any = None,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot a regular hyperbolic polygon in the upper-half-plane model.\"\"\"\n    count = int(sides)\n    angle = float(i_angle)\n    if count <= 2:\n        raise ValueError(\"degenerated polygons (sides<=2) are not supported\")\n    if angle <= 0 or angle >= _PI:\n        raise ValueError(\"interior angle must be in the interval (0, pi)\")"
         }
       },
@@ -24765,9 +24765,9 @@
         "name": "hyperbolic_triangle",
         "qualified": "hyperbolic_triangle",
         "path": "src/baselib/graphics.py",
-        "line": 2700,
+        "line": 3010,
         "excerpt": {
-          "start_line": 2688,
+          "start_line": 2998,
           "text": "    options = _copy_options(options)\n    fill = bool(_option_pop(options, \"fill\", False))\n    if fill:\n        answer = polygon(sampled, **options)\n    else:\n        answer = line(sampled, **options)\n    if str(model).upper() in (\"PD\", \"KM\"):\n        answer = answer + circle((0, 0), 1, color=\"black\")\n        answer.set_aspect_ratio(1)\n    return answer\n\n\ndef hyperbolic_triangle(\n    a: Any,\n    b: Any,\n    c: Any,\n    model: str = \"UHP\",\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot a hyperbolic triangle with vertices `a`, `b`, and `c`.\"\"\"\n    return hyperbolic_polygon([a, b, c], model=model, **options)\n\n\ndef hyperbolic_regular_polygon(\n    sides: int,"
         }
       },
@@ -24878,9 +24878,9 @@
         "name": "implicit_plot",
         "qualified": "implicit_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4968,
+        "line": 5278,
         "excerpt": {
-          "start_line": 4956,
+          "start_line": 5266,
           "text": "    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphics_options[\"xmin\"] = xmin\n    graphics_options[\"xmax\"] = xmax\n    graphics_options[\"ymin\"] = ymin\n    graphics_options[\"ymax\"] = ymax\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(ComplexPlot(rgb_data, (xmin, xmax), (ymin, ymax), defaults))\n    return graphic\n\n\ndef implicit_plot(\n    function_value: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"\n    Plot the plane curve where a function is zero or an equality holds.\n    \"\"\"\n    if hasattr(function_value, \"_plot_zero_set_expression\"):\n        function_value = function_value._plot_zero_set_expression()\n    options = _copy_options(options)\n    options[\"contours\"] = [0]"
         }
       },
@@ -25179,9 +25179,9 @@
         "name": "line",
         "qualified": "line",
         "path": "src/baselib/graphics.py",
-        "line": 1985,
+        "line": 2295,
         "excerpt": {
-          "start_line": 1973,
+          "start_line": 2283,
           "text": "\ndef _graphics_options(options: dict[str, Any]) -> dict[str, Any]:\n    answer = {}\n    for name in _GRAPHICS_OPTION_NAMES:\n        if _option_has(options, name):\n            answer[name] = _option_pop(options, name)\n    for name in list(runtime.object.keys(options)):\n        if name[:7] == \"legend_\" and name not in (\"legend_label\", \"legend_color\"):\n            answer[name] = _option_pop(options, name)\n    return answer\n\n\ndef line(points: Any, **options: Any) -> Graphics:\n    \"\"\"Return a graphics object containing a line through `points`.\"\"\"\n    options = _copy_options(options)\n    normalized = _normalize_points(points)\n    defaults = {\n        \"alpha\": 1,\n        \"rgbcolor\": [0, 0, 1],\n        \"thickness\": 1,\n        \"legend_label\": None,\n        \"linestyle\": \"-\",\n    }\n    if _option_has(options, \"color\") and not _option_has(options, \"rgbcolor\"):\n        options[\"rgbcolor\"] = _option_pop(options, \"color\")"
         }
       },
@@ -25342,9 +25342,9 @@
         "name": "list_plot",
         "qualified": "list_plot",
         "path": "src/baselib/graphics.py",
-        "line": 5314,
+        "line": 5624,
         "excerpt": {
-          "start_line": 5302,
+          "start_line": 5612,
           "text": "    returned semantic object using Plotly-compatible HTML/data, without\n    requiring a Jupyter extension.\n    \"\"\"\n\n    answer = value\n    for other in others:\n        answer = answer + other\n    if len(options) and hasattr(answer, \"set_extra_kwds\"):\n        answer.set_extra_kwds(options)\n    return answer\n\n\ndef list_plot(\n    data: Any,\n    plotjoined: bool = False,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot a sequence of y-values or a sequence of `(x, y)` pairs.\"\"\"\n    options = _copy_options(options)\n    values = list(data)\n    if len(values) == 0:\n        return Graphics()\n    if isinstance(values[0], (list, tuple)):\n        points = [_point_pair(value) for value in values]\n    else:"
         }
       },
@@ -25402,9 +25402,9 @@
         "name": "list_plot_loglog",
         "qualified": "list_plot_loglog",
         "path": "src/baselib/graphics.py",
-        "line": 5388,
+        "line": 5698,
         "excerpt": {
-          "start_line": 5376,
+          "start_line": 5686,
           "text": "\n\ndef plot_semilogy(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot functions with a logarithmic vertical axis.\"\"\"\n    options[\"scale\"] = \"semilogy\"\n    return plot(funcs, *range_args, **options)\n\n\ndef list_plot_loglog(\n    data: Any,\n    plotjoined: bool = False,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot list data with logarithmic horizontal and vertical axes.\"\"\"\n    options[\"scale\"] = \"loglog\"\n    return list_plot(data, plotjoined=plotjoined, **options)\n\n\ndef list_plot_semilogx(\n    data: Any,\n    plotjoined: bool = False,"
         }
       },
@@ -25462,9 +25462,9 @@
         "name": "list_plot_semilogx",
         "qualified": "list_plot_semilogx",
         "path": "src/baselib/graphics.py",
-        "line": 5398,
+        "line": 5708,
         "excerpt": {
-          "start_line": 5386,
+          "start_line": 5696,
           "text": "\n\ndef list_plot_loglog(\n    data: Any,\n    plotjoined: bool = False,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot list data with logarithmic horizontal and vertical axes.\"\"\"\n    options[\"scale\"] = \"loglog\"\n    return list_plot(data, plotjoined=plotjoined, **options)\n\n\ndef list_plot_semilogx(\n    data: Any,\n    plotjoined: bool = False,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot list data with a logarithmic horizontal axis.\"\"\"\n    options[\"scale\"] = \"semilogx\"\n    return list_plot(data, plotjoined=plotjoined, **options)\n\n\ndef list_plot_semilogy(\n    data: Any,\n    plotjoined: bool = False,"
         }
       },
@@ -25522,9 +25522,9 @@
         "name": "list_plot_semilogy",
         "qualified": "list_plot_semilogy",
         "path": "src/baselib/graphics.py",
-        "line": 5408,
+        "line": 5718,
         "excerpt": {
-          "start_line": 5396,
+          "start_line": 5706,
           "text": "\n\ndef list_plot_semilogx(\n    data: Any,\n    plotjoined: bool = False,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot list data with a logarithmic horizontal axis.\"\"\"\n    options[\"scale\"] = \"semilogx\"\n    return list_plot(data, plotjoined=plotjoined, **options)\n\n\ndef list_plot_semilogy(\n    data: Any,\n    plotjoined: bool = False,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot list data with a logarithmic vertical axis.\"\"\"\n    options[\"scale\"] = \"semilogy\"\n    return list_plot(data, plotjoined=plotjoined, **options)\n\n\nline2d = line\npoint2d = point\npolygon2d = polygon"
         }
       },
@@ -25903,9 +25903,9 @@
         "name": "matrix_plot",
         "qualified": "matrix_plot",
         "path": "src/baselib/graphics.py",
-        "line": 5056,
+        "line": 5366,
         "excerpt": {
-          "start_line": 5044,
+          "start_line": 5354,
           "text": "        \"colorbar\": False,\n        \"alpha\": 1,\n        \"aspect_ratio\": 1,\n    }\n    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(Density(xvalues, yvalues, zvalues, defaults))\n    return graphic\n\n\ndef matrix_plot(\n    matrix_value: Any,\n    xrange: Any = None,\n    yrange: Any = None,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot a matrix or rectangular array as a color-valued grid.\"\"\"\n    if hasattr(matrix_value, \"nrows\") and hasattr(matrix_value, \"ncols\"):\n        row_count = int(matrix_value.nrows())\n        column_count = int(matrix_value.ncols())\n        values = [\n            [float(matrix_value[row, column]) for column in range(column_count)]\n            for row in range(row_count)"
         }
       },
@@ -27366,16 +27366,16 @@
         "name": "multi_graphics",
         "qualified": "multi_graphics",
         "path": "src/baselib/graphics.py",
-        "line": 3159,
+        "line": 3469,
         "excerpt": {
-          "start_line": 3147,
+          "start_line": 3457,
           "text": "        \"\"\"Save through the host graphics hook when one is installed.\"\"\"\n        hook = runtime.reflect.get(\n            runtime.global_object, \"__sagejs_graphics_save_hook__\"\n        )\n        if hook is runtime.undefined:\n            raise NotImplementedError(\n                \"graphics file export is not available in this host\"\n            )\n        runtime.reflect.apply(hook, runtime.undefined, [self, filename, options])\n        return self\n\n\ndef multi_graphics(graphics_list: Any) -> MultiGraphics:\n    r\"\"\"\n    Draw graphics at arbitrary positions on one common canvas.\n\n    Each entry is either a `Graphics` object at Sage's default full-canvas\n    position or `(graphic, (left, bottom, width, height))`, with coordinates\n    expressed as fractions of the canvas.\n\n    ### Examples\n\n    ```sage\n    sage: g1 = plot(sin(x), (x, -pi, pi))\n    sage: g2 = circle((0, 0), 1, color='red')"
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#e56965e227de7acb-e3b0c44298fc1c14",
-          "line": 3170,
+          "line": 3480,
           "source": "g1 = plot(sin(x), (x, -pi, pi))",
           "want": "",
           "tags": [],
@@ -27391,7 +27391,7 @@
         },
         {
           "id": "src/baselib/graphics.py#6cdbefe97dc33336-e3b0c44298fc1c14",
-          "line": 3171,
+          "line": 3481,
           "source": "g2 = circle((0, 0), 1, color='red')",
           "want": "",
           "tags": [],
@@ -27407,7 +27407,7 @@
         },
         {
           "id": "src/baselib/graphics.py#4b2c03786228dcdb-5568d4645dfaeadc",
-          "line": 3172,
+          "line": 3482,
           "source": "multi_graphics([g1, (g2, (0.2, 0.55, 0.3, 0.3))])",
           "want": "Multigraphics with 2 elements\n",
           "tags": [],
@@ -27942,9 +27942,9 @@
         "name": "parametric_plot",
         "qualified": "parametric_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4708,
+        "line": 5018,
         "excerpt": {
-          "start_line": 4696,
+          "start_line": 5006,
           "text": "            randomize=randomize,\n            initial_points=initial_points,\n        )\n        line_options = _copy_options(options)\n        color_value = color_values[index % len(color_values)]\n        if color_value is not None:\n            line_options[\"rgbcolor\"] = color_value\n        answer = answer + line(points, **line_options)\n    answer.set_extra_kwds(graphics_options)\n    return answer\n\n\ndef parametric_plot(\n    functions: Sequence[Any],\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot a two-component parametric plane curve.\"\"\"\n    components = list(functions)\n    if len(components) != 2:\n        raise ValueError(\"parametric_plot() requires exactly two components\")\n    minimum, maximum = _plot_range(range_args)\n    variable = _plot_variable(range_args)\n    count = int(_option_pop(options, \"plot_points\", 200))\n    if count < 2:"
         }
       },
@@ -28149,16 +28149,16 @@
         "name": "plot",
         "qualified": "TimeSeries.plot",
         "path": "src/baselib/graphics.py",
-        "line": 3673,
+        "line": 3983,
         "excerpt": {
-          "start_line": 3661,
+          "start_line": 3971,
           "text": "            maximum = _option_get(options, \"max\")\n        lower = None if minimum is None else float(minimum)\n        upper = None if maximum is None else float(maximum)\n        return TimeSeries(\n            [\n                value\n                for value in self._values\n                if (lower is None or value >= lower)\n                and (upper is None or value <= upper)\n            ]\n        )\n\n    def plot(self, **options: Any) -> Graphics:\n        return list_plot(self._values, plotjoined=True, **options)\n\n    def plot_histogram(self, **options: Any) -> Graphics:\n        options = _copy_options(options)\n        graphic = Graphics()\n        graphic.set_extra_kwds(_graphics_options(options))\n        graphic.add_primitive(Histogram(self._values, options))\n        return graphic\n\n\nclass Spline:\n    \"\"\"A natural cubic spline through a sequence of planar points.\"\"\""
         }
       },
       "examples": [
         {
           "id": "src/baselib/graphics.py#e95372572f18dc14-e3b0c44298fc1c14",
-          "line": 4641,
+          "line": 4951,
           "source": "g = plot(sin(x), (x, 0, 2*pi), color='navy')",
           "want": "",
           "tags": [],
@@ -28174,7 +28174,7 @@
         },
         {
           "id": "src/baselib/graphics.py#130e66d323a7c490-6b86b273ff34fce1",
-          "line": 4642,
+          "line": 4952,
           "source": "len(g)",
           "want": "1\n",
           "tags": [],
@@ -28242,9 +28242,9 @@
         "name": "plot_loglog",
         "qualified": "plot_loglog",
         "path": "src/baselib/graphics.py",
-        "line": 5358,
+        "line": 5668,
         "excerpt": {
-          "start_line": 5346,
+          "start_line": 5656,
           "text": "            if index + 1 < len(points):\n                path.append((points[index + 1][0], points[index][1]))\n        return line(path, **options)\n    answer = Graphics()\n    for index in range(len(points) - 1):\n        answer = answer + line(\n            [points[index], (points[index + 1][0], points[index][1])],\n            **options,\n        )\n    return answer\n\n\ndef plot_loglog(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot functions with logarithmic horizontal and vertical axes.\"\"\"\n    options[\"scale\"] = \"loglog\"\n    return plot(funcs, *range_args, **options)\n\n\ndef plot_semilogx(\n    funcs: Any,\n    *range_args: Any,"
         }
       },
@@ -28302,9 +28302,9 @@
         "name": "plot_semilogx",
         "qualified": "plot_semilogx",
         "path": "src/baselib/graphics.py",
-        "line": 5368,
+        "line": 5678,
         "excerpt": {
-          "start_line": 5356,
+          "start_line": 5666,
           "text": "\n\ndef plot_loglog(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot functions with logarithmic horizontal and vertical axes.\"\"\"\n    options[\"scale\"] = \"loglog\"\n    return plot(funcs, *range_args, **options)\n\n\ndef plot_semilogx(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot functions with a logarithmic horizontal axis.\"\"\"\n    options[\"scale\"] = \"semilogx\"\n    return plot(funcs, *range_args, **options)\n\n\ndef plot_semilogy(\n    funcs: Any,\n    *range_args: Any,"
         }
       },
@@ -28362,9 +28362,9 @@
         "name": "plot_semilogy",
         "qualified": "plot_semilogy",
         "path": "src/baselib/graphics.py",
-        "line": 5378,
+        "line": 5688,
         "excerpt": {
-          "start_line": 5366,
+          "start_line": 5676,
           "text": "\n\ndef plot_semilogx(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot functions with a logarithmic horizontal axis.\"\"\"\n    options[\"scale\"] = \"semilogx\"\n    return plot(funcs, *range_args, **options)\n\n\ndef plot_semilogy(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Plot functions with a logarithmic vertical axis.\"\"\"\n    options[\"scale\"] = \"semilogy\"\n    return plot(funcs, *range_args, **options)\n\n\ndef list_plot_loglog(\n    data: Any,\n    plotjoined: bool = False,"
         }
       },
@@ -28422,9 +28422,9 @@
         "name": "plot_slope_field",
         "qualified": "plot_slope_field",
         "path": "src/baselib/graphics.py",
-        "line": 5149,
+        "line": 5459,
         "excerpt": {
-          "start_line": 5137,
+          "start_line": 5447,
           "text": "        PlotField(\n            sampled[0],\n            sampled[1],\n            sampled[2],\n            sampled[3],\n            sampled[4],\n            defaults,\n        )\n    )\n    return graphic\n\n\ndef plot_slope_field(\n    function_value: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"\n    Plot short normalized line segments with slope `function_value`.\n    \"\"\"\n    xvariable = _plot_variable([xrange])\n    yvariable = _plot_variable([yrange])\n    slope = _plot_callable_2d(function_value, xvariable, yvariable)\n"
         }
       },
@@ -28482,9 +28482,9 @@
         "name": "plot_step_function",
         "qualified": "plot_step_function",
         "path": "src/baselib/graphics.py",
-        "line": 5333,
+        "line": 5643,
         "excerpt": {
-          "start_line": 5321,
+          "start_line": 5631,
           "text": "    values = list(data)\n    if len(values) == 0:\n        return Graphics()\n    if isinstance(values[0], (list, tuple)):\n        points = [_point_pair(value) for value in values]\n    else:\n        points = [(float(index), float(values[index])) for index in range(len(values))]\n    if plotjoined:\n        return line(points, **options)\n    return point(points, **options)\n\n\ndef plot_step_function(\n    values: Any,\n    vertical_lines: bool = True,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot the step function defined by a sequence of `(x, y)` pairs.\"\"\"\n    points = sorted([_point_pair(value) for value in values])\n    if len(points) <= 1:\n        return line([], **options)\n    if vertical_lines:\n        path = []\n        for index in range(len(points)):\n            path.append(points[index])"
         }
       },
@@ -28542,9 +28542,9 @@
         "name": "plot_vector_field",
         "qualified": "plot_vector_field",
         "path": "src/baselib/graphics.py",
-        "line": 5108,
+        "line": 5418,
         "excerpt": {
-          "start_line": 5096,
+          "start_line": 5406,
           "text": "        \"flip_y\": True,\n        \"ticks_integer\": True,\n        \"aspect_ratio\": 1,\n    }\n    _option_update(defaults, _copy_options(options))\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(Density(xvalues, yvalues, values, defaults))\n    return graphic\n\n\ndef plot_vector_field(\n    functions: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"\n    Plot a two-dimensional vector field on a rectangular sample grid.\n\n    The two components may be symbolic expressions or callables.  Invalid\n    values are omitted, matching Sage's masked-vector behavior.\n    \"\"\"\n    defaults = {"
         }
       },
@@ -28679,9 +28679,9 @@
         "name": "plot3d",
         "qualified": "Arrow.plot3d",
         "path": "src/baselib/graphics.py",
-        "line": 489,
+        "line": 799,
         "excerpt": {
-          "start_line": 477,
+          "start_line": 787,
           "text": "            result[\"rgbcolor\"] = _option_pop(converted, \"rgbcolor\")\n        if _option_has(converted, \"alpha\"):\n            result[\"opacity\"] = _option_pop(converted, \"alpha\")\n        for name in (\"legend_color\", \"legend_label\"):\n            _option_pop(converted, name)\n        unknown = runtime.object.keys(converted)\n        if len(unknown):\n            raise NotImplementedError(\n                \"Unknown plot3d equivalent for \" + \", \".join(unknown)\n            )\n        return result\n\n    def plot3d(self, ztail: Any = 0, zhead: Any = 0, **options: Any) -> Any:\n        from graphics3d import line3d\n\n        converted = self._plot3d_options()\n        _option_update(converted, options)\n        return line3d(\n            [\n                (self.xtail, self.ytail, float(ztail)),\n                (self.xhead, self.yhead, float(zhead)),\n            ],\n            arrow_head=True,\n            **converted,\n        )"
         }
       },
@@ -28739,9 +28739,9 @@
         "name": "point",
         "qualified": "point",
         "path": "src/baselib/graphics.py",
-        "line": 2851,
+        "line": 3161,
         "excerpt": {
-          "start_line": 2839,
+          "start_line": 3149,
           "text": ") -> Any:\n    \"\"\"Return a two- or three-dimensional arrow according to its points.\"\"\"\n    try:\n        return arrow2d(tailpoint, headpoint, **options)\n    except ValueError:\n        if _option_has(options, \"path\"):\n            raise\n        from graphics3d import arrow3d\n\n        return arrow3d(tailpoint, headpoint, **options)\n\n\ndef point(points: Any, **options: Any) -> Graphics:\n    \"\"\"Return a graphics object containing one or more points.\"\"\"\n    options = _copy_options(options)\n    normalized = _normalize_points(points)\n    defaults = {\n        \"alpha\": 1,\n        \"rgbcolor\": [0, 0, 1],\n        \"size\": 10,\n        \"legend_label\": None,\n        \"marker\": \"circle\",\n    }\n    if _option_has(options, \"color\") and not _option_has(options, \"rgbcolor\"):\n        options[\"rgbcolor\"] = _option_pop(options, \"color\")"
         }
       },
@@ -28962,9 +28962,9 @@
         "name": "polar_plot",
         "qualified": "polar_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4754,
+        "line": 5064,
         "excerpt": {
-          "start_line": 4742,
+          "start_line": 5052,
           "text": "\n            callables.append(constant)\n    step = (maximum - minimum) / float(count - 1)\n    points = []\n    for index in range(count):\n        value = maximum if index == count - 1 else minimum + index * step\n        points.append(\n            (_finite_value(callables[0](value)), _finite_value(callables[1](value)))\n        )\n    return line(points, **options)\n\n\ndef polar_plot(\n    funcs: Any,\n    *range_args: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"\n    Plot one or more functions in polar coordinates.\n\n    The input function gives the radius `r` as a function of angle `theta`.\n    All adaptive sampling and line options accepted by `plot` are supported.\n    \"\"\"\n    radial = plot(funcs, *range_args, **options)\n    answer = Graphics()"
         }
       },
@@ -29022,9 +29022,9 @@
         "name": "polygon",
         "qualified": "polygon",
         "path": "src/baselib/graphics.py",
-        "line": 2952,
+        "line": 3262,
         "excerpt": {
-          "start_line": 2940,
+          "start_line": 3250,
           "text": "    options = _copy_options(options)\n    if _option_has(options, \"markersize\") and not _option_has(options, \"size\"):\n        options[\"size\"] = _option_pop(options, \"markersize\")\n    if _option_has(options, \"facecolor\") and not _option_has(options, \"color\"):\n        options[\"color\"] = _option_pop(options, \"facecolor\")\n    if _option_has(options, \"edgecolor\") and not _option_has(\n        options, \"markeredgecolor\"\n    ):\n        options[\"markeredgecolor\"] = _option_pop(options, \"edgecolor\")\n    return point(datalist, **options)\n\n\ndef polygon(points: Any, **options: Any) -> Graphics:\n    \"\"\"Return a filled polygon through `points`.\"\"\"\n    options = _copy_options(options)\n    normalized = _normalize_points(points)\n    defaults = {\n        \"alpha\": 1,\n        \"rgbcolor\": [0, 0, 1],\n        \"thickness\": 1,\n        \"legend_label\": None,\n        \"linestyle\": \"-\",\n    }\n    if _option_has(options, \"color\") and not _option_has(options, \"rgbcolor\"):\n        options[\"rgbcolor\"] = _option_pop(options, \"color\")"
         }
       },
@@ -29737,9 +29737,9 @@
         "name": "rainbow",
         "qualified": "rainbow",
         "path": "src/baselib/graphics.py",
-        "line": 2305,
+        "line": 2615,
         "excerpt": {
-          "start_line": 2293,
+          "start_line": 2603,
           "text": "        raise AttributeError(\"unknown color '\" + name + \"'\")\n\n\n_color_values = {}\nfor _color_name in _NAMED_COLORS:\n    _color_values[_color_name] = Color(_option_get(_NAMED_COLORS, _color_name))\ncolors = ColorsDict(_color_values)\nfor _color_name in _NAMED_COLORS:\n    colors[_color_name] = _option_get(_color_values, _color_name)\n    runtime.reflect.set(runtime.global_object, _color_name, colors[_color_name])\n\n\ndef rainbow(count: int, format: str = \"hex\") -> list[Any]:\n    \"\"\"Return `count` evenly spaced hues as hex strings or RGB tuples.\"\"\"\n    size = int(count)\n    values = [hue(index / float(size)) for index in range(size)]\n    if format == \"rgbtuple\":\n        return values\n    if format == \"hex\":\n        return [Color(value).html_color() for value in values]\n    raise ValueError(\"format must be 'hex' or 'rgbtuple'\")\n\n\nclass Colormaps(dict):  # pyright: ignore[reportMissingTypeArgument]\n    \"\"\"Small portable collection of common Plotly-compatible colormaps.\"\"\""
         }
       },
@@ -29913,9 +29913,9 @@
         "name": "region_plot",
         "qualified": "region_plot",
         "path": "src/baselib/graphics.py",
-        "line": 4990,
+        "line": 5300,
         "excerpt": {
-          "start_line": 4978,
+          "start_line": 5288,
           "text": "        function_value = function_value._plot_zero_set_expression()\n    options = _copy_options(options)\n    options[\"contours\"] = [0]\n    options[\"colorbar\"] = False\n    if not _option_has(options, \"fill\"):\n        options[\"fill\"] = False\n    if _option_has(options, \"fillcolor\") and not _option_has(options, \"cmap\"):\n        fillcolor = _option_get(options, \"fillcolor\")\n        options[\"cmap\"] = [fillcolor, fillcolor]\n    return contour_plot(function_value, xrange, yrange, **options)\n\n\ndef region_plot(\n    functions: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"Plot the region where one or more boolean functions are true.\"\"\"\n    options = _copy_options(options)\n    plot_points = _option_pop(options, \"plot_points\", 100)\n    xminimum, xmaximum = _plot_range([xrange])\n    yminimum, ymaximum = _plot_range([yrange])\n    xvariable = _plot_variable([xrange])\n    yvariable = _plot_variable([yrange])"
         }
       },
@@ -30026,9 +30026,9 @@
         "name": "rgbcolor",
         "qualified": "rgbcolor",
         "path": "src/baselib/graphics.py",
-        "line": 2153,
+        "line": 2463,
         "excerpt": {
-          "start_line": 2141,
+          "start_line": 2451,
           "text": "            return minimum + (maximum - minimum) * position * 6.0\n        if position < 0.5:\n            return maximum\n        if position < 2.0 / 3.0:\n            return minimum + (maximum - minimum) * (2.0 / 3.0 - position) * 6.0\n        return minimum\n\n    return runtime.math_tuple(\n        [component(1.0 / 3.0), component(0), component(-1.0 / 3.0)]\n    )\n\n\ndef rgbcolor(value: Any, space: str = \"rgb\") -> tuple[float, float, float]:\n    \"\"\"Convert a Sage color specification to an RGB triple.\"\"\"\n    if hasattr(value, \"rgb\"):\n        return value.rgb()\n    if runtime.jstype(value) == \"string\":\n        return _html_rgb(value)\n    values = list(value)\n    if len(values) != 3:\n        raise ValueError(\"a color must contain exactly three components\")\n    components = [_color_mod_one(component) for component in values]\n    normalized_space = runtime.reflect.apply(\n        runtime.reflect.get(runtime.string_class.prototype, \"toLowerCase\"),\n        space,"
         }
       },
@@ -30192,9 +30192,9 @@
         "name": "scatter_plot",
         "qualified": "scatter_plot",
         "path": "src/baselib/graphics.py",
-        "line": 2938,
+        "line": 3248,
         "excerpt": {
-          "start_line": 2926,
+          "start_line": 3236,
           "text": "        \"bins\": 10,\n    }\n    if _option_has(options, \"color\") and not _option_has(options, \"rgbcolor\"):\n        options[\"rgbcolor\"] = _option_pop(options, \"color\")\n    _option_update(defaults, options)\n    graphics_options = _graphics_options(defaults)\n    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(Histogram([float(value) for value in values], defaults))\n    return graphic\n\n\ndef scatter_plot(datalist: Any, **options: Any) -> Graphics:\n    r\"\"\"Return a Sage-compatible scatter plot of `(x, y)` points.\"\"\"\n    options = _copy_options(options)\n    if _option_has(options, \"markersize\") and not _option_has(options, \"size\"):\n        options[\"size\"] = _option_pop(options, \"markersize\")\n    if _option_has(options, \"facecolor\") and not _option_has(options, \"color\"):\n        options[\"color\"] = _option_pop(options, \"facecolor\")\n    if _option_has(options, \"edgecolor\") and not _option_has(\n        options, \"markeredgecolor\"\n    ):\n        options[\"markeredgecolor\"] = _option_pop(options, \"edgecolor\")\n    return point(datalist, **options)\n"
         }
       },
@@ -30283,9 +30283,9 @@
         "name": "show",
         "qualified": "Graphics.show",
         "path": "src/baselib/graphics.py",
-        "line": 1945,
+        "line": 2255,
         "excerpt": {
-          "start_line": 1933,
+          "start_line": 2243,
           "text": "        )\n        if hook is runtime.undefined:\n            raise NotImplementedError(\n                \"graphics file export is not available in this host\"\n            )\n        runtime.reflect.apply(\n            hook,\n            runtime.undefined,\n            [self, filename, options],\n        )\n        return self\n\n    def show(self, **options: Any) -> Graphics:\n        if len(options):\n            self.set_extra_kwds(options)\n        return self\n\n\ndef _graphics_from_plotly(figure: Any) -> Graphics:\n    \"\"\"Convert a renderer-neutral Plotly figure to composable `Graphics`.\"\"\"\n    answer = Graphics()\n    data = runtime.reflect.get(figure, \"data\")\n    if data is not runtime.undefined:\n        for trace in data:\n            answer.add_primitive(_PlotlyPrimitive(trace))"
         }
       },
@@ -30590,9 +30590,9 @@
         "name": "streamline_plot",
         "qualified": "streamline_plot",
         "path": "src/baselib/graphics.py",
-        "line": 5179,
+        "line": 5489,
         "excerpt": {
-          "start_line": 5167,
+          "start_line": 5477,
           "text": "        current = float(slope(xvalue, yvalue))\n        return current / runtime.math.sqrt(current * current + 1.0)\n\n    slope_options = {\n        \"headaxislength\": 0,\n        \"headlength\": 1e-9,\n        \"pivot\": \"middle\",\n    }\n    _option_update(slope_options, _copy_options(options))\n    return plot_vector_field((horizontal, vertical), xrange, yrange, **slope_options)\n\n\ndef streamline_plot(\n    functions: Any,\n    xrange: Any,\n    yrange: Any,\n    **options: Any,\n) -> Graphics:\n    r\"\"\"\n    Plot integral curves of a vector field or first-order slope field.\n\n    Streamlines are integrated in both directions with a deterministic\n    midpoint method.  `density` controls seed count and integration step;\n    `start_points` supplies explicit seeds.\n    \"\"\""
         }
       },
@@ -30800,9 +30800,9 @@
         "name": "text",
         "qualified": "text",
         "path": "src/baselib/graphics.py",
-        "line": 2986,
+        "line": 3296,
         "excerpt": {
-          "start_line": 2974,
+          "start_line": 3284,
           "text": "    graphic = Graphics()\n    graphic.set_extra_kwds(graphics_options)\n    graphic.add_primitive(\n        Polygon(\n            [value[0] for value in normalized],\n            [value[1] for value in normalized],\n            defaults,\n        )\n    )\n    return graphic\n\n\ndef text(\n    string: Any,\n    position: Any,\n    **options: Any,\n) -> Graphics:\n    \"\"\"Return a graphics object containing a positioned text label.\"\"\"\n    options = _copy_options(options)\n    normalized_position = _point_pair(position)\n    defaults = {\n        \"alpha\": 1,\n        \"rgbcolor\": \"black\",\n        \"fontsize\": 12,\n        \"textposition\": \"middle center\","
         }
       },
