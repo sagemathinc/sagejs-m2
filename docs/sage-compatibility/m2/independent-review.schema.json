@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-independent-review-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "reviewer",
+    "reviewedTip",
+    "decision",
+    "disposition",
+    "summary"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-independent-review"},
+    "clusterId": {"type": "string", "pattern": "^clu-[0-9]{6}$"},
+    "reviewer": {"type": "string", "minLength": 1},
+    "reviewedTip": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "decision": {"const": "accepted"},
+    "disposition": {"const": "bounded-feasibility"},
+    "summary": {"type": "string", "minLength": 1}
+  }
+}

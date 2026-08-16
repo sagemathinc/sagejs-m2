@@ -26,6 +26,7 @@ class FinalDispositionTests(unittest.TestCase):
 
     def test_basis_receipts_are_exact(self) -> None:
         value = json.loads((HERE / "final-dispositions.json").read_text())
+        review_schema = json.loads((HERE / "independent-review.schema.json").read_text())
         for record in value["records"]:
             for item in record["basis"]:
                 path = REPO / item["path"]
@@ -38,6 +39,36 @@ class FinalDispositionTests(unittest.TestCase):
                     text=True,
                 ).strip()
                 self.assertEqual(blob, item["gitBlob"])
+                if path.name == "review.json" and json.loads(data).get(
+                    "artifactKind"
+                ) == "sagejs-m2-independent-review":
+                    review = json.loads(data)
+                    Draft202012Validator(review_schema).validate(review)
+                    ancestry = subprocess.run(
+                        [
+                            "git",
+                            "merge-base",
+                            "--is-ancestor",
+                            review["reviewedTip"],
+                            "HEAD",
+                        ],
+                        cwd=REPO,
+                        check=False,
+                    )
+                    if ancestry.returncode:
+                        subprocess.run(
+                            [
+                                "git",
+                                "diff",
+                                "--quiet",
+                                review["reviewedTip"],
+                                "HEAD",
+                                "--",
+                                path.parent.relative_to(REPO).as_posix(),
+                            ],
+                            cwd=REPO,
+                            check=True,
+                        )
 
     def test_generator_is_current(self) -> None:
         subprocess.run(
