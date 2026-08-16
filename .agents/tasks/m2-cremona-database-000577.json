@@ -4,7 +4,7 @@
   "id": "m2-cremona-database-000577",
   "title": "M2 Cremona database cluster",
   "lane": "elliptic-curves",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-000577, implementing the full selected contract only if pinned licensable data and portable semantics are feasible, otherwise closing a deterministic bounded-feasibility plan.",
   "base_commit": "7d1e7c7348c0697e290e2c4692bdc3421b7982a7",
@@ -30,6 +30,7 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-000577/test_feasibility.py",
     "pnpm test:baselib:strict",
     "pnpm test:native",
     "pnpm bench:elliptic-curves"
@@ -74,11 +75,148 @@
       "commit": "c91fbf96b9515586f37ceb5fab90298a40a95a70",
       "workspace_fingerprint": "b8a2957a4a416c1e10a2bb0b3fa46687667d7c684785492cc196cbdae6e38314",
       "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 41.135,
+      "started_at": "2026-08-16T15:57:53.332Z",
+      "commit": "757defee2b273fddb79d05c92936269b76ab1788",
+      "workspace_fingerprint": "b8a2957a4a416c1e10a2bb0b3fa46687667d7c684785492cc196cbdae6e38314",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 1571.449,
+      "started_at": "2026-08-16T15:58:43.409Z",
+      "commit": "db792fb651fcc2a8ce09f1c69dc944ac189994ec",
+      "workspace_fingerprint": "32553018e02e6cb35a4e83dc4f4d2381421a45f610624164d17e83d2e9de163e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000577/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.105,
+      "started_at": "2026-08-16T16:29:29.939Z",
+      "commit": "e25c6e1ad9a9b3480d013cd68bd04247c427efab",
+      "workspace_fingerprint": "c576caffde516a4dc57d262e4362778d649633cd202cc5822c462c829a623b17",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 32.762,
+      "started_at": "2026-08-16T16:29:44.179Z",
+      "commit": "e25c6e1ad9a9b3480d013cd68bd04247c427efab",
+      "workspace_fingerprint": "c576caffde516a4dc57d262e4362778d649633cd202cc5822c462c829a623b17",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm bench:elliptic-curves",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 16.759,
+      "started_at": "2026-08-16T16:56:54.458Z",
+      "commit": "e25c6e1ad9a9b3480d013cd68bd04247c427efab",
+      "workspace_fingerprint": "c576caffde516a4dc57d262e4362778d649633cd202cc5822c462c829a623b17",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000577/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 10.616,
+      "started_at": "2026-08-16T17:01:52.513Z",
+      "commit": "0b68ec248b83a17ce12233353f9858c1900632d5",
+      "workspace_fingerprint": "bfadea455d8181e0a655180c54b4a4247425b5205f10398bf14b075d0abb061a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 29.063,
+      "started_at": "2026-08-16T17:02:04.151Z",
+      "commit": "0b68ec248b83a17ce12233353f9858c1900632d5",
+      "workspace_fingerprint": "bfadea455d8181e0a655180c54b4a4247425b5205f10398bf14b075d0abb061a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm bench:elliptic-curves",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 14.834,
+      "started_at": "2026-08-16T17:02:36.048Z",
+      "commit": "0b68ec248b83a17ce12233353f9858c1900632d5",
+      "workspace_fingerprint": "bfadea455d8181e0a655180c54b4a4247425b5205f10398bf14b075d0abb061a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1317.824,
+      "started_at": "2026-08-16T17:02:54.718Z",
+      "commit": "0b68ec248b83a17ce12233353f9858c1900632d5",
+      "workspace_fingerprint": "bfadea455d8181e0a655180c54b4a4247425b5205f10398bf14b075d0abb061a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000577/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.348,
+      "started_at": "2026-08-16T17:25:50.274Z",
+      "commit": "e1c7d498f6961becd23c7e6d21108ccd6a5fdaf4",
+      "workspace_fingerprint": "8018848f83a0b8616bed873949d2ff09d7576268b2fab1abdd6588a67eb470bb",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 27.197,
+      "started_at": "2026-08-16T17:26:00.880Z",
+      "commit": "e1c7d498f6961becd23c7e6d21108ccd6a5fdaf4",
+      "workspace_fingerprint": "8018848f83a0b8616bed873949d2ff09d7576268b2fab1abdd6588a67eb470bb",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm bench:elliptic-curves",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 15.754,
+      "started_at": "2026-08-16T17:26:29.390Z",
+      "commit": "e1c7d498f6961becd23c7e6d21108ccd6a5fdaf4",
+      "workspace_fingerprint": "8018848f83a0b8616bed873949d2ff09d7576268b2fab1abdd6588a67eb470bb",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 811.564,
+      "started_at": "2026-08-16T17:26:49.187Z",
+      "commit": "e1c7d498f6961becd23c7e6d21108ccd6a5fdaf4",
+      "workspace_fingerprint": "8018848f83a0b8616bed873949d2ff09d7576268b2fab1abdd6588a67eb470bb",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently approved exact bounded-feasibility candidate for frozen clu-000577 at substantive commit 0b68ec24: 1 operation / 7 runnable occurrences (2 optional), all 4 historical PARI clues dispositioned, 10 freshly regenerated Sage 10.9 mini/full oracle runs bound byte-for-byte to the committed probe, exact label-constructor success/absence behavior, exact standard and optional 20190911 data receipts, fail-closed optional-data integrity contracts, exact pilot representative-operation drift guards, implementation-package-only occurrence coverage, closed generated schemas, a finite 5-package 8-15 person-day plan, and focused validation passing 12/12. Current-tip strict, native, and elliptic benchmark receipts all pass. This lane intentionally does not claim an implementation because correct resource, npm/SEA, and elliptic-curve changes cross shared integration ownership.",
+    "risks": [
+      "Package-era license metadata differs between Sage/conda/Debian and maintained ecdata; implementation must use the documented conservative notices and close legal/source-regeneration review before committing data.",
+      "A correct implementation touches shared runtime resource discovery and npm/SEA accounting, so integration must coordinate with existing graph and Conway data resources.",
+      "The 613,924,864-byte optional database must remain an opt-in checksum-pinned capability; bundling it in the core package would violate the measured packaging plan."
+    ],
+    "next_steps": [
+      "Cherry-pick the complete lane range through the final review receipt into the M2 integration branch.",
+      "Schedule the five work packages only through integration ownership; do not implement a partial hard-coded record table."
+    ]
   }
 }
