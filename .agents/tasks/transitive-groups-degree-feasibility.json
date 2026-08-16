@@ -34,7 +34,8 @@
     "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
     "pnpm parallel:check",
     "pnpm docs:check",
-    "pnpm test:baselib:strict"
+    "pnpm test:baselib:strict",
+    "pnpm test:tutorial"
   ],
   "runs": [
     {
@@ -106,6 +107,66 @@
       "commit": "a7ec2919fd4661e465247e0361a35ad23a2170df",
       "workspace_fingerprint": "5293365dba706ba5e81dcf82770dccd1b746521e8368af33f814de74a4bae46e",
       "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.785,
+      "started_at": "2026-08-16T19:29:25.993Z",
+      "commit": "c023f1bd7272cd7ef9302e43e5d86deb29e0bbf3",
+      "workspace_fingerprint": "7a955e42f15f85980e53dd43acc8d5112939b8620fbf57261928c9e4b29c67e3",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 20.536,
+      "started_at": "2026-08-16T19:29:29.565Z",
+      "commit": "c023f1bd7272cd7ef9302e43e5d86deb29e0bbf3",
+      "workspace_fingerprint": "7a955e42f15f85980e53dd43acc8d5112939b8620fbf57261928c9e4b29c67e3",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 272.088,
+      "started_at": "2026-08-16T19:29:54.809Z",
+      "commit": "c023f1bd7272cd7ef9302e43e5d86deb29e0bbf3",
+      "workspace_fingerprint": "7a955e42f15f85980e53dd43acc8d5112939b8620fbf57261928c9e4b29c67e3",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 0.707,
+      "started_at": "2026-08-16T19:34:30.935Z",
+      "commit": "c023f1bd7272cd7ef9302e43e5d86deb29e0bbf3",
+      "workspace_fingerprint": "7a955e42f15f85980e53dd43acc8d5112939b8620fbf57261928c9e4b29c67e3",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 276.449,
+      "started_at": "2026-08-16T19:34:46.768Z",
+      "commit": "c023f1bd7272cd7ef9302e43e5d86deb29e0bbf3",
+      "workspace_fingerprint": "7a955e42f15f85980e53dd43acc8d5112939b8620fbf57261928c9e4b29c67e3",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.712,
+      "started_at": "2026-08-16T19:39:40.809Z",
+      "commit": "c023f1bd7272cd7ef9302e43e5d86deb29e0bbf3",
+      "workspace_fingerprint": "7a955e42f15f85980e53dd43acc8d5112939b8620fbf57261928c9e4b29c67e3",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
@@ -114,7 +175,8 @@
       "The selected surface requires Sage.js-owned group algorithms and repository-owned deterministic transitive-group data; neither is currently present.",
       "Individual in-process libgap calls in the Sage authority are not dynamically instrumented; all 66 historical clues and runtime observations are qualified as offline replacement facts only, never a Sage.js dependency plan.",
       "Benchmark samples cover method-cache behavior on already-constructed parents only at degrees 4, 8, 10, and 12 and make no extrapolation beyond degree 12.",
-      "Only Linux x64 has a measured platform receipt in this feasibility lane; the integration tutorial gate is independently green at 662/662 on d4304fd6."
+      "The lane-local base reproduces 656/662 tutorial checks with six inherited tour_rings failures; the integration tutorial gate is independently green at 662/662 on d4304fd6.",
+      "Only Linux x64 has a measured platform receipt in this feasibility lane."
     ],
     "next_steps": [
       "Hand the independently accepted corrected evidence tip and its validation-receipt descendant to integration without merging this lane; the durable reviewer receipt is docs/sage-compatibility/m2/clusters/clu-000001/independent-review.json.",
