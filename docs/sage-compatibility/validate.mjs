@@ -40,6 +40,11 @@ const taxonomy = await json("taxonomy.json");
 const m1 = await json("generated/sage-10.9/manifest.json");
 const exportRuntime = await json("generated/sage-10.9/public-export-runtime-validation.json");
 const m1Sagejs = await json("generated/sagejs-950f0134/manifest.json");
+const packageAuditComposite = await json("generated/sage-10.9/package-audit-composite/manifest.json");
+const publicSymbolAccounting = await json("generated/sage-10.9/public-symbol-accounting/manifest.json");
+const publicSymbolGapReview = await json("generated/sage-10.9/public-symbol-accounting/gap-review/manifest.json");
+const reviewedCapabilityAccounting = await json("generated/sage-10.9/public-symbol-accounting/reviewed-capability-accounting/manifest.json");
+const independentAuditFrames = await json("generated/sage-10.9/audit-frames/manifest.json");
 const auditPlan = await json("audit-plan.json");
 
 function sha256(value) {
@@ -97,6 +102,11 @@ const toolingPaths = new Map([
   ["m1-native-doctest-extractor", { path: "extract-m1-doctests.py", version: 1 }],
   ["m1-package-decision-generator", { path: "generate-m1-package-decisions.mjs", version: 1 }],
   ["m1-package-extractor", { path: "extract-m1-packages.mjs", version: 1 }],
+  ["m1-package-audit-composite-generator", { path: "package-audit-composite/generate.mjs", version: 1 }],
+  ["m1-package-audit-composite-schema", { path: "package-audit-composite/package-audit-record.schema.json", version: 1 }],
+  ["m1-public-symbol-accounting-generator", { path: "generate-m1-public-symbol-accounting.py", version: 1 }],
+  ["m1-public-symbol-gap-review", { path: "public-symbol-gap-review/review.py", version: 1 }],
+  ["m1-reviewed-capability-accounting-generator", { path: "generate-m1-reviewed-capability-accounting.py", version: 1 }],
   ["m1-root-generator", { path: "generate-m1.mjs", version: 1 }],
   ["m1-sagejs-mapper", { path: "extract-m1-sagejs.mjs", version: 1 }],
   ["m1-sphinx-extractor", { path: "extract-m1-sphinx.py", version: 1 }],
@@ -142,6 +152,45 @@ assert(m1.counts.clusters.cyclicSerialBlockerSccs === 0, "reviewed dependency gr
 assert(m1.counts.backendAttribution.clues === 6326, "unexpected static backend clue count");
 assert(m1.counts.backendAttribution.replacementWorkItems === 79, "unexpected backend replacement queue count");
 assert(m1.counts.packageDecisions.packages === 437, "package decisions must cover every package manifest");
+assert(m1.counts.packageAuditComposite.packages === 437, "package audit composite must join every package manifest and decision");
+assert(m1.counts.packageAuditComposite.recordsWithUnresolvedFields === 437, "package composite must preserve unresolved decision fields");
+assert(m1.counts.publicSymbolAccounting.normalizedPublicSurfaceFacts === 64799, "public-symbol accounting union must contain 64,799 facts");
+assert(m1.counts.publicSymbolAccounting.runtimeObjectOccurrences === 43857, "unexpected public-symbol runtime occurrence count");
+assert(m1.counts.publicSymbolAccounting.typedGapFacts === 15940, "unexpected typed public-symbol gap count");
+assert(m1.counts.publicSymbolAccounting.semanticGapGroups === 15548, "unexpected semantic public-symbol gap group count");
+assert(m1.counts.publicSymbolAccounting.repeatedSemanticGapObservations === 392, "unexpected repeated semantic-gap observation count");
+assert(m1.counts.publicSymbolAccounting.namespaceExports === 5002, "unexpected namespace alias fact count");
+assert(m1.counts.publicSymbolAccounting.reviewedGapAssignments === 0, "base public-symbol accounting must remain an immutable unreviewed proposal frame");
+assert(m1.counts.publicSymbolAccounting.unreviewedGapAssignments === 15940, "base public-symbol accounting proposal count drift");
+assert(Object.entries(publicSymbolAccounting.gates).every(([gate, value]) =>
+  gate === "pinnedPublicSymbolAuthority" ? value === false : value === true
+), "public-symbol accounting has a failed or dishonest authority gate");
+assert(publicSymbolAccounting.semanticGapIdentity.version === "m1-semantic-gap-subject-v1", "unexpected semantic-gap identity version");
+assert(publicSymbolAccounting.artifacts
+  .filter(({ name }) => name.startsWith("semantic-gap-groups-"))
+  .reduce((sum, { rows }) => sum + rows, 0) === 15548, "semantic-gap group artifacts do not reconcile");
+assert(m1.counts.publicSymbolGapReview.reviewedGapFacts === 15940, "public-symbol gap review must cover every typed gap");
+assert(m1.counts.publicSymbolGapReview.unresolvedCompatibilityGaps === 15940, "public-symbol gaps must remain unresolved evidence gaps");
+assert(Object.entries(publicSymbolGapReview.gates).every(([gate, value]) =>
+  gate === "pinnedPublicSymbolAuthority" ? value === false : value === true
+), "public-symbol gap review has a failed or dishonest authority gate");
+assert(m1.counts.reviewedCapabilityAccounting.normalizedCapabilityAssignments === 508625, "reviewed capability composite must cover every occurrence and gap");
+assert(m1.counts.reviewedCapabilityAccounting.semanticGapGroups === 15548, "reviewed capability composite semantic group count drift");
+assert(m1.counts.reviewedCapabilityAccounting.repeatedSemanticGapObservations === 392, "reviewed capability composite semantic multiplicity drift");
+assert(m1.counts.semanticClusterUniverse.occurrences === 508625, "semantic cluster universe must include runtime symbols, doctests, and reviewed gaps");
+assert(m1.counts.semanticClusterUniverse.primaryClusterAssignments === 488619, "unexpected primary-cluster assignment count");
+assert(m1.counts.semanticClusterUniverse.unresolvedOccurrences === 20006, "unexpected composite unresolved occurrence count");
+assert(m1.counts.semanticClusterUniverse.unreviewedOccurrences === 0, "composite semantic cluster universe contains unreviewed occurrences");
+assert(m1.counts.semanticClusterUniverse.orphanOccurrences === 0, "composite semantic cluster universe contains orphan occurrences");
+assert(m1.counts.semanticClusterUniverse.semanticGapGroups === 15548, "composite semantic cluster universe has the wrong gap group count");
+assert(m1.counts.semanticClusterUniverse.repeatedSemanticGapObservations === 392, "composite semantic cluster universe has the wrong repeated-gap count");
+assert(m1.counts.semanticClusterUniverse.namespaceAliasFactsExcluded === 5002, "namespace aliases must be explicitly excluded from semantic clustering");
+assert(m1.counts.independentAuditFrames.publicSurfaceTotal === 64799, "independent public-surface frame count drift");
+assert(m1.counts.independentAuditFrames.publicSurfaceSemanticGapGroups === 15548, "independent semantic-gap group count drift");
+assert(m1.counts.independentAuditFrames.doctestPromptTotal === 455291, "independent doctest prompt frame count drift");
+assert(m1.counts.independentAuditFrames.clusterAssignmentsTotal === 508625, "independent capability assignment frame count drift");
+assert(m1.counts.independentAuditFrames.clusterAssignmentsUnreviewed === 0, "independent assignment frame has unreviewed records");
+assert(m1.counts.independentAuditFrames.clusterAssignmentOrphans === 0, "independent assignment frame has orphan records");
 assert(m1.counts.sagejsMapper.surface.total === 2245, "root snapshot Sage.js mapper receipt has the wrong surface count");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
 assert(m1.counts.packageEvidence.treeEntries === 5771, "package evidence must cover the complete Git tree");
@@ -200,7 +249,7 @@ for (const artifact of m1.externalArtifactSets.nativeDoctests.artifacts) {
 }
 keysExact(
   m1.externalArtifactSets,
-  ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "packageDecisions", "sagejsMapper"],
+  ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "publicSymbolAccounting", "publicSymbolGapReview", "reviewedCapabilityAccounting", "packageAuditComposite", "independentAuditFrames", "packageDecisions", "sagejsMapper"],
   "M1 external artifact sets",
 );
 const externalDirectories = {
@@ -208,15 +257,20 @@ const externalDirectories = {
   sphinx: "sphinx",
   clusters: "clusters",
   backendAttribution: "backend-attribution",
+  publicSymbolAccounting: "public-symbol-accounting",
+  publicSymbolGapReview: "public-symbol-accounting/gap-review",
+  reviewedCapabilityAccounting: "public-symbol-accounting/reviewed-capability-accounting",
+  packageAuditComposite: "package-audit-composite",
+  independentAuditFrames: "audit-frames",
   packageDecisions: ".",
   sagejsMapper: "../sagejs-950f0134",
 };
-for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "packageDecisions", "sagejsMapper"]) {
+for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "publicSymbolAccounting", "publicSymbolGapReview", "reviewedCapabilityAccounting", "packageAuditComposite", "independentAuditFrames", "packageDecisions", "sagejsMapper"]) {
   assert(m1.externalArtifactSets[name].directory === externalDirectories[name], `${name}: unexpected artifact-set directory`);
   await verifyExternalArtifactSet(name, m1.externalArtifactSets[name]);
 }
 const rootArtifactNames = new Set(m1.artifacts.map(({ name }) => name));
-for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution"]) {
+for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "publicSymbolAccounting", "publicSymbolGapReview", "reviewedCapabilityAccounting", "packageAuditComposite", "independentAuditFrames"]) {
   const set = m1.externalArtifactSets[name];
   for (const artifact of set.artifacts) {
     assert(rootArtifactNames.has(`${set.directory}/${artifact.name}`), `${name}/${artifact.name}: missing root manifest binding`);
@@ -225,6 +279,85 @@ for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution"
 }
 assert(rootArtifactNames.has("package-decisions.seed.jsonl"), "package decisions are missing from the root artifact frame");
 assert(rootArtifactNames.has("package-decisions.summary.json"), "package decision receipt is missing from the root artifact frame");
+assert(Object.entries(reviewedCapabilityAccounting.gates).every(([gate, value]) =>
+  gate === "pinnedPublicSymbolAuthority" ? value === false : value === true
+), "reviewed capability accounting has a failed or dishonest authority gate");
+assert(independentAuditFrames.artifacts.length === 196, "independent audit frame shard count drift");
+assert(independentAuditFrames.artifacts.reduce((sum, artifact) => sum + artifact.rows, 0) === 1571430,
+  "independent audit frame serialized row count drift");
+assert(Object.entries(independentAuditFrames.gates).every(([gate, value]) =>
+  gate === "pinnedPublicSymbolAuthority" ? value === false : value === true
+), "independent audit frames have a failed or dishonest authority gate");
+const independentInputsText = JSON.stringify(independentAuditFrames.inputs);
+assert(!independentInputsText.includes("generated/sage-10.9/manifest.json"),
+  "independent audit frames recursively consume the sampled root manifest");
+assert(!independentInputsText.includes("generated/sage-10.9/audit/"),
+  "independent audit frames consume final audit output");
+const independentRootArtifactNames = [
+  "documented-modules.jsonl",
+  "package-manifests.jsonl",
+  "public-export-candidates.jsonl",
+  "public-export-runtime-validation.json",
+  "public-symbol-candidates.jsonl",
+  "reference-areas.jsonl",
+  "source-files.jsonl",
+];
+keysExact(independentAuditFrames.inputs.rootArtifacts, independentRootArtifactNames,
+  "independent audit nonrecursive root-artifact inputs");
+for (const name of independentRootArtifactNames) {
+  const input = independentAuditFrames.inputs.rootArtifacts[name];
+  const artifact = m1.artifacts.find((candidate) => candidate.name === name);
+  assert(input.rows === artifact.rows, `${name}: independent input row count drift`);
+  assert(input.bytes === artifact.bytes, `${name}: independent input byte count drift`);
+  assert(input.sha256 === artifact.sha256, `${name}: independent input digest drift`);
+}
+for (const [inputName, setName] of [
+  ["clusterManifest", "clusters"],
+  ["gapReviewManifest", "publicSymbolGapReview"],
+  ["nativeDoctestManifest", "nativeDoctests"],
+  ["sphinxManifest", "sphinx"],
+]) {
+  const input = independentAuditFrames.inputs[inputName];
+  const receipt = m1.externalArtifactSets[setName].receipt;
+  assert(input.bytes === receipt.bytes, `${inputName}: independent nested-manifest byte count drift`);
+  assert(input.sha256 === receipt.sha256, `${inputName}: independent nested-manifest digest drift`);
+}
+const reviewedGapArtifact = publicSymbolGapReview.artifacts.find(
+  ({ name }) => name === "reviewed-gap-assignments.jsonl.gz",
+);
+assert(independentAuditFrames.inputs.gapReviewAssignments.rows === reviewedGapArtifact.rows,
+  "independent reviewed-gap input row count drift");
+assert(independentAuditFrames.inputs.gapReviewAssignments.bytes === reviewedGapArtifact.compressedBytes,
+  "independent reviewed-gap input byte count drift");
+assert(independentAuditFrames.inputs.gapReviewAssignments.sha256 === reviewedGapArtifact.compressedSha256,
+  "independent reviewed-gap input digest drift");
+const reviewedCapabilityInputs = new Map(reviewedCapabilityAccounting.inputs.map((input) => [input.path, input]));
+for (const [path, setName] of [
+  ["docs/sage-compatibility/generated/sage-10.9/clusters/manifest.json", "clusters"],
+  ["docs/sage-compatibility/generated/sage-10.9/public-symbol-accounting/manifest.json", "publicSymbolAccounting"],
+  ["docs/sage-compatibility/generated/sage-10.9/public-symbol-accounting/gap-review/manifest.json", "publicSymbolGapReview"],
+]) {
+  const input = reviewedCapabilityInputs.get(path);
+  const receipt = m1.externalArtifactSets[setName].receipt;
+  assert(input.bytes === receipt.bytes, `${path}: reviewed capability input byte count drift`);
+  assert(input.sha256 === receipt.sha256, `${path}: reviewed capability input digest drift`);
+}
+const publicSymbolInput = publicSymbolGapReview.inputs.publicSymbolAccountingManifest;
+assert(publicSymbolInput.bytes === m1.externalArtifactSets.publicSymbolAccounting.receipt.bytes,
+  "public-symbol gap review base manifest byte count drift");
+assert(publicSymbolInput.sha256 === m1.externalArtifactSets.publicSymbolAccounting.receipt.sha256,
+  "public-symbol gap review base manifest digest drift");
+assert(Object.values(packageAuditComposite.gates).every((value) => value === true), "package audit composite has a failed gate");
+for (const [inputName, artifactName] of [
+  ["packageManifests", "package-manifests.jsonl"],
+  ["packageDecisions", "package-decisions.seed.jsonl"],
+]) {
+  const input = packageAuditComposite.inputs[inputName];
+  const artifact = m1.artifacts.find(({ name }) => name === artifactName);
+  assert(input.rows === artifact.rows, `${inputName}: package composite input row count drift`);
+  assert(input.bytes === artifact.bytes, `${inputName}: package composite input byte count drift`);
+  assert(input.sha256 === artifact.sha256, `${inputName}: package composite input digest drift`);
+}
 const packageDecisionSummary = await json("generated/sage-10.9/package-decisions.summary.json");
 assert(packageDecisionSummary.acceptanceInvariants.exactPackageCoverage === true, "package decisions do not cover the package census");
 assert(packageDecisionSummary.acceptanceInvariants.acceptedForbiddenPathsWithoutRemovalEvidence === 0, "a forbidden dependency path was accepted without removal evidence");

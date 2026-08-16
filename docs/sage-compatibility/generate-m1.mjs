@@ -272,6 +272,31 @@ function buildArtifacts(sageSource) {
   const sphinxSet = loadManifestArtifactSet(join(snapshotDirectory, "sphinx"), "sphinx-manifest.json", "Sphinx");
   const clusterSet = loadManifestArtifactSet(join(snapshotDirectory, "clusters"), "manifest.json", "cluster");
   const backendSet = loadManifestArtifactSet(join(snapshotDirectory, "backend-attribution"), "manifest.json", "backend attribution");
+  const publicSymbolSet = loadManifestArtifactSet(
+    join(snapshotDirectory, "public-symbol-accounting"),
+    "manifest.json",
+    "public-symbol accounting",
+  );
+  const publicSymbolGapReviewSet = loadManifestArtifactSet(
+    join(snapshotDirectory, "public-symbol-accounting/gap-review"),
+    "manifest.json",
+    "public-symbol gap review",
+  );
+  const reviewedCapabilitySet = loadManifestArtifactSet(
+    join(snapshotDirectory, "public-symbol-accounting/reviewed-capability-accounting"),
+    "manifest.json",
+    "reviewed capability accounting",
+  );
+  const packageAuditCompositeSet = loadManifestArtifactSet(
+    join(snapshotDirectory, "package-audit-composite"),
+    "manifest.json",
+    "package audit composite",
+  );
+  const independentAuditFrameSet = loadManifestArtifactSet(
+    join(snapshotDirectory, "audit-frames"),
+    "manifest.json",
+    "independent audit frames",
+  );
   const packageDecisionSummaryPath = join(snapshotDirectory, "package-decisions.summary.json");
   const packageDecisionSummaryContent = readFileSync(packageDecisionSummaryPath);
   const packageDecisionSummary = JSON.parse(packageDecisionSummaryContent);
@@ -291,6 +316,167 @@ function buildArtifacts(sageSource) {
   if (backendSet.manifest.target?.sageCommit !== expectedSageCommit
       || !Object.values(backendSet.manifest.policyGates ?? {}).every(Boolean)) {
     fail("backend-attribution artifact set does not pass its pinned policy gates");
+  }
+  if (publicSymbolSet.manifest.sageCommit !== expectedSageCommit
+      || publicSymbolSet.manifest.gates?.exactAccountingFrame !== true
+      || publicSymbolSet.manifest.gates?.pinnedPublicSymbolAuthority !== false
+      || publicSymbolSet.manifest.counts?.normalizedPublicSurfaceFacts !== 64799
+      || publicSymbolSet.manifest.counts?.typedGapFacts !== 15940
+      || publicSymbolSet.manifest.counts?.semanticGapGroups !== 15548
+      || publicSymbolSet.manifest.counts?.repeatedSemanticGapObservations !== 392) {
+    fail("public-symbol accounting does not provide the exact, honestly scoped public surface");
+  }
+  for (const [gate, value] of Object.entries(publicSymbolSet.manifest.gates)) {
+    if (gate === "pinnedPublicSymbolAuthority" ? value !== false : value !== true) {
+      fail(`public-symbol accounting gate failed: ${gate}`);
+    }
+  }
+  if (publicSymbolGapReviewSet.manifest.sageCommit !== expectedSageCommit
+      || publicSymbolGapReviewSet.manifest.inputs?.publicSymbolAccountingManifest?.sha256 !== publicSymbolSet.receipt.sha256
+      || publicSymbolGapReviewSet.manifest.gates?.allGapFactsReviewedExactlyOnce !== true
+      || publicSymbolGapReviewSet.manifest.gates?.allGapFactsRemainUnresolved !== true
+      || publicSymbolGapReviewSet.manifest.gates?.allReasonCodesPreserved !== true
+      || publicSymbolGapReviewSet.manifest.gates?.noGapHasPrimaryCluster !== true
+      || publicSymbolGapReviewSet.manifest.gates?.noPublicSymbolPromotion !== true
+      || publicSymbolGapReviewSet.manifest.gates?.pinnedPublicSymbolAuthority !== false) {
+    fail("public-symbol gap review does not bind and review the accounting gaps exactly");
+  }
+  for (const [gate, value] of Object.entries(publicSymbolGapReviewSet.manifest.gates)) {
+    if (gate === "pinnedPublicSymbolAuthority" ? value !== false : value !== true) {
+      fail(`public-symbol gap review gate failed: ${gate}`);
+    }
+  }
+  if (reviewedCapabilitySet.manifest.sageCommit !== expectedSageCommit
+      || reviewedCapabilitySet.manifest.semanticGapIdentity?.version !== "m1-semantic-gap-subject-v1"
+      || reviewedCapabilitySet.manifest.counts?.normalizedCapabilityAssignments !== 508625
+      || reviewedCapabilitySet.manifest.counts?.assigned !== 488619
+      || reviewedCapabilitySet.manifest.counts?.unresolved !== 20006
+      || reviewedCapabilitySet.manifest.counts?.unreviewed !== 0
+      || reviewedCapabilitySet.manifest.counts?.orphan !== 0
+      || reviewedCapabilitySet.manifest.counts?.semanticGapGroups !== 15548
+      || reviewedCapabilitySet.manifest.counts?.repeatedSemanticGapObservations !== 392) {
+    fail("reviewed capability accounting does not cover the exact composite assignment universe");
+  }
+  for (const [gate, value] of Object.entries(reviewedCapabilitySet.manifest.gates)) {
+    if (gate === "pinnedPublicSymbolAuthority" ? value !== false : value !== true) {
+      fail(`reviewed capability accounting gate failed: ${gate}`);
+    }
+  }
+  const reviewedCapabilityInputs = new Map(
+    reviewedCapabilitySet.manifest.inputs.map((input) => [input.path, input]),
+  );
+  for (const [path, expected] of [
+    ["docs/sage-compatibility/generated/sage-10.9/clusters/manifest.json", clusterSet.receipt],
+    ["docs/sage-compatibility/generated/sage-10.9/public-symbol-accounting/manifest.json", publicSymbolSet.receipt],
+    ["docs/sage-compatibility/generated/sage-10.9/public-symbol-accounting/gap-review/manifest.json", publicSymbolGapReviewSet.receipt],
+  ]) {
+    const input = reviewedCapabilityInputs.get(path);
+    if (input?.bytes !== expected.bytes || input?.sha256 !== expected.sha256) {
+      fail(`reviewed capability accounting input DAG drift: ${path}`);
+    }
+  }
+  if (reviewedCapabilitySet.manifest.generator?.sha256
+      !== sha256(readFileSync(join(here, "generate-m1-reviewed-capability-accounting.py")))) {
+    fail("reviewed capability accounting generator receipt drift");
+  }
+  if (packageAuditCompositeSet.manifest.target?.sageCommit !== expectedSageCommit
+      || packageAuditCompositeSet.manifest.counts?.packages !== 437
+      || !Object.values(packageAuditCompositeSet.manifest.gates ?? {}).every((value) => value === true)) {
+    fail("package audit composite does not exactly join all package evidence and decisions");
+  }
+  if (independentAuditFrameSet.manifest.target?.sageCommit !== expectedSageCommit
+      || independentAuditFrameSet.manifest.generatorVersion !== 1
+      || independentAuditFrameSet.manifest.artifacts?.length !== 196
+      || independentAuditFrameSet.manifest.artifacts.reduce((sum, artifact) => sum + artifact.rows, 0) !== 1571430
+      || independentAuditFrameSet.manifest.counts?.publicSurfaceTotal !== 64799
+      || independentAuditFrameSet.manifest.counts?.publicSurfaceSemanticGapGroups !== 15548
+      || independentAuditFrameSet.manifest.counts?.doctestPromptTotal !== 455291
+      || independentAuditFrameSet.manifest.counts?.clusterAssignmentsTotal !== 508625
+      || independentAuditFrameSet.manifest.counts?.clusterAssignmentsPrimary !== 488619
+      || independentAuditFrameSet.manifest.counts?.clusterAssignmentsUnresolved !== 20006
+      || independentAuditFrameSet.manifest.counts?.clusterAssignmentsUnreviewed !== 0
+      || independentAuditFrameSet.manifest.counts?.clusterAssignmentOrphans !== 0
+      || independentAuditFrameSet.manifest.counts?.namespaceExportsExcludedFromSemanticClustering !== 5002
+      || independentAuditFrameSet.manifest.counts?.["packages-git"] !== 437) {
+    fail("independent audit frames do not reconcile the exact M1 populations");
+  }
+  for (const [gate, value] of Object.entries(independentAuditFrameSet.manifest.gates)) {
+    if (gate === "pinnedPublicSymbolAuthority" ? value !== false : value !== true) {
+      fail(`independent audit frame gate failed: ${gate}`);
+    }
+  }
+  if (independentAuditFrameSet.manifest.generator?.sha256
+      !== sha256(readFileSync(join(here, "m1-audit/independent-frames/generate.py")))) {
+    fail("independent audit frame generator receipt drift");
+  }
+  const independentRootArtifactNames = [
+    "documented-modules.jsonl",
+    "package-manifests.jsonl",
+    "public-export-candidates.jsonl",
+    "public-export-runtime-validation.json",
+    "public-symbol-candidates.jsonl",
+    "reference-areas.jsonl",
+    "source-files.jsonl",
+  ];
+  if (JSON.stringify(Object.keys(independentAuditFrameSet.manifest.inputs?.rootArtifacts ?? {}).sort())
+      !== JSON.stringify(independentRootArtifactNames)) {
+    fail("independent audit frames must bind exactly the seven nonrecursive root artifact inputs");
+  }
+  for (const name of independentRootArtifactNames) {
+    const input = independentAuditFrameSet.manifest.inputs.rootArtifacts[name];
+    const expected = plainArtifact(join(snapshotDirectory, name), name);
+    if (input.bytes !== expected.bytes || input.sha256 !== expected.sha256 || input.rows !== expected.rows) {
+      fail(`independent audit root-artifact input drift: ${name}`);
+    }
+  }
+  for (const [inputName, expected] of [
+    ["clusterManifest", clusterSet.receipt],
+    ["gapReviewManifest", publicSymbolGapReviewSet.receipt],
+    ["nativeDoctestManifest", receipt(nativeDoctestSummaryPath, "native-doctest-summary.json")],
+    ["sphinxManifest", sphinxSet.receipt],
+  ]) {
+    const input = independentAuditFrameSet.manifest.inputs[inputName];
+    if (input?.bytes !== expected.bytes || input?.sha256 !== expected.sha256) {
+      fail(`independent audit nested-manifest input drift: ${inputName}`);
+    }
+  }
+  const reviewedGapArtifact = publicSymbolGapReviewSet.manifest.artifacts.find(
+    ({ name }) => name === "reviewed-gap-assignments.jsonl.gz",
+  );
+  const independentGapInput = independentAuditFrameSet.manifest.inputs.gapReviewAssignments;
+  if (independentGapInput?.bytes !== reviewedGapArtifact?.compressedBytes
+      || independentGapInput?.sha256 !== reviewedGapArtifact?.compressedSha256
+      || independentGapInput?.rows !== reviewedGapArtifact?.rows) {
+    fail("independent audit reviewed-gap input drift");
+  }
+  const independentTaxonomyInput = independentAuditFrameSet.manifest.inputs.taxonomy;
+  const taxonomyContent = readFileSync(join(here, "taxonomy.json"));
+  if (independentTaxonomyInput?.bytes !== taxonomyContent.byteLength
+      || independentTaxonomyInput?.sha256 !== sha256(taxonomyContent)) {
+    fail("independent audit taxonomy input drift");
+  }
+  const independentInputsText = JSON.stringify(independentAuditFrameSet.manifest.inputs);
+  if (independentInputsText.includes("generated/sage-10.9/manifest.json")
+      || independentInputsText.includes("generated/sage-10.9/audit/")) {
+    fail("independent frames must not recursively consume the sampled root manifest or final audit outputs");
+  }
+  const packageManifestInput = packageAuditCompositeSet.manifest.inputs?.packageManifests;
+  const packageManifestReceipt = plainArtifact(
+    join(snapshotDirectory, "package-manifests.jsonl"),
+    "package-manifests.jsonl",
+  );
+  const packageDecisionInput = packageAuditCompositeSet.manifest.inputs?.packageDecisions;
+  if (packageManifestInput?.bytes !== packageManifestReceipt.bytes
+      || packageManifestInput?.sha256 !== packageManifestReceipt.sha256
+      || packageManifestInput?.rows !== packageManifestReceipt.rows
+      || packageDecisionInput?.bytes !== packageDecisionArtifacts[0].bytes
+      || packageDecisionInput?.sha256 !== packageDecisionArtifacts[0].sha256
+      || packageDecisionInput?.rows !== packageDecisionArtifacts[0].rows
+      || packageAuditCompositeSet.manifest.inputs?.generator?.sha256
+        !== sha256(readFileSync(join(here, "package-audit-composite/generate.mjs")))
+      || packageAuditCompositeSet.manifest.inputs?.schema?.sha256
+        !== sha256(readFileSync(join(here, "package-audit-composite/package-audit-record.schema.json")))) {
+    fail("package audit composite input DAG does not bind the current evidence and tooling exactly");
   }
   if (packageDecisionSummary.output?.sha256 !== packageDecisionArtifacts[0].sha256
       || packageDecisionSummary.output?.records !== packageDecisionArtifacts[0].rows
@@ -332,6 +518,16 @@ function buildArtifacts(sageSource) {
     [rootedArtifact("clusters", clusterSet.receipt)],
     backendSet.manifest.artifacts.map((artifact) => rootedArtifact("backend-attribution", artifact)),
     [rootedArtifact("backend-attribution", backendSet.receipt)],
+    publicSymbolSet.manifest.artifacts.map((artifact) => rootedArtifact("public-symbol-accounting", artifact)),
+    [rootedArtifact("public-symbol-accounting", publicSymbolSet.receipt)],
+    publicSymbolGapReviewSet.manifest.artifacts.map((artifact) => rootedArtifact("public-symbol-accounting/gap-review", artifact)),
+    [rootedArtifact("public-symbol-accounting/gap-review", publicSymbolGapReviewSet.receipt)],
+    reviewedCapabilitySet.manifest.artifacts.map((artifact) => rootedArtifact("public-symbol-accounting/reviewed-capability-accounting", artifact)),
+    [rootedArtifact("public-symbol-accounting/reviewed-capability-accounting", reviewedCapabilitySet.receipt)],
+    packageAuditCompositeSet.manifest.artifacts.map((artifact) => rootedArtifact("package-audit-composite", artifact)),
+    [rootedArtifact("package-audit-composite", packageAuditCompositeSet.receipt)],
+    independentAuditFrameSet.manifest.artifacts.map((artifact) => rootedArtifact("audit-frames", artifact)),
+    [rootedArtifact("audit-frames", independentAuditFrameSet.receipt)],
     [rootedArtifact(".", packageDecisionArtifacts[0])],
     [rootedArtifact(".", receipt(packageDecisionSummaryPath, "package-decisions.summary.json"))],
   );
@@ -350,6 +546,11 @@ function buildArtifacts(sageSource) {
       toolingContract("m1-native-doctest-extractor", "extract-m1-doctests.py"),
       toolingContract("m1-package-decision-generator", "generate-m1-package-decisions.mjs"),
       toolingContract("m1-package-extractor", "extract-m1-packages.mjs"),
+      toolingContract("m1-package-audit-composite-generator", "package-audit-composite/generate.mjs"),
+      toolingContract("m1-package-audit-composite-schema", "package-audit-composite/package-audit-record.schema.json"),
+      toolingContract("m1-public-symbol-accounting-generator", "generate-m1-public-symbol-accounting.py"),
+      toolingContract("m1-public-symbol-gap-review", "public-symbol-gap-review/review.py"),
+      toolingContract("m1-reviewed-capability-accounting-generator", "generate-m1-reviewed-capability-accounting.py"),
       toolingContract("m1-root-generator", "generate-m1.mjs"),
       toolingContract("m1-sagejs-mapper", "extract-m1-sagejs.mjs"),
       toolingContract("m1-sphinx-extractor", "extract-m1-sphinx.py"),
@@ -377,6 +578,21 @@ function buildArtifacts(sageSource) {
       clusters: clusterSet.manifest.counts,
       backendAttribution: backendSet.manifest.counts,
       packageDecisions: packageDecisionSummary.counts,
+      packageAuditComposite: packageAuditCompositeSet.manifest.counts,
+      independentAuditFrames: independentAuditFrameSet.manifest.counts,
+      publicSymbolAccounting: publicSymbolSet.manifest.counts,
+      publicSymbolGapReview: publicSymbolGapReviewSet.manifest.counts,
+      reviewedCapabilityAccounting: reviewedCapabilitySet.manifest.counts,
+      semanticClusterUniverse: {
+        occurrences: reviewedCapabilitySet.manifest.counts.normalizedCapabilityAssignments,
+        primaryClusterAssignments: reviewedCapabilitySet.manifest.counts.assigned,
+        unresolvedOccurrences: reviewedCapabilitySet.manifest.counts.unresolved,
+        unreviewedOccurrences: reviewedCapabilitySet.manifest.counts.unreviewed,
+        orphanOccurrences: reviewedCapabilitySet.manifest.counts.orphan,
+        semanticGapGroups: reviewedCapabilitySet.manifest.counts.semanticGapGroups,
+        repeatedSemanticGapObservations: reviewedCapabilitySet.manifest.counts.repeatedSemanticGapObservations,
+        namespaceAliasFactsExcluded: reviewedCapabilitySet.manifest.counts.namespaceAliasExclusions,
+      },
       sagejsMapper: sagejsSet.manifest.counts,
     },
     externalArtifactSets: {
@@ -401,6 +617,31 @@ function buildArtifacts(sageSource) {
         receipt: backendSet.receipt,
         artifacts: backendSet.manifest.artifacts,
       },
+      publicSymbolAccounting: {
+        directory: "public-symbol-accounting",
+        receipt: publicSymbolSet.receipt,
+        artifacts: publicSymbolSet.manifest.artifacts,
+      },
+      publicSymbolGapReview: {
+        directory: "public-symbol-accounting/gap-review",
+        receipt: publicSymbolGapReviewSet.receipt,
+        artifacts: publicSymbolGapReviewSet.manifest.artifacts,
+      },
+      reviewedCapabilityAccounting: {
+        directory: "public-symbol-accounting/reviewed-capability-accounting",
+        receipt: reviewedCapabilitySet.receipt,
+        artifacts: reviewedCapabilitySet.manifest.artifacts,
+      },
+      packageAuditComposite: {
+        directory: "package-audit-composite",
+        receipt: packageAuditCompositeSet.receipt,
+        artifacts: packageAuditCompositeSet.manifest.artifacts,
+      },
+      independentAuditFrames: {
+        directory: "audit-frames",
+        receipt: independentAuditFrameSet.receipt,
+        artifacts: independentAuditFrameSet.manifest.artifacts,
+      },
       packageDecisions: {
         directory: ".",
         receipt: {
@@ -419,7 +660,7 @@ function buildArtifacts(sageSource) {
       },
     },
     authority: {
-      authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations", "Linux Sage runtime public-export comparison receipt", "reviewed capability clustering over exactly the recorded runtime-scoped Sphinx occurrences and native doctest examples", "reviewed hard dependency edges and SCC schedule", "static historical-backend lexical clues and replacement queue", "frozen Sage.js mapper receipt"],
+      authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "exact 437-record package audit join preserving both complete raw inputs and unresolved fields", "prompt-line locations", "Linux Sage runtime public-export comparison receipt", "exact 64,799-fact normalized public surface with explicitly incomplete pinned-source authority", "reviewed capability dispositions over exactly 43,857 runtime-scoped Sphinx occurrences, 448,828 native doctest examples, and 15,940 unresolved public-symbol gaps", "independently reconstructed frames for all seven generated-population reconciliations without consuming the sampled root manifest", "reviewed hard dependency edges and SCC schedule", "static historical-backend lexical clues and replacement queue", "frozen Sage.js mapper receipt"],
       candidatesRequiringParserOrReview: ["public symbol visibility outside the recorded Sphinx runtime", "static all.py export candidates", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes", "dynamic backend reachability"],
       explicitlyPending: ["final independent statistical sample error estimate", "final cross-release drift descriptor"],
       deferredToM2: ["representative dynamic historical-backend traces"],
@@ -441,9 +682,26 @@ function buildArtifacts(sageSource) {
         authority: "conservative static lexical evidence, not an executed or complete dynamic call graph",
       },
       {
+        scope: "public-symbol-accounting",
+        authority: "exact accounting of the recorded runtime, static-candidate gaps, and namespace aliases; not complete pinned-source public-symbol authority",
+        gapOccurrences: publicSymbolSet.manifest.counts.typedGapFacts,
+        semanticGapGroups: publicSymbolSet.manifest.counts.semanticGapGroups,
+        repeatedSemanticGapObservations: publicSymbolSet.manifest.counts.repeatedSemanticGapObservations,
+      },
+      {
         scope: "package-decisions",
         authority: "complete package coverage with proposed or unresolved human-review fields preserved",
         packagesWithAnyUnresolved: packageDecisionSummary.counts.packagesWithAnyUnresolved,
+      },
+      {
+        scope: "package-audit-composite",
+        authority: "exact evidence join; source-form and platform-route classes do not establish platform support",
+        recordsWithUnresolvedFields: packageAuditCompositeSet.manifest.counts.recordsWithUnresolvedFields,
+      },
+      {
+        scope: "independent-audit-frames",
+        authority: "independently reconstructed accounting frames; public symbols remain scoped to the recorded runtime plus explicit gaps",
+        pinnedPublicSymbolAuthority: false,
       },
     ],
   };
