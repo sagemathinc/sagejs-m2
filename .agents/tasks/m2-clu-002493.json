@@ -1,0 +1,82 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-clu-002493",
+  "title": "M2 frozen cluster clu-002493",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-002493, implementing the complete selected surface only if semantics and portable architecture can be closed, otherwise preserving the gap with a bounded fail-closed implementation plan",
+  "base_commit": "8f421e7722a12df1d2209bc8f1f16739cbb62cac",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-002493/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Frozen Sage compatibility cluster clu-002493 and pinned SageMath 10.9 authority"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned SageMath 10.9 differential semantics and independent certificates"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-002493/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.279,
+      "started_at": "2026-08-16T20:26:30.724Z",
+      "commit": "25f5cb009e15485182bb5cf9438b0726df4f0666",
+      "workspace_fingerprint": "96d4123e077eef5842b3c9be5090b37e33fec19f922a8c525a64bb34fb42efd7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.413,
+      "started_at": "2026-08-16T20:26:38.793Z",
+      "commit": "25f5cb009e15485182bb5cf9438b0726df4f0666",
+      "workspace_fingerprint": "96d4123e077eef5842b3c9be5090b37e33fec19f922a8c525a64bb34fb42efd7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 824.601,
+      "started_at": "2026-08-16T20:27:30.874Z",
+      "commit": "94d8543de17ff0eed5c7d5c45e8074c095ed55cd",
+      "workspace_fingerprint": "96d4123e077eef5842b3c9be5090b37e33fec19f922a8c525a64bb34fb42efd7",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Preserved the complete clu-002493 compatibility gap as an independently approved bounded-feasibility package. Exact evidence binds 29 public operations and occurrences, 58 neighbor-only GAP clues, pinned Sage 10.9 semantics and benchmark ladders, a variability-safe 5x29 provider boundary, the current 12-module/29-symbol Sage.js gap, and seven closed implementation packages totaling 86-150 implementer-days with a 62-108-day critical path.",
+    "risks": [
+      "No selected design-theory API is implemented; the gap is intentionally preserved until a complete work package satisfies its contracts.",
+      "The pinned Sage installation lacks the optional GAP design package, so a positive independently certified HigmanSimsDesign authority remains mandatory.",
+      "Provider evidence is Linux x86_64 ELF-only; exact native call counts are allocator/cache-sensitive diagnostic ranges, while semantic hashes and provider/function presence are the accepted signals.",
+      "Effort bounds are planning estimates and exclude platform queue time and future independent review."
+    ],
+    "next_steps": [
+      "Implement wp1 incidence representations and verifiers before dependent construction packages.",
+      "Acquire and receipt-bind a provider-free positive Higman-Sims oracle and certificate before wp5 acceptance.",
+      "Execute packages through the declared DAG and require Linux x64/arm64, native Windows x64, macOS arm64, forced same-source fallback, provider, benchmark, resource, and certificate receipts before changing the gap status."
+    ]
+  }
+}

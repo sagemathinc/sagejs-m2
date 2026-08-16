@@ -1,0 +1,5595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "authorityQualification": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptanceRequirement": {
+          "const": "A future implementation package must add an independently pinned positive Higman-Sims oracle and certificate without making GAP or Sage a runtime dependency."
+        },
+        "exactObservedFailure": {
+          "const": "Error loading GAP package design.  You may want to install gap_packages SPKG."
+        },
+        "higmanSimsPositiveCase": {
+          "const": "unresolved-package-gated"
+        },
+        "sageGitCommit": {
+          "const": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+        },
+        "sageVersion": {
+          "const": "10.9"
+        }
+      },
+      "required": [
+        "sageVersion",
+        "sageGitCommit",
+        "higmanSimsPositiveCase",
+        "exactObservedFailure",
+        "acceptanceRequirement"
+      ],
+      "type": "object"
+    },
+    "clusterId": {
+      "const": "clu-002493"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "const": "The selected surface comprises twenty-nine absent APIs across twelve design-theory modules. Complete semantics require several representation layers, construction families, validators, provider closures, and a positive Higman-Sims authority unavailable in the pinned Sage installation; a partial API would be misleading."
+        },
+        "status": {
+          "const": "preserved-not-implemented"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "decision": {
+      "const": "bounded-feasibility-only"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "criticalPathPackageIds": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                },
+                {
+                  "const": "wp3-difference-families"
+                },
+                {
+                  "const": "wp5-generalized-geometry"
+                },
+                {
+                  "const": "wp6-provider-and-platform-closure"
+                },
+                {
+                  "const": "wp7-differential-acceptance"
+                }
+              ],
+              "type": "array"
+            },
+            "low": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                },
+                {
+                  "const": "wp3-difference-families"
+                },
+                {
+                  "const": "wp5-generalized-geometry"
+                },
+                {
+                  "const": "wp6-provider-and-platform-closure"
+                },
+                {
+                  "const": "wp7-differential-acceptance"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "derivedTotalImplementerDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "const": 150
+            },
+            "low": {
+              "const": 86
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "estimationQualifier": {
+          "const": "Implementer-days are finite package bounds, not elapsed-time promises; platform queue and independent review are excluded."
+        },
+        "forecastCriticalPathImplementerDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "const": 108
+            },
+            "low": {
+              "const": 62
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "derivedTotalImplementerDays",
+        "forecastCriticalPathImplementerDays",
+        "criticalPathPackageIds",
+        "estimationQualifier"
+      ],
+      "type": "object"
+    },
+    "evidenceReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "assessmentSource": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 9625
+            },
+            "path": {
+              "const": "assessment-source.json"
+            },
+            "sha256": {
+              "const": "d6236f9da5488ad2cfe2fa787ea6e4b56f3d3a5c351daffa4628e8e50192df77"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "independentReview": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2548
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "28c797ede0e1de1e7716426c9b03ff81c4238851f84f6f7cb9a13979d7b16618"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providerBuilder": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 798
+            },
+            "path": {
+              "const": "build_provider_interposer.py"
+            },
+            "sha256": {
+              "const": "500e5fcb5cb431c9b344cdded0804384b7b0af60ba8ecc353962fefb4c3a720b"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providerRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 8370
+            },
+            "path": {
+              "const": "run_provider_probes.py"
+            },
+            "sha256": {
+              "const": "ec11cf90ec274eecd03f35ceeb868d702c7f31f887a6d8446662871572ac293a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 236662
+            },
+            "path": {
+              "const": "provider-measurement.json"
+            },
+            "sha256": {
+              "const": "7cf4cdf6d720f693ad1deff480a75da6bdcac61bcfd9f236abc4a3be12fdc00a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageOracle": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 89721
+            },
+            "path": {
+              "const": "sage-10.9.json"
+            },
+            "sha256": {
+              "const": "aa6593e1c2d03ed271647ab86da97b6ccd0ef10a4c5761e8642047f24bf13e16"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageProbe": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 25704
+            },
+            "path": {
+              "const": "probe_case.py"
+            },
+            "sha256": {
+              "const": "0cf0b609303006977f983dbfcfe3c9b592dfe4d0ad6b57a3e8a40a8874c5183e"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2550
+            },
+            "path": {
+              "const": "run_sage_probes.py"
+            },
+            "sha256": {
+              "const": "25b3eceb2754a432e3c1f24b3db0a6c1f36094a64ecffa2d764251089867d92d"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsBaseline": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 38868
+            },
+            "path": {
+              "const": "sagejs-baseline.json"
+            },
+            "sha256": {
+              "const": "c9bcf11f65767dd98fe9f04b7346dd1508655008d5392fdc97a6ddcfd59005bd"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsProbe": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 4416
+            },
+            "path": {
+              "const": "probe_sagejs.py"
+            },
+            "sha256": {
+              "const": "fc1d207df2afd6c1a55576075f268fe45db074b7fe6a299d8d5971301bf68f27"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3415
+            },
+            "path": {
+              "const": "run_sagejs_probe.py"
+            },
+            "sha256": {
+              "const": "e030701897d489136b4eaf2a3bd604e037afb0f0588c23959ee2f4c67e4cb784"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 137572
+            },
+            "path": {
+              "const": "scope.json"
+            },
+            "sha256": {
+              "const": "f76a918eaf9aee4f3ae7e59352e5b9e92e8fc5039b9969bd97a4d1c338d7ef0a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scopeGenerator": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 9097
+            },
+            "path": {
+              "const": "generate_scope.py"
+            },
+            "sha256": {
+              "const": "c3bf17e4f343d7ea4c149c140b799c93c1892d15d52bf22f05d38543829dc371"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sourceAuthority": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 29295
+            },
+            "path": {
+              "const": "source-authority.json"
+            },
+            "sha256": {
+              "const": "97319bb3d25709099617df90a23fe7457a16b906bacaa60beaefc84c8ff5aba3"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sourceCollector": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 6779
+            },
+            "path": {
+              "const": "collect_source_authority.py"
+            },
+            "sha256": {
+              "const": "bd4306da69df0862c68a055b42e749408106556e6740a243d6d6e59bd47a4866"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope",
+        "scopeGenerator",
+        "sourceAuthority",
+        "sourceCollector",
+        "sageOracle",
+        "sageProbe",
+        "sageRunner",
+        "providers",
+        "providerRunner",
+        "providerBuilder",
+        "sagejsBaseline",
+        "sagejsProbe",
+        "sagejsRunner",
+        "assessmentSource",
+        "independentReview"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "allCluesDisposedAsNeighbors": {
+          "const": true
+        },
+        "benchmarkLaddersStable": {
+          "const": true
+        },
+        "compatibilityGapPreserved": {
+          "const": true
+        },
+        "exactScopeBound": {
+          "const": true
+        },
+        "exactSourceBound": {
+          "const": true
+        },
+        "finitePackagesClosed": {
+          "const": true
+        },
+        "forbiddenWholeCasRejected": {
+          "const": true
+        },
+        "higmanSimsAuthorityFailsClosed": {
+          "const": true
+        },
+        "independentlyReviewed": {
+          "const": true
+        },
+        "operationsAccountedExactlyOnce": {
+          "const": true
+        },
+        "pilotNeighborNotMisreported": {
+          "const": true
+        },
+        "providerTraceCompleteAndVariabilitySafe": {
+          "const": true
+        },
+        "sageOracleCompleteAndStable": {
+          "const": true
+        },
+        "sagejsBaselineStable": {
+          "const": true
+        },
+        "sagejsGapReproduced": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactScopeBound",
+        "pilotNeighborNotMisreported",
+        "exactSourceBound",
+        "allCluesDisposedAsNeighbors",
+        "sageOracleCompleteAndStable",
+        "higmanSimsAuthorityFailsClosed",
+        "benchmarkLaddersStable",
+        "providerTraceCompleteAndVariabilitySafe",
+        "sagejsBaselineStable",
+        "sagejsGapReproduced",
+        "operationsAccountedExactlyOnce",
+        "finitePackagesClosed",
+        "forbiddenWholeCasRejected",
+        "compatibilityGapPreserved",
+        "independentlyReviewed"
+      ],
+      "type": "object"
+    },
+    "measuredFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "measurementQualifier": {
+          "const": "Sage and Sage.js ran on the same compute-vm, but Sage.js lacks the selected surface; no cross-runtime speed ratio is inferred."
+        },
+        "occurrenceCount": {
+          "const": 29
+        },
+        "operationCount": {
+          "const": 29
+        },
+        "pilotWorkflow": {
+          "additionalProperties": false,
+          "properties": {
+            "coverageKind": {
+              "const": "historical-clue-neighbor"
+            },
+            "neighborOperation": {
+              "const": "sage.combinat.designs.database.BIBD_201_6_1"
+            },
+            "reason": {
+              "const": "The frozen pilot workflow executes the neighboring BIBD_201_6_1 doctest and none of the twenty-nine selected public symbols."
+            },
+            "selectedSurfaceExercised": {
+              "const": false
+            }
+          },
+          "required": [
+            "coverageKind",
+            "selectedSurfaceExercised",
+            "neighborOperation",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceSignal": {
+              "const": "stable provider and native-function presence plus stable semantic result hashes"
+            },
+            "countQualification": {
+              "const": "exact native call counts are allocator- and cache-sensitive intensity observations, not reproducibility gates"
+            },
+            "coveredSymbols": {
+              "const": 2089
+            },
+            "coveredSymbolsByProvider": {
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "const": 51
+                },
+                "gmp": {
+                  "const": 182
+                },
+                "mpfr": {
+                  "const": 184
+                },
+                "ntl": {
+                  "const": 436
+                },
+                "pari": {
+                  "const": 1204
+                },
+                "singular": {
+                  "const": 32
+                }
+              },
+              "required": [
+                "gap",
+                "gmp",
+                "mpfr",
+                "ntl",
+                "pari",
+                "singular"
+              ],
+              "type": "object"
+            },
+            "evidenceKind": {
+              "const": "linux-elf-symbol-interposition-boundary-count"
+            },
+            "linuxArchitecture": {
+              "const": "x86_64-sysv-elf"
+            },
+            "perOperationCountRanges": {
+              "additionalProperties": false,
+              "properties": {
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2
+                        },
+                        "minimum": {
+                          "const": 2
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database.HigmanSimsDesign": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 133
+                        },
+                        "minimum": {
+                          "const": 133
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 8
+                        },
+                        "minimum": {
+                          "const": 8
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database.MOLS_10_2": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database.MOLS_12_5": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_covering_array": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 10
+                        },
+                        "minimum": {
+                          "const": 10
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 5
+                        },
+                        "minimum": {
+                          "const": 5
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_projective_plane": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 6
+                        },
+                        "minimum": {
+                          "const": 6
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 194
+                        },
+                        "minimum": {
+                          "const": 194
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 1173
+                        },
+                        "minimum": {
+                          "const": 1173
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "ntl": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 370
+                        },
+                        "minimum": {
+                          "const": 370
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 4
+                        },
+                        "minimum": {
+                          "const": 4
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "ntl",
+                    "pari"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_difference_family": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 12
+                        },
+                        "minimum": {
+                          "const": 12
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 1534
+                        },
+                        "minimum": {
+                          "const": 1534
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_relative_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2394
+                        },
+                        "minimum": {
+                          "const": 2394
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2
+                        },
+                        "minimum": {
+                          "const": 2
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "pari"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 4
+                        },
+                        "minimum": {
+                          "const": 4
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 664
+                        },
+                        "minimum": {
+                          "const": 664
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 9140
+                        },
+                        "minimum": {
+                          "const": 9140
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.latin_squares.latin_square_product": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 201
+                        },
+                        "minimum": {
+                          "const": 201
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2916
+                        },
+                        "minimum": {
+                          "const": 2916
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 102
+                        },
+                        "minimum": {
+                          "const": 102
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "singular": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 17
+                        },
+                        "minimum": {
+                          "const": 17
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 3
+                        },
+                        "minimum": {
+                          "const": 3
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 147219
+                        },
+                        "minimum": {
+                          "const": 147145
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 3633
+                        },
+                        "minimum": {
+                          "const": 3633
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "singular": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 331
+                        },
+                        "minimum": {
+                          "const": 331
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.twographs.is_twograph": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+                "sage.combinat.designs.database.HigmanSimsDesign",
+                "sage.combinat.designs.database.MOLS_10_2",
+                "sage.combinat.designs.database.MOLS_12_5",
+                "sage.combinat.designs.designs_pyx.is_covering_array",
+                "sage.combinat.designs.designs_pyx.is_difference_matrix",
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+                "sage.combinat.designs.designs_pyx.is_projective_plane",
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+                "sage.combinat.designs.difference_family.is_difference_family",
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction",
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+                "sage.combinat.designs.latin_squares.latin_square_product",
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system",
+                "sage.combinat.designs.twographs.is_twograph"
+              ],
+              "type": "object"
+            },
+            "qualification": {
+              "const": "Linux x86_64 ELF interposition measures selected Sage calls only; stable semantic hashes and provider/native-function presence are accepted, while exact allocator-sensitive counts are diagnostic ranges and are not a four-platform Sage.js provider receipt."
+            },
+            "selectedOperationsByProvider": {
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.database.HigmanSimsDesign"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "gmp": {
+                  "maxItems": 17,
+                  "minItems": 17,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona"
+                    },
+                    {
+                      "const": "sage.combinat.designs.database.HigmanSimsDesign"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_difference_matrix"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_orthogonal_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_difference_family"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_fixed_relative_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_relative_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_supplementary_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.mcfarland_1973_construction"
+                    },
+                    {
+                      "const": "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread"
+                    },
+                    {
+                      "const": "sage.combinat.designs.latin_squares.latin_square_product"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.is_transversal_design"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "ntl": {
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "pari": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_relative_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "singular": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "gap",
+                "gmp",
+                "ntl",
+                "pari",
+                "singular"
+              ],
+              "type": "object"
+            },
+            "symbolFrameSha256": {
+              "const": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab"
+            },
+            "totalsByRepetition": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165411
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "variableCountOperations": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "evidenceKind",
+            "linuxArchitecture",
+            "coveredSymbols",
+            "coveredSymbolsByProvider",
+            "symbolFrameSha256",
+            "totalsByRepetition",
+            "selectedOperationsByProvider",
+            "perOperationCountRanges",
+            "variableCountOperations",
+            "acceptanceSignal",
+            "countQualification",
+            "qualification"
+          ],
+          "type": "object"
+        },
+        "sageOracle": {
+          "additionalProperties": false,
+          "properties": {
+            "benchmark": {
+              "maxItems": 8,
+              "minItems": 8,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "constructionExcluded": {
+                      "const": true
+                    },
+                    "maximumNanoseconds": {
+                      "const": 29560
+                    },
+                    "medianNanoseconds": {
+                      "const": 26530
+                    },
+                    "minimumNanoseconds": {
+                      "const": 25310
+                    },
+                    "order": {
+                      "const": 31
+                    },
+                    "rows": {
+                      "const": 961
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+                    },
+                    "workload": {
+                      "const": "is_orthogonal_array"
+                    }
+                  },
+                  "required": [
+                    "constructionExcluded",
+                    "order",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "constructionExcluded": {
+                      "const": true
+                    },
+                    "maximumNanoseconds": {
+                      "const": 112880
+                    },
+                    "medianNanoseconds": {
+                      "const": 85650
+                    },
+                    "minimumNanoseconds": {
+                      "const": 85091
+                    },
+                    "order": {
+                      "const": 61
+                    },
+                    "rows": {
+                      "const": 3721
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+                    },
+                    "workload": {
+                      "const": "is_orthogonal_array"
+                    }
+                  },
+                  "required": [
+                    "constructionExcluded",
+                    "order",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "constructionExcluded": {
+                      "const": true
+                    },
+                    "maximumNanoseconds": {
+                      "const": 417600
+                    },
+                    "medianNanoseconds": {
+                      "const": 409150
+                    },
+                    "minimumNanoseconds": {
+                      "const": 404110
+                    },
+                    "order": {
+                      "const": 127
+                    },
+                    "rows": {
+                      "const": 16129
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+                    },
+                    "workload": {
+                      "const": "is_orthogonal_array"
+                    }
+                  },
+                  "required": [
+                    "constructionExcluded",
+                    "order",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "constructionExcluded": {
+                      "const": true
+                    },
+                    "maximumNanoseconds": {
+                      "const": 1760330
+                    },
+                    "medianNanoseconds": {
+                      "const": 1620840
+                    },
+                    "minimumNanoseconds": {
+                      "const": 1610470
+                    },
+                    "order": {
+                      "const": 251
+                    },
+                    "rows": {
+                      "const": 63001
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+                    },
+                    "workload": {
+                      "const": "is_orthogonal_array"
+                    }
+                  },
+                  "required": [
+                    "constructionExcluded",
+                    "order",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "columns": {
+                      "const": 210
+                    },
+                    "maximumNanoseconds": {
+                      "const": 190380
+                    },
+                    "medianNanoseconds": {
+                      "const": 164000
+                    },
+                    "minimumNanoseconds": {
+                      "const": 158370
+                    },
+                    "rows": {
+                      "const": 11
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "424a243eb5b171ac9d056ae92e109087f24b5f31b176c5db21b74e1611f581b8"
+                    },
+                    "workload": {
+                      "const": "Kleitman_Spencer_Katona"
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "columns": {
+                      "const": 792
+                    },
+                    "maximumNanoseconds": {
+                      "const": 614850
+                    },
+                    "medianNanoseconds": {
+                      "const": 590030
+                    },
+                    "minimumNanoseconds": {
+                      "const": 554160
+                    },
+                    "rows": {
+                      "const": 13
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "57dbf718a8c8016b0173615429395c9abb386649da158feffe5b0b05e666001d"
+                    },
+                    "workload": {
+                      "const": "Kleitman_Spencer_Katona"
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "columns": {
+                      "const": 3003
+                    },
+                    "maximumNanoseconds": {
+                      "const": 2905620
+                    },
+                    "medianNanoseconds": {
+                      "const": 2525610
+                    },
+                    "minimumNanoseconds": {
+                      "const": 2377280
+                    },
+                    "rows": {
+                      "const": 15
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "b385fb6d1886aee1309513f2dd05a259b23b60cd65f0465e3530c1717e7b419e"
+                    },
+                    "workload": {
+                      "const": "Kleitman_Spencer_Katona"
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "columns": {
+                      "const": 11440
+                    },
+                    "maximumNanoseconds": {
+                      "const": 11763070
+                    },
+                    "medianNanoseconds": {
+                      "const": 11247120
+                    },
+                    "minimumNanoseconds": {
+                      "const": 11148680
+                    },
+                    "rows": {
+                      "const": 17
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "stableOutputSha256": {
+                      "const": "2aa415f34d5b244486a3cd944b3fcc95d296892d874e964eb0ef1b9fabf0b8eb"
+                    },
+                    "workload": {
+                      "const": "Kleitman_Spencer_Katona"
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "rows",
+                    "workload",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "casesPerRun": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": 29
+                },
+                {
+                  "const": 29
+                },
+                {
+                  "const": 29
+                },
+                {
+                  "const": 29
+                },
+                {
+                  "const": 29
+                }
+              ],
+              "type": "array"
+            },
+            "freshProcessRuns": {
+              "const": 5
+            },
+            "higmanSimsObservedResults": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "Error loading GAP package design.  You may want to install gap_packages SPKG."
+                    },
+                    "status": {
+                      "const": "error"
+                    },
+                    "type": {
+                      "const": "RuntimeError"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "Error loading GAP package design.  You may want to install gap_packages SPKG."
+                    },
+                    "status": {
+                      "const": "error"
+                    },
+                    "type": {
+                      "const": "RuntimeError"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "Error loading GAP package design.  You may want to install gap_packages SPKG."
+                    },
+                    "status": {
+                      "const": "error"
+                    },
+                    "type": {
+                      "const": "RuntimeError"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "Error loading GAP package design.  You may want to install gap_packages SPKG."
+                    },
+                    "status": {
+                      "const": "error"
+                    },
+                    "type": {
+                      "const": "RuntimeError"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "Error loading GAP package design.  You may want to install gap_packages SPKG."
+                    },
+                    "status": {
+                      "const": "error"
+                    },
+                    "type": {
+                      "const": "RuntimeError"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status",
+                    "type"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "peakRssKilobytes": {
+              "const": 361928
+            },
+            "stableResultSha256": {
+              "additionalProperties": false,
+              "properties": {
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound": {
+                  "const": "8592389d9a237cee6d1b1072056fc252d91bda4425e8879aa5314489c65d7c0c"
+                },
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+                  "const": "37f4f336827b5e672f398d8501a11e9f4b009b75cd2c08be46531921ca50de42"
+                },
+                "sage.combinat.designs.database.HigmanSimsDesign": {
+                  "const": "57d3356ec631cff90ce698a00c89b27ab1878c11849efe6a2261e55c83eb1964"
+                },
+                "sage.combinat.designs.database.MOLS_10_2": {
+                  "const": "345f0990ca7214c0774e8e7a09deafb83ffe0aaa798f98fbcf571e8fe4154513"
+                },
+                "sage.combinat.designs.database.MOLS_12_5": {
+                  "const": "b68bfce5c67451ff89029c3b387687ecb87ed2167e58f7ace0aed58b573dc6cf"
+                },
+                "sage.combinat.designs.designs_pyx.is_covering_array": {
+                  "const": "f9f0553dc33a1c9f4036bad54623a9aa1fa15f04487afec975281a949b40cb77"
+                },
+                "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+                  "const": "97c7b98ac519e9881e3bce849c9ba68ec6c55038e31718f185796d2b389a03ce"
+                },
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design": {
+                  "const": "8450e99812c96ca3afafbcead3341b1806244e1e658828b40e289156c701ea8d"
+                },
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+                  "const": "62e2241734f4009a9d4360ccc4c6dbd53dfe462aaf0b4dc6868d0b2acd9b02ad"
+                },
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {
+                  "const": "2899a7c44516193d1fc827f54865a4f2fdfc44df7e2b26258f8a483f42f8b4bd"
+                },
+                "sage.combinat.designs.designs_pyx.is_projective_plane": {
+                  "const": "eac9119ad4252b28706824dee483f8ffe589c39cfc374fef1dcd7943be06be8b"
+                },
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+                  "const": "da6e7ee2fd6fa34772191a2dec02ec936bc26784166fc42b222f33cc6469a70a"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+                  "const": "45ad54102637262f3052fca5a84d98ec1518e72b2b5531a6828a968287b79013"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+                  "const": "1cbfc6f6c3d6fa2f7a4e9f032067e6f2ab768654d852ddb04effc12a94e83fb9"
+                },
+                "sage.combinat.designs.difference_family.is_difference_family": {
+                  "const": "47cdac653a7e31b7d37b1801777dc3332de74cc0b712f3efc0cf2c065a5c6679"
+                },
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+                  "const": "c9059af09bd597f6850f7cd42d325e33886d0b8337ddf3f29db41353898cc295"
+                },
+                "sage.combinat.designs.difference_family.is_relative_difference_set": {
+                  "const": "c3e994c32c4798d2e18227ad3048e92c5d6833bb71d7d4d2ab9ea6900b3c19ff"
+                },
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+                  "const": "c1f9c4a55dc485d0abcf7b9e7a47327b9a29d598197460c648b782ad737890e6"
+                },
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+                  "const": "284198cbe1c8a48b2a733507a243b3454dbb7a75fb3dbe2663c33093ab37b4a7"
+                },
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+                  "const": "9a989cefefb907557c2a99f2c9dc2fbe7f04ef78de86b045017e30daeb77623e"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {
+                  "const": "98513017ec241244bbf2136dfc6a533ffb05b6fe33211d8a17a44335e9ab4328"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {
+                  "const": "a1d2cb2a5fc4dac6a769e500374e86b58fe6b799854daf73f6f249190e6b025a"
+                },
+                "sage.combinat.designs.latin_squares.latin_square_product": {
+                  "const": "b2e2b4da1a02fc570667ff1dcf3dd8c8d3989977aafb32c6909d26c29258e0b0"
+                },
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+                  "const": "48ed511b9b806dec223767d1e2f5aa57f5391fbf2aff5697ead0cf14bd3b29a3"
+                },
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+                  "const": "05e7dd6cf86afda167832f6ff578e5c1edebff35f14b4be52472a1f347de445d"
+                },
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+                  "const": "416b35dbcd5a60c82005da091a544e3b31856815f3ed19d30d6cfdbcd59efca0"
+                },
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {
+                  "const": "63cf199adc668a2585a08eb9c9426b6391f575ab39b2f9bf6e00dec72f8830ce"
+                },
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {
+                  "const": "7a3fe78f71869483616b1fe3877a6734379026bdb515b444c6c99121e00c81e2"
+                },
+                "sage.combinat.designs.twographs.is_twograph": {
+                  "const": "a9c5fe56088ef815beb63fdd7ff890b2ec9c0b33681b5ff270b6618ad3404242"
+                }
+              },
+              "required": [
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+                "sage.combinat.designs.database.HigmanSimsDesign",
+                "sage.combinat.designs.database.MOLS_10_2",
+                "sage.combinat.designs.database.MOLS_12_5",
+                "sage.combinat.designs.designs_pyx.is_covering_array",
+                "sage.combinat.designs.designs_pyx.is_difference_matrix",
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+                "sage.combinat.designs.designs_pyx.is_projective_plane",
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+                "sage.combinat.designs.difference_family.is_difference_family",
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction",
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+                "sage.combinat.designs.latin_squares.latin_square_product",
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system",
+                "sage.combinat.designs.twographs.is_twograph"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "freshProcessRuns",
+            "casesPerRun",
+            "stableResultSha256",
+            "peakRssKilobytes",
+            "higmanSimsObservedResults",
+            "benchmark"
+          ],
+          "type": "object"
+        },
+        "sagejsBaseline": {
+          "additionalProperties": false,
+          "properties": {
+            "freshProcessRuns": {
+              "const": 5
+            },
+            "medianElapsedNanoseconds": {
+              "const": 771526490
+            },
+            "moduleStatuses": {
+              "additionalProperties": false,
+              "properties": {
+                "sage.combinat.designs.MOLS_handbook_data": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.covering_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.gen_quadrangles_with_spread": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.latin_squares": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays_find_recursive": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.resolvable_bibd": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.twographs": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "sage.combinat.designs.MOLS_handbook_data",
+                "sage.combinat.designs.covering_array",
+                "sage.combinat.designs.database",
+                "sage.combinat.designs.designs_pyx",
+                "sage.combinat.designs.difference_family",
+                "sage.combinat.designs.gen_quadrangles_with_spread",
+                "sage.combinat.designs.group_divisible_designs",
+                "sage.combinat.designs.latin_squares",
+                "sage.combinat.designs.orthogonal_arrays",
+                "sage.combinat.designs.orthogonal_arrays_find_recursive",
+                "sage.combinat.designs.resolvable_bibd",
+                "sage.combinat.designs.twographs"
+              ],
+              "type": "object"
+            },
+            "peakChildRssKilobytes": {
+              "const": 256388
+            },
+            "prerequisites": {
+              "additionalProperties": false,
+              "properties": {
+                "finiteField": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "arithmetic": {
+                      "const": "1"
+                    },
+                    "status": {
+                      "const": "present"
+                    },
+                    "value": {
+                      "const": "Finite Field of size 7"
+                    }
+                  },
+                  "required": [
+                    "arithmetic",
+                    "status",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                "matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "shape": {
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "prefixItems": [
+                        {
+                          "const": 2
+                        },
+                        {
+                          "const": 2
+                        }
+                      ],
+                      "type": "array"
+                    },
+                    "status": {
+                      "const": "present"
+                    },
+                    "value": {
+                      "const": "[1 2]\n[3 4]"
+                    }
+                  },
+                  "required": [
+                    "shape",
+                    "status",
+                    "value"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "finiteField",
+                "matrix"
+              ],
+              "type": "object"
+            },
+            "stableResultSha256": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "4dbf461bb1c64e5b76376e866ed3aefa51f0858088ec50b6ba27af28861e59b5"
+                }
+              ],
+              "type": "array"
+            },
+            "symbolStatuses": {
+              "additionalProperties": false,
+              "properties": {
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database.HigmanSimsDesign": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database.MOLS_10_2": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.database.MOLS_12_5": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_covering_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_projective_plane": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_difference_family": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_relative_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.latin_squares.latin_square_product": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.twographs.is_twograph": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "level is not defined"
+                    },
+                    "status": {
+                      "const": "missing"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+                "sage.combinat.designs.database.HigmanSimsDesign",
+                "sage.combinat.designs.database.MOLS_10_2",
+                "sage.combinat.designs.database.MOLS_12_5",
+                "sage.combinat.designs.designs_pyx.is_covering_array",
+                "sage.combinat.designs.designs_pyx.is_difference_matrix",
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+                "sage.combinat.designs.designs_pyx.is_projective_plane",
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+                "sage.combinat.designs.difference_family.is_difference_family",
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction",
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+                "sage.combinat.designs.latin_squares.latin_square_product",
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system",
+                "sage.combinat.designs.twographs.is_twograph"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "freshProcessRuns",
+            "stableResultSha256",
+            "medianElapsedNanoseconds",
+            "peakChildRssKilobytes",
+            "moduleStatuses",
+            "symbolStatuses",
+            "prerequisites"
+          ],
+          "type": "object"
+        },
+        "selectedDefinitionCount": {
+          "const": 29
+        },
+        "sourceFileCount": {
+          "const": 12
+        },
+        "staticClues": {
+          "additionalProperties": false,
+          "properties": {
+            "byProvider": {
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "const": 58
+                }
+              },
+              "required": [
+                "gap"
+              ],
+              "type": "object"
+            },
+            "dispositions": {
+              "additionalProperties": false,
+              "properties": {
+                "selected-module-neighbor": {
+                  "const": 58
+                }
+              },
+              "required": [
+                "selected-module-neighbor"
+              ],
+              "type": "object"
+            },
+            "insideSelectedDefinitions": {
+              "const": 0
+            },
+            "total": {
+              "const": 58
+            }
+          },
+          "required": [
+            "total",
+            "byProvider",
+            "dispositions",
+            "insideSelectedDefinitions"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "operationCount",
+        "occurrenceCount",
+        "sourceFileCount",
+        "selectedDefinitionCount",
+        "pilotWorkflow",
+        "staticClues",
+        "sageOracle",
+        "providers",
+        "sagejsBaseline",
+        "measurementQualifier"
+      ],
+      "type": "object"
+    },
+    "packagePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkLadder": {
+          "additionalProperties": false,
+          "properties": {
+            "fixedSeed": {
+              "const": 2493
+            },
+            "repetitions": {
+              "const": 5
+            },
+            "requirements": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "record normalized output hashes and independent certificates"
+                },
+                {
+                  "const": "record wall time and peak resident memory"
+                },
+                {
+                  "const": "include one adversarial invalid-input case at every supported scale"
+                },
+                {
+                  "const": "compare the ordinary dynamic body with every declared accelerated route"
+                }
+              ],
+              "type": "array"
+            },
+            "sizes": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": 1
+                },
+                {
+                  "const": 2
+                },
+                {
+                  "const": 4
+                },
+                {
+                  "const": 8
+                },
+                {
+                  "const": 16
+                }
+              ],
+              "type": "array"
+            },
+            "warmupRuns": {
+              "const": 1
+            }
+          },
+          "required": [
+            "sizes",
+            "repetitions",
+            "warmupRuns",
+            "fixedSeed",
+            "requirements"
+          ],
+          "type": "object"
+        },
+        "platformPolicy": {
+          "additionalProperties": false,
+          "properties": {
+            "dynamicFallback": {
+              "const": "required and force-tested from the same ordinary Python source on every platform"
+            },
+            "linuxArm64": {
+              "const": "required"
+            },
+            "linuxX64": {
+              "const": "required"
+            },
+            "macosArm64": {
+              "const": "required"
+            },
+            "nativeWindowsX64": {
+              "const": "required"
+            },
+            "unsupportedProviderPolicy": {
+              "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+            }
+          },
+          "required": [
+            "linuxX64",
+            "linuxArm64",
+            "nativeWindowsX64",
+            "macosArm64",
+            "dynamicFallback",
+            "unsupportedProviderPolicy"
+          ],
+          "type": "object"
+        },
+        "resourceEnvelopePerLargestCase": {
+          "additionalProperties": false,
+          "properties": {
+            "cpuCores": {
+              "const": 8
+            },
+            "failurePolicy": {
+              "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+            },
+            "ramGibibytes": {
+              "const": 16
+            },
+            "temporaryDiskGibibytes": {
+              "const": 8
+            },
+            "timeoutSeconds": {
+              "const": 900
+            }
+          },
+          "required": [
+            "timeoutSeconds",
+            "cpuCores",
+            "ramGibibytes",
+            "temporaryDiskGibibytes",
+            "failurePolicy"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "benchmarkLadder",
+        "resourceEnvelopePerLargestCase",
+        "platformPolicy"
+      ],
+      "type": "object"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedBoundaries": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "ordinary CPython-parseable same-source algorithms"
+            },
+            {
+              "const": "existing Sage.js exact integer, rational, finite-field, matrix, and graph primitives"
+            },
+            {
+              "const": "source-transparent native lowering with the same dynamic body"
+            },
+            {
+              "const": "a narrowly scoped mature NTL adapter only after all four platform artifacts and a tested correct dynamic fallback exist"
+            }
+          ],
+          "type": "array"
+        },
+        "forbiddenRuntimeProviders": {
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "GAP or libgap"
+            },
+            {
+              "const": "PARI/GP whole-CAS dispatch"
+            },
+            {
+              "const": "Singular whole-CAS dispatch"
+            },
+            {
+              "const": "SageMath"
+            },
+            {
+              "const": "subprocess CAS services"
+            },
+            {
+              "const": "network CAS services"
+            }
+          ],
+          "type": "array"
+        },
+        "observedBoundaryDisposition": {
+          "const": "The Linux trace is evidence of Sage 10.9 internals, not permission to reproduce whole-CAS runtime dependencies. Selected GAP, PARI, and Singular paths must be replaced by provider-free algorithms or fail closed behind an explicit capability."
+        },
+        "runtimeDecision": {
+          "const": "reject-forbidden-whole-cas-runtime-and-fallback"
+        }
+      },
+      "required": [
+        "runtimeDecision",
+        "forbiddenRuntimeProviders",
+        "allowedBoundaries",
+        "observedBoundaryDisposition"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "workPackages": {
+      "maxItems": 7,
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp1-incidence-core-and-verifiers"
+                },
+                "operations": {
+                  "maxItems": 11,
+                  "minItems": 11,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_covering_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_difference_matrix"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_group_divisible_design"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_orthogonal_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_projective_plane"
+                    },
+                    {
+                      "const": "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix"
+                    },
+                    {
+                      "const": "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign"
+                    },
+                    {
+                      "const": "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.is_transversal_design"
+                    },
+                    {
+                      "const": "sage.combinat.designs.twographs.is_twograph"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "canonical incidence, block, group, and array normalization with Sage-compatible parents and errors"
+                },
+                {
+                  "const": "ordinary-source validators with independent pair-count, coverage, orthogonality, group, and two-graph certificates"
+                },
+                {
+                  "const": "adversarial duplicate, malformed-shape, nonuniform, and invalid-ground-set fixtures"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 30
+                },
+                "low": {
+                  "const": 18
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp1-incidence-core-and-verifiers"
+            },
+            "operations": {
+              "maxItems": 11,
+              "minItems": 11,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_covering_array"
+                },
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_difference_matrix"
+                },
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_group_divisible_design"
+                },
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_orthogonal_array"
+                },
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design"
+                },
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_projective_plane"
+                },
+                {
+                  "const": "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix"
+                },
+                {
+                  "const": "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign"
+                },
+                {
+                  "const": "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups"
+                },
+                {
+                  "const": "sage.combinat.designs.orthogonal_arrays.is_transversal_design"
+                },
+                {
+                  "const": "sage.combinat.designs.twographs.is_twograph"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Incidence representations and design verifiers"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "canonical incidence, block, group, and array normalization with Sage-compatible parents and errors"
+                    },
+                    {
+                      "const": "ordinary-source validators with independent pair-count, coverage, orthogonality, group, and two-graph certificates"
+                    },
+                    {
+                      "const": "adversarial duplicate, malformed-shape, nonuniform, and invalid-ground-set fixtures"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp2-latin-mols-and-covering"
+                },
+                "operations": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.MOLS_handbook_data.lower_bound"
+                    },
+                    {
+                      "const": "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona"
+                    },
+                    {
+                      "const": "sage.combinat.designs.database.MOLS_10_2"
+                    },
+                    {
+                      "const": "sage.combinat.designs.database.MOLS_12_5"
+                    },
+                    {
+                      "const": "sage.combinat.designs.latin_squares.latin_square_product"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "receipt-bound handbook and explicit MOLS data with exact boundary behavior"
+                },
+                {
+                  "const": "Kleitman-Spenser-Katona construction with deterministic row ordering"
+                },
+                {
+                  "const": "Latin-square products and pairwise orthogonality certificates"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 18
+                },
+                "low": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp2-latin-mols-and-covering"
+            },
+            "operations": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.MOLS_handbook_data.lower_bound"
+                },
+                {
+                  "const": "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona"
+                },
+                {
+                  "const": "sage.combinat.designs.database.MOLS_10_2"
+                },
+                {
+                  "const": "sage.combinat.designs.database.MOLS_12_5"
+                },
+                {
+                  "const": "sage.combinat.designs.latin_squares.latin_square_product"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Latin squares, MOLS tables, and covering construction"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "receipt-bound handbook and explicit MOLS data with exact boundary behavior"
+                    },
+                    {
+                      "const": "Kleitman-Spenser-Katona construction with deterministic row ordering"
+                    },
+                    {
+                      "const": "Latin-square products and pairwise orthogonality certificates"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp3-difference-families"
+                },
+                "operations": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_difference_family"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_fixed_relative_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_relative_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.is_supplementary_difference_set"
+                    },
+                    {
+                      "const": "sage.combinat.designs.difference_family.mcfarland_1973_construction"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "Sage-compatible finite-group element and parameter normalization"
+                },
+                {
+                  "const": "Hadamard and McFarland constructions without GAP, PARI, or Sage runtime dispatch"
+                },
+                {
+                  "const": "independent multiset-of-differences, forbidden-subgroup, and parameter certificates"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 28
+                },
+                "low": {
+                  "const": 16
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp3-difference-families"
+            },
+            "operations": {
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product"
+                },
+                {
+                  "const": "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters"
+                },
+                {
+                  "const": "sage.combinat.designs.difference_family.is_difference_family"
+                },
+                {
+                  "const": "sage.combinat.designs.difference_family.is_fixed_relative_difference_set"
+                },
+                {
+                  "const": "sage.combinat.designs.difference_family.is_relative_difference_set"
+                },
+                {
+                  "const": "sage.combinat.designs.difference_family.is_supplementary_difference_set"
+                },
+                {
+                  "const": "sage.combinat.designs.difference_family.mcfarland_1973_construction"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Difference-family predicates and constructions"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "Sage-compatible finite-group element and parameter normalization"
+                    },
+                    {
+                      "const": "Hadamard and McFarland constructions without GAP, PARI, or Sage runtime dispatch"
+                    },
+                    {
+                      "const": "independent multiset-of-differences, forbidden-subgroup, and parameter certificates"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp4-orthogonal-recursion-and-kirkman"
+                },
+                "operations": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                    },
+                    {
+                      "const": "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum"
+                    },
+                    {
+                      "const": "sage.combinat.designs.resolvable_bibd.kirkman_triple_system"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "bounded deterministic recursive-construction registry with no hidden Singular or PARI fallback"
+                },
+                {
+                  "const": "incomplete-array hole and completion certificates"
+                },
+                {
+                  "const": "Kirkman block, pair, parallel-class, existence-query, and failure certificates"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                },
+                {
+                  "const": "wp2-latin-mols-and-covering"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 24
+                },
+                "low": {
+                  "const": 14
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp4-orthogonal-recursion-and-kirkman"
+            },
+            "operations": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array"
+                },
+                {
+                  "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                },
+                {
+                  "const": "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum"
+                },
+                {
+                  "const": "sage.combinat.designs.resolvable_bibd.kirkman_triple_system"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Orthogonal-array recursion and Kirkman systems"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "bounded deterministic recursive-construction registry with no hidden Singular or PARI fallback"
+                    },
+                    {
+                      "const": "incomplete-array hole and completion certificates"
+                    },
+                    {
+                      "const": "Kirkman block, pair, parallel-class, existence-query, and failure certificates"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp5-generalized-geometry"
+                },
+                "operations": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "sage.combinat.designs.database.HigmanSimsDesign"
+                    },
+                    {
+                      "const": "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "provider-free Higman-Sims construction with a newly pinned positive authority"
+                },
+                {
+                  "const": "generalized-quadrangle spread validation with incidence certificates"
+                },
+                {
+                  "const": "exact optional-capability failure behavior when any construction data is deliberately disabled"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                },
+                {
+                  "const": "wp3-difference-families"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 22
+                },
+                "low": {
+                  "const": 12
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp5-generalized-geometry"
+            },
+            "operations": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.database.HigmanSimsDesign"
+                },
+                {
+                  "const": "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Higman-Sims and generalized-quadrangle geometry"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "provider-free Higman-Sims construction with a newly pinned positive authority"
+                    },
+                    {
+                      "const": "generalized-quadrangle spread validation with incidence certificates"
+                    },
+                    {
+                      "const": "exact optional-capability failure behavior when any construction data is deliberately disabled"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp6-provider-and-platform-closure"
+                },
+                "operations": {
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "zero forbidden whole-CAS runtime or fallback paths under provider tracing"
+                },
+                {
+                  "const": "four required platform receipts plus forced same-source dynamic fallback"
+                },
+                {
+                  "const": "fixed-seed benchmark, memory, disk, timeout, and determinism receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "wp2-latin-mols-and-covering"
+                },
+                {
+                  "const": "wp3-difference-families"
+                },
+                {
+                  "const": "wp4-orthogonal-recursion-and-kirkman"
+                },
+                {
+                  "const": "wp5-generalized-geometry"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 16
+                },
+                "low": {
+                  "const": 9
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp6-provider-and-platform-closure"
+            },
+            "operations": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Provider replacement and four-platform closure"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "zero forbidden whole-CAS runtime or fallback paths under provider tracing"
+                    },
+                    {
+                      "const": "four required platform receipts plus forced same-source dynamic fallback"
+                    },
+                    {
+                      "const": "fixed-seed benchmark, memory, disk, timeout, and determinism receipts"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:wp7-differential-acceptance"
+                },
+                "operations": {
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "independent-certificate"
+                    },
+                    {
+                      "const": "provider-boundary"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "fixedSeed": {
+                  "const": 2493
+                },
+                "repetitions": {
+                  "const": 5
+                },
+                "requirements": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "record normalized output hashes and independent certificates"
+                    },
+                    {
+                      "const": "record wall time and peak resident memory"
+                    },
+                    {
+                      "const": "include one adversarial invalid-input case at every supported scale"
+                    },
+                    {
+                      "const": "compare the ordinary dynamic body with every declared accelerated route"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sizes": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "sizes",
+                "repetitions",
+                "warmupRuns",
+                "fixedSeed",
+                "requirements"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "all twenty-nine selected APIs differentially match pinned Sage fixtures and public errors"
+                },
+                {
+                  "const": "every normalized result passes an independent mathematical certificate"
+                },
+                {
+                  "const": "all exact scope, provider, platform, fallback, performance, and schema gates pass together"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "wp1-incidence-core-and-verifiers"
+                },
+                {
+                  "const": "wp2-latin-mols-and-covering"
+                },
+                {
+                  "const": "wp3-difference-families"
+                },
+                {
+                  "const": "wp4-orthogonal-recursion-and-kirkman"
+                },
+                {
+                  "const": "wp5-generalized-geometry"
+                },
+                {
+                  "const": "wp6-provider-and-platform-closure"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 12
+                },
+                "low": {
+                  "const": 7
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "wp7-differential-acceptance"
+            },
+            "operations": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and force-tested from the same ordinary Python source on every platform"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                },
+                "unsupportedProviderPolicy": {
+                  "const": "disable only the optional acceleration capability and retain correct dynamic semantics"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "unsupportedProviderPolicy"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "failurePolicy": {
+                  "const": "Fail closed when the envelope is exceeded; never delegate to Sage or a whole CAS."
+                },
+                "ramGibibytes": {
+                  "const": 16
+                },
+                "temporaryDiskGibibytes": {
+                  "const": 8
+                },
+                "timeoutSeconds": {
+                  "const": 900
+                }
+              },
+              "required": [
+                "timeoutSeconds",
+                "cpuCores",
+                "ramGibibytes",
+                "temporaryDiskGibibytes",
+                "failurePolicy"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Full differential and certificate acceptance"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned normalized Sage fixtures are offline evidence, never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "all twenty-nine selected APIs differentially match pinned Sage fixtures and public errors"
+                    },
+                    {
+                      "const": "every normalized result passes an independent mathematical certificate"
+                    },
+                    {
+                      "const": "all exact scope, provider, platform, fallback, performance, and schema gates pass together"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "types, parents, ordering, entries, booleans, warnings, existence values, and public errors normalize equally"
+                    },
+                    {
+                      "const": "blocks, pairs, differences, holes, groups, orthogonality, spreads, and resolvability pass independent certificates"
+                    },
+                    {
+                      "const": "the forced dynamic body and every optional accelerated route return equal normalized results"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "estimateImplementerDays",
+            "operations",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "clusterId",
+    "decision",
+    "compatibilityGap",
+    "authorityQualification",
+    "providerPolicy",
+    "packagePolicy",
+    "workPackages",
+    "artifactKind",
+    "evidenceReceipts",
+    "measuredFacts",
+    "effort",
+    "gates"
+  ],
+  "type": "object"
+}
