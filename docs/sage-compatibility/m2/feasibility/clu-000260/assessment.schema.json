@@ -1,0 +1,1680 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "assessmentContract": {
+      "const": "sagejs-m2-bounded-feasibility-v1"
+    },
+    "clusterId": {
+      "const": "clu-000260"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "completeSurfaceImplementableInClaimedPaths": {
+          "const": false
+        },
+        "leafPortSound": {
+          "const": false
+        },
+        "reason": {
+          "const": "The docs-only lane cannot publish runtime code. At the base commit, Sage.js has a capable Cortex-backed Expression core and simplify is the only same-name selected method, but the pinned selected case produces 1 instead of Sage 10.9's cos(x)^2 + sin(x)^2; exact semantic compatibility is contradicted, not established. Same-name global log, solve, and tanh entry points are not Sage Expression method compatibility. The canonical module, publication boundary, all 27 exact semantic contracts, Pynac/GiNaC-compatible normalization semantics, polynomial bridges, solver/integration/plot adapters, and cross-platform provider decisions remain prerequisites."
+        }
+      },
+      "required": [
+        "completeSurfaceImplementableInClaimedPaths",
+        "leafPortSound",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "estimateBasis": {
+          "const": "Exact 27-operation scope, one Sage 10.9 case per operation, exact source spans, focused native/process tracing, current Sage.js AST audit, and five measured size ladders."
+        },
+        "implementationForecast": {
+          "additionalProperties": false,
+          "properties": {
+            "acyclic": {
+              "const": true
+            },
+            "criticalPathPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 163
+                },
+                "low": {
+                  "const": 93
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "dependencyIdsClosed": {
+              "const": true
+            },
+            "packageCount": {
+              "const": 7
+            },
+            "totalPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 201
+                },
+                "low": {
+                  "const": 115
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "packageCount",
+            "dependencyIdsClosed",
+            "acyclic",
+            "totalPersonDays",
+            "criticalPathPersonDays"
+          ],
+          "type": "object"
+        },
+        "implementationStatus": {
+          "const": "blocked on unclaimed runtime paths and incomplete shared Expression, canonical publication, exact algebra, normalization, numerical, solve, and plotting prerequisites"
+        }
+      },
+      "required": [
+        "implementationStatus",
+        "estimateBasis",
+        "implementationForecast"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkLaddersComplete": {
+          "const": true
+        },
+        "exactScope": {
+          "const": true
+        },
+        "fourPlatformFallbackPlanned": {
+          "const": true
+        },
+        "occurrencePartitionExact": {
+          "const": true
+        },
+        "operationPartitionExact": {
+          "const": true
+        },
+        "oracleComplete": {
+          "const": true
+        },
+        "packageDagClosed": {
+          "const": true
+        },
+        "prerequisiteGapMeasured": {
+          "const": true
+        },
+        "providerFrameQualified": {
+          "const": true
+        },
+        "reviewedDispositionCandidate": {
+          "const": true
+        },
+        "sourceSpansComplete": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactScope",
+        "oracleComplete",
+        "benchmarkLaddersComplete",
+        "providerFrameQualified",
+        "sourceSpansComplete",
+        "prerequisiteGapMeasured",
+        "packageDagClosed",
+        "operationPartitionExact",
+        "occurrencePartitionExact",
+        "fourPlatformFallbackPlanned",
+        "reviewedDispositionCandidate"
+      ],
+      "type": "object"
+    },
+    "implementationReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "fallback": {
+          "const": "source-identical ordinary CPython-parseable Python; provider fallback forbidden"
+        },
+        "platforms": {
+          "additionalProperties": false,
+          "properties": {
+            "linux-arm64": {
+              "const": "implementation receipt pending"
+            },
+            "linux-x64": {
+              "const": "feasibility evidence only"
+            },
+            "macos-arm64": {
+              "const": "implementation receipt pending"
+            },
+            "windows-x64-native": {
+              "const": "implementation receipt pending"
+            }
+          },
+          "required": [
+            "linux-x64",
+            "linux-arm64",
+            "windows-x64-native",
+            "macos-arm64"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "const": "not-run-no-complete-sagejs-implementation"
+        }
+      },
+      "required": [
+        "status",
+        "platforms",
+        "fallback"
+      ],
+      "type": "object"
+    },
+    "measurementReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 30105
+            },
+            "path": {
+              "const": "benchmark-sage-10.9.json"
+            },
+            "sha256": {
+              "const": "4ffd1a8ff54860b3652ee377418db1ae0ba580c084cc666672ad9f4cc470783e"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "generators": {
+          "additionalProperties": false,
+          "properties": {
+            "assessment": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 11768
+                },
+                "path": {
+                  "const": "generate_assessment.py"
+                },
+                "sha256": {
+                  "const": "15d0f33cf75af1fb4fb1015bd30c27e7a9ba80345677fb482c32b60c834a2039"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "benchmark": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 4292
+                },
+                "path": {
+                  "const": "benchmark_sage_10_9.py"
+                },
+                "sha256": {
+                  "const": "1eec7493829d83e3cfc94952cf3bb884cb748ab102c50c59e3dbb907fec6604c"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "oracle": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 6409
+                },
+                "path": {
+                  "const": "capture_sage_10_9.py"
+                },
+                "sha256": {
+                  "const": "ac534d89abd1d06a19873ef31b5ea7831342ae09b0844b35e93ae2672d447166"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "prerequisites": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 5751
+                },
+                "path": {
+                  "const": "audit_prerequisites.py"
+                },
+                "sha256": {
+                  "const": "1254971facc2c0e9041daff9754abd522a662c6e837040b7646a78703928f101"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "providers": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 7536
+                },
+                "path": {
+                  "const": "measure_providers.py"
+                },
+                "sha256": {
+                  "const": "5f68e78c82e0dee5b04c571247c76e7a9de35d58ecbd0c297e9254a5387ce839"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sagejsPrerequisiteObservation": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 3317
+                },
+                "path": {
+                  "const": "capture_sagejs_prerequisite.py"
+                },
+                "sha256": {
+                  "const": "9e80850903a232cea06bdd62f75e5f2f9076995969fd29fbe845a3f0054b2613"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "scope": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 10073
+                },
+                "path": {
+                  "const": "generate_scope.py"
+                },
+                "sha256": {
+                  "const": "893b7449799396a7a6b0185e962b93dbadc8bc23c1fa36bf59d53958e8cb5148"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sourceProvenance": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 4513
+                },
+                "path": {
+                  "const": "capture_source_provenance.py"
+                },
+                "sha256": {
+                  "const": "35828879db30951fed4c699d65541e1a0a8edbcce2322e675f1a32b3f7d29af5"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "scope",
+            "assessment",
+            "oracle",
+            "sagejsPrerequisiteObservation",
+            "benchmark",
+            "providers",
+            "prerequisites",
+            "sourceProvenance"
+          ],
+          "type": "object"
+        },
+        "oracle": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 12485
+            },
+            "path": {
+              "const": "sage-10.9-oracle.json"
+            },
+            "sha256": {
+              "const": "9ea516ca4e97769f4fca763911e2e9ebbaefee540394f921529881759476fd6a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisites": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 5348
+            },
+            "path": {
+              "const": "prerequisite-audit.json"
+            },
+            "sha256": {
+              "const": "2d95dec19538ede74029dfb4ed2127afbcf63b0dbd25c3f59c0bf4b020a94cb0"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1715
+            },
+            "path": {
+              "const": "provider-measurement.json"
+            },
+            "sha256": {
+              "const": "77e511160d4235a81265e67a97f63b0ea1a5300e9a2c37b94c7e2501ef7d64df"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "review": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2644
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "0f12b839cfd7be65204d673fd8317a3ee6037d8eaf06397004a5638829b41ba7"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsPrerequisiteObservation": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1123
+            },
+            "path": {
+              "const": "sagejs-prerequisite-observation.json"
+            },
+            "sha256": {
+              "const": "174af46141200aa31c73ae170c835578826717a2cd8a94709ed089bbede1f9c5"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 105230
+            },
+            "path": {
+              "const": "scope.json"
+            },
+            "sha256": {
+              "const": "a02c5a89af1304533f2039bd2b85b631ccae8ec57c989160c5669ebfbe684b73"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sourceProvenance": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 9341
+            },
+            "path": {
+              "const": "source-provenance.json"
+            },
+            "sha256": {
+              "const": "e21db1a6ac369823cdffb8a7e4bffca6629877aac16bc5148c4423c920b8d91d"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope",
+        "oracle",
+        "benchmark",
+        "providers",
+        "prerequisites",
+        "sagejsPrerequisiteObservation",
+        "sourceProvenance",
+        "review",
+        "generators"
+      ],
+      "type": "object"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "focusedCoveredNativeCalls": {
+          "const": 0
+        },
+        "focusedProcessExecutions": {
+          "const": 6
+        },
+        "historicalStaticClues": {
+          "const": 0
+        },
+        "qualification": {
+          "const": "The focused oracle crosses no covered GAP/PARI/Singular symbol after the selected token. That zero does not cover Pynac/GiNaC or Python providers. Exact source-span receipts preserve lexical Maxima, Giac, SymPy, and PARI clues as clues rather than runtime proof."
+        },
+        "runtimeDecision": {
+          "const": "The delivered Sage.js surface must use ordinary project-owned semantics and explicit mature libraries that meet platform policy. Sage, Maxima, Giac, SymPy subprocesses, provider-by-name switching, and whole-CAS fallbacks are forbidden."
+        },
+        "sourceBackendClues": {
+          "const": 0
+        }
+      },
+      "required": [
+        "historicalStaticClues",
+        "sourceBackendClues",
+        "focusedCoveredNativeCalls",
+        "focusedProcessExecutions",
+        "qualification",
+        "runtimeDecision"
+      ],
+      "type": "object"
+    },
+    "resourceObservations": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkPeakRssKilobytes": {
+          "const": 278276
+        },
+        "largeArtifactsCommitted": {
+          "const": false
+        },
+        "largestMeasuredCase": {
+          "additionalProperties": false,
+          "properties": {
+            "determinismInvariantPassed": {
+              "const": true
+            },
+            "inputSize": {
+              "const": 256
+            },
+            "madWallNanoseconds": {
+              "const": 1417161
+            },
+            "medianCpuNanoseconds": {
+              "const": 29678275
+            },
+            "medianWallNanoseconds": {
+              "const": 29675749
+            },
+            "result": {
+              "additionalProperties": false,
+              "properties": {
+                "repr": {
+                  "const": "(0.0040616826559811345, 7.214911844192323e-15, 1323, 0)"
+                },
+                "reprBytes": {
+                  "const": 55
+                },
+                "reprSha256": {
+                  "const": "f07c12bfa07db07aceab891ba5518c926d6af6194aad590bdc56e4c43f644343"
+                },
+                "type": {
+                  "const": "builtins.tuple"
+                }
+              },
+              "required": [
+                "repr",
+                "reprBytes",
+                "reprSha256",
+                "type"
+              ],
+              "type": "object"
+            },
+            "samples": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cpuNanoseconds": {
+                      "const": 31095675
+                    },
+                    "wallNanoseconds": {
+                      "const": 31092910
+                    }
+                  },
+                  "required": [
+                    "cpuNanoseconds",
+                    "wallNanoseconds"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cpuNanoseconds": {
+                      "const": 14928303
+                    },
+                    "wallNanoseconds": {
+                      "const": 14926580
+                    }
+                  },
+                  "required": [
+                    "cpuNanoseconds",
+                    "wallNanoseconds"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cpuNanoseconds": {
+                      "const": 29834584
+                    },
+                    "wallNanoseconds": {
+                      "const": 29832370
+                    }
+                  },
+                  "required": [
+                    "cpuNanoseconds",
+                    "wallNanoseconds"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cpuNanoseconds": {
+                      "const": 14501981
+                    },
+                    "wallNanoseconds": {
+                      "const": 14500860
+                    }
+                  },
+                  "required": [
+                    "cpuNanoseconds",
+                    "wallNanoseconds"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "cpuNanoseconds": {
+                      "const": 29678275
+                    },
+                    "wallNanoseconds": {
+                      "const": 29675749
+                    }
+                  },
+                  "required": [
+                    "cpuNanoseconds",
+                    "wallNanoseconds"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "workload": {
+              "const": "numerical-integration"
+            }
+          },
+          "required": [
+            "determinismInvariantPassed",
+            "inputSize",
+            "madWallNanoseconds",
+            "medianCpuNanoseconds",
+            "medianWallNanoseconds",
+            "result",
+            "samples",
+            "workload"
+          ],
+          "type": "object"
+        },
+        "oraclePeakRssKilobytes": {
+          "const": 287488
+        },
+        "oracleWallNanoseconds": {
+          "const": 979015094
+        }
+      },
+      "required": [
+        "oracleWallNanoseconds",
+        "oraclePeakRssKilobytes",
+        "benchmarkPeakRssKilobytes",
+        "largestMeasuredCase",
+        "largeArtifactsCommitted"
+      ],
+      "type": "object"
+    },
+    "reviewState": {
+      "const": "independently-reviewed-awaiting-integration"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "semanticBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "retain-reviewed-cluster"
+        },
+        "rationale": {
+          "const": "All 27 operations are methods on Sage's canonical Expression object, but delivery divides into finite elementary, introspection, exact algebra, normalization, and adapter packages over a shared expression/publication contract."
+        }
+      },
+      "required": [
+        "decision",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 7,
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Expression construction and method dispatch batches [1, 100, 10000, 100000], two warmups and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Claim and publish sage.symbolic.expression, preserve Expression identity, coercion, callable-expression behavior, error staging, keyword signatures, and source-transparent backend boundaries."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 8
+                },
+                {
+                  "const": 14
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-expression-contract"
+            },
+            "kind": {
+              "const": "shared-prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Pinned import identity, method signatures, parent/coercion identity, exact repr/error fixtures, CPython parsing, strict typing, and dynamic/native differential checks."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the required dynamic fallback."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Elementary construction sizes [4,16,64,128] plus precision [53,100,500,2000] and branch-boundary grids."
+            },
+            "deliverable": {
+              "const": "Four branch-aware elementary methods with hold semantics, base handling, exact special values, symbolic canonical forms, and numerical continuation consistent with Sage."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-000260-expression-contract"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 12
+                },
+                {
+                  "const": 20
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-elementary-functions"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-25098b3e965e208787904950"
+                },
+                {
+                  "const": "occ-symbol-4bc7eb8c7b54df88b28af5ae"
+                },
+                {
+                  "const": "occ-symbol-6a488362df924c6ed626e074"
+                },
+                {
+                  "const": "occ-symbol-ee04fab9091c49fa848f1160"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-255bdf342aacae53f2155473"
+                },
+                {
+                  "const": "op-27924479d8ab3a1c96e9378a"
+                },
+                {
+                  "const": "op-2e8cb54db72c5a2097e71499"
+                },
+                {
+                  "const": "op-37fa1341dab418ef46765713"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Exact symbolic forms, held/unheld identity, real/complex branch cuts, special values, assumptions, arbitrary precision, derivative identities, and round-trip numerical checks."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python semantic layer over an explicitly qualified portable elementary backend on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "sage.symbolic.expression.Expression.arcsin"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.arctan2"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.log"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.tanh"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "8 CPUs, 8 GiB RSS, 4 GiB scratch, 1200 seconds per largest precision/grid job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Expression tree sizes [1,10,100,1000] and relation trials [1,20,100,500], fixed seeds and exact outcomes."
+            },
+            "deliverable": {
+              "const": "Exact symbol/callable introspection, constant square classification, and proof-aware relation testing with Sage-compatible unknown and exception behavior."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-000260-expression-contract"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 10
+                },
+                {
+                  "const": 18
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-introspection-relations"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-6f187e47cffeb6056a71c120"
+                },
+                {
+                  "const": "occ-symbol-744a126f4377c7d846080ae8"
+                },
+                {
+                  "const": "occ-symbol-c0d0da49b54e8fa495a8790c"
+                },
+                {
+                  "const": "occ-symbol-d11befc0aa105dc9cfec9d7a"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-229204a383eeedab73fb0575"
+                },
+                {
+                  "const": "op-2fac0d15053472d82b18e1c4"
+                },
+                {
+                  "const": "op-30230cdfb6ecc9bc0542e184"
+                },
+                {
+                  "const": "op-3b5bc1807113c46f541e0f4e"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Boolean/type/error fixtures across constants, symbols, callable rings, relations, assumptions, proof flags, and deterministic seeded randomized relation tests."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and remote proof engines are forbidden."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "sage.symbolic.expression.Expression.is_square"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.test_relation"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.is_symbol"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.is_callable"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 900 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Rational sizes [2,4,8,12], resultant degrees [2,8,16,32], coefficient heights [8,64,512,4096], and multivariate term counts [10,100,1000,10000]."
+            },
+            "deliverable": {
+              "const": "Eight exact rational/polynomial bridges with ring-sensitive content/unit conventions, normalization, multiplicities, explicit-solution policy, coercion, resultant, and error semantics."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-000260-expression-contract"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 28
+                },
+                {
+                  "const": 48
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-rational-polynomial"
+            },
+            "kind": {
+              "const": "selected-operations-and-provider-replacement"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 8,
+              "minItems": 8,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-1540fdee469999d0a702e739"
+                },
+                {
+                  "const": "occ-symbol-181dbd070e96e58fab0b32b7"
+                },
+                {
+                  "const": "occ-symbol-434db590a4c74954758b950d"
+                },
+                {
+                  "const": "occ-symbol-82ecc48d5d8fa0e835a516ac"
+                },
+                {
+                  "const": "occ-symbol-c81a61bf682695157dfb69ce"
+                },
+                {
+                  "const": "occ-symbol-ce60c1cd59e4421a34041d35"
+                },
+                {
+                  "const": "occ-symbol-d4b9b56e34159f28c56604f9"
+                },
+                {
+                  "const": "occ-symbol-dab9c09e45a0e7f91dd932fb"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 8,
+              "minItems": 8,
+              "prefixItems": [
+                {
+                  "const": "op-26b13562a2e4b96091113ad6"
+                },
+                {
+                  "const": "op-27451077fd7a4a64880606e8"
+                },
+                {
+                  "const": "op-2c06aa104a4bfc8e997be175"
+                },
+                {
+                  "const": "op-2d216359d85264c9f1e8b408"
+                },
+                {
+                  "const": "op-2e7f49af689b6faeb1aedfb3"
+                },
+                {
+                  "const": "op-34882c4e7888b329fff40512"
+                },
+                {
+                  "const": "op-389fa7497a1a574f4741f4b8"
+                },
+                {
+                  "const": "op-38ea6142ee92f8e4aad2ff14"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Cross-ring QQ/ZZ/finite-field fixtures; fraction reconstruction; primitive/content/unit factorization; gcd/lcm identities; resultant elimination; root substitution and multiplicity certificates; exact exceptions."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary CPython-parseable adapters over project-owned rings on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback, with no Maxima, Sage, or whole-CAS route."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 8,
+              "minItems": 8,
+              "prefixItems": [
+                {
+                  "const": "sage.symbolic.expression.Expression.rational_simplify"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.roots"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.lcm"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.unit_content_primitive"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.numerator_denominator"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.content"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.resultant"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.polynomial"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "16 CPUs, 24 GiB RSS, 16 GiB scratch, 3600 seconds per largest exact-algebra job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Gamma sizes [2,8,24,48], expression DAG nodes [10,100,1000,10000], precision [53,200,1000,4000], and adversarial non-simplifying families."
+            },
+            "deliverable": {
+              "const": "Seven deterministic normal-form APIs with exact algorithm-option behavior, gamma/hypergeometric transformations, rectangular complex forms, termination classification, and simplification stability."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "wp-000260-expression-contract"
+                },
+                {
+                  "const": "wp-000260-rational-polynomial"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 25
+                },
+                {
+                  "const": 45
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-normal-forms"
+            },
+            "kind": {
+              "const": "selected-operations-and-provider-replacement"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-04b9d25a90667fd8ac00fa84"
+                },
+                {
+                  "const": "occ-symbol-2202ae3e2ca9f88ed02de2ec"
+                },
+                {
+                  "const": "occ-symbol-2529b91490b7fddc521cf388"
+                },
+                {
+                  "const": "occ-symbol-4cae0e4da808626cc911e3fd"
+                },
+                {
+                  "const": "occ-symbol-a8af3ef64b2140ba09ee5ad3"
+                },
+                {
+                  "const": "occ-symbol-b6d12c0dafb6c241aad21868"
+                },
+                {
+                  "const": "occ-symbol-e48f9ec69dba783279fa65ec"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "op-29c73d393acbd414ca71273b"
+                },
+                {
+                  "const": "op-2b295490e1e5af83257599fd"
+                },
+                {
+                  "const": "op-2dc9bcb7411d0dcf6199b7f4"
+                },
+                {
+                  "const": "op-2ef2c92ec1628a4e64ebba25"
+                },
+                {
+                  "const": "op-306f4c1b7fdc81e99347f587"
+                },
+                {
+                  "const": "op-333b12298099ad74041127bb"
+                },
+                {
+                  "const": "op-3363b3003c34019c4b465847"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Idempotence, semantic numerical equality away from poles/cuts, exact canonical fixtures, algorithm keyword/error matrix, termination certificates, gamma recurrence, and rectangular real/imaginary reconstruction."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python canonicalization on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and Maxima/Giac/SymPy subprocess algorithms are forbidden."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "sage.symbolic.expression.Expression.gamma_normalize"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.simplify_rectform"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.is_terminating_series"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.hypergeometric_simplify"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.to_gamma"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.simplify"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.rectform"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "16 CPUs, 24 GiB RSS, 16 GiB scratch, 3600 seconds per largest normalization job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Oscillation [1,16,64,256], plot points [32,128,512,2048], polynomial degree [1,2,4,8], and inverse DAG nodes [10,100,1000,10000]."
+            },
+            "deliverable": {
+              "const": "Four integration APIs spanning graphics delegation, numerical integration telemetry, callable compositional inverse branch policy, and symbolic solve result/option semantics."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "wp-000260-expression-contract"
+                },
+                {
+                  "const": "wp-000260-rational-polynomial"
+                },
+                {
+                  "const": "wp-000260-normal-forms"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 24
+                },
+                {
+                  "const": 42
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-solve-numerical-plot"
+            },
+            "kind": {
+              "const": "selected-operations-and-adapters"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-5c938b3e5417b90e19a93884"
+                },
+                {
+                  "const": "occ-symbol-6287094a21f6ae3bb031d620"
+                },
+                {
+                  "const": "occ-symbol-d82c66fe6eaa36196e421dcf"
+                },
+                {
+                  "const": "occ-symbol-f654ea5e91d7bb48dc36f523"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-27c4ccec67b76252b1c90ee3"
+                },
+                {
+                  "const": "op-30017366d3889463d30466e6"
+                },
+                {
+                  "const": "op-32a36b461950686ed223479d"
+                },
+                {
+                  "const": "op-34341785510b50f8715a07a7"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Graphics primitive/domain fixtures; quadrature value/error/evaluation tuple checks; inverse composition and multivalued policy; solve substitution, multiplicity, dict, domain, algorithm, and unsolved-result fixtures."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python adapters on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and external CAS subprocesses/network services are forbidden."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "sage.symbolic.expression.Expression.plot"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.nintegrate"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.compositional_inverse"
+                },
+                {
+                  "const": "sage.symbolic.expression.Expression.solve"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "16 CPUs, 24 GiB RSS, 16 GiB scratch, 3600 seconds per largest adapter job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Full selected corpus batches [1,27,270,2700] plus every package maximum, two warmups and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Close all 27 operations/occurrences with canonical imports, strict source, provider audit, documentation, performance thresholds, and four-platform receipts."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "wp-000260-elementary-functions"
+                },
+                {
+                  "const": "wp-000260-introspection-relations"
+                },
+                {
+                  "const": "wp-000260-normal-forms"
+                },
+                {
+                  "const": "wp-000260-solve-numerical-plot"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 8
+                },
+                {
+                  "const": 14
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-000260-integration"
+            },
+            "kind": {
+              "const": "integration-acceptance"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Full pinned Sage differential corpus, adversarial branch/ring/algorithm cases, metamorphic certificates, public identity tests, and fail-closed provider/process scans."
+            },
+            "platformAndFallback": {
+              "const": "Required acceptance on Linux x64, Linux arm64, native Windows x64, and macOS arm64; dynamic ordinary Python is the only fallback and WSL, MSYS2, MinGW, whole-CAS, and network routes are excluded."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "32 CPUs, 32 GiB RSS, 32 GiB scratch/evidence, 7200 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "assessmentContract",
+    "dispositionCandidate",
+    "reviewState",
+    "semanticBoundary",
+    "providerPolicy",
+    "effort",
+    "workPackages",
+    "compatibilityGap",
+    "resourceObservations",
+    "implementationReceipts",
+    "measurementReceipts",
+    "gates"
+  ],
+  "type": "object"
+}

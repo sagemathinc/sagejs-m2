@@ -1,0 +1,744 @@
+{
+  "artifactKind": "sagejs-m2-benchmark-receipt",
+  "clusterId": "clu-000260",
+  "policy": {
+    "claim": "bounded-feasibility resource baseline only; no Sage.js performance claim",
+    "outputCheck": "exact Python type and repr digest stable across all repetitions",
+    "repetitions": 5,
+    "timing": "perf_counter_ns and process_time_ns around one serial operation; runtime startup excluded",
+    "warmups": 1
+  },
+  "resources": {
+    "maxRssKilobytes": 278276
+  },
+  "rows": [
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 4,
+      "madWallNanoseconds": 6970,
+      "medianCpuNanoseconds": 66820,
+      "medianWallNanoseconds": 66760,
+      "result": {
+        "repr": "arcsin(x + 4) + arcsin(x + 3) + arcsin(x + 2) + arcsin(x + 1) + log(x + 4) + log(x + 3) + log(x + 2) + log(x + 1) + tanh(x + 4) + tanh(x + 3) + tanh(x + 2) + tanh(x + 1)",
+        "reprBytes": 169,
+        "reprSha256": "dee1cc8a15ff608d3bf9ce42717f176ed85d9aa7847c5a6fdc8a90b9a562cf80",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 78770,
+          "wallNanoseconds": 78730
+        },
+        {
+          "cpuNanoseconds": 103220,
+          "wallNanoseconds": 102870
+        },
+        {
+          "cpuNanoseconds": 66820,
+          "wallNanoseconds": 66760
+        },
+        {
+          "cpuNanoseconds": 62170,
+          "wallNanoseconds": 62110
+        },
+        {
+          "cpuNanoseconds": 59870,
+          "wallNanoseconds": 59790
+        }
+      ],
+      "workload": "elementary-construction"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 16,
+      "madWallNanoseconds": 3550,
+      "medianCpuNanoseconds": 234301,
+      "medianWallNanoseconds": 234230,
+      "result": {
+        "repr": "arcsin(x + 16) + arcsin(x + 15) + arcsin(x + 14) + arcsin(x + 13) + arcsin(x + 12) + arcsin(x + 11) + arcsin(x + 10) + arcsin(x + 9) + arcsin(x + 8) + arcsin(x + 7) + arcsin(x + 6) + arcsin(x + 5) + arcsin(x + 4) + arcsin(x + 3) + arcsin(x + 2) + arcsin(x + 1) + log(x + 16) + log(x + 15) + log(x + 14) + log(x + 13) + log(x + 12) + log(x + 11) + log(x + 10) + log(x + 9) + log(x + 8) + log(x + 7) + log(x + 6) + log(x + 5) + log(x + 4) + log(x + 3) + log(x + 2) + log(x + 1) + tanh(x + 16) + tanh(x + 15) + tanh(x + 14) + tanh(x + 13) + tanh(x + 12) + tanh(x + 11) + tanh(x + 10) + tanh(x + 9) + tanh(x + 8) + tanh(x + 7) + tanh(x + 6) + tanh(x + 5) + tanh(x + 4) + tanh(x + 3) + tanh(x + 2) + tanh(x + 1)",
+        "reprBytes": 706,
+        "reprSha256": "00d2cafc35044233fcb671d5a9a80e7729262b0eacb70260507e24d9259beee7",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 275410,
+          "wallNanoseconds": 275040
+        },
+        {
+          "cpuNanoseconds": 230820,
+          "wallNanoseconds": 230680
+        },
+        {
+          "cpuNanoseconds": 234301,
+          "wallNanoseconds": 234230
+        },
+        {
+          "cpuNanoseconds": 230621,
+          "wallNanoseconds": 230610
+        },
+        {
+          "cpuNanoseconds": 235910,
+          "wallNanoseconds": 235790
+        }
+      ],
+      "workload": "elementary-construction"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 64,
+      "madWallNanoseconds": 3820,
+      "medianCpuNanoseconds": 1158681,
+      "medianWallNanoseconds": 1158290,
+      "result": {
+        "repr": "arcsin(x + 64) + arcsin(x + 63) + arcsin(x + 62) + arcsin(x + 61) + arcsin(x + 60) + arcsin(x + 59) + arcsin(x + 58) + arcsin(x + 57) + arcsin(x + 56) + arcsin(x + 55) + arcsin(x + 54) + arcsin(x + 53) + arcsin(x + 52) + arcsin(x + 51) + arcsin(x + 50) + arcsin(x + 49) + arcsin(x + 48) + arcsin(x + 47) + arcsin(x + 46) + arcsin(x + 45) + arcsin(x + 44) + arcsin(x + 43) + arcsin(x + 42) + arcsin(x + 41) + arcsin(x + 40) + arcsin(x + 39) + arcsin(x + 38) + arcsin(x + 37) + arcsin(x + 36) + arcsin(x + 35) + arcsin(x + 34) + arcsin(x + 33) + arcsin(x + 32) + arcsin(x + 31) + arcsin(x + 30) + arcsin(x + 29) + arcsin(x + 28) + arcsin(x + 27) + arcsin(x + 26) + arcsin(x + 25) + arcsin(x + 24) + arcsin(x + 23) + arcsin(x + 22) + arcsin(x + 21) + arcsin(x + 20) + arcsin(x + 19) + arcsin(x + 18) + arcsin(x + 17) + arcsin(x + 16) + arcsin(x + 15) + arcsin(x + 14) + arcsin(x + 13) + arcsin(x + 12) + arcsin(x + 11) + arcsin(x + 10) + arcsin(x + 9) + arcsin(x + 8) + arcsin(x + 7) + arcsin(x + 6) + arcsin(x + 5) + arcsin(x + 4) + arcsin(x + 3) + arcsin(x + 2) + arcsin(x + 1) + log(x + 64) + log(x + 63) + log(x + 62) + log(x + 61) + log(x + 60) + log(x + 59) + log(x + 58) + log(x + 57) + log(x + 56) + log(x + 55) + log(x + 54) + log(x + 53) + log(x + 52) + log(x + 51) + log(x + 50) + log(x + 49) + log(x + 48) + log(x + 47) + log(x + 46) + log(x + 45) + log(x + 44) + log(x + 43) + log(x + 42) + log(x + 41) + log(x + 40) + log(x + 39) + log(x + 38) + log(x + 37) + log(x + 36) + log(x + 35) + log(x + 34) + log(x + 33) + log(x + 32) + log(x + 31) + log(x + 30) + log(x + 29) + log(x + 28) + log(x + 27) + log(x + 26) + log(x + 25) + log(x + 24) + log(x + 23) + log(x + 22) + log(x + 21) + log(x + 20) + log(x + 19) + log(x + 18) + log(x + 17) + log(x + 16) + log(x + 15) + log(x + 14) + log(x + 13) + log(x + 12) + log(x + 11) + log(x + 10) + log(x + 9) + log(x + 8) + log(x + 7) + log(x + 6) + log(x + 5) + log(x + 4) + log(x + 3) + log(x + 2) + log(x + 1) + tanh(x + 64) + tanh(x + 63) + tanh(x + 62) + tanh(x + 61) + tanh(x + 60) + tanh(x + 59) + tanh(x + 58) + tanh(x + 57) + tanh(x + 56) + tanh(x + 55) + tanh(x + 54) + tanh(x + 53) + tanh(x + 52) + tanh(x + 51) + tanh(x + 50) + tanh(x + 49) + tanh(x + 48) + tanh(x + 47) + tanh(x + 46) + tanh(x + 45) + tanh(x + 44) + tanh(x + 43) + tanh(x + 42) + tanh(x + 41) + tanh(x + 40) + tanh(x + 39) + tanh(x + 38) + tanh(x + 37) + tanh(x + 36) + tanh(x + 35) + tanh(x + 34) + tanh(x + 33) + tanh(x + 32) + tanh(x + 31) + tanh(x + 30) + tanh(x + 29) + tanh(x + 28) + tanh(x + 27) + tanh(x + 26) + tanh(x + 25) + tanh(x + 24) + tanh(x + 23) + tanh(x + 22) + tanh(x + 21) + tanh(x + 20) + tanh(x + 19) + tanh(x + 18) + tanh(x + 17) + tanh(x + 16) + tanh(x + 15) + tanh(x + 14) + tanh(x + 13) + tanh(x + 12) + tanh(x + 11) + tanh(x + 10) + tanh(x + 9) + tanh(x + 8) + tanh(x + 7) + tanh(x + 6) + tanh(x + 5) + tanh(x + 4) + tanh(x + 3) + tanh(x + 2) + tanh(x + 1)",
+        "reprBytes": 2914,
+        "reprSha256": "b35ca0f5c82464e133c251fbf975104f8a5fdd298aedd3bb98ebdff2a98077d6",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 1170781,
+          "wallNanoseconds": 1170600
+        },
+        {
+          "cpuNanoseconds": 1154951,
+          "wallNanoseconds": 1154480
+        },
+        {
+          "cpuNanoseconds": 1158681,
+          "wallNanoseconds": 1158290
+        },
+        {
+          "cpuNanoseconds": 1133651,
+          "wallNanoseconds": 1133300
+        },
+        {
+          "cpuNanoseconds": 1162231,
+          "wallNanoseconds": 1162110
+        }
+      ],
+      "workload": "elementary-construction"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 128,
+      "madWallNanoseconds": 16360,
+      "medianCpuNanoseconds": 2656833,
+      "medianWallNanoseconds": 2656190,
+      "result": {
+        "repr": "arcsin(x + 128) + arcsin(x + 127) + arcsin(x + 126) + arcsin(x + 125) + arcsin(x + 124) + arcsin(x + 123) + arcsin(x + 122) + arcsin(x + 121) + arcsin(x + 120) + arcsin(x + 119) + arcsin(x + 118) + arcsin(x + 117) + arcsin(x + 116) + arcsin(x + 115) + arcsin(x + 114) + arcsin(x + 113) + arcsin(x + 112) + arcsin(x + 111) + arcsin(x + 110) + arcsin(x + 109) + arcsin(x + 108) + arcsin(x + 107) + arcsin(x + 106) + arcsin(x + 105) + arcsin(x + 104) + arcsin(x + 103) + arcsin(x + 102) + arcsin(x + 101) + arcsin(x + 100) + arcsin(x + 99) + arcsin(x + 98) + arcsin(x + 97) + arcsin(x + 96) + arcsin(x + 95) + arcsin(x + 94) + arcsin(x + 93) + arcsin(x + 92) + arcsin(x + 91) + arcsin(x + 90) + arcsin(x + 89) + arcsin(x + 88) + arcsin(x + 87) + arcsin(x + 86) + arcsin(x + 85) + arcsin(x + 84) + arcsin(x + 83) + arcsin(x + 82) + arcsin(x + 81) + arcsin(x + 80) + arcsin(x + 79) + arcsin(x + 78) + arcsin(x + 77) + arcsin(x + 76) + arcsin(x + 75) + arcsin(x + 74) + arcsin(x + 73) + arcsin(x + 72) + arcsin(x + 71) + arcsin(x + 70) + arcsin(x + 69) + arcsin(x + 68) + arcsin(x + 67) + arcsin(x + 66) + arcsin(x + 65) + arcsin(x + 64) + arcsin(x + 63) + arcsin(x + 62) + arcsin(x + 61) + arcsin(x + 60) + arcsin(x + 59) + arcsin(x + 58) + arcsin(x + 57) + arcsin(x + 56) + arcsin(x + 55) + arcsin(x + 54) + arcsin(x + 53) + arcsin(x + 52) + arcsin(x + 51) + arcsin(x + 50) + arcsin(x + 49) + arcsin(x + 48) + arcsin(x + 47) + arcsin(x + 46) + arcsin(x + 45) + arcsin(x + 44) + arcsin(x + 43) + arcsin(x + 42) + arcsin(x + 41) + arcsin(x + 40) + arcsin(x + 39) + arcsin(x + 38) + arcsin(x + 37) + arcsin(x + 36) + arcsin(x + 35) + arcsin(x + 34) + arcsin(x + 33) + arcsin(x + 32) + arcsin(x + 31) + arcsin(x + 30) + arcsin(x + 29) + arcsin(x + 28) + arcsin(x + 27) + arcsin(x + 26) + arcsin(x + 25) + arcsin(x + 24) + arcsin(x + 23) + arcsin(x + 22) + arcsin(x + 21) + arcsin(x + 20) + arcsin(x + 19) + arcsin(x + 18) + arcsin(x + 17) + arcsin(x + 16) + arcsin(x + 15) + arcsin(x + 14) + arcsin(x + 13) + arcsin(x + 12) + arcsin(x + 11) + arcsin(x + 10) + arcsin(x + 9) + arcsin(x + 8) + arcsin(x + 7) + arcsin(x + 6) + arcsin(x + 5) + arcsin(x + 4) + arcsin(x + 3) + arcsin(x + 2) + arcsin(x + 1) + log(x + 128) + log(x + 127) + log(x + 126) + log(x + 125) + log(x + 124) + log(x + 123) + log(x + 122) + log(x + 121) + log(x + 120) + log(x + 119) + log(x + 118) + log(x + 117) + log(x + 116) + log(x + 115) + log(x + 114) + log(x + 113) + log(x + 112) + log(x + 111) + log(x + 110) + log(x + 109) + log(x + 108) + log(x + 107) + log(x + 106) + log(x + 105) + log(x + 104) + log(x + 103) + log(x + 102) + log(x + 101) + log(x + 100) + log(x + 99) + log(x + 98) + log(x + 97) + log(x + 96) + log(x + 95) + log(x + 94) + log(x + 93) + log(x + 92) + log(x + 91) + log(x + 90) + log(x + 89) + log(x + 88) + log(x + 87) + log(x + 86) + log(x + 85) + log(x + 84) + log(x + 83) + log(x + 82) + log(x + 81) + log(x + 80) + log(x + 79) + log(x + 78) + log(x + 77) + log(x + 76) + log(x + 75) + log(x + 74) + log(x + 73) + log(x + 72) + log(x + 71) + log(x + 70) + log(x + 69) + log(x + 68) + log(x + 67) + log(x + 66) + log(x + 65) + log(x + 64) + log(x + 63) + log(x + 62) + log(x + 61) + log(x + 60) + log(x + 59) + log(x + 58) + log(x + 57) + log(x + 56) + log(x + 55) + log(x + 54) + log(x + 53) + log(x + 52) + log(x + 51) + log(x + 50) + log(x + 49) + log(x + 48) + log(x + 47) + log(x + 46) + log(x + 45) + log(x + 44) + log(x + 43) + log(x + 42) + log(x + 41) + log(x + 40) + log(x + 39) + log(x + 38) + log(x + 37) + log(x + 36) + log(x + 35) + log(x + 34) + log(x + 33) + log(x + 32) + log(x + 31) + log(x + 30) + log(x + 29) + log(x + 28) + log(x + 27) + log(x + 26) + log(x + 25) + log(x + 24) + log(x + 23) + log(x + 22) + log(x + 21) + log(x + 20) + log(x + 19) + log(x + 18) + log(x + 17) + log(x + 16) + log(x + 15) + log(x + 14) + log(x + 13) + log(x + 12) + log(x + 11) + log(x + 10) + log(x + 9) + log(x + 8) + log(x + 7) + log(x + 6) + log(x + 5) + log(x + 4) + log(x + 3) + log(x + 2) + log(x + 1) + tanh(x + 128) + tanh(x + 127) + tanh(x + 126) + tanh(x + 125) + tanh(x + 124) + tanh(x + 123) + tanh(x + 122) + tanh(x + 121) + tanh(x + 120) + tanh(x + 119) + tanh(x + 118) + tanh(x + 117) + tanh(x + 116) + tanh(x + 115) + tanh(x + 114) + tanh(x + 113) + tanh(x + 112) + tanh(x + 111) + tanh(x + 110) + tanh(x + 109) + tanh(x + 108) + tanh(x + 107) + tanh(x + 106) + tanh(x + 105) + tanh(x + 104) + tanh(x + 103) + tanh(x + 102) + tanh(x + 101) + tanh(x + 100) + tanh(x + 99) + tanh(x + 98) + tanh(x + 97) + tanh(x + 96) + tanh(x + 95) + tanh(x + 94) + tanh(x + 93) + tanh(x + 92) + tanh(x + 91) + tanh(x + 90) + tanh(x + 89) + tanh(x + 88) + tanh(x + 87) + tanh(x + 86) + tanh(x + 85) + tanh(x + 84) + tanh(x + 83) + tanh(x + 82) + tanh(x + 81) + tanh(x + 80) + tanh(x + 79) + tanh(x + 78) + tanh(x + 77) + tanh(x + 76) + tanh(x + 75) + tanh(x + 74) + tanh(x + 73) + tanh(x + 72) + tanh(x + 71) + tanh(x + 70) + tanh(x + 69) + tanh(x + 68) + tanh(x + 67) + tanh(x + 66) + tanh(x + 65) + tanh(x + 64) + tanh(x + 63) + tanh(x + 62) + tanh(x + 61) + tanh(x + 60) + tanh(x + 59) + tanh(x + 58) + tanh(x + 57) + tanh(x + 56) + tanh(x + 55) + tanh(x + 54) + tanh(x + 53) + tanh(x + 52) + tanh(x + 51) + tanh(x + 50) + tanh(x + 49) + tanh(x + 48) + tanh(x + 47) + tanh(x + 46) + tanh(x + 45) + tanh(x + 44) + tanh(x + 43) + tanh(x + 42) + tanh(x + 41) + tanh(x + 40) + tanh(x + 39) + tanh(x + 38) + tanh(x + 37) + tanh(x + 36) + tanh(x + 35) + tanh(x + 34) + tanh(x + 33) + tanh(x + 32) + tanh(x + 31) + tanh(x + 30) + tanh(x + 29) + tanh(x + 28) + tanh(x + 27) + tanh(x + 26) + tanh(x + 25) + tanh(x + 24) + tanh(x + 23) + tanh(x + 22) + tanh(x + 21) + tanh(x + 20) + tanh(x + 19) + tanh(x + 18) + tanh(x + 17) + tanh(x + 16) + tanh(x + 15) + tanh(x + 14) + tanh(x + 13) + tanh(x + 12) + tanh(x + 11) + tanh(x + 10) + tanh(x + 9) + tanh(x + 8) + tanh(x + 7) + tanh(x + 6) + tanh(x + 5) + tanh(x + 4) + tanh(x + 3) + tanh(x + 2) + tanh(x + 1)",
+        "reprBytes": 5945,
+        "reprSha256": "84a863c77e4aa72e1a4d29348e81c759b8e8a7ba558d6704706a37025e92b777",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 2673092,
+          "wallNanoseconds": 2672550
+        },
+        {
+          "cpuNanoseconds": 2656833,
+          "wallNanoseconds": 2656190
+        },
+        {
+          "cpuNanoseconds": 2652332,
+          "wallNanoseconds": 2652010
+        },
+        {
+          "cpuNanoseconds": 2626072,
+          "wallNanoseconds": 2625690
+        },
+        {
+          "cpuNanoseconds": 2680082,
+          "wallNanoseconds": 2679610
+        }
+      ],
+      "workload": "elementary-construction"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 2,
+      "madWallNanoseconds": 13950,
+      "medianCpuNanoseconds": 1139721,
+      "medianWallNanoseconds": 1139120,
+      "result": {
+        "repr": "(2*x + 3)/(x^2 + 3*x + 2)",
+        "reprBytes": 25,
+        "reprSha256": "3d9fafcdccf9d8c5586465c9554611473ce7aec7d002e388681d2ccb06ab1f04",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 1168881,
+          "wallNanoseconds": 1168070
+        },
+        {
+          "cpuNanoseconds": 1145521,
+          "wallNanoseconds": 1144890
+        },
+        {
+          "cpuNanoseconds": 1139721,
+          "wallNanoseconds": 1139120
+        },
+        {
+          "cpuNanoseconds": 1126801,
+          "wallNanoseconds": 1125170
+        },
+        {
+          "cpuNanoseconds": 1121891,
+          "wallNanoseconds": 1120880
+        }
+      ],
+      "workload": "rational-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 4,
+      "madWallNanoseconds": 1850,
+      "medianCpuNanoseconds": 1544961,
+      "medianWallNanoseconds": 1544270,
+      "result": {
+        "repr": "2*(2*x^3 + 15*x^2 + 35*x + 25)/(x^4 + 10*x^3 + 35*x^2 + 50*x + 24)",
+        "reprBytes": 66,
+        "reprSha256": "6f142e8c723c5efc701a89df32b841667c4c7776a3290a0c498ef2df2a1467bf",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 1536681,
+          "wallNanoseconds": 1535730
+        },
+        {
+          "cpuNanoseconds": 1545832,
+          "wallNanoseconds": 1544880
+        },
+        {
+          "cpuNanoseconds": 1543351,
+          "wallNanoseconds": 1542420
+        },
+        {
+          "cpuNanoseconds": 1580711,
+          "wallNanoseconds": 1579880
+        },
+        {
+          "cpuNanoseconds": 1544961,
+          "wallNanoseconds": 1544270
+        }
+      ],
+      "workload": "rational-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 8,
+      "madWallNanoseconds": 3620,
+      "medianCpuNanoseconds": 2486982,
+      "medianWallNanoseconds": 2485940,
+      "result": {
+        "repr": "4*(2*x^7 + 63*x^6 + 819*x^5 + 5670*x^4 + 22449*x^3 + 50463*x^2 + 59062*x + 27396)/(x^8 + 36*x^7 + 546*x^6 + 4536*x^5 + 22449*x^4 + 67284*x^3 + 118124*x^2 + 109584*x + 40320)",
+        "reprBytes": 173,
+        "reprSha256": "4bdd0e127d79cefdc24d75d1507fe1f63495063dd62c64ed8d27b139bf43a118",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 2490412,
+          "wallNanoseconds": 2489560
+        },
+        {
+          "cpuNanoseconds": 2486982,
+          "wallNanoseconds": 2485940
+        },
+        {
+          "cpuNanoseconds": 2485692,
+          "wallNanoseconds": 2484859
+        },
+        {
+          "cpuNanoseconds": 2552732,
+          "wallNanoseconds": 2551931
+        },
+        {
+          "cpuNanoseconds": 2456873,
+          "wallNanoseconds": 2455931
+        }
+      ],
+      "workload": "rational-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 12,
+      "madWallNanoseconds": 14729,
+      "medianCpuNanoseconds": 3588242,
+      "medianWallNanoseconds": 3587160,
+      "result": {
+        "repr": "2*(6*x^11 + 429*x^10 + 13585*x^9 + 250965*x^8 + 2997852*x^7 + 24243219*x^6 + 134970693*x^5 + 515175375*x^4 + 1314413672*x^3 + 2121022332*x^2 + 1931559552*x + 743221440)/(x^12 + 78*x^11 + 2717*x^10 + 55770*x^9 + 749463*x^8 + 6926634*x^7 + 44990231*x^6 + 206070150*x^5 + 657206836*x^4 + 1414014888*x^3 + 1931559552*x^2 + 1486442880*x + 479001600)",
+        "reprBytes": 344,
+        "reprSha256": "7c91c260202f7ecf8174f826cc9408d145f3ec39a63fbf0b2c5505d448bb211b",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 3634873,
+          "wallNanoseconds": 3634109
+        },
+        {
+          "cpuNanoseconds": 3573384,
+          "wallNanoseconds": 3572431
+        },
+        {
+          "cpuNanoseconds": 3581112,
+          "wallNanoseconds": 3580191
+        },
+        {
+          "cpuNanoseconds": 3635203,
+          "wallNanoseconds": 3634269
+        },
+        {
+          "cpuNanoseconds": 3588242,
+          "wallNanoseconds": 3587160
+        }
+      ],
+      "workload": "rational-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 2,
+      "madWallNanoseconds": 1331,
+      "medianCpuNanoseconds": 50680,
+      "medianWallNanoseconds": 50431,
+      "result": {
+        "repr": "2*x + 1",
+        "reprBytes": 7,
+        "reprSha256": "e305850cc419c9ac03c16d2822fc967be7cc1a0f2fa9e8d7aba0d0983986eaa1",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 62330,
+          "wallNanoseconds": 62011
+        },
+        {
+          "cpuNanoseconds": 54190,
+          "wallNanoseconds": 53911
+        },
+        {
+          "cpuNanoseconds": 50680,
+          "wallNanoseconds": 50431
+        },
+        {
+          "cpuNanoseconds": 49541,
+          "wallNanoseconds": 49409
+        },
+        {
+          "cpuNanoseconds": 49390,
+          "wallNanoseconds": 49100
+        }
+      ],
+      "workload": "gamma-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 8,
+      "madWallNanoseconds": 4382,
+      "medianCpuNanoseconds": 186301,
+      "medianWallNanoseconds": 185911,
+      "result": {
+        "repr": "8*x + 28",
+        "reprBytes": 8,
+        "reprSha256": "cadf031e608a603215ea158e75fdf8b40544e07767b0a487285447454581d954",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 186301,
+          "wallNanoseconds": 185911
+        },
+        {
+          "cpuNanoseconds": 198411,
+          "wallNanoseconds": 197891
+        },
+        {
+          "cpuNanoseconds": 181840,
+          "wallNanoseconds": 181529
+        },
+        {
+          "cpuNanoseconds": 177699,
+          "wallNanoseconds": 177471
+        },
+        {
+          "cpuNanoseconds": 187970,
+          "wallNanoseconds": 187509
+        }
+      ],
+      "workload": "gamma-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 24,
+      "madWallNanoseconds": 5660,
+      "medianCpuNanoseconds": 1268281,
+      "medianWallNanoseconds": 1264590,
+      "result": {
+        "repr": "24*x + 276",
+        "reprBytes": 10,
+        "reprSha256": "8ead27004e372c1110b543363a09a65a372e28462d8f923ef45d14efa8554a24",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 1268791,
+          "wallNanoseconds": 1268240
+        },
+        {
+          "cpuNanoseconds": 1279081,
+          "wallNanoseconds": 1278321
+        },
+        {
+          "cpuNanoseconds": 1268281,
+          "wallNanoseconds": 1258930
+        },
+        {
+          "cpuNanoseconds": 1265110,
+          "wallNanoseconds": 1264590
+        },
+        {
+          "cpuNanoseconds": 1255871,
+          "wallNanoseconds": 1255270
+        }
+      ],
+      "workload": "gamma-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 48,
+      "madWallNanoseconds": 29600,
+      "medianCpuNanoseconds": 6735336,
+      "medianWallNanoseconds": 6740900,
+      "result": {
+        "repr": "48*x + 1128",
+        "reprBytes": 11,
+        "reprSha256": "3e05864ca4da4fe28fd66a6e520b3f071443a5959f1219f3a39fe4fb79d39dd6",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 6735336,
+          "wallNanoseconds": 6761590
+        },
+        {
+          "cpuNanoseconds": 6741686,
+          "wallNanoseconds": 6740900
+        },
+        {
+          "cpuNanoseconds": 6771435,
+          "wallNanoseconds": 6770500
+        },
+        {
+          "cpuNanoseconds": 6697525,
+          "wallNanoseconds": 6696710
+        },
+        {
+          "cpuNanoseconds": 6698136,
+          "wallNanoseconds": 6697370
+        }
+      ],
+      "workload": "gamma-normalization"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 2,
+      "madWallNanoseconds": 830,
+      "medianCpuNanoseconds": 18220,
+      "medianWallNanoseconds": 18180,
+      "result": {
+        "repr": "y^2 + y",
+        "reprBytes": 7,
+        "reprSha256": "56a927389bffb4d228604ae6b3660e7e9cb2cbefa945102410749c5657a9bb0a",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 22890,
+          "wallNanoseconds": 22780
+        },
+        {
+          "cpuNanoseconds": 19090,
+          "wallNanoseconds": 19010
+        },
+        {
+          "cpuNanoseconds": 17800,
+          "wallNanoseconds": 17710
+        },
+        {
+          "cpuNanoseconds": 18220,
+          "wallNanoseconds": 18180
+        },
+        {
+          "cpuNanoseconds": 17389,
+          "wallNanoseconds": 17300
+        }
+      ],
+      "workload": "polynomial-resultant"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 8,
+      "madWallNanoseconds": 430,
+      "medianCpuNanoseconds": 21670,
+      "medianWallNanoseconds": 21510,
+      "result": {
+        "repr": "y^8 + y",
+        "reprBytes": 7,
+        "reprSha256": "24472127a12cb2fdeb59b8a39c7b69bc2c774b8bcec19f0b2ecfbd49cc8dbb09",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 24930,
+          "wallNanoseconds": 24740
+        },
+        {
+          "cpuNanoseconds": 22060,
+          "wallNanoseconds": 21940
+        },
+        {
+          "cpuNanoseconds": 21670,
+          "wallNanoseconds": 21510
+        },
+        {
+          "cpuNanoseconds": 21490,
+          "wallNanoseconds": 21460
+        },
+        {
+          "cpuNanoseconds": 21160,
+          "wallNanoseconds": 21080
+        }
+      ],
+      "workload": "polynomial-resultant"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 16,
+      "madWallNanoseconds": 760,
+      "medianCpuNanoseconds": 27720,
+      "medianWallNanoseconds": 27630,
+      "result": {
+        "repr": "y^16 + y",
+        "reprBytes": 8,
+        "reprSha256": "edfa224c5d3d017790a0aa178b9b7e9e8916a5fc07534d9a20ad6ec50ec41f1e",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 27720,
+          "wallNanoseconds": 27630
+        },
+        {
+          "cpuNanoseconds": 34840,
+          "wallNanoseconds": 34690
+        },
+        {
+          "cpuNanoseconds": 27670,
+          "wallNanoseconds": 27620
+        },
+        {
+          "cpuNanoseconds": 26880,
+          "wallNanoseconds": 26870
+        },
+        {
+          "cpuNanoseconds": 32040,
+          "wallNanoseconds": 31970
+        }
+      ],
+      "workload": "polynomial-resultant"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 32,
+      "madWallNanoseconds": 20,
+      "medianCpuNanoseconds": 37060,
+      "medianWallNanoseconds": 36960,
+      "result": {
+        "repr": "y^32 + y",
+        "reprBytes": 8,
+        "reprSha256": "95f919524c6fd2244fa0d5d00b9a5a8bda7b5d06c5f0b0fed4f62eb6fb3ff063",
+        "type": "sage.symbolic.expression.Expression"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 37471,
+          "wallNanoseconds": 37380
+        },
+        {
+          "cpuNanoseconds": 37080,
+          "wallNanoseconds": 36980
+        },
+        {
+          "cpuNanoseconds": 37060,
+          "wallNanoseconds": 36960
+        },
+        {
+          "cpuNanoseconds": 36990,
+          "wallNanoseconds": 36940
+        },
+        {
+          "cpuNanoseconds": 36060,
+          "wallNanoseconds": 36010
+        }
+      ],
+      "workload": "polynomial-resultant"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 1,
+      "madWallNanoseconds": 55120,
+      "medianCpuNanoseconds": 3570883,
+      "medianWallNanoseconds": 3569930,
+      "result": {
+        "repr": "(0.45969769413186023, 5.103669643922841e-15, 21, 0)",
+        "reprBytes": 51,
+        "reprSha256": "337305e9b82233a7df048f9ffab8b3dd17d7c0b2a54874887e13cae44040dc27",
+        "type": "builtins.tuple"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 3646064,
+          "wallNanoseconds": 3645260
+        },
+        {
+          "cpuNanoseconds": 3478134,
+          "wallNanoseconds": 3477020
+        },
+        {
+          "cpuNanoseconds": 3552292,
+          "wallNanoseconds": 3551300
+        },
+        {
+          "cpuNanoseconds": 3574743,
+          "wallNanoseconds": 3625050
+        },
+        {
+          "cpuNanoseconds": 3570883,
+          "wallNanoseconds": 3569930
+        }
+      ],
+      "workload": "numerical-integration"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 16,
+      "madWallNanoseconds": 44710,
+      "medianCpuNanoseconds": 4010033,
+      "medianWallNanoseconds": 4008980,
+      "result": {
+        "repr": "(0.12235371752021162, 6.944431805316377e-15, 63, 0)",
+        "reprBytes": 51,
+        "reprSha256": "ebd1e906082a9b00ab0d88abe3eaaa82c35b307123d85e69bb8986fe43bfa27d",
+        "type": "builtins.tuple"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 4058473,
+          "wallNanoseconds": 4057500
+        },
+        {
+          "cpuNanoseconds": 4010033,
+          "wallNanoseconds": 4008980
+        },
+        {
+          "cpuNanoseconds": 3948153,
+          "wallNanoseconds": 3947220
+        },
+        {
+          "cpuNanoseconds": 3965233,
+          "wallNanoseconds": 3964270
+        },
+        {
+          "cpuNanoseconds": 4010703,
+          "wallNanoseconds": 4009750
+        }
+      ],
+      "workload": "numerical-integration"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 64,
+      "madWallNanoseconds": 34160,
+      "medianCpuNanoseconds": 6254655,
+      "medianWallNanoseconds": 6253720,
+      "result": {
+        "repr": "(0.009502230774538326, 7.032323768806636e-15, 315, 0)",
+        "reprBytes": 53,
+        "reprSha256": "3ecf2e7d2be47ef892e5215db92d76612666693b08c90f11d1aab8eb3a44cc8d",
+        "type": "builtins.tuple"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 6281665,
+          "wallNanoseconds": 6280409
+        },
+        {
+          "cpuNanoseconds": 6007745,
+          "wallNanoseconds": 6006329
+        },
+        {
+          "cpuNanoseconds": 6220725,
+          "wallNanoseconds": 6219560
+        },
+        {
+          "cpuNanoseconds": 22288389,
+          "wallNanoseconds": 22286240
+        },
+        {
+          "cpuNanoseconds": 6254655,
+          "wallNanoseconds": 6253720
+        }
+      ],
+      "workload": "numerical-integration"
+    },
+    {
+      "determinismInvariantPassed": true,
+      "inputSize": 256,
+      "madWallNanoseconds": 1417161,
+      "medianCpuNanoseconds": 29678275,
+      "medianWallNanoseconds": 29675749,
+      "result": {
+        "repr": "(0.0040616826559811345, 7.214911844192323e-15, 1323, 0)",
+        "reprBytes": 55,
+        "reprSha256": "f07c12bfa07db07aceab891ba5518c926d6af6194aad590bdc56e4c43f644343",
+        "type": "builtins.tuple"
+      },
+      "samples": [
+        {
+          "cpuNanoseconds": 31095675,
+          "wallNanoseconds": 31092910
+        },
+        {
+          "cpuNanoseconds": 14928303,
+          "wallNanoseconds": 14926580
+        },
+        {
+          "cpuNanoseconds": 29834584,
+          "wallNanoseconds": 29832370
+        },
+        {
+          "cpuNanoseconds": 14501981,
+          "wallNanoseconds": 14500860
+        },
+        {
+          "cpuNanoseconds": 29678275,
+          "wallNanoseconds": 29675749
+        }
+      ],
+      "workload": "numerical-integration"
+    }
+  ],
+  "schemaVersion": 1,
+  "target": {
+    "logicalCpuCount": 60,
+    "machine": "x86_64",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "pythonVersion": "3.12.13",
+    "sageVersion": "10.9"
+  }
+}

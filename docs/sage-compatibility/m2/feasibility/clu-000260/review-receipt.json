@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-independent-review-receipt",
+  "clusterId": "clu-000260",
+  "currentDecision": "accepted",
+  "disposition": "bounded-feasibility",
+  "reviewer": "/root/resume_puiseux/review_expression_part1",
+  "reviewedCommit": "022fcb707f8cd00ecb2511d9e6a9a60a283886c0",
+  "reviewedFileSha256": {
+    "assessment.source.json": "168015ba1fa0ebfc80136cb29d54099262331c2d545b9787b013deff4ad77209",
+    "audit_prerequisites.py": "1254971facc2c0e9041daff9754abd522a662c6e837040b7646a78703928f101",
+    "benchmark-sage-10.9.json": "4ffd1a8ff54860b3652ee377418db1ae0ba580c084cc666672ad9f4cc470783e",
+    "benchmark_sage_10_9.py": "1eec7493829d83e3cfc94952cf3bb884cb748ab102c50c59e3dbb907fec6604c",
+    "capture_sage_10_9.py": "ac534d89abd1d06a19873ef31b5ea7831342ae09b0844b35e93ae2672d447166",
+    "capture_sagejs_prerequisite.py": "9e80850903a232cea06bdd62f75e5f2f9076995969fd29fbe845a3f0054b2613",
+    "capture_source_provenance.py": "35828879db30951fed4c699d65541e1a0a8edbcce2322e675f1a32b3f7d29af5",
+    "generate_assessment.py": "15d0f33cf75af1fb4fb1015bd30c27e7a9ba80345677fb482c32b60c834a2039",
+    "generate_scope.py": "893b7449799396a7a6b0185e962b93dbadc8bc23c1fa36bf59d53958e8cb5148",
+    "measure_providers.py": "5f68e78c82e0dee5b04c571247c76e7a9de35d58ecbd0c297e9254a5387ce839",
+    "prerequisite-audit.json": "2d95dec19538ede74029dfb4ed2127afbcf63b0dbd25c3f59c0bf4b020a94cb0",
+    "provider-measurement.json": "77e511160d4235a81265e67a97f63b0ea1a5300e9a2c37b94c7e2501ef7d64df",
+    "sage-10.9-oracle.json": "9ea516ca4e97769f4fca763911e2e9ebbaefee540394f921529881759476fd6a",
+    "sagejs-prerequisite-observation.json": "174af46141200aa31c73ae170c835578826717a2cd8a94709ed089bbede1f9c5",
+    "scope.json": "a02c5a89af1304533f2039bd2b85b631ccae8ec57c989160c5669ebfbe684b73",
+    "source-provenance.json": "e21db1a6ac369823cdffb8a7e4bffca6629877aac16bc5148c4423c920b8d91d",
+    "test_feasibility.py": "eb504b67167acab2021a4f99e51b4723fb8becf3e7f8f13a7f335248e45d6fee"
+  },
+  "acceptedLimitations": [
+    {
+      "id": "implementation-platform-receipts-pending",
+      "status": "accepted-qualified-limitation"
+    },
+    {
+      "id": "one-case-per-operation-oracle",
+      "status": "accepted-qualified-limitation"
+    },
+    {
+      "id": "pynac-ginac-boundary-uncovered",
+      "status": "accepted-qualified-limitation"
+    }
+  ],
+  "findings": [
+    {
+      "id": "same-name-simplify-was-mislabeled-exact",
+      "status": "resolved",
+      "resolution": "Renamed the AST result to same-name presence and added a replayable receipt proving the selected Sage/Sage.js semantic mismatch."
+    }
+  ]
+}
