@@ -4,7 +4,7 @@
   "id": "m2-expression-part1",
   "title": "M2 Expression operations part 1 calibrated pilot",
   "lane": "symbolic",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve all 27 operations and 27 occurrences in frozen cluster clu-000260 with exact Sage 10.9 semantic/provider evidence, resource benchmarks, and either a complete correct implementation or an independently reviewed bounded-feasibility package DAG",
   "base_commit": "b5629189bf2082d955358fdb7ff551cabad96176",
@@ -34,12 +34,105 @@
   "validation": [
     "pnpm build",
     "pnpm test:compiler",
-    "pnpm test:integration"
+    "pnpm test:integration",
+    "python docs/sage-compatibility/m2/feasibility/clu-000260/test_feasibility.py",
+    "pnpm parallel:check"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python docs/sage-compatibility/m2/feasibility/clu-000260/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.084,
+      "started_at": "2026-08-16T19:12:15.384Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.73,
+      "started_at": "2026-08-16T19:12:25.192Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/dense-prime-host-boundary.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.585,
+      "started_at": "2026-08-16T19:12:26.725Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 478.212,
+      "started_at": "2026-08-16T19:13:31.648Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm build",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 260.804,
+      "started_at": "2026-08-16T19:21:44.312Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 52.297,
+      "started_at": "2026-08-16T19:26:10.931Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 20.669,
+      "started_at": "2026-08-16T19:27:15.202Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.807,
+      "started_at": "2026-08-16T19:27:36.670Z",
+      "commit": "57217217d175d0d21233514c03a05402cc6ee38a",
+      "workspace_fingerprint": "3f38b692a58fa9f64aafa52aa8eca5ac8375616f9f8ecf1c7f23684b88ef868f",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Resolved all 27 operations and 27 occurrences as independently reviewed bounded feasibility. Exact scope, one-case-per-operation Sage 10.9 oracle, current Sage.js simplify mismatch, exact source spans, focused native/process provider trace, five resource ladders, and a seven-package 115-201 person-day DAG are fail-closed in the assessment. Independent reviewer /root/resume_puiseux/review_expression_part1 approved exact candidate 022fcb707f8cd00ecb2511d9e6a9a60a283886c0; approval is hash-bound in review-receipt.json and promoted by the generated assessment at 57217217d175d0d21233514c03a05402cc6ee38a.",
+    "risks": [
+      "This is bounded feasibility, not a Sage.js implementation; Linux arm64, native Windows x64, and macOS arm64 implementation receipts remain pending.",
+      "The pinned semantic oracle has one representative case per operation and does not close the adversarial semantic matrix required by each work package.",
+      "The focused ELF collector covers GAP, PARI, and Singular but not Pynac/GiNaC or Python-level providers; zero covered selected calls is explicitly qualified.",
+      "Broad pnpm test:changed reached the integration tier after build, architecture, unit, strict, and compiler passes, then hit a host-timing assertion in unrelated test/dense-prime-host-boundary.cjs; that exact test passed on immediate isolated rerun, and the remainder of the broad tier was intentionally interrupted after the first unrelated failure."
+    ],
+    "next_steps": [
+      "Integrate this evidence-only lane without promoting any selected operation to implementation acceptance.",
+      "Schedule the seven work packages in dependency order, beginning with the canonical Expression publication contract.",
+      "Expand each one-case oracle into the package-specific branch, ring, precision, algorithm, error, and metamorphic matrices before implementation acceptance.",
+      "Require ordinary-Python fallback and Linux x64, Linux arm64, native Windows x64, and macOS arm64 receipts for every implementation package."
+    ]
   }
 }
