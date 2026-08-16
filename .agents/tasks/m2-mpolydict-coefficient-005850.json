@@ -1,0 +1,42 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-mpolydict-coefficient-005850",
+  "title": "M2 multivariate polynomial coefficient cluster",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-005850, implementing the complete coefficient surface only when correct and portable, otherwise closing a measured fail-closed bounded-feasibility plan",
+  "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005850/"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 differential oracle for every selected operation and occurrence"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
