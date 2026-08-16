@@ -277,6 +277,37 @@ function validateAdapters(adapters, plan) {
       if (new Set(codes).size !== codes.length) fail(`${reconciliation.id}: duplicate ${kind} reason code`);
       for (const code of codes) if (!allowed.includes(code)) fail(`${reconciliation.id}: ${kind} reason code is not in allowedReasonCodes: ${code}`);
     }
+    if (reconciliation.predeclaredTypedDifferences !== undefined) {
+      const typed = requireObject(reconciliation.predeclaredTypedDifferences, `${reconciliation.id} predeclaredTypedDifferences`);
+      if (!Number.isSafeInteger(typed.expectedRecords) || typed.expectedRecords < 1) {
+        fail(`${reconciliation.id}: predeclared typed differences require a positive expectedRecords`);
+      }
+      if (typed.differenceKind !== "omission") {
+        fail(`${reconciliation.id}: predeclared typed differences currently require omission differences from the independent frame`);
+      }
+      requireString(typed.independentRecordPointer, `${reconciliation.id} predeclared typed difference pointer`);
+      requireString(typed.authorityScope, `${reconciliation.id} predeclared typed difference authorityScope`);
+      const reasonCodeCounts = requireObject(typed.reasonCodeCounts, `${reconciliation.id} predeclared typed difference reasonCodeCounts`);
+      const acceptanceClasses = requireObject(typed.acceptanceClasses, `${reconciliation.id} predeclared typed difference acceptanceClasses`);
+      const declaredCodes = Object.keys(reasonCodeCounts);
+      if (!declaredCodes.length) fail(`${reconciliation.id}: predeclared typed differences require reason-code counts`);
+      let declaredTotal = 0;
+      for (const code of declaredCodes) {
+        if (!reasonsByKind[typed.differenceKind]?.includes(code)) {
+          fail(`${reconciliation.id}: typed difference reason code is not allowed for ${typed.differenceKind}: ${code}`);
+        }
+        const count = reasonCodeCounts[code];
+        if (!Number.isSafeInteger(count) || count < 1) fail(`${reconciliation.id}: invalid typed difference count for ${code}`);
+        declaredTotal += count;
+        requireString(acceptanceClasses[code], `${reconciliation.id} typed difference acceptance class for ${code}`);
+      }
+      if (Object.keys(acceptanceClasses).some((code) => !Object.hasOwn(reasonCodeCounts, code))) {
+        fail(`${reconciliation.id}: typed difference acceptance class has no reason-code count`);
+      }
+      if (declaredTotal !== typed.expectedRecords) {
+        fail(`${reconciliation.id}: typed difference reason-code counts do not sum to expectedRecords`);
+      }
+    }
   }
   for (const id of requiredFrames.keys()) if (!frameIds.has(id)) fail(`missing required frame reconciliation ${id}`);
   const reviewableIds = new Set([...plannedIds, ...requiredFrames.keys()]);
@@ -630,7 +661,27 @@ function reconcileFrames(adapters, loaded, roundId) {
     for (const duplicate of generated.duplicates) differences.push({ kind: "generated-duplicate", id: duplicate.canonicalItemId, item: { duplicate } });
     for (const duplicate of independent.duplicates) differences.push({ kind: "independent-duplicate", id: duplicate.canonicalItemId, item: { duplicate } });
     differences.sort((a, b) => compareText(a.kind, b.kind) || compareText(a.id, b.id));
+    const typed = reconciliation.predeclaredTypedDifferences;
+    const typedCounts = {};
+    let reviewRequiredDifferences = 0;
+    let unexplainableDifferences = 0;
     for (const difference of differences) {
+      let allowedReasonCodes = [];
+      let coveredByTypedContract = false;
+      if (typed && difference.kind === typed.differenceKind) {
+        const reasonCode = pointer(difference.item.record, typed.independentRecordPointer, `${reconciliation.id}/${difference.kind}/${difference.id}`);
+        requireString(reasonCode, `${reconciliation.id} typed difference reason code`);
+        if (!Object.hasOwn(typed.reasonCodeCounts, reasonCode)) {
+          fail(`${reconciliation.id}: observed typed difference has undeclared reason code: ${reasonCode}`);
+        }
+        typedCounts[reasonCode] = (typedCounts[reasonCode] ?? 0) + 1;
+        allowedReasonCodes = [reasonCode];
+        coveredByTypedContract = true;
+      }
+      if (["addition", "omission", "payload-mismatch"].includes(difference.kind)) {
+        if (coveredByTypedContract) reviewRequiredDifferences += 1;
+        else unexplainableDifferences += 1;
+      }
       const item = {
         canonicalItemId: `${reconciliation.id}:${difference.kind}:${difference.id}`,
         item: difference.item.item ?? difference.item,
@@ -651,12 +702,23 @@ function reconcileFrames(adapters, loaded, roundId) {
         reviewContractSha256: loaded.reviewContractSha256,
         differenceKind: difference.kind,
         defaultSeverity: reconciliation.differenceSeverity ?? "critical",
-        allowedReasonCodes: reconciliation.allowedReasonCodesByDifferenceKind[difference.kind] ?? [],
+        allowedReasonCodes,
         canonicalItemId: item.canonicalItemId,
         itemSha256: item.itemSha256,
         locator: difference.item.locator ?? null,
         item: item.item,
       });
+    }
+    if (typed) {
+      const observedTypedDifferences = differences.filter(({ kind }) => kind === typed.differenceKind).length;
+      if (observedTypedDifferences !== typed.expectedRecords) {
+        fail(`${reconciliation.id}: expected ${typed.expectedRecords} predeclared typed differences, observed ${observedTypedDifferences}`);
+      }
+      for (const [reasonCode, expected] of Object.entries(typed.reasonCodeCounts)) {
+        if ((typedCounts[reasonCode] ?? 0) !== expected) {
+          fail(`${reconciliation.id}: expected ${expected} typed differences for ${reasonCode}, observed ${typedCounts[reasonCode] ?? 0}`);
+        }
+      }
     }
     results.push({
       id: reconciliation.id,
@@ -667,6 +729,8 @@ function reconcileFrames(adapters, loaded, roundId) {
       omissions: differences.filter(({ kind }) => kind === "omission").length,
       duplicates: generated.duplicates.length + independent.duplicates.length,
       countMismatches: differences.filter(({ kind }) => kind.endsWith("-count-mismatch")).length,
+      reviewRequiredDifferences,
+      unexplainableDifferences,
     });
   }
   return { results, samples };
@@ -720,7 +784,7 @@ function buildPlan(options, plan, adapters, loaded) {
   samples.push(...frames.samples);
   for (const frame of frames.results) {
     if (frame.status === "pending") blockers.push(failure("preaudit-frame-pending", "material", frame.id, frame.reason));
-    if (frame.status === "differences") blockers.push(failure("unexplained-frame-differences", "critical", frame.id, canonicalJson(frame)));
+    if (frame.unexplainableDifferences > 0) blockers.push(failure("unexplained-frame-differences", "critical", frame.id, canonicalJson(frame)));
     if (frame.countMismatches > 0) blockers.push(failure("frame-count-mismatch", "critical", frame.id, canonicalJson(frame)));
     if (frame.duplicates > 0) blockers.push(failure("frame-duplicate-identity", "critical", frame.id, canonicalJson(frame)));
   }
@@ -801,10 +865,7 @@ function evaluate(planBuild, parsedJudgments, plan) {
   const failures = [];
   const populations = [];
   const sampleById = new Map(planBuild.samples.map((sample) => [sample.sampleId, sample]));
-  for (const blocker of planBuild.blockers) {
-    if (blocker.code === "unexplained-frame-differences") continue;
-    failures.push(blocker);
-  }
+  failures.push(...planBuild.blockers);
   for (const sample of planBuild.samples) {
     const judgment = parsedJudgments.byId.get(sample.sampleId);
     if (!judgment) {

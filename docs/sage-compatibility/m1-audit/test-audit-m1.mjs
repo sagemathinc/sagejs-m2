@@ -130,13 +130,36 @@ function syntheticAdapters(path, options = {}) {
   });
 }
 
-function syntheticSnapshot(root, { duplicate = false, omission = false, payloadMismatch = false } = {}) {
+function typedOmissionAdapters(path, originalAdapters, mutate = () => {}) {
+  const value = JSON.parse(readFileSync(originalAdapters));
+  for (const frame of value.frameReconciliations) {
+    frame.independent.expectedRecords = 601;
+    frame.allowedReasonCodes.push("alternate-benign-difference");
+    frame.allowedReasonCodesByDifferenceKind.omission.push("alternate-benign-difference");
+    frame.predeclaredTypedDifferences = {
+      expectedRecords: 1,
+      independentRecordPointer: "/reasonCode",
+      differenceKind: "omission",
+      authorityScope: "synthetic independently typed omission",
+      reasonCodeCounts: { "predeclared-benign-difference": 1 },
+      acceptanceClasses: { "predeclared-benign-difference": "synthetic-benign" },
+    };
+  }
+  mutate(value);
+  json(path, value);
+}
+
+function syntheticSnapshot(root, { duplicate = false, omission = false, omissionReasonCode = "predeclared-benign-difference", payloadMismatch = false } = {}) {
   const snapshot = join(root, "snapshot");
   mkdirSync(snapshot, { recursive: true });
   const generated = Array.from({ length: 600 }, (_, id) => ({ id: `item-${String(id).padStart(4, "0")}`, class: id % 2 ? "odd" : "even" }));
   if (duplicate) generated.push(generated[0]);
   const independent = generated.map((row) => ({ ...row }));
-  if (omission) independent.push({ id: "omitted-item", class: "even" });
+  if (omission) independent.push({
+    id: "omitted-item",
+    class: "even",
+    ...(omissionReasonCode === null ? {} : { reasonCode: omissionReasonCode }),
+  });
   if (payloadMismatch) independent[0].class = "changed-class";
   jsonl(join(snapshot, "generated.jsonl"), generated);
   jsonl(join(snapshot, "independent.jsonl"), independent);
@@ -378,6 +401,8 @@ try {
   run(["plan", ...common(plan, adapters, duplicateSnapshot, duplicatePlan, "duplicate")]);
   const duplicateFailures = readJsonl(join(duplicatePlan, "audit-failures.jsonl"));
   assert(duplicateFailures.some(({ code, severity }) => code === "duplicate-population-identity" && severity === "critical"), "duplicate identity was not critical");
+  assert(duplicateFailures.some(({ code, severity }) => code === "frame-duplicate-identity" && severity === "critical"), "frame duplicate identity was not an unconditional critical blocker");
+  assert(duplicateFailures.some(({ code, severity }) => code === "frame-count-mismatch" && severity === "critical"), "frame count mismatch was not an unconditional critical blocker");
   const duplicateSamples = readJsonl(join(duplicatePlan, "audit-sample.jsonl"));
   assert(new Set(duplicateSamples.map(({ sampleId }) => sampleId)).size === duplicateSamples.length, "duplicate sample IDs were emitted");
   assert(duplicateSamples.some(({ differenceKind }) => differenceKind === "generated-count-mismatch"), "generated frame expectedRecords mismatch escaped reconciliation");
@@ -448,29 +473,10 @@ try {
   const omissionSamples = readJsonl(join(omissionPlan, "audit-sample.jsonl"));
   assert(omissionSamples.some(({ selectionKind, differenceKind }) => selectionKind === "frame-difference" && differenceKind === "omission"), "false omission escaped exact reconciliation");
   assert(omissionSamples.some(({ differenceKind }) => differenceKind === "independent-count-mismatch"), "independent frame expectedRecords mismatch escaped reconciliation");
-  const posthocJudgments = join(root, "posthoc-judgments.jsonl");
-  const posthoc = judgmentsFor(omissionPlan, posthocJudgments);
-  for (const judgment of posthoc) {
-    if (!omissionSamples.find(({ sampleId }) => sampleId === judgment.sampleId)?.differenceKind) continue;
-    judgment.outcome = "explained";
-    judgment.severity = null;
-    judgment.reasonCode = "invented-after-sampling";
-  }
-  jsonl(posthocJudgments, posthoc);
-  expectRejected(
-    ["finalize", ...common(plan, adapters, omissionSnapshot, join(root, "posthoc-final"), "omission"), "--judgments", posthocJudgments],
-    /reasonCode was not predeclared before sampling/,
-    "post-hoc frame explanation was accepted",
-  );
-  const changedAdapterValue = JSON.parse(readFileSync(adapters));
-  for (const frame of changedAdapterValue.frameReconciliations) frame.allowedReasonCodes.push("invented-after-sampling");
-  const changedAdapter = join(root, "changed-after-sampling.adapters.json");
-  json(changedAdapter, changedAdapterValue);
-  expectRejected(
-    ["finalize", ...common(plan, changedAdapter, omissionSnapshot, join(root, "changed-adapter-final"), "omission"), "--judgments", posthocJudgments],
-    /judgment references unknown sample/,
-    "changing the allowed reason-code contract after sampling preserved sample IDs",
-  );
+  const omissionPlanFailures = readJsonl(join(omissionPlan, "audit-failures.jsonl"));
+  assert(omissionPlanFailures.some(({ code }) => code === "frame-count-mismatch"), "frame count mismatch was not an unconditional plan blocker");
+  assert(omissionPlanFailures.some(({ code }) => code === "unexplained-frame-differences"), "untyped set difference escaped the unconditional blocker");
+  assert(JSON.parse(readFileSync(join(omissionPlan, "audit-summary.json"))).frameReconciliations.every(({ unexplainableDifferences }) => unexplainableDifferences > 0), "untyped set difference was not counted as unexplainable");
   const omissionJudgments = join(root, "omission-judgments.jsonl");
   judgmentsFor(omissionPlan, omissionJudgments);
   const omissionFinal = join(root, "omission-final");
@@ -478,26 +484,120 @@ try {
   assert(JSON.parse(readFileSync(join(omissionFinal, "audit-summary.json"))).failures.critical > 0, "false omission did not fail critically");
   assert(readJsonl(join(omissionFinal, "audit-failures.jsonl")).some(({ code }) => code === "frame-count-mismatch"), "frame expectedRecords mismatch was not an unconditional blocker");
 
-  // Predeclared explanations are explicit and counted by reason in the summary.
+  // A generic reason allowlist is not an exact typed-difference contract.
   const payloadMismatchSnapshot = syntheticSnapshot(join(root, "payload-mismatch"), { payloadMismatch: true });
   const payloadMismatchPlan = join(root, "payload-mismatch-plan");
   run(["plan", ...common(plan, adapters, payloadMismatchSnapshot, payloadMismatchPlan, "payload-mismatch")]);
-  const payloadMismatchSamples = readJsonl(join(payloadMismatchPlan, "audit-sample.jsonl"));
+  const payloadMismatchPlanSummary = JSON.parse(readFileSync(join(payloadMismatchPlan, "audit-summary.json")));
+  assert(payloadMismatchPlanSummary.failures.critical > 0, "untyped payload mismatch escaped the unconditional blocker");
+  assert(payloadMismatchPlanSummary.frameReconciliations.every(({ unexplainableDifferences }) => unexplainableDifferences === 1), "untyped payload mismatch was not counted as unexplainable");
+
+  // Exact predeclared, independently reason-coded omissions require review but do not block the plan.
+  const typedAdaptersPath = join(root, "typed-omission.adapters.json");
+  typedOmissionAdapters(typedAdaptersPath, adapters);
+  const typedSnapshot = syntheticSnapshot(join(root, "typed-omission"), { omission: true });
+  const typedPlan = join(root, "typed-omission-plan");
+  run(["plan", ...common(plan, typedAdaptersPath, typedSnapshot, typedPlan, "typed-omission")]);
+  const typedSamples = readJsonl(join(typedPlan, "audit-sample.jsonl"));
+  const typedFrameSamples = typedSamples.filter(({ selectionKind }) => selectionKind === "frame-difference");
+  const typedPlanSummary = JSON.parse(readFileSync(join(typedPlan, "audit-summary.json")));
+  assert(typedPlanSummary.failures.total === 0, "exact typed omissions incorrectly blocked the audit plan");
+  assert(typedFrameSamples.length === 7, "typed omission fixture did not emit one difference per frame");
+  assert(typedFrameSamples.every(({ allowedReasonCodes }) => JSON.stringify(allowedReasonCodes) === JSON.stringify(["predeclared-benign-difference"])), "typed omission was not bound to its row-specific reason");
+  assert(typedPlanSummary.frameReconciliations.every(({ reviewRequiredDifferences, unexplainableDifferences }) => reviewRequiredDifferences === 1 && unexplainableDifferences === 0), "typed omission was not classified as review-required");
+
+  const missingFrameJudgmentsPath = join(root, "missing-frame-judgments.jsonl");
+  judgmentsFor(typedPlan, missingFrameJudgmentsPath, (sample) => sample.selectionKind !== "frame-difference");
+  const missingFrameFinal = join(root, "missing-frame-final");
+  run(["finalize", ...common(plan, typedAdaptersPath, typedSnapshot, missingFrameFinal, "typed-omission"), "--judgments", missingFrameJudgmentsPath], 1);
+  const missingFrameSummary = JSON.parse(readFileSync(join(missingFrameFinal, "audit-summary.json")));
+  assert(!missingFrameSummary.acceptanceClaim && ["incomplete", "failed"].includes(missingFrameSummary.status), "missing frame judgments were accepted");
+  assert(readJsonl(join(missingFrameFinal, "audit-failures.jsonl")).some(({ code }) => code === "missing-judgment"), "missing frame judgment was not reported");
+
   const explainedJudgmentsPath = join(root, "explained-judgments.jsonl");
-  const explainedJudgments = judgmentsFor(payloadMismatchPlan, explainedJudgmentsPath);
+  const explainedJudgments = judgmentsFor(typedPlan, explainedJudgmentsPath);
   for (const judgment of explainedJudgments) {
-    const sample = payloadMismatchSamples.find(({ sampleId }) => sampleId === judgment.sampleId);
+    const sample = typedSamples.find(({ sampleId }) => sampleId === judgment.sampleId);
     if (sample?.selectionKind !== "frame-difference") continue;
     judgment.outcome = "explained";
     judgment.severity = null;
     judgment.reasonCode = "predeclared-benign-difference";
   }
   jsonl(explainedJudgmentsPath, explainedJudgments);
+
+  const wrongReasonJudgments = structuredClone(explainedJudgments);
+  wrongReasonJudgments.find((judgment) => typedFrameSamples.some(({ sampleId }) => sampleId === judgment.sampleId)).reasonCode = "alternate-benign-difference";
+  const wrongReasonJudgmentsPath = join(root, "wrong-reason-judgments.jsonl");
+  jsonl(wrongReasonJudgmentsPath, wrongReasonJudgments);
+  expectRejected(
+    ["finalize", ...common(plan, typedAdaptersPath, typedSnapshot, join(root, "wrong-reason-final"), "typed-omission"), "--judgments", wrongReasonJudgmentsPath],
+    /reasonCode was not predeclared before sampling/,
+    "globally allowed but row-incorrect typed reason was accepted",
+  );
+
+  for (const [label, outcome, severity, expectedCode] of [
+    ["correct-frame", "correct", null, "invalid-frame-judgment"],
+    ["defect-frame", "defect", "critical", "frame-defect"],
+  ]) {
+    const judgments = structuredClone(explainedJudgments);
+    const changed = judgments.find((judgment) => typedFrameSamples.some(({ sampleId }) => sampleId === judgment.sampleId));
+    changed.outcome = outcome;
+    changed.severity = severity;
+    changed.reasonCode = outcome === "defect" ? "synthetic-defect" : null;
+    const path = join(root, `${label}-judgments.jsonl`);
+    jsonl(path, judgments);
+    const output = join(root, `${label}-final`);
+    run(["finalize", ...common(plan, typedAdaptersPath, typedSnapshot, output, "typed-omission"), "--judgments", path], 1);
+    assert(readJsonl(join(output, "audit-failures.jsonl")).some(({ code }) => code === expectedCode), `${outcome} frame judgment did not fail`);
+  }
+
   const explainedFinal = join(root, "explained-final");
-  run(["finalize", ...common(plan, adapters, payloadMismatchSnapshot, explainedFinal, "payload-mismatch"), "--judgments", explainedJudgmentsPath]);
+  run(["finalize", ...common(plan, typedAdaptersPath, typedSnapshot, explainedFinal, "typed-omission"), "--judgments", explainedJudgmentsPath]);
   const explainedSummary = JSON.parse(readFileSync(join(explainedFinal, "audit-summary.json")));
   const explainedFrame = explainedSummary.frameReconciliations.find(({ id }) => id === "frame-0");
+  assert(explainedSummary.status === "passed" && explainedSummary.acceptanceClaim, "fully explained predeclared differences did not pass");
+  assert(explainedSummary.failures.total === 0, "fully explained predeclared differences retained an unconditional blocker");
   assert(explainedFrame.explainedDifferences > 0 && explainedFrame.explanationsByReason["predeclared-benign-difference"] > 0, "summary omitted explained frame-difference accounting");
+
+  for (const [label, reasonCode, pattern] of [
+    ["typed-undeclared-reason", "not-declared", /undeclared reason code/],
+    ["typed-missing-reason", null, /missing JSON pointer/],
+  ]) {
+    const badSnapshot = syntheticSnapshot(join(root, label), { omission: true, omissionReasonCode: reasonCode });
+    expectRejected(["plan", ...common(plan, typedAdaptersPath, badSnapshot, join(root, `${label}-plan`), label)], pattern, `${label} was accepted`);
+  }
+  const wrongTypedCountAdapters = join(root, "wrong-typed-count.adapters.json");
+  typedOmissionAdapters(wrongTypedCountAdapters, adapters, (value) => {
+    for (const frame of value.frameReconciliations) {
+      frame.predeclaredTypedDifferences.expectedRecords = 2;
+      frame.predeclaredTypedDifferences.reasonCodeCounts["predeclared-benign-difference"] = 2;
+    }
+  });
+  expectRejected(
+    ["plan", ...common(plan, wrongTypedCountAdapters, typedSnapshot, join(root, "wrong-typed-count-plan"), "wrong-typed-count")],
+    /expected 2 predeclared typed differences, observed 1/,
+    "typed difference count mismatch was accepted",
+  );
+
+  for (const [label, fixtureOptions, expectedCode] of [
+    ["typed-count-blocker", { omission: true }, "frame-count-mismatch"],
+    ["typed-duplicate-blocker", { omission: true, duplicate: true }, "frame-duplicate-identity"],
+  ]) {
+    const adapterPath = join(root, `${label}.adapters.json`);
+    typedOmissionAdapters(adapterPath, adapters, (value) => {
+      if (label === "typed-count-blocker") for (const frame of value.frameReconciliations) frame.independent.expectedRecords = 600;
+      if (label === "typed-duplicate-blocker") {
+        for (const frame of value.frameReconciliations) {
+          frame.generated.expectedRecords = 601;
+          frame.independent.expectedRecords = 602;
+        }
+      }
+    });
+    const fixture = syntheticSnapshot(join(root, label), fixtureOptions);
+    const output = join(root, `${label}-plan`);
+    run(["plan", ...common(plan, adapterPath, fixture, output, label)]);
+    assert(readJsonl(join(output, "audit-failures.jsonl")).some(({ code, severity }) => code === expectedCode && severity === "critical"), `${expectedCode} did not survive typed explanations`);
+  }
 
   // Existing nonempty rounds are immutable, including failed rounds.
   const overwrite = spawnSync(process.execPath, [tool, "plan", ...common(plan, adapters, snapshot, planned, "zero")], { encoding: "utf8" });
