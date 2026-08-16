@@ -79,6 +79,9 @@ jobs:
       - name: Validate strict mathematical source
         run: pnpm test:baselib:strict
 
+      - name: Run the Arrow graphics integration test
+        run: node --test test/graphics.cjs
+
       - name: Reproduce the Arrow semantic figure frame
         run: >-
           node docs/sage-compatibility/m2/capture-arrow-sagejs-figures.cjs
