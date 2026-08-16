@@ -1,0 +1,84 @@
+name: M2 Puiseux series platform validation
+
+on:
+  push:
+    branches:
+      - agent/sage-compatibility-m2-pilot
+    paths:
+      - .github/workflows/m2-puiseux-series.yml
+      - architecture/package-graph.json
+      - pyrightconfig.json
+      - src/baselib/series.py
+      - src/lib/sage/rings/**
+      - test/series.cjs
+      - docs/sage-compatibility/m2/feasibility/clu-004868/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sagejs-m2-puiseux-series-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  puiseux-series:
+    name: Puiseux series (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            runner: ubuntu-24.04
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+          - platform: windows-x64-native
+            runner: windows-2025
+          - platform: macos-arm64
+            runner: macos-14
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+
+    steps:
+      - name: Check out Sage.js
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          version: 11.9.0
+
+      - name: Install Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26.5.1
+          cache: pnpm
+
+      - name: Install Python for evidence and strict validation
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install the pinned dependency graph
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the evidence schema validator
+        run: python -m pip install jsonschema==4.26.0
+
+      - name: Build current source
+        run: pnpm build
+
+      - name: Validate strict mathematical source
+        run: pnpm test:baselib:strict
+
+      - name: Run Puiseux and power-series differential tests
+        run: node --test test/series.cjs
+
+      - name: Verify exact Puiseux evidence
+        run: python docs/sage-compatibility/m2/feasibility/clu-004868/test_implementation.py
+
+      - name: Verify package ownership and architecture budgets
+        run: pnpm architecture:check
