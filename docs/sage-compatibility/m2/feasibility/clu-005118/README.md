@@ -18,6 +18,10 @@ The deterministic ladder uses shuffled interval families of sizes 8, 16, 32, 64,
 
 The integration envelope caps validation at 4 GiB RAM, 4 GiB scratch disk, five MiB of durable receipts, two to six CI compute-hours, and 120 seconds per benchmark cell. The dedicated pilot VM is far larger than these caps. The source is platform-neutral, but native Windows x64, Linux arm64, and macOS arm64 CI remain required integration gates; WSL, MSYS2, and MinGW are not supported substitutes.
 
+## Repository validation
+
+The focused Node suite, evidence suite, isolated and repository strict Pyright checks, compiler suite, architecture check, and documentation freshness check pass. The repository tutorial baseline executes 662 examples: 656 pass and the six existing `tour_rings.rst` examples at lines 77, 78, 81, 82, 84, and 86 fail around the pre-existing self-referential `i = CC(i)` behavior. No tutorial imports or exercises this new module. The task contract retains the strict failure plus the exact allow-failures accounting receipt instead of relabeling the baseline as a pass.
+
 ## Reproduction
 
 After `pnpm build`, run:

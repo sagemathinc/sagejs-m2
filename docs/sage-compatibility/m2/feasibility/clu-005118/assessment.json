@@ -670,16 +670,16 @@
   },
   "remainingIntegrationWork": [
     {
-      "id": "iw-01-strict-registry",
+      "id": "iw-01-integration-registries",
       "prerequisites": [],
       "owner": "integration",
-      "work": "add the fully typed module to integration-owned pyrightconfig.json and retain zero strict errors",
-      "exit": "pnpm test:baselib:strict passes"
+      "work": "add the fully typed module to integration-owned pyrightconfig.json and register the focused test in the shared Node test manifest",
+      "exit": "pnpm test:baselib:strict and the manifest-driven focused test pass"
     },
     {
       "id": "iw-02-platform-ci",
       "prerequisites": [
-        "iw-01-strict-registry"
+        "iw-01-integration-registries"
       ],
       "owner": "integration",
       "work": "run focused test on native Windows x64, Linux arm64, and macOS arm64",
@@ -688,7 +688,7 @@
     {
       "id": "iw-03-review-and-merge",
       "prerequisites": [
-        "iw-01-strict-registry",
+        "iw-01-integration-registries",
         "iw-02-platform-ci"
       ],
       "owner": "integration",

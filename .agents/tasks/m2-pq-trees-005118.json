@@ -38,10 +38,139 @@
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 24.274,
+      "started_at": "2026-08-16T14:01:01.944Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 23.024,
+      "started_at": "2026-08-16T14:01:31.151Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 52.305,
+      "started_at": "2026-08-16T14:04:27.934Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 376.217,
+      "started_at": "2026-08-16T14:05:25.210Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 143,
+      "seconds": 206.547,
+      "started_at": "2026-08-16T14:11:46.496Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/pq-tree-m2 && test \"$(git rev-parse HEAD)\" = 005b76aaf5e5bfe8a78b5ea069fc7616757ad952 && pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 6.735,
+      "started_at": "2026-08-16T14:16:18.247Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/pq-tree-m2 && test \"$(git rev-parse HEAD)\" = 005b76aaf5e5bfe8a78b5ea069fc7616757ad952 && pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 239.083,
+      "started_at": "2026-08-16T14:16:42.596Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 301.416,
+      "started_at": "2026-08-16T14:21:07.306Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node scripts/run-sage-tutorial.cjs --allow-failures --write-results /tmp/m2-pq-trees-005118-tutorial.json",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.588,
+      "started_at": "2026-08-16T14:26:18.777Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python docs/sage-compatibility/m2/feasibility/clu-005118/test_implementation.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.541,
+      "started_at": "2026-08-16T14:26:56.564Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/pq-trees.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.816,
+      "started_at": "2026-08-16T14:27:10.514Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.359,
+      "started_at": "2026-08-16T14:27:18.297Z",
+      "commit": "005b76aaf5e5bfe8a78b5ea069fc7616757ad952",
+      "workspace_fingerprint": "186f7e112838723f9e11960bd5323776bf0366020f57362cb4dfeac0239f4c9a",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Implemented all 15 canonical clu-005118 PQ-tree operations and 15 occurrences in ordinary provider-free Python. Bound exact frozen M1 scope and provider phases, pinned Sage 10.9 source and 90/90 doctests, normalized differential facts, exhaustive 98-family brute-force invariants, deterministic benchmark ladders, platform/resource envelopes, and a closed generated assessment. Focused, evidence, strict, compiler, architecture, and docs checks pass; the strict tutorial command retains the shared six-failure tour_rings baseline with exact allow-failures accounting.",
+    "risks": [
+      "Required native Windows x64, Linux arm64, and macOS arm64 focused CI has not run in this Linux lane.",
+      "The shared tutorial baseline has six unrelated tour_rings failures at lines 77, 78, 81, 82, 84, and 86; 656 of 662 examples pass and no tutorial loads pq_trees.",
+      "Dynamic performance grows sharply by the 128-family benchmark cell; correctness and the documented resource cap pass, and acceleration is optional rather than part of this claim."
+    ],
+    "next_steps": [
+      "Integration owner adds src/lib/sage/graphs/pq_trees.py to pyrightconfig.json and test/pq-trees.cjs to the shared Node test manifest.",
+      "Run the focused test in required native Windows x64, Linux arm64, and macOS arm64 CI without WSL, MSYS2, or MinGW substitutes.",
+      "Obtain independent exact-tip review before promotion and merge."
+    ]
   }
 }
