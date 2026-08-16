@@ -1,0 +1,215 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-000756",
+  "decision": "bounded-feasibility",
+  "evidence": {
+    "freshSageRuns": 5,
+    "missingPrerequisites": [
+      "alarm",
+      "cpuTime",
+      "wallTime"
+    ],
+    "missingSelectedSurface": 28,
+    "presentPrerequisites": [
+      "ellipticCurve",
+      "finiteField",
+      "largeIntegerSquare",
+      "multivariatePolynomialRing",
+      "univariatePolynomialFactor",
+      "univariatePolynomialSquare"
+    ],
+    "providerImports": 9,
+    "providerTraceQualification": "Import-only trace; it does not prove selected method coverage.",
+    "providerTraceStatus": "passed-qualified-import-only",
+    "sageImportOutcome": {
+      "exceptionClass": "builtins.ImportError",
+      "message": "Maxima library mode is unavailable in this Sage installation: ECL says: Module error: Don't know how to REQUIRE MAXIMA.",
+      "status": "raised"
+    },
+    "sagejsRuns": 5,
+    "sourceDefinitions": 27
+  },
+  "gates": {
+    "exactScope": true,
+    "fourPlatformPlanPresent": true,
+    "packageDagClosed": true,
+    "packagePartitionClosed": true,
+    "providerTraceQualified": true,
+    "resourceContractPresent": true,
+    "sageOracleQualified": true,
+    "sagejsBaselineBound": true,
+    "sourceAuthorityBound": true
+  },
+  "packagePlan": {
+    "assignedOperationIds": [
+      "op-00c45aec007d25606a41a616",
+      "op-045f1c9f3c36659b9c456aa4",
+      "op-0c96bdd380cf0059753ef0e2",
+      "op-0d3835794c53dfaa2b9d1165",
+      "op-0db2d90195a721184181e2eb",
+      "op-1211122ddfedc2164fae9008",
+      "op-226ddd1893a0402d8b3a13ee",
+      "op-228f0df505b34375e627b9dd",
+      "op-292174ab6656d03482d055f5",
+      "op-300563bad21e3b23c1241bb6",
+      "op-3e78d2f1196249335ff00f98",
+      "op-636174e3f446a8cad9afe0e7",
+      "op-877a7b4d811ded0109db7d6a",
+      "op-8916f1ae90862742578f6d2b",
+      "op-8c8c8e504534bd589c43e76d",
+      "op-91a5ae68df9dc3ef6b0beba3",
+      "op-a2fd3b8a4b0ab322f2008558",
+      "op-aabc4ea3b75abd745ad17038",
+      "op-adce2033419e85eb29317dbc",
+      "op-b016ee74cc499a9664e0c25c",
+      "op-b32e5e318b0741e0e3058caf",
+      "op-b847e76ba2c9e8b6de4c3438",
+      "op-bdd2e0b24f75f311bcb52543",
+      "op-d8d4b98185759b51e14fca30",
+      "op-df21f53b5d5befffb101348e",
+      "op-df489a4c13a4973ae70737d0",
+      "op-e3c74a0de965afa4e6e84ee0",
+      "op-fc97b80a226375ae77b45aee"
+    ],
+    "packages": [
+      {
+        "contract": "Portable CPU/wall timers, alarms, calibrated repetitions, and structured results.",
+        "dependsOn": [],
+        "id": "runtime-measurement",
+        "personDays": [
+          4,
+          7
+        ]
+      },
+      {
+        "contract": "Polynomial, finite-field, integer, and elliptic-curve workloads used by the selected methods.",
+        "dependsOn": [],
+        "id": "mathematical-prerequisites",
+        "personDays": [
+          8,
+          15
+        ]
+      },
+      {
+        "contract": "Sage-compatible benchmark classes, parameters, dispatch, reporting, and failure isolation.",
+        "dependsOn": [
+          "runtime-measurement",
+          "mathematical-prerequisites"
+        ],
+        "id": "benchmark-framework",
+        "operationIds": [
+          "op-0c96bdd380cf0059753ef0e2"
+        ],
+        "personDays": [
+          7,
+          12
+        ]
+      },
+      {
+        "contract": "Selected Sage.js and Python comparison methods with deterministic correctness sentinels.",
+        "dependsOn": [
+          "benchmark-framework"
+        ],
+        "id": "native-benchmark-methods",
+        "operationIds": [
+          "op-045f1c9f3c36659b9c456aa4",
+          "op-0d3835794c53dfaa2b9d1165",
+          "op-0db2d90195a721184181e2eb",
+          "op-226ddd1893a0402d8b3a13ee",
+          "op-adce2033419e85eb29317dbc",
+          "op-df489a4c13a4973ae70737d0",
+          "op-fc97b80a226375ae77b45aee"
+        ],
+        "personDays": [
+          8,
+          14
+        ]
+      },
+      {
+        "contract": "GP/PARI, GAP, and Maxima adapters; each remains capability-gated and independently testable.",
+        "dependsOn": [
+          "benchmark-framework"
+        ],
+        "id": "open-provider-adapters",
+        "operationIds": [
+          "op-00c45aec007d25606a41a616",
+          "op-292174ab6656d03482d055f5",
+          "op-636174e3f446a8cad9afe0e7",
+          "op-aabc4ea3b75abd745ad17038",
+          "op-b016ee74cc499a9664e0c25c",
+          "op-e3c74a0de965afa4e6e84ee0"
+        ],
+        "personDays": [
+          14,
+          25
+        ]
+      },
+      {
+        "contract": "Magma, Maple, Mathematica, and Macaulay2 adapters; absence must report unavailable, never emulate results.",
+        "dependsOn": [
+          "benchmark-framework"
+        ],
+        "id": "optional-provider-adapters",
+        "operationIds": [
+          "op-1211122ddfedc2164fae9008",
+          "op-228f0df505b34375e627b9dd",
+          "op-300563bad21e3b23c1241bb6",
+          "op-3e78d2f1196249335ff00f98",
+          "op-877a7b4d811ded0109db7d6a",
+          "op-8916f1ae90862742578f6d2b",
+          "op-8c8c8e504534bd589c43e76d",
+          "op-91a5ae68df9dc3ef6b0beba3",
+          "op-a2fd3b8a4b0ab322f2008558",
+          "op-b32e5e318b0741e0e3058caf",
+          "op-b847e76ba2c9e8b6de4c3438",
+          "op-bdd2e0b24f75f311bcb52543",
+          "op-d8d4b98185759b51e14fca30",
+          "op-df21f53b5d5befffb101348e"
+        ],
+        "personDays": [
+          15,
+          27
+        ]
+      },
+      {
+        "contract": "Pinned Sage differential fixtures, resource ceilings, and Linux/macOS/Windows validation.",
+        "dependsOn": [
+          "native-benchmark-methods",
+          "open-provider-adapters",
+          "optional-provider-adapters"
+        ],
+        "id": "portfolio-validation",
+        "personDays": [
+          6,
+          10
+        ]
+      }
+    ],
+    "totalPersonDays": [
+      62,
+      110
+    ]
+  },
+  "platformContract": {
+    "forbidden": "Bundling, impersonating, or silently substituting proprietary providers.",
+    "optionalProviders": "Provider adapters report a deterministic unavailable capability when the external system is absent.",
+    "required": [
+      "linux-x64",
+      "linux-arm64",
+      "windows-x64",
+      "macos-arm64"
+    ]
+  },
+  "reason": "The selected surface is a cross-system benchmark harness, not one mathematical primitive. Sage.js has five useful mathematical prerequisites but lacks all 28 selected names, portable measurement primitives, and nine provider-module boundaries; four selected providers are optional external systems, three of them proprietary.",
+  "resourceContract": {
+    "largeRuns": "User-selected large benchmarks are opt-in and never part of startup or import.",
+    "limits": "Every provider invocation has explicit timeout and output limits; portfolio CI uses small deterministic fixtures.",
+    "measurement": "Each benchmark records repetitions, warmup, wall time, CPU time, peak RSS, provider version, and outcome."
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "module": "sage.tests.benchmark",
+    "occurrences": 82,
+    "operations": 28
+  }
+}

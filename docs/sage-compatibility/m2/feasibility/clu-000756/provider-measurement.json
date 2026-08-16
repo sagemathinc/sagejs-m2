@@ -1,0 +1,186 @@
+{
+  "artifactKind": "sagejs-m2-import-provider-receipt",
+  "calls": [
+    {
+      "count": 2,
+      "function": "default0",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "initprimetable",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "install",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "maxprime",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "pari_init_opts",
+      "providerId": "pari"
+    },
+    {
+      "count": 2,
+      "function": "pari_is_default",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "pari_stackcheck_init",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "paristack_setsize",
+      "providerId": "pari"
+    },
+    {
+      "count": 1,
+      "function": "sd_realbitprecision",
+      "providerId": "pari"
+    },
+    {
+      "count": 3,
+      "function": "_Z15rChangeCurrRingP8ip_sring",
+      "providerId": "singular"
+    },
+    {
+      "count": 1,
+      "function": "_Z6siInitPc",
+      "providerId": "singular"
+    }
+  ],
+  "callsites": [
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x1d7f62",
+      "count": 2,
+      "function": "default0",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa8973",
+      "count": 1,
+      "function": "initprimetable",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "closure.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x7a0c",
+      "count": 1,
+      "function": "install",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa88fc",
+      "count": 1,
+      "function": "maxprime",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa3a41",
+      "count": 1,
+      "function": "pari_init_opts",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa3b52",
+      "count": 1,
+      "function": "pari_is_default",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa3b6e",
+      "count": 1,
+      "function": "pari_is_default",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa3a4e",
+      "count": 1,
+      "function": "pari_stackcheck_init",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "stack.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xdfcf",
+      "count": 1,
+      "function": "paristack_setsize",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "pari_instance.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa9bc0",
+      "count": 1,
+      "function": "sd_realbitprecision",
+      "providerId": "pari"
+    },
+    {
+      "callerObject": "multi_polynomial_libsingular.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x33ec4",
+      "count": 2,
+      "function": "_Z15rChangeCurrRingP8ip_sring",
+      "providerId": "singular"
+    },
+    {
+      "callerObject": "ring.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x18be2",
+      "count": 1,
+      "function": "_Z15rChangeCurrRingP8ip_sring",
+      "providerId": "singular"
+    },
+    {
+      "callerObject": "singular.cpython-314-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x1e2d2",
+      "count": 1,
+      "function": "_Z6siInitPc",
+      "providerId": "singular"
+    }
+  ],
+  "clusterId": "clu-000756",
+  "collector": {
+    "architecture": "x86_64-sysv-elf",
+    "libraryBytes": {
+      "gap": 18709737,
+      "pari": 78652769,
+      "singular": 4939721
+    },
+    "qualification": "The frame covers extension references to GAP, PARI, and Singular during one module-import attempt that stops at unavailable Maxima initialization. It is not all-operation attribution and does not infer ownership for Python, GMP, NTL, Arb, FLINT, ECL, proprietary systems, or unexecuted method bodies.",
+    "symbolCount": 1288,
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 33
+    }
+  },
+  "inputs": {
+    "captureScriptSha256": "b3024127ca0f44a93fd20100b3ad3c60cc4a8c0256e02169e0c62b14440a2c9f",
+    "oracleSha256": "a658bcb7acc465a12ba1a9317531622f2187adc6eeb23a6d0dae4cfb34861a11",
+    "sharedBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2"
+  },
+  "processExecutions": {
+    "$EXTERNAL/python": 1,
+    "$EXTERNAL/uname": 5
+  },
+  "runtime": {
+    "prefix": "/opt/cocalc-webdev-python",
+    "python": "/opt/cocalc-webdev-python/bin/python",
+    "pythonVersion": "Python 3.14.4"
+  },
+  "schemaVersion": 1,
+  "semanticOracleMatched": true,
+  "status": "passed-qualified-import-only"
+}
