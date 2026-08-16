@@ -95,25 +95,32 @@ def reduction_case(sage: Any, ternary: Any) -> dict[str, Any]:
 
 
 def zeros_case(sage: Any, ternary: Any) -> dict[str, Any]:
-    form = (1, 2, 2, -1, 0, 0)
+    form = tuple(sage.ZZ(item) for item in (1, 2, 2, -1, 0, 0))
     rows = []
-    for prime in (2, 11, 101, 1009):
-        sage.set_random_seed(20260816 + prime)
+    for prime_int in (2, 11, 101, 1009):
+        prime = sage.ZZ(prime_int)
+        sage.set_random_seed(20260816 + prime_int)
         zeros = ternary._find_zeros_mod_p(*form, prime)
         normalized = [tuple(int(item) for item in vector) for vector in zeros]
         rows.append(
             {
-                "prime": prime,
+                "prime": prime_int,
                 "count": len(normalized),
                 "uniqueCount": len(set(normalized)),
-                "allZeros": all(ternary.evaluate(*form, vector) % prime == 0 for vector in normalized),
-                "allPrimitive": all(math.gcd(*vector, prime) == 1 for vector in normalized),
+                "allZeros": all(
+                    ternary.evaluate(*form, vector) % prime == 0
+                    for vector in normalized
+                ),
+                "allPrimitive": all(
+                    math.gcd(*vector, prime_int) == 1 for vector in normalized
+                ),
                 "first": list(sorted(normalized)[0]),
             }
         )
     sage.set_random_seed(20260816)
-    seed = ternary.pseudorandom_primitive_zero_mod_p(*form, 1009)
-    expanded = ternary._find_zeros_mod_p_odd(*form, 1009, seed)
+    odd_prime = sage.ZZ(1009)
+    seed = ternary.pseudorandom_primitive_zero_mod_p(*form, odd_prime)
+    expanded = ternary._find_zeros_mod_p_odd(*form, odd_prime, seed)
     return {
         "cases": rows,
         "oddSeed": [int(item) for item in seed],
@@ -160,9 +167,9 @@ def enumeration_case(sage: Any, ternary: Any) -> dict[str, Any]:
 
 
 def neighbor_case(sage: Any, ternary: Any) -> dict[str, Any]:
-    form_coefficients = (1, 3, 3, -2, 0, -1)
+    form_coefficients = tuple(sage.ZZ(item) for item in (1, 3, 3, -2, 0, -1))
     source_form = sage.TernaryQF(form_coefficients)
-    prime = 11
+    prime = sage.ZZ(11)
     sage.set_random_seed(20260816)
     zeros = sorted(ternary._find_zeros_mod_p(*form_coefficients, prime))
     neighbors = []
@@ -184,7 +191,7 @@ def neighbor_case(sage: Any, ternary: Any) -> dict[str, Any]:
     )
     target = sage.TernaryQF(reduced)
     return {
-        "prime": prime,
+        "prime": int(prime),
         "zeroCount": len(zeros),
         "neighbors": neighbors,
         "matrixCertificate": {
@@ -214,7 +221,7 @@ def timed(function: Callable[[], Any], repetitions: int) -> dict[str, Any]:
 
 
 def benchmark_case(sage: Any, ternary: Any) -> dict[str, Any]:
-    form = (1, 2, 2, -1, 0, 0)
+    form = tuple(sage.ZZ(item) for item in (1, 2, 2, -1, 0, 0))
     evaluate_ladder = []
     for iterations in (10_000, 100_000, 1_000_000):
         def evaluate_batch(iterations: int = iterations) -> int:
@@ -226,12 +233,12 @@ def benchmark_case(sage: Any, ternary: Any) -> dict[str, Any]:
         evaluate_ladder.append({"iterations": iterations, **timed(evaluate_batch, 3)})
 
     zero_ladder = []
-    for prime in (101, 1009, 5003):
-        def find_zeros(prime: int = prime) -> int:
-            sage.set_random_seed(20260816 + prime)
-            return len(ternary._find_zeros_mod_p(*form, prime))
+    for prime_int in (101, 1009, 5003):
+        def find_zeros(prime_int: int = prime_int) -> int:
+            sage.set_random_seed(20260816 + prime_int)
+            return len(ternary._find_zeros_mod_p(*form, sage.ZZ(prime_int)))
 
-        zero_ladder.append({"prime": prime, **timed(find_zeros, 3)})
+        zero_ladder.append({"prime": prime_int, **timed(find_zeros, 3)})
 
     reduction_ladder = []
     base = (293, 315, 756, 908, 929, 522)
