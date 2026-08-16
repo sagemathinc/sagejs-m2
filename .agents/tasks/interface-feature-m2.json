@@ -1,0 +1,46 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "interface-feature-m2",
+  "title": "M2 InterfaceFeature compatibility",
+  "lane": "compiler-runtime",
+  "status": "active",
+  "owner": "user",
+  "objective": "Implement and validate portable Sage-compatible InterfaceFeature and PythonModule availability, hide, and unhide semantics for M2 cluster clu-003998",
+  "base_commit": "8b1ffe07dcb23f18381d142a6f320d11b13310aa",
+  "claims": [
+    "src/baselib/features.py",
+    "test/features.cjs",
+    "docs/sage-compatibility/m2/interface-feature/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.features and sage.features.interfaces"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Exact Sage 10.9 differential fixture",
+      "Independent and adversarial Node filesystem/import checks"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
