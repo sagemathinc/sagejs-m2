@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "artifactKind": "sagejs-m2-puiseux-implementation-measurement",
   "clusterId": "clu-004868",
-  "sourceCommit": "446c6dff1776bf21869c79d87d506dc4aca37602",
+  "sourceCommit": "8c3d395a14ee2a9f562e9e435a9ed7aa10726f58",
   "host": {
     "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
     "platform": "linux",
@@ -16,55 +16,643 @@
   "inputs": {
     "runner": {
       "path": "docs/sage-compatibility/m2/feasibility/clu-004868/measure_sagejs.cjs",
-      "bytes": 7387,
-      "sha256": "fbfe9d085703f3001568771a5ac6834a5e46cd6aeaf27f61b19fffea434344a6"
+      "bytes": 8312,
+      "sha256": "300efffacaed86b98596393b6b1a695b63954000e9d60cbcbb6c151dd4194d31"
+    },
+    "semanticCaseContract": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/semantic-cases.json",
+      "bytes": 2668,
+      "sha256": "e889a4bb1e5084b02c561e97ab57e60a562c879ca035f1608f0fbdb83d3c422d"
+    },
+    "semanticProbe": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/probe_case.py",
+      "bytes": 7361,
+      "sha256": "da367569b2f684c50121ab22940e18bf434dcd5337226e7f7391eb9fd4ee7225"
+    },
+    "benchmarkWorkload": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/benchmark_workload.py",
+      "bytes": 2422,
+      "sha256": "e9555e5013db29716cd7120c728fe819ffe5bf97174174cbe360f865474fb536"
     },
     "implementation": {
       "path": "src/lib/sage/rings/puiseux_series_ring.py",
-      "bytes": 20148,
-      "lines": 579,
-      "sha256": "8c7cea1c331bebf5eace975268d3193bd3d2ec16a691e18bb0ba4aa62c0bf34e"
+      "bytes": 23218,
+      "lines": 643,
+      "sha256": "fad303ceabc4e85721da5035fd8eec5fc8a5ec65d0b1ca50de90eb1b28585863"
     }
   },
   "modes": [
     {
       "mode": "normal",
       "status": "passed",
-      "samples": 5,
-      "wallNanoseconds": [
-        735686505,
-        741592396,
-        712692516,
-        717141275,
-        737889855
-      ],
-      "medianWallNanoseconds": 735686505,
-      "semanticOutput": [
-        "Puiseux Series Ring in y over Rational Field|Rational Field|y|20|True|(y,)|1|Laurent Series Ring in y over Rational Field|False|True|True|Rational Field|y|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|True|False|True|y^(1/3) + y^(1/2)|6|['1/3', '1/2']|y^(-1/3) + 2*y^(1/5) + O(y^(7/15))|7/15"
+      "cases": [
+        {
+          "caseId": "parent-surface",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            980844632,
+            996373473,
+            978526502,
+            1037064132,
+            964906933
+          ],
+          "medianWallNanoseconds": 980844632,
+          "semanticOutput": {
+            "badGenerator": {
+              "message": "generator 1 not defined",
+              "type": "IndexError"
+            },
+            "base": "Rational Field",
+            "defaultPrec": 20,
+            "dense": true,
+            "field": true,
+            "fractionFieldIdentity": true,
+            "gen": "y",
+            "genIdentity": true,
+            "gens": "(y,)",
+            "laurent": "Laurent Series Ring in y over Rational Field",
+            "ngens": 1,
+            "repr": "Puiseux Series Ring in y over Rational Field",
+            "residue": "Rational Field",
+            "sparse": false,
+            "uniformizer": "y",
+            "variable": "y"
+          },
+          "expectedSageOutput": {
+            "badGenerator": {
+              "message": "generator 1 not defined",
+              "type": "IndexError"
+            },
+            "base": "Rational Field",
+            "defaultPrec": 20,
+            "dense": true,
+            "field": true,
+            "fractionFieldIdentity": true,
+            "gen": "y",
+            "genIdentity": true,
+            "gens": "(y,)",
+            "laurent": "Laurent Series Ring in y over Rational Field",
+            "ngens": 1,
+            "repr": "Puiseux Series Ring in y over Rational Field",
+            "residue": "Rational Field",
+            "sparse": false,
+            "uniformizer": "y",
+            "variable": "y"
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "coefficient-changes",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            941710912,
+            929569873,
+            928498003,
+            931164983,
+            922160883
+          ],
+          "medianWallNanoseconds": 929569873,
+          "semanticOutput": {
+            "baseExtend": "Puiseux Series Ring in t over Rational Field",
+            "changeRing": "Puiseux Series Ring in t over Rational Field",
+            "changeRingZZ": "Puiseux Series Ring in q over Integer Ring",
+            "fraction": "Puiseux Series Ring in t over Rational Field",
+            "fractionDefaultPrec": 30,
+            "integerToFiniteBaseExtend": "Puiseux Series Ring in t over Finite Field of size 5",
+            "invalidBaseExtendGF": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZZ": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZmod": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "nonDomainFractionError": {
+              "message": "must be an integral domain",
+              "type": "ValueError"
+            },
+            "notField": false,
+            "residueError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            },
+            "uniformizerError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            }
+          },
+          "expectedSageOutput": {
+            "baseExtend": "Puiseux Series Ring in t over Rational Field",
+            "changeRing": "Puiseux Series Ring in t over Rational Field",
+            "changeRingZZ": "Puiseux Series Ring in q over Integer Ring",
+            "fraction": "Puiseux Series Ring in t over Rational Field",
+            "fractionDefaultPrec": 30,
+            "integerToFiniteBaseExtend": "Puiseux Series Ring in t over Finite Field of size 5",
+            "invalidBaseExtendGF": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZZ": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZmod": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "nonDomainFractionError": {
+              "message": "must be an integral domain",
+              "type": "ValueError"
+            },
+            "notField": false,
+            "residueError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            },
+            "uniformizerError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            }
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "finite-field-and-sparse",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            911019583,
+            902663963,
+            924118372,
+            902542814,
+            911374813
+          ],
+          "medianWallNanoseconds": 911019583,
+          "semanticOutput": {
+            "dense": false,
+            "finiteField": true,
+            "finiteResidue": "Finite Field of size 17",
+            "sparse": true,
+            "underlyingIdentity": true,
+            "uniqueRepresentation": true
+          },
+          "expectedSageOutput": {
+            "dense": false,
+            "finiteField": true,
+            "finiteResidue": "Finite Field of size 17",
+            "sparse": true,
+            "underlyingIdentity": true,
+            "uniqueRepresentation": true
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "rational-exponents",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            960975023,
+            968024852,
+            964980753,
+            971017802,
+            973723122
+          ],
+          "medianWallNanoseconds": 968024852,
+          "semanticOutput": {
+            "adaptedPrecision": "y^(-1/3) + 2*y^(1/5) + O(y^(7/15))",
+            "adaptedPrecisionValue": "7/15",
+            "bigoh1": "y^(-5/6) + O(y)",
+            "bigoh2": "y^(-5/6) + y^(4/3) + O(y^2)",
+            "half": "y^(1/2)",
+            "halfRamification": 2,
+            "mixed": "y^(1/3) + y^(1/2)",
+            "mixedExponents": [
+              "1/3",
+              "1/2"
+            ],
+            "mixedRamification": 6,
+            "nonMonomialRationalPower": {
+              "message": "can only exponentiate single term by rational",
+              "type": "ValueError"
+            },
+            "normalizesIntegral": 1,
+            "workflow": "y^(-5/6) + y^(4/3)",
+            "workflowRamification": 6
+          },
+          "expectedSageOutput": {
+            "adaptedPrecision": "y^(-1/3) + 2*y^(1/5) + O(y^(7/15))",
+            "adaptedPrecisionValue": "7/15",
+            "bigoh1": "y^(-5/6) + O(y)",
+            "bigoh2": "y^(-5/6) + y^(4/3) + O(y^2)",
+            "half": "y^(1/2)",
+            "halfRamification": 2,
+            "mixed": "y^(1/3) + y^(1/2)",
+            "mixedExponents": [
+              "1/3",
+              "1/2"
+            ],
+            "mixedRamification": 6,
+            "nonMonomialRationalPower": {
+              "message": "can only exponentiate single term by rational",
+              "type": "ValueError"
+            },
+            "normalizesIntegral": 1,
+            "workflow": "y^(-5/6) + y^(4/3)",
+            "workflowRamification": 6
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "element-lattice-and-construction",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            1002611392,
+            983667353,
+            976015742,
+            1049831942,
+            999978952
+          ],
+          "medianWallNanoseconds": 999978952,
+          "semanticOutput": {
+            "approximationDifferenceIsZero": true,
+            "approximationEqualsReducedRamification": false,
+            "approximationEqualsSource": true,
+            "existingPuiseuxZeroRamification": "y",
+            "halfShift": "y^(1/2) + y",
+            "halfShiftRamification": 2,
+            "negativeFiniteRationalPower": {
+              "message": "For finite precision only positive arguments allowed",
+              "type": "ValueError"
+            },
+            "negativeRamification": "y",
+            "oneZeroRamification": "1",
+            "original": "1 + y^(1/2)",
+            "positiveRationalPower": "y^(2/3) + O(y^(4/3))",
+            "positiveRationalPowerPrecision": "4/3",
+            "rationalIndexHalf": "1",
+            "rationalIndexTwoThirds": "2",
+            "rationalZeroRamification": "1/2",
+            "thirdShift": "1 + y^(1/2)",
+            "thirdShiftIdentity": true,
+            "thirdShiftRamification": 2,
+            "zeroRamificationIndex": 0,
+            "zeroRamificationLaurent": "y",
+            "zeroRamificationList": "[1]",
+            "zeroRamificationRepr": {
+              "message": "rational division by zero",
+              "type": "ZeroDivisionError"
+            },
+            "zeroZeroRamification": "0"
+          },
+          "expectedSageOutput": {
+            "approximationDifferenceIsZero": true,
+            "approximationEqualsReducedRamification": false,
+            "approximationEqualsSource": true,
+            "existingPuiseuxZeroRamification": "y",
+            "halfShift": "y^(1/2) + y",
+            "halfShiftRamification": 2,
+            "negativeFiniteRationalPower": {
+              "message": "For finite precision only positive arguments allowed",
+              "type": "ValueError"
+            },
+            "negativeRamification": "y",
+            "oneZeroRamification": "1",
+            "original": "1 + y^(1/2)",
+            "positiveRationalPower": "y^(2/3) + O(y^(4/3))",
+            "positiveRationalPowerPrecision": "4/3",
+            "rationalIndexHalf": "1",
+            "rationalIndexTwoThirds": "2",
+            "rationalZeroRamification": "1/2",
+            "thirdShift": "1 + y^(1/2)",
+            "thirdShiftIdentity": true,
+            "thirdShiftRamification": 2,
+            "zeroRamificationIndex": 0,
+            "zeroRamificationLaurent": "y",
+            "zeroRamificationList": "[1]",
+            "zeroRamificationRepr": {
+              "message": "rational division by zero",
+              "type": "ZeroDivisionError"
+            },
+            "zeroZeroRamification": "0"
+          },
+          "sageMatches": true
+        }
       ]
     },
     {
       "mode": "forced-dynamic",
       "status": "passed",
-      "samples": 5,
-      "wallNanoseconds": [
-        840471715,
-        812830484,
-        751457745,
-        758225285,
-        744374425
-      ],
-      "medianWallNanoseconds": 758225285,
-      "semanticOutput": [
-        "Puiseux Series Ring in y over Rational Field|Rational Field|y|20|True|(y,)|1|Laurent Series Ring in y over Rational Field|False|True|True|Rational Field|y|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|True|False|True|y^(1/3) + y^(1/2)|6|['1/3', '1/2']|y^(-1/3) + 2*y^(1/5) + O(y^(7/15))|7/15"
+      "cases": [
+        {
+          "caseId": "parent-surface",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            996168582,
+            1045863312,
+            1019115822,
+            997399332,
+            984273173
+          ],
+          "medianWallNanoseconds": 997399332,
+          "semanticOutput": {
+            "badGenerator": {
+              "message": "generator 1 not defined",
+              "type": "IndexError"
+            },
+            "base": "Rational Field",
+            "defaultPrec": 20,
+            "dense": true,
+            "field": true,
+            "fractionFieldIdentity": true,
+            "gen": "y",
+            "genIdentity": true,
+            "gens": "(y,)",
+            "laurent": "Laurent Series Ring in y over Rational Field",
+            "ngens": 1,
+            "repr": "Puiseux Series Ring in y over Rational Field",
+            "residue": "Rational Field",
+            "sparse": false,
+            "uniformizer": "y",
+            "variable": "y"
+          },
+          "expectedSageOutput": {
+            "badGenerator": {
+              "message": "generator 1 not defined",
+              "type": "IndexError"
+            },
+            "base": "Rational Field",
+            "defaultPrec": 20,
+            "dense": true,
+            "field": true,
+            "fractionFieldIdentity": true,
+            "gen": "y",
+            "genIdentity": true,
+            "gens": "(y,)",
+            "laurent": "Laurent Series Ring in y over Rational Field",
+            "ngens": 1,
+            "repr": "Puiseux Series Ring in y over Rational Field",
+            "residue": "Rational Field",
+            "sparse": false,
+            "uniformizer": "y",
+            "variable": "y"
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "coefficient-changes",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            943329542,
+            929283013,
+            915341573,
+            946211533,
+            926172662
+          ],
+          "medianWallNanoseconds": 929283013,
+          "semanticOutput": {
+            "baseExtend": "Puiseux Series Ring in t over Rational Field",
+            "changeRing": "Puiseux Series Ring in t over Rational Field",
+            "changeRingZZ": "Puiseux Series Ring in q over Integer Ring",
+            "fraction": "Puiseux Series Ring in t over Rational Field",
+            "fractionDefaultPrec": 30,
+            "integerToFiniteBaseExtend": "Puiseux Series Ring in t over Finite Field of size 5",
+            "invalidBaseExtendGF": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZZ": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZmod": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "nonDomainFractionError": {
+              "message": "must be an integral domain",
+              "type": "ValueError"
+            },
+            "notField": false,
+            "residueError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            },
+            "uniformizerError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            }
+          },
+          "expectedSageOutput": {
+            "baseExtend": "Puiseux Series Ring in t over Rational Field",
+            "changeRing": "Puiseux Series Ring in t over Rational Field",
+            "changeRingZZ": "Puiseux Series Ring in q over Integer Ring",
+            "fraction": "Puiseux Series Ring in t over Rational Field",
+            "fractionDefaultPrec": 30,
+            "integerToFiniteBaseExtend": "Puiseux Series Ring in t over Finite Field of size 5",
+            "invalidBaseExtendGF": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZZ": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "invalidBaseExtendZmod": {
+              "message": "no valid base extension defined",
+              "type": "TypeError"
+            },
+            "nonDomainFractionError": {
+              "message": "must be an integral domain",
+              "type": "ValueError"
+            },
+            "notField": false,
+            "residueError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            },
+            "uniformizerError": {
+              "message": "the base ring is not a field",
+              "type": "TypeError"
+            }
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "finite-field-and-sparse",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            898909962,
+            913925602,
+            902858593,
+            926176492,
+            919139903
+          ],
+          "medianWallNanoseconds": 913925602,
+          "semanticOutput": {
+            "dense": false,
+            "finiteField": true,
+            "finiteResidue": "Finite Field of size 17",
+            "sparse": true,
+            "underlyingIdentity": true,
+            "uniqueRepresentation": true
+          },
+          "expectedSageOutput": {
+            "dense": false,
+            "finiteField": true,
+            "finiteResidue": "Finite Field of size 17",
+            "sparse": true,
+            "underlyingIdentity": true,
+            "uniqueRepresentation": true
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "rational-exponents",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            960266773,
+            977366182,
+            1018779152,
+            1016585052,
+            1035215141
+          ],
+          "medianWallNanoseconds": 1016585052,
+          "semanticOutput": {
+            "adaptedPrecision": "y^(-1/3) + 2*y^(1/5) + O(y^(7/15))",
+            "adaptedPrecisionValue": "7/15",
+            "bigoh1": "y^(-5/6) + O(y)",
+            "bigoh2": "y^(-5/6) + y^(4/3) + O(y^2)",
+            "half": "y^(1/2)",
+            "halfRamification": 2,
+            "mixed": "y^(1/3) + y^(1/2)",
+            "mixedExponents": [
+              "1/3",
+              "1/2"
+            ],
+            "mixedRamification": 6,
+            "nonMonomialRationalPower": {
+              "message": "can only exponentiate single term by rational",
+              "type": "ValueError"
+            },
+            "normalizesIntegral": 1,
+            "workflow": "y^(-5/6) + y^(4/3)",
+            "workflowRamification": 6
+          },
+          "expectedSageOutput": {
+            "adaptedPrecision": "y^(-1/3) + 2*y^(1/5) + O(y^(7/15))",
+            "adaptedPrecisionValue": "7/15",
+            "bigoh1": "y^(-5/6) + O(y)",
+            "bigoh2": "y^(-5/6) + y^(4/3) + O(y^2)",
+            "half": "y^(1/2)",
+            "halfRamification": 2,
+            "mixed": "y^(1/3) + y^(1/2)",
+            "mixedExponents": [
+              "1/3",
+              "1/2"
+            ],
+            "mixedRamification": 6,
+            "nonMonomialRationalPower": {
+              "message": "can only exponentiate single term by rational",
+              "type": "ValueError"
+            },
+            "normalizesIntegral": 1,
+            "workflow": "y^(-5/6) + y^(4/3)",
+            "workflowRamification": 6
+          },
+          "sageMatches": true
+        },
+        {
+          "caseId": "element-lattice-and-construction",
+          "status": "passed",
+          "samples": 5,
+          "wallNanoseconds": [
+            977240062,
+            971963692,
+            986557432,
+            971399502,
+            975512613
+          ],
+          "medianWallNanoseconds": 975512613,
+          "semanticOutput": {
+            "approximationDifferenceIsZero": true,
+            "approximationEqualsReducedRamification": false,
+            "approximationEqualsSource": true,
+            "existingPuiseuxZeroRamification": "y",
+            "halfShift": "y^(1/2) + y",
+            "halfShiftRamification": 2,
+            "negativeFiniteRationalPower": {
+              "message": "For finite precision only positive arguments allowed",
+              "type": "ValueError"
+            },
+            "negativeRamification": "y",
+            "oneZeroRamification": "1",
+            "original": "1 + y^(1/2)",
+            "positiveRationalPower": "y^(2/3) + O(y^(4/3))",
+            "positiveRationalPowerPrecision": "4/3",
+            "rationalIndexHalf": "1",
+            "rationalIndexTwoThirds": "2",
+            "rationalZeroRamification": "1/2",
+            "thirdShift": "1 + y^(1/2)",
+            "thirdShiftIdentity": true,
+            "thirdShiftRamification": 2,
+            "zeroRamificationIndex": 0,
+            "zeroRamificationLaurent": "y",
+            "zeroRamificationList": "[1]",
+            "zeroRamificationRepr": {
+              "message": "rational division by zero",
+              "type": "ZeroDivisionError"
+            },
+            "zeroZeroRamification": "0"
+          },
+          "expectedSageOutput": {
+            "approximationDifferenceIsZero": true,
+            "approximationEqualsReducedRamification": false,
+            "approximationEqualsSource": true,
+            "existingPuiseuxZeroRamification": "y",
+            "halfShift": "y^(1/2) + y",
+            "halfShiftRamification": 2,
+            "negativeFiniteRationalPower": {
+              "message": "For finite precision only positive arguments allowed",
+              "type": "ValueError"
+            },
+            "negativeRamification": "y",
+            "oneZeroRamification": "1",
+            "original": "1 + y^(1/2)",
+            "positiveRationalPower": "y^(2/3) + O(y^(4/3))",
+            "positiveRationalPowerPrecision": "4/3",
+            "rationalIndexHalf": "1",
+            "rationalIndexTwoThirds": "2",
+            "rationalZeroRamification": "1/2",
+            "thirdShift": "1 + y^(1/2)",
+            "thirdShiftIdentity": true,
+            "thirdShiftRamification": 2,
+            "zeroRamificationIndex": 0,
+            "zeroRamificationLaurent": "y",
+            "zeroRamificationList": "[1]",
+            "zeroRamificationRepr": {
+              "message": "rational division by zero",
+              "type": "ZeroDivisionError"
+            },
+            "zeroZeroRamification": "0"
+          },
+          "sageMatches": true
+        }
       ]
     }
   ],
   "benchmark": {
     "policy": {
-      "warmupRuns": 1,
-      "measuredRuns": 7,
-      "parentIterations": 20000,
       "arithmeticIterations": 1000,
       "denominators": [
         2,
@@ -73,61 +661,76 @@
         7,
         11
       ],
+      "measuredRuns": 7,
+      "parentIterations": 20000,
+      "warmupRuns": 1,
       "boundary": "Sage.js time.perf_counter_ns inside one fresh normal-mode process"
     },
     "results": {
-      "parentSurface": {
-        "answer": "1",
+      "denominatorLadder": {
+        "answer": "y^(1/11) + y^(1/7) + y^(1/5) + y^(1/3) + y^(1/2)|2310",
+        "outputSha256": "e2dcef23f076fb46df610249154a6c0d8badcd5716e7fe0981717f72070b5fad",
+        "sageAnswer": "y^(1/11) + y^(1/7) + y^(1/5) + y^(1/3) + y^(1/2)|2310",
+        "sageOutputSha256": "e2dcef23f076fb46df610249154a6c0d8badcd5716e7fe0981717f72070b5fad",
+        "sageOutputMatches": true,
         "samples": 7,
         "wallNanoseconds": [
-          1857626624,
-          1871333632,
-          1848298240,
-          2077938432,
-          2550412288,
-          2563053312,
-          1943590656
+          19658496,
+          17346304,
+          17431296,
+          17467904,
+          17552640,
+          17394688,
+          18999808
         ],
-        "medianWallNanoseconds": 1943590656
+        "medianWallNanoseconds": 17467904
+      },
+      "parentSurface": {
+        "answer": "Puiseux Series Ring in y over Rational Field|y",
+        "outputSha256": "96c0e56ef2894e49e04d5ea4912047b1de55497305f9a97a16b229e3b91a8d6b",
+        "sageAnswer": "Puiseux Series Ring in y over Rational Field|y",
+        "sageOutputSha256": "96c0e56ef2894e49e04d5ea4912047b1de55497305f9a97a16b229e3b91a8d6b",
+        "sageOutputMatches": true,
+        "samples": 7,
+        "wallNanoseconds": [
+          461718272,
+          453543424,
+          462454784,
+          460277504,
+          460141824,
+          458820608,
+          460724480
+        ],
+        "medianWallNanoseconds": 460277504
       },
       "rationalArithmetic": {
-        "answer": "210",
+        "answer": "y^(2/15) + y^(3/10) + y^(13/21) + y^(11/14) + O(y^(3/2))",
+        "outputSha256": "ea25fad28c43c1f643ed1f528b81e19fbfa185bb820fb35d84f918469cc9878d",
+        "sageAnswer": "y^(2/15) + y^(3/10) + y^(13/21) + y^(11/14) + O(y^(3/2))",
+        "sageOutputSha256": "ea25fad28c43c1f643ed1f528b81e19fbfa185bb820fb35d84f918469cc9878d",
+        "sageOutputMatches": true,
         "samples": 7,
         "wallNanoseconds": [
-          5022919680,
-          5021916672,
-          5077431040,
-          4693033728,
-          4738455040,
-          5035991552,
-          4331947264
+          4936453888,
+          4976455680,
+          4942354688,
+          4955625728,
+          4870769664,
+          4896935168,
+          4815867392
         ],
-        "medianWallNanoseconds": 5021916672
-      },
-      "denominatorLadder": {
-        "answer": "2310",
-        "samples": 7,
-        "wallNanoseconds": [
-          11133952,
-          11043584,
-          10856704,
-          13167104,
-          10876160,
-          10656256,
-          10584832
-        ],
-        "medianWallNanoseconds": 10876160
+        "medianWallNanoseconds": 4936453888
       }
     }
   },
   "resourceObservation": {
-    "userCPUTime": 31818,
-    "systemCPUTime": 25852,
-    "maxRSS": 49452,
+    "userCPUTime": 54677,
+    "systemCPUTime": 55709,
+    "maxRSS": 49948,
     "sharedMemorySize": 0,
     "unsharedDataSize": 0,
     "unsharedStackSize": 0,
-    "minorPageFault": 5015,
+    "minorPageFault": 8918,
     "majorPageFault": 0,
     "swappedOut": 0,
     "fsRead": 0,
@@ -135,14 +738,16 @@
     "ipcSent": 0,
     "ipcReceived": 0,
     "signalsCount": 0,
-    "voluntaryContextSwitches": 99,
-    "involuntaryContextSwitches": 4,
+    "voluntaryContextSwitches": 271,
+    "involuntaryContextSwitches": 8,
     "qualifier": "collector Node RUSAGE_SELF after child measurements; process-tree peak RSS is recorded by the outer /usr/bin/time receipt"
   },
   "gates": {
     "semanticModesIdentical": true,
     "exactModeSamplesComplete": true,
+    "everyCaseMatchesSage": true,
     "benchmarkComplete": true,
+    "benchmarkOutputsMatchSage": true,
     "ordinaryPythonSource": true,
     "noWholeCasProvider": true
   }
