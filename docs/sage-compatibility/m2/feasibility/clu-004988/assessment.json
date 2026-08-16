@@ -1,0 +1,255 @@
+{
+  "acceptedLimitations": [
+    "maxima-unmeasured",
+    "focused-provider-representatives-not-exhaustive",
+    "implementation-platform-receipts-pending"
+  ],
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-004988",
+  "decisionReason": "The exact selected surface cannot be implemented correctly inside the docs-only claim or as a leaf module: twelve prerequisite families are absent, including lazy coefficient streams and completion parents, polynomial species, symmetric functions and cycle indices, set partitions, named permutation-group actions, tensor/category behavior, unique representation, and the canonical publication module. A partial port would silently invent incompatible algebra, coercion, identity, enumeration, or provider semantics.",
+  "disposition": "bounded-feasibility",
+  "estimate": {
+    "criticalPathPersonDays": {
+      "maximum": 75,
+      "minimum": 46
+    },
+    "totalPersonDays": {
+      "maximum": 91,
+      "minimum": 56
+    }
+  },
+  "evidence": {
+    "benchmark-sage-10.9.json": {
+      "sha256": "c2c56c524e084b3ae23fa3992578c9e5e1a271bd1ded229a2e68788474728765"
+    },
+    "prerequisite-audit.json": {
+      "sha256": "9a7dc012bd4eb0f102e54058022361613f0ed70c782f81d814ec128c938e4ccf"
+    },
+    "provider-measurement.json": {
+      "sha256": "55e48b98eda46ee1b5e340f11fc1152348109bf2649c1de2ad371b5d15b501fb"
+    },
+    "sage-10.9-oracle.json": {
+      "sha256": "d74d088c79f64439f8b096ca637b32436e14ac5c030066f12c9285077b2ecb85"
+    },
+    "scope.json": {
+      "sha256": "d26d689b82ae59282c5c6cb95fa7547041a35044f956dfe0427d783f49588735"
+    }
+  },
+  "gates": {
+    "benchmarkBounded": true,
+    "estimateArithmetic": true,
+    "exactScope": true,
+    "fourPlatformPlanPresent": true,
+    "independentReviewAccepted": false,
+    "oracleComplete": true,
+    "packageDagClosedAcyclic": true,
+    "packagePartitionClosed": true,
+    "prerequisiteAuditClosed": true,
+    "providerQualified": true
+  },
+  "packages": [
+    {
+      "deliverables": [
+        "ordinary-Python exact/truncated/function streams",
+        "lazy species element protocol",
+        "parent/coercion and equality semantics"
+      ],
+      "dependsOn": [],
+      "id": "lazy-stream-and-element-core",
+      "operationIds": [
+        "op-23b75fe654099743a693e073",
+        "op-d640289b8d13069a4034b462"
+      ],
+      "personDays": {
+        "maximum": 19,
+        "minimum": 12
+      }
+    },
+    {
+      "deliverables": [
+        "polynomial species basis",
+        "univariate and multisort parents",
+        "polynomial extraction and restriction"
+      ],
+      "dependsOn": [
+        "lazy-stream-and-element-core"
+      ],
+      "id": "polynomial-and-multisort-parents",
+      "operationIds": [
+        "op-12bae28206f3873acb6b40f8",
+        "op-62ff964981be4e521963868c",
+        "op-6900dc78ab6775d05e10a38d",
+        "op-6debdaf6d7191f0c0a87b080",
+        "op-b84eeb00fd1a6ba6a116b2b8",
+        "op-c50bfcf93d33545c9d87f925",
+        "op-d2ad6506b16c8f4ba6af6d1c",
+        "op-ed4b65b33d77f51c9da3a0fe",
+        "op-edde5277732cc276d245500c"
+      ],
+      "personDays": {
+        "maximum": 16,
+        "minimum": 10
+      }
+    },
+    {
+      "deliverables": [
+        "named permutation groups",
+        "ordinary-Python action/orbit/stabilizer fallback",
+        "labelled structures and isotypes"
+      ],
+      "dependsOn": [
+        "lazy-stream-and-element-core"
+      ],
+      "id": "structures-and-group-actions",
+      "operationIds": [
+        "op-a59356ecddac1159ddedb15a"
+      ],
+      "personDays": {
+        "maximum": 20,
+        "minimum": 12
+      }
+    },
+    {
+      "deliverables": [
+        "generating and isotype series",
+        "symmetric-function bases",
+        "cycle-index algebra and plethysm"
+      ],
+      "dependsOn": [
+        "lazy-stream-and-element-core",
+        "polynomial-and-multisort-parents",
+        "structures-and-group-actions"
+      ],
+      "id": "series-and-cycle-indices",
+      "operationIds": [
+        "op-5ff117c800c3fca2023f33d5",
+        "op-87958c52e5339b64ae39b5f1",
+        "op-9a6d5c70b6a76d6066f8956a"
+      ],
+      "personDays": {
+        "maximum": 18,
+        "minimum": 11
+      }
+    },
+    {
+      "deliverables": [
+        "composition",
+        "implicit definitions",
+        "compositional inverse with valuation/error parity"
+      ],
+      "dependsOn": [
+        "lazy-stream-and-element-core",
+        "polynomial-and-multisort-parents",
+        "series-and-cycle-indices"
+      ],
+      "id": "composition-and-reversion",
+      "operationIds": [
+        "op-a7c39950b78fe2b7aa57e664"
+      ],
+      "personDays": {
+        "maximum": 10,
+        "minimum": 6
+      }
+    },
+    {
+      "deliverables": [
+        "canonical repr and unique identity",
+        "module publication",
+        "four-platform differential, resource, and fallback receipts"
+      ],
+      "dependsOn": [
+        "lazy-stream-and-element-core",
+        "polynomial-and-multisort-parents",
+        "structures-and-group-actions",
+        "series-and-cycle-indices",
+        "composition-and-reversion"
+      ],
+      "id": "publication-representation-and-portability",
+      "operationIds": [
+        "op-037008f22a53e722fe475d13",
+        "op-265b1a1dea3fd3e056b79e9b",
+        "op-45942aaa69b3cf88cf915ea3",
+        "op-957b1cbe3c54bc0f6c95be2e",
+        "op-9ca1e7771d835d53e731811c",
+        "op-ce293a6a189247e590d1359b",
+        "op-e38c0da89a32edadf8fc862c"
+      ],
+      "personDays": {
+        "maximum": 8,
+        "minimum": 5
+      }
+    }
+  ],
+  "platformPlan": {
+    "linux-arm64": "Repeat the identical ordinary-Python corpus and deterministic envelopes; no x64-only provider or native dependency.",
+    "linux-x64": "Run CPython, dynamic Sage.js, strict source, full oracle, resource ladders, and forbidden-provider assertions.",
+    "macos-arm64": "Repeat the identical ordinary-Python corpus and deterministic envelopes; no ELF evidence claim is transferred to Mach-O.",
+    "windows-x64-native": "Run natively under Windows with pathlib-safe data access and the same ordinary-Python group-action fallback; no WSL/MSYS2/MinGW."
+  },
+  "providerConclusion": {
+    "focusedTrace": "The focused 23-case semantic oracle observed zero selected ELF calls after imports; initialization observed GAP, PARI, and Singular. This proves the bounded representatives execute without post-import crossings, not that a full port may omit group-action semantics.",
+    "historicalAndSourceClues": "The historical and source-local frames contain the same exact 39 GAP clue IDs; they are not 78 independent clues. The canonical source directly imports libgap, so GAP is a genuine upstream implementation dependency, while each clue remains static lexical evidence rather than dynamic proof for every selected operation.",
+    "initialTrace": "The broad initial workflow recorded selected-phase GAP, PARI, and Singular calls, but it also imported wide Sage infrastructure and does not isolate each selected doctest block.",
+    "runtimePolicy": "GAP, PARI, Singular, and Maxima are forbidden runtime providers for the portable implementation. GAP-dependent action, orbit, stabilizer, conjugacy, and cycle-index behavior requires an ordinary-Python fallback; Maxima is unmeasured by the ELF collector."
+  },
+  "resourcePlan": {
+    "deterministicLadders": [
+      "set-series degrees 4/8/12/16",
+      "reversion degrees 4/6/8/10",
+      "cycle structures sizes 3/4/5/6",
+      "graph isotypes sizes 2/3/4/5"
+    ],
+    "failurePolicy": "Reject unbounded enumeration requests through explicit capability/resource errors until a reviewed scalable implementation exists; never delegate to a forbidden provider.",
+    "implementationEnvelopes": {
+      "caseTimeoutSeconds": 120,
+      "maximumSeriesDegree": 16,
+      "maximumStructureSize": 6,
+      "memoryLimitMiB": 1024
+    }
+  },
+  "review": {
+    "acceptedLimitations": [],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-004988",
+    "currentDecision": "pending",
+    "disposition": "bounded-feasibility",
+    "findings": [],
+    "reviewedCommit": null,
+    "reviewedFileSha256": {},
+    "reviewer": null,
+    "schemaVersion": 1
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "assignments": 93,
+    "occurrenceCoverage": 93,
+    "occurrences": 93,
+    "operationIds": [
+      "op-037008f22a53e722fe475d13",
+      "op-12bae28206f3873acb6b40f8",
+      "op-23b75fe654099743a693e073",
+      "op-265b1a1dea3fd3e056b79e9b",
+      "op-45942aaa69b3cf88cf915ea3",
+      "op-5ff117c800c3fca2023f33d5",
+      "op-62ff964981be4e521963868c",
+      "op-6900dc78ab6775d05e10a38d",
+      "op-6debdaf6d7191f0c0a87b080",
+      "op-87958c52e5339b64ae39b5f1",
+      "op-957b1cbe3c54bc0f6c95be2e",
+      "op-9a6d5c70b6a76d6066f8956a",
+      "op-9ca1e7771d835d53e731811c",
+      "op-a59356ecddac1159ddedb15a",
+      "op-a7c39950b78fe2b7aa57e664",
+      "op-b84eeb00fd1a6ba6a116b2b8",
+      "op-c50bfcf93d33545c9d87f925",
+      "op-ce293a6a189247e590d1359b",
+      "op-d2ad6506b16c8f4ba6af6d1c",
+      "op-d640289b8d13069a4034b462",
+      "op-e38c0da89a32edadf8fc862c",
+      "op-ed4b65b33d77f51c9da3a0fe",
+      "op-edde5277732cc276d245500c"
+    ],
+    "operations": 23
+  },
+  "title": "Semirings And Generic Rings: Lazy Species"
+}
