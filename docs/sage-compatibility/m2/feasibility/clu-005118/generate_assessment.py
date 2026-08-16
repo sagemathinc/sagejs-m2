@@ -146,9 +146,9 @@ def build(root: Path) -> dict[str, Any]:
             "humanReviewExpertise": ["PQ-tree reductions", "Python identity/container semantics", "cross-platform Sage.js module loading"],
         },
         "remainingIntegrationWork": [
-            {"id": "iw-01-strict-registry", "prerequisites": [], "owner": "integration", "work": "add the fully typed module to integration-owned pyrightconfig.json and retain zero strict errors", "exit": "pnpm test:baselib:strict passes"},
-            {"id": "iw-02-platform-ci", "prerequisites": ["iw-01-strict-registry"], "owner": "integration", "work": "run focused test on native Windows x64, Linux arm64, and macOS arm64", "exit": "all platform jobs pass without compatibility layers"},
-            {"id": "iw-03-review-and-merge", "prerequisites": ["iw-01-strict-registry", "iw-02-platform-ci"], "owner": "integration", "work": "independent review of exact scope, reduction semantics, provider policy, and receipts", "exit": "review approves exact immutable tip and integration checks remain green"},
+            {"id": "iw-01-integration-registries", "prerequisites": [], "owner": "integration", "work": "add the fully typed module to integration-owned pyrightconfig.json and register the focused test in the shared Node test manifest", "exit": "pnpm test:baselib:strict and the manifest-driven focused test pass"},
+            {"id": "iw-02-platform-ci", "prerequisites": ["iw-01-integration-registries"], "owner": "integration", "work": "run focused test on native Windows x64, Linux arm64, and macOS arm64", "exit": "all platform jobs pass without compatibility layers"},
+            {"id": "iw-03-review-and-merge", "prerequisites": ["iw-01-integration-registries", "iw-02-platform-ci"], "owner": "integration", "work": "independent review of exact scope, reduction semantics, provider policy, and receipts", "exit": "review approves exact immutable tip and integration checks remain green"},
         ],
         "risks": [
             {"risk": "P/Q reduction case regression on a larger family", "mitigation": "90 upstream doctests, normalized differential cases, exhaustive bounded brute-force oracle, and retained deterministic ladder"},
