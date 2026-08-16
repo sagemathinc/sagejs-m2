@@ -9,6 +9,7 @@ import importlib.util
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
@@ -254,47 +255,61 @@ class TernaryQuadraticFeasibilityTest(unittest.TestCase):
 
         self.assertFalse(module.review_gate({"currentDecision": "pending"}))
         self.assertFalse(module.review_gate({"currentDecision": "accepted"}))
-        commit = subprocess.check_output(
-            ["git", "rev-parse", "HEAD^{commit}"],
-            cwd=REPOSITORY,
-            text=True,
-            encoding="utf-8",
-        ).strip()
-        bindings = []
-        for path in sorted(module.REQUIRED_REVIEW_BINDINGS):
-            data = module.git_file(REPOSITORY, commit, path)
-            bindings.append(
-                {
-                    "path": path,
-                    "bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest(),
-                }
-            )
-        accepted_fixture = {
-            "currentDecision": "accepted",
-            "reviewerTask": "/root/independent-reviewer",
-            "reviewerRole": "independent-non-owner",
-            "reviewedEvidenceCommit": commit,
-            "evidenceBindings": bindings,
-            "reviewRounds": [
-                {
-                    "decision": "changes-requested",
-                    "reviewedTip": "0" * 40,
-                    "findings": [{"status": "resolved-in-next-evidence-commit"}],
-                    "validation": [],
-                },
-                {
-                    "decision": "accepted",
-                    "reviewedTip": commit,
-                    "findings": [],
-                    "validation": ["scope", "assessment", "tests"],
-                },
-            ],
-        }
-        self.assertTrue(module.review_gate(accepted_fixture, REPOSITORY))
-        stale_fixture = copy.deepcopy(accepted_fixture)
-        stale_fixture["evidenceBindings"][0]["sha256"] = "0" * 64
-        self.assertFalse(module.review_gate(stale_fixture, REPOSITORY))
+        with tempfile.TemporaryDirectory(prefix="clu-003679-review-gate-") as name:
+            repository = Path(name)
+            subprocess.run(["git", "init", "-q"], cwd=repository, check=True)
+            subprocess.run(["git", "config", "user.name", "Review Fixture"], cwd=repository, check=True)
+            subprocess.run(["git", "config", "user.email", "review@example.invalid"], cwd=repository, check=True)
+            for index, path in enumerate(sorted(module.REQUIRED_REVIEW_BINDINGS)):
+                target = repository / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(f"reviewed artifact {index}\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=repository, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", "reviewed evidence"], cwd=repository, check=True)
+            commit = subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{commit}"],
+                cwd=repository,
+                text=True,
+                encoding="utf-8",
+            ).strip()
+            bindings = []
+            for path in sorted(module.REQUIRED_REVIEW_BINDINGS):
+                data = module.git_file(repository, commit, path)
+                bindings.append(
+                    {
+                        "path": path,
+                        "bytes": len(data),
+                        "sha256": hashlib.sha256(data).hexdigest(),
+                    }
+                )
+            accepted_fixture = {
+                "currentDecision": "accepted",
+                "reviewerTask": "/root/independent-reviewer",
+                "reviewerRole": "independent-non-owner",
+                "reviewedEvidenceCommit": commit,
+                "evidenceBindings": bindings,
+                "reviewRounds": [
+                    {
+                        "decision": "changes-requested",
+                        "reviewedTip": "0" * 40,
+                        "findings": [{"status": "resolved-in-next-evidence-commit"}],
+                        "validation": [],
+                    },
+                    {
+                        "decision": "accepted",
+                        "reviewedTip": commit,
+                        "findings": [],
+                        "validation": ["scope", "assessment", "tests"],
+                    },
+                ],
+            }
+            self.assertTrue(module.review_gate(accepted_fixture, repository))
+            stale_fixture = copy.deepcopy(accepted_fixture)
+            stale_fixture["evidenceBindings"][0]["sha256"] = "0" * 64
+            self.assertFalse(module.review_gate(stale_fixture, repository))
+            stable_path = repository / sorted(module.REQUIRED_REVIEW_BINDINGS)[0]
+            stable_path.write_text("changed after review\n", encoding="utf-8")
+            self.assertFalse(module.review_gate(accepted_fixture, repository))
         self.assertEqual(
             self.assessment["gates"]["reviewedDispositionCandidate"],
             self.review["currentDecision"] == "accepted",
