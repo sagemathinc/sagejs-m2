@@ -1,0 +1,428 @@
+{
+  "abstractClasses": {
+    "DiscreteDistribution": {
+      "prob": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "sample": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "typeModule": "sage.stats.hmm.distributions"
+    },
+    "Distribution": {
+      "prob": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "sample": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "typeModule": "sage.stats.hmm.distributions"
+    },
+    "GaussianDistribution": {
+      "prob": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "sample": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "typeModule": "sage.stats.hmm.distributions"
+    }
+  },
+  "constructorCases": {
+    "allZeroNormalized": [
+      [
+        0.5,
+        0.0,
+        0.25
+      ],
+      [
+        0.5,
+        1.0,
+        0.25
+      ]
+    ],
+    "empty": {
+      "message": "must specify at least one component of the mixture model",
+      "type": "ValueError"
+    },
+    "weightsNormalized": [
+      [
+        0.4,
+        1.0,
+        2.0
+      ],
+      [
+        0.6,
+        -1.0,
+        1.0
+      ]
+    ],
+    "weightsNotNormalized": [
+      [
+        2.0,
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        -1.0,
+        1.0
+      ]
+    ]
+  },
+  "mixture": {
+    "componentProbability": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        7.034998170380417e-72,
+        0.032394579907912835,
+        0.0
+      ],
+      [
+        2.760811768050889e-97,
+        0.21123919605857971,
+        0.0
+      ],
+      [
+        0.0,
+        9.747816220641648e-80,
+        0.1595769121605731
+      ]
+    ],
+    "componentSumMaximumError": 0.0,
+    "invalidComponentNoexceptBehavior": [
+      {
+        "component": -1,
+        "return": 0.0,
+        "stderrContains": "IndexError: index out of range"
+      },
+      {
+        "component": 3,
+        "return": 0.0,
+        "stderrContains": "IndexError: index out of range"
+      }
+    ],
+    "itemErrors": [
+      {
+        "message": "index out of range",
+        "type": "IndexError"
+      },
+      {
+        "message": "index out of range",
+        "type": "IndexError"
+      }
+    ],
+    "items": [
+      [
+        0.2,
+        -10.0,
+        0.5
+      ],
+      [
+        0.6,
+        1.0,
+        1.0
+      ],
+      [
+        0.2,
+        20.0,
+        0.5
+      ]
+    ],
+    "length": 3,
+    "negativeItem": [
+      0.2,
+      20.0,
+      0.5
+    ],
+    "probability": [
+      0.0,
+      0.032394579907912835,
+      0.21123919605857971,
+      0.1595769121605731
+    ],
+    "probabilityPoints": [
+      -100.0,
+      -1.0,
+      0.5,
+      20.0
+    ],
+    "repr": "0.2*N(-10.0,0.5) + 0.6*N(1.0,1.0) + 0.2*N(20.0,0.5)",
+    "stateTransitions": [
+      {
+        "all": false,
+        "items": [
+          false,
+          false,
+          false
+        ],
+        "label": "initial"
+      },
+      {
+        "all": false,
+        "items": [
+          false,
+          true,
+          false
+        ],
+        "label": "fix-1"
+      },
+      {
+        "all": true,
+        "items": [
+          true,
+          true,
+          true
+        ],
+        "label": "fix-all"
+      },
+      {
+        "all": false,
+        "items": [
+          true,
+          true,
+          false
+        ],
+        "label": "unfix-minus-1"
+      },
+      {
+        "all": false,
+        "items": [
+          false,
+          false,
+          false
+        ],
+        "label": "unfix-all"
+      }
+    ],
+    "unpickleEqual": true,
+    "unpickleRepr": "0.2*N(-10.0,0.5) + 0.6*N(1.0,1.0) + 0.2*N(20.0,0.5)"
+  },
+  "normalization": {
+    "cases": [
+      {
+        "input": [
+          0.1,
+          -0.3,
+          0.7,
+          0.5
+        ],
+        "return": null,
+        "start": 0,
+        "stop": 3,
+        "values": [
+          0.12500000000000003,
+          0.0,
+          0.875,
+          0.5
+        ]
+      },
+      {
+        "input": [
+          -1,
+          -2,
+          4
+        ],
+        "return": null,
+        "start": 0,
+        "stop": 2,
+        "values": [
+          0.5,
+          0.5,
+          4.0
+        ]
+      },
+      {
+        "input": [
+          0.1,
+          -0.3,
+          0.7,
+          0.5
+        ],
+        "return": null,
+        "start": 2,
+        "stop": 2,
+        "values": [
+          0.1,
+          -0.3,
+          0.7,
+          0.5
+        ]
+      },
+      {
+        "input": [
+          0.1,
+          -0.3,
+          0.7,
+          0.5
+        ],
+        "return": null,
+        "start": 3,
+        "stop": 1,
+        "values": [
+          0.1,
+          -0.3,
+          0.7,
+          0.5
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "message": "",
+        "type": "IndexError"
+      },
+      {
+        "message": "",
+        "type": "IndexError"
+      }
+    ]
+  },
+  "numpyVersion": "2.5.2",
+  "plot": {
+    "minmax": {
+      "xmax": 30.0,
+      "xmin": -10.0,
+      "ymax": 0.23889940998309872,
+      "ymin": 2.2083793448639058e-88
+    },
+    "pointCount": 15,
+    "primitiveCount": 1,
+    "primitiveType": "Line",
+    "typeModule": "sage.plot.graphics",
+    "typeName": "Graphics",
+    "xFloatBytesSha256": "dacade94fd0be1c84a4058077a52e67901e7e0ca15b26ca30da5a8a6b3b257a2",
+    "yFloatBytesSha256": "8ebe653720c70d4c17f5c078a914b28a281def5da13c7a60027ea3a8e995b333"
+  },
+  "providerAuthority": {
+    "distribution": "Sage Cython source in distributions.pyx",
+    "externalRuntime": "GMP 6.3.0 as reported by pkg-config on the capture host",
+    "normalization": "Sage Cython source in util.pyx over mutable TimeSeries storage",
+    "plot": "sage.plot.plot.plot adaptive function graph",
+    "sampling": "Box-Muller over sage.misc.randstate GMP gmp_randstate_t draws"
+  },
+  "providers": [
+    {
+      "bytes": 15780,
+      "path": "src/sage/stats/hmm/distributions.pyx",
+      "sha256": "c48f2cca7137681a9f7521f94ad7c8db308ae2f225b0b5d7aba514827d9aa286"
+    },
+    {
+      "bytes": 971,
+      "path": "src/sage/stats/hmm/distributions.pxd",
+      "sha256": "fa61d7c3c29b1ed45616270f32f3b497c09101ba398c9089e56a56c3b940777d"
+    },
+    {
+      "bytes": 5594,
+      "path": "src/sage/stats/hmm/util.pyx",
+      "sha256": "af2f7f89b2544c1c30e7ab731bd745c031da41ace5a84ed993a377e2e1b50901"
+    },
+    {
+      "bytes": 315,
+      "path": "src/sage/stats/hmm/util.pxd",
+      "sha256": "ca176b72ebcf3ab97ead2a602b1c4fbfe76ed1922571eb03b9ac309d386fd025"
+    },
+    {
+      "bytes": 81630,
+      "path": "src/sage/stats/time_series.pyx",
+      "sha256": "210676e0eccb14cc4c6fd0a11b48b3b178b37b0acb9ea7c11075ddce5c3acdb2"
+    },
+    {
+      "bytes": 146,
+      "path": "src/sage/stats/time_series.pxd",
+      "sha256": "ecdfd9b4ba9a154bdc69c203ac7a29b490a9abe3b19be3612104532bac7164d5"
+    },
+    {
+      "bytes": 17676,
+      "path": "src/sage/stats/intlist.pyx",
+      "sha256": "544b40364267cbea337bf2babd69b624357e411cf98936722ffb1384695d1b7f"
+    },
+    {
+      "bytes": 523,
+      "path": "src/sage/stats/intlist.pxd",
+      "sha256": "d028db912836e6d62cf7a90e48ea351108e28a5be17d9b66c7003e6b1ef4a1c3"
+    },
+    {
+      "bytes": 39542,
+      "path": "src/sage/misc/randstate.pyx",
+      "sha256": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+    },
+    {
+      "bytes": 735,
+      "path": "src/sage/misc/randstate.pxd",
+      "sha256": "99b2cf26b22f82cb2e48aef05e1bc4ca81d2d5a26e1b5c5c9aac257728da7b2c"
+    },
+    {
+      "bytes": 145708,
+      "path": "src/sage/plot/plot.py",
+      "sha256": "ead269ff1f12f8dfba172c85ea1504f427324f1d53edf0dae466c0ce5777140f"
+    }
+  ],
+  "pythonVersion": "3.12.13",
+  "sageVersion": "10.9",
+  "schemaVersion": 1,
+  "seededSamples": [
+    {
+      "floatBytesSha256": "e52f75fc2dd3cbb52e906b5648c34dba928fa110e5a6a3b7242c12bb5aa234cb",
+      "seed": 0,
+      "values": [
+        19.65824361087513,
+        -10.468267096483483,
+        -0.16882203237936277,
+        -10.347869792753453,
+        1.681168381783955,
+        20.108269066057193
+      ]
+    },
+    {
+      "floatBytesSha256": "002051871ea09dad91102e73afe1f82e2ee40344682bc80dac40899b76f3511b",
+      "seed": 1,
+      "values": [
+        1.6084734549524007,
+        20.08900968215063,
+        -1.2754779997559917,
+        1.9348635424993126,
+        0.7717472726121613,
+        -10.41145230534547
+      ]
+    },
+    {
+      "floatBytesSha256": "17335963243422838046c73868d300bfc4d5b218656116b903ff4dfeda712d78",
+      "seed": 20260816,
+      "values": [
+        -10.562039839642182,
+        21.039989962561375,
+        -0.3085414945196008,
+        -10.712939512476533,
+        -0.18669806731138383,
+        19.75272762443223
+      ]
+    }
+  ],
+  "sourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+  "statisticalCertificate": {
+    "analyticFourthCentralMoment": 23527.150199999996,
+    "analyticMean": 2.6,
+    "analyticVariance": 94.53999999999999,
+    "chebyshevMeanFailureBound": 0.007563199999999999,
+    "chebyshevSecondMomentFailureBound": 0.011671470879999998,
+    "empiricalMean": 2.5845984083692297,
+    "empiricalSecondCentralMoment": 94.02025585943325,
+    "floatBytesSha256": "29b52869cd57fb6caf5991779a4298d629329674f9e0e76a6638e463275aa997",
+    "meanTolerance": 0.5,
+    "sampleCount": 50000,
+    "secondCentralMomentTolerance": 5.0,
+    "seed": 20260816,
+    "unionFailureBound": 0.01923467088
+  }
+}
