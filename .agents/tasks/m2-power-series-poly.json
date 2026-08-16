@@ -4,7 +4,7 @@
   "id": "m2-power-series-poly",
   "title": "M2 power series polynomial cluster",
   "lane": "arithmetic-algebra",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Implement and validate Sage-compatible behavior for all 15 operations in M2 cluster clu-000734 (Power Series Poly), with exact Sage 10.9 oracle evidence and an honest cluster receipt",
   "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
@@ -15,6 +15,7 @@
     "docs/sage-compatibility/m2/implementations/clu-000734/capture-sage-10.9.py",
     "docs/sage-compatibility/m2/implementations/clu-000734/capture-pade-cube-sage-10.9.py",
     "docs/sage-compatibility/m2/implementations/clu-000734/benchmark-reverse.cjs",
+    "docs/sage-compatibility/m2/implementations/clu-000734/measure-bounds.cjs",
     "docs/sage-compatibility/m2/implementations/clu-000734/generate-scope.py",
     "docs/sage-compatibility/m2/implementations/clu-000734/receipt.json",
     "docs/sage-compatibility/m2/implementations/clu-000734/pade-cube-sage-10.9.json",
@@ -44,6 +45,7 @@
   "validation": [
     "node --test test/series.cjs",
     "node docs/sage-compatibility/m2/implementations/clu-000734/benchmark-reverse.cjs",
+    "node docs/sage-compatibility/m2/implementations/clu-000734/measure-bounds.cjs",
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
@@ -97,11 +99,59 @@
       "commit": "ead4aa10822586c69e26e70ba58e52f8b2c35980",
       "workspace_fingerprint": "ac7afeabc81d2e6f70b2d6d915446238333ec484fa5a33da1f1de288735ff561",
       "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/series.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.092,
+      "started_at": "2026-08-16T12:58:13.825Z",
+      "commit": "31b1cd9961ca776e5ee3a46cfb11def2367fac20",
+      "workspace_fingerprint": "16ce5c3ca5ebf695321546e323083315d0787c060de4f393b220791c1a3433f7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/m2/implementations/clu-000734/benchmark-reverse.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.554,
+      "started_at": "2026-08-16T12:58:23.965Z",
+      "commit": "31b1cd9961ca776e5ee3a46cfb11def2367fac20",
+      "workspace_fingerprint": "16ce5c3ca5ebf695321546e323083315d0787c060de4f393b220791c1a3433f7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 26.347,
+      "started_at": "2026-08-16T12:58:26.474Z",
+      "commit": "31b1cd9961ca776e5ee3a46cfb11def2367fac20",
+      "workspace_fingerprint": "16ce5c3ca5ebf695321546e323083315d0787c060de4f393b220791c1a3433f7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 880.581,
+      "started_at": "2026-08-16T12:58:59.844Z",
+      "commit": "31b1cd9961ca776e5ee3a46cfb11def2367fac20",
+      "workspace_fingerprint": "16ce5c3ca5ebf695321546e323083315d0787c060de4f393b220791c1a3433f7",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Pilot-valid bounded-feasibility result for all 15 operations and 136 occurrences in clu-000734. Structural operations, arithmetic, strict ZZ integration, canonical Infinity valuation, Newton reversion, and nonsingular Padé over ZZ/QQ/GF(p) are implemented in ordinary Python. Exact Sage 10.9 fixtures, an authoritative 15/136 scope join, a 243-case Padé cube, and a warm benchmark ladder are checked in. Linux x64 focused, benchmark, strict, legacy-series, native, Sage recapture, and scope checks pass on the exact implementation tip; compute-vm independently repeated the focused evidence.",
+    "risks": [
+      "The arithmetic bootstrap package measures 630494 bytes against a 621000-byte budget; integration must raise the shared budget by at least 9494 bytes before architecture:check can pass.",
+      "Symbolic finite-precision Order terms, _unsafe_mutate, nested coefficient rings, and 60 singular Padé cube cases remain intentionally bounded and are enumerated as finite receipt work packages.",
+      "Linux arm64, Windows x64, and macOS arm64 receipts remain a finite CI follow-up; the implementation adds no platform-specific code or dependency."
+    ],
+    "next_steps": [
+      "Integration lane: apply the justified arithmetic package budget adjustment and rerun architecture:check plus test:changed.",
+      "Run the five declared validation commands on the remaining required platforms and attach fresh receipts.",
+      "Schedule the five finite follow-up packages in receipt.json if full cluster acceptance is pursued beyond this bounded-feasibility disposition."
+    ]
   }
 }

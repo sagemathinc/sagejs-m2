@@ -162,6 +162,14 @@ test("clu-000734 exhaustively matches nonsingular Padé degree-(2,2) cases", () 
   assert.equal(padeCube.nonsingularCount, 162);
   const source = [
     'R = PowerSeriesRing(QQ, "t", default_prec=5)',
+    "def verify_pade(series, value):",
+    "    if hasattr(value, 'numerator'):",
+    "        numerator = value.numerator()",
+    "        denominator = value.denominator()",
+    "    else:",
+    "        numerator = value",
+    "        denominator = series.polynomial().parent()(1)",
+    "    assert (denominator*series.polynomial() - numerator).truncate(5) == 0",
     "exact_count = 0",
     "bounded_count = 0",
   ];
@@ -169,7 +177,9 @@ test("clu-000734 exhaustively matches nonsingular Padé degree-(2,2) cases", () 
     source.push(`series_${index} = R(${JSON.stringify(testCase.coefficients)}).add_bigoh(5)`);
     if (testCase.nonsingular) {
       source.push(
-        `assert str(series_${index}.pade(2, 2)) == ${pythonString(testCase.result)}`,
+        `result_${index} = series_${index}.pade(2, 2)`,
+        `assert str(result_${index}) == ${pythonString(testCase.result)}`,
+        `verify_pade(series_${index}, result_${index})`,
         "exact_count += 1",
       );
     } else {
@@ -180,6 +190,7 @@ test("clu-000734 exhaustively matches nonsingular Padé degree-(2,2) cases", () 
         "    bounded_count += 1",
         "else:",
         `    assert str(result_${index}) == ${pythonString(testCase.result)}`,
+        `    verify_pade(series_${index}, result_${index})`,
         "    exact_count += 1",
       );
     }

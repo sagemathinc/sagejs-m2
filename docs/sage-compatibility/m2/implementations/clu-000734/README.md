@@ -45,6 +45,16 @@ platform matrix. The focused tests bind implemented behavior to Sage 10.9,
 including an exhaustive 243-case Padé fixture, and assert deliberate bounds
 rather than silently dropping information.
 
+`receipt.json` binds every follow-up package to the canonical occurrence map
+in `scope.json` by operation ID, count, and a deterministic selection hash.
+The four feature packages form independent DAG roots; the remaining-platform
+package depends on all four, so the bounded work has a closed finite plan. Each
+package records its oracle, benchmark policy, Windows fallback, resource
+envelope, effort envelope, and exit criterion. The local bounded-surface
+measurement repeats mutation rejection, finite symbolic rejection, and exact
+symbolic conversion 100 times rather than treating either unsupported path as
+an unmeasured assertion.
+
 ## Reproduction
 
 ```sh
@@ -56,6 +66,7 @@ python generate-scope.py --check scope.json
 pnpm build
 node --test test/series.cjs
 node benchmark-reverse.cjs
+node measure-bounds.cjs
 pnpm test:baselib:strict
 pnpm test:native
 ```
