@@ -1,0 +1,360 @@
+{
+  "$id": "https://sagejs.org/schemas/m2-cremona-data-source-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "type": "string"
+    },
+    "clusterId": {
+      "type": "string"
+    },
+    "licenseDisposition": {
+      "additionalProperties": false,
+      "properties": {
+        "conservativePolicy": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "conservativePolicy",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "optionalFullData": {
+      "additionalProperties": false,
+      "properties": {
+        "classRows": {
+          "type": "integer"
+        },
+        "conductorBounds": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "curveRows": {
+          "type": "integer"
+        },
+        "databaseBytes": {
+          "type": "integer"
+        },
+        "databaseSha256": {
+          "type": "string"
+        },
+        "downloadUrl": {
+          "type": "string"
+        },
+        "licenseEvidence": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "authority": {
+                  "type": "string"
+                },
+                "finding": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "authority",
+                "finding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "authority": {
+                  "type": "string"
+                },
+                "finding": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "authority",
+                "finding"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "package": {
+          "type": "string"
+        },
+        "packageTarballBytes": {
+          "type": "integer"
+        },
+        "packageTarballSha256": {
+          "type": "string"
+        },
+        "packagingDecision": {
+          "type": "string"
+        },
+        "selectedOptionalRecord": {
+          "additionalProperties": false,
+          "properties": {
+            "ainvs": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "containsGenerators": {
+              "type": "boolean"
+            },
+            "curve": {
+              "type": "string"
+            },
+            "rank": {
+              "type": "integer"
+            },
+            "torsionOrder": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "curve",
+            "ainvs",
+            "rank",
+            "torsionOrder",
+            "containsGenerators"
+          ],
+          "type": "object"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "package",
+        "version",
+        "downloadUrl",
+        "packageTarballBytes",
+        "packageTarballSha256",
+        "databaseBytes",
+        "databaseSha256",
+        "curveRows",
+        "classRows",
+        "conductorBounds",
+        "selectedOptionalRecord",
+        "licenseEvidence",
+        "packagingDecision"
+      ],
+      "type": "object"
+    },
+    "sageSource": {
+      "additionalProperties": false,
+      "properties": {
+        "cremonaModuleSha256": {
+          "type": "string"
+        },
+        "gitCommit": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "gitCommit",
+        "cremonaModuleSha256"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "standardMiniData": {
+      "additionalProperties": false,
+      "properties": {
+        "classRows": {
+          "type": "integer"
+        },
+        "conductorBounds": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "curveRows": {
+          "type": "integer"
+        },
+        "databaseBytes": {
+          "type": "integer"
+        },
+        "databaseSha256": {
+          "type": "string"
+        },
+        "licenseEvidence": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "authority": {
+                  "type": "string"
+                },
+                "finding": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "authority",
+                "finding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "authority": {
+                  "type": "string"
+                },
+                "finding": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "authority",
+                "finding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "authority": {
+                  "type": "string"
+                },
+                "finding": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "authority",
+                "finding"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "package": {
+          "type": "string"
+        },
+        "packageTarballSha256": {
+          "type": "string"
+        },
+        "portableProjectionMeasurement": {
+          "additionalProperties": false,
+          "properties": {
+            "bzip2Bytes": {
+              "type": "integer"
+            },
+            "format": {
+              "type": "string"
+            },
+            "gzip9Bytes": {
+              "type": "integer"
+            },
+            "interpretation": {
+              "type": "string"
+            },
+            "uncompressedBytes": {
+              "type": "integer"
+            },
+            "xz9Bytes": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "format",
+            "uncompressedBytes",
+            "gzip9Bytes",
+            "bzip2Bytes",
+            "xz9Bytes",
+            "interpretation"
+          ],
+          "type": "object"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "package",
+        "version",
+        "packageTarballSha256",
+        "databaseBytes",
+        "databaseSha256",
+        "curveRows",
+        "classRows",
+        "conductorBounds",
+        "licenseEvidence",
+        "portableProjectionMeasurement"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "artifactKind",
+    "schemaVersion",
+    "clusterId",
+    "sageSource",
+    "standardMiniData",
+    "optionalFullData",
+    "licenseDisposition"
+  ],
+  "type": "object"
+}

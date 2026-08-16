@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-cremona-database-000577",
+  "title": "M2 Cremona database cluster",
+  "lane": "elliptic-curves",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-000577, implementing the full selected contract only if pinned licensable data and portable semantics are feasible, otherwise closing a deterministic bounded-feasibility plan.",
+  "base_commit": "7d1e7c7348c0697e290e2c4692bdc3421b7982a7",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000577/"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 sage.databases.cremona"
+  ],
+  "architecture": {
+    "strategy": "external-library",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned Sage 10.9 differential oracle for every selected operation and occurrence"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native",
+    "pnpm bench:elliptic-curves"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

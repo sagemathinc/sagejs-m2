@@ -1,0 +1,965 @@
+{
+  "$id": "https://sagejs.org/schemas/m2-cremona-assessment-source-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "architecture": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "type": "string"
+        },
+        "forbidden": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "nativeCode": {
+          "type": "string"
+        },
+        "optionalData": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "standardData": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "classification",
+        "standardData",
+        "optionalData",
+        "runtime",
+        "nativeCode",
+        "forbidden"
+      ],
+      "type": "object"
+    },
+    "artifactKind": {
+      "type": "string"
+    },
+    "benchmarkPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance": {
+          "type": "string"
+        },
+        "metrics": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "modes": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "repetitions": {
+          "type": "integer"
+        },
+        "warmups": {
+          "type": "integer"
+        },
+        "workloads": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "queries": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "queries"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "queries": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "queries"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "queries": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "queries"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "queries": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "queries"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "workloads",
+        "modes",
+        "repetitions",
+        "warmups",
+        "metrics",
+        "acceptance"
+      ],
+      "type": "object"
+    },
+    "candidateDisposition": {
+      "type": "string"
+    },
+    "clusterId": {
+      "type": "string"
+    },
+    "implementationDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "estimatedCriticalPathPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "type": "integer"
+            },
+            "low": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "estimatedTotalPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "type": "integer"
+            },
+            "low": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "implementedInThisLane": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "implementedInThisLane",
+        "reason",
+        "estimatedTotalPersonDays",
+        "estimatedCriticalPathPersonDays"
+      ],
+      "type": "object"
+    },
+    "platformPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "browser": {
+          "type": "string"
+        },
+        "dynamicFallback": {
+          "type": "string"
+        },
+        "linuxArm64": {
+          "type": "string"
+        },
+        "linuxX64": {
+          "type": "string"
+        },
+        "macosArm64": {
+          "type": "string"
+        },
+        "windowsX64Native": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "linuxX64",
+        "linuxArm64",
+        "macosArm64",
+        "windowsX64Native",
+        "dynamicFallback",
+        "browser"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverable": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "estimatePersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "type": "integer"
+                },
+                "low": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "type": "integer"
+                },
+                "peakRamMiB": {
+                  "type": "integer"
+                },
+                "persistentCoreMiB": {
+                  "type": "integer"
+                },
+                "scratchDiskMiB": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cpuCores",
+                "peakRamMiB",
+                "scratchDiskMiB",
+                "persistentCoreMiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "operationIds",
+            "occurrenceIds",
+            "deliverable",
+            "exitCriteria",
+            "estimatePersonDays",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverable": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatePersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "type": "integer"
+                },
+                "low": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "type": "integer"
+                },
+                "peakRamMiB": {
+                  "type": "integer"
+                },
+                "persistentCoreMiB": {
+                  "type": "integer"
+                },
+                "scratchDiskMiB": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cpuCores",
+                "peakRamMiB",
+                "scratchDiskMiB",
+                "persistentCoreMiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "operationIds",
+            "occurrenceIds",
+            "deliverable",
+            "exitCriteria",
+            "estimatePersonDays",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverable": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatePersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "type": "integer"
+                },
+                "low": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "type": "integer"
+                },
+                "peakRamMiB": {
+                  "type": "integer"
+                },
+                "persistentCoreMiB": {
+                  "type": "integer"
+                },
+                "scratchDiskMiB": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cpuCores",
+                "peakRamMiB",
+                "scratchDiskMiB",
+                "persistentCoreMiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "operationIds",
+            "occurrenceIds",
+            "deliverable",
+            "exitCriteria",
+            "estimatePersonDays",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverable": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatePersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "type": "integer"
+                },
+                "low": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "type": "integer"
+                },
+                "peakRamMiB": {
+                  "type": "integer"
+                },
+                "persistentCoreMiB": {
+                  "type": "integer"
+                },
+                "scratchDiskMiB": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cpuCores",
+                "peakRamMiB",
+                "scratchDiskMiB",
+                "persistentCoreMiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "operationIds",
+            "occurrenceIds",
+            "deliverable",
+            "exitCriteria",
+            "estimatePersonDays",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverable": {
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatePersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "type": "integer"
+                },
+                "low": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "type": "integer"
+                },
+                "peakRamMiB": {
+                  "type": "integer"
+                },
+                "persistentCoreMiB": {
+                  "type": "integer"
+                },
+                "scratchDiskMiB": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cpuCores",
+                "peakRamMiB",
+                "scratchDiskMiB",
+                "persistentCoreMiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "operationIds",
+            "occurrenceIds",
+            "deliverable",
+            "exitCriteria",
+            "estimatePersonDays",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "artifactKind",
+    "schemaVersion",
+    "clusterId",
+    "candidateDisposition",
+    "implementationDecision",
+    "architecture",
+    "workPackages",
+    "benchmarkPlan",
+    "platformPlan"
+  ],
+  "type": "object"
+}
