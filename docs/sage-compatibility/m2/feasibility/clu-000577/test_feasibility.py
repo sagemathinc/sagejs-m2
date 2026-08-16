@@ -229,6 +229,14 @@ class CremonaFeasibilityTests(unittest.TestCase):
         for run in self.oracle["runs"]:
             self.assertEqual(run["database"]["sha256"], expected_hashes[run["mode"]])
 
+    def test_oracle_binds_current_probe_bytes(self) -> None:
+        probe = (HERE / "probe_case.py").read_bytes()
+        self.assertEqual(self.oracle["probe"]["path"], "probe_case.py")
+        self.assertEqual(self.oracle["probe"]["bytes"], len(probe))
+        self.assertEqual(
+            self.oracle["probe"]["sha256"], hashlib.sha256(probe).hexdigest()
+        )
+
     def test_work_packages_are_finite_bounded_and_acyclic(self) -> None:
         packages = self.assessment["workPackages"]
         ids = {package["id"] for package in packages}
