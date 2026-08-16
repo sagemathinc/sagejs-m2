@@ -1,0 +1,47 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-pq-platform-ci-005118",
+  "title": "M2 PQ-tree four-platform CI receipt",
+  "lane": "compiler-runtime",
+  "status": "active",
+  "owner": "user",
+  "objective": "Bind successful GitHub Actions run 31964566198 and its four required platform jobs, required steps, exact tested source blobs, reviewed semantic ancestry, adversarial mutation rejection, and independent acceptance review in a fail-closed PQ-tree receipt.",
+  "base_commit": "5bd8d8f0dc55c592f2aae29ab8599c8a9ddea825",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005118/platform-ci.json",
+    "docs/sage-compatibility/m2/feasibility/clu-005118/platform-ci.schema.json",
+    "docs/sage-compatibility/m2/feasibility/clu-005118/check_platform_ci.py",
+    "docs/sage-compatibility/m2/feasibility/clu-005118/test_platform_ci.py",
+    "docs/sage-compatibility/m2/feasibility/clu-005118/acceptance-review.json",
+    "docs/sage-compatibility/m2/feasibility/clu-005118/acceptance-review.schema.json"
+  ],
+  "dependencies": [],
+  "references": [],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "GitHub Actions REST metadata for successful run 31964566198",
+      "Git object database at run head 4185547191f93270dce5af552f113efd4ec91826"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-pq-tree-platform-ci-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "provider", "repository", "workflowPath", "run", "semanticReview", "integration", "jobs", "requiredSteps", "testedFileReceipts"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-pq-tree-platform-ci-receipt"},
+    "clusterId": {"const": "clu-005118"},
+    "provider": {"const": "github-actions"},
+    "repository": {"const": "sagemathinc/sagejs"},
+    "workflowPath": {"const": ".github/workflows/m2-pq-trees.yml"},
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "event", "headBranch", "headSha", "name", "status", "conclusion", "url", "createdAt", "startedAt", "updatedAt"],
+      "properties": {
+        "id": {"const": 31964566198},
+        "number": {"const": 1},
+        "event": {"const": "push"},
+        "headBranch": {"const": "agent/sage-compatibility-m2-pilot"},
+        "headSha": {"const": "4185547191f93270dce5af552f113efd4ec91826"},
+        "name": {"const": "M2 PQ-tree platform validation"},
+        "status": {"const": "completed"},
+        "conclusion": {"const": "success"},
+        "url": {"const": "https://github.com/sagemathinc/sagejs/actions/runs/31964566198"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "semanticReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer", "decision", "reviewedTip", "verdict"],
+      "properties": {
+        "reviewer": {"const": "/root/review_pq_trees"},
+        "decision": {"const": "APPROVE"},
+        "reviewedTip": {"const": "e27454db246e6222f628f7afba3f4a782aff0936"},
+        "verdict": {"const": "PQ-tree exact-tip independent review: APPROVE e27454db246e6222f628f7afba3f4a782aff0936 as an implementation candidate for integration (not yet final accepted M2 because native Windows x64/Linux arm64/macOS arm64 CI and integration registry/manifest work remain, exactly as receipt states)."}
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["integratedSemanticCommit", "integratedEvidenceCommit", "integrationBaseCommit"],
+      "properties": {
+        "integratedSemanticCommit": {"const": "2b871e12b286c48f8ebbfe76d6702df6bc483e59"},
+        "integratedEvidenceCommit": {"const": "e76de15a1ad59a4ecd6fb844839c565d954840b4"},
+        "integrationBaseCommit": {"const": "5bd8d8f0dc55c592f2aae29ab8599c8a9ddea825"}
+      }
+    },
+    "jobs": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/job"}},
+    "requiredSteps": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/step"}},
+    "testedFileReceipts": {"type": "array", "minItems": 14, "maxItems": 14, "items": {"$ref": "#/$defs/file"}}
+  },
+  "$defs": {
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "runnerLabel", "labels", "id", "name", "status", "conclusion", "url", "startedAt", "completedAt", "requiredSteps"],
+      "properties": {
+        "platform": {"enum": ["linux-x64", "linux-arm64", "windows-x64-native", "macos-arm64"]},
+        "runnerLabel": {"enum": ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-14"]},
+        "labels": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"enum": ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-14"]}},
+        "id": {"enum": [95207626354, 95207626364, 95207626413, 95207626436]},
+        "name": {"type": "string", "minLength": 1},
+        "status": {"const": "completed"},
+        "conclusion": {"const": "success"},
+        "url": {"type": "string", "pattern": "^https://github\\.com/sagemathinc/sagejs/actions/runs/31964566198/job/[0-9]+$"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "completedAt": {"type": "string", "format": "date-time"},
+        "requiredSteps": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/jobStep"}}
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name"],
+      "properties": {"number": {"enum": [8, 9, 10, 11, 12]}, "name": {"type": "string", "minLength": 1}}
+    },
+    "jobStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name", "status", "conclusion", "startedAt", "completedAt"],
+      "properties": {
+        "number": {"enum": [8, 9, 10, 11, 12]},
+        "name": {"type": "string", "minLength": 1},
+        "status": {"const": "completed"},
+        "conclusion": {"const": "success"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "completedAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gitBlob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  }
+}
