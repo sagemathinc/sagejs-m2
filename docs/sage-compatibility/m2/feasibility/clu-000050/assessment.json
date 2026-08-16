@@ -1,0 +1,267 @@
+{
+  "acceptedLimitations": [
+    "maxima-unmeasured",
+    "focused-provider-representatives-not-exhaustive",
+    "implementation-platform-receipts-pending"
+  ],
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-000050",
+  "decisionReason": "The complete 15-operation cuspidal-subgroup surface is not a leaf port. Sage.js already provides congruence subgroups, modular cusps, modular symbols, boundary/cuspidal/new/decomposition operations, and exact matrix HNF/SNF/kernel/row-space machinery. Eight higher-level prerequisite families remain absent: modular abelian-variety parents, free-module/lattice parent protocols, finite subgroup protocols, abelian-variety homology, quotient maps, the selected cuspidal subgroup algorithms, rational torsion integration, and canonical publication. Partial implementation would still invent incompatible lattice-parent, subgroup identity, coercion, caching, or representation semantics.",
+  "disposition": "bounded-feasibility",
+  "estimate": {
+    "criticalPathPersonDays": {
+      "maximum": 61,
+      "minimum": 36
+    },
+    "totalPersonDays": {
+      "maximum": 66,
+      "minimum": 39
+    }
+  },
+  "evidence": {
+    "benchmark-sage-10.9.json": {
+      "sha256": "181f6ec6822e6c8d7c79dc971ff70507951127585d818225a33f45dcc5ccb526"
+    },
+    "prerequisite-audit.json": {
+      "sha256": "aefa0f6a684cd0d8a6ee40d475e55c9cd4ffea14d9ce046a0c430c917616c92f"
+    },
+    "provider-measurement.json": {
+      "sha256": "a0adc2eb40450610249ffbc6d93f6f7894675adb9ffd7831c56426bc0be8753f"
+    },
+    "sage-10.9-oracle.json": {
+      "sha256": "6b97b40dc3f57486b7342f6c483ebaa92db4730ece087d905e602839fd46e3ea"
+    },
+    "scope.json": {
+      "sha256": "a330a4bb141728ab4cb380411a3b462f27b65eee1e8744fa52e94168525bd3a9"
+    }
+  },
+  "gates": {
+    "benchmarkBounded": true,
+    "emptyStaticClueFramesQualified": true,
+    "estimateArithmetic": true,
+    "exactScope": true,
+    "fourPlatformPlanPresent": true,
+    "independentReviewAccepted": true,
+    "oracleComplete": true,
+    "packageDagClosedAcyclic": true,
+    "packagePartitionClosed": true,
+    "prerequisiteAuditClosed": true,
+    "providerQualified": true
+  },
+  "packages": [
+    {
+      "deliverables": [
+        "modular abelian-variety J0/J1 parent and homology bridge",
+        "reuse of existing modular symbols, cusps, and decomposition",
+        "exact coercion and cache boundaries"
+      ],
+      "dependsOn": [],
+      "id": "abvar-parent-and-homology",
+      "operationIds": [
+        "op-42e6d75f48ffa19e4e83c95c"
+      ],
+      "personDays": {
+        "maximum": 15,
+        "minimum": 9
+      }
+    },
+    {
+      "deliverables": [
+        "free-module and lattice parent protocols over existing exact matrix kernels",
+        "finite subgroup identity, containment, order, and truthiness",
+        "cuspidal subgroup construction and cached lattice semantics"
+      ],
+      "dependsOn": [
+        "abvar-parent-and-homology"
+      ],
+      "id": "lattice-and-finite-subgroup-core",
+      "operationIds": [
+        "op-05d42f5b47a592b5d7775b40",
+        "op-0ab9f1860e1645f54cc7e12e",
+        "op-16277740c508b5f3776e6c73",
+        "op-802e597a1da8b57c4e3e89e0"
+      ],
+      "personDays": {
+        "maximum": 15,
+        "minimum": 9
+      }
+    },
+    {
+      "deliverables": [
+        "rational cusp subgroup construction",
+        "rational cuspidal subgroup construction",
+        "exact rational lattice distinctions and invariants"
+      ],
+      "dependsOn": [
+        "lattice-and-finite-subgroup-core"
+      ],
+      "id": "rational-subgroup-variants",
+      "operationIds": [
+        "op-36d46be9a8b0798104adfd45",
+        "op-42dc74dff8ee579f7dd79639",
+        "op-6d0e408cd3bbd6f53e1ccdc3",
+        "op-b66e044d73d213c7bae264f4"
+      ],
+      "personDays": {
+        "maximum": 12,
+        "minimum": 7
+      }
+    },
+    {
+      "deliverables": [
+        "ambient cuspidal subgroup integration",
+        "public cuspidal and rational cuspidal accessors",
+        "quotient-map and parent/coercion parity"
+      ],
+      "dependsOn": [
+        "lattice-and-finite-subgroup-core",
+        "rational-subgroup-variants"
+      ],
+      "id": "abelian-variety-integration",
+      "operationIds": [
+        "op-0863dd86de8ae42a4fa7935a",
+        "op-c00e63fa5e12e589fc87848b",
+        "op-f89ba2198fd7a60bfb4f9fdf"
+      ],
+      "personDays": {
+        "maximum": 12,
+        "minimum": 7
+      }
+    },
+    {
+      "deliverables": [
+        "Sage-compatible subgroup representations",
+        "canonical class and parent identity",
+        "stable deterministic display receipts"
+      ],
+      "dependsOn": [
+        "lattice-and-finite-subgroup-core",
+        "rational-subgroup-variants"
+      ],
+      "id": "representations-and-identity",
+      "operationIds": [
+        "op-696aa27492adedc06fa0768e",
+        "op-6bf89170e2b1c7ea290949e8",
+        "op-d3c9566d85c1466e24b2fb45"
+      ],
+      "personDays": {
+        "maximum": 5,
+        "minimum": 3
+      }
+    },
+    {
+      "deliverables": [
+        "canonical modular.abvar publication",
+        "four-platform differential and resource receipts",
+        "forbidden-provider and deterministic capability assertions"
+      ],
+      "dependsOn": [
+        "abvar-parent-and-homology",
+        "lattice-and-finite-subgroup-core",
+        "rational-subgroup-variants",
+        "abelian-variety-integration",
+        "representations-and-identity"
+      ],
+      "id": "publication-and-portability",
+      "operationIds": [],
+      "personDays": {
+        "maximum": 7,
+        "minimum": 4
+      }
+    }
+  ],
+  "platformPlan": {
+    "linux-arm64": "Repeat the identical ordinary-Python corpus with no x64-only provider dependency.",
+    "linux-x64": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, and forbidden-provider assertions.",
+    "macos-arm64": "Repeat the identical corpus and do not transfer Linux ELF claims to Mach-O.",
+    "windows-x64-native": "Run natively with ordinary-Python lattice and modular-symbol algorithms and no WSL/MSYS2/MinGW."
+  },
+  "providerConclusion": {
+    "clues": "Both the historical and source-local authority frames contain exactly zero static provider clues. This absence is not provider-freedom evidence: the selected initial workflow and focused oracle both record native provider activity.",
+    "runtimePolicy": "PARI, Singular, GAP, and Maxima are forbidden runtime dependencies. Lattice normal forms, torsion invariants, cusp arithmetic, and modular-symbol decomposition require ordinary-Python algorithms or explicit tested capability failures. Maxima is unmeasured by the ELF collector.",
+    "traces": "The initial selected workflow records 59 PARI and three Singular calls. The focused 15-case oracle records 460 PARI and three Singular selected calls after an exact native-token round trip, plus 11 PARI and four Singular initialization calls. This bounded trace confirms direct provider activity but is not exhaustive for every level or input family."
+  },
+  "resourcePlan": {
+    "deterministicLadders": [
+      "ambient cuspidal subgroup at levels 11/14/15/20",
+      "cuspidal lattice at levels 11/14/15/20",
+      "rational cusp lattice at levels 11/14/15/20",
+      "rational cuspidal lattice at levels 11/14/15/20"
+    ],
+    "failurePolicy": "Return explicit deterministic capability/resource errors for unsupported levels or missing portable algorithms; never delegate to a forbidden CAS.",
+    "implementationEnvelopes": {
+      "caseTimeoutSeconds": 180,
+      "maximumLevel": 20,
+      "memoryLimitMiB": 512
+    },
+    "observedSageEnvelope": {
+      "maximumPeakRssKilobytes": 234164,
+      "rows": 16
+    }
+  },
+  "review": {
+    "acceptedLimitations": [
+      {
+        "id": "maxima-unmeasured",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "focused-provider-representatives-not-exhaustive",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "implementation-platform-receipts-pending",
+        "status": "accepted-qualified-limitation"
+      }
+    ],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-000050",
+    "currentDecision": "accepted",
+    "disposition": "bounded-feasibility",
+    "findings": [],
+    "reviewedCommit": "c358b90f14d59c7cbf820b450d343371f56a924e",
+    "reviewedFileSha256": {
+      "README.md": "cf04ece98fdd6325f9f3debfb72964dd55506f9eeabaa0755d99bf880e2761f5",
+      "assessment.source.json": "55b309b8bb7de4a636bffc45c6fb6aec21cf3082e5757340f3380006acd1368e",
+      "audit_prerequisites.py": "1ed0e911d59c20d59c74cb6ad13b98f49cc38f4e38466f2ef11e0ddafa7d9172",
+      "benchmark-sage-10.9.json": "181f6ec6822e6c8d7c79dc971ff70507951127585d818225a33f45dcc5ccb526",
+      "benchmark_sage_10_9.py": "e286a8e68a0da9138a2c76b0536c60bef34008693b1dd3708aad4e6b7f0dbf59",
+      "capture_sage_10_9.py": "2024867909074ac96da3aaf85a3834e4201a2fe237afe6d1953e35ebaaf6630c",
+      "generate_assessment.py": "e8488b0980e1bd38c9cc279886ffaa2ed66959ec4eba6fc762b2e663e043c279",
+      "generate_scope.py": "308f8bde8f9a3e7663e33cc746b32952c699f9d0afc716f2196d158768ecfa17",
+      "measure_providers.py": "0d762a68681e75c35455006b1429065abaa27d268fed562c4e37c0547ede0307",
+      "prerequisite-audit.json": "aefa0f6a684cd0d8a6ee40d475e55c9cd4ffea14d9ce046a0c430c917616c92f",
+      "provider-measurement.json": "a0adc2eb40450610249ffbc6d93f6f7894675adb9ffd7831c56426bc0be8753f",
+      "sage-10.9-oracle.json": "6b97b40dc3f57486b7342f6c483ebaa92db4730ece087d905e602839fd46e3ea",
+      "scope.json": "a330a4bb141728ab4cb380411a3b462f27b65eee1e8744fa52e94168525bd3a9",
+      "test_feasibility.py": "2f254451e2167580bef60e30da10963204e7f837cae43edf508e750b5d523805"
+    },
+    "reviewer": "/root/resume_lazy_species/review_abvar_000050",
+    "schemaVersion": 1
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "assignments": 87,
+    "occurrenceCoverage": 87,
+    "occurrences": 87,
+    "operationIds": [
+      "op-05d42f5b47a592b5d7775b40",
+      "op-0863dd86de8ae42a4fa7935a",
+      "op-0ab9f1860e1645f54cc7e12e",
+      "op-16277740c508b5f3776e6c73",
+      "op-36d46be9a8b0798104adfd45",
+      "op-42dc74dff8ee579f7dd79639",
+      "op-42e6d75f48ffa19e4e83c95c",
+      "op-696aa27492adedc06fa0768e",
+      "op-6bf89170e2b1c7ea290949e8",
+      "op-6d0e408cd3bbd6f53e1ccdc3",
+      "op-802e597a1da8b57c4e3e89e0",
+      "op-b66e044d73d213c7bae264f4",
+      "op-c00e63fa5e12e589fc87848b",
+      "op-d3c9566d85c1466e24b2fb45",
+      "op-f89ba2198fd7a60bfb4f9fdf"
+    ],
+    "operations": 15
+  },
+  "title": "Abvar capability (part 1)"
+}
