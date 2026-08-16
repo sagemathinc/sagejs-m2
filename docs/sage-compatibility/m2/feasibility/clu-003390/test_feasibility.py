@@ -160,21 +160,25 @@ class FeasibilityAssessmentTest(unittest.TestCase):
             self.assertTrue(row["benchmarkPlan"])
             self.assertTrue(row["platformPlan"])
 
-    def test_candidate_is_fail_closed_pending_independent_review(self) -> None:
+    def test_candidate_has_independent_review(self) -> None:
         self.assertEqual(
             self.assessment["artifactKind"],
             "sagejs-m2-bounded-feasibility-assessment",
         )
         self.assertEqual(self.assessment["dispositionCandidate"], "bounded-feasibility")
-        self.assertEqual(self.review["currentDecision"], "pending-independent-review")
-        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
-        self.assertTrue(
-            all(
-                value
-                for name, value in self.assessment["gates"].items()
-                if name != "reviewedDispositionCandidate"
-            )
-        )
+        self.assertEqual(self.review["currentDecision"], "approve")
+        self.assertEqual(self.review["reviewedCommit"], self.review["candidateCommit"])
+        resolved = subprocess.run(
+            ["git", "rev-parse", f"{self.review['candidateCommit']}^{{commit}}"],
+            cwd=REPO,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        self.assertEqual(resolved, self.review["candidateCommit"])
+        self.assertTrue(self.review["reviewer"])
+        self.assertTrue(self.assessment["gates"]["reviewedDispositionCandidate"])
+        self.assertTrue(all(self.assessment["gates"].values()))
         self.assertFalse(self.assessment["rejectedImplementation"]["sourceChangesMade"])
 
 

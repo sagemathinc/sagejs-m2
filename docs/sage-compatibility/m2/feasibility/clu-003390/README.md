@@ -33,5 +33,5 @@ python docs/sage-compatibility/m2/feasibility/clu-003390/test_feasibility.py
 `capture_sage_10_9.py` runs `probe_sage_10_9.py` in fresh processes against
 the pinned Sage commit. `measure_sagejs.cjs` uses a fresh kernel for every
 positive and fail-closed probe so a failed import cannot contaminate baseline
-capability evidence. `review-receipt.json` deliberately remains fail-closed
-until an independent reviewer evaluates an immutable candidate commit.
+capability evidence. `review-receipt.json` records the independent review of
+the immutable candidate commit, including its two non-blocking qualifications.

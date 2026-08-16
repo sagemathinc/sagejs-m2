@@ -3,16 +3,26 @@
   "artifactKind": "sagejs-m2-independent-review-receipt",
   "clusterId": "clu-003390",
   "candidateCommit": "cc46ffcffb5f44f4ab522b2a793542132dbdff6e",
-  "reviewedCommit": null,
-  "reviewer": null,
-  "currentDecision": "pending-independent-review",
-  "findings": [],
-  "reviewedArtifacts": [],
+  "reviewedCommit": "cc46ffcffb5f44f4ab522b2a793542132dbdff6e",
+  "reviewer": "/root/m2_lazy_species_minimal/review_lazy_species_m2",
+  "currentDecision": "approve",
+  "findings": [
+    "Non-blocking: source-scan fileCount is build-state-sensitive (2007 recorded versus 2643 after bootstrap), but the selected term lists remained empty and tracked-source git grep at the exact target commit independently confirmed absence.",
+    "Non-blocking: the four explicit libgap clues at lines 1745-1747 are Cartesian, ActionHomomorphism, OnTuples, and Image; DirectProduct is adjacent at line 1744 and independently bound by the pinned implementation-class and source-analysis evidence. Reachability and the replacement plan remain correct."
+  ],
+  "reviewedArtifacts": [
+    "scope.json",
+    "provider-evidence.json",
+    "sage-10.9-oracle.json",
+    "sagejs-measurement.json",
+    "assessment.json",
+    "assessment.schema.json"
+  ],
   "requiredChecks": [
     "python docs/sage-compatibility/m2/feasibility/clu-003390/test_feasibility.py",
     "python docs/sage-compatibility/m2/feasibility/clu-003390/generate_scope.py --check",
     "python docs/sage-compatibility/m2/feasibility/clu-003390/generate_provider_evidence.py --check",
     "python docs/sage-compatibility/m2/feasibility/clu-003390/generate_assessment.py --check"
   ],
-  "notes": "This receipt is fail-closed until a different agent reviews an immutable candidate commit."
+  "notes": "Independent read-only review reproduced the required generators and seven tests, fresh Sage 10.9 and Sage.js probes, evidence hashes, scope counts, provider dispositions, DAG arithmetic, and portable fallback requirements. No blocking findings."
 }

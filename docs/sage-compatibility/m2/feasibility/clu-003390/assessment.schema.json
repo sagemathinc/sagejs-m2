@@ -190,7 +190,7 @@
           "const": 100
         },
         "integrationStatus": {
-          "const": "pending coordinator integration and independent review"
+          "const": "pending coordinator integration"
         },
         "model": {
           "const": "Codex agent; exact deployment identifier is not exposed to this lane"
@@ -202,7 +202,7 @@
           "const": "high"
         },
         "reviewCycles": {
-          "const": 0
+          "const": 1
         }
       },
       "required": [
@@ -352,13 +352,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 17072
+              "const": 17044
             },
             "path": {
               "const": "assessment.source.json"
             },
             "sha256": {
-              "const": "35bd382f794d3464732d8ee095ab859975397355fda9c4a4a39c997b624d8ece"
+              "const": "083d549df0d2a738556551d74975941d0fad34db130eb69ddda9be59e4fccc81"
             }
           },
           "required": [
@@ -372,13 +372,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 821
+              "const": 1762
             },
             "path": {
               "const": "review-receipt.json"
             },
             "sha256": {
-              "const": "28f471f081aac247807a920706b18e8c0a24a7a2097cbd07c52e6af1681df23d"
+              "const": "a43ff961d8d97bc9d54943a35153f20c3fc1a68fde23e5999eb0d7b6245354c9"
             }
           },
           "required": [
@@ -413,7 +413,7 @@
           "const": true
         },
         "reviewedDispositionCandidate": {
-          "const": false
+          "const": true
         },
         "sageJsGapFailsClosed": {
           "const": true
@@ -2052,16 +2052,24 @@
           "const": "clu-003390"
         },
         "currentDecision": {
-          "const": "pending-independent-review"
+          "const": "approve"
         },
         "findings": {
           "items": false,
-          "maxItems": 0,
-          "minItems": 0,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "Non-blocking: source-scan fileCount is build-state-sensitive (2007 recorded versus 2643 after bootstrap), but the selected term lists remained empty and tracked-source git grep at the exact target commit independently confirmed absence."
+            },
+            {
+              "const": "Non-blocking: the four explicit libgap clues at lines 1745-1747 are Cartesian, ActionHomomorphism, OnTuples, and Image; DirectProduct is adjacent at line 1744 and independently bound by the pinned implementation-class and source-analysis evidence. Reachability and the replacement plan remain correct."
+            }
+          ],
           "type": "array"
         },
         "notes": {
-          "const": "This receipt is fail-closed until a different agent reviews an immutable candidate commit."
+          "const": "Independent read-only review reproduced the required generators and seven tests, fresh Sage 10.9 and Sage.js probes, evidence hashes, scope counts, provider dispositions, DAG arithmetic, and portable fallback requirements. No blocking findings."
         },
         "requiredChecks": {
           "items": false,
@@ -2085,15 +2093,35 @@
         },
         "reviewedArtifacts": {
           "items": false,
-          "maxItems": 0,
-          "minItems": 0,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "scope.json"
+            },
+            {
+              "const": "provider-evidence.json"
+            },
+            {
+              "const": "sage-10.9-oracle.json"
+            },
+            {
+              "const": "sagejs-measurement.json"
+            },
+            {
+              "const": "assessment.json"
+            },
+            {
+              "const": "assessment.schema.json"
+            }
+          ],
           "type": "array"
         },
         "reviewedCommit": {
-          "const": null
+          "const": "cc46ffcffb5f44f4ab522b2a793542132dbdff6e"
         },
         "reviewer": {
-          "const": null
+          "const": "/root/m2_lazy_species_minimal/review_lazy_species_m2"
         },
         "schemaVersion": {
           "const": 1
@@ -2115,7 +2143,7 @@
       "type": "object"
     },
     "reviewState": {
-      "const": "awaiting-independent-review"
+      "const": "independently-reviewed"
     },
     "risks": {
       "items": false,
