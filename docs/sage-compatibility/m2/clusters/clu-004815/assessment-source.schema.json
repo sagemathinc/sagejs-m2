@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "const": {
+    "acceptedLimitations": [
+      "The pinned semantic and benchmark probe ran on Linux x64; Linux arm64 and native Windows x64 observations establish platform boundaries but are not implementation receipts.",
+      "Loaded-module deltas are supporting import-boundary evidence and do not establish native provider calls.",
+      "The focused oracle covers every selected name directly by construction, signature, state, or behavior, but does not replay Sage's complete doctest suite.",
+      "macOS arm64 remains a required closure platform and was not measured."
+    ],
+    "artifactKind": "sagejs-m2-bounded-feasibility-source",
+    "clusterId": "clu-004815",
+    "disposition": "bounded-feasibility",
+    "rationale": "The selected surface is a stateful doctest execution subsystem rather than a portable leaf. It combines Sage preprocessing and output checking with descriptor-level C-output capture, signals, process groups, terminal control, fork-worker coordination, mutable digest/result state, and doctest reporting. Native Windows lacks fork and tcsetpgrp, so the complete observable surface cannot be claimed safe and portable without a designed cross-platform runtime layer.",
+    "schemaVersion": 1,
+    "workPackages": [
+      {
+        "deliverables": [
+          "Cross-platform stdin/stdout/stderr capture including native writes",
+          "Idempotent start/stop and incremental reads",
+          "Windows handle and POSIX descriptor backends with identical fallback semantics"
+        ],
+        "dependsOn": [],
+        "id": "wp-01-portable-io-capture",
+        "oracle": "Pinned native-write capture and independent idempotence/incremental invariants",
+        "personDays": {
+          "maximum": 22,
+          "minimum": 12
+        },
+        "resourceEnvelope": "Bounded temporary storage with explicit output cap",
+        "selectedOperationIds": [
+          "op-0632e1741fc008cf04b97859",
+          "op-6a1f78c9c9c590338501c316",
+          "op-ed66e389f447f2a3a9783675",
+          "op-fab501912e6e55447cd33910"
+        ]
+      },
+      {
+        "deliverables": [
+          "Sage source preprocessing and single-statement compilation",
+          "Dependency digest/history/setter tracking",
+          "Doctest-compatible runner lifecycle and exception semantics"
+        ],
+        "dependsOn": [
+          "wp-01-portable-io-capture"
+        ],
+        "id": "wp-02-runner-core",
+        "oracle": "Differential examples spanning success, mismatch, expected exception, syntax error, skip, and dependency digest",
+        "personDays": {
+          "maximum": 32,
+          "minimum": 18
+        },
+        "resourceEnvelope": "Per-example execution deadline and bounded history",
+        "selectedOperationIds": [
+          "op-6a76703218ebfdbdcbea30b8",
+          "op-c1e2fe9d0fbb934ce9a2777d",
+          "op-d1d4f4c2630c005087f76312"
+        ]
+      },
+      {
+        "deliverables": [
+          "Exact TestResults tuple contract",
+          "Stable overtime, exception, summary and aggregate-result formatting",
+          "Timer, failure, skip, and attempted-count accounting"
+        ],
+        "dependsOn": [
+          "wp-02-runner-core"
+        ],
+        "id": "wp-03-reporting-results",
+        "oracle": "Pinned output fixtures and independent accounting conservation invariants",
+        "personDays": {
+          "maximum": 18,
+          "minimum": 10
+        },
+        "resourceEnvelope": "Linear reporting output with explicit cap",
+        "selectedOperationIds": [
+          "op-2500c19b140d7e9d1a0da5f5",
+          "op-4a258c9dc12a6b4c15d1c178",
+          "op-791d6342f5a28560cf757cf5",
+          "op-7e937c2123f708fb316773fb",
+          "op-b0fe97ff9ff12bb1bd17bb05",
+          "op-c191ac8d03fc5d82ccf339a9",
+          "op-d74d37c3edb0025e7f0f6a6e"
+        ]
+      },
+      {
+        "deliverables": [
+          "Traceback warning formatting and flush/error semantics"
+        ],
+        "dependsOn": [],
+        "id": "wp-04-warning-boundary",
+        "oracle": "Pinned marker, traceback filtering and warning suffix fixtures",
+        "personDays": {
+          "maximum": 6,
+          "minimum": 3
+        },
+        "resourceEnvelope": "Stack-depth-linear formatting",
+        "selectedOperationIds": [
+          "op-d0ec1e8423563fee056832ab"
+        ]
+      },
+      {
+        "deliverables": [
+          "Designed POSIX and native Windows worker/control abstraction",
+          "Linux x64, Linux arm64, Windows x64 and macOS arm64 differential receipts",
+          "Timeout, signal, crash, terminal, descriptor-leak and resource-cap stress receipts"
+        ],
+        "dependsOn": [
+          "wp-02-runner-core",
+          "wp-03-reporting-results",
+          "wp-04-warning-boundary"
+        ],
+        "id": "wp-05-process-platform-closure",
+        "oracle": "Sage 10.9 differential fixtures plus platform-specific process invariants",
+        "personDays": {
+          "maximum": 30,
+          "minimum": 16
+        },
+        "resourceEnvelope": "Bounded child count, wall time, output, descriptors, memory and disk",
+        "selectedOperationIds": []
+      }
+    ]
+  },
+  "title": "Closed doctest-forker source"
+}

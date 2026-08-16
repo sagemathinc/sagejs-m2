@@ -1,0 +1,50 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-doctest-forker-004815",
+  "title": "M2 Doctest Forker 004815",
+  "lane": "compiler-runtime",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-004815 with exact Sage 10.9 semantics, provider/process/platform evidence, benchmarks and resources, and either a complete portable implementation or independently reviewed bounded feasibility",
+  "base_commit": "77089a2187e9f36b807d51acc33e0451849894d3",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-004815/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 doctest forker source and runtime",
+    "M2 pilot selection and reviewed canonical cluster corpus"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Pinned Sage 10.9 differential semantics",
+      "Independent process and platform invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration",
+    "python3 docs/sage-compatibility/m2/clusters/clu-004815/generate_scope.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-004815/audit_prerequisites.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-004815/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-004815/test_feasibility.py",
+    "pnpm parallel:check"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

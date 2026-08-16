@@ -1,0 +1,87 @@
+{
+  "artifactKind": "sagejs-m2-doctest-forker-sage-10.9-oracle",
+  "cases": {
+    "inheritance": [
+      "sage.doctest.forker.SageDocTestRunner",
+      "doctest.DocTestRunner",
+      "builtins.object"
+    ],
+    "runnerSurface": {
+      "compile_and_execute": "(self, example, compiler, globs)",
+      "report_overtime": "(self, out, test, example, got, *, check_timer=None)",
+      "report_unexpected_exception": "(self, out, test, example, exc_info)",
+      "summarize": "(self, verbose=None)",
+      "update_digests": "(self, example)",
+      "update_results": "(self, D)"
+    },
+    "spoof": {
+      "incremental": true,
+      "nativeFdCaptured": "native fd output\n",
+      "secondCapture": "second pass\n"
+    },
+    "testResults": {
+      "attempted": 5,
+      "failed": 2,
+      "repr": "TestResults(failed=2, attempted=5)",
+      "tuple": [
+        2,
+        5
+      ]
+    },
+    "warning": {
+      "endsWithMessage": true,
+      "startsWithMarker": true
+    }
+  },
+  "clusterId": "clu-004815",
+  "gates": {
+    "nativeDescriptorCapture": true,
+    "sage109": true,
+    "selectedCases": true,
+    "sourceBound": true
+  },
+  "platformBoundary": {
+    "hasDup2": true,
+    "hasFork": true,
+    "hasTcsetpgrp": true,
+    "osName": "posix",
+    "qualification": "These POSIX process, signal, descriptor, and terminal boundaries are observable contracts. Native Windows lacks several required primitives; Linux observations are not Windows receipts.",
+    "sourceTokens": {
+      "os.dup2": true,
+      "os.fork": true,
+      "os.kill": true,
+      "os.tcsetpgrp": true,
+      "signal.SIGCHLD": true
+    }
+  },
+  "providerBoundary": {
+    "modulesAtStart": [],
+    "modulesLoadedByImport": [
+      "cypari2",
+      "cypari2.closure",
+      "cypari2.convert",
+      "cypari2.custom_block",
+      "cypari2.gen",
+      "cypari2.handle_error",
+      "cypari2.pari_instance",
+      "cypari2.stack",
+      "cypari2.string_utils",
+      "sage.libs.pari",
+      "sage.libs.pari.convert_sage_complex_double",
+      "sage.libs.pari.convert_sage_real_mpfr"
+    ],
+    "qualification": "Loaded-module delta around the selected import is supporting evidence only; it is not an ELF-call claim."
+  },
+  "runtime": {
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "sageVersion": "10.9"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "bytes": 112357,
+    "lines": 2699,
+    "path": "/home/user/repos/sage-10.9/src/sage/doctest/forker.py",
+    "sha256": "a6fcfedb58c01342b7094728c6a0514b2716947fc2be3427bd40b6b0b45e3829"
+  }
+}
