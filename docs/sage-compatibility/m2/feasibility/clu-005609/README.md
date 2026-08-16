@@ -1,6 +1,7 @@
 # M2 bounded feasibility: `clu-005609`
 
-Disposition candidate: **`bounded-feasibility`**, awaiting independent review.
+Disposition candidate: **`bounded-feasibility`**, independently approved and
+awaiting integration review.
 
 This is not an implementation receipt. It preserves the complete compatibility
 gap for the five selected operations and all 23 occurrences while replacing the
@@ -71,9 +72,9 @@ and valuation algorithms.
   to the current evidence, adds the finite package contracts, and generates the
   exact closed Draft 2020-12 schema and assessment.
 - [`review-receipt.json`](review-receipt.json) preserves the independent
-  review's blocked decision and the four remediated findings. Nine evidence
-  gates are derived from the checked artifacts; the disposition-review gate
-  remains false until the same reviewer records acceptance.
+  review history, all five remediated findings, and the same reviewer's final
+  acceptance of the exact evidence and receipt tips. All ten gates derive true
+  from the checked artifacts and accepted review receipt.
 - [`assessment.schema.json`](assessment.schema.json) and
   [`test_feasibility.py`](test_feasibility.py) fail closed on scope, receipt,
   provider, semantic, and finite-package drift.
