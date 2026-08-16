@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "clusterId", "disposition", "decision", "summary", "providerConclusion", "platformConclusion", "resourceConclusion", "workPackages", "operationPrerequisiteEdges", "gates"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "clusterId": {"const": "clu-000409"},
+    "disposition": {"const": "bounded-feasibility"},
+    "decision": {"const": "not-a-sound-leaf"},
+    "summary": {"type": "string", "minLength": 80},
+    "providerConclusion": {"type": "string", "minLength": 60},
+    "platformConclusion": {"type": "string", "minLength": 60},
+    "resourceConclusion": {"type": "string", "minLength": 60},
+    "workPackages": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/package"}},
+    "operationPrerequisiteEdges": {"type":"object","minProperties":30,"maxProperties":30,"patternProperties":{"^op-[0-9a-f]{24}$":{"type":"array","minItems":3,"uniqueItems":true,"items":{"type":"string"}}},"additionalProperties":false},
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frozenScopeExact", "allProviderRowsBound", "sageOracleBound", "independentInvariantsPass", "providerPolicyFailClosed", "benchmarkBounded", "platformCoverageHonest", "prerequisiteAuditDerived", "packagesPartitionExact", "packagesAcyclic", "resourcesAndEffortBounded", "recursivePrerequisitesClosed", "completeSemanticOracle", "fourPlatformReceiptsComplete", "leafImplementationSound"],
+      "properties": {
+        "frozenScopeExact": {"const": true}, "allProviderRowsBound": {"const": true}, "sageOracleBound": {"const": true}, "independentInvariantsPass": {"const": true}, "providerPolicyFailClosed": {"const": true}, "benchmarkBounded": {"const": true}, "platformCoverageHonest": {"const": true}, "prerequisiteAuditDerived": {"const": true}, "packagesPartitionExact": {"const": true}, "packagesAcyclic": {"const": true}, "resourcesAndEffortBounded": {"const": true}, "recursivePrerequisitesClosed":{"const":true}, "completeSemanticOracle": {"const": false}, "fourPlatformReceiptsComplete": {"const": false}, "leafImplementationSound": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "emptyArray": {"type": "array", "maxItems": 0},
+    "providerPolicy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["implementation", "externalRuntimeDependencies", "externalProviderFallbacks", "rawGmpApis", "unimplemented"],
+      "properties": {"implementation": {"type": "string", "minLength": 40}, "externalRuntimeDependencies": {"$ref": "#/$defs/emptyArray"}, "externalProviderFallbacks": {"$ref": "#/$defs/emptyArray"}, "rawGmpApis": {"$ref": "#/$defs/emptyArray"}, "unimplemented": {"type": "string", "minLength": 50}}
+    },
+    "platformPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["linuxX64", "linuxArm64", "windowsX64", "macosArm64"],
+      "properties": {"linuxX64": {"const": "required"}, "linuxArm64": {"const": "required"}, "windowsX64": {"const": "required"}, "macosArm64": {"const": "required"}}
+    },
+    "effort": {
+      "type": "object", "additionalProperties": false,
+      "required": ["implementerHoursLow", "implementerHoursHigh", "integrationHoursLow", "integrationHoursHigh"],
+      "properties": {"implementerHoursLow": {"type": "number", "minimum": 0}, "implementerHoursHigh": {"type": "number", "minimum": 0}, "integrationHoursLow": {"type": "number", "minimum": 0}, "integrationHoursHigh": {"type": "number", "minimum": 0}}
+    },
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ciCpuHoursLow", "ciCpuHoursHigh", "peakRamGiBLow", "peakRamGiBHigh", "peakScratchGiBLow", "peakScratchGiBHigh", "timeoutSecondsPerCase"],
+      "properties": {"ciCpuHoursLow": {"type": "number", "minimum": 0}, "ciCpuHoursHigh": {"type": "number", "minimum": 0}, "peakRamGiBLow": {"type": "number", "minimum": 0}, "peakRamGiBHigh": {"type": "number", "minimum": 0}, "peakScratchGiBLow": {"type": "number", "minimum": 0}, "peakScratchGiBHigh": {"type": "number", "minimum": 0}, "timeoutSecondsPerCase": {"type": "number", "exclusiveMinimum": 0}}
+    },
+    "package": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "operationIds", "dependsOn", "deliverables", "exitCriteria", "providerPolicy", "platformPlan", "benchmarkLadder", "effortBounds", "resourceBounds", "uncertainty", "providedPrerequisites"],
+      "properties": {
+        "id": {"enum": ["parent-print-coercion", "arithmetic-test-protocols", "valuation-reconstruction", "roots-orders-polynomials", "analytic-functions"]},
+        "kind": {"const": "implementation"},
+        "operationIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^op-[0-9a-f]{24}$"}},
+        "providedPrerequisites":{"type":"array","minItems":3,"uniqueItems":true,"items":{"type":"string"}},
+        "dependsOn": {"type": "array", "items": {"type": "string"}},
+        "deliverables": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 20}},
+        "exitCriteria": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 30}},
+        "providerPolicy": {"$ref": "#/$defs/providerPolicy"},
+        "platformPlan": {"$ref": "#/$defs/platformPlan"},
+        "benchmarkLadder": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 20}},
+        "effortBounds": {"$ref": "#/$defs/effort"},
+        "resourceBounds": {"$ref": "#/$defs/resources"},
+        "uncertainty": {"type": "string", "minLength": 30}
+      }
+    }
+  }
+}

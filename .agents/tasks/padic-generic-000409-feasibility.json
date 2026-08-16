@@ -1,0 +1,138 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "padic-generic-000409-feasibility",
+  "title": "P-adic generic M2 feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve exact frozen clu-000409 p-adic generic surface with provider-qualified Sage 10.9 evidence and implement only if complete portable semantics form an honest sound leaf",
+  "base_commit": "c896e01afe225270d8d14d1df32c46e44a446b6e",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-000409/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.rings.padics.padic_generic and padic_generic_element"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact p-adic generic operations and precision behavior",
+      "Independent valuation, unit, norm, root, and polynomial invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-000409/test_feasibility.py",
+    "pnpm parallel:check",
+    "pnpm docs:check",
+    "pnpm test:baselib:strict",
+    "pnpm test:tutorial"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000409/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.465,
+      "started_at": "2026-08-16T21:14:37.806Z",
+      "commit": "2e415d85c77a8536ad7a2a94f9726645fe92e0ba",
+      "workspace_fingerprint": "1e760a6909737be00dda0d099d59178234635ef8505f28940b02f189271221bf",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.046,
+      "started_at": "2026-08-16T21:14:44.061Z",
+      "commit": "2e415d85c77a8536ad7a2a94f9726645fe92e0ba",
+      "workspace_fingerprint": "1e760a6909737be00dda0d099d59178234635ef8505f28940b02f189271221bf",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000409/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.336,
+      "started_at": "2026-08-16T21:29:39.714Z",
+      "commit": "b52014d8dc5eaeebdf19ffb7ee9687844eaba0c2",
+      "workspace_fingerprint": "bf55cd0b7d8afcf770c571aaec94f2b28c0a01c50ea0215fb38af3d0d1271299",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 248.849,
+      "started_at": "2026-08-16T21:29:45.825Z",
+      "commit": "b52014d8dc5eaeebdf19ffb7ee9687844eaba0c2",
+      "workspace_fingerprint": "bf55cd0b7d8afcf770c571aaec94f2b28c0a01c50ea0215fb38af3d0d1271299",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.907,
+      "started_at": "2026-08-16T21:34:20.914Z",
+      "commit": "19e6de3eb7bfa41078919099feb435d4dfa2848c",
+      "workspace_fingerprint": "31cef5ca91864cfbd4b2f89e11458bd3c9b5e678b0a4c5e3a3583185271ccb95",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 274.427,
+      "started_at": "2026-08-16T21:34:41.524Z",
+      "commit": "19e6de3eb7bfa41078919099feb435d4dfa2848c",
+      "workspace_fingerprint": "31cef5ca91864cfbd4b2f89e11458bd3c9b5e678b0a4c5e3a3583185271ccb95",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000409/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.309,
+      "started_at": "2026-08-16T21:40:03.326Z",
+      "commit": "19e6de3eb7bfa41078919099feb435d4dfa2848c",
+      "workspace_fingerprint": "31cef5ca91864cfbd4b2f89e11458bd3c9b5e678b0a4c5e3a3583185271ccb95",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.856,
+      "started_at": "2026-08-16T21:40:09.407Z",
+      "commit": "19e6de3eb7bfa41078919099feb435d4dfa2848c",
+      "workspace_fingerprint": "31cef5ca91864cfbd4b2f89e11458bd3c9b5e678b0a4c5e3a3583185271ccb95",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently approved fail-closed bounded-feasibility evidence for exact frozen clu-000409: 30 operations/336 occurrences, all four focused GMP clues and provider decision, Sage 10.9 source/runtime hashes and all-operation representative coverage, independent invariants, enforced compute-vm benchmark and Linux-x64 platform receipt, derived all-30 canonical prerequisite audit, and five exact closed provider-free work packages. The durable review receipt binds exact reviewed tip b52014d8dc5eaeebdf19ffb7ee9687844eaba0c2. Partial implementation is rejected.",
+    "risks": [
+      "The representative oracle is not exhaustive over 336 occurrences and explicitly false-gates complete semantics.",
+      "Only Linux x64 is measured; Linux arm64, Windows x64, and macOS arm64 remain implementation gates.",
+      "The installed Cython extension is a compiled binary and cannot be byte-compared directly with frozen padic_generic_element.pyx source.",
+      "Static GMP clues do not prove selected in-process calls; selected-phase instrumentation observes no child/import and cannot instrument native calls.",
+      "Benchmarks cover base-field initialized-process operations only through precision 200, not extension fields or worst cases.",
+      "Broad docs and tutorial checks fail on this lane's c896e01a base: generated reference documentation predates later integration regeneration, and the reusable-session compiler regression fixed later at d4304fd6 causes 331/662 tutorial failures here. Focused evidence and strict baselib gates pass; integration must rerun these broad gates after merging onto the current compiler-fixed branch."
+    ],
+    "next_steps": [
+      "Merge the independently approved receipt and evidence through the integration lane, then rerun docs and all 662 tutorial cases on the current compiler-fixed integration tip.",
+      "Assign all five packages and their shared precision/coercion prerequisites together; do not implement a partial analytic or root surface.",
+      "Require provider-free four-platform receipts or deterministic capability failure before any implementation package closes."
+    ]
+  }
+}

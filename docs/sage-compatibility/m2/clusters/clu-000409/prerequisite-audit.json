@@ -1,0 +1,84 @@
+{
+  "canonicalPresence": {
+    "sage.rings.padics.padic_generic": {
+      "path": "src/lib/sage/rings/padics/padic_generic.py",
+      "pathExists": false,
+      "selectedApis": {
+        "__init__": false,
+        "__richcmp__": false,
+        "_fraction_field_key": false,
+        "_is_valid_homomorphism_": false,
+        "_log_unit_part_p": false,
+        "_modified_print_mode": false,
+        "_primitive_qth_root_of_unity": false,
+        "_roots_univariate_polynomial": false,
+        "_test_add": false,
+        "_test_convert_residue_field": false,
+        "_test_div": false,
+        "_test_elements_eq_transitive": false,
+        "_test_invert": false,
+        "_test_log": false,
+        "_test_mul": false,
+        "local_print_mode": false
+      }
+    },
+    "sage.rings.padics.padic_generic_element": {
+      "path": "src/lib/sage/rings/padics/padic_generic_element.py",
+      "pathExists": false,
+      "selectedApis": {
+        "minimal_polynomial": false,
+        "multiplicative_order": false,
+        "noexcept": false,
+        "norm": false,
+        "nth_root": false,
+        "ordp": false,
+        "polylog": false,
+        "rational_reconstruction": false,
+        "square_root": false,
+        "str": false,
+        "trace": false,
+        "val_unit": false,
+        "valuation": false,
+        "xgcd": false
+      }
+    }
+  },
+  "decision": {
+    "leafImplementationSound": false,
+    "reason": "Both canonical selected modules and all 30 selected canonical APIs are absent; the owned baselib surrogate implements only an elementary subset."
+  },
+  "existingSurrogate": {
+    "classes": {
+      "PAdicElement": [
+        "__add__",
+        "__eq__",
+        "__init__",
+        "__mul__",
+        "__neg__",
+        "__repr__",
+        "__sub__",
+        "__truediv__",
+        "_add_",
+        "_eq_",
+        "_mul_",
+        "_new",
+        "_sub_",
+        "_truediv_",
+        "valuation"
+      ],
+      "PAdicParent": [
+        "__call__",
+        "__contains__",
+        "__init__",
+        "precision_cap",
+        "prime"
+      ]
+    },
+    "limitations": "elementary exact-rational capped-relative Qp/Zp; selected roots, orders, traces, norms, minimal polynomials, polylogarithms, xgcd, print modes, and parent test protocols are not complete",
+    "path": "src/baselib/padics.py",
+    "pathExists": true
+  },
+  "pathOwned": true,
+  "schemaVersion": 1,
+  "selectedApiCount": 30
+}

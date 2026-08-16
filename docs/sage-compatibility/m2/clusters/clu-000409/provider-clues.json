@@ -1,0 +1,238 @@
+{
+  "authorities": {
+    "clues": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/backend-attribution/backend-clues.jsonl.gz",
+      "sha256": "d705acb4e9524112a47c33f98d99f7bc51fc12a8939326fc490444553be8fd78"
+    },
+    "providers": {
+      "decisionIndex": 1,
+      "path": "docs/sage-compatibility/providers.json",
+      "sha256": "e5f4279970624b76e3dc7698d1fb67b3df96f13d1b8d3b816e8d2c650087c0dd"
+    }
+  },
+  "clusterId": "clu-000409",
+  "gates": {
+    "allFocusedGmp": true,
+    "allStaticOnly": true,
+    "authorityHashesExact": true,
+    "exactClueCount": true,
+    "exactClueIds": true,
+    "exactRows": true,
+    "noRawGmpBoundary": true,
+    "providerDecisionBound": true
+  },
+  "implementationQualification": {
+    "externalFallbackPermitted": false,
+    "padicLayer": "provider-free ordinary Python over public Sage.js Integer/QQ boundaries",
+    "rawGmpApiPermitted": false,
+    "windows": "use the existing public Integer/QQ substrate; no new native dependency"
+  },
+  "providerDecision": {
+    "category": "focused-library",
+    "decision": "integrated-deepen",
+    "id": "gmp",
+    "license": "LGPL-3.0-or-later or GPL-2.0-or-later",
+    "name": "GMP 6.3.0",
+    "portable": "existing Wasm path",
+    "priority": "P0",
+    "publicBoundary": "Sage.js integers and rationals; no raw limbs or pointers",
+    "route": "Keep the integer/rational substrate behind generated opaque-resource boundaries.",
+    "sources": [
+      "https://gmplib.org/",
+      "https://github.com/sagemath/sage/blob/10.9/build/pkgs/gmp/package-version.txt"
+    ],
+    "windows": "native path already demonstrated"
+  },
+  "rows": [
+    {
+      "clue": {
+        "binding": "mpz_set_si",
+        "clueId": "backend-clue:634f5e683e9308d13f3b24f1",
+        "column": 8,
+        "confidence": "high",
+        "interpretation": "static-lexical-clue-not-dynamic-call-proof",
+        "kind": "call",
+        "line": 2021,
+        "matchRule": "sage-module-gmp:bound-name-use",
+        "matchedTextSha256": "4f7873c20e4c6d283e620afbcddb938d1fc3aaecdab60b1ca0f611c2d134496e",
+        "ownership": {
+          "documentedModules": [],
+          "documentedSymbols": [],
+          "lexicalScope": {
+            "kind": "function",
+            "name": "valuation",
+            "qualifiedName": "sage.rings.padics.padic_generic_element.pAdicGenericElement.valuation",
+            "startLine": 1931
+          },
+          "sourceModule": "sage.rings.padics.padic_generic_element",
+          "status": "lexical-only-undocumented-symbol"
+        },
+        "path": "src/sage/rings/padics/padic_generic_element.pyx",
+        "portfolioOwnership": {
+          "portfolioIds": [
+            "fields-valuations"
+          ],
+          "status": "assigned-longest-source-root"
+        },
+        "provider": {
+          "category": "focused-library",
+          "decision": "integrated-deepen",
+          "id": "gmp",
+          "runtimePolicy": "eligible-subject-to-decision"
+        },
+        "schemaVersion": 1,
+        "snippetSha256": "f8cfca128ba76d2393dddd72a30886ae1738e56b6b8c98982cd250d9cdb82ff4",
+        "sourceBlob": {
+          "gitOid": "833f6a592a49e9bcb9c924f1b742506da14fd69c",
+          "sha256": "113a58634d1c69bdaad604a82122e0ec1791394c20284312835e4472344c83af"
+        }
+      },
+      "qualification": "static-lexical-clue-not-dynamic-call-proof",
+      "rowNumber": 4647,
+      "selectedRuntimeCallProven": false,
+      "serializedRowSha256": "41e25640511ab30b08ff4f9b773c1f9011382cb92dcc85debacd7ba75b0b251b"
+    },
+    {
+      "clue": {
+        "binding": "mpq_t",
+        "clueId": "backend-clue:64ef88e0bdc1a05d7f7f2b7d",
+        "column": 5,
+        "confidence": "high",
+        "interpretation": "static-lexical-clue-not-dynamic-call-proof",
+        "kind": "import",
+        "line": 4,
+        "matchRule": "sage-module-gmp:import-binding",
+        "matchedTextSha256": "02dea9c5a8f05786b9b96e2e66c1279ae558f1f9805d7eef6c7994c673d660eb",
+        "ownership": {
+          "documentedModules": [],
+          "documentedSymbols": [],
+          "lexicalScope": {
+            "kind": "module",
+            "qualifiedName": "sage.rings.padics.padic_generic_element",
+            "startLine": 1
+          },
+          "sourceModule": "sage.rings.padics.padic_generic_element",
+          "status": "unresolved-undocumented-module-scope"
+        },
+        "path": "src/sage/rings/padics/padic_generic_element.pxd",
+        "portfolioOwnership": {
+          "portfolioIds": [
+            "fields-valuations"
+          ],
+          "status": "assigned-longest-source-root"
+        },
+        "provider": {
+          "category": "focused-library",
+          "decision": "integrated-deepen",
+          "id": "gmp",
+          "runtimePolicy": "eligible-subject-to-decision"
+        },
+        "schemaVersion": 1,
+        "snippetSha256": "6622e218f0cb267327296fd17fd0a96a21b2d4a17beefe155cd09cd684f3e607",
+        "sourceBlob": {
+          "gitOid": "dadf7099c00c803901ae200ea93f017baabe29c7",
+          "sha256": "f204790f6066aaf9387bfef85f687caf21e3800ee7e6296405a1a48845196790"
+        }
+      },
+      "qualification": "static-lexical-clue-not-dynamic-call-proof",
+      "rowNumber": 4644,
+      "selectedRuntimeCallProven": false,
+      "serializedRowSha256": "04db07ef99177f9d52d8bb9a31aa4fbb0463b96eedfc4e164bfe76c15a842285"
+    },
+    {
+      "clue": {
+        "binding": "mpz_set_si",
+        "clueId": "backend-clue:9913b2140be904b2fd1b9bf9",
+        "column": 5,
+        "confidence": "high",
+        "interpretation": "static-lexical-clue-not-dynamic-call-proof",
+        "kind": "import",
+        "line": 31,
+        "matchRule": "sage-module-gmp:import-binding",
+        "matchedTextSha256": "4582124742e42bfb3d358f69deb5a7b75b36ae797074c54fc026dacddf4f62f9",
+        "ownership": {
+          "documentedModules": [],
+          "documentedSymbols": [],
+          "lexicalScope": {
+            "kind": "module",
+            "qualifiedName": "sage.rings.padics.padic_generic_element",
+            "startLine": 1
+          },
+          "sourceModule": "sage.rings.padics.padic_generic_element",
+          "status": "unresolved-undocumented-module-scope"
+        },
+        "path": "src/sage/rings/padics/padic_generic_element.pyx",
+        "portfolioOwnership": {
+          "portfolioIds": [
+            "fields-valuations"
+          ],
+          "status": "assigned-longest-source-root"
+        },
+        "provider": {
+          "category": "focused-library",
+          "decision": "integrated-deepen",
+          "id": "gmp",
+          "runtimePolicy": "eligible-subject-to-decision"
+        },
+        "schemaVersion": 1,
+        "snippetSha256": "b1a4f7cb76f0bade838abba43d9f7ecc01595ede77952ce8fb45587d8cc1a76a",
+        "sourceBlob": {
+          "gitOid": "833f6a592a49e9bcb9c924f1b742506da14fd69c",
+          "sha256": "113a58634d1c69bdaad604a82122e0ec1791394c20284312835e4472344c83af"
+        }
+      },
+      "qualification": "static-lexical-clue-not-dynamic-call-proof",
+      "rowNumber": 4646,
+      "selectedRuntimeCallProven": false,
+      "serializedRowSha256": "28522a6bddc7097d5a73dccb553b41d0548fd884fedf65eedb9e0f48bd5e4d2e"
+    },
+    {
+      "clue": {
+        "binding": "mpz_t",
+        "clueId": "backend-clue:dd1ba05c6ef362cd47b2db2c",
+        "column": 5,
+        "confidence": "high",
+        "interpretation": "static-lexical-clue-not-dynamic-call-proof",
+        "kind": "import",
+        "line": 4,
+        "matchRule": "sage-module-gmp:import-binding",
+        "matchedTextSha256": "02dea9c5a8f05786b9b96e2e66c1279ae558f1f9805d7eef6c7994c673d660eb",
+        "ownership": {
+          "documentedModules": [],
+          "documentedSymbols": [],
+          "lexicalScope": {
+            "kind": "module",
+            "qualifiedName": "sage.rings.padics.padic_generic_element",
+            "startLine": 1
+          },
+          "sourceModule": "sage.rings.padics.padic_generic_element",
+          "status": "unresolved-undocumented-module-scope"
+        },
+        "path": "src/sage/rings/padics/padic_generic_element.pxd",
+        "portfolioOwnership": {
+          "portfolioIds": [
+            "fields-valuations"
+          ],
+          "status": "assigned-longest-source-root"
+        },
+        "provider": {
+          "category": "focused-library",
+          "decision": "integrated-deepen",
+          "id": "gmp",
+          "runtimePolicy": "eligible-subject-to-decision"
+        },
+        "schemaVersion": 1,
+        "snippetSha256": "6622e218f0cb267327296fd17fd0a96a21b2d4a17beefe155cd09cd684f3e607",
+        "sourceBlob": {
+          "gitOid": "dadf7099c00c803901ae200ea93f017baabe29c7",
+          "sha256": "f204790f6066aaf9387bfef85f687caf21e3800ee7e6296405a1a48845196790"
+        }
+      },
+      "qualification": "static-lexical-clue-not-dynamic-call-proof",
+      "rowNumber": 4645,
+      "selectedRuntimeCallProven": false,
+      "serializedRowSha256": "91dd158c41692d70d4234e0f2952a648e91104c88529caed586bce53157f6d04"
+    }
+  ],
+  "schemaVersion": 1
+}
