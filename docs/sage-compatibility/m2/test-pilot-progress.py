@@ -83,6 +83,10 @@ class PilotProgressTests(unittest.TestCase):
             by_cluster["clu-000577"]["stage"],
             "independently-reviewed-candidate",
         )
+        self.assertEqual(
+            by_cluster["clu-003774"]["stage"],
+            "independently-reviewed-candidate",
+        )
 
 
 if __name__ == "__main__":

@@ -107,7 +107,7 @@ def accepted_review_signal(value: Any) -> bool:
         if key == "currentDecision" and item == "accepted":
             return True
         if key == "reviewState" and isinstance(item, str) and item.startswith(
-            "independently-reviewed"
+            ("independently-reviewed", "independently-approved")
         ):
             return True
         if key in {
@@ -117,6 +117,8 @@ def accepted_review_signal(value: Any) -> bool:
         } and item is True:
             return True
         if key == "status" and item in {"approved", "accepted"}:
+            return True
+        if key == "decision" and item in {"approved", "accepted"}:
             return True
     return False
 
