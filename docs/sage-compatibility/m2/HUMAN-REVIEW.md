@@ -38,7 +38,7 @@ These are useful for exploratory review, but their status is not final
 
 | Cluster | Current status | Checkout | Quick probe |
 | --- | --- | --- | --- |
-| `clu-000073` | Semantics independently approved; shared integration and non-Linux platform receipts pending; staged at `8fb215d1041f` | `/home/user/m2-human-review/conway-clu-000073` | `from sage.databases.conway import ConwayPolynomials; c=ConwayPolynomials(); len(c); c.polynomial(3, 21)` |
+| `clu-000073` | Semantics independently approved and integrated at `1c82617e`; non-Linux platform receipts and cold-start optimization remain pending | `/home/user/m2-human-review/conway-clu-000073` | `from sage.databases.conway import ConwayPolynomials; c=ConwayPolynomials(); len(c); c.polynomial(3, 21)` |
 | `clu-005118` | Semantics independently approved; remaining platform/integration acceptance pending | `/home/user/sagejs-m2-integration` | `from sage.graphs.pq_trees import reorder_sets; reorder_sets([{1,2},{2,3}])` |
 | `clu-000876` | Arrow implementation present; acceptance blocked by documented renderer differences | `/home/user/sagejs-m2-integration` | `arrow((0,0),(1,2), head=1, arrowsize=4, arrowshorten=2).show()` |
 | `clu-000734` | Bounded partial power-series implementation; unsupported cases remain explicit | `/home/user/sagejs-m2-integration` | `R=PowerSeriesRing(QQ,'t'); t=R.gen(); f=2*t+3*t^2+O(t^5); f.reverse()` |
