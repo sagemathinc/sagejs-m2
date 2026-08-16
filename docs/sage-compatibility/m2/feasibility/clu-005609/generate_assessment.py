@@ -178,6 +178,119 @@ def receipt(name: str) -> dict[str, Any]:
     return {"path": name, "bytes": path.stat().st_size, "sha256": digest(path)}
 
 
+def load(name: str) -> Any:
+    return json.loads((HERE / name).read_text(encoding="utf-8"))
+
+
+def critical_path(packages: list[dict[str, Any]], bound: str) -> tuple[int, list[str]]:
+    by_id = {package["id"]: package for package in packages}
+    if len(by_id) != len(packages):
+        raise RuntimeError("duplicate work-package id")
+    visiting: set[str] = set()
+    memo: dict[str, tuple[int, list[str]]] = {}
+
+    def visit(package_id: str) -> tuple[int, list[str]]:
+        if package_id in memo:
+            return memo[package_id]
+        if package_id in visiting:
+            raise RuntimeError(f"cyclic work-package dependency at {package_id}")
+        if package_id not in by_id:
+            raise RuntimeError(f"unknown work-package dependency {package_id}")
+        visiting.add(package_id)
+        package = by_id[package_id]
+        predecessor = (0, [])
+        for dependency in package["dependsOn"]:
+            candidate = visit(dependency)
+            if candidate[0] > predecessor[0]:
+                predecessor = candidate
+        visiting.remove(package_id)
+        value = (
+            predecessor[0] + package["estimateImplementerDays"][bound],
+            [*predecessor[1], package_id],
+        )
+        memo[package_id] = value
+        return value
+
+    return max((visit(package_id) for package_id in by_id), key=lambda row: row[0])
+
+
+def derive_gates(
+    result: dict[str, Any],
+    scope: dict[str, Any],
+    measurement: dict[str, Any],
+    providers: dict[str, Any],
+    facts: dict[str, Any],
+    review: dict[str, Any],
+) -> dict[str, bool]:
+    operation_ids = {row["id"] for row in scope["operations"]}
+    occurrence_ids = {
+        occurrence["id"]
+        for operation in scope["operations"]
+        for occurrence in operation["occurrences"]
+    }
+    authoritative_ids = {
+        row["id"] for row in scope["authoritativeOccurrenceBindings"]
+    }
+    semantic_statuses = {row["caseId"]: row["status"] for row in measurement["results"]}
+    package_ids = {row["id"] for row in result["workPackages"]}
+    dependencies_closed = all(
+        set(row["dependsOn"]).issubset(package_ids) for row in result["workPackages"]
+    )
+    low_path = critical_path(result["workPackages"], "low")
+    high_path = critical_path(result["workPackages"], "high")
+    forecast = result["effort"]["forecastCriticalPathImplementerDays"]
+    facts_inputs = facts["inputs"]
+    inputs_current = all(
+        facts_inputs[key]["sha256"] == digest(HERE / facts_inputs[key]["path"])
+        for key in ("scope", "semantic", "providers", "operationFrame", "scopeGenerator", "semanticCollector", "providerCollector", "probe")
+    )
+    semantic_runner_bound = measurement["inputs"].get("runnerSha256") == digest(
+        HERE / "run_capped_probes.py"
+    )
+    provider_runner_bound = providers["inputs"].get("runnerSha256") == digest(
+        HERE / "run_provider_probes.py"
+    )
+    return {
+        "exactClusterBound": scope["clusterId"] == "clu-005609" and len(operation_ids) == 5,
+        "allOperationsAccounted": operation_ids
+        == {
+            operation
+            for package in result["workPackages"]
+            if package["accountingRole"] == "implementation"
+            for operation in package["operations"]
+        },
+        "allOccurrencesAccounted": len(occurrence_ids) == 23
+        and occurrence_ids == authoritative_ids,
+        "everyHistoricalClueResolved": scope["counts"]["historicalProviderClues"]
+        == len(scope["historicalProviderClueResolutions"]),
+        "concreteMeasuredBlocker": len(result["measuredBlockers"]) >= 4
+        and semantic_statuses.get("representative-baseline") == "passed"
+        and semantic_statuses.get("boundary-profile-full") == "hard-timeout",
+        "compatibilityGapPreserved": result["compatibilityGap"]["status"]
+        == "preserved-not-implemented",
+        "finiteWorkPackages": dependencies_closed
+        and forecast == {"low": low_path[0], "high": high_path[0]}
+        and all(
+            row["estimateImplementerDays"]["low"] > 0
+            and row["estimateImplementerDays"]["high"]
+            >= row["estimateImplementerDays"]["low"]
+            and row["benchmarkLadder"]["dimensions"]
+            and row["verificationPlan"]["invariants"]
+            for row in result["workPackages"]
+        ),
+        "forbiddenWholeCasRejected": set(result["providerPolicy"]["forbiddenWholeCas"])
+        == {"pari", "singular", "gap", "maxima"}
+        and result["providerPolicy"]["runtimeDecision"]
+        == "reject-all-forbidden-whole-cas-dependencies"
+        and facts["providerCollectorFacts"]["coveredCaseTotals"]["pari"] == 3538,
+        "deterministicEvidenceValidated": inputs_current
+        and semantic_runner_bound
+        and provider_runner_bound
+        and len(facts["staticFrame"]["occurrenceIds"]) == 23,
+        "reviewedDispositionCandidate": review["currentDecision"] == "accepted",
+    }
+
+
 def exact_schema(value: Any) -> dict[str, Any]:
     """Return a closed schema whose leaves are the reviewed values."""
     if isinstance(value, dict):
@@ -200,13 +313,29 @@ def exact_schema(value: Any) -> dict[str, Any]:
 
 
 def generate() -> dict[str, Any]:
-    result = json.loads((HERE / "assessment-source.json").read_text(encoding="utf-8"))
-    result["reviewState"] = "lane-reviewed-awaiting-integration-review"
+    result = load("assessment-source.json")
+    scope = load("scope.json")
+    measurement = load("measurement.json")
+    providers = load("provider-measurement.json")
+    facts = load("evidence-facts.json")
+    review = load("review-receipt.json")
+    result["reviewState"] = (
+        "independently-reviewed-awaiting-integration"
+        if review["currentDecision"] == "accepted"
+        else "lane-remediated-awaiting-same-reviewer"
+    )
     result["scopeReceipt"] = {**receipt("scope.json"), "operations": 5, "occurrences": 23, "historicalProviderClues": 0, "focusedGmpClues": 4}
     result["measurementReceipt"] = {
         "semantic": {**receipt("measurement.json"), "cases": 8, "passed": 7, "expectedHardTimeouts": 1},
         "providers": {**receipt("provider-measurement.json"), "cases": 5, "coveredCaseCalls": {"pari": 3538, "gap": 0, "singular": 0}, "uncoveredProviders": ["maxima"]},
         "facts": receipt("evidence-facts.json"),
+        "review": receipt("review-receipt.json"),
+    }
+    result["evidenceAuthority"]["gateDerivation"] = {
+        "generator": "generate_assessment.py derive_gates()",
+        "reviewReceipt": "review-receipt.json",
+        "reviewDecision": review["currentDecision"],
+        "rule": "nine evidence gates are computed from checked artifacts; reviewedDispositionCandidate additionally requires an accepted independent-review receipt",
     }
     result["providerPolicy"]["collectorQualification"] = {
         "coveredZeroClaims": ["gap", "singular"],
@@ -227,10 +356,10 @@ def generate() -> dict[str, Any]:
             "zeroQualification": (
                 "covered-zero" if resolution["nativeCalls"] == 0 else "covered-positive"
             ),
-        }
+    }
     for package in result["workPackages"]:
-        review = PACKAGE_REVIEW[package["id"]]
-        package.update(review)
+        package_review = PACKAGE_REVIEW[package["id"]]
+        package.update(package_review)
         package["acceptanceReceiptId"] = f"receipt:{package['id']}"
         package["acceptanceReceiptContract"] = {
             "artifactKind": "sagejs-m2-work-package-acceptance",
@@ -251,7 +380,24 @@ def generate() -> dict[str, Any]:
         "independentReviewCyclesRequired": 2,
         "measurementReproductionModelEffort": "mechanical scripts; no model judgment required",
     })
-    result["gates"] = {key: True for key in result["gates"]}
+    low_path = critical_path(result["workPackages"], "low")
+    high_path = critical_path(result["workPackages"], "high")
+    result["effort"]["derivedCriticalPath"] = {
+        "lowPersonDays": low_path[0],
+        "highPersonDays": high_path[0],
+        "lowPathPackageIds": low_path[1],
+        "highPathPackageIds": high_path[1],
+    }
+    result["gates"] = derive_gates(
+        result, scope, measurement, providers, facts, review
+    )
+    if not all(
+        value
+        for name, value in result["gates"].items()
+        if name != "reviewedDispositionCandidate"
+    ):
+        failed = [name for name, value in result["gates"].items() if not value]
+        raise RuntimeError(f"derived feasibility gates failed: {failed}")
     return result
 
 

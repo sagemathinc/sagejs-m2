@@ -42,6 +42,22 @@ def jsonl(path: Path) -> Iterable[dict[str, Any]]:
             yield json.loads(line)
 
 
+def uncompressed_receipt(path: Path) -> dict[str, int | str]:
+    digest = hashlib.sha256()
+    byte_count = 0
+    row_count = 0
+    with gzip.open(path, "rb") as stream:
+        while chunk := stream.read(1024 * 1024):
+            digest.update(chunk)
+            byte_count += len(chunk)
+            row_count += chunk.count(b"\n")
+    return {
+        "bytes": byte_count,
+        "rows": row_count,
+        "sha256": digest.hexdigest(),
+    }
+
+
 def only(rows: Iterable[dict[str, Any]], predicate: Any, label: str) -> dict[str, Any]:
     selected = [row for row in rows if predicate(row)]
     if len(selected) != 1:
@@ -76,12 +92,95 @@ def generate(repo_root: Path) -> dict[str, Any]:
     if reviewed_cluster is None:
         raise RuntimeError("missing reviewed cluster")
 
+    frame_occurrences = {
+        occurrence["id"]: {
+            "owner": operation["owner"],
+            "path": operation["source"],
+            "line": occurrence["line"],
+        }
+        for operation in frame["operations"]
+        for occurrence in operation["occurrences"]
+    }
+    cluster_manifest_path = corpus / "clusters/manifest.json"
+    cluster_manifest = json.loads(cluster_manifest_path.read_text(encoding="utf-8"))
+    manifest_artifacts = {row["name"]: row for row in cluster_manifest["artifacts"]}
+    authoritative_occurrences: dict[str, dict[str, Any]] = {}
+    authoritative_shards: dict[str, dict[str, Any]] = {}
+    for path in sorted((corpus / "clusters").glob("input-occurrences-*.jsonl.gz")):
+        selected_in_shard = False
+        for row in jsonl(path):
+            if row["id"] not in frame_occurrences:
+                continue
+            if row["id"] in authoritative_occurrences:
+                raise RuntimeError(f"duplicate authoritative occurrence {row['id']}")
+            expected = frame_occurrences[row["id"]]
+            observed = {
+                "owner": row["doctestName"],
+                "path": row["path"],
+                "line": row["line"],
+            }
+            if observed != expected:
+                raise RuntimeError(
+                    f"authoritative occurrence mismatch for {row['id']}: "
+                    f"{observed!r} != {expected!r}"
+                )
+            source_file_sha256 = row["provenance"]["sourceFileSha256"]
+            if len(row["sourceSha256"]) != 64 or any(
+                character not in "0123456789abcdef" for character in row["sourceSha256"]
+            ):
+                raise RuntimeError(f"invalid logical source SHA for {row['id']}")
+            expected_file_sha256 = (
+                "113a58634d1c69bdaad604a82122e0ec1791394c20284312835e4472344c83af"
+                if row["path"].endswith("padic_generic_element.pyx")
+                else "972e4864bcee513a9dd7708830e0b25b2fe9fb474a4d3f82922c2c003fd0ff4b"
+            )
+            if source_file_sha256 != expected_file_sha256:
+                raise RuntimeError(f"source file SHA mismatch for {row['id']}")
+            authoritative_occurrences[row["id"]] = {
+                "id": row["id"],
+                **observed,
+                "sourceSha256": row["sourceSha256"],
+                "sourceFileSha256": source_file_sha256,
+                "inputShard": path.name,
+            }
+            selected_in_shard = True
+        if selected_in_shard:
+            manifest_row = manifest_artifacts.get(path.name)
+            if manifest_row is None:
+                raise RuntimeError(f"input-occurrence shard absent from manifest: {path.name}")
+            compressed_sha256 = sha256(path.read_bytes())
+            if compressed_sha256 != manifest_row["compressedSha256"]:
+                raise RuntimeError(f"input-occurrence shard digest mismatch: {path.name}")
+            expanded = uncompressed_receipt(path)
+            if expanded != {
+                "bytes": manifest_row["uncompressedBytes"],
+                "rows": manifest_row["rows"],
+                "sha256": manifest_row["uncompressedSha256"],
+            }:
+                raise RuntimeError(
+                    f"input-occurrence shard uncompressed receipt mismatch: {path.name}"
+                )
+            authoritative_shards[path.name] = {
+                "path": f"clusters/{path.name}",
+                "compressedBytes": manifest_row["compressedBytes"],
+                "compressedSha256": compressed_sha256,
+                "uncompressedBytes": manifest_row["uncompressedBytes"],
+                "uncompressedSha256": manifest_row["uncompressedSha256"],
+                "rows": manifest_row["rows"],
+            }
+
     frame_ids = {operation["id"] for operation in frame["operations"]}
     occurrence_ids = {
         occurrence["id"]
         for operation in frame["operations"]
         for occurrence in operation["occurrences"]
     }
+    if set(authoritative_occurrences) != occurrence_ids:
+        missing = sorted(occurrence_ids - set(authoritative_occurrences))
+        extra = sorted(set(authoritative_occurrences) - occurrence_ids)
+        raise RuntimeError(
+            f"authoritative occurrence frame incomplete: missing={missing}, extra={extra}"
+        )
     if frame_ids != set(reviewed_cluster["operationIds"]):
         raise RuntimeError("operation frame does not match reviewed cluster")
     if occurrence_ids != set(reviewed_cluster["occurrenceIds"]):
@@ -157,6 +256,13 @@ def generate(repo_root: Path) -> dict[str, Any]:
         },
         "selection": selected_cluster,
         "operations": frame["operations"],
+        "authoritativeOccurrenceBindings": [
+            authoritative_occurrences[occurrence_id]
+            for occurrence_id in sorted(authoritative_occurrences)
+        ],
+        "authoritativeInputOccurrenceShards": [
+            shard for _, shard in sorted(authoritative_shards.items())
+        ],
         "sourceFiles": source_files,
         "focusedProviderClueResolutions": focused_clues,
         "historicalProviderClueResolutions": [],
@@ -181,6 +287,7 @@ def generate(repo_root: Path) -> dict[str, Any]:
             "initialAssessmentCanonicalSha256": sha256(canonical(initial_assessment)),
             "backendCluesFileSha256": sha256(backend_clues_path.read_bytes()),
             "focusedProviderCluesCanonicalSha256": sha256(canonical(focused_clues)),
+            "clusterManifestSha256": sha256(cluster_manifest_path.read_bytes()),
         },
         "gates": {
             "exactClusterBound": True,

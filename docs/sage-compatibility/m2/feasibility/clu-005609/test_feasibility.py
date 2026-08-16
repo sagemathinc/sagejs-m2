@@ -34,6 +34,7 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         cls.measurement = load("measurement.json")
         cls.providers = load("provider-measurement.json")
         cls.facts = load("evidence-facts.json")
+        cls.review = load("review-receipt.json")
         cls.schema = load("assessment.schema.json")
         cls.assessment = load("assessment.json")
 
@@ -55,16 +56,83 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         )
         self.assertTrue(all(self.scope["gates"].values()))
 
+        expected = {
+            occurrence["id"]: {
+                "owner": operation["owner"],
+                "path": operation["source"],
+                "line": occurrence["line"],
+            }
+            for operation in self.scope["operations"]
+            for occurrence in operation["occurrences"]
+        }
+        bindings = {
+            row["id"]: row for row in self.scope["authoritativeOccurrenceBindings"]
+        }
+        self.assertEqual(set(bindings), set(expected))
+        self.assertEqual(len(bindings), 23)
+        for occurrence_id, authoritative in bindings.items():
+            for key, value in expected[occurrence_id].items():
+                self.assertEqual(authoritative[key], value)
+            self.assertRegex(authoritative["sourceSha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(authoritative["sourceFileSha256"], r"^[0-9a-f]{64}$")
+        corpus = REPO / "docs/sage-compatibility/generated/sage-10.9"
+        for shard in self.scope["authoritativeInputOccurrenceShards"]:
+            self.assertEqual(
+                shard["compressedSha256"], sha256(corpus / shard["path"])
+            )
+            self.assertGreater(shard["rows"], 0)
+            self.assertGreater(shard["uncompressedBytes"], shard["compressedBytes"])
+            self.assertRegex(shard["uncompressedSha256"], r"^[0-9a-f]{64}$")
+
     def test_derived_facts_and_assessment_are_reproducible(self) -> None:
+        self.assertNotIn("gates", load("assessment-source.json"))
+        self.assertNotIn(
+            "{key: True",
+            (HERE / "generate_assessment.py").read_text(encoding="utf-8"),
+        )
         for script in ("generate_evidence_facts.py", "generate_assessment.py"):
             subprocess.run(
                 [sys.executable, str(HERE / script), "--check"],
                 cwd=REPO,
                 check=True,
             )
+        generator_path = HERE / "generate_assessment.py"
+        spec = importlib.util.spec_from_file_location("clu_005609_assessment", generator_path)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        accepted_review = {**self.review, "currentDecision": "accepted"}
+        accepted_gates = module.derive_gates(
+            self.assessment,
+            self.scope,
+            self.measurement,
+            self.providers,
+            self.facts,
+            accepted_review,
+        )
+        self.assertTrue(all(accepted_gates.values()))
+        blocked_review = {**self.review, "currentDecision": "blocked"}
+        blocked_gates = module.derive_gates(
+            self.assessment,
+            self.scope,
+            self.measurement,
+            self.providers,
+            self.facts,
+            blocked_review,
+        )
+        self.assertFalse(blocked_gates["reviewedDispositionCandidate"])
+        self.assertTrue(
+            all(
+                value
+                for name, value in blocked_gates.items()
+                if name != "reviewedDispositionCandidate"
+            )
+        )
 
     def test_semantic_measurement_is_receipt_bound(self) -> None:
         inputs = self.measurement["inputs"]
+        self.assertEqual(inputs["runnerSha256"], sha256(HERE / "run_capped_probes.py"))
         self.assertEqual(inputs["probeSha256"], sha256(HERE / "probe_case.py"))
         self.assertEqual(
             inputs["operationFrameSha256"], sha256(HERE / "operation-frame.json")
@@ -162,7 +230,10 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         Draft202012Validator(self.schema).validate(self.assessment)
         self.assertEqual(set(self.schema["required"]), set(self.assessment))
         self.assertEqual(self.assessment["dispositionCandidate"], "bounded-feasibility")
-        self.assertEqual(self.assessment["reviewState"], "lane-reviewed-awaiting-integration-review")
+        self.assertEqual(
+            self.assessment["reviewState"],
+            "lane-remediated-awaiting-same-reviewer",
+        )
         self.assertEqual(
             self.assessment["scopeReceipt"]["sha256"], sha256(HERE / "scope.json")
         )
@@ -178,9 +249,23 @@ class FeasibilityAssessmentTest(unittest.TestCase):
             self.assessment["measurementReceipt"]["facts"]["sha256"],
             sha256(HERE / "evidence-facts.json"),
         )
+        self.assertEqual(
+            self.assessment["measurementReceipt"]["review"]["sha256"],
+            sha256(HERE / "review-receipt.json"),
+        )
         expected_gates = set(self.schema["properties"]["gates"]["required"])
         self.assertEqual(set(self.assessment["gates"]), expected_gates)
-        self.assertTrue(all(self.assessment["gates"].values()))
+        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
+        self.assertTrue(
+            all(
+                value
+                for name, value in self.assessment["gates"].items()
+                if name != "reviewedDispositionCandidate"
+            )
+        )
+        self.assertEqual(
+            self.review["currentDecision"], "pending-same-reviewer-re-review"
+        )
 
     def test_provider_zeros_are_qualified_by_collector_coverage(self) -> None:
         provider_facts = self.facts["providerCollectorFacts"]
@@ -262,6 +347,40 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         for package_id in package_ids:
             visit(package_id)
         self.assertEqual(visited, package_id_set)
+        memo: dict[tuple[str, str], int] = {}
+
+        def path_cost(package_id: str, bound: str) -> int:
+            key = (package_id, bound)
+            if key not in memo:
+                predecessor = max(
+                    (path_cost(item, bound) for item in by_id[package_id]["dependsOn"]),
+                    default=0,
+                )
+                memo[key] = predecessor + by_id[package_id][
+                    "estimateImplementerDays"
+                ][bound]
+            return memo[key]
+
+        derived = {
+            bound: max(path_cost(package_id, bound) for package_id in package_ids)
+            for bound in ("low", "high")
+        }
+        self.assertEqual(derived, {"low": 26, "high": 44})
+        self.assertEqual(
+            self.assessment["effort"]["forecastCriticalPathImplementerDays"],
+            derived,
+        )
+        self.assertEqual(
+            {
+                "low": self.assessment["effort"]["derivedCriticalPath"][
+                    "lowPersonDays"
+                ],
+                "high": self.assessment["effort"]["derivedCriticalPath"][
+                    "highPersonDays"
+                ],
+            },
+            derived,
+        )
         resolutions = self.assessment["historicalProviderResolution"]
         self.assertEqual(
             {row["operationId"] for row in resolutions}, covered

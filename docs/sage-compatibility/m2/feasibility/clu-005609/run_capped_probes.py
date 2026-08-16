@@ -139,6 +139,7 @@ def main() -> int:
             "pythonHashSeed": 0,
         },
         "inputs": {
+            "runnerSha256": sha256(Path(__file__).read_bytes()),
             "probeSha256": sha256(probe.read_bytes()),
             "operationFrameSha256": sha256(operation_frame.read_bytes()),
         },
