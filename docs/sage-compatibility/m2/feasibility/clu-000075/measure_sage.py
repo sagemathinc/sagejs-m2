@@ -65,10 +65,40 @@ from sage.calculus.calculus import symbolic_sum
 x = var('x')
 symbolic_sum(x, x, 1, 3)
 """,
+    "maxima-symbolic-product": """
+from sage.calculus.calculus import symbolic_product
+x = var('x')
+symbolic_product(x, x, 1, 3)
+""",
     "maxima-limit": """
 from sage.calculus.calculus import limit
 x = var('x')
 limit(sin(x)/x, x, 0)
+""",
+    "maxima-limit-minus": """
+from sage.calculus.calculus import limit
+x = var('x')
+limit(sin(x)/x, x, 0, dir='minus')
+""",
+    "maxima-limit-plus": """
+from sage.calculus.calculus import limit
+x = var('x')
+limit(sin(x)/x, x, 0, dir='plus')
+""",
+    "maxima-limit-taylor": """
+from sage.calculus.calculus import limit
+x = var('x')
+limit(sin(x)/x, x, 0, taylor=True)
+""",
+    "maxima-limit-taylor-minus": """
+from sage.calculus.calculus import limit
+x = var('x')
+limit(sin(x)/x, x, 0, taylor=True, dir='minus')
+""",
+    "maxima-limit-taylor-plus": """
+from sage.calculus.calculus import limit
+x = var('x')
+limit(sin(x)/x, x, 0, taylor=True, dir='plus')
 """,
     "maxima-laplace": """
 from sage.calculus.calculus import laplace
