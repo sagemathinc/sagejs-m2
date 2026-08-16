@@ -213,8 +213,8 @@ def main() -> int:
     parser.add_argument("--sage-prefix", type=Path, required=True)
     args = parser.parse_args()
     if args.case not in set(CASES) | {
-        "boundary-profile-sample": boundary_profile_sample,
-        "boundary-profile-full": boundary_profile_full,
+        "boundary-profile-sample",
+        "boundary-profile-full",
     }:
         parser.error(f"unknown case: {args.case}")
 
@@ -223,6 +223,7 @@ def main() -> int:
     started_cpu = time.process_time_ns()
     import_started = time.perf_counter_ns()
     from sage import all as sage_all
+    from sage.version import version as sage_version
 
     import_nanoseconds = time.perf_counter_ns() - import_started
     case_started = time.perf_counter_ns()
@@ -248,7 +249,7 @@ def main() -> int:
             "maxRssKilobytes": usage.ru_maxrss,
             "runtime": {
                 "python": platform.python_version(),
-                "sage": sage_all.SAGE_VERSION,
+                "sage": sage_version,
                 "machine": platform.machine(),
             },
         }
