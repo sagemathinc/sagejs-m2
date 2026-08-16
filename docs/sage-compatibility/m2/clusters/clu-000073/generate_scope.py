@@ -40,7 +40,7 @@ def only(rows: Iterable[dict[str, Any]], description: str) -> dict[str, Any]:
 def file_receipt(path: Path) -> dict[str, Any]:
     data = path.read_bytes()
     return {
-        "path": str(path.relative_to(REPO)),
+        "path": path.relative_to(REPO).as_posix(),
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
     }
@@ -195,8 +195,8 @@ def generate() -> dict[str, Any]:
             "pilotSelection": file_receipt(
                 REPO / "docs/sage-compatibility/m2/pilot-selection.json"
             ),
-            "canonicalOperationDirectory": str(
-                (GENERATED / "clusters").relative_to(REPO)
+            "canonicalOperationDirectory": (
+                (GENERATED / "clusters").relative_to(REPO).as_posix()
             ),
             "reviewRevision": "c7ebc850/23e12e2a",
         },
