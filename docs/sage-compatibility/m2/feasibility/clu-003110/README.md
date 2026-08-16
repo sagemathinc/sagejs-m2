@@ -6,7 +6,7 @@ all 58 module provider clues: 18 historical PARI/Singular clues and 40 focused
 FLINT/fplll/GMP/LinBox/NTL clues, including the two declarations in the `.pxd`
 source that are not in the `.pyx` clue frame.
 
-Disposition candidate: **bounded feasibility, awaiting independent review**.
+Disposition: **independently reviewed bounded feasibility**.
 
 The pinned Sage 10.9 oracle completes all 17 selected operations. The slowest
 small semantic case is the integer-valued-polynomial pair at 0.389 seconds;

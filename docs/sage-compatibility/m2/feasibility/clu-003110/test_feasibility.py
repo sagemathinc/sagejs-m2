@@ -76,10 +76,9 @@ class FeasibilityEvidenceTest(unittest.TestCase):
             self.assertEqual(row["platformPolicy"]["nativeWindowsX64"], "required")
             self.assertTrue(row["platformPolicy"]["dynamicFallback"].startswith("required"))
 
-    def test_all_pre_review_gates_pass(self) -> None:
+    def test_all_reviewed_gates_pass(self) -> None:
         gates = self.assessment["gates"]
-        self.assertFalse(gates["reviewedDispositionCandidate"])
-        self.assertTrue(all(value for key, value in gates.items() if key != "reviewedDispositionCandidate"))
+        self.assertTrue(all(gates.values()))
 
 
 if __name__ == "__main__":
