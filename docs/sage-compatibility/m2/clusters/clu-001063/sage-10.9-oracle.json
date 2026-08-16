@@ -1,0 +1,44 @@
+{
+  "cases": {
+    "callables": {
+      "change_ring": true,
+      "groebner_basis": true,
+      "monomial": true
+    },
+    "idealProtocol": {
+      "generators": [
+        "x*y - 1",
+        "y^2 - x"
+      ],
+      "ring": "Multivariate Polynomial Ring in x, y over Rational Field"
+    },
+    "providerFailure": {
+      "message": "'NoneType' object has no attribute 'eval'",
+      "type": "AttributeError"
+    },
+    "ringProtocol": {
+      "generators": [
+        "x",
+        "y"
+      ],
+      "monomialWitness": "2*x*y^2",
+      "ngens": 2,
+      "termOrder": "Degree reverse lexicographic term order"
+    }
+  },
+  "coverage": "representative-not-complete",
+  "independentInvariants": {
+    "callables": true,
+    "idealProtocol": false,
+    "providerFailure": false,
+    "ringProtocol": true
+  },
+  "runtime": {
+    "executable": "/opt/cocalc-webdev-python/bin/python3",
+    "executableSha256": "fa9796cd3a30878e11a2f40372f773d3fcd913fff35e5bee8dd9a036e22e93ab",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.43"
+  },
+  "sageVersion": "10.9.post1",
+  "schemaVersion": 1,
+  "scriptSha256": "507375de4db994c47d3cd32b70d8a4ac720dd6b3b506a816e9bc09d0eb01537f"
+}
