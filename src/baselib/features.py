@@ -278,14 +278,10 @@ class PythonModule(Feature):
         try:
             _import_feature_module(self.name)
         except ImportError as exception:
-            message = str(exception)
-            first_component = self.name.split(".")[0]
-            if message == "No module named '" + first_component + "'":
-                message = "No module named '" + self.name + "'"
             return FeatureTestResult(
                 self,
                 False,
-                reason="Failed to import `" + self.name + "`: " + message,
+                reason="Failed to import `" + self.name + "`: " + str(exception),
             )
         return FeatureTestResult(
             self,
@@ -311,6 +307,28 @@ class JoinFeature(Feature):
     ) -> None:
         if getattr(self, "_feature_initialized", False):
             return
+        if spkg is None:
+            spkgs = []
+            for feature in features:
+                if feature.spkg and feature.spkg not in spkgs:
+                    spkgs.append(feature.spkg)
+            if len(spkgs) > 1:
+                raise ValueError(
+                    "given features have more than one spkg; provide spkg argument"
+                )
+            if len(spkgs) == 1:
+                spkg = spkgs[0]
+        if url is None:
+            urls = []
+            for feature in features:
+                if feature.url and feature.url not in urls:
+                    urls.append(feature.url)
+            if len(urls) > 1:
+                raise ValueError(
+                    "given features have more than one url; provide url argument"
+                )
+            if len(urls) == 1:
+                url = urls[0]
         if type is None:
             if any(feature._spkg_type() == "experimental" for feature in features):
                 type = "experimental"

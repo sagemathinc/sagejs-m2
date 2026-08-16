@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-interface-feature-benchmark-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "host",
+    "platform",
+    "nodeVersion",
+    "workload",
+    "invariantSha256",
+    "processMaxRssBytes"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-interface-feature-benchmark" },
+    "clusterId": { "const": "clu-003998" },
+    "host": { "type": "string", "minLength": 1 },
+    "platform": { "pattern": "^[a-z0-9]+-[a-z0-9]+$" },
+    "nodeVersion": { "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+" },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "samplesPerRung", "rungs"],
+      "properties": {
+        "operation": { "const": "cached PythonModule('sys').is_present()" },
+        "samplesPerRung": { "const": 5 },
+        "rungs": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "prefixItems": [
+            { "$ref": "#/$defs/rung1" },
+            { "$ref": "#/$defs/rung10" },
+            { "$ref": "#/$defs/rung100" },
+            { "$ref": "#/$defs/rung1000" },
+            { "$ref": "#/$defs/rung10000" }
+          ],
+          "items": false
+        }
+      }
+    },
+    "invariantSha256": { "$ref": "#/$defs/sha256" },
+    "processMaxRssBytes": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "baseRung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repetitions",
+        "samplesNanoseconds",
+        "medianNanoseconds",
+        "allPresent"
+      ],
+      "properties": {
+        "repetitions": { "type": "integer", "minimum": 1 },
+        "samplesNanoseconds": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "medianNanoseconds": { "type": "integer", "minimum": 1 },
+        "allPresent": { "const": true }
+      }
+    },
+    "rung1": {
+      "allOf": [
+        { "$ref": "#/$defs/baseRung" },
+        { "properties": { "repetitions": { "const": 1 } } }
+      ]
+    },
+    "rung10": {
+      "allOf": [
+        { "$ref": "#/$defs/baseRung" },
+        { "properties": { "repetitions": { "const": 10 } } }
+      ]
+    },
+    "rung100": {
+      "allOf": [
+        { "$ref": "#/$defs/baseRung" },
+        { "properties": { "repetitions": { "const": 100 } } }
+      ]
+    },
+    "rung1000": {
+      "allOf": [
+        { "$ref": "#/$defs/baseRung" },
+        { "properties": { "repetitions": { "const": 1000 } } }
+      ]
+    },
+    "rung10000": {
+      "allOf": [
+        { "$ref": "#/$defs/baseRung" },
+        { "properties": { "repetitions": { "const": 10000 } } }
+      ]
+    }
+  }
+}

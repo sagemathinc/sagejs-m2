@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-interface-feature-authority-v1.json",
+  "title": "Sage.js M2 InterfaceFeature authority binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "portfolioId",
+    "selectionStratum",
+    "source",
+    "operationBindings",
+    "coverage",
+    "staticProviderClues",
+    "workflow",
+    "authorityReceipts"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-interface-feature-authority" },
+    "clusterId": { "const": "clu-003998" },
+    "portfolioId": { "type": "string", "minLength": 1 },
+    "selectionStratum": { "type": "string", "minLength": 1 },
+    "source": { "$ref": "#/$defs/source" },
+    "operationBindings": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": { "$ref": "#/$defs/binding" }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationCount",
+        "occurrenceCount",
+        "reviewedAssignmentCount",
+        "allOccurrencesRunnable"
+      ],
+      "properties": {
+        "operationCount": { "const": 15 },
+        "occurrenceCount": { "const": 43 },
+        "reviewedAssignmentCount": { "const": 43 },
+        "allOccurrencesRunnable": { "const": false }
+      }
+    },
+    "staticProviderClues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "count",
+        "ids",
+        "historicalProvidersInCluster",
+        "nearbyStaticClueIds",
+        "disposition"
+      ],
+      "properties": {
+        "count": { "const": 0 },
+        "ids": { "const": [] },
+        "historicalProvidersInCluster": { "const": [] },
+        "nearbyStaticClueIds": { "const": [] },
+        "disposition": { "const": "none-present" }
+      }
+    },
+    "workflow": { "$ref": "#/$defs/workflow" },
+    "authorityReceipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pilotSelection", "workflowSource", "reviewRevision"],
+      "properties": {
+        "pilotSelection": { "$ref": "#/$defs/receipt" },
+        "workflowSource": { "$ref": "#/$defs/receipt" },
+        "reviewRevision": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "module",
+        "sageVersion",
+        "sageSourceCommit",
+        "sha256"
+      ],
+      "properties": {
+        "path": { "const": "src/sage/features/interfaces.py" },
+        "module": { "const": "sage.features.interfaces" },
+        "sageVersion": { "const": "10.9" },
+        "sageSourceCommit": { "pattern": "^[0-9a-f]{40}$" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "doctestName", "owner", "module"],
+      "properties": {
+        "id": { "pattern": "^op-[0-9a-f]{24}$" },
+        "kind": { "type": "string", "minLength": 1 },
+        "doctestName": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string", "minLength": 1 },
+        "module": { "const": "sage.features.interfaces" }
+      }
+    },
+    "occurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "line",
+        "endLine",
+        "nativeDisposition",
+        "sourceSha256"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/sha256" },
+        "kind": { "type": "string", "minLength": 1 },
+        "line": { "type": "integer", "minimum": 1 },
+        "endLine": { "type": "integer", "minimum": 1 },
+        "nativeDisposition": {
+          "enum": ["runnable", "special-excluded"]
+        },
+        "sourceSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "occurrences"],
+      "properties": {
+        "operation": { "$ref": "#/$defs/operation" },
+        "occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/occurrence" }
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "coverageKind",
+        "traceToken",
+        "status",
+        "statementExampleIds",
+        "statementStatuses",
+        "pythonBoundaryCallCount",
+        "providerModulesImported",
+        "wallNanoseconds",
+        "cpuNanoseconds",
+        "maxRssKilobytes"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "coverageKind": { "const": "exact-selected-operation" },
+        "traceToken": { "type": "string", "minLength": 1 },
+        "status": { "const": "passed" },
+        "statementExampleIds": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/sha256" }
+        },
+        "statementStatuses": {
+          "const": [
+            "passed",
+            "passed",
+            "passed",
+            "expected-exception-observed",
+            "passed"
+          ]
+        },
+        "pythonBoundaryCallCount": { "const": 16 },
+        "providerModulesImported": { "const": [] },
+        "wallNanoseconds": { "type": "integer", "minimum": 1 },
+        "cpuNanoseconds": { "type": "integer", "minimum": 1 },
+        "maxRssKilobytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

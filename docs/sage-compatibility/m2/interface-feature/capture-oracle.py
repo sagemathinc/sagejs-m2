@@ -17,6 +17,7 @@ from sage.features import (
     FeatureNotPresentError,
     PythonModule,
 )
+from sage.features.join_feature import JoinFeature
 from sage.features.interfaces import (
     InterfaceFeature,
     Regina,
@@ -124,6 +125,7 @@ def capture() -> dict[str, object]:
 
     missing_module = PythonModule("m2_feature_module_that_does_not_exist")
     missing_result = missing_module.is_present()
+    dotted_missing = PythonModule("m2_missing_parent.m2_missing_child").is_present()
     missing_interface = InterfaceFeature(
         "missing",
         "m2_feature_module_that_does_not_exist",
@@ -166,6 +168,56 @@ def capture() -> dict[str, object]:
 
     normalized_string = InterfaceFeature("probe", synthetic.__name__)
     normalized_feature = InterfaceFeature("probe", PythonModule(synthetic.__name__))
+    inherited_join = JoinFeature(
+        "m2_join_inherited",
+        (
+            Feature(
+                "m2_join_child",
+                spkg="m2-spkg",
+                url="https://example.invalid/m2-join",
+            ),
+        ),
+    )
+    same_metadata_join = JoinFeature(
+        "m2_join_same_metadata",
+        (
+            Feature("m2_join_same_a", spkg="same-spkg", url="same-url"),
+            Feature("m2_join_same_b", spkg="same-spkg", url="same-url"),
+        ),
+    )
+    try:
+        JoinFeature(
+            "m2_join_conflicting_spkg",
+            (
+                Feature("m2_join_spkg_a", spkg="spkg-a"),
+                Feature("m2_join_spkg_b", spkg="spkg-b"),
+            ),
+        )
+    except ValueError as exception:
+        conflicting_spkg = str(exception)
+    else:
+        raise AssertionError("conflicting child spkg values were accepted")
+    try:
+        JoinFeature(
+            "m2_join_conflicting_url",
+            (
+                Feature("m2_join_url_a", url="url-a"),
+                Feature("m2_join_url_b", url="url-b"),
+            ),
+        )
+    except ValueError as exception:
+        conflicting_url = str(exception)
+    else:
+        raise AssertionError("conflicting child url values were accepted")
+    explicit_join = JoinFeature(
+        "m2_join_explicit",
+        (
+            Feature("m2_join_explicit_a", spkg="spkg-a", url="url-a"),
+            Feature("m2_join_explicit_b", spkg="spkg-b", url="url-b"),
+        ),
+        spkg="join-spkg",
+        url="join-url",
+    )
     named = list(all_features())
     regina = Regina()
 
@@ -188,6 +240,7 @@ def capture() -> dict[str, object]:
                 "presentReason": PythonModule("sys").is_present().reason,
                 "missingRepr": repr(missing_result),
                 "missingReason": missing_result.reason,
+                "dottedMissingReason": dotted_missing.reason,
                 "positionalIdentity": PythonModule("sys") is PythonModule("sys"),
                 "keywordIdentityDiffers": PythonModule("sys")
                 is not PythonModule(name="sys"),
@@ -215,6 +268,16 @@ def capture() -> dict[str, object]:
                 "hiddenResolution": hidden_resolution,
                 "isHidden": hidden_state,
                 "unhideRestoresCachedIdentity": unhidden is counting_first,
+            },
+            "joinMetadata": {
+                "inheritedSpkg": inherited_join.spkg,
+                "inheritedUrl": inherited_join.url,
+                "sameSpkg": same_metadata_join.spkg,
+                "sameUrl": same_metadata_join.url,
+                "conflictingSpkgError": conflicting_spkg,
+                "conflictingUrlError": conflicting_url,
+                "explicitSpkg": explicit_join.spkg,
+                "explicitUrl": explicit_join.url,
             },
             "requireError": require_error,
             "requireErrorArgs": require_error_args,

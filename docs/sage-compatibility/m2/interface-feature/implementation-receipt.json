@@ -1,61 +1,125 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "artifactKind": "sagejs-m2-interface-feature-implementation-receipt",
   "clusterId": "clu-003998",
-  "status": "implementation-complete-platform-receipts-pending",
-  "selectionStratum": "breadth",
+  "status": "implementation-complete-shared-integration-and-platform-ci-pending",
   "scope": {
+    "selectionStratum": "breadth",
+    "authority": "authority.json",
     "operationCount": 15,
     "occurrenceCount": 43,
-    "operationIdsAuthority": "sage-10.9.json#/coverage/operationIds",
-    "occurrenceIdsAuthority": "sage-10.9.json#/coverage/occurrenceIds"
+    "runnableOccurrenceCount": 40,
+    "specialExcludedOccurrenceCount": 3
   },
   "implementation": {
     "source": "src/baselib/features.py",
-    "architecture": "dynamic-python",
+    "module": "sagejs._baselib.features",
+    "architecture": "ordinary-cpython-parseable-dynamic-python",
     "fallback": "same-source",
     "nativeDependencies": [],
+    "externalProviders": [],
     "externalCasRuntimeRequired": false,
-    "module": "sagejs._baselib.features"
+    "filesystemDependency": false,
+    "platformSpecificBranch": false
   },
   "correctness": {
     "sageOracle": "sage-10.9.json",
+    "sageOracleSchema": "sage-10.9.schema.json",
     "capture": "capture-oracle.py",
     "focusedTest": "test/features.cjs",
     "sageVersion": "10.9",
     "sageSourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
-    "fixtureSha256": "a996a7449f30497a905f22a6a16253dc6b65982a736631aad6dbd029307fe3d2"
+    "sageOracleSha256": "1b3bcfaeeb6167d2d9e261814858776f3fdc9aceb42a263cdf46115bfb0756d7",
+    "authoritySha256": "a5108dd928ba286f86e869c33e11cce779f77d71bad3266426a4fe92bb54acf7",
+    "focusedTestResult": {
+      "passed": 5,
+      "failed": 0,
+      "durationMilliseconds": 2458.698785,
+      "maximumResidentSetKilobytes": 226420
+    },
+    "validation": {
+      "cpythonParse": "passed",
+      "directPyright": "passed-zero-errors",
+      "baselibStrict": "passed-101-modules-zero-errors",
+      "compilerSuite": "passed-15-runnable-17-historical-skipped",
+      "architectureCheck": "blocked-only-by-shared-package-graph-owner"
+    }
   },
   "performance": {
     "motivated": false,
-    "benchmarkRequired": false,
-    "reason": "Feature probing is cached and external interface startup dominates the constant-size dispatch."
+    "benchmark": "benchmark.json",
+    "benchmarkSchema": "benchmark.schema.json",
+    "benchmarkSha256": "d14df7fe3156be8d77c8bd7ee937beb33f85bd1a35bcff30e3d3fc9716774c18",
+    "ladderRepetitions": [1, 10, 100, 1000, 10000],
+    "samplesPerRung": 5,
+    "invariant": "Every cached PythonModule('sys') result remained truthy.",
+    "interpretation": "The ladder is a deterministic regression baseline, not a performance claim; import and interface process startup dominate practical use."
   },
-  "portability": {
-    "policy": "required",
-    "nativeCode": false,
-    "filesystemDependency": false,
-    "platformSpecificBranch": false,
-    "validated": [
-      {
-        "platform": "linux-x64",
-        "host": "compute-vm",
-        "node": "26.5.1",
-        "commands": [
-          "pnpm build",
-          "node --test test/features.cjs",
-          "/home/user/opt/sage-10.9/bin/python capture-oracle.py --check",
-          "pnpm exec pyright src/baselib/features.py",
-          "python3 -m py_compile src/baselib/features.py",
-          "pnpm test:compiler"
-        ],
-        "result": "passed"
-      }
+  "resources": {
+    "host": "compute-vm",
+    "cpu": "AMD EPYC 7B13",
+    "logicalCpuCount": 60,
+    "threadsPerCore": 1,
+    "memoryBytes": 253325811712,
+    "swapBytes": 0,
+    "homeFilesystemBytes": 527295578112,
+    "homeFilesystemAvailableBytes": 503583346688,
+    "worktreeBytesAfterBuild": 1926730534,
+    "focusedTestMaximumResidentSetKilobytes": 226420,
+    "benchmarkProcessMaximumResidentSetBytes": 241180672,
+    "minimumRecommended": {
+      "cpuCount": 2,
+      "memoryBytes": 2147483648,
+      "freeDiskBytesForFocusedValidation": 2147483648,
+      "note": "The implementation itself adds no persistent database, native artifact, worker, or service; the larger disk figure is for a full Sage.js build."
+    }
+  },
+  "effort": {
+    "agentModel": "Codex, GPT-5 family",
+    "reasoningEffort": "inherited from orchestration; exact setting not exposed to this lane",
+    "estimatedHumanEquivalentPersonDays": {
+      "implementationAndDifferentialTests": "1-2",
+      "independentReviewAndIntegration": "0.5-1"
+    },
+    "failedApproaches": [
+      "A custom metaclass call hook was rejected because the compiler bypasses it and class objects are unhashable in the current runtime.",
+      "importlib.import_module was rejected because the compiled importlib closure raised a ReferenceError; the ordinary __import__ boundary is portable.",
+      "Rewriting a missing dotted import to the requested full module name was rejected because Sage preserves the ImportError text emitted by the loader.",
+      "The first JoinFeature implementation omitted Sage's inherited and conflicting child spkg/url rules; independent review caught the gap."
     ]
   },
+  "portability": {
+    "policy": "native-windows-x64-first-class",
+    "fallbackSemantics": "The same CPython-parseable code path uses only language-level imports, attributes, lists, and exceptions on every platform.",
+    "linuxX64": {
+      "host": "compute-vm",
+      "kernel": "Linux 6.17.0-1022-gcp x86_64",
+      "node": "26.5.1",
+      "status": "passed"
+    },
+    "nativeWindowsX64": {
+      "status": "ci-receipt-pending",
+      "expectedFallback": "same-source",
+      "nativeDependency": false
+    }
+  },
+  "review": {
+    "firstIndependentReview": {
+      "tip": "19b3a7adfae572e6445e18ae4fe8acd4f650b18a",
+      "verdict": "BLOCK",
+      "findings": [
+        "JoinFeature did not inherit unambiguous child spkg/url metadata or reject conflicts.",
+        "PythonModule rewrote raw dotted ImportError text.",
+        "Authority generation and benchmark/resource/effort receipts needed strengthening."
+      ]
+    },
+    "resolution": "All implementation-local findings have differential cases and deterministic evidence at this revision.",
+    "secondIndependentReview": "pending"
+  },
   "remainingIntegration": [
-    "Record Linux x64, Linux arm64, Windows x64, and macOS arm64 CI receipts.",
     "Assign src/baselib/features.py to core-runtime in architecture/package-graph.json.",
     "Add src/baselib/features.py to the shared pyrightconfig.json strict include.",
-    "Add the required shared sage.features.interfaces package alias for the canonical cluster owner path."
+    "Add the canonical sage.features.interfaces package alias through the shared package owner.",
+    "Record native Windows x64 and remaining platform CI receipts."
   ]
 }

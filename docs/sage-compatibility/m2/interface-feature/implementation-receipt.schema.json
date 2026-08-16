@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-interface-feature-implementation-receipt-v2.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "artifactKind", "clusterId", "status", "scope",
+    "implementation", "correctness", "performance", "resources", "effort",
+    "portability", "review", "remainingIntegration"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "artifactKind": { "const": "sagejs-m2-interface-feature-implementation-receipt" },
+    "clusterId": { "const": "clu-003998" },
+    "status": { "const": "implementation-complete-shared-integration-and-platform-ci-pending" },
+    "scope": { "$ref": "#/$defs/scope" },
+    "implementation": { "$ref": "#/$defs/implementation" },
+    "correctness": { "$ref": "#/$defs/correctness" },
+    "performance": { "$ref": "#/$defs/performance" },
+    "resources": { "$ref": "#/$defs/resources" },
+    "effort": { "$ref": "#/$defs/effort" },
+    "portability": { "$ref": "#/$defs/portability" },
+    "review": { "$ref": "#/$defs/review" },
+    "remainingIntegration": {
+      "type": "array", "minItems": 4, "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nonempty": { "type": "string", "minLength": 1 },
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["selectionStratum", "authority", "operationCount", "occurrenceCount", "runnableOccurrenceCount", "specialExcludedOccurrenceCount"],
+      "properties": {
+        "selectionStratum": { "const": "breadth" }, "authority": { "const": "authority.json" },
+        "operationCount": { "const": 15 }, "occurrenceCount": { "const": 43 },
+        "runnableOccurrenceCount": { "const": 40 }, "specialExcludedOccurrenceCount": { "const": 3 }
+      }
+    },
+    "implementation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "module", "architecture", "fallback", "nativeDependencies", "externalProviders", "externalCasRuntimeRequired", "filesystemDependency", "platformSpecificBranch"],
+      "properties": {
+        "source": { "const": "src/baselib/features.py" }, "module": { "const": "sagejs._baselib.features" },
+        "architecture": { "$ref": "#/$defs/nonempty" }, "fallback": { "const": "same-source" },
+        "nativeDependencies": { "const": [] }, "externalProviders": { "const": [] },
+        "externalCasRuntimeRequired": { "const": false }, "filesystemDependency": { "const": false },
+        "platformSpecificBranch": { "const": false }
+      }
+    },
+    "correctness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sageOracle", "sageOracleSchema", "capture", "focusedTest", "sageVersion", "sageSourceCommit", "sageOracleSha256", "authoritySha256", "focusedTestResult", "validation"],
+      "properties": {
+        "sageOracle": { "const": "sage-10.9.json" }, "sageOracleSchema": { "const": "sage-10.9.schema.json" },
+        "capture": { "const": "capture-oracle.py" }, "focusedTest": { "const": "test/features.cjs" },
+        "sageVersion": { "const": "10.9" }, "sageSourceCommit": { "pattern": "^[0-9a-f]{40}$" },
+        "sageOracleSha256": { "$ref": "#/$defs/sha256" }, "authoritySha256": { "$ref": "#/$defs/sha256" },
+        "focusedTestResult": {
+          "type": "object", "additionalProperties": false,
+          "required": ["passed", "failed", "durationMilliseconds", "maximumResidentSetKilobytes"],
+          "properties": { "passed": { "const": 5 }, "failed": { "const": 0 }, "durationMilliseconds": { "type": "number", "exclusiveMinimum": 0 }, "maximumResidentSetKilobytes": { "type": "integer", "minimum": 1 } }
+        },
+        "validation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["cpythonParse", "directPyright", "baselibStrict", "compilerSuite", "architectureCheck"],
+          "properties": {
+            "cpythonParse": { "const": "passed" },
+            "directPyright": { "const": "passed-zero-errors" },
+            "baselibStrict": { "const": "passed-101-modules-zero-errors" },
+            "compilerSuite": { "const": "passed-15-runnable-17-historical-skipped" },
+            "architectureCheck": { "const": "blocked-only-by-shared-package-graph-owner" }
+          }
+        }
+      }
+    },
+    "performance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["motivated", "benchmark", "benchmarkSchema", "benchmarkSha256", "ladderRepetitions", "samplesPerRung", "invariant", "interpretation"],
+      "properties": {
+        "motivated": { "const": false }, "benchmark": { "const": "benchmark.json" }, "benchmarkSchema": { "const": "benchmark.schema.json" },
+        "benchmarkSha256": { "$ref": "#/$defs/sha256" }, "ladderRepetitions": { "const": [1, 10, 100, 1000, 10000] },
+        "samplesPerRung": { "const": 5 }, "invariant": { "$ref": "#/$defs/nonempty" }, "interpretation": { "$ref": "#/$defs/nonempty" }
+      }
+    },
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["host", "cpu", "logicalCpuCount", "threadsPerCore", "memoryBytes", "swapBytes", "homeFilesystemBytes", "homeFilesystemAvailableBytes", "worktreeBytesAfterBuild", "focusedTestMaximumResidentSetKilobytes", "benchmarkProcessMaximumResidentSetBytes", "minimumRecommended"],
+      "properties": {
+        "host": { "const": "compute-vm" }, "cpu": { "$ref": "#/$defs/nonempty" },
+        "logicalCpuCount": { "type": "integer", "minimum": 1 }, "threadsPerCore": { "type": "integer", "minimum": 1 },
+        "memoryBytes": { "type": "integer", "minimum": 1 }, "swapBytes": { "type": "integer", "minimum": 0 },
+        "homeFilesystemBytes": { "type": "integer", "minimum": 1 }, "homeFilesystemAvailableBytes": { "type": "integer", "minimum": 1 },
+        "worktreeBytesAfterBuild": { "type": "integer", "minimum": 1 }, "focusedTestMaximumResidentSetKilobytes": { "type": "integer", "minimum": 1 },
+        "benchmarkProcessMaximumResidentSetBytes": { "type": "integer", "minimum": 1 },
+        "minimumRecommended": {
+          "type": "object", "additionalProperties": false,
+          "required": ["cpuCount", "memoryBytes", "freeDiskBytesForFocusedValidation", "note"],
+          "properties": { "cpuCount": { "type": "integer", "minimum": 1 }, "memoryBytes": { "type": "integer", "minimum": 1 }, "freeDiskBytesForFocusedValidation": { "type": "integer", "minimum": 1 }, "note": { "$ref": "#/$defs/nonempty" } }
+        }
+      }
+    },
+    "effort": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agentModel", "reasoningEffort", "estimatedHumanEquivalentPersonDays", "failedApproaches"],
+      "properties": {
+        "agentModel": { "$ref": "#/$defs/nonempty" }, "reasoningEffort": { "$ref": "#/$defs/nonempty" },
+        "estimatedHumanEquivalentPersonDays": {
+          "type": "object", "additionalProperties": false,
+          "required": ["implementationAndDifferentialTests", "independentReviewAndIntegration"],
+          "properties": { "implementationAndDifferentialTests": { "$ref": "#/$defs/nonempty" }, "independentReviewAndIntegration": { "$ref": "#/$defs/nonempty" } }
+        },
+        "failedApproaches": { "type": "array", "minItems": 4, "items": { "$ref": "#/$defs/nonempty" } }
+      }
+    },
+    "portability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["policy", "fallbackSemantics", "linuxX64", "nativeWindowsX64"],
+      "properties": {
+        "policy": { "const": "native-windows-x64-first-class" }, "fallbackSemantics": { "$ref": "#/$defs/nonempty" },
+        "linuxX64": { "type": "object", "additionalProperties": false, "required": ["host", "kernel", "node", "status"], "properties": { "host": { "const": "compute-vm" }, "kernel": { "$ref": "#/$defs/nonempty" }, "node": { "$ref": "#/$defs/nonempty" }, "status": { "const": "passed" } } },
+        "nativeWindowsX64": { "type": "object", "additionalProperties": false, "required": ["status", "expectedFallback", "nativeDependency"], "properties": { "status": { "const": "ci-receipt-pending" }, "expectedFallback": { "const": "same-source" }, "nativeDependency": { "const": false } } }
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["firstIndependentReview", "resolution", "secondIndependentReview"],
+      "properties": {
+        "firstIndependentReview": { "type": "object", "additionalProperties": false, "required": ["tip", "verdict", "findings"], "properties": { "tip": { "pattern": "^[0-9a-f]{40}$" }, "verdict": { "const": "BLOCK" }, "findings": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/nonempty" } } } },
+        "resolution": { "$ref": "#/$defs/nonempty" }, "secondIndependentReview": { "const": "pending" }
+      }
+    }
+  }
+}

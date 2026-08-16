@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-interface-feature-sage-oracle-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "clusterId", "oracle", "coverage", "facts"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "clusterId": { "const": "clu-003998" },
+    "oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sageVersion",
+        "sageSourceCommit",
+        "featureSourceSha256",
+        "interfaceSourceSha256"
+      ],
+      "properties": {
+        "sageVersion": { "const": "10.9" },
+        "sageSourceCommit": { "pattern": "^[0-9a-f]{40}$" },
+        "featureSourceSha256": { "$ref": "#/$defs/sha256" },
+        "interfaceSourceSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operationIds", "occurrenceIds"],
+      "properties": {
+        "operationIds": {
+          "type": "array",
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true,
+          "items": { "pattern": "^op-[0-9a-f]{24}$" }
+        },
+        "occurrenceIds": {
+          "type": "array",
+          "minItems": 43,
+          "maxItems": 43,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pythonModule",
+        "interface",
+        "cacheAndHide",
+        "joinMetadata",
+        "requireError",
+        "requireErrorArgs",
+        "allFeatures"
+      ],
+      "properties": {
+        "pythonModule": { "$ref": "#/$defs/pythonModule" },
+        "interface": { "$ref": "#/$defs/interface" },
+        "cacheAndHide": { "$ref": "#/$defs/cacheAndHide" },
+        "joinMetadata": { "$ref": "#/$defs/joinMetadata" },
+        "requireError": { "type": "string", "minLength": 1 },
+        "requireErrorArgs": { "type": "string", "minLength": 1 },
+        "allFeatures": { "$ref": "#/$defs/allFeatures" }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "string": { "type": "string" },
+    "pythonModule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "presentRepr", "presentReason", "missingRepr", "missingReason",
+        "dottedMissingReason", "positionalIdentity", "keywordIdentityDiffers"
+      ],
+      "properties": {
+        "presentRepr": { "$ref": "#/$defs/string" },
+        "presentReason": { "$ref": "#/$defs/string" },
+        "missingRepr": { "$ref": "#/$defs/string" },
+        "missingReason": { "$ref": "#/$defs/string" },
+        "dottedMissingReason": { "$ref": "#/$defs/string" },
+        "positionalIdentity": { "const": true },
+        "keywordIdentityDiffers": { "const": true }
+      }
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalizedIdentity", "moduleType", "functionalRepr",
+        "functionalCachedIdentity", "functionalCalls", "missingRepr",
+        "missingResultBelongsToModule", "noAttributeRepr",
+        "noAttributeReason", "brokenReason"
+      ],
+      "properties": {
+        "normalizedIdentity": { "const": true },
+        "moduleType": { "const": "PythonModule" },
+        "functionalRepr": { "$ref": "#/$defs/string" },
+        "functionalCachedIdentity": { "const": true },
+        "functionalCalls": { "const": ["2+3"] },
+        "missingRepr": { "$ref": "#/$defs/string" },
+        "missingResultBelongsToModule": { "const": true },
+        "noAttributeRepr": { "$ref": "#/$defs/string" },
+        "noAttributeReason": { "$ref": "#/$defs/string" },
+        "brokenReason": { "$ref": "#/$defs/string" }
+      }
+    },
+    "cacheAndHide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawValueRepr", "cachedIdentity", "callsAfterCachedAndIsHidden",
+        "hiddenRepr", "hiddenReason", "hiddenResultsDiffer",
+        "hiddenResolution", "isHidden", "unhideRestoresCachedIdentity"
+      ],
+      "properties": {
+        "rawValueRepr": { "$ref": "#/$defs/string" },
+        "cachedIdentity": { "const": true },
+        "callsAfterCachedAndIsHidden": { "const": 2 },
+        "hiddenRepr": { "$ref": "#/$defs/string" },
+        "hiddenReason": { "$ref": "#/$defs/string" },
+        "hiddenResultsDiffer": { "const": true },
+        "hiddenResolution": { "$ref": "#/$defs/string" },
+        "isHidden": { "const": true },
+        "unhideRestoresCachedIdentity": { "const": true }
+      }
+    },
+    "joinMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inheritedSpkg", "inheritedUrl", "sameSpkg", "sameUrl",
+        "conflictingSpkgError", "conflictingUrlError", "explicitSpkg", "explicitUrl"
+      ],
+      "properties": {
+        "inheritedSpkg": { "const": "m2-spkg" },
+        "inheritedUrl": { "const": "https://example.invalid/m2-join" },
+        "sameSpkg": { "const": "same-spkg" },
+        "sameUrl": { "const": "same-url" },
+        "conflictingSpkgError": { "const": "given features have more than one spkg; provide spkg argument" },
+        "conflictingUrlError": { "const": "given features have more than one url; provide url argument" },
+        "explicitSpkg": { "const": "join-spkg" },
+        "explicitUrl": { "const": "join-url" }
+      }
+    },
+    "allFeatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["names", "repr", "stableIdentities", "reginaModuleName", "reginaJoinedNames"],
+      "properties": {
+        "names": { "type": "array", "minItems": 9, "maxItems": 9, "items": { "type": "string" } },
+        "repr": { "$ref": "#/$defs/string" },
+        "stableIdentities": { "const": [true, true, true, true, true, true, true, true, true] },
+        "reginaModuleName": { "const": "sage.interfaces.regina" },
+        "reginaJoinedNames": { "const": ["regina", "sage.interfaces.regina"] }
+      }
+    }
+  }
+}
