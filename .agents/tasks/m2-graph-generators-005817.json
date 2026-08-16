@@ -1,0 +1,40 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-graph-generators-005817",
+  "title": "M2 Graph Generators 005817",
+  "lane": "combinatorics-groups",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-005817 exactly with Sage 10.9 oracle and provider evidence, implementing all 28 operations and 28 occurrences only if the complete graph-generator surface is supportable in ordinary Python, otherwise delivering a reviewed closed bounded-feasibility result",
+  "base_commit": "4a3c77e7d743ab2cbdf93e194492f9d691ba61ff",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005817/"
+  ],
+  "dependencies": [],
+  "references": [],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "sage"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:compiler"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
