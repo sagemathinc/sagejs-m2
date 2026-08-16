@@ -36,9 +36,41 @@
   },
   "validation": [
     "pnpm test:baselib:strict",
-    "pnpm test:compiler"
+    "pnpm test:compiler",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-002264/test_feasibility.py"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.5,
+      "started_at": "2026-08-16T14:55:05.664Z",
+      "commit": "27ad68fc591704ec7c1e2936a931bd13ae94270f",
+      "workspace_fingerprint": "b7ebb28d3665a1fa487e8611b05b467347575d1df5b703db4fcc4ca6d40b9f93",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 51.705,
+      "started_at": "2026-08-16T14:55:29.353Z",
+      "commit": "27ad68fc591704ec7c1e2936a931bd13ae94270f",
+      "workspace_fingerprint": "b7ebb28d3665a1fa487e8611b05b467347575d1df5b703db4fcc4ca6d40b9f93",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-002264/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.72,
+      "started_at": "2026-08-16T14:56:32.016Z",
+      "commit": "27ad68fc591704ec7c1e2936a931bd13ae94270f",
+      "workspace_fingerprint": "b7ebb28d3665a1fa487e8611b05b467347575d1df5b703db4fcc4ca6d40b9f93",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "",
     "risks": [],
