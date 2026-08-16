@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "linear-codes-examples-feasibility",
+  "title": "Linear-code examples M2 feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 16 frozen clu-003985 module-less linear_codes doctest operations and 108 occurrences with exact Sage 10.9 documentation provenance, executable oracles, provider/resource evidence, and finite implementation packages",
+  "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-003985/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 linear_codes documentation examples"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact linear-code example outputs",
+      "Independent generator, dimension, length, membership, and distance invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
