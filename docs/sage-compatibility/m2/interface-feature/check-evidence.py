@@ -8,6 +8,7 @@ import hashlib
 import json
 import statistics
 import subprocess
+import sys
 from pathlib import Path
 
 import jsonschema
@@ -28,7 +29,7 @@ def sha256(name: str) -> str:
 
 def main() -> int:
     subprocess.run(
-        ["python3", str(HERE / "generate-authority.py"), "--check"],
+        [sys.executable, str(HERE / "generate-authority.py"), "--check"],
         cwd=REPO,
         check=True,
     )

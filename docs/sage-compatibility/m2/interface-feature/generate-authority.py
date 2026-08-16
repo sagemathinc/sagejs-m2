@@ -39,7 +39,7 @@ def only(rows: Iterable[dict[str, Any]], label: str) -> dict[str, Any]:
 def receipt(path: Path) -> dict[str, Any]:
     content = path.read_bytes()
     return {
-        "path": str(path.relative_to(REPO)),
+        "path": path.relative_to(REPO).as_posix(),
         "bytes": len(content),
         "sha256": hashlib.sha256(content).hexdigest(),
     }
