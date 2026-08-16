@@ -191,7 +191,7 @@ class P(PQ):
             (PARTIAL, ALIGNED): partial_aligned,
             (PARTIAL, UNALIGNED): partial_unaligned,
         }
-        for child, classification in zip(self, classifications):
+        for child, classification in zip(self, classifications, strict=True):
             buckets[classification].append(child)
 
         n_full = len(full)
@@ -275,7 +275,7 @@ class Q(PQ):
             (PARTIAL, ALIGNED): partial_aligned,
             (PARTIAL, UNALIGNED): partial_unaligned,
         }
-        for child, classification in zip(self, classifications):
+        for child, classification in zip(self, classifications, strict=True):
             buckets[classification].append(child)
 
         n_full = len(full)
@@ -307,7 +307,7 @@ class Q(PQ):
         new_children: list[Any] = []
         seen_nonempty = False
         seen_right_end = False
-        for child, classification in zip(self, classifications):
+        for child, classification in zip(self, classifications, strict=True):
             child_type, aligned = classification
             if child_type == EMPTY:
                 new_children.append(child)
