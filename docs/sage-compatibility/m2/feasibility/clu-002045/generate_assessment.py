@@ -164,9 +164,10 @@ def derive_gates(
             )
         )
         and not boundary["conclusion"]["selectedParentSurfaceIsLeafImplementable"]
-        and not boundary["conclusion"][
-            "ordinaryPythonWithinCurrentRuntimeIsSufficient"
-        ],
+        and boundary["conclusion"]["ordinaryPythonWithinCurrentRuntimeIsSufficient"]
+        and boundary["sageJsMpmathInterval"]["publicIvContext"]
+        and boundary["sageJsMpmathInterval"]["directedEndpointArithmetic"]
+        and boundary["sageJsMpmathInterval"]["rectangularComplexType"],
         "providerFrameClosed": not source["providerPolicy"]["historicalClues"]
         and not source["providerPolicy"]["focusedClues"]
         and not source["providerPolicy"]["representativeWorkflowForbiddenProviderCalls"]
@@ -183,7 +184,12 @@ def derive_gates(
             and "Windows" in row["windowsPolicy"]
             for row in source["workPackages"]
         )
-        and source["pilotResourceEnvelope"]["windowsCi"]["wallMinutes"] > 0,
+        and source["pilotResourceEnvelope"]["windowsCi"]["wallMinutes"] > 0
+        and set(source["platformValidationPlans"])
+        == {"linux-x64", "linux-arm64", "windows-x64", "macos-arm64"}
+        and all(
+            row["wallMinutes"] > 0 for row in source["platformValidationPlans"].values()
+        ),
         "evidenceScriptsReceiptBound": measurement["inputs"]["runnerSha256"]
         == sha256(HERE / "run_measurements.py")
         and measurement["inputs"]["probeSha256"] == sha256(HERE / "probe_sage.py")

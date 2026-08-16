@@ -102,6 +102,13 @@ def main() -> int:
     source_text = sagejs_files["realComplexPython"].read_text(encoding="utf-8")
     floating_text = sagejs_files["floatingAdapter"].read_text(encoding="utf-8")
     native_text = sagejs_files["nativeTypes"].read_text(encoding="utf-8")
+    mpmath_root = repo / "src/lib/mpmath"
+    mpmath_files = sorted(path for path in mpmath_root.rglob("*.py") if path.is_file())
+    mpmath_tree = command(
+        "git", "-C", str(repo), "rev-parse", "HEAD:src/lib/mpmath"
+    ).strip()
+    libmpi_text = (mpmath_root / "libmp/libmpi.py").read_text(encoding="utf-8")
+    ctx_iv_text = (mpmath_root / "ctx_iv.py").read_text(encoding="utf-8")
     normalized_sagejs_files = {
         key: receipt(path, path.relative_to(repo).as_posix())
         for key, path in sagejs_files.items()
@@ -151,6 +158,25 @@ def main() -> int:
             },
         },
         "sageJsFiles": normalized_sagejs_files,
+        "sageJsMpmathInterval": {
+            "version": "1.3.0",
+            "treeGitObject": mpmath_tree,
+            "pythonFiles": len(mpmath_files),
+            "bytes": sum(path.stat().st_size for path in mpmath_files),
+            "treeContentSha256": hashlib.sha256(
+                b"".join(path.read_bytes() for path in mpmath_files)
+            ).hexdigest(),
+            "publicIvContext": "iv = MPIntervalContext()"
+            in (mpmath_root / "__init__.py").read_text(encoding="utf-8"),
+            "directedEndpointArithmetic": "round_floor" in libmpi_text
+            and "round_ceiling" in libmpi_text,
+            "rectangularComplexType": "class ivmpc" in ctx_iv_text,
+            "runtimeMeasurement": receipt(
+                repo
+                / "docs/sage-compatibility/m2/feasibility/clu-002045/sagejs-measurement.json",
+                "sagejs-measurement.json",
+            ),
+        },
         "sageJsSourceFacts": {
             "realFieldClassPresent": "class RealField_class" in source_text,
             "complexFieldClassPresent": "class ComplexField_class" in source_text,
@@ -162,13 +188,16 @@ def main() -> int:
             in floating_text,
             "adapterIncludesArb": "#include <flint/arb.h>" in floating_text,
             "adapterIncludesAcb": "#include <flint/acb.h>" in floating_text,
-            "publicIntervalBackendMethods": [],
+            "sageCompatibleRealIntervalApiAbsent": "RealIntervalField"
+            not in source_text,
+            "sageCompatibleComplexIntervalApiAbsent": "ComplexIntervalField"
+            not in source_text,
         },
         "conclusion": {
             "selectedParentSurfaceIsLeafImplementable": False,
             "missingPrerequisite": "outward-rounded real interval and rectangular complex interval element representations with coercion, endpoints, containment, transcendental enclosures, and printing",
-            "ordinaryPythonWithinCurrentRuntimeIsSufficient": False,
-            "reason": "The current ordinary Python layer can only reach native MPFR/MPC point operations rounded to nearest. It has no directed-rounding endpoint primitive from which to implement certified interval enclosures.",
+            "ordinaryPythonWithinCurrentRuntimeIsSufficient": True,
+            "reason": "The bundled source-owned mpmath.iv context implements directed endpoint rounding and rectangular complex intervals in ordinary Python and runs in Sage.js. It is a viable fallback foundation, but no Sage-compatible parent/element/coercion/printing API exists yet and the measured 10,000-step arithmetic chain takes about 10 seconds.",
             "candidateRoutes": [
                 "source-transparent same-source interval lowering once directed-rounding primitives exist",
                 "a narrow cross-platform MPFI binding if it passes Windows CI",

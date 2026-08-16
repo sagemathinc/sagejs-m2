@@ -1,6 +1,6 @@
 # M2 bounded feasibility: `clu-002045`
 
-Disposition candidate: **`bounded-feasibility`**, pending independent review.
+Disposition candidate: **`bounded-feasibility`**, blocked pending same-reviewer re-review.
 
 This is not an implementation receipt. It preserves the full compatibility gap
 for all 16 selected `ComplexIntervalField` operations and all 16 authoritative
@@ -20,9 +20,12 @@ The selected Python parent methods are not a leaf implementation boundary.
 Sage's `ComplexIntervalFieldElement` stores an axis-aligned product of two MPFI
 endpoint intervals. Its extension directly needs MPFI, MPFR, GMP, and FLINT and
 has 54 undefined arithmetic symbols in those families (33 MPFI, 20 MPFR, one
-GMP). Sage.js currently exposes MPFR/MPC point values rounded to nearest. It has
-no public real-interval or complex-interval representation and no directed
-rounding primitive from which ordinary Python could certify containment.
+GMP). Sage.js has no Sage-compatible interval parent API, but it ships
+source-owned `mpmath.iv` 1.3.0 with directed endpoint rounding and rectangular
+complex boxes. Sage.js execution encloses `1/3`, pi, and fifth-root components
+at 10/53/100/256 bits and handles zero-containing division. This is a viable
+portable fallback foundation, though the measured 10,000-step 53-bit chain
+takes about 10 seconds and Sage parent/coercion/printing semantics remain open.
 
 Bundled FLINT already contains Arb/ACB, but an Arb midpoint-radius ball is not
 silently interchangeable with Sage's rectangular complex interval. A reviewed
@@ -35,9 +38,11 @@ No Sage, MPFI, PARI, Singular, GAP, or Maxima fallback is introduced here.
 finite, acyclic packages: real interval/directed rounding, rectangular complex
 elements, parent protocol, certified constants, random/formatting behavior,
 differential validation, and cross-platform integration. The measured plan is
-34--56 implementer-days total with a 27--45 implementer-day critical path. Each
+27--44 implementer-days total with a 20--33 implementer-day critical path. Each
 package has an oracle, benchmark ladder, native Windows/fallback policy, and
 bounded CPU/RAM/disk/time envelope.
+Linux x64, Linux arm64, native Windows x64, and macOS arm64 each have an
+explicit build/fallback/resource/validation plan.
 
 ## Reproduction
 

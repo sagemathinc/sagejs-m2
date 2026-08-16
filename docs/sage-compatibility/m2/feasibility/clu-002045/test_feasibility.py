@@ -125,15 +125,31 @@ class ComplexIntervalFeasibilityTest(unittest.TestCase):
         self.assertTrue(facts["nativeComplexIsMpcPoint"])
         for value in self.boundary["sageJsFiles"].values():
             self.assertEqual(value["sha256"], sha256(REPO / value["path"]))
-        self.assertFalse(
+        self.assertTrue(
             self.boundary["conclusion"][
                 "ordinaryPythonWithinCurrentRuntimeIsSufficient"
             ]
         )
+        self.assertTrue(self.boundary["sageJsMpmathInterval"]["publicIvContext"])
+        self.assertTrue(
+            self.boundary["sageJsMpmathInterval"]["directedEndpointArithmetic"]
+        )
+        self.assertTrue(self.boundary["sageJsMpmathInterval"]["rectangularComplexType"])
+        runtime = load("sagejs-measurement.json")
+        self.assertEqual(
+            [row["precision"] for row in runtime["precisionRows"]], [10, 53, 100, 256]
+        )
+        self.assertTrue(runtime["rectangularBox"]["containsCorner"])
+        self.assertIn("[-inf,+inf]", runtime["divisionByZeroBox"])
+        self.assertGreater(runtime["benchmark"]["wallNanoseconds"], 0)
 
     def test_packages_are_finite_acyclic_and_cover_operations_once(self) -> None:
         packages = {row["id"]: row for row in self.source["workPackages"]}
         self.assertEqual(len(packages), 7)
+        self.assertEqual(
+            set(self.source["platformValidationPlans"]),
+            {"linux-x64", "linux-arm64", "windows-x64", "macos-arm64"},
+        )
         visited: set[str] = set()
 
         def visit(package_id: str, active: set[str]) -> None:
