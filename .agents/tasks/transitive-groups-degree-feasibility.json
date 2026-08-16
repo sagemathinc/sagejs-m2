@@ -31,8 +31,9 @@
     "macos-arm64": "required"
   },
   "validation": [
-    "pnpm docs:check",
-    "pnpm test:tutorial"
+    "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
+    "pnpm parallel:check",
+    "pnpm docs:check"
   ],
   "runs": [
     {
