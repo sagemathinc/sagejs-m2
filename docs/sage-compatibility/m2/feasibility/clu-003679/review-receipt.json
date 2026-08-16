@@ -2,12 +2,68 @@
   "schemaVersion": 1,
   "artifactKind": "sagejs-m2-independent-review-receipt",
   "clusterId": "clu-003679",
-  "currentDecision": "changes-requested",
+  "currentDecision": "accepted",
   "reviewerTask": "/root/m2_indexed_free_groups",
   "reviewerRole": "independent-non-owner",
   "reviewedBranch": "agent/m2-ternary-quadratic",
-  "reviewedEvidenceCommit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
-  "evidenceBindings": [],
+  "reviewedEvidenceCommit": "c93312df6609b671cb74973c3f7f595bc0eef446",
+  "evidenceBindings": [
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/README.md",
+      "bytes": 5457,
+      "sha256": "5dda4f80f23cc8d42aa3c90ca455729685cc6d20dc008bb2bfcf8e9eae2100de"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/assessment-source.json",
+      "bytes": 21773,
+      "sha256": "0915de4794486ea27055740fcf101c78882924c1fcc67e935c5262748831f504"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.json",
+      "bytes": 62123,
+      "sha256": "7b88e9bee39589e68b9c3456317d52440a810c394b04e9bd787fb1f1af1ee50a"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.schema.json",
+      "bytes": 220926,
+      "sha256": "9b88dac1e8a7de66bc99b5e3badd3bd5b54dd0e652b694f4d61312f07a016b36"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py",
+      "bytes": 24909,
+      "sha256": "bbbe7d20496d275d4f7f3943c57f0d898a33747221d5f278af243c3a597dc30f"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/measurement.json",
+      "bytes": 25779,
+      "sha256": "d0034a8009b6f75d510e19e0f460b50b799baa74a607dff075321cfe0455145a"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/provider-measurement.json",
+      "bytes": 8720,
+      "sha256": "5337b19a374e9aba6e2ca1610a0773b1b43dbddddacfe22e4b7296126efb3c29"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/sagejs-measurement.json",
+      "bytes": 5751,
+      "sha256": "7e5119f6d2c2f6476d80dd1fa65dfc44b67d98408756e31235e6954d77a76c01"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/scope.json",
+      "bytes": 79145,
+      "sha256": "8493fa5e7f395f4887f6e55c7c7d0b64029e577117643db5ffccf6d1a9ea8ffe"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/source-analysis.json",
+      "bytes": 16985,
+      "sha256": "e8acbbd445509109479c2d12270b99b554e662f7d6ae1910be8bb8f8291b4683"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/test_feasibility.py",
+      "bytes": 16657,
+      "sha256": "69c18947c26d39f1ec13e54182c8c5e5f2fe3ec990956af47ebbf030f4dcb027"
+    }
+  ],
   "reviewRounds": [
     {
       "round": 1,
@@ -36,6 +92,18 @@
       "validation": [
         "six focused tests passed",
         "both deterministic generators passed --check"
+      ]
+    },
+    {
+      "round": 2,
+      "decision": "accepted",
+      "reviewedTip": "c93312df6609b671cb74973c3f7f595bc0eef446",
+      "findings": [],
+      "validation": [
+        "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_scope.py --check",
+        "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py --check",
+        "python3 -m unittest docs.sage-compatibility.m2.feasibility.clu-003679.test_feasibility (6/6)",
+        "git diff --check"
       ]
     }
   ]
