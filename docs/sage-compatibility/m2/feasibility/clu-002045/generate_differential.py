@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import hashlib
 import json
 import re
 from decimal import Decimal
@@ -73,6 +74,15 @@ def main():
         "schemaVersion": 1,
         "clusterId": "clu-002045",
         "authority": "decimal endpoint comparison of retained Sage 10.9 and Sage.js mpmath.iv receipts",
+        "inputs": {
+            "generatorSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "sageMeasurementSha256": hashlib.sha256(
+                (HERE / "measurement.json").read_bytes()
+            ).hexdigest(),
+            "sageJsMeasurementSha256": hashlib.sha256(
+                (HERE / "sagejs-measurement.json").read_bytes()
+            ).hexdigest(),
+        },
         "rows": rows,
         "allOverlap": all(row["overlap"] for row in rows),
         "limitations": [

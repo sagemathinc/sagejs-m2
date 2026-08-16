@@ -1,5 +1,8 @@
 import json
+import hashlib
+import subprocess
 import time
+from pathlib import Path
 
 from mpmath import iv
 
@@ -39,6 +42,17 @@ print(
             "clusterId": "clu-002045",
             "runtime": "sagejs",
             "mpmathVersion": "1.3.0",
+            "inputs": {
+                "probePath": "docs/sage-compatibility/m2/feasibility/clu-002045/probe_sagejs.py",
+                "probeSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "measuredCommit": subprocess.run(
+                    ["git", "rev-parse", "HEAD"],
+                    text=True,
+                    capture_output=True,
+                    check=True,
+                ).stdout.strip(),
+                "runtimeCommand": "bin/sagejs --python docs/sage-compatibility/m2/feasibility/clu-002045/probe_sagejs.py",
+            },
             "precisionRows": rows,
             "rectangularBox": {
                 "real": brackets(box.real),

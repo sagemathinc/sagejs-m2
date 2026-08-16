@@ -123,7 +123,7 @@ def main() -> int:
             "sageJs": "source inspection at the measured branch commit",
             "limitations": [
                 "ELF undefined symbols establish a native library boundary, not which selected Python method caused each call.",
-                "The source scan establishes absent public interval representations; it does not prove that future runtime primitives cannot be added.",
+                "The source scan establishes absent Sage-compatible public interval parent/element APIs; it does not deny the bundled mpmath.iv interval representation.",
                 "FLINT Arb/ACB use midpoint-radius balls, while Sage ComplexIntervalField elements are axis-aligned products of MPFI endpoint intervals; equivalence requires an explicit conversion and rounding contract.",
             ],
         },
@@ -195,7 +195,7 @@ def main() -> int:
         },
         "conclusion": {
             "selectedParentSurfaceIsLeafImplementable": False,
-            "missingPrerequisite": "outward-rounded real interval and rectangular complex interval element representations with coercion, endpoints, containment, transcendental enclosures, and printing",
+            "missingPrerequisite": "Sage-compatible outward-rounded real interval and rectangular complex interval parent/element APIs with coercion, endpoints, containment, transcendental enclosures, and printing",
             "ordinaryPythonWithinCurrentRuntimeIsSufficient": True,
             "reason": "The bundled source-owned mpmath.iv context implements directed endpoint rounding and rectangular complex intervals in ordinary Python and runs in Sage.js. It is a viable fallback foundation, but no Sage-compatible parent/element/coercion/printing API exists yet and the measured 10,000-step arithmetic chain takes about 10 seconds.",
             "candidateRoutes": [

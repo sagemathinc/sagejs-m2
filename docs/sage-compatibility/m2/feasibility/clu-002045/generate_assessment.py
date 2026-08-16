@@ -97,6 +97,7 @@ def derive_gates(
 ) -> dict[str, bool]:
     if differential is None:
         differential = load("differential.json")
+    sagejs_measurement = load("sagejs-measurement.json")
     operation_ids = {row["id"] for row in scope["operations"]}
     case_status = {row["caseId"]: row["status"] for row in measurement["results"]}
     expected_cases = {
@@ -200,6 +201,15 @@ def derive_gates(
         and measurement["inputs"]["probeSha256"] == sha256(HERE / "probe_sage.py")
         and boundary["inputs"]["collectorSha256"]
         == sha256(HERE / "collect_boundary.py")
+        and sagejs_measurement["inputs"]["probeSha256"]
+        == sha256(HERE / "probe_sagejs.py")
+        and valid_commit(sagejs_measurement["inputs"]["measuredCommit"])
+        and sagejs_measurement["inputs"]["runtimeCommand"]
+        == "bin/sagejs --python docs/sage-compatibility/m2/feasibility/clu-002045/probe_sagejs.py"
+        and differential["inputs"]["generatorSha256"]
+        == sha256(HERE / "generate_differential.py")
+        and differential["inputs"]["sageJsMeasurementSha256"]
+        == sha256(HERE / "sagejs-measurement.json")
         and valid_commit(boundary["inputs"]["sageJsCommit"]),
         "reviewedDispositionCandidate": review_accepted,
     }

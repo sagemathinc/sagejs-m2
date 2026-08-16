@@ -4,14 +4,17 @@
   "clusterId": "clu-002045",
   "currentDecision": "blocked",
   "reviewer": "/root/review_complex_interval",
-  "reviewedCommit": "86a1d1c26bb0ff8c34f31043664345a06da7408c",
-  "reviewedEvidenceCommit": "86a1d1c26bb0ff8c34f31043664345a06da7408c",
+  "reviewedCommit": "f8d2e697cb563b2ff1656df81bb589c4b78d36c6",
+  "reviewedEvidenceCommit": "f8d2e697cb563b2ff1656df81bb589c4b78d36c6",
   "scopeDecision": "approved",
   "semanticBoundaryDecision": "blocked",
   "packageClosureDecision": "blocked",
   "findings": [
     "Bundled mpmath.iv is public and functioning, implements directed endpoint arithmetic and rectangular complex intervals, and succeeded in Sage.js; the collector omitted it and hardcoded an empty backend claim.",
     "The assessment and platform gate omitted required Linux arm64 and macOS arm64 validation plans."
+    ,
+    "The corrected boundary still used an overbroad absent-public-representation limitation and missingPrerequisite wording instead of absent Sage-compatible APIs.",
+    "sagejs-measurement.json was not bound to probe_sagejs.py SHA, measured commit, exact runtime command, or the differential generator in the evidence gate."
   ],
-  "notes": "Exact independent BLOCK on 86a1d1c2; preserve blocked status until the same reviewer re-reviews the remediation."
+  "notes": "Exact independent BLOCK on 86a1d1c2 and narrow same-reviewer BLOCK on f8d2e697; preserve blocked status until the same reviewer re-reviews the remediation."
 }
