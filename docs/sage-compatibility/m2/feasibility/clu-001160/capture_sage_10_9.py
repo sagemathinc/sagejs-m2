@@ -49,15 +49,16 @@ def class_fact(value: Any) -> dict[str, str]:
 
 class DelegatingParent:
     def coproduct(self, value: Any) -> tuple[str, Any]:
-        return ("parent-coproduct", value)
+        return ("parent-coproduct", value.label)
 
     def counit(self, value: Any) -> tuple[str, Any]:
-        return ("parent-counit", value)
+        return ("parent-counit", value.label)
 
 
 class DelegatingElement:
     def __init__(self, parent: DelegatingParent) -> None:
         self._parent = parent
+        self.label = "x"
 
     def parent(self) -> DelegatingParent:
         return self._parent
@@ -182,7 +183,7 @@ def capture() -> dict[str, Any]:
                 for value in refinements["DualObjects"].super_categories()
             ),
             "elementDelegatesToParent": Coalgebras.ElementMethods.coproduct(element)
-            == ("parent-coproduct", element),
+            == ("parent-coproduct", "x"),
             "realizationDelegatesThroughChosenRealization": delegation[
                 "realizationCounit"
             ]
