@@ -239,6 +239,13 @@ def derive_gates(
     low_path = critical_path(result["workPackages"], "low")
     high_path = critical_path(result["workPackages"], "high")
     forecast = result["effort"]["forecastCriticalPathImplementerDays"]
+    derived_total = {
+        bound: sum(
+            package["estimateImplementerDays"][bound]
+            for package in result["workPackages"]
+        )
+        for bound in ("low", "high")
+    }
     facts_inputs = facts["inputs"]
     inputs_current = all(
         facts_inputs[key]["sha256"] == digest(HERE / facts_inputs[key]["path"])
@@ -270,6 +277,7 @@ def derive_gates(
         == "preserved-not-implemented",
         "finiteWorkPackages": dependencies_closed
         and forecast == {"low": low_path[0], "high": high_path[0]}
+        and result["effort"]["derivedTotalImplementerDays"] == derived_total
         and all(
             row["estimateImplementerDays"]["low"] > 0
             and row["estimateImplementerDays"]["high"]
@@ -387,6 +395,13 @@ def generate() -> dict[str, Any]:
         "highPersonDays": high_path[0],
         "lowPathPackageIds": low_path[1],
         "highPathPackageIds": high_path[1],
+    }
+    result["effort"]["derivedTotalImplementerDays"] = {
+        bound: sum(
+            package["estimateImplementerDays"][bound]
+            for package in result["workPackages"]
+        )
+        for bound in ("low", "high")
     }
     result["gates"] = derive_gates(
         result, scope, measurement, providers, facts, review

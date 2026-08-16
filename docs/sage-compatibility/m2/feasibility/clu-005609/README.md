@@ -39,7 +39,8 @@ The real feasibility blockers are elsewhere:
   dependency.
 
 [`assessment.json`](assessment.json) gives the six prerequisite work packages,
-certificate requirements, derived 26--44 implementer-day critical-path estimate,
+certificate requirements, derived 26--44 implementer-day critical-path estimate
+and 30--51 implementer-day total-effort sum,
 provider replacements, risks, and machine/resource observations. Every package
 has a deterministic input-size ladder, fixed seed/repetition policy,
 independent oracle plus invariant/output-equivalence checks, a native Windows
