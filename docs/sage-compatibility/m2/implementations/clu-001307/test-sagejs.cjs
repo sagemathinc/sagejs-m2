@@ -4,11 +4,11 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const test = require("node:test");
 
-const oracle = require("../docs/sage-compatibility/m2/implementations/clu-001307/sage-10.9-oracle.json");
-const sageBenchmark = require("../docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sage.json");
-const sagejsBenchmark = require("../docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sagejs.json");
-const evidence = require("../docs/sage-compatibility/m2/implementations/clu-001307/evidence.json");
-const { createSage } = require("../dist/tools/kernel.js");
+const oracle = require("./sage-10.9-oracle.json");
+const sageBenchmark = require("./benchmark-sage.json");
+const sagejsBenchmark = require("./benchmark-sagejs.json");
+const evidence = require("./evidence.json");
+const { createSage } = require("../../../../../dist/tools/kernel.js");
 
 async function repr(session, source) {
   return (await session.evaluate(source)).repr;

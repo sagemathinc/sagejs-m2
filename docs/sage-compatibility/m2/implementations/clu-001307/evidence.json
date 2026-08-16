@@ -14,18 +14,18 @@
   "finalDisposition": "pending",
   "compatibilityAccepted": false,
   "implementation": {
-    "commit": "d2e969da84230ece1c83107619db49c7dd702f82",
+    "commit": "78f9c9ca8c34f092988017c0d2d29a0475571c97",
     "source": {
       "path": "src/baselib/graphics.py",
-      "bytes": 202073,
-      "sha256": "e58346fd388ee33091cbbc00262ac127709b20c3e78f435355e759b95ff18ffa",
-      "gitBlob": "98176a58db08cd9e1479abfc0b7ec5a23d3818e6"
+      "bytes": 201433,
+      "sha256": "5f9d83f113a3d071af867555d18ab72cc50ae88dfb3cf2fff9e6e758763ffc3d",
+      "gitBlob": "12589eee57e7f634207fb5d1be9175daea8cab65"
     },
     "test": {
       "path": "test/graphics-plot-misc.cjs",
-      "bytes": 5306,
-      "sha256": "422085600beddda111a3a4bc1eb0fffcd6aa41baf2f5e2696ff1ca1dbbd6225e",
-      "gitBlob": "a4fbd0d7777c82f04e52cad3b68d4d4215a0a41f"
+      "bytes": 6858,
+      "sha256": "ab0faca52cbfba2646811e97475b961eb286508e2a3cc448dd93e27f55138ffd",
+      "gitBlob": "af14cb96ea4bf4542b91daf5f9123f055fca69be"
     }
   },
   "operationCoverage": [
@@ -122,7 +122,7 @@
     "linuxX64": [
       "pnpm build",
       "pnpm test:baselib:strict",
-      "node --test test/graphics-plot-misc.cjs test/graphics.cjs",
+      "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
       "exact Sage 10.9 oracle capture --check"
     ],
     "windowsX64": "pending CI",
