@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-pq-tree-platform-ci-receipt",
+  "clusterId": "clu-005118",
+  "provider": "github-actions",
+  "repository": "sagemathinc/sagejs",
+  "workflowPath": ".github/workflows/m2-pq-trees.yml",
+  "run": {
+    "id": 31964566198,
+    "number": 1,
+    "event": "push",
+    "headBranch": "agent/sage-compatibility-m2-pilot",
+    "headSha": "4185547191f93270dce5af552f113efd4ec91826",
+    "name": "M2 PQ-tree platform validation",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/sagemathinc/sagejs/actions/runs/31964566198",
+    "createdAt": "2026-08-16T18:25:53Z",
+    "startedAt": "2026-08-16T18:25:53Z",
+    "updatedAt": "2026-08-16T18:32:05Z"
+  },
+  "semanticReview": {
+    "reviewer": "/root/review_pq_trees",
+    "decision": "APPROVE",
+    "reviewedTip": "e27454db246e6222f628f7afba3f4a782aff0936",
+    "verdict": "PQ-tree exact-tip independent review: APPROVE e27454db246e6222f628f7afba3f4a782aff0936 as an implementation candidate for integration (not yet final accepted M2 because native Windows x64/Linux arm64/macOS arm64 CI and integration registry/manifest work remain, exactly as receipt states)."
+  },
+  "integration": {
+    "integratedSemanticCommit": "2b871e12b286c48f8ebbfe76d6702df6bc483e59",
+    "integratedEvidenceCommit": "e76de15a1ad59a4ecd6fb844839c565d954840b4",
+    "integrationBaseCommit": "5bd8d8f0dc55c592f2aae29ab8599c8a9ddea825"
+  },
+  "jobs": [
+    {
+      "platform": "linux-arm64",
+      "runnerLabel": "ubuntu-24.04-arm",
+      "labels": ["ubuntu-24.04-arm"],
+      "id": 95207626354,
+      "name": "PQ trees (linux-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31964566198/job/95207626354",
+      "startedAt": "2026-08-16T18:25:58Z",
+      "completedAt": "2026-08-16T18:30:18Z",
+      "requiredSteps": [
+        {"number": 8, "name": "Build current source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:26:33Z", "completedAt": "2026-08-16T18:29:46Z"},
+        {"number": 9, "name": "Validate strict mathematical source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:29:46Z", "completedAt": "2026-08-16T18:30:02Z"},
+        {"number": 10, "name": "Run PQ-tree differential tests", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:02Z", "completedAt": "2026-08-16T18:30:05Z"},
+        {"number": 11, "name": "Verify exact PQ-tree evidence", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:05Z", "completedAt": "2026-08-16T18:30:11Z"},
+        {"number": 12, "name": "Verify package ownership and architecture budgets", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:11Z", "completedAt": "2026-08-16T18:30:15Z"}
+      ]
+    },
+    {
+      "platform": "linux-x64",
+      "runnerLabel": "ubuntu-24.04",
+      "labels": ["ubuntu-24.04"],
+      "id": 95207626364,
+      "name": "PQ trees (linux-x64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31964566198/job/95207626364",
+      "startedAt": "2026-08-16T18:25:56Z",
+      "completedAt": "2026-08-16T18:30:40Z",
+      "requiredSteps": [
+        {"number": 8, "name": "Build current source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:26:29Z", "completedAt": "2026-08-16T18:30:06Z"},
+        {"number": 9, "name": "Validate strict mathematical source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:06Z", "completedAt": "2026-08-16T18:30:21Z"},
+        {"number": 10, "name": "Run PQ-tree differential tests", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:21Z", "completedAt": "2026-08-16T18:30:25Z"},
+        {"number": 11, "name": "Verify exact PQ-tree evidence", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:25Z", "completedAt": "2026-08-16T18:30:33Z"},
+        {"number": 12, "name": "Verify package ownership and architecture budgets", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:33Z", "completedAt": "2026-08-16T18:30:38Z"}
+      ]
+    },
+    {
+      "platform": "windows-x64-native",
+      "runnerLabel": "windows-2025",
+      "labels": ["windows-2025"],
+      "id": 95207626413,
+      "name": "PQ trees (windows-x64-native)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31964566198/job/95207626413",
+      "startedAt": "2026-08-16T18:25:56Z",
+      "completedAt": "2026-08-16T18:32:05Z",
+      "requiredSteps": [
+        {"number": 8, "name": "Build current source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:27:12Z", "completedAt": "2026-08-16T18:31:17Z"},
+        {"number": 9, "name": "Validate strict mathematical source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:31:17Z", "completedAt": "2026-08-16T18:31:34Z"},
+        {"number": 10, "name": "Run PQ-tree differential tests", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:31:34Z", "completedAt": "2026-08-16T18:31:39Z"},
+        {"number": 11, "name": "Verify exact PQ-tree evidence", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:31:39Z", "completedAt": "2026-08-16T18:31:50Z"},
+        {"number": 12, "name": "Verify package ownership and architecture budgets", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:31:50Z", "completedAt": "2026-08-16T18:31:58Z"}
+      ]
+    },
+    {
+      "platform": "macos-arm64",
+      "runnerLabel": "macos-14",
+      "labels": ["macos-14"],
+      "id": 95207626436,
+      "name": "PQ trees (macos-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31964566198/job/95207626436",
+      "startedAt": "2026-08-16T18:25:56Z",
+      "completedAt": "2026-08-16T18:30:30Z",
+      "requiredSteps": [
+        {"number": 8, "name": "Build current source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:26:47Z", "completedAt": "2026-08-16T18:29:53Z"},
+        {"number": 9, "name": "Validate strict mathematical source", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:29:53Z", "completedAt": "2026-08-16T18:30:09Z"},
+        {"number": 10, "name": "Run PQ-tree differential tests", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:09Z", "completedAt": "2026-08-16T18:30:13Z"},
+        {"number": 11, "name": "Verify exact PQ-tree evidence", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:13Z", "completedAt": "2026-08-16T18:30:18Z"},
+        {"number": 12, "name": "Verify package ownership and architecture budgets", "status": "completed", "conclusion": "success", "startedAt": "2026-08-16T18:30:18Z", "completedAt": "2026-08-16T18:30:24Z"}
+      ]
+    }
+  ],
+  "requiredSteps": [
+    {"number": 8, "name": "Build current source"},
+    {"number": 9, "name": "Validate strict mathematical source"},
+    {"number": 10, "name": "Run PQ-tree differential tests"},
+    {"number": 11, "name": "Verify exact PQ-tree evidence"},
+    {"number": 12, "name": "Verify package ownership and architecture budgets"}
+  ],
+  "testedFileReceipts": [
+    {"path": ".github/workflows/m2-pq-trees.yml", "bytes": 2299, "sha256": "4e0204d170e0483837ee5c988637a34c9a61f03ce690d98300c0bd2cd75ea9bd", "gitBlob": "5c101c6071cf988fdd31f1d630a21c28715f6f39"},
+    {"path": "src/lib/sage/graphs/pq_trees.py", "bytes": 12433, "sha256": "c4fde720c99f160a266391b75e545e36c535e4506e2fb87a419b3479cbea3fdf", "gitBlob": "34608fcb24b12c2bf76b23b6c710e0df01b12036"},
+    {"path": "test/pq-trees.cjs", "bytes": 7569, "sha256": "211abc425fd8539a5cde46567985ada6787500d74894c8e120921c5806b8f56b", "gitBlob": "1f2c7339e83096c3285be423d89ebaee9056427a"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/test_implementation.py", "bytes": 6979, "sha256": "0dc8c8258ccdf46fa9917ab01bb4d0c16d8abe544f86f382572da6a9d4d194c8", "gitBlob": "623fcdb6b97ac661da24dab247a088692e50ee7e"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/generate_scope.py", "bytes": 6699, "sha256": "026ed57bc2b7110240c4d3c11410d3bd21de012caeff4b9a3bcbcea6fb3fddc9", "gitBlob": "45a40f0a1388ba2c8be30f1259f66400d1477e52"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/scope.json", "bytes": 69655, "sha256": "b2c856325c057224a95df199480e759adb065fe01e751ff2d04a0a9b8986fc99", "gitBlob": "dd96c5a5eaf19c676a2f3a77ec01b935e4c290eb"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/generate_assessment.py", "bytes": 15791, "sha256": "4f7b3738b2459b4c51c61c2ebb9c17f27ad151001277085a31778a128c99bda3", "gitBlob": "bff2819b2a50ca9fb39a023a6f1e490169b20c33"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/assessment.json", "bytes": 27069, "sha256": "894aa770e57c441b327cd8ee6be736eaa4ff32455b4e91b16b0e192ed89fb8ff", "gitBlob": "a190114e536bd85f5a6e8486ef82fa70e74767e6"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/assessment.schema.json", "bytes": 30832, "sha256": "3c81e31f3541fe0f236af212d3afd952abb928fd91e5c94d074f6957e1ed4fea", "gitBlob": "c175c31280045aa6ea66cb7649e6b3e127047c16"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/sage-10.9.json", "bytes": 5010, "sha256": "5eba7dcd7e1102373a957eb063d9a14163c96d4efdf8a7233262543d3df35fd2", "gitBlob": "4752255ea5a69f1d5e5f5d794bcd3fdff756f388"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/sage-measurement.json", "bytes": 2838, "sha256": "703984318b2502109979a997b243ef1ad7aa3d4b160115a1050dc69f07b47f90", "gitBlob": "787128435b1148a96151c0efcfeba5fbbfe36a2d"},
+    {"path": "docs/sage-compatibility/m2/feasibility/clu-005118/sagejs-measurement.json", "bytes": 5492, "sha256": "658e65df45a5c980cca754b68ab9e24a2fb0fe2fee2d23fa6fd10831c65982d9", "gitBlob": "c367f47ca59a53a9258d64da13bcd24d885defdd"},
+    {"path": "architecture/package-graph.json", "bytes": 13328, "sha256": "d12d196523d9d7339687554fa1a4980a839c0d4929676632fe8b7c4a4939b508", "gitBlob": "304baf044a8b980516177f5b28ffc573037b40d8"},
+    {"path": "pyrightconfig.json", "bytes": 5244, "sha256": "82238c48c8d0f1ed697726e67b5da480e07b123c5306a05b69e4152d5bb26656", "gitBlob": "f97493eebbb98b6e01032515f79ae5dd122f6575"}
+  ]
+}
