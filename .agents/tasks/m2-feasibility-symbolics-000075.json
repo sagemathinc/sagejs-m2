@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-feasibility-symbolics-000075",
+  "title": "M2 bounded feasibility: symbolic calculus timeout",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce a deterministic bounded-feasibility assessment for Sage compatibility cluster clu-000075 using capped compute-vm measurements, explicit blocker evidence, provider-policy analysis, and concrete prerequisite work packages without implementing broad symbolics",
+  "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000075"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 exact oracle at /home/user/opt/sage-10.9 on compute-vm",
+    "M2 pilot cluster clu-000075 and its frozen workflow/trace artifacts"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Exact Sage 10.9 workflow behavior reproduced under finite timeout and resource caps"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "not-applicable",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
