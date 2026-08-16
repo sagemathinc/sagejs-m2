@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "moment-angle-complex-feasibility",
+  "title": "Moment-angle complex M2 feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 15 frozen clu-000694 moment-angle doctest operations with a Sage 10.9-authoritative finite bounded-feasibility package and implement only if the complete topology, cubical, simplicial, and homology surface is a sound portable leaf",
+  "base_commit": "28096f1f9047570db8edc47783680294a39ca6fe",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-000694/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.topology.moment_angle_complex"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact construction, topology, cubical, simplicial, homology, and cohomology behavior",
+      "Independent face-count, dimension, Euler-characteristic, and product-cell invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-000694",
+  "disposition": "bounded-feasibility",
+  "decision": "not-a-sound-leaf",
+  "summary": "The 15 selected doctest operations depend on absent simplicial-complex, cubical-complex, homology, unique-representation, and owned sage.topology foundations; a partial MomentAngleComplex would not satisfy the selected Sage contracts.",
+  "providerConclusion": "No provider child process was observed; in-process provider calls are unmeasured and provider independence is not claimed.",
+  "resourceConclusion": "Seven fresh uniquely-labelled full-simplex constructions are measured for each of one through four vertices; exponential cubical growth beyond this bounded ladder is intentionally not extrapolated.",
+  "workPackages": [
+    {"id":"topology-foundation","operationIds":[],"dependsOn":[],"effort":"large","deliverables":["owned sage.topology package","simplicial complexes","cubical complexes and cell unions","homology groups and unique representation"],"portableFallback":"ordinary Python data structures and exact integer matrix fallback","benchmarkLadder":["face enumeration","cubical products","homology boundary matrices"]},
+    {"id":"moment-angle-construction","operationIds":["op-2d420409e1d8103b3db0a88c","op-2efbcedcce93a7d6e1f69af0","op-488d8821acaf86912a47b112","op-6bbc7a895b7f5d59bfc89310","op-81eb439e98c5dd775b6a5c2c","op-99626ce2aff20ddac3b11e55","op-a8166499a2b271fdd0ca4394","op-d891604f8262cbbb643219ef","op-dfcc64917ad19ef7a5f5da23"],"dependsOn":["topology-foundation"],"effort":"medium","deliverables":["canonical constructor","representation, truth, cached/lazy attributes","complete doctest behavior"],"portableFallback":"ordinary Python on all native hosts","benchmarkLadder":["facet families with 1-8 vertices","canonical input and cache identity"]},
+    {"id":"moment-angle-cubical-realization","operationIds":["op-046f85aef53e1be041a04a6e","op-3c6c9d2f1a7f5ae954e85e39","op-bbabd4d792a2f9a9685c8f96"],"dependsOn":["topology-foundation","moment-angle-construction"],"effort":"large","deliverables":["cubical union","lazy moment-angle realization","public cubical complex"],"portableFallback":"ordinary Python with explicit resource ceilings and deterministic capability errors","benchmarkLadder":["fresh full simplices through 8 vertices","sparse facet unions"]},
+    {"id":"moment-angle-products-invariants","operationIds":["op-1d1aafeeeeed1a6ab0553993","op-a2e58bf96bb8e3c004de239e","op-f730d53c9ff95241c2d07025"],"dependsOn":["moment-angle-construction","moment-angle-cubical-realization"],"effort":"medium","deliverables":["products","dimension formula","Euler characteristic"],"portableFallback":"ordinary Python exact combinatorics","benchmarkLadder":["products up to 10 total vertices","Euler and face-count differential invariants"]}
+  ],
+  "gates": {"frozenScopeExact":true,"sageOracleBound":true,"independentInvariantsPass":true,"providerLimitationExplicit":true,"benchmarkBounded":true,"packagesPartitionOperations":true,"partialImplementationRejected":true}
+}
