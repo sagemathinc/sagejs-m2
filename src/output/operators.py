@@ -225,6 +225,12 @@ def print_delete(self, output):
         self.print(output)
         output.comma()
         output.print(JSON.stringify(self.name))
+        if (
+            output.options.reuse_main_module
+            and self.python_resolution_provenance not in ("local", "closure", "class")
+        ):
+            output.comma()
+            output.print("ρσ_modules.__main__")
         output.print(")")
     elif is_node_type(self, AST_Dot) and output.options.python_attributes:
         output.print("ρσ_delattr(")

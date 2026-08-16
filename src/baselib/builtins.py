@@ -4569,20 +4569,46 @@ def ρσ_resolve_module_name(
     hoisted, so a direct read would instead yield `undefined` and suppress
     idioms such as `try: set; except NameError: ...`.
     """
+    deleted_module_name = False
+    if module_namespace is not None:
+        symbol_class = runtime.reflect.get(runtime.global_object, "Symbol")
+        symbol_for = runtime.reflect.get(symbol_class, "for")
+        deleted_key = runtime.reflect.apply(
+            symbol_for, symbol_class, ["sagejs.compiler.deleted-main-names"]
+        )
+        deleted_names = runtime.reflect.get(module_namespace, deleted_key)
+        if deleted_names is not runtime.undefined:
+            deleted_module_name = runtime.reflect.apply(
+                runtime.reflect.get(deleted_names, "has"), deleted_names, [name]
+            )
     if module_namespace is not None and _builtins_has_member(module_namespace, name):
         module_value = _builtins_get_member(module_namespace, name)
         if module_value is not runtime.undefined:
             return module_value
         # Reusable modules install live cells before executing the statement
-        # that first binds them.  An undefined (including deleted) module cell
-        # therefore follows Python LOAD_NAME and continues through builtins;
-        # a function-local unbound cell never uses this module resolver.
+        # that first binds them.  An undefined module cell therefore follows
+        # Python LOAD_NAME through builtins and then host extensions unless an
+        # explicit deletion tombstone above says the Python binding was removed.
     if value is not runtime.undefined:
         return value
-    if _builtins_has_member(module_builtins, name):
+    protected_module_name = deleted_module_name
+    if _builtins_has_member(module_builtins, name) and (
+        not protected_module_name or _builtins_has_own(module_builtins, name)
+    ):
         builtin_value = _builtins_get_member(module_builtins, name)
         if builtin_value is not runtime.undefined:
-            return builtin_value
+            if not protected_module_name:
+                return builtin_value
+            host_value = runtime.reflect.get(runtime.global_object, name)
+            # The hybrid bootstrap builtins object owns several JavaScript
+            # host aliases.  They are extension fallbacks, not Python
+            # builtins, so a deleted Python binding must not reveal one.
+            if host_value is runtime.undefined or not runtime.strict_equal(
+                builtin_value, host_value
+            ):
+                return builtin_value
+    if protected_module_name:
+        raise NameError("name '" + name + "' is not defined")
     if _builtins_has_member(runtime.global_object, name):
         global_value = _builtins_get_member(runtime.global_object, name)
         if global_value is not runtime.undefined:

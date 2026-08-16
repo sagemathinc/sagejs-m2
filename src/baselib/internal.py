@@ -215,8 +215,23 @@ def ρσ_check_unbound(value: Any, name: str) -> Any:
     return value
 
 
-def ρσ_delete_name(value: Any, name: str) -> Any:
+def ρσ_delete_name(value: Any, name: str, module_namespace: Any = None) -> Any:
     ρσ_check_unbound(value, name)
+    if module_namespace is not None:
+        symbol_class = runtime.reflect.get(runtime.global_object, "Symbol")
+        symbol_for = runtime.reflect.get(symbol_class, "for")
+        deleted_key = runtime.reflect.apply(
+            symbol_for, symbol_class, ["sagejs.compiler.deleted-main-names"]
+        )
+        deleted_names = runtime.reflect.get(module_namespace, deleted_key)
+        if deleted_names is runtime.undefined:
+            deleted_names = runtime.reflect.construct(runtime.set_class, [])
+            descriptor = runtime.object.create(None)
+            descriptor.value = deleted_names
+            runtime.object.defineProperty(module_namespace, deleted_key, descriptor)
+        runtime.reflect.apply(
+            runtime.reflect.get(deleted_names, "add"), deleted_names, [name]
+        )
     return runtime.undefined
 
 

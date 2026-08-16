@@ -1,0 +1,197 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-000906",
+  "requirements": [
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/builtins.py",
+          "sha256": "15030f3bb1484f970be1a5272102070d0887705e651a2ff95acf95b90af636ab"
+        },
+        {
+          "path": "src/baselib/matrix.py",
+          "sha256": "f7d70c69dd3950a848af54dc837b63e2cd9e9557dadd3220066c569f46e54957"
+        }
+      ],
+      "id": "finite-fields-and-matrices",
+      "note": "finite fields and dense matrix foundations exist",
+      "paths": [
+        "src/baselib/builtins.py",
+        "src/baselib/matrix.py"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/groups.py",
+          "sha256": "b29f7d75320e30dd309adb7b2dead5611cf506b7306b849768e5372e67cc7e3e"
+        }
+      ],
+      "id": "basic-permutation-groups",
+      "note": "basic permutation groups exist without coding equivalence/canonicalization",
+      "paths": [
+        "src/baselib/groups.py"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/graphs.py",
+          "sha256": "6a2a2d31ace9bd594c5e7a23bd614c484ea5cea99f5292e5bb9c5ed6ccd114c6"
+        }
+      ],
+      "id": "graph-core",
+      "note": "graph objects exist without code coset-graph construction",
+      "paths": [
+        "src/baselib/graphs.py"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/polynomial.py",
+          "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+        }
+      ],
+      "id": "polynomial-core",
+      "note": "basic polynomial arithmetic exists",
+      "paths": [
+        "src/baselib/polynomial.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "abstract-linear-code",
+      "note": "canonical selected class and module are absent",
+      "paths": [
+        "src/lib/sage/coding/linear_code.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "code-encoders-decoders",
+      "note": "encoder/decoder registry and iteration protocols are absent",
+      "paths": [
+        "src/lib/sage/coding/encoder.py",
+        "src/lib/sage/coding/decoder.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "code-enumeration",
+      "note": "canonical labeling and automorphism machinery are absent",
+      "paths": [
+        "src/lib/sage/coding/codecan/autgroup_can_label.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "gap-guava",
+      "note": "GAP/Guava is forbidden and unavailable as a portable runtime provider",
+      "paths": [
+        "src/lib/sage/libs/gap/libgap.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "designs",
+      "note": "Assmus-Mattson design construction is absent",
+      "paths": [
+        "src/lib/sage/combinat/designs/incidence_structures.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "matroids-tutte",
+      "note": "characteristic/Tutte polynomial code bridge is absent",
+      "paths": [
+        "src/lib/sage/matroids/linear_matroid.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "coding-invariant-polynomials",
+      "note": "zeta, Chinen, and characteristic polynomial support is absent",
+      "paths": [
+        "src/lib/sage/coding/code_bounds.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "coset-graphs",
+      "note": "coset graph and covering-radius infrastructure is absent",
+      "paths": [
+        "src/lib/sage/coding/codecan/codecan.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "galois-closure",
+      "note": "Galois closure and semilinear equivalence are absent",
+      "paths": [
+        "src/lib/sage/coding/galois_closure.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "module-composition",
+      "note": "module composition factor integration is absent",
+      "paths": [
+        "src/lib/sage/modules/with_basis/representation.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "code-derived-constructors",
+      "note": "puncture, extend, product, and construction-X parent semantics are absent",
+      "paths": [
+        "src/lib/sage/coding/linear_code_no_metric.py"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "canonical-publication",
+      "note": "coding package publication is absent",
+      "paths": [
+        "src/lib/sage/coding/__init__.py"
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "summary": {
+    "available": 4,
+    "canonicalModulePublished": false,
+    "completeSelectedSurfaceImplementableInClaim": false,
+    "missing": 12,
+    "missingIds": [
+      "abstract-linear-code",
+      "code-encoders-decoders",
+      "code-enumeration",
+      "gap-guava",
+      "designs",
+      "matroids-tutte",
+      "coding-invariant-polynomials",
+      "coset-graphs",
+      "galois-closure",
+      "module-composition",
+      "code-derived-constructors",
+      "canonical-publication"
+    ]
+  }
+}

@@ -36,6 +36,9 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
         )
 
     def test_exact_cluster_closure(self) -> None:
+        self.assertTrue(
+            all("\\" not in row["path"] for row in self.scope["inputReceipts"])
+        )
         coverage = self.assessment["operationCoverage"]
         self.assertEqual(len(coverage), 14)
         self.assertEqual(sum(len(row["occurrenceIds"]) for row in coverage), 14)
@@ -59,9 +62,7 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
         }
         mode_outputs = []
         for mode in self.sagejs["modes"]:
-            outputs = {
-                row["caseId"]: row["semanticOutput"] for row in mode["cases"]
-            }
+            outputs = {row["caseId"]: row["semanticOutput"] for row in mode["cases"]}
             self.assertEqual(set(outputs), declared_cases)
             mode_outputs.append(outputs)
         self.assertEqual(
@@ -104,8 +105,7 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
             ready = {
                 row["id"]
                 for row in work
-                if row["id"] not in resolved
-                and set(row["prerequisites"]) <= resolved
+                if row["id"] not in resolved and set(row["prerequisites"]) <= resolved
             }
             self.assertTrue(ready)
             resolved |= ready
