@@ -4,7 +4,7 @@
   "id": "transitive-groups-degree-feasibility",
   "title": "Transitive groups M2 feasibility",
   "lane": "documentation-compat",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve the exact frozen clu-000001 TransitiveGroupsOfDegree scope with Sage-authoritative provider-qualified bounded evidence and implement only if the complete selected surface is a sound portable leaf",
   "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
@@ -34,10 +34,50 @@
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.274,
+      "started_at": "2026-08-16T18:57:02.568Z",
+      "commit": "eaa1941d0a80477dc7bb58f2f7009dd9bc51d00d",
+      "workspace_fingerprint": "4ebd09c68785bb7d70807f4d592c779c613a80aa85d734e822393ab88d1f7358",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.835,
+      "started_at": "2026-08-16T18:57:05.694Z",
+      "commit": "eaa1941d0a80477dc7bb58f2f7009dd9bc51d00d",
+      "workspace_fingerprint": "4ebd09c68785bb7d70807f4d592c779c613a80aa85d734e822393ab88d1f7358",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 266.106,
+      "started_at": "2026-08-16T18:57:07.366Z",
+      "commit": "eaa1941d0a80477dc7bb58f2f7009dd9bc51d00d",
+      "workspace_fingerprint": "4ebd09c68785bb7d70807f4d592c779c613a80aa85d734e822393ab88d1f7358",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Bounded-feasibility evidence for the exact reviewed clu-000001 surface: 29 operations and 207 occurrences across permgroup and permgroup_named. Sage 10.9 source/hash and per-operation witnesses, independent group/action invariants, explicit required GAP/libgap and optional HAP qualification, an enforced compute-vm benchmark envelope, Linux-x64 platform/resource evidence, a derived absent-prerequisite audit, and seven exact finite packages are checked in. A partial implementation is rejected.",
+    "risks": [
+      "The selected surface requires a deliberate packaged GAP/libgap capability, including native Windows x64 behavior; only Linux x64 feasibility evidence exists.",
+      "Individual in-process libgap calls are not dynamically instrumented; provider necessity is established from exact source clues, runtime type, selected behavior, imports, and the observed GAP initialization child.",
+      "Benchmark samples cover method-cache behavior on already-constructed parents only at degrees 4, 8, 10, and 12 and make no extrapolation beyond degree 12.",
+      "The repository tutorial result is inherited at 656/662 with six tour_rings failures; this lane changes documentation evidence only."
+    ],
+    "next_steps": [
+      "Obtain an independent acceptance review of corrected evidence tip eaa1941d0a80477dc7bb58f2f7009dd9bc51d00d or its task-receipt descendant.",
+      "Integration should assign one owner to the permutation element/parent and GAP capability prerequisites before any selected implementation package starts.",
+      "Implementation must collect Linux arm64, Windows x64, and macOS arm64 provider/fallback receipts and preserve deterministic errors when GAP database or HAP is unavailable."
+    ]
   }
 }
