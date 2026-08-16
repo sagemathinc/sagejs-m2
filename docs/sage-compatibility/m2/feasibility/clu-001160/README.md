@@ -1,6 +1,6 @@
 # M2 cluster `clu-001160`: coalgebra categories
 
-Disposition candidate: **`bounded-feasibility`**, pending independent review. This
+Disposition candidate: independently reviewed **`bounded-feasibility`**. This
 directory does not claim a Sage.js implementation.
 
 ## Result
@@ -67,8 +67,8 @@ build artifacts are committed.
 - `assessment.source.json`, `generate_assessment.py`, and the closed Draft
   2020-12 `assessment.schema.json` produce the exact package graph, resource
   forecast, provider resolution, receipts, and fail-closed gates.
-- `review-receipt.json` is intentionally pending until an independent reviewer
-  binds a decision to the immutable candidate files.
+- `review-receipt.json` binds the independent reviewer approval to the
+  immutable candidate files.
 
 Validate the committed candidate with:
 
