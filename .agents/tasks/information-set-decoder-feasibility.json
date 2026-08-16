@@ -36,14 +36,46 @@
     "pnpm test:tutorial",
     "pnpm test:baselib:strict"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-002001/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.03,
+      "started_at": "2026-08-16T17:41:36.555Z",
+      "commit": "0ee879dc6c8d90d20e2f1b365ba73014ce071887",
+      "workspace_fingerprint": "e263d3c91018c60f1cfd4aec1ccbc1d93485a3a46bb542377eab1641a1f734df",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 14.401,
+      "started_at": "2026-08-16T17:41:39.172Z",
+      "commit": "0ee879dc6c8d90d20e2f1b365ba73014ce071887",
+      "workspace_fingerprint": "e263d3c91018c60f1cfd4aec1ccbc1d93485a3a46bb542377eab1641a1f734df",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 233.442,
+      "started_at": "2026-08-16T17:43:58.840Z",
+      "commit": "0ee879dc6c8d90d20e2f1b365ba73014ce071887",
+      "workspace_fingerprint": "e263d3c91018c60f1cfd4aec1ccbc1d93485a3a46bb542377eab1641a1f734df",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "All 15 frozen clu-002001 operations are resolved as an independently accepted bounded-feasibility result. Pinned Sage 10.9 signatures, calibration, errors, seeded decoding, independent code-membership/generator/Hamming invariants, qualified provider observation, and bounded benchmarks show the algorithm is ordinary-Python portable but not a sound leaf without Sage.js linear-code and decoder foundations.",
     "risks": [
       "In-process provider calls are unmeasured; only imports and child processes were observed, so provider independence is explicitly unresolved.",
       "The benchmark covers seeded binary one-error search-size-1 cases and makes no q-ary, multiple-error, worst-case, or cross-platform performance claim.",
       "Probabilistic nontermination when no acceptable codeword exists is intentional Sage semantics and must remain documented in a later implementation.",
-      "No source implementation or platform receipt is claimed by this bounded-feasibility lane."
+      "No source implementation or platform receipt is claimed by this bounded-feasibility lane.",
+      "The inherited guided tutorial currently reports 656/662 passing after full native-cache preparation, with six unrelated tour_rings failures; this documentation-only cluster adds no tutorial surface."
     ],
     "next_steps": [
       "Integration assigns one package-graph and lane owner for src/lib/sage/coding/.",
