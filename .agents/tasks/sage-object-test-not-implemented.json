@@ -4,9 +4,9 @@
   "id": "sage-object-test-not-implemented",
   "title": "Sage Object Test Not Implemented",
   "lane": "integration",
-  "status": "review",
+  "status": "active",
   "owner": "user",
-  "objective": "Disposition SageObject._test_not_implemented_methods for M2 cluster clu-003838 with either a compatible implementation or reviewed bounded-feasibility evidence",
+  "objective": "Produce a deterministic bounded-feasibility candidate for SageObject._test_not_implemented_methods in M2 cluster clu-003838 and submit it for independent review",
   "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
   "claims": [
     "docs/sage-compatibility/m2/clusters/clu-003838/"
@@ -17,7 +17,7 @@
   ],
   "architecture": {
     "strategy": "dynamic-python",
-    "fallback": "not-applicable",
+    "fallback": "same-source",
     "oracles": [
       "Exact Sage 10.9 differential fixture for representative and adversarial classes",
       "Independent invariants for method discovery, exclusions, tester reporting, and failure propagation"
@@ -34,6 +34,8 @@
     "pnpm architecture:check",
     "pnpm test:portable",
     "pnpm test:baselib:strict",
+    "python3 docs/sage-compatibility/m2/clusters/clu-003838/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003838/test_feasibility.py",
     "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
     "git diff --exit-code 47a645e7 -- src/baselib/builtins.py"
   ],
@@ -230,10 +232,10 @@
     }
   ],
   "handoff": {
-    "summary": "Reviewed bounded-feasibility disposition for the exact clu-003838 operation: the evidence binds all 7 authoritative occurrences, all 17 excluded static clues, the Sage 10.9 source commit and hash, and adversarial oracle behavior. The implementation prototype was removed because this runtime currently aliases SageObject to Python's global object; adding the Sage-only method there changes Python mode. The final source tree is byte-identical to the base for src/baselib/builtins.py.",
+    "summary": "Bounded-feasibility candidate awaiting independent re-review for the exact clu-003838 operation. Deterministic generated evidence binds all 7 authoritative occurrences, all 17 static clues, the Sage 10.9 source and adversarial oracle, qualified selected-workflow versus initialization provider traces, a closed five-package DAG, and actual effort/resource receipts. The implementation prototype was removed because this runtime aliases SageObject to Python's global object; adding the Sage-only method there changes Python mode. src/baselib/builtins.py remains byte-identical to the base.",
     "risks": [
       "A compatible implementation first needs integration-owned publication of a distinct sage.structure.sage_object.SageObject after builtin bootstrap; the current bootstrap cannot safely construct that type and must not decorate builtins.object.",
-      "Full options semantics depend on Sage's InstanceTester/_tester boundary; abstract_method and lazy_attribute are separately selected M2 dependencies and are not claimed here.",
+      "Full options semantics depend on Sage's InstanceTester/_tester boundary; distinct SageObject, InstanceTester, abstract_method, lazy_attribute, and the selected method are finite prerequisite packages rather than completed APIs.",
       "Exact-tip Linux x64 integration executed 437 tests with 434 passing, 2 skipped, and one inherited dense-prime-host-boundary performance threshold failure (GF(2) scalar write about 40 microseconds); the same isolated test reproduces it. The final lane has no runtime source delta, and an earlier compute-vm run passed the full integration tier. No Linux arm64, Windows x64, or macOS arm64 implementation receipt is inferred."
     ],
     "next_steps": [

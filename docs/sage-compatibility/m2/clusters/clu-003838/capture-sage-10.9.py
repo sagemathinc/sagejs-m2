@@ -110,6 +110,11 @@ def capture() -> dict[str, object]:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         warning_outcome = outcome(EmitsWarning())
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", ResourceWarning)
+        filters_before_interrupt = list(warnings.filters)
+        interrupt_outcome = outcome(Interrupting())
+        filters_after_interrupt = list(warnings.filters)
     return {
         "schemaVersion": 1,
         "clusterId": "clu-003838",
@@ -129,7 +134,13 @@ def capture() -> dict[str, object]:
             "caseSensitiveSubstring": outcome(CaseSensitiveMessage()),
             "otherException": outcome(OtherException()),
             "firstFailureIsAlphabetical": outcome(MultipleIncomplete()),
-            "baseExceptionPropagates": outcome(Interrupting()),
+            "baseExceptionPropagates": interrupt_outcome,
+            "warningFiltersAfterBaseException": {
+                "restored": filters_after_interrupt == filters_before_interrupt,
+                "beforeLength": len(filters_before_interrupt),
+                "afterLength": len(filters_after_interrupt),
+                "sentinelAction": filters_before_interrupt[0][0],
+            },
             "warningAttribute": {
                 "outcome": warning_outcome,
                 "warningsObserved": len(caught),

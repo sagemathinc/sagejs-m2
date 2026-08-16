@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-003838",
+  "portfolioId": "object-model",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "lane-remediated-awaiting-independent-re-review",
+  "evidenceAuthority": {
+    "sageSemantics": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 and a deterministic adversarial oracle",
+    "clusterScope": "frozen M1 reviewed workflow and authoritative seven-statement operation corpus",
+    "runtimeTrace": "pinned M2 Linux x86-64 workflow result, process trace, and ELF provider-symbol frame",
+    "sageJsGap": "source and runtime inspection at base commit 47a645e78ae58c934b1c49d7d30d116f81923eac",
+    "limitations": [
+      "The ELF interposer covers GAP, PARI, and Singular; Maxima is outside its symbol frame and therefore has no numeric dynamic zero claim.",
+      "The retained provider trace separates Sage initialization from selected-workflow calls; initialization calls are not attributed to the operation.",
+      "No Sage.js implementation or non-Linux implementation receipt exists because the rejected prototype changed Python mode.",
+      "The deployment identifier of the Codex model is not exposed to this lane; only the model family and reasoning class can be recorded."
+    ]
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "operationId": "op-8b25f215999fe2fe6ceeac12",
+    "owner": "sage.structure.sage_object.SageObject._test_not_implemented_methods",
+    "rationale": "The seven occurrences are one doctest group specifying a single introspection method and its descriptor-dependent positive and negative cases."
+  },
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "requiredBehavior": [
+      "scan attribute names alphabetically",
+      "suppress attribute-access warnings and restore warnings.filters on every exit",
+      "report only case-sensitive NotImplementedError messages containing abstract method",
+      "preserve the complete _tester(**options) boundary and propagate BaseException"
+    ],
+    "sageJsMissingRepresentation": "The bootstrap symbol SageObject is identical to Python builtins.object; a Sage-only method cannot be published there without changing Python mode.",
+    "sageJsMissingDependencies": [
+      "distinct post-bootstrap sage.structure.sage_object.SageObject type",
+      "Sage InstanceTester/_tester options boundary",
+      "abstract_method descriptor",
+      "lazy_attribute descriptor"
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "blk-global-object-alias",
+      "kind": "representation-and-mode-isolation",
+      "measurement": "The focused Sage.js probe observes SageObject is object, while object() correctly lacks _test_not_implemented_methods.",
+      "conclusion": "Installing the method on the existing bootstrap class leaks a Sage-only API to every Python object."
+    },
+    {
+      "id": "blk-bootstrap-class-construction",
+      "kind": "bootstrap-ordering",
+      "measurement": "Two rejected prototypes attempted a distinct class and dynamic type allocation inside builtins bootstrap; both execute before required class/type intrinsics are initialized.",
+      "conclusion": "The distinct SageObject must be created and published after builtin bootstrap by an integration-owned module boundary."
+    },
+    {
+      "id": "blk-tester-and-descriptors",
+      "kind": "missing-public-contracts",
+      "measurement": "Sage's method delegates options through _tester(**options), and the selected seven-statement group constructs abstract_method and lazy_attribute descriptors; those surfaces are absent from this lane.",
+      "conclusion": "A leaf method implementation cannot honestly claim the selected semantics until all four prerequisite packages have acceptance receipts."
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": [
+      "gap",
+      "maxima",
+      "pari",
+      "singular"
+    ],
+    "collectorCoveredProviders": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "collectorUncoveredProviders": [
+      "maxima"
+    ],
+    "runtimeDecision": "No forbidden provider may become a Sage.js runtime, fallback, optional, build, or test dependency for this operation.",
+    "fallbackDecision": "Ordinary dynamic Python is the required fallback and primary implementation; no native acceleration or benchmark is justified for this introspection helper."
+  },
+  "workPackages": [
+    {
+      "id": "wp-003838-distinct-sage-object",
+      "kind": "prerequisite",
+      "title": "Publish a distinct post-bootstrap SageObject type",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [],
+      "effortBandPersonDays": [
+        1,
+        2
+      ],
+      "deliverable": "A sage.structure.sage_object.SageObject type distinct from builtins.object and published only in Sage mode.",
+      "exitCriteria": "Identity tests prove SageObject is not object, object() lacks Sage-only APIs, existing Python object semantics are unchanged, and Sage subclasses inherit the new base.",
+      "oraclePlan": "CPython identity/API invariants plus Sage 10.9 subclass construction and repr/import fixtures.",
+      "benchmarkPlan": "Construction ladder [1, 100, 10000] with one cold sample, two warmups, seven warm repetitions, median/MAD, and exact type/API checks before timing.",
+      "platformPlan": "Ordinary Python path required on Linux x64/arm64, native Windows x64, and macOS arm64; no provider or native fallback.",
+      "resourceEnvelope": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+    },
+    {
+      "id": "wp-003838-instance-tester",
+      "kind": "prerequisite",
+      "title": "Implement the InstanceTester and _tester options boundary",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [
+        "wp-003838-distinct-sage-object"
+      ],
+      "effortBandPersonDays": [
+        1,
+        2
+      ],
+      "deliverable": "Sage-compatible _tester(**options) behavior including supplied testers and supported option forwarding.",
+      "exitCriteria": "Pinned default and custom tester cases preserve failure arguments, collection behavior, and supported options without silently discarding keys.",
+      "oraclePlan": "Sage 10.9 differential fixtures for default, supplied, collecting, and invalid tester/options cases plus fail-call argument invariants.",
+      "benchmarkPlan": "Option-count ladder [0, 1, 4, 16], seven warm repetitions after two warmups, with exact failure-call traces compared before timing.",
+      "platformPlan": "Source-identical ordinary Python on all four target platforms; unsupported options fail explicitly and identically.",
+      "resourceEnvelope": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+    },
+    {
+      "id": "wp-003838-abstract-method",
+      "kind": "prerequisite",
+      "title": "Implement the abstract_method descriptor contract",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [
+        "wp-003838-distinct-sage-object"
+      ],
+      "effortBandPersonDays": [
+        0.5,
+        1
+      ],
+      "deliverable": "Required and optional abstract descriptors with Sage-compatible access errors and metadata.",
+      "exitCriteria": "Required descriptors raise the exact marker-bearing error, optional descriptors remain ignorable, and concrete overrides bind normally.",
+      "oraclePlan": "Pinned required/optional/override Sage cases plus descriptor binding and inheritance invariants.",
+      "benchmarkPlan": "Inheritance-depth ladder [1, 4, 16, 64], seven warm repetitions with exact descriptor/error outcomes checked first.",
+      "platformPlan": "Ordinary Python on all four target platforms; no native dependency or alternate fallback.",
+      "resourceEnvelope": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+    },
+    {
+      "id": "wp-003838-lazy-attribute",
+      "kind": "prerequisite",
+      "title": "Implement the lazy_attribute descriptor contract",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [
+        "wp-003838-distinct-sage-object"
+      ],
+      "effortBandPersonDays": [
+        0.5,
+        1
+      ],
+      "deliverable": "A Sage-compatible cached lazy descriptor with correct exception and cache behavior.",
+      "exitCriteria": "Successful values cache once, exceptions do not corrupt the cache, and the selected ordinary NotImplementedError fixture remains non-abstract.",
+      "oraclePlan": "Pinned Sage value/error/cache fixtures plus single-evaluation and cache-invalidation invariants.",
+      "benchmarkPlan": "Access-count ladder [1, 10, 1000, 100000], seven warm repetitions after cache-state verification.",
+      "platformPlan": "Ordinary Python on all four target platforms; no native dependency or alternate fallback.",
+      "resourceEnvelope": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+    },
+    {
+      "id": "wp-003838-test-not-implemented",
+      "kind": "selected-operation",
+      "title": "Implement _test_not_implemented_methods",
+      "operationIds": [
+        "op-8b25f215999fe2fe6ceeac12"
+      ],
+      "occurrenceIds": [
+        "37b543a11ccf972199eaf250ec10842535bd2b64bcf94b4897e4fc198bb7c90e",
+        "f91cb5bdf998eadb00fcb7f88a0108b448d1d4957d63769940f7a40920d89ffc",
+        "ee57c39310cd6ad812877b63cae6354b284d557eb4a170f90102ded63340b70f",
+        "b5367d0700a5ee21680ac6739cfca0a7e8748878dc30f91126db2131f2d9fc89",
+        "1be7898a2c73c7d43dc8b7061b05a85a2df9bd2a2133fcd8246481d7d7581651",
+        "be60553ca60196a060b7a1fb31e08770bff4df939613db213c47ac1bc8416e67",
+        "8f5d82a973cdf8ec0b8fd6ddd3bb40b7e1a742930819d10709414fb4cdbc1dd0"
+      ],
+      "dependsOn": [
+        "wp-003838-distinct-sage-object",
+        "wp-003838-instance-tester",
+        "wp-003838-abstract-method",
+        "wp-003838-lazy-attribute"
+      ],
+      "effortBandPersonDays": [
+        0.5,
+        1
+      ],
+      "deliverable": "The selected method with warning suppression/restoration, alphabetical discovery, exact marker matching, and complete tester forwarding.",
+      "exitCriteria": "All seven occurrences and adversarial oracle cases pass, warnings.filters is restored after KeyboardInterrupt, object() lacks the method, and no forbidden provider is loaded.",
+      "oraclePlan": "Pinned Sage 10.9 oracle plus independent alphabetical, warning restoration, BaseException, false-positive marker, custom tester, and Python-mode non-leak invariants.",
+      "benchmarkPlan": "Attribute-count ladder [8, 32, 128, 512], one cold sample, two warmups, seven warm samples, median/MAD; exact visited-name and failure traces must match before timing. This is a regression ceiling only, not a performance-motivated implementation.",
+      "platformPlan": "Dynamic ordinary Python required on Linux x64/arm64, native Windows x64, and macOS arm64; native capability must remain off and the same dynamic oracle is the only fallback.",
+      "resourceEnvelope": "1 CPU, 1 GiB RSS, 256 MiB scratch/evidence, 120 seconds per platform job."
+    }
+  ],
+  "resourceObservations": {
+    "oracleTraceHost": "AMD EPYC 7B13 x86_64, 60 logical CPUs",
+    "computeVmHost": "AMD EPYC x86_64, 32 real CPUs, 253325811712 bytes RAM",
+    "computeVmHomeCapacityBytes": 527295578112,
+    "computeVmHomeAvailableBytesAtReceipt": 502387539968,
+    "sageEnvironmentBytes": 5412063225,
+    "computeWorktreeBytesAfterBuild": 2527555685,
+    "largeBuildArtifactsCommitted": false,
+    "implementationBenchmarkRequired": false,
+    "benchmarkReason": "The operation is a correctness introspection helper; future size-ladder measurements are regression ceilings, not an acceleration claim."
+  },
+  "effort": {
+    "model": "Codex agent; exact deployment model identifier not exposed to this lane",
+    "modelFamily": "GPT-5 Codex",
+    "reasoningLevel": "high",
+    "implementerElapsedMinutesApproximate": 180,
+    "computeElapsedMinutesApproximate": 25,
+    "reviewCycles": 2,
+    "failedApproaches": [
+      "Added the method to the bootstrap SageObject and rejected it after proving that SageObject is builtins.object and the API leaked into Python mode.",
+      "Tried a distinct class declaration and dynamic type allocation during builtins bootstrap; both run before required class/type intrinsics exist.",
+      "Initially placed the evidence validator under test/ without shared registry ownership; moved it beside the cluster evidence after the portable manifest gate failed.",
+      "The exact-tip integration tier exposed an unrelated dense-prime 40-microsecond timing ceiling; the failure was retained rather than attributed to this source-free lane.",
+      "The documentation lane was rejected after docs:check exposed pre-existing generated-reference drift; the final evidence lane uses integration gates."
+    ],
+    "integrationStatus": "pending coordinator integration review"
+  },
+  "risks": [
+    "The distinct SageObject publication boundary is shared integration architecture and may affect many future Sage classes.",
+    "InstanceTester option coverage can expand beyond the selected method; its supported surface must be explicit and differential.",
+    "Descriptor error strings are observable because the upstream method performs a case-sensitive substring match.",
+    "No implementation-platform receipt may be inferred from this Linux-only feasibility study."
+  ],
+  "dispositionRationale": "The selected method is small and provider-free, but it cannot be added compatibly until a distinct SageObject type and three public support contracts exist. The finite package DAG makes that work bounded while preserving the current compatibility gap.",
+  "gatesExpectedBeforeReview": [
+    "exactClusterScope",
+    "oracleReceiptBound",
+    "traceReceiptBound",
+    "providerEvidenceQualified",
+    "compatibilityGapPreserved",
+    "finiteWorkPackageDag",
+    "sourceModeUnchanged"
+  ]
+}
