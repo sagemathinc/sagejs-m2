@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-clu-003110-sage-benchmark",
+  "clusterId": "clu-003110",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "machine": "x86_64",
+    "logicalCpus": 60
+  },
+  "policy": {
+    "scope": "end-to-end construction plus one public operation",
+    "performanceClaim": "calibration-only; no Sage.js speed ratio is inferred"
+  },
+  "results": [
+    {
+      "caseId": "transpose-64x96",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        1766610,
+        2185280,
+        2036050,
+        2254010,
+        1903190,
+        1824010,
+        1886670
+      ],
+      "medianWallNanoseconds": 1903190,
+      "outputSha256": "8e8bc1920cd1ec2b012bc12f1de2aa8b17359d773214a0635904040f680bea6a"
+    },
+    {
+      "caseId": "charpoly-16x16",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        201740,
+        132980,
+        124700,
+        134340,
+        126290,
+        122930,
+        124850
+      ],
+      "medianWallNanoseconds": 126290,
+      "outputSha256": "89af6bc898aa106c89b4be9b57c67749b2c84560ebcd37b7d3c68872d1a30661"
+    },
+    {
+      "caseId": "smith-10x12",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        551900,
+        507360,
+        485660,
+        487490,
+        480220,
+        475770,
+        468510
+      ],
+      "medianWallNanoseconds": 485660,
+      "outputSha256": "598c5200f296ef5f4c8fa5329434493a514941b5cd1453d79d78928d78e503ab"
+    },
+    {
+      "caseId": "inverse-unit-16x16",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        160860,
+        169280,
+        166620,
+        144180,
+        149030,
+        139240,
+        142200
+      ],
+      "medianWallNanoseconds": 149030,
+      "outputSha256": "3160891815675fc20dab5bc7e14207a51e7a1b52a97927949f1cfa56fc4a22ce"
+    }
+  ],
+  "maxRssKilobytes": 225312
+}

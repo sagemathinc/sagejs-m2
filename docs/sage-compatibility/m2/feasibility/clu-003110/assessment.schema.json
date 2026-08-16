@@ -1,0 +1,3672 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "architectureDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "duplicationDecision": {
+          "const": "Do not create a second integer-matrix representation or handwritten native mathematical implementation. Add ordinary Python algorithms over the public Matrix contract, declared focused library boundaries where mature algorithms are required, and source-identical dynamic fallbacks."
+        },
+        "existingReusableCapabilities": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "canonical owned FLINT fmpz_mat matrix storage"
+            },
+            {
+              "const": "declared FLINT transpose, HNF, SNF-with-transform, characteristic-polynomial, minimal-polynomial, determinant, rank, and pivot paths"
+            },
+            {
+              "const": "ordinary CPython-parseable unified Matrix implementation"
+            },
+            {
+              "const": "native Windows x64 FLINT package and dynamic fallback policy"
+            }
+          ],
+          "type": "array"
+        },
+        "notReusableAsRuntime": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "PARI whole-CAS matrix and HNF/SNF calls"
+            },
+            {
+              "const": "Singular whole-CAS polynomial/ideal calls"
+            },
+            {
+              "const": "Sage's NTL or fpylll wrappers without an explicit cross-platform dependency decision"
+            }
+          ],
+          "type": "array"
+        },
+        "result": {
+          "const": "reuse-existing-matrix-flint-infrastructure-with-finite-additions"
+        }
+      },
+      "required": [
+        "result",
+        "existingReusableCapabilities",
+        "notReusableAsRuntime",
+        "duplicationDecision"
+      ],
+      "type": "object"
+    },
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment-source"
+    },
+    "clusterId": {
+      "const": "clu-003110"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "const": "The selected surface combines already accelerated core matrix operations with absent lattice, saturation, module-decomposition, primitivity, and integer-valued-polynomial families. Two present methods also have measured Sage-semantic gaps. Implementing a convenient subset would not complete the frozen 17-operation cluster."
+        },
+        "status": {
+          "const": "preserved-not-implemented"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "criticalPathPackageIds": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                },
+                {
+                  "const": "clu-003110-wp2-saturation"
+                },
+                {
+                  "const": "clu-003110-wp6-integer-valued-polynomials"
+                },
+                {
+                  "const": "clu-003110-wp7-acceptance"
+                }
+              ],
+              "type": "array"
+            },
+            "low": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                },
+                {
+                  "const": "clu-003110-wp2-saturation"
+                },
+                {
+                  "const": "clu-003110-wp6-integer-valued-polynomials"
+                },
+                {
+                  "const": "clu-003110-wp7-acceptance"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "derivedTotalImplementerDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "const": 47
+            },
+            "low": {
+              "const": 27
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "estimationQualifier": {
+          "const": "Implementer-days are package-planning bounds, not elapsed-time promises; integration review and native Windows queue time are excluded."
+        },
+        "forecastCriticalPathImplementerDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "const": 28
+            },
+            "low": {
+              "const": 16
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "derivedTotalImplementerDays",
+        "forecastCriticalPathImplementerDays",
+        "criticalPathPackageIds",
+        "estimationQualifier"
+      ],
+      "type": "object"
+    },
+    "evidenceReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "assessmentSource": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 8818
+            },
+            "path": {
+              "const": "assessment-source.json"
+            },
+            "sha256": {
+              "const": "e51f10ee309d91fc812e93252cd1b4a625fe325f7281529fd58a8b94a2737d7f"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "probe": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 8374
+            },
+            "path": {
+              "const": "probe_case.py"
+            },
+            "sha256": {
+              "const": "bdba432e89ab813f1401a35e78d2de6f863e3339988f42a440b3970a2f620773"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providerBuilder": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 814
+            },
+            "path": {
+              "const": "build_provider_interposer.py"
+            },
+            "sha256": {
+              "const": "e28496240513dc87007f11afb4ba1c9d7190cdafbc6429ff4d01b5c214661162"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providerRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 8453
+            },
+            "path": {
+              "const": "run_provider_probes.py"
+            },
+            "sha256": {
+              "const": "d3dac5b07ddb6b76d76cbc545ed8311c080363742b70d44f95d65df621eec1de"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1012218
+            },
+            "path": {
+              "const": "provider-measurement.json"
+            },
+            "sha256": {
+              "const": "f335d6ac10fb44ce7fa467ca4ef91437d90b52778b094038b573d8e18747a11a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageBenchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2038
+            },
+            "path": {
+              "const": "sage-benchmark.json"
+            },
+            "sha256": {
+              "const": "df7cc7aa90f4424b3b81172f41d93ec646555d4d9e051fe0e0fd6ec83d0792f3"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageBenchmarkRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3270
+            },
+            "path": {
+              "const": "benchmark_sage.py"
+            },
+            "sha256": {
+              "const": "6cdc6147315c8367cc1470749ca930c9d08cc665f4980495fd0a3fcd6a5b96f2"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejs": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 15377
+            },
+            "path": {
+              "const": "sagejs-measurement.json"
+            },
+            "sha256": {
+              "const": "b254eb8e34b86383af2e0c032e3e1ad4da21e425e09782f1a14fbba26ee05f79"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsBenchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2578
+            },
+            "path": {
+              "const": "sagejs-benchmark.json"
+            },
+            "sha256": {
+              "const": "2fd7481fa6f0106779d702fbcd092972a726eeb244bde118911a90c31d6b43f8"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsBenchmarkRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3245
+            },
+            "path": {
+              "const": "benchmark_sagejs.cjs"
+            },
+            "sha256": {
+              "const": "c43564234db1b5f0815c3740d052271014c2db2b06475638494beba2c708edf7"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 7790
+            },
+            "path": {
+              "const": "measure_sagejs.cjs"
+            },
+            "sha256": {
+              "const": "cff6af5d1c0951f40b305f6d8451d4f9d5b1244a278f64469296c8ea156e2ea3"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 95330
+            },
+            "path": {
+              "const": "scope.json"
+            },
+            "sha256": {
+              "const": "a72c55b924691c2fa2b2f57b209aaa2ebff2b0052452fd5718e616db036a53cc"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scopeGenerator": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 12011
+            },
+            "path": {
+              "const": "generate_scope.py"
+            },
+            "sha256": {
+              "const": "4d70eda7e4fcd11f3a651039ce41e65c4e78562cd545ed29f291e33aba60f298"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "semantic": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 12634
+            },
+            "path": {
+              "const": "measurement.json"
+            },
+            "sha256": {
+              "const": "10767b2f611d12ff13273be7689cb2ffb7bb4b564da1750239cb35b468861e30"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "semanticRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3884
+            },
+            "path": {
+              "const": "run_semantic_probes.py"
+            },
+            "sha256": {
+              "const": "40cfa4f98b2e0cfda9c682da2ca6ed6dceb4d0ce905e89e069a0a6ca429e1b31"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope",
+        "scopeGenerator",
+        "semantic",
+        "semanticRunner",
+        "probe",
+        "providers",
+        "providerRunner",
+        "providerBuilder",
+        "sagejs",
+        "sagejsRunner",
+        "sageBenchmark",
+        "sageBenchmarkRunner",
+        "sagejsBenchmark",
+        "sagejsBenchmarkRunner",
+        "assessmentSource"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "allOccurrencesAccounted": {
+          "const": true
+        },
+        "allOperationsAccounted": {
+          "const": true
+        },
+        "allStaticCluesAccounted": {
+          "const": true
+        },
+        "benchmarkResourceCaptured": {
+          "const": true
+        },
+        "compatibilityGapPreserved": {
+          "const": true
+        },
+        "exactClusterBound": {
+          "const": true
+        },
+        "exactProviderTraceComplete": {
+          "const": true
+        },
+        "finitePackagesClosed": {
+          "const": true
+        },
+        "forbiddenWholeCasRejected": {
+          "const": true
+        },
+        "reviewedDispositionCandidate": {
+          "const": false
+        },
+        "sageOracleComplete": {
+          "const": true
+        },
+        "sagejsGapMeasured": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactClusterBound",
+        "allOperationsAccounted",
+        "allOccurrencesAccounted",
+        "allStaticCluesAccounted",
+        "sageOracleComplete",
+        "exactProviderTraceComplete",
+        "sagejsGapMeasured",
+        "compatibilityGapPreserved",
+        "benchmarkResourceCaptured",
+        "finitePackagesClosed",
+        "forbiddenWholeCasRejected",
+        "reviewedDispositionCandidate"
+      ],
+      "type": "object"
+    },
+    "measuredBlockers": {
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "missing-eight-methods"
+            },
+            "summary": {
+              "const": "Sage.js exposes 9 of the 17 method names; BKZ, decomposition, index_in_saturation, integer_valued_polynomials_generators, is_LLL_reduced, is_primitive, p_minimal_polynomials, and saturation are absent."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "present-method-semantic-gaps"
+            },
+            "summary": {
+              "const": "inverse_of_unit returns a Rational Field matrix instead of an Integer Ring matrix, and smith_form(transformation=False) returns the full transformation tuple instead of only the Smith matrix."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "forbidden-provider-crossings"
+            },
+            "summary": {
+              "const": "Exact selected-case tracing observes 237 PARI and 56 Singular native calls. PARI appears in Smith, saturation, decomposition, and integer-valued cases; Singular appears in the integer-valued case."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "lattice-provider-boundary"
+            },
+            "summary": {
+              "const": "BKZ and the default LLL predicate use fpylll/fplll; the alternative BKZ route uses NTL. A Sage.js solution needs a reviewed native Windows dependency or a correct ordinary-Python fallback, not a platform shell or whole-CAS substitution."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "integer-valued-prerequisites"
+            },
+            "summary": {
+              "const": "The J-ideal operations require modular minimal-polynomial chains, polynomial ideal generators, divisibility certificates, and provider-free replacements beyond the existing charpoly/minpoly primitives."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "measuredFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "caseIds": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "transpose-64x96"
+                },
+                {
+                  "const": "charpoly-16x16"
+                },
+                {
+                  "const": "smith-10x12"
+                },
+                {
+                  "const": "inverse-unit-16x16"
+                }
+              ],
+              "type": "array"
+            },
+            "equalNormalizedOutputCases": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "charpoly-16x16"
+                },
+                {
+                  "const": "transpose-64x96"
+                }
+              ],
+              "type": "array"
+            },
+            "qualifier": {
+              "const": "Calibration only: hosts and timing scopes differ, so no cross-runtime speed ratio is inferred."
+            },
+            "sageMedianWallNanoseconds": {
+              "additionalProperties": false,
+              "properties": {
+                "charpoly-16x16": {
+                  "const": 126290
+                },
+                "inverse-unit-16x16": {
+                  "const": 149030
+                },
+                "smith-10x12": {
+                  "const": 485660
+                },
+                "transpose-64x96": {
+                  "const": 1903190
+                }
+              },
+              "required": [
+                "transpose-64x96",
+                "charpoly-16x16",
+                "smith-10x12",
+                "inverse-unit-16x16"
+              ],
+              "type": "object"
+            },
+            "sagejsMedianWallNanoseconds": {
+              "additionalProperties": false,
+              "properties": {
+                "charpoly-16x16": {
+                  "const": 3370020
+                },
+                "inverse-unit-16x16": {
+                  "const": 2607199
+                },
+                "smith-10x12": {
+                  "const": 3060940
+                },
+                "transpose-64x96": {
+                  "const": 9924730
+                }
+              },
+              "required": [
+                "transpose-64x96",
+                "charpoly-16x16",
+                "smith-10x12",
+                "inverse-unit-16x16"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "caseIds",
+            "sageMedianWallNanoseconds",
+            "sagejsMedianWallNanoseconds",
+            "equalNormalizedOutputCases",
+            "qualifier"
+          ],
+          "type": "object"
+        },
+        "occurrenceCount": {
+          "const": 17
+        },
+        "operationCount": {
+          "const": 17
+        },
+        "peakRssKilobytes": {
+          "const": 242980
+        },
+        "providerCalls": {
+          "additionalProperties": false,
+          "properties": {
+            "flint": {
+              "const": 1049071
+            },
+            "fplll": {
+              "const": 206
+            },
+            "gmp": {
+              "const": 163131
+            },
+            "ntl": {
+              "const": 1447333
+            },
+            "pari": {
+              "const": 237
+            },
+            "singular": {
+              "const": 56
+            }
+          },
+          "required": [
+            "flint",
+            "fplll",
+            "gmp",
+            "ntl",
+            "pari",
+            "singular"
+          ],
+          "type": "object"
+        },
+        "sageCaseCount": {
+          "const": 7
+        },
+        "sageOperationsExecuted": {
+          "maxItems": 17,
+          "minItems": 17,
+          "prefixItems": [
+            {
+              "const": "BKZ"
+            },
+            {
+              "const": "charpoly"
+            },
+            {
+              "const": "column"
+            },
+            {
+              "const": "decomposition"
+            },
+            {
+              "const": "index_in_saturation"
+            },
+            {
+              "const": "insert_row"
+            },
+            {
+              "const": "integer_valued_polynomials_generators"
+            },
+            {
+              "const": "inverse_of_unit"
+            },
+            {
+              "const": "is_LLL_reduced"
+            },
+            {
+              "const": "is_primitive"
+            },
+            {
+              "const": "minpoly"
+            },
+            {
+              "const": "p_minimal_polynomials"
+            },
+            {
+              "const": "pivots"
+            },
+            {
+              "const": "row"
+            },
+            {
+              "const": "saturation"
+            },
+            {
+              "const": "smith_form"
+            },
+            {
+              "const": "transpose"
+            }
+          ],
+          "type": "array"
+        },
+        "sagejsMissingOperations": {
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "const": "BKZ"
+            },
+            {
+              "const": "decomposition"
+            },
+            {
+              "const": "index_in_saturation"
+            },
+            {
+              "const": "integer_valued_polynomials_generators"
+            },
+            {
+              "const": "is_LLL_reduced"
+            },
+            {
+              "const": "is_primitive"
+            },
+            {
+              "const": "p_minimal_polynomials"
+            },
+            {
+              "const": "saturation"
+            }
+          ],
+          "type": "array"
+        },
+        "sagejsPresentOperations": {
+          "maxItems": 9,
+          "minItems": 9,
+          "prefixItems": [
+            {
+              "const": "charpoly"
+            },
+            {
+              "const": "column"
+            },
+            {
+              "const": "insert_row"
+            },
+            {
+              "const": "inverse_of_unit"
+            },
+            {
+              "const": "minpoly"
+            },
+            {
+              "const": "pivots"
+            },
+            {
+              "const": "row"
+            },
+            {
+              "const": "smith_form"
+            },
+            {
+              "const": "transpose"
+            }
+          ],
+          "type": "array"
+        },
+        "slowestCaseNanoseconds": {
+          "const": 388631517
+        },
+        "staticClueCount": {
+          "const": 58
+        },
+        "staticCluesByProvider": {
+          "additionalProperties": false,
+          "properties": {
+            "flint": {
+              "const": 3
+            },
+            "fplll": {
+              "const": 26
+            },
+            "gmp": {
+              "const": 2
+            },
+            "linbox": {
+              "const": 1
+            },
+            "ntl": {
+              "const": 8
+            },
+            "pari": {
+              "const": 15
+            },
+            "singular": {
+              "const": 3
+            }
+          },
+          "required": [
+            "flint",
+            "fplll",
+            "gmp",
+            "linbox",
+            "ntl",
+            "pari",
+            "singular"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "operationCount",
+        "occurrenceCount",
+        "staticClueCount",
+        "staticCluesByProvider",
+        "sageCaseCount",
+        "sageOperationsExecuted",
+        "slowestCaseNanoseconds",
+        "peakRssKilobytes",
+        "providerCalls",
+        "sagejsPresentOperations",
+        "sagejsMissingOperations",
+        "benchmark"
+      ],
+      "type": "object"
+    },
+    "packagePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkLadder": {
+          "additionalProperties": false,
+          "properties": {
+            "coefficientBits": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": 4
+                },
+                {
+                  "const": 16
+                },
+                {
+                  "const": 64
+                },
+                {
+                  "const": 256
+                }
+              ],
+              "type": "array"
+            },
+            "dimensions": {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": 2
+                },
+                {
+                  "const": 4
+                },
+                {
+                  "const": 8
+                },
+                {
+                  "const": 16
+                },
+                {
+                  "const": 32
+                },
+                {
+                  "const": 64
+                }
+              ],
+              "type": "array"
+            },
+            "fixedSeed": {
+              "const": 3110
+            },
+            "measuredRuns": {
+              "const": 7
+            },
+            "metrics": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "wallNanoseconds"
+                },
+                {
+                  "const": "cpuNanoseconds"
+                },
+                {
+                  "const": "peakRssBytes"
+                },
+                {
+                  "const": "outputSha256"
+                },
+                {
+                  "const": "certificateSha256"
+                }
+              ],
+              "type": "array"
+            },
+            "warmupRuns": {
+              "const": 1
+            }
+          },
+          "required": [
+            "dimensions",
+            "coefficientBits",
+            "fixedSeed",
+            "warmupRuns",
+            "measuredRuns",
+            "metrics"
+          ],
+          "type": "object"
+        },
+        "platformPolicy": {
+          "additionalProperties": false,
+          "properties": {
+            "dynamicFallback": {
+              "const": "required and forced off in tests"
+            },
+            "forbiddenFallbacks": {
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "PARI"
+                },
+                {
+                  "const": "Singular"
+                },
+                {
+                  "const": "whole Sage"
+                },
+                {
+                  "const": "subprocess CAS"
+                },
+                {
+                  "const": "WSL"
+                },
+                {
+                  "const": "MSYS2"
+                },
+                {
+                  "const": "MinGW"
+                }
+              ],
+              "type": "array"
+            },
+            "linuxX64": {
+              "const": "required"
+            },
+            "nativeWindowsX64": {
+              "const": "required"
+            }
+          },
+          "required": [
+            "linuxX64",
+            "nativeWindowsX64",
+            "dynamicFallback",
+            "forbiddenFallbacks"
+          ],
+          "type": "object"
+        },
+        "resourceEnvelopePerLargestCase": {
+          "additionalProperties": false,
+          "properties": {
+            "cpuCores": {
+              "const": 8
+            },
+            "diskMiB": {
+              "const": 4096
+            },
+            "elapsedSeconds": {
+              "const": 600
+            },
+            "rssMiB": {
+              "const": 8192
+            }
+          },
+          "required": [
+            "elapsedSeconds",
+            "cpuCores",
+            "rssMiB",
+            "diskMiB"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "benchmarkLadder",
+        "resourceEnvelopePerLargestCase",
+        "platformPolicy"
+      ],
+      "type": "object"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "focusedProviders": {
+          "additionalProperties": false,
+          "properties": {
+            "flint": {
+              "const": "reuse through existing declared FFI and generated resource wrappers"
+            },
+            "fplll": {
+              "const": "eligible only after native Windows packaging and capability-off fallback receipts"
+            },
+            "gmp": {
+              "const": "transitive arithmetic primitive only; no new direct surface"
+            },
+            "linbox": {
+              "const": "offline oracle/static provenance only for this cluster; no dynamically referenced shared-library symbols were available to trace"
+            },
+            "ntl": {
+              "const": "oracle and optional focused provider pending a separate cross-platform dependency decision"
+            }
+          },
+          "required": [
+            "flint",
+            "gmp",
+            "fplll",
+            "ntl",
+            "linbox"
+          ],
+          "type": "object"
+        },
+        "forbiddenWholeCas": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "pari"
+            },
+            {
+              "const": "singular"
+            },
+            {
+              "const": "gap"
+            },
+            {
+              "const": "maxima"
+            }
+          ],
+          "type": "array"
+        },
+        "offlineOraclePolicy": {
+          "const": "Pinned Sage 10.9 may generate fixtures and certificates only."
+        },
+        "runtimeDecision": {
+          "const": "reject-forbidden-whole-cas-runtime-and-fallback"
+        }
+      },
+      "required": [
+        "forbiddenWholeCas",
+        "runtimeDecision",
+        "offlineOraclePolicy",
+        "focusedProviders"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "workPackages": {
+      "maxItems": 7,
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp1-core-conformance"
+                },
+                "operations": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "charpoly"
+                    },
+                    {
+                      "const": "column"
+                    },
+                    {
+                      "const": "insert_row"
+                    },
+                    {
+                      "const": "inverse_of_unit"
+                    },
+                    {
+                      "const": "minpoly"
+                    },
+                    {
+                      "const": "pivots"
+                    },
+                    {
+                      "const": "row"
+                    },
+                    {
+                      "const": "smith_form"
+                    },
+                    {
+                      "const": "transpose"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "exact module/public-symbol exposure decision"
+                },
+                {
+                  "const": "integer-parent inverse_of_unit result and errors"
+                },
+                {
+                  "const": "Smith transformation/integral option semantics"
+                },
+                {
+                  "const": "differential fixtures for algorithms, empty/rectangular matrices, indexing, and subdivisions"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 7
+                },
+                "low": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp1-core-conformance"
+            },
+            "operations": {
+              "maxItems": 9,
+              "minItems": 9,
+              "prefixItems": [
+                {
+                  "const": "charpoly"
+                },
+                {
+                  "const": "column"
+                },
+                {
+                  "const": "insert_row"
+                },
+                {
+                  "const": "inverse_of_unit"
+                },
+                {
+                  "const": "minpoly"
+                },
+                {
+                  "const": "pivots"
+                },
+                {
+                  "const": "row"
+                },
+                {
+                  "const": "smith_form"
+                },
+                {
+                  "const": "transpose"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Close the present core matrix semantic surface"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "exact module/public-symbol exposure decision"
+                    },
+                    {
+                      "const": "integer-parent inverse_of_unit result and errors"
+                    },
+                    {
+                      "const": "Smith transformation/integral option semantics"
+                    },
+                    {
+                      "const": "differential fixtures for algorithms, empty/rectangular matrices, indexing, and subdivisions"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp2-saturation"
+                },
+                "operations": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "index_in_saturation"
+                    },
+                    {
+                      "const": "saturation"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "ordinary Python saturation algorithm over FLINT-backed HNF/determinant primitives"
+                },
+                {
+                  "const": "prime-local and full saturation modes"
+                },
+                {
+                  "const": "HNF membership and determinant-index certificates"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 4
+                },
+                "low": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp2-saturation"
+            },
+            "operations": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "index_in_saturation"
+                },
+                {
+                  "const": "saturation"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Provider-free row-lattice saturation and index"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "ordinary Python saturation algorithm over FLINT-backed HNF/determinant primitives"
+                    },
+                    {
+                      "const": "prime-local and full saturation modes"
+                    },
+                    {
+                      "const": "HNF membership and determinant-index certificates"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp3-primitivity"
+                },
+                "operations": {
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "is_primitive"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "ordinary Python boolean-support power algorithm"
+                },
+                {
+                  "const": "Wielandt-bound and graph-period certificates"
+                },
+                {
+                  "const": "negative, nonsquare, periodic, and extremal fixtures"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 2
+                },
+                "low": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp3-primitivity"
+            },
+            "operations": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "is_primitive"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Nonnegative matrix primitivity predicate"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "ordinary Python boolean-support power algorithm"
+                    },
+                    {
+                      "const": "Wielandt-bound and graph-period certificates"
+                    },
+                    {
+                      "const": "negative, nonsquare, periodic, and extremal fixtures"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp4-lattice-reduction"
+                },
+                "operations": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "BKZ"
+                    },
+                    {
+                      "const": "is_LLL_reduced"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "Sage-compatible parameter validation and reduction result contracts"
+                },
+                {
+                  "const": "reviewed fplll or equivalent declared provider boundary"
+                },
+                {
+                  "const": "correct ordinary-Python Gram-Schmidt/LLL predicate and capability-off BKZ fallback"
+                },
+                {
+                  "const": "native Windows x64 build and forced-fallback receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 9
+                },
+                "low": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp4-lattice-reduction"
+            },
+            "operations": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "BKZ"
+                },
+                {
+                  "const": "is_LLL_reduced"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "BKZ and LLL-reduced predicate"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "Sage-compatible parameter validation and reduction result contracts"
+                    },
+                    {
+                      "const": "reviewed fplll or equivalent declared provider boundary"
+                    },
+                    {
+                      "const": "correct ordinary-Python Gram-Schmidt/LLL predicate and capability-off BKZ fallback"
+                    },
+                    {
+                      "const": "native Windows x64 build and forced-fallback receipts"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp5-decomposition"
+                },
+                "operations": {
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "decomposition"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "factor-ordered rational invariant subspaces"
+                },
+                {
+                  "const": "saturated integral intersections"
+                },
+                {
+                  "const": "irreducibility/multiplicity decisions and independent invariant-submodule certificates"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                },
+                {
+                  "const": "clu-003110-wp2-saturation"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 8
+                },
+                "low": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp5-decomposition"
+            },
+            "operations": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "decomposition"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Integral invariant-module decomposition"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "factor-ordered rational invariant subspaces"
+                    },
+                    {
+                      "const": "saturated integral intersections"
+                    },
+                    {
+                      "const": "irreducibility/multiplicity decisions and independent invariant-submodule certificates"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp6-integer-valued-polynomials"
+                },
+                "operations": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "integer_valued_polynomials_generators"
+                    },
+                    {
+                      "const": "p_minimal_polynomials"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "provider-free p-adic minimal-polynomial chain"
+                },
+                {
+                  "const": "J-ideal and integer-valued generator construction"
+                },
+                {
+                  "const": "divisibility, annihilation, integrality, and minimal-degree certificates"
+                },
+                {
+                  "const": "explicit zero PARI/Singular runtime audit"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp1-core-conformance"
+                },
+                {
+                  "const": "clu-003110-wp2-saturation"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 12
+                },
+                "low": {
+                  "const": 7
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp6-integer-valued-polynomials"
+            },
+            "operations": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "integer_valued_polynomials_generators"
+                },
+                {
+                  "const": "p_minimal_polynomials"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "p-minimal and integer-valued polynomial generators"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "provider-free p-adic minimal-polynomial chain"
+                    },
+                    {
+                      "const": "J-ideal and integer-valued generator construction"
+                    },
+                    {
+                      "const": "divisibility, annihilation, integrality, and minimal-degree certificates"
+                    },
+                    {
+                      "const": "explicit zero PARI/Singular runtime audit"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-003110-wp7-acceptance"
+                },
+                "operations": {
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "correctness-oracle"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficientBits": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 64
+                    },
+                    {
+                      "const": 256
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 3110
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientBits",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "all 17 operation and occurrence differential receipt"
+                },
+                {
+                  "const": "Linux x64 and native Windows x64 receipts"
+                },
+                {
+                  "const": "capability-off dynamic fallback receipt"
+                },
+                {
+                  "const": "zero forbidden whole-CAS dependency and runtime-call audit"
+                },
+                {
+                  "const": "benchmark and sustained native allocation receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "clu-003110-wp2-saturation"
+                },
+                {
+                  "const": "clu-003110-wp3-primitivity"
+                },
+                {
+                  "const": "clu-003110-wp4-lattice-reduction"
+                },
+                {
+                  "const": "clu-003110-wp5-decomposition"
+                },
+                {
+                  "const": "clu-003110-wp6-integer-valued-polynomials"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 5
+                },
+                "low": {
+                  "const": 3
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-003110-wp7-acceptance"
+            },
+            "operations": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced off in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "nativeWindowsX64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Cluster differential, provider, resource, and platform closure"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS."
+                },
+                "invariants": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "all 17 operation and occurrence differential receipt"
+                    },
+                    {
+                      "const": "Linux x64 and native Windows x64 receipts"
+                    },
+                    {
+                      "const": "capability-off dynamic fallback receipt"
+                    },
+                    {
+                      "const": "zero forbidden whole-CAS dependency and runtime-call audit"
+                    },
+                    {
+                      "const": "benchmark and sustained native allocation receipts"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "canonical dimensions, parents, entries, polynomials, modules, booleans and errors"
+                    },
+                    {
+                      "const": "dynamic fallback and any declared native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "dispositionCandidate",
+    "compatibilityGap",
+    "architectureDecision",
+    "measuredBlockers",
+    "providerPolicy",
+    "workPackages",
+    "packagePolicy",
+    "evidenceReceipts",
+    "measuredFacts",
+    "effort",
+    "gates"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,996 @@
+{
+  "architectureDecision": {
+    "duplicationDecision": "Do not create a second integer-matrix representation or handwritten native mathematical implementation. Add ordinary Python algorithms over the public Matrix contract, declared focused library boundaries where mature algorithms are required, and source-identical dynamic fallbacks.",
+    "existingReusableCapabilities": [
+      "canonical owned FLINT fmpz_mat matrix storage",
+      "declared FLINT transpose, HNF, SNF-with-transform, characteristic-polynomial, minimal-polynomial, determinant, rank, and pivot paths",
+      "ordinary CPython-parseable unified Matrix implementation",
+      "native Windows x64 FLINT package and dynamic fallback policy"
+    ],
+    "notReusableAsRuntime": [
+      "PARI whole-CAS matrix and HNF/SNF calls",
+      "Singular whole-CAS polynomial/ideal calls",
+      "Sage's NTL or fpylll wrappers without an explicit cross-platform dependency decision"
+    ],
+    "result": "reuse-existing-matrix-flint-infrastructure-with-finite-additions"
+  },
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-003110",
+  "compatibilityGap": {
+    "reason": "The selected surface combines already accelerated core matrix operations with absent lattice, saturation, module-decomposition, primitivity, and integer-valued-polynomial families. Two present methods also have measured Sage-semantic gaps. Implementing a convenient subset would not complete the frozen 17-operation cluster.",
+    "status": "preserved-not-implemented"
+  },
+  "dispositionCandidate": "bounded-feasibility",
+  "effort": {
+    "criticalPathPackageIds": {
+      "high": [
+        "clu-003110-wp1-core-conformance",
+        "clu-003110-wp2-saturation",
+        "clu-003110-wp6-integer-valued-polynomials",
+        "clu-003110-wp7-acceptance"
+      ],
+      "low": [
+        "clu-003110-wp1-core-conformance",
+        "clu-003110-wp2-saturation",
+        "clu-003110-wp6-integer-valued-polynomials",
+        "clu-003110-wp7-acceptance"
+      ]
+    },
+    "derivedTotalImplementerDays": {
+      "high": 47,
+      "low": 27
+    },
+    "estimationQualifier": "Implementer-days are package-planning bounds, not elapsed-time promises; integration review and native Windows queue time are excluded.",
+    "forecastCriticalPathImplementerDays": {
+      "high": 28,
+      "low": 16
+    }
+  },
+  "evidenceReceipts": {
+    "assessmentSource": {
+      "bytes": 8818,
+      "path": "assessment-source.json",
+      "sha256": "e51f10ee309d91fc812e93252cd1b4a625fe325f7281529fd58a8b94a2737d7f"
+    },
+    "probe": {
+      "bytes": 8374,
+      "path": "probe_case.py",
+      "sha256": "bdba432e89ab813f1401a35e78d2de6f863e3339988f42a440b3970a2f620773"
+    },
+    "providerBuilder": {
+      "bytes": 814,
+      "path": "build_provider_interposer.py",
+      "sha256": "e28496240513dc87007f11afb4ba1c9d7190cdafbc6429ff4d01b5c214661162"
+    },
+    "providerRunner": {
+      "bytes": 8453,
+      "path": "run_provider_probes.py",
+      "sha256": "d3dac5b07ddb6b76d76cbc545ed8311c080363742b70d44f95d65df621eec1de"
+    },
+    "providers": {
+      "bytes": 1012218,
+      "path": "provider-measurement.json",
+      "sha256": "f335d6ac10fb44ce7fa467ca4ef91437d90b52778b094038b573d8e18747a11a"
+    },
+    "sageBenchmark": {
+      "bytes": 2038,
+      "path": "sage-benchmark.json",
+      "sha256": "df7cc7aa90f4424b3b81172f41d93ec646555d4d9e051fe0e0fd6ec83d0792f3"
+    },
+    "sageBenchmarkRunner": {
+      "bytes": 3270,
+      "path": "benchmark_sage.py",
+      "sha256": "6cdc6147315c8367cc1470749ca930c9d08cc665f4980495fd0a3fcd6a5b96f2"
+    },
+    "sagejs": {
+      "bytes": 15377,
+      "path": "sagejs-measurement.json",
+      "sha256": "b254eb8e34b86383af2e0c032e3e1ad4da21e425e09782f1a14fbba26ee05f79"
+    },
+    "sagejsBenchmark": {
+      "bytes": 2578,
+      "path": "sagejs-benchmark.json",
+      "sha256": "2fd7481fa6f0106779d702fbcd092972a726eeb244bde118911a90c31d6b43f8"
+    },
+    "sagejsBenchmarkRunner": {
+      "bytes": 3245,
+      "path": "benchmark_sagejs.cjs",
+      "sha256": "c43564234db1b5f0815c3740d052271014c2db2b06475638494beba2c708edf7"
+    },
+    "sagejsRunner": {
+      "bytes": 7790,
+      "path": "measure_sagejs.cjs",
+      "sha256": "cff6af5d1c0951f40b305f6d8451d4f9d5b1244a278f64469296c8ea156e2ea3"
+    },
+    "scope": {
+      "bytes": 95330,
+      "path": "scope.json",
+      "sha256": "a72c55b924691c2fa2b2f57b209aaa2ebff2b0052452fd5718e616db036a53cc"
+    },
+    "scopeGenerator": {
+      "bytes": 12011,
+      "path": "generate_scope.py",
+      "sha256": "4d70eda7e4fcd11f3a651039ce41e65c4e78562cd545ed29f291e33aba60f298"
+    },
+    "semantic": {
+      "bytes": 12634,
+      "path": "measurement.json",
+      "sha256": "10767b2f611d12ff13273be7689cb2ffb7bb4b564da1750239cb35b468861e30"
+    },
+    "semanticRunner": {
+      "bytes": 3884,
+      "path": "run_semantic_probes.py",
+      "sha256": "40cfa4f98b2e0cfda9c682da2ca6ed6dceb4d0ce905e89e069a0a6ca429e1b31"
+    }
+  },
+  "gates": {
+    "allOccurrencesAccounted": true,
+    "allOperationsAccounted": true,
+    "allStaticCluesAccounted": true,
+    "benchmarkResourceCaptured": true,
+    "compatibilityGapPreserved": true,
+    "exactClusterBound": true,
+    "exactProviderTraceComplete": true,
+    "finitePackagesClosed": true,
+    "forbiddenWholeCasRejected": true,
+    "reviewedDispositionCandidate": false,
+    "sageOracleComplete": true,
+    "sagejsGapMeasured": true
+  },
+  "measuredBlockers": [
+    {
+      "id": "missing-eight-methods",
+      "summary": "Sage.js exposes 9 of the 17 method names; BKZ, decomposition, index_in_saturation, integer_valued_polynomials_generators, is_LLL_reduced, is_primitive, p_minimal_polynomials, and saturation are absent."
+    },
+    {
+      "id": "present-method-semantic-gaps",
+      "summary": "inverse_of_unit returns a Rational Field matrix instead of an Integer Ring matrix, and smith_form(transformation=False) returns the full transformation tuple instead of only the Smith matrix."
+    },
+    {
+      "id": "forbidden-provider-crossings",
+      "summary": "Exact selected-case tracing observes 237 PARI and 56 Singular native calls. PARI appears in Smith, saturation, decomposition, and integer-valued cases; Singular appears in the integer-valued case."
+    },
+    {
+      "id": "lattice-provider-boundary",
+      "summary": "BKZ and the default LLL predicate use fpylll/fplll; the alternative BKZ route uses NTL. A Sage.js solution needs a reviewed native Windows dependency or a correct ordinary-Python fallback, not a platform shell or whole-CAS substitution."
+    },
+    {
+      "id": "integer-valued-prerequisites",
+      "summary": "The J-ideal operations require modular minimal-polynomial chains, polynomial ideal generators, divisibility certificates, and provider-free replacements beyond the existing charpoly/minpoly primitives."
+    }
+  ],
+  "measuredFacts": {
+    "benchmark": {
+      "caseIds": [
+        "transpose-64x96",
+        "charpoly-16x16",
+        "smith-10x12",
+        "inverse-unit-16x16"
+      ],
+      "equalNormalizedOutputCases": [
+        "charpoly-16x16",
+        "transpose-64x96"
+      ],
+      "qualifier": "Calibration only: hosts and timing scopes differ, so no cross-runtime speed ratio is inferred.",
+      "sageMedianWallNanoseconds": {
+        "charpoly-16x16": 126290,
+        "inverse-unit-16x16": 149030,
+        "smith-10x12": 485660,
+        "transpose-64x96": 1903190
+      },
+      "sagejsMedianWallNanoseconds": {
+        "charpoly-16x16": 3370020,
+        "inverse-unit-16x16": 2607199,
+        "smith-10x12": 3060940,
+        "transpose-64x96": 9924730
+      }
+    },
+    "occurrenceCount": 17,
+    "operationCount": 17,
+    "peakRssKilobytes": 242980,
+    "providerCalls": {
+      "flint": 1049071,
+      "fplll": 206,
+      "gmp": 163131,
+      "ntl": 1447333,
+      "pari": 237,
+      "singular": 56
+    },
+    "sageCaseCount": 7,
+    "sageOperationsExecuted": [
+      "BKZ",
+      "charpoly",
+      "column",
+      "decomposition",
+      "index_in_saturation",
+      "insert_row",
+      "integer_valued_polynomials_generators",
+      "inverse_of_unit",
+      "is_LLL_reduced",
+      "is_primitive",
+      "minpoly",
+      "p_minimal_polynomials",
+      "pivots",
+      "row",
+      "saturation",
+      "smith_form",
+      "transpose"
+    ],
+    "sagejsMissingOperations": [
+      "BKZ",
+      "decomposition",
+      "index_in_saturation",
+      "integer_valued_polynomials_generators",
+      "is_LLL_reduced",
+      "is_primitive",
+      "p_minimal_polynomials",
+      "saturation"
+    ],
+    "sagejsPresentOperations": [
+      "charpoly",
+      "column",
+      "insert_row",
+      "inverse_of_unit",
+      "minpoly",
+      "pivots",
+      "row",
+      "smith_form",
+      "transpose"
+    ],
+    "slowestCaseNanoseconds": 388631517,
+    "staticClueCount": 58,
+    "staticCluesByProvider": {
+      "flint": 3,
+      "fplll": 26,
+      "gmp": 2,
+      "linbox": 1,
+      "ntl": 8,
+      "pari": 15,
+      "singular": 3
+    }
+  },
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "coefficientBits": [
+        4,
+        16,
+        64,
+        256
+      ],
+      "dimensions": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "fixedSeed": 3110,
+      "measuredRuns": 7,
+      "metrics": [
+        "wallNanoseconds",
+        "cpuNanoseconds",
+        "peakRssBytes",
+        "outputSha256",
+        "certificateSha256"
+      ],
+      "warmupRuns": 1
+    },
+    "platformPolicy": {
+      "dynamicFallback": "required and forced off in tests",
+      "forbiddenFallbacks": [
+        "PARI",
+        "Singular",
+        "whole Sage",
+        "subprocess CAS",
+        "WSL",
+        "MSYS2",
+        "MinGW"
+      ],
+      "linuxX64": "required",
+      "nativeWindowsX64": "required"
+    },
+    "resourceEnvelopePerLargestCase": {
+      "cpuCores": 8,
+      "diskMiB": 4096,
+      "elapsedSeconds": 600,
+      "rssMiB": 8192
+    }
+  },
+  "providerPolicy": {
+    "focusedProviders": {
+      "flint": "reuse through existing declared FFI and generated resource wrappers",
+      "fplll": "eligible only after native Windows packaging and capability-off fallback receipts",
+      "gmp": "transitive arithmetic primitive only; no new direct surface",
+      "linbox": "offline oracle/static provenance only for this cluster; no dynamically referenced shared-library symbols were available to trace",
+      "ntl": "oracle and optional focused provider pending a separate cross-platform dependency decision"
+    },
+    "forbiddenWholeCas": [
+      "pari",
+      "singular",
+      "gap",
+      "maxima"
+    ],
+    "offlineOraclePolicy": "Pinned Sage 10.9 may generate fixtures and certificates only.",
+    "runtimeDecision": "reject-forbidden-whole-cas-runtime-and-fallback"
+  },
+  "schemaVersion": 1,
+  "workPackages": [
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp1-core-conformance",
+        "operations": [
+          "charpoly",
+          "column",
+          "insert_row",
+          "inverse_of_unit",
+          "minpoly",
+          "pivots",
+          "row",
+          "smith_form",
+          "transpose"
+        ],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "exact module/public-symbol exposure decision",
+        "integer-parent inverse_of_unit result and errors",
+        "Smith transformation/integral option semantics",
+        "differential fixtures for algorithms, empty/rectangular matrices, indexing, and subdivisions"
+      ],
+      "dependsOn": [],
+      "estimateImplementerDays": {
+        "high": 7,
+        "low": 4
+      },
+      "id": "clu-003110-wp1-core-conformance",
+      "operations": [
+        "charpoly",
+        "column",
+        "insert_row",
+        "inverse_of_unit",
+        "minpoly",
+        "pivots",
+        "row",
+        "smith_form",
+        "transpose"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "Close the present core matrix semantic surface",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "exact module/public-symbol exposure decision",
+          "integer-parent inverse_of_unit result and errors",
+          "Smith transformation/integral option semantics",
+          "differential fixtures for algorithms, empty/rectangular matrices, indexing, and subdivisions"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp2-saturation",
+        "operations": [
+          "index_in_saturation",
+          "saturation"
+        ],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "ordinary Python saturation algorithm over FLINT-backed HNF/determinant primitives",
+        "prime-local and full saturation modes",
+        "HNF membership and determinant-index certificates"
+      ],
+      "dependsOn": [
+        "clu-003110-wp1-core-conformance"
+      ],
+      "estimateImplementerDays": {
+        "high": 4,
+        "low": 2
+      },
+      "id": "clu-003110-wp2-saturation",
+      "operations": [
+        "index_in_saturation",
+        "saturation"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "Provider-free row-lattice saturation and index",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "ordinary Python saturation algorithm over FLINT-backed HNF/determinant primitives",
+          "prime-local and full saturation modes",
+          "HNF membership and determinant-index certificates"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp3-primitivity",
+        "operations": [
+          "is_primitive"
+        ],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "ordinary Python boolean-support power algorithm",
+        "Wielandt-bound and graph-period certificates",
+        "negative, nonsquare, periodic, and extremal fixtures"
+      ],
+      "dependsOn": [
+        "clu-003110-wp1-core-conformance"
+      ],
+      "estimateImplementerDays": {
+        "high": 2,
+        "low": 1
+      },
+      "id": "clu-003110-wp3-primitivity",
+      "operations": [
+        "is_primitive"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "Nonnegative matrix primitivity predicate",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "ordinary Python boolean-support power algorithm",
+          "Wielandt-bound and graph-period certificates",
+          "negative, nonsquare, periodic, and extremal fixtures"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp4-lattice-reduction",
+        "operations": [
+          "BKZ",
+          "is_LLL_reduced"
+        ],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "Sage-compatible parameter validation and reduction result contracts",
+        "reviewed fplll or equivalent declared provider boundary",
+        "correct ordinary-Python Gram-Schmidt/LLL predicate and capability-off BKZ fallback",
+        "native Windows x64 build and forced-fallback receipts"
+      ],
+      "dependsOn": [
+        "clu-003110-wp1-core-conformance"
+      ],
+      "estimateImplementerDays": {
+        "high": 9,
+        "low": 5
+      },
+      "id": "clu-003110-wp4-lattice-reduction",
+      "operations": [
+        "BKZ",
+        "is_LLL_reduced"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "BKZ and LLL-reduced predicate",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "Sage-compatible parameter validation and reduction result contracts",
+          "reviewed fplll or equivalent declared provider boundary",
+          "correct ordinary-Python Gram-Schmidt/LLL predicate and capability-off BKZ fallback",
+          "native Windows x64 build and forced-fallback receipts"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp5-decomposition",
+        "operations": [
+          "decomposition"
+        ],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "factor-ordered rational invariant subspaces",
+        "saturated integral intersections",
+        "irreducibility/multiplicity decisions and independent invariant-submodule certificates"
+      ],
+      "dependsOn": [
+        "clu-003110-wp1-core-conformance",
+        "clu-003110-wp2-saturation"
+      ],
+      "estimateImplementerDays": {
+        "high": 8,
+        "low": 5
+      },
+      "id": "clu-003110-wp5-decomposition",
+      "operations": [
+        "decomposition"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "Integral invariant-module decomposition",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "factor-ordered rational invariant subspaces",
+          "saturated integral intersections",
+          "irreducibility/multiplicity decisions and independent invariant-submodule certificates"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp6-integer-valued-polynomials",
+        "operations": [
+          "integer_valued_polynomials_generators",
+          "p_minimal_polynomials"
+        ],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "provider-free p-adic minimal-polynomial chain",
+        "J-ideal and integer-valued generator construction",
+        "divisibility, annihilation, integrality, and minimal-degree certificates",
+        "explicit zero PARI/Singular runtime audit"
+      ],
+      "dependsOn": [
+        "clu-003110-wp1-core-conformance",
+        "clu-003110-wp2-saturation"
+      ],
+      "estimateImplementerDays": {
+        "high": 12,
+        "low": 7
+      },
+      "id": "clu-003110-wp6-integer-valued-polynomials",
+      "operations": [
+        "integer_valued_polynomials_generators",
+        "p_minimal_polynomials"
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "p-minimal and integer-valued polynomial generators",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "provider-free p-adic minimal-polynomial chain",
+          "J-ideal and integer-valued generator construction",
+          "divisibility, annihilation, integrality, and minimal-degree certificates",
+          "explicit zero PARI/Singular runtime audit"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    },
+    {
+      "acceptanceReceipt": {
+        "id": "receipt:clu-003110-wp7-acceptance",
+        "operations": [],
+        "requiredEvidence": [
+          "correctness-oracle",
+          "certificate-validation",
+          "benchmark-resource",
+          "linux-x64",
+          "native-windows-x64",
+          "forced-dynamic-fallback",
+          "provider-audit"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientBits": [
+          4,
+          16,
+          64,
+          256
+        ],
+        "dimensions": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "fixedSeed": 3110,
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "warmupRuns": 1
+      },
+      "deliverables": [
+        "all 17 operation and occurrence differential receipt",
+        "Linux x64 and native Windows x64 receipts",
+        "capability-off dynamic fallback receipt",
+        "zero forbidden whole-CAS dependency and runtime-call audit",
+        "benchmark and sustained native allocation receipts"
+      ],
+      "dependsOn": [
+        "clu-003110-wp2-saturation",
+        "clu-003110-wp3-primitivity",
+        "clu-003110-wp4-lattice-reduction",
+        "clu-003110-wp5-decomposition",
+        "clu-003110-wp6-integer-valued-polynomials"
+      ],
+      "estimateImplementerDays": {
+        "high": 5,
+        "low": 3
+      },
+      "id": "clu-003110-wp7-acceptance",
+      "operations": [],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced off in tests",
+        "forbiddenFallbacks": [
+          "PARI",
+          "Singular",
+          "whole Sage",
+          "subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxX64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "diskMiB": 4096,
+        "elapsedSeconds": 600,
+        "rssMiB": 8192
+      },
+      "title": "Cluster differential, provider, resource, and platform closure",
+      "verificationPlan": {
+        "independentOracle": "Pinned Sage 10.9 output fixtures are offline inputs; package certificates are checked without importing Sage or a forbidden whole CAS.",
+        "invariants": [
+          "all 17 operation and occurrence differential receipt",
+          "Linux x64 and native Windows x64 receipts",
+          "capability-off dynamic fallback receipt",
+          "zero forbidden whole-CAS dependency and runtime-call audit",
+          "benchmark and sustained native allocation receipts"
+        ],
+        "outputEquivalence": [
+          "canonical dimensions, parents, entries, polynomials, modules, booleans and errors",
+          "dynamic fallback and any declared native route return equal normalized outputs"
+        ]
+      }
+    }
+  ]
+}
