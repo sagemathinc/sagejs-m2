@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import unittest
 from pathlib import Path
@@ -10,6 +11,9 @@ from pathlib import Path
 import jsonschema
 
 HERE = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location("super_tableau_assessment", HERE / "generate_assessment.py")
+ASSESSMENT_GENERATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(ASSESSMENT_GENERATOR)
 
 
 def load(name):
@@ -65,7 +69,7 @@ class SuperTableauFeasibilityTest(unittest.TestCase):
         self.assertEqual(self.benchmark["policy"]["samples"], 7)
         self.assertEqual([x["size"] for x in self.benchmark["benchmarks"]], [4, 6, 8, 10, 12])
         self.assertTrue(all(len(x["samplesNanoseconds"]) == 7 for x in self.benchmark["benchmarks"]))
-        self.assertLess(self.benchmark["resources"]["maxRssKiB"], 4 * 1024 * 1024)
+        self.assertLess(self.benchmark["resources"]["maxRssKiB"], 320 * 1024)
 
     def test_gap_and_closed_package_partition(self):
         self.assertTrue(all(self.audit["gates"].values()))
@@ -76,6 +80,12 @@ class SuperTableauFeasibilityTest(unittest.TestCase):
         self.assertEqual(len(covered), len(set(covered)))
         self.assertTrue(all(self.assessment["gates"].values()))
         self.assertEqual(self.assessment["disposition"], "bounded-feasibility")
+
+    def test_package_graph_rejects_cycles(self):
+        packages = json.loads(json.dumps(self.assessment["workPackages"]))
+        packages[0]["dependsOn"] = [packages[-1]["id"]]
+        self.assertFalse(ASSESSMENT_GENERATOR.is_finite_acyclic(packages))
+        self.assertTrue(ASSESSMENT_GENERATOR.is_finite_acyclic(self.assessment["workPackages"]))
 
 
 if __name__ == "__main__":

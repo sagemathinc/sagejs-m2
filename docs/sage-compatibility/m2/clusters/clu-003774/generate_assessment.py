@@ -21,6 +21,25 @@ def receipt(name):
     return {"path": name, "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
+def is_finite_acyclic(packages):
+    """Return whether the materialized package dependency graph is a DAG."""
+    package_ids = {package["id"] for package in packages}
+    if len(package_ids) != len(packages):
+        return False
+    dependencies = {package["id"]: set(package["dependsOn"]) for package in packages}
+    if any(not edges <= package_ids for edges in dependencies.values()):
+        return False
+    remaining = set(package_ids)
+    resolved = set()
+    while remaining:
+        ready = {package for package in remaining if dependencies[package] <= resolved}
+        if not ready:
+            return False
+        remaining -= ready
+        resolved |= ready
+    return True
+
+
 def build():
     source, scope, oracle, benchmark, audit, host = (load(name) for name in ("assessment-source.json", *EVIDENCE))
     selected = {x["id"] for x in scope["operations"]}
@@ -28,18 +47,19 @@ def build():
     package_ids = {x["id"] for x in source["workPackages"]}
     if len(covered) != len(set(covered)) or set(covered) != selected:
         raise RuntimeError("work-package operation partition is not exact")
-    if any(dep not in package_ids for package in source["workPackages"] for dep in package["dependsOn"]):
-        raise RuntimeError("work-package dependency escaped graph")
+    if not is_finite_acyclic(source["workPackages"]):
+        raise RuntimeError("work-package dependency graph is not a finite DAG")
     total = {key: sum(x["personDays"][key] for x in source["workPackages"]) for key in ("minimum", "maximum")}
     gates = {
         "scopeClosed": all(scope["gates"].values()),
         "oracleClosed": all(oracle["gates"].values()),
         "prerequisiteAuditClosed": all(audit["gates"].values()),
         "exactOperationPartition": set(covered) == selected and len(covered) == len(set(covered)) == 15,
-        "finiteAcyclicPackageGraph": len(package_ids) == 5,
+        "finiteAcyclicPackageGraph": len(package_ids) == 5 and is_finite_acyclic(source["workPackages"]),
         "noWholeCasRuntime": not oracle["providerBoundary"]["providerModulesLoadedBySelectedProbe"],
         "portableImplementationDeferred": source["disposition"] == "bounded-feasibility" and not audit["conclusion"]["soundLeafImplementationPossible"],
-        "resourceEnvelopeBound": host["reproductionEnvelope"]["minimumRamBytes"] <= host["memoryBytes"]["MemTotal"],
+        "resourceEnvelopeBound": host["reproductionEnvelope"]["minimumRamBytes"] <= host["memoryBytes"]["MemTotal"]
+        and host["reproductionEnvelope"]["minimumFreeDiskBytes"] <= host["persistentVolume"]["freeBytes"],
     }
     if not all(gates.values()):
         raise RuntimeError(f"assessment gate failed: {gates}")
