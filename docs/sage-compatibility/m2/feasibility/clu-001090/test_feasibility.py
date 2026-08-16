@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import subprocess
@@ -10,6 +11,8 @@ import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+
+import jsonschema
 
 
 DIRECTORY = Path(__file__).resolve().parent
@@ -46,6 +49,33 @@ class FeasibilityEvidenceTest(unittest.TestCase):
             cwd=REPO_ROOT,
             check=True,
         )
+        subprocess.run(
+            [sys.executable, str(DIRECTORY / "collect_measurement.py"), "--check"],
+            cwd=REPO_ROOT,
+            check=True,
+        )
+        subprocess.run(
+            [sys.executable, str(DIRECTORY / "generate_assessment.py"), "--check"],
+            cwd=REPO_ROOT,
+            check=True,
+        )
+
+    def test_json_schema_is_closed_and_validates(self):
+        jsonschema.Draft202012Validator.check_schema(self.schema)
+        jsonschema.validate(self.assessment, self.schema)
+        self.assertFalse(self.schema["additionalProperties"])
+
+        def check_closed(schema):
+            if isinstance(schema, dict):
+                if schema.get("type") == "object":
+                    self.assertFalse(schema.get("additionalProperties", True))
+                for value in schema.values():
+                    check_closed(value)
+            elif isinstance(schema, list):
+                for value in schema:
+                    check_closed(value)
+
+        check_closed(self.schema)
 
     def test_contract_and_receipts(self):
         assessment = self.assessment
@@ -184,6 +214,93 @@ class FeasibilityEvidenceTest(unittest.TestCase):
         )
         self.assertEqual(set(self.assessment["gates"]), GATE_NAMES)
         self.assertTrue(all(self.assessment["gates"].values()))
+        observation = self.measurement["providerObservation"]
+        self.assertEqual(observation["countOnlyProviderCallsByRun"], [0, 0, 0])
+        self.assertEqual(observation["prefilteredProviderCallsByRun"], [0, 0, 0])
+        for name in (
+            "staticHistoricalClues",
+            "clueDispositions",
+            "nativeProviderCalls",
+        ):
+            self.assertEqual(
+                self.measurement["evidenceReceipts"][name]["selectedRows"], 0
+            )
+        for receipt in self.measurement["evidenceReceipts"].values():
+            data = (REPO_ROOT / receipt["path"]).read_bytes()
+            self.assertEqual(receipt["bytes"], len(data))
+            self.assertEqual(receipt["sha256"], hashlib.sha256(data).hexdigest())
+        for receipt in self.assessment["evidenceAuthority"]["programReceipts"].values():
+            data = (DIRECTORY / receipt["path"]).read_bytes()
+            self.assertEqual(receipt["bytes"], len(data))
+            self.assertEqual(receipt["sha256"], hashlib.sha256(data).hexdigest())
+        external = self.assessment["evidenceAuthority"]["externalPrerequisite"]
+        data = (REPO_ROOT / external["path"]).read_bytes()
+        self.assertEqual(external["bytes"], len(data))
+        self.assertEqual(external["sha256"], hashlib.sha256(data).hexdigest())
+        with gzip.open(REPO_ROOT / external["path"], "rt", encoding="utf-8") as stream:
+            rows = [json.loads(line) for line in stream if '"id":"clu-000438"' in line]
+        self.assertEqual(len(rows), 1)
+        canonical = (
+            json.dumps(rows[0], sort_keys=True, separators=(",", ":")) + "\n"
+        ).encode()
+        self.assertEqual(
+            external["selectedRowSha256"], hashlib.sha256(canonical).hexdigest()
+        )
+        self.assertTrue(
+            all(
+                row["evidenceRefs"]
+                for row in self.assessment["historicalProviderResolution"]
+            )
+        )
+
+    def test_work_package_dag_and_delivery_envelopes(self):
+        packages = self.assessment["workPackages"]
+        package_ids = {row["id"] for row in packages}
+        self.assertEqual(len(package_ids), len(packages))
+        graph = {row["id"]: row["dependsOn"] for row in packages}
+        self.assertTrue(
+            all(dep in package_ids for deps in graph.values() for dep in deps)
+        )
+        visiting = set()
+        visited = set()
+
+        def visit(node):
+            self.assertNotIn(node, visiting, f"dependency cycle through {node}")
+            if node in visited:
+                return
+            visiting.add(node)
+            for dependency in graph[node]:
+                visit(dependency)
+            visiting.remove(node)
+            visited.add(node)
+
+        for node in graph:
+            visit(node)
+        self.assertEqual(visited, package_ids)
+        for package in packages:
+            self.assertEqual(package["benchmarkPlan"]["repetitions"], 7)
+            self.assertEqual(len(package["benchmarkPlan"]["sizeLadder"]), 4)
+            self.assertGreaterEqual(
+                len(package["oraclePlan"]["independentInvariants"]), 1
+            )
+            self.assertIn("windowsX64Native", package["platformPlan"])
+            self.assertLessEqual(
+                package["resourceEnvelope"]["implementerHours"]["low"],
+                package["resourceEnvelope"]["implementerHours"]["high"],
+            )
+        by_id = {row["id"]: row for row in packages}
+        self.assertIn(
+            "clu-001090-prereq-manifold-coordinate-stack",
+            by_id["clu-001090-prereq-tensor-frame-stack"]["dependsOn"],
+        )
+        self.assertIn(
+            "clu-001090-prereq-manifold-coordinate-stack",
+            by_id["clu-001090-wp-form-parents"]["dependsOn"],
+        )
+        self.assertEqual(
+            self.assessment["compatibilityGap"]["platformEnvelope"]["required"],
+            ["linux-x64", "windows-x64-native", "macos-arm64"],
+        )
 
 
 if __name__ == "__main__":

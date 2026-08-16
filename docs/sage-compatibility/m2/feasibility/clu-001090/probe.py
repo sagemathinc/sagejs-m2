@@ -17,6 +17,29 @@ from collections import Counter
 from pathlib import Path
 
 
+PROVIDER_PREFIXES = (
+    "cypari2",
+    "sage.libs.pari",
+    "sage.interfaces.gp",
+    "sage.libs.singular",
+    "sage.interfaces.singular",
+    "sage.libs.gap",
+    "sage.interfaces.gap",
+    "sage.interfaces.gap_workspace",
+    "sage.groups.libgap",
+    "sage.interfaces.maxima",
+    "sage.interfaces.maxima_abstract",
+    "sage.interfaces.maxima_lib",
+)
+
+
+def is_provider_module(module):
+    return isinstance(module, str) and any(
+        module == prefix or module.startswith(prefix + ".")
+        for prefix in PROVIDER_PREFIXES
+    )
+
+
 def emit(value):
     print(
         json.dumps(value, sort_keys=True, separators=(",", ":")),
@@ -53,6 +76,7 @@ class CountOnly:
         self.selected = selected
         self.events = Counter()
         self.selected_calls = 0
+        self.provider_calls = 0
 
     def __call__(self, frame, event, arg):
         self.events[event] += 1
@@ -62,6 +86,8 @@ class CountOnly:
                 module == self.selected or module.startswith(self.selected + ".")
             ):
                 self.selected_calls += 1
+        elif event == "c_call" and is_provider_module(getattr(arg, "__module__", None)):
+            self.provider_calls += 1
         return self
 
 
@@ -190,6 +216,7 @@ def main():
         profile = {
             "events": dict(profiler.events),
             "selectedCalls": profiler.selected_calls,
+            "providerCalls": profiler.provider_calls,
         }
     elif profiler:
         profile = {
