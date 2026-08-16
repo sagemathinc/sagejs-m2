@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-000075",
+  "portfolioId": "symbolics-calculus",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "lane-reviewed-awaiting-integration",
+  "evidenceAuthority": {
+    "sageOracle": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 under OS resource caps",
+    "sageJs": "dynamic Sage.js commit 80048f9c250cc47357559e21080a3060cc70a3f2 plus source inspection at the inherited M2 base",
+    "staticClues": "exact pinned source branch plus targeted API input and maxima_lib module-import transition; no exact Python line profiler claim",
+    "performance": "single-host feasibility timing, not a production benchmark or throughput forecast",
+    "review": "scope, measurements, provider policy, operation partition, and follow-up exits checked in-lane; integration review remains external"
+  },
+  "scopeReceipt": {
+    "path": "docs/sage-compatibility/m2/feasibility/clu-000075/scope.json",
+    "bytes": 72541,
+    "sha256": "9929b9382ac65574429b680be545774fddb077a389bd3ed908fd405f389b3178"
+  },
+  "measurementReceipt": {
+    "path": "docs/sage-compatibility/m2/feasibility/clu-000075/measurement.json",
+    "bytes": 70163,
+    "sha256": "c4285212090d1dc7e5d9f9cc94a33ca7cb381d4a4edc1ecebb71af751f7e8443"
+  },
+  "sagejsMeasurementReceipt": {
+    "path": "docs/sage-compatibility/m2/feasibility/clu-000075/sagejs-measurement.json",
+    "bytes": 13323,
+    "sha256": "16a5e78739c5f3a02dfe45d4db0528d569c93575c759557f4f2c9c6d3d086533"
+  },
+  "semanticBoundary": {
+    "module": "sage.calculus.calculus",
+    "selectedOperations": 20,
+    "selectedOccurrences": 20,
+    "aliasesRetainedAsOperations": ["lim", "nintegrate"],
+    "workflowRelation": "historical-clue-neighbor",
+    "workflowDirectlyCoversWholeCluster": false,
+    "decompositionClasses": [
+      {
+        "id": "local-symbolic-adapters",
+        "operationCount": 9,
+        "description": "Local substitution, formal-wrapper, option, and provider-output-independent parser helpers."
+      },
+      {
+        "id": "maxima-default-calculus",
+        "operationCount": 9,
+        "description": "Public defaults or parsers whose Sage 10.9 route enters the forbidden in-process maxima_lib boundary."
+      },
+      {
+        "id": "algebraic-recognition",
+        "operationCount": 1,
+        "description": "Minimal-polynomial recognition spans exact algebraic conversion, numerical algdep-style search, and proof."
+      },
+      {
+        "id": "online-remote-limit",
+        "operationCount": 1,
+        "description": "An optional internet Mathematica/Wolfram Alpha helper outside an offline portable runtime contract."
+      }
+    ]
+  },
+  "compatibilityGap": {
+    "preserved": true,
+    "exactPublicModuleImport": "ImportError",
+    "selectedGlobalNamesPresent": ["inverse_laplace", "limit"],
+    "selectedGlobalNamesAbsentCount": 18,
+    "existingRelatedRoutes": [
+      "limit(sin(2*x)/tan(3*x), x=0) -> 2/3",
+      "sin(t).laplace(t,s) -> 1/(s^2 + 1)",
+      "inverse_laplace((3*s^3+15*s)/(s^4+5*s^2+4),s,t) -> -cos(2*t) + 4*cos(t)",
+      "numerical_integral(sin(x),0,pi) -> value/error pair"
+    ],
+    "partialRoutesDoNotCloseGap": "They neither provide the selected public module nor the other 18 public names and their Sage semantics."
+  },
+  "measuredBlockers": [
+    {
+      "id": "blocker-trace-profiler-path-resolution",
+      "kind": "measurement-instrumentation",
+      "observation": "The unprofiled 30-statement workflow passed in 8.223825112 seconds and 4.82 sampled CPU seconds; the original M2 profiler reached statement 0 but produced no statement result before the 30.133842239-second hard cap after 26.69 sampled CPU seconds.",
+      "conclusion": "The retained 180-second pilot timeout is not evidence of a slow minpoly computation. It is reproducible tracing overhead and must not be used as the mathematical feasibility blocker."
+    },
+    {
+      "id": "blocker-forbidden-maxima-defaults",
+      "kind": "provider-replacement",
+      "observation": "Twelve isolated default/branch probes all completed and imported sage.interfaces.maxima_lib; zero executed a Maxima process. The provider is embedded in the Sage process, so exec-only tracing cannot reveal it.",
+      "conclusion": "Nine selected operations require independent Sage.js-owned algorithms or explicit incompatibilities; Maxima cannot be a runtime, fallback, optional provider, or required test dependency."
+    },
+    {
+      "id": "blocker-public-surface-and-semantic-breadth",
+      "kind": "compatibility-surface",
+      "observation": "The exact module import failed, only 2 of 20 selected names existed globally, and the cluster partitions into local adapters, default provider-backed calculus, algebraic recognition, and an online remote helper.",
+      "conclusion": "One implementation change cannot honestly validate this cluster. Independent work packages and receipts are required before accepted-implementation is possible."
+    }
+  ],
+  "historicalProviderResolution": [
+    {
+      "clueId": "backend-clue:214e70469928b1ecdb429470",
+      "line": 430,
+      "sourceCall": "lazy_import(\"sage.interfaces.maxima_lib\", \"maxima\")",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-symbolic-sum"],
+      "exactStaticLineObserved": false,
+      "resolution": "The isolated probe imported sage.interfaces.maxima_lib after Sage initialization; source fixes the lazy-import declaration at this line."
+    },
+    {
+      "clueId": "backend-clue:c82c50ce4a4513a69d6cdf73",
+      "line": 637,
+      "sourceCall": "maxima.sr_sum(expression,v,a,b)",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-symbolic-sum"],
+      "exactStaticLineObserved": false,
+      "resolution": "The default symbolic_sum branch was forced by explicit input and entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:1d4dbc049540511d2394dd54",
+      "line": 900,
+      "sourceCall": "maxima.sr_prod(expression,v,a,b)",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-symbolic-product"],
+      "exactStaticLineObserved": false,
+      "resolution": "The default symbolic_product branch was forced by explicit input and entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:e5e0417c3bcfc78fb996119b",
+      "line": 1596,
+      "sourceCall": "maxima.sr_limit(ex, v, a)",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-limit"],
+      "exactStaticLineObserved": false,
+      "resolution": "The two-sided default limit branch entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:98d232699f18716b716f2ad3",
+      "line": 1598,
+      "sourceCall": "maxima.sr_limit(ex, v, a, 'plus')",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-limit-plus"],
+      "exactStaticLineObserved": false,
+      "resolution": "The explicit plus-direction branch entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:5f9255b09b5e8f5a87256b2c",
+      "line": 1600,
+      "sourceCall": "maxima.sr_limit(ex, v, a, 'minus')",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-limit-minus"],
+      "exactStaticLineObserved": false,
+      "resolution": "The explicit minus-direction branch entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:f35f57ef4cadae24aedb4591",
+      "line": 1603,
+      "sourceCall": "maxima.sr_tlimit(ex, v, a)",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-limit-taylor"],
+      "exactStaticLineObserved": false,
+      "resolution": "The two-sided Taylor limit branch entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:fc26f698218488faad56a0d5",
+      "line": 1605,
+      "sourceCall": "maxima.sr_tlimit(ex, v, a, 'plus')",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-limit-taylor-plus"],
+      "exactStaticLineObserved": false,
+      "resolution": "The plus-direction Taylor limit branch entered maxima_lib."
+    },
+    {
+      "clueId": "backend-clue:170d4a063bebbc050c321367",
+      "line": 1607,
+      "sourceCall": "maxima.sr_tlimit(ex, v, a, 'minus')",
+      "disposition": "observed",
+      "probeIds": ["probe-maxima-limit-taylor-minus"],
+      "exactStaticLineObserved": false,
+      "resolution": "The minus-direction Taylor limit branch entered maxima_lib."
+    }
+  ],
+  "providerPolicy": {
+    "historicalProvider": "maxima",
+    "observedBoundary": "sage.interfaces.maxima_lib in the pinned offline Sage oracle",
+    "runtimeEligible": false,
+    "fallbackEligible": false,
+    "optionalProviderEligible": false,
+    "requiredTestDependencyEligible": false,
+    "sageJsDependencyScanPassed": true,
+    "replacementPolicy": "Each provider-backed operation receives a Sage.js-owned typed-Python/MathJSON algorithm, an eligible focused library with a correct fallback, or a documented intentional incompatibility."
+  },
+  "workPackages": [
+    {
+      "id": "wp-000075-adapters",
+      "title": "Create the public module and provider-free adapters",
+      "operationIds": [
+        "op-0dfb6f967ca7d2fa1cae52dc",
+        "op-4685ade31bfcc263d72b84f3",
+        "op-5b23f026547c55209a599b60",
+        "op-706d57931e9f213dd32c0c68",
+        "op-77242d88cd99c65292286f8c",
+        "op-aae8d4905ddab69fda2d85f9",
+        "op-c7973d525252b8537cc1775b",
+        "op-f93161e5fe414b7f8b8ab35a",
+        "op-fee1ef3e7bb7051d0fdb8f36"
+      ],
+      "effortBandPersonDays": [1, 3],
+      "prerequisites": [],
+      "exit": "All nine APIs import from sage.calculus.calculus and pass pinned repr, error, hold, and substitution examples without importing a forbidden provider."
+    },
+    {
+      "id": "wp-000075-maxima-parser",
+      "title": "Replace Maxima string conversion with a bounded Sage parser",
+      "operationIds": ["op-3b1ccb95cfc847c408b8a1dd"],
+      "effortBandPersonDays": [3, 8],
+      "prerequisites": ["wp-000075-adapters"],
+      "exit": "A documented Maxima-output grammar subset maps to Sage.js-owned MathJSON with differential fixtures and fail-closed unsupported syntax."
+    },
+    {
+      "id": "wp-000075-transforms",
+      "title": "Expand Laplace transform compatibility",
+      "operationIds": [
+        "op-403130e3811c7b9a3d05825c",
+        "op-761c009e2c7830473160ea36"
+      ],
+      "effortBandPersonDays": [4, 10],
+      "prerequisites": ["wp-000075-adapters"],
+      "exit": "Public functions wrap expanded source-owned transform algorithms, preserve formal transforms, and pass a fixed Sage differential ladder."
+    },
+    {
+      "id": "wp-000075-limits",
+      "title": "Expand limit and Taylor-limit semantics",
+      "operationIds": [
+        "op-4e888d59398b8d88df25d8cd",
+        "op-7d16d12da4ec029bdc7aecc4"
+      ],
+      "effortBandPersonDays": [4, 10],
+      "prerequisites": ["wp-000075-adapters"],
+      "exit": "Two-sided, directional, and supported Taylor limits have deterministic differential fixtures and explicit NotImplementedError boundaries."
+    },
+    {
+      "id": "wp-000075-sums-products",
+      "title": "Implement finite and certified symbolic sums/products",
+      "operationIds": [
+        "op-c28fd6d9ec831a47110becde",
+        "op-cf209919669e5d6cba4b5281"
+      ],
+      "effortBandPersonDays": [5, 12],
+      "prerequisites": ["wp-000075-adapters"],
+      "exit": "Finite exact cases and a declared symbolic identity subset are source-owned, differentially tested, and unsupported families fail explicitly."
+    },
+    {
+      "id": "wp-000075-numerical-integration",
+      "title": "Expose Sage-compatible numerical integration aliases",
+      "operationIds": [
+        "op-e184bd5e8c59c279121359d4",
+        "op-f40b04bb91a2c873a7708fab"
+      ],
+      "effortBandPersonDays": [2, 5],
+      "prerequisites": [],
+      "exit": "nintegral/nintegrate adapt the existing Gauss-Kronrod implementation with Sage tuple/error semantics and a deterministic singular/improper-integral ladder."
+    },
+    {
+      "id": "wp-000075-minpoly",
+      "title": "Implement symbolic minimal-polynomial recognition and proof",
+      "operationIds": ["op-96485f5a53b64ed558d62a15"],
+      "effortBandPersonDays": [10, 25],
+      "prerequisites": ["algebraic-number conversion coverage", "integer relation algorithm and exact proof path"],
+      "exit": "Exact and numerical paths return Sage-compatible polynomials only with proof/certificate or an explicitly requested epsilon policy, across the frozen 30-statement ladder."
+    },
+    {
+      "id": "wp-000075-online-limit-policy",
+      "title": "Resolve the online Mathematica helper contract",
+      "operationIds": ["op-d8a8fe937935298e322b7d1d"],
+      "effortBandPersonDays": [1, 2],
+      "prerequisites": [],
+      "exit": "Record an intentional incompatibility or replace it with an offline source-owned route; no network service becomes a required runtime or test dependency."
+    }
+  ],
+  "resourceObservations": {
+    "computeHost": "AMD EPYC x86_64, 60 logical CPUs reported by the measurement",
+    "parallelSageCases": 8,
+    "sageCases": 16,
+    "sageCaseWallNanosecondsSum": 113227407612,
+    "peakSageCaseRssKilobytes": 309408,
+    "peakSageJsProcessRssKilobytes": 237240,
+    "perSageCaseAddressSpaceCapBytes": 17179869184,
+    "persistentEvidenceBytes": 156027,
+    "largeBuildArtifactsCommitted": false
+  },
+  "effort": {
+    "modelFamily": "GPT-5 Codex",
+    "reasoningClass": "high",
+    "implementerElapsedMinutes": 24,
+    "computeElapsedMinutesApproximate": 7,
+    "reviewCycles": 3,
+    "failedApproaches": [
+      "Initially treated a default Maxima API as an expected subprocess; exec tracing disproved that and the harness was corrected to measure maxima_lib imports.",
+      "The first Sage.js inverse-Laplace witness was outside the documented supported subset; it was replaced with the repository's two-quadratic regression witness.",
+      "The first isolated worktree build lacked initialized parser submodules; submodules were initialized before the successful build."
+    ],
+    "integrationMinutes": 0,
+    "integrationStatus": "pending coordinator integration review"
+  },
+  "risks": [
+    "The static clues have source-branch plus API-boundary evidence, not exact line events from the high-overhead legacy profiler.",
+    "Work-package effort bands are feasibility bounds, not delivery commitments or a cluster-level throughput forecast.",
+    "Symbolic identity coverage can grow without bound unless each work package freezes an explicit supported grammar or function family.",
+    "The optional online helper needs an explicit compatibility decision; silently using a network service is not acceptable."
+  ],
+  "dispositionRationale": "A reviewed bounded-feasibility candidate is justified because the original timeout is now measured as profiler overhead, every Maxima clue is explicitly resolved at the forced API/source branch, the current Sage.js gap is dynamically preserved, and the genuine provider/public-surface blocker is decomposed into eight finite work packages. Accepted implementation is not justified: the exact module is absent, 18 selected names are absent globally, and broad symbolic replacements remain unfinished.",
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsAccounted": true,
+    "allOccurrencesAccounted": true,
+    "everyHistoricalClueResolved": true,
+    "concreteMeasuredBlocker": true,
+    "compatibilityGapPreserved": true,
+    "finiteWorkPackages": true,
+    "forbiddenWholeCasRejected": true,
+    "deterministicEvidenceValidated": true,
+    "reviewedDispositionCandidate": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sagejs-m2-bounded-feasibility-v1",
+  "title": "Sage.js M2 bounded-feasibility assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "assessmentContract",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "reviewState",
+    "evidenceAuthority",
+    "scopeReceipt",
+    "measurementReceipt",
+    "sagejsMeasurementReceipt",
+    "semanticBoundary",
+    "compatibilityGap",
+    "measuredBlockers",
+    "historicalProviderResolution",
+    "providerPolicy",
+    "workPackages",
+    "resourceObservations",
+    "effort",
+    "risks",
+    "dispositionRationale",
+    "gates"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-bounded-feasibility-assessment" },
+    "assessmentContract": { "const": "sagejs-m2-bounded-feasibility-v1" },
+    "clusterId": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+    "portfolioId": { "type": "string", "minLength": 1 },
+    "dispositionCandidate": { "const": "bounded-feasibility" },
+    "reviewState": { "enum": ["candidate", "lane-reviewed-awaiting-integration"] },
+    "evidenceAuthority": { "type": "object" },
+    "scopeReceipt": { "$ref": "#/$defs/receipt" },
+    "measurementReceipt": { "$ref": "#/$defs/receipt" },
+    "sagejsMeasurementReceipt": { "$ref": "#/$defs/receipt" },
+    "semanticBoundary": { "type": "object" },
+    "compatibilityGap": { "type": "object" },
+    "measuredBlockers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    },
+    "historicalProviderResolution": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "providerPolicy": { "type": "object" },
+    "workPackages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    },
+    "resourceObservations": { "type": "object" },
+    "effort": { "type": "object" },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "dispositionRationale": { "type": "string", "minLength": 40 },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exactClusterBound",
+        "allOperationsAccounted",
+        "allOccurrencesAccounted",
+        "everyHistoricalClueResolved",
+        "concreteMeasuredBlocker",
+        "compatibilityGapPreserved",
+        "finiteWorkPackages",
+        "forbiddenWholeCasRejected",
+        "deterministicEvidenceValidated",
+        "reviewedDispositionCandidate"
+      ],
+      "properties": {
+        "exactClusterBound": { "const": true },
+        "allOperationsAccounted": { "const": true },
+        "allOccurrencesAccounted": { "const": true },
+        "everyHistoricalClueResolved": { "const": true },
+        "concreteMeasuredBlocker": { "const": true },
+        "compatibilityGapPreserved": { "const": true },
+        "finiteWorkPackages": { "const": true },
+        "forbiddenWholeCasRejected": { "const": true },
+        "deterministicEvidenceValidated": { "const": true },
+        "reviewedDispositionCandidate": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}
