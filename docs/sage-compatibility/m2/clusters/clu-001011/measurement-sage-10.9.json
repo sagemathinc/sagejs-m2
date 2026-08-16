@@ -1,0 +1,103 @@
+{
+  "enforcedInputEnvelope": {
+    "cmDiscriminantBound": 50,
+    "finiteFieldSizes": [
+      101,
+      503,
+      1009,
+      10007
+    ],
+    "repetitionsPerWorkload": 7
+  },
+  "hostReceipt": {
+    "cpuCount": 16,
+    "machine": "x86_64",
+    "peakRssKiB": 217444,
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.43"
+  },
+  "initializationChildren": [],
+  "providerConclusion": "No provider child process was observed during selected workloads. In-process PARI/eclib calls are unmeasured, so provider independence is unresolved.",
+  "rows": [
+    {
+      "firstCallMs": 33.24762801639736,
+      "name": "finiteFieldPoints-q101",
+      "value": 105,
+      "warmMaxMs": 1.6089699929580092,
+      "warmMedianMs": 1.5291000017896295,
+      "warmSamplesMs": [
+        1.6089699929580092,
+        1.5836600214242935,
+        1.4980690320953727,
+        1.540800032671541,
+        1.4866800047457218,
+        1.517399970907718
+      ]
+    },
+    {
+      "firstCallMs": 13.954189023934305,
+      "name": "finiteFieldPoints-q503",
+      "value": 495,
+      "warmMaxMs": 10.32315898919478,
+      "warmMedianMs": 7.435994484694675,
+      "warmSamplesMs": [
+        7.658098998945206,
+        8.787948987446725,
+        6.909560004714876,
+        10.32315898919478,
+        7.201699016150087,
+        7.213889970444143
+      ]
+    },
+    {
+      "firstCallMs": 26.681268005631864,
+      "name": "finiteFieldPoints-q1009",
+      "value": 1034,
+      "warmMaxMs": 45.97890598233789,
+      "warmMedianMs": 15.652744012186304,
+      "warmSamplesMs": [
+        45.97890598233789,
+        14.885329001117498,
+        15.483508992474526,
+        13.105708989314735,
+        15.891668968833983,
+        15.821979031898081
+      ]
+    },
+    {
+      "firstCallMs": 6.075598997995257,
+      "name": "finiteFieldCount-q10007",
+      "value": 10065,
+      "warmMaxMs": 0.05278998287394643,
+      "warmMedianMs": 0.011839991202577949,
+      "warmSamplesMs": [
+        0.05278998287394643,
+        0.017510028555989265,
+        0.012580014299601316,
+        0.01109996810555458,
+        0.010730000212788582,
+        0.010130053851753473
+      ]
+    },
+    {
+      "firstCallMs": 0.04518998321145773,
+      "name": "cmOrders-bound50",
+      "value": 13,
+      "warmMaxMs": 0.001469976268708706,
+      "warmMedianMs": 0.0003500026650726795,
+      "warmSamplesMs": [
+        0.001469976268708706,
+        0.0005799811333417892,
+        0.0003500026650726795,
+        0.0003200257197022438,
+        0.0003500026650726795,
+        0.0003399909473955631
+      ]
+    }
+  ],
+  "sageVersion": "10.9.post1",
+  "schemaVersion": 2,
+  "scope": "Five bounded representative rows including a three-size point-enumeration ladder; no worst-case, process-cold, cross-runtime, or cross-platform claim. Peak RSS is process-wide high-water, not per-row allocation.",
+  "scriptSha256": "2d81504af935b35a159f5e45ed5c5c1a50a0a8796091ed5b950cfd8ae2b60a83",
+  "selectedWorkloadChildren": [],
+  "timingPolicy": "First call means first invocation of that workload inside one initialized Sage process; it excludes process startup and earlier sequential workloads may warm shared caches."
+}
