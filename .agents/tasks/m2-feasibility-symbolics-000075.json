@@ -31,13 +31,24 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-000075/test_feasibility.py",
+    "python3 docs/sage-compatibility/m2/feasibility/clu-000075/generate_scope.py --check",
+    "node --check docs/sage-compatibility/m2/feasibility/clu-000075/measure_sagejs.cjs",
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
   "runs": [],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Bounded feasibility is complete for all 20 operations and 20 occurrences in clu-000075. Capped Sage 10.9 measurements show the historical 180-second failure was legacy profiler overhead: the unprofiled 30-statement workflow passed in 8.224 seconds, while the legacy profiler timed out after 30 seconds before recording statement zero. Fourteen targeted probes resolved all nine Maxima clues, and a separately built Sage.js probe measured the current public-surface gap. The candidate rejects a bundled whole-CAS dependency and partitions the remaining work into eight finite packages with occurrence receipts, benchmark ladders, independent oracles, native-Windows policies, resource envelopes, and mechanically closed prerequisites.",
+    "risks": [
+      "Forced-branch observations establish the Maxima module boundary but are deliberately not represented as exact source-line profiling.",
+      "Work-package resource envelopes are bounded planning estimates and must be replaced by measured receipts during implementation.",
+      "The candidate remains lane-reviewed and requires integration review before it can become a portfolio disposition."
+    ],
+    "next_steps": [
+      "Integration lane reviews assessment.json and consumes only the candidate disposition and immutable evidence receipts.",
+      "Schedule the eight work packages in dependency order, beginning with provider-free adapters and explicit external prerequisite receipts.",
+      "Require each implementation package to preserve its declared independent oracle, benchmark ladder, native-Windows fallback, and resource cap."
+    ]
   }
 }
