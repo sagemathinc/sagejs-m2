@@ -17,6 +17,8 @@ M2 = Path(__file__).resolve().parent
 CLUSTER_ID = "clu-000876"
 IMPLEMENTATION_COMMIT = "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8"
 OUTPUT = M2 / "generated" / "implementations" / CLUSTER_ID / "receipt.json"
+PLATFORM_CI = OUTPUT.parent / "platform-ci.json"
+PLATFORM_CI_HEAD = "d8a53eee00453dc6a07875252539ff81e9a8ea54"
 
 
 def sha256(data: bytes) -> str:
@@ -131,6 +133,81 @@ def oracle_evidence(owner: str) -> list[str]:
     if symbol == "_render_on_subplot":
         return ["browser:rendered SVG direction and endpoint-tangent checks"]
     return ["fixture:constructor/path semantics", "focused-test:adversarial cases"]
+
+
+def platform_ci_evidence() -> dict[str, Any]:
+    evidence = read_json(PLATFORM_CI)
+    expected_steps = {
+        "Build current source",
+        "Validate strict mathematical source",
+        "Run the Arrow graphics integration test",
+        "Reproduce the Arrow semantic figure frame",
+    }
+    expected_jobs = {
+        "Arrow semantics (linux-x64)": "linux-x64",
+        "Arrow semantics (windows-x64-native)": "windows-x64-native",
+    }
+    if evidence.get("schemaVersion") != 1:
+        raise ValueError("platform CI receipt schema drifted")
+    if evidence.get("artifactKind") != "sagejs-m2-platform-ci-receipt":
+        raise ValueError("platform CI receipt kind drifted")
+    if evidence.get("clusterId") != CLUSTER_ID:
+        raise ValueError("platform CI receipt cluster drifted")
+    if evidence.get("provider") != "github-actions":
+        raise ValueError("platform CI provider drifted")
+    if evidence.get("repository") != "sagemathinc/sagejs":
+        raise ValueError("platform CI repository drifted")
+    run = evidence.get("run", {})
+    if (
+        run.get("id") != 31949014450
+        or run.get("headSha") != PLATFORM_CI_HEAD
+        or run.get("headBranch") != "agent/sage-compatibility-m2-pilot"
+        or run.get("name") != "M2 Arrow platform validation"
+        or run.get("status") != "completed"
+        or run.get("conclusion") != "success"
+    ):
+        raise ValueError("platform CI run is not the accepted completed run")
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", IMPLEMENTATION_COMMIT, PLATFORM_CI_HEAD],
+        cwd=ROOT,
+        check=True,
+    )
+    jobs = evidence.get("jobs", [])
+    if {job.get("name") for job in jobs} != set(expected_jobs):
+        raise ValueError("platform CI job set drifted")
+    normalized_jobs = []
+    for job in sorted(jobs, key=lambda value: value["name"]):
+        if job.get("status") != "completed" or job.get("conclusion") != "success":
+            raise ValueError(f"platform CI job did not pass: {job.get('name')}")
+        steps = job.get("requiredSteps", [])
+        if {step.get("name") for step in steps} != expected_steps:
+            raise ValueError(f"platform CI step set drifted: {job['name']}")
+        if any(
+            step.get("status") != "completed" or step.get("conclusion") != "success"
+            for step in steps
+        ):
+            raise ValueError(f"platform CI required step did not pass: {job['name']}")
+        normalized_jobs.append(
+            {
+                "platform": expected_jobs[job["name"]],
+                "name": job["name"],
+                "jobId": job["id"],
+                "jobUrl": job["url"],
+                "conclusion": job["conclusion"],
+                "requiredSteps": [step["name"] for step in steps],
+            }
+        )
+    return {
+        "status": "passed",
+        "provider": "GitHub Actions",
+        "requiredPlatforms": ["linux-x64", "windows-x64-native"],
+        "receipt": file_receipt(PLATFORM_CI),
+        "workflow": git_receipt(".github/workflows/m2-arrow.yml", PLATFORM_CI_HEAD),
+        "runId": run["id"],
+        "runUrl": run["url"],
+        "headCommit": run["headSha"],
+        "jobs": normalized_jobs,
+    }
 
 
 def build_receipt() -> dict[str, Any]:
@@ -342,15 +419,7 @@ def build_receipt() -> dict[str, Any]:
                 },
             ],
         },
-        "platformCi": {
-            "status": "pending",
-            "provider": "GitHub Actions",
-            "requiredPlatforms": ["linux-x64", "windows-x64-native"],
-            "runId": None,
-            "runUrl": None,
-            "headCommit": None,
-            "jobs": [],
-        },
+        "platformCi": platform_ci_evidence(),
         "gates": {
             "exactOperationFrame": True,
             "allOperationsMapped": True,
@@ -360,7 +429,7 @@ def build_receipt() -> dict[str, Any]:
             "benchmarkObservationsBound": True,
             "benchmarkTimingComparable": False,
             "rendererParityEstablished": False,
-            "exactPlatformCiReceipt": False,
+            "exactPlatformCiReceipt": True,
             "eligibleForFinalDisposition": False,
         },
     }

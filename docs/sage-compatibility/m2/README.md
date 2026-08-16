@@ -199,7 +199,7 @@ matplotlib's exact pixel-space `FancyArrowPatch` contract: `arrowshorten`
 currently offsets arrowhead markers but cannot shorten the whole scatter shaft,
 and per-item `legend_color` is retained as semantic metadata rather than drawn
 as a distinct legend-label color. Those renderer-boundary differences are
-explicit review items. Native Windows x64 validation is also pending.
+explicit review items. Linux x64 and native Windows x64 validation now pass.
 
 The two benchmark receipts under
 [`generated/implementations/clu-000876/`](generated/implementations/clu-000876/)
@@ -214,9 +214,12 @@ exact 15-operation/65-occurrence cluster frame, implementation commit, Sage
 oracle, source and focused test bytes, browser figures, and both non-comparable
 benchmark observations. It deliberately remains
 `implementation-partial-validation-pending`: the three renderer gaps above are
-open and the exact Linux/Windows GitHub Actions run receipt is still pending.
-It therefore cannot be interpreted as an accepted implementation or as a
-changed final disposition. Reproduce and validate it with:
+open. The exact GitHub Actions receipt now binds successful Linux x64 and
+native Windows x64 jobs, including current-source build, strict baselib,
+focused Arrow integration, and figure-frame reproduction. Platform success
+does not waive the renderer gaps, so the receipt still cannot be interpreted
+as an accepted implementation or as a changed final disposition. Reproduce
+and validate it with:
 
 ```sh
 python3 docs/sage-compatibility/m2/generate-implementation-receipt.py --check

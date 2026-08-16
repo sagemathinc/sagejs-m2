@@ -55,10 +55,10 @@ class ImplementationReceiptTests(unittest.TestCase):
         self.assertEqual(self.receipt["finalDisposition"], "pending")
         self.assertFalse(self.receipt["compatibilityAccepted"])
         self.assertFalse(self.receipt["gates"]["eligibleForFinalDisposition"])
-        self.assertEqual(self.receipt["platformCi"]["status"], "pending")
-        self.assertIsNone(self.receipt["platformCi"]["runId"])
-        self.assertIsNone(self.receipt["platformCi"]["runUrl"])
-        self.assertIsNone(self.receipt["platformCi"]["headCommit"])
+        self.assertEqual(self.receipt["platformCi"]["status"], "passed")
+        self.assertEqual(self.receipt["platformCi"]["runId"], 31949014450)
+        self.assertEqual(len(self.receipt["platformCi"]["jobs"]), 2)
+        self.assertTrue(self.receipt["gates"]["exactPlatformCiReceipt"])
         self.assertEqual(self.receipt["resourceEvidence"]["status"], "partial")
         self.assertIsNone(
             self.receipt["resourceEvidence"]["implementationPeakMemoryBytes"]
@@ -89,6 +89,7 @@ class ImplementationReceiptTests(unittest.TestCase):
                 "generator",
             ]
         ]
+        plain_receipts.append(self.receipt["platformCi"]["receipt"])
         for receipt in plain_receipts:
             with self.subTest(path=receipt["path"]):
                 data = (ROOT / receipt["path"]).read_bytes()
@@ -118,6 +119,7 @@ class ImplementationReceiptTests(unittest.TestCase):
             self.receipt["rendererBoundary"]["figureReceipt"],
             self.receipt["rendererBoundary"]["captureTool"],
             self.receipt["rendererBoundary"]["browserTest"],
+            self.receipt["platformCi"]["workflow"],
         ]
         for receipt in git_receipts:
             with self.subTest(path=receipt["path"]):
@@ -215,7 +217,7 @@ class ImplementationReceiptTests(unittest.TestCase):
         mutation["finalDisposition"] = "accepted-implementation"
         self.assertTrue(list(self.validator.iter_errors(mutation)))
         mutation = copy.deepcopy(self.receipt)
-        mutation["platformCi"]["status"] = "passed"
+        mutation["platformCi"]["jobs"] = []
         self.assertTrue(list(self.validator.iter_errors(mutation)))
 
     def test_generator_check_fails_closed_on_output_drift(self):

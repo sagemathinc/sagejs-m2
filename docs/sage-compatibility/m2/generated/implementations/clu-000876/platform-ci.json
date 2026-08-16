@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-platform-ci-receipt",
+  "clusterId": "clu-000876",
+  "provider": "github-actions",
+  "repository": "sagemathinc/sagejs",
+  "run": {
+    "id": 31949014450,
+    "number": 8,
+    "event": "push",
+    "headBranch": "agent/sage-compatibility-m2-pilot",
+    "headSha": "d8a53eee00453dc6a07875252539ff81e9a8ea54",
+    "name": "M2 Arrow platform validation",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450",
+    "createdAt": "2026-08-16T13:09:16Z",
+    "startedAt": "2026-08-16T13:09:16Z",
+    "updatedAt": "2026-08-16T13:56:08Z"
+  },
+  "jobs": [
+    {
+      "id": 95169455949,
+      "name": "Arrow semantics (linux-x64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450/job/95169455949",
+      "startedAt": "2026-08-16T13:09:20Z",
+      "completedAt": "2026-08-16T13:15:10Z",
+      "requiredSteps": [
+        { "name": "Build current source", "status": "completed", "conclusion": "success", "number": 11 },
+        { "name": "Validate strict mathematical source", "status": "completed", "conclusion": "success", "number": 12 },
+        { "name": "Run the Arrow graphics integration test", "status": "completed", "conclusion": "success", "number": 13 },
+        { "name": "Reproduce the Arrow semantic figure frame", "status": "completed", "conclusion": "success", "number": 14 }
+      ]
+    },
+    {
+      "id": 95169455963,
+      "name": "Arrow semantics (windows-x64-native)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450/job/95169455963",
+      "startedAt": "2026-08-16T13:09:19Z",
+      "completedAt": "2026-08-16T13:56:08Z",
+      "requiredSteps": [
+        { "name": "Build current source", "status": "completed", "conclusion": "success", "number": 11 },
+        { "name": "Validate strict mathematical source", "status": "completed", "conclusion": "success", "number": 12 },
+        { "name": "Run the Arrow graphics integration test", "status": "completed", "conclusion": "success", "number": 13 },
+        { "name": "Reproduce the Arrow semantic figure frame", "status": "completed", "conclusion": "success", "number": 14 }
+      ]
+    }
+  ]
+}

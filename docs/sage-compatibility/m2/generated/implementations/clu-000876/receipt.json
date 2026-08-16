@@ -136,8 +136,8 @@
     },
     "generator": {
       "path": "docs/sage-compatibility/m2/generate-implementation-receipt.py",
-      "bytes": 16348,
-      "sha256": "208afd0f720ca0d12e95c7a77acc6d0b7cf088e7def37ceba1aef9517b96919d"
+      "bytes": 19420,
+      "sha256": "364b935f397af5f949fa2ab0300212f913e7d20d8a42038e0a3efe60df58243e"
     }
   },
   "operationCoverage": [
@@ -470,16 +470,55 @@
     ]
   },
   "platformCi": {
-    "status": "pending",
+    "status": "passed",
     "provider": "GitHub Actions",
     "requiredPlatforms": [
       "linux-x64",
       "windows-x64-native"
     ],
-    "runId": null,
-    "runUrl": null,
-    "headCommit": null,
-    "jobs": []
+    "receipt": {
+      "path": "docs/sage-compatibility/m2/generated/implementations/clu-000876/platform-ci.json",
+      "bytes": 2364,
+      "sha256": "ba35d8395b0036846f4d5d865bd85c38661dce6e7e636415773bb2231ae86b19"
+    },
+    "workflow": {
+      "path": ".github/workflows/m2-arrow.yml",
+      "bytes": 5277,
+      "sha256": "cd711fa00768f59350ee6f5ca77e23412dbeeb36900b14c9ce511de5babf0da9",
+      "gitCommit": "d8a53eee00453dc6a07875252539ff81e9a8ea54",
+      "gitBlob": "2eb350d5035838b01e67819fab7db2c063b5ef3a"
+    },
+    "runId": 31949014450,
+    "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450",
+    "headCommit": "d8a53eee00453dc6a07875252539ff81e9a8ea54",
+    "jobs": [
+      {
+        "platform": "linux-x64",
+        "name": "Arrow semantics (linux-x64)",
+        "jobId": 95169455949,
+        "jobUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450/job/95169455949",
+        "conclusion": "success",
+        "requiredSteps": [
+          "Build current source",
+          "Validate strict mathematical source",
+          "Run the Arrow graphics integration test",
+          "Reproduce the Arrow semantic figure frame"
+        ]
+      },
+      {
+        "platform": "windows-x64-native",
+        "name": "Arrow semantics (windows-x64-native)",
+        "jobId": 95169455963,
+        "jobUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450/job/95169455963",
+        "conclusion": "success",
+        "requiredSteps": [
+          "Build current source",
+          "Validate strict mathematical source",
+          "Run the Arrow graphics integration test",
+          "Reproduce the Arrow semantic figure frame"
+        ]
+      }
+    ]
   },
   "gates": {
     "exactOperationFrame": true,
@@ -490,7 +529,7 @@
     "benchmarkObservationsBound": true,
     "benchmarkTimingComparable": false,
     "rendererParityEstablished": false,
-    "exactPlatformCiReceipt": false,
+    "exactPlatformCiReceipt": true,
     "eligibleForFinalDisposition": false
   }
 }

@@ -236,17 +236,44 @@
     "platformCi": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "provider", "requiredPlatforms", "runId", "runUrl", "headCommit", "jobs"],
+      "required": ["status", "provider", "requiredPlatforms", "receipt", "workflow", "runId", "runUrl", "headCommit", "jobs"],
       "properties": {
-        "status": { "const": "pending" },
+        "status": { "const": "passed" },
         "provider": { "const": "GitHub Actions" },
         "requiredPlatforms": {
           "const": ["linux-x64", "windows-x64-native"]
         },
-        "runId": { "type": "null" },
-        "runUrl": { "type": "null" },
-        "headCommit": { "type": "null" },
-        "jobs": { "const": [] }
+        "receipt": { "$ref": "#/$defs/fileReceipt" },
+        "workflow": { "$ref": "#/$defs/gitReceipt" },
+        "runId": { "const": 31949014450 },
+        "runUrl": { "const": "https://github.com/sagemathinc/sagejs/actions/runs/31949014450" },
+        "headCommit": { "const": "d8a53eee00453dc6a07875252539ff81e9a8ea54" },
+        "jobs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["platform", "name", "jobId", "jobUrl", "conclusion", "requiredSteps"],
+            "properties": {
+              "platform": { "enum": ["linux-x64", "windows-x64-native"] },
+              "name": { "type": "string", "pattern": "^Arrow semantics \\(.*\\)$" },
+              "jobId": { "type": "integer", "minimum": 1 },
+              "jobUrl": { "type": "string", "pattern": "^https://github\\.com/sagemathinc/sagejs/actions/runs/31949014450/job/[0-9]+$" },
+              "conclusion": { "const": "success" },
+              "requiredSteps": {
+                "const": [
+                  "Build current source",
+                  "Validate strict mathematical source",
+                  "Run the Arrow graphics integration test",
+                  "Reproduce the Arrow semantic figure frame"
+                ]
+              }
+            }
+          }
+        }
       }
     },
     "gates": {
@@ -273,7 +300,7 @@
         "benchmarkObservationsBound": { "const": true },
         "benchmarkTimingComparable": { "const": false },
         "rendererParityEstablished": { "const": false },
-        "exactPlatformCiReceipt": { "const": false },
+        "exactPlatformCiReceipt": { "const": true },
         "eligibleForFinalDisposition": { "const": false }
       }
     }
