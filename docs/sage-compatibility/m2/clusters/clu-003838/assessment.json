@@ -101,6 +101,27 @@
       "selectedWorkflowCalls": null
     }
   ],
+  "implementationReceipts": {
+    "benchmark": {
+      "claim": "No Sage.js performance claim is made. The pinned traced Sage workflow timing is evidence-collection telemetry, not a comparative benchmark.",
+      "futureAcceptance": "Run the declared attribute-count ladder only as a regression ceiling after exact semantic equivalence passes.",
+      "performanceMotivated": false,
+      "status": "not-run-no-implementation"
+    },
+    "fallback": {
+      "acceptance": "The same dynamic implementation and oracle must run on every target; no WSL, provider, native, or silent reduced-semantics fallback is permitted.",
+      "nativeCapability": "not-applicable",
+      "providerFallback": "forbidden",
+      "requiredRoute": "ordinary source-transparent dynamic Python",
+      "status": "not-run-no-implementation"
+    },
+    "platforms": {
+      "linux-arm64": "not run; implementation receipt pending",
+      "linux-x64": "feasibility evidence only; implementation receipt pending",
+      "macos-arm64": "not run; implementation receipt pending",
+      "windows-x64": "not run; native Windows implementation receipt pending"
+    }
+  },
   "measuredBlockers": [
     {
       "conclusion": "Installing the method on the existing bootstrap class leaks a Sage-only API to every Python object.",
@@ -123,9 +144,9 @@
   ],
   "measurementReceipt": {
     "generator": {
-      "bytes": 14717,
+      "bytes": 14785,
       "path": "generate_assessment.py",
-      "sha256": "024532c5c02251977d255538450df40d066524326648874e27fb6786d0fb38d0"
+      "sha256": "2b16c49d7eec588bf9795b557ef78116f1b278654ec4724a2b8930c3330deaff"
     },
     "processes": {
       "bytes": 2852,
@@ -172,9 +193,9 @@
       "sha256": "d122ef463b286a0a06032c6ce9351848b1575d68ee404329a900448c7477ee25"
     },
     "source": {
-      "bytes": 14072,
+      "bytes": 15212,
       "path": "assessment.source.json",
-      "sha256": "619eb784c43e8207e56345b214ada35f18931bdb37f39a61554185f75c2fc854"
+      "sha256": "b28137e694ca00632a6cbb9c17e9636a79051745c2944af06b80ce051c999b1e"
     },
     "traceManifest": {
       "bytes": 6089,
@@ -232,7 +253,7 @@
     "implementationBenchmarkRequired": false,
     "largeBuildArtifactsCommitted": false,
     "oracleTraceHost": "AMD EPYC 7B13 x86_64, 60 logical CPUs",
-    "persistentInputEvidenceBytes": 53708,
+    "persistentInputEvidenceBytes": 56046,
     "processExecEvents": 6,
     "sageEnvironmentBytes": 5412063225,
     "workflowCpuNanoseconds": 357227458,

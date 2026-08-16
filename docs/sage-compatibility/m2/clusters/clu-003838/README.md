@@ -57,6 +57,12 @@ is explicitly false: this correctness helper has no performance-motivated
 native path, though the future package retains an attribute-count regression
 ceiling.
 
+The implementation receipt is explicit rather than implied: comparative
+benchmark and fallback executions are `not-run-no-implementation`; Linux x64
+has feasibility evidence only, and all four implementation-platform receipts
+remain pending. The required future path is the same ordinary dynamic Python
+source everywhere, with no native capability or provider fallback.
+
 [`assessment.source.json`](assessment.source.json) contains the human-reviewed
 analysis. [`generate_assessment.py`](generate_assessment.py) binds it to the
 frozen scope, Sage oracle, workflow result, provider/process traces, source-mode

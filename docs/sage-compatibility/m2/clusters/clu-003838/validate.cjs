@@ -216,6 +216,18 @@ test("finite implementation packages form a closed acyclic DAG", () => {
   };
   for (const id of packages.keys()) visit(id);
   assert.equal(visited.size, 5);
+  assert.equal(
+    assessment.implementationReceipts.benchmark.status,
+    "not-run-no-implementation",
+  );
+  assert.equal(
+    assessment.implementationReceipts.fallback.status,
+    "not-run-no-implementation",
+  );
+  assert.deepEqual(
+    Object.keys(assessment.implementationReceipts.platforms).sort(),
+    ["linux-arm64", "linux-x64", "macos-arm64", "windows-x64"],
+  );
   assert.deepEqual(assessment.effort.implementationForecast, {
     acyclic: true,
     criticalPathPersonDays: { high: 5, low: 2.5 },

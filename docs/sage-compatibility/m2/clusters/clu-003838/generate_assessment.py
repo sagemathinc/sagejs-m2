@@ -342,6 +342,7 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
         "measuredBlockers": source["measuredBlockers"],
         "historicalProviderResolution": provider_resolution,
         "providerPolicy": source["providerPolicy"],
+        "implementationReceipts": source["implementationReceipts"],
         "workPackages": packages,
         "resourceObservations": resources,
         "effort": effort,

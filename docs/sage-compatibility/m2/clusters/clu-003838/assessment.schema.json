@@ -396,6 +396,93 @@
       ],
       "type": "array"
     },
+    "implementationReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "claim": {
+              "const": "No Sage.js performance claim is made. The pinned traced Sage workflow timing is evidence-collection telemetry, not a comparative benchmark."
+            },
+            "futureAcceptance": {
+              "const": "Run the declared attribute-count ladder only as a regression ceiling after exact semantic equivalence passes."
+            },
+            "performanceMotivated": {
+              "const": false
+            },
+            "status": {
+              "const": "not-run-no-implementation"
+            }
+          },
+          "required": [
+            "status",
+            "performanceMotivated",
+            "claim",
+            "futureAcceptance"
+          ],
+          "type": "object"
+        },
+        "fallback": {
+          "additionalProperties": false,
+          "properties": {
+            "acceptance": {
+              "const": "The same dynamic implementation and oracle must run on every target; no WSL, provider, native, or silent reduced-semantics fallback is permitted."
+            },
+            "nativeCapability": {
+              "const": "not-applicable"
+            },
+            "providerFallback": {
+              "const": "forbidden"
+            },
+            "requiredRoute": {
+              "const": "ordinary source-transparent dynamic Python"
+            },
+            "status": {
+              "const": "not-run-no-implementation"
+            }
+          },
+          "required": [
+            "status",
+            "requiredRoute",
+            "nativeCapability",
+            "providerFallback",
+            "acceptance"
+          ],
+          "type": "object"
+        },
+        "platforms": {
+          "additionalProperties": false,
+          "properties": {
+            "linux-arm64": {
+              "const": "not run; implementation receipt pending"
+            },
+            "linux-x64": {
+              "const": "feasibility evidence only; implementation receipt pending"
+            },
+            "macos-arm64": {
+              "const": "not run; implementation receipt pending"
+            },
+            "windows-x64": {
+              "const": "not run; native Windows implementation receipt pending"
+            }
+          },
+          "required": [
+            "linux-x64",
+            "linux-arm64",
+            "windows-x64",
+            "macos-arm64"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "benchmark",
+        "fallback",
+        "platforms"
+      ],
+      "type": "object"
+    },
     "measuredBlockers": {
       "items": false,
       "maxItems": 3,
@@ -483,13 +570,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 14717
+              "const": 14785
             },
             "path": {
               "const": "generate_assessment.py"
             },
             "sha256": {
-              "const": "024532c5c02251977d255538450df40d066524326648874e27fb6786d0fb38d0"
+              "const": "2b16c49d7eec588bf9795b557ef78116f1b278654ec4724a2b8930c3330deaff"
             }
           },
           "required": [
@@ -679,13 +766,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 14072
+              "const": 15212
             },
             "path": {
               "const": "assessment.source.json"
             },
             "sha256": {
-              "const": "619eb784c43e8207e56345b214ada35f18931bdb37f39a61554185f75c2fc854"
+              "const": "b28137e694ca00632a6cbb9c17e9636a79051745c2944af06b80ce051c999b1e"
             }
           },
           "required": [
@@ -915,7 +1002,7 @@
           "const": "AMD EPYC 7B13 x86_64, 60 logical CPUs"
         },
         "persistentInputEvidenceBytes": {
-          "const": 53708
+          "const": 56046
         },
         "processExecEvents": {
           "const": 6
@@ -1658,6 +1745,7 @@
     "measuredBlockers",
     "historicalProviderResolution",
     "providerPolicy",
+    "implementationReceipts",
     "workPackages",
     "resourceObservations",
     "effort",

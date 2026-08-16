@@ -98,6 +98,13 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         )
         self.assertEqual(providers["uncoveredProviders"], ["maxima"])
         self.assertTrue(self.assessment["sourceModeReceipt"]["byteIdentical"])
+        receipts = self.assessment["implementationReceipts"]
+        self.assertEqual(receipts["benchmark"]["status"], "not-run-no-implementation")
+        self.assertEqual(receipts["fallback"]["status"], "not-run-no-implementation")
+        self.assertEqual(
+            set(receipts["platforms"]),
+            {"linux-x64", "linux-arm64", "windows-x64", "macos-arm64"},
+        )
 
 
 if __name__ == "__main__":
