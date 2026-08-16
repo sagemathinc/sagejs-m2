@@ -127,10 +127,17 @@ reviewed SPDX, redistribution, support, and Sage.js-route decisions. The one
 unrecognized dependency token and all 24 packages with a path to a forbidden
 whole-CAS provider are visible.
 
-This is the start of M1, not its completion. Public visibility, parsed doctest
-examples and metadata, runtime validation of dynamic and conditional exports,
-historical backend traces, capability clustering, dependency SCCs, and the
-independent error sample remain explicitly pending in the manifest.
+The frozen Sage.js mapper inventories 2,245 declared and candidate surface
+records, 1,450 evidence records, 1,506 provider/platform records, and 1,152
+candidate links to Sage. It classifies all 247 tracked test sources and checks
+4,282 dependency identities across npm, FFI, and native build surfaces. No
+PARI, Singular, GAP, or Maxima runtime dependency is present. Exact-name links
+remain candidates and never become semantic compatibility claims.
+
+This is the start of M1, not its completion. Reviewed public visibility, parsed
+doctest examples and metadata, historical backend traces, capability
+clustering, dependency SCCs, and the independent error sample remain explicitly
+pending in the manifest.
 
 ## Validate
 

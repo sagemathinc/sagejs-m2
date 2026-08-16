@@ -1,0 +1,45 @@
+{
+  "runtime": {
+    "conditionalBindingsPresent": [
+      "alarm",
+      "cancel_alarm",
+      "deprecationWarning"
+    ],
+    "conditionalVariants": {
+      "linuxCpythonPydebugAbsent": [
+        "deprecationWarning"
+      ],
+      "windowsCpythonReleaseAbsent": [
+        "alarm",
+        "cancel_alarm"
+      ]
+    },
+    "nameMismatches": 0,
+    "profile": "linux-cpython-release",
+    "runtimeUnavailableModules": [
+      {
+        "error": "ModuleNotFoundError",
+        "message": "No module named 'sage.libs.eclib.mwrank'",
+        "missingModule": "sage.libs.eclib.mwrank",
+        "module": "sage.libs.eclib.all"
+      }
+    ],
+    "runtimeValidatedModules": 170,
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9.post1",
+    "sourceIdentity": {
+      "approvedPrivateOnlyRootPatch": [
+        "src/sage/all.py"
+      ],
+      "byteIdenticalAllModules": 170
+    }
+  },
+  "selfTest": {
+    "deleteAfterBinding": true,
+    "explicitAll": true,
+    "lazyAliases": true,
+    "orderedDeleteThenStarReintroduction": true,
+    "provenancePath": true,
+    "resolvedRootNames": 5
+  }
+}

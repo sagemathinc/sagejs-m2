@@ -37,6 +37,8 @@ const ledger = await json("capability-ledger.seed.json");
 const providers = await json("providers.json");
 const taxonomy = await json("taxonomy.json");
 const m1 = await json("generated/sage-10.9/manifest.json");
+const exportRuntime = await json("generated/sage-10.9/public-export-runtime-validation.json");
+const m1Sagejs = await json("generated/sagejs-950f0134/manifest.json");
 const auditPlan = await json("audit-plan.json");
 
 function sha256(value) {
@@ -65,6 +67,10 @@ assert(m1.counts.publicExportGraph.allModules === 171, "unexpected all.py module
 assert(m1.counts.publicExportGraph.rootReachableAllModules === 117, "unexpected sage.all reachable module count");
 assert(m1.counts.publicExportGraph.sageAllResolvedPublicNames === 1875, "unexpected sage.all candidate count");
 assert(m1.counts.publicExportGraph.unresolvedStarImports === 0, "unexpected unresolved star-import count");
+assert(exportRuntime.runtime.sageCommit === baseline.sage.sourceCommit, "runtime export receipt targets the wrong Sage commit");
+assert(exportRuntime.runtime.runtimeValidatedModules === 170, "unexpected runtime-validated export-module count");
+assert(exportRuntime.runtime.nameMismatches === 0, "runtime export receipt contains namespace mismatches");
+assert(exportRuntime.runtime.runtimeUnavailableModules.length === 1, "unexpected runtime-unavailable export modules");
 assert(m1.counts.doctestPromptLines === 440622, "unexpected generated doctest prompt count");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
 assert(m1.counts.packageEvidence.treeEntries === 5771, "package evidence must cover the complete Git tree");
@@ -77,6 +83,13 @@ assert(m1.counts.packageEvidence.serializedTreeSymlinks === 38, "serialized pack
 assert(m1.counts.packageEvidence.dependencyFiles === 410, "unexpected package dependency declaration count");
 assert(m1.counts.packageEvidence.dependencyTokensByKind.unresolved === 1, "unexpected unresolved dependency-token count");
 assert(m1.counts.packageEvidence.packagesWithForbiddenDependencyPath === 24, "unexpected forbidden-provider package path count");
+assert(m1Sagejs.sagejs.commit === baseline.sagejs.sourceCommit, "M1 Sage.js mapper targets the wrong commit");
+assert(m1Sagejs.sage.commit === baseline.sage.sourceCommit, "M1 Sage.js mapper targets the wrong Sage commit");
+assert(m1Sagejs.counts.surface.total === 2245, "unexpected Sage.js surface record count");
+assert(m1Sagejs.counts.evidence.trackedTestSources.total === 247, "Sage.js mapper must classify every tracked test source");
+assert(m1Sagejs.counts.providerPlatform.forbiddenRuntimeDependencyAudit.checkedIdentities === 4282, "unexpected provider dependency-audit frame");
+assert(m1Sagejs.counts.providerPlatform.forbiddenRuntimeDependencyAudit.hits.length === 0, "forbidden whole-CAS dependency found in Sage.js");
+assert(m1Sagejs.counts.sageLinks.semanticCompatibilityInferences === 0, "static Sage.js joins must not infer semantic compatibility");
 assert(m1.authority.explicitlyPending.length > 0, "M1 must expose incomplete census work");
 assert(auditPlan.planId === "sagejs-m1-audit-v1", "unexpected M1 audit plan");
 assert(auditPlan.target.sageCommit === baseline.sage.sourceCommit, "audit plan and baseline Sage commits differ");
@@ -92,6 +105,13 @@ for (const artifact of m1.artifacts) {
   assert(content.byteLength === artifact.bytes, `${artifact.name}: byte count drift`);
   assert(rows === artifact.rows, `${artifact.name}: row count drift`);
   assert(sha256(content) === artifact.sha256, `${artifact.name}: digest drift`);
+}
+for (const artifact of m1Sagejs.artifacts) {
+  const content = await readFile(resolve(root, "generated/sagejs-950f0134", artifact.name));
+  const text = content.toString("utf8");
+  assert(content.byteLength === artifact.bytes, `${artifact.name}: Sage.js mapper byte count drift`);
+  assert(sha256(content) === artifact.sha256, `${artifact.name}: Sage.js mapper hash drift`);
+  assert(text.trimEnd().split("\n").filter(Boolean).length === artifact.rows, `${artifact.name}: Sage.js mapper row count drift`);
 }
 const packageRows = await jsonLines("generated/sage-10.9/package-manifests.jsonl");
 const unassignedPackageTreeEntries = await jsonLines("generated/sage-10.9/package-unassigned-tree-entries.jsonl");
@@ -207,7 +227,7 @@ for (const provider of providers.decisions) {
   for (const source of provider.sources) assert(/^https:\/\//.test(source), `${provider.id}: source must be HTTPS`);
 }
 
-for (const asset of ["index.html", "viewer.css", "viewer.js", "generate-m1.mjs", "extract-m1-exports.py", "extract-m1-packages.mjs"]) {
+for (const asset of ["index.html", "viewer.css", "viewer.js", "generate-m1.mjs", "extract-m1-exports.py", "extract-m1-packages.mjs", "extract-m1-sagejs.mjs"]) {
   assert(existsSync(resolve(root, asset)), `missing human viewer asset ${asset}`);
 }
 

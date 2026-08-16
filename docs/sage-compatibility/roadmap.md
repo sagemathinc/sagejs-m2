@@ -178,8 +178,12 @@ evidence, and the static recursive `all.py` export graph at the pinned Sage
 commit. The package frame assigns 5,761 entries to typed package roots and
 retains all ten entries outside those roots in a separate unassigned artifact,
 so its 5,771 tracked paths reconcile exactly. These are inventory inputs, not
-reviewed capability records. Sage runtime validation of dynamic and
-conditional exports, native doctest parsing, provider tracing, cluster
+reviewed capability records. Static exports now have a content-hashed Linux
+runtime validation receipt, with conditional platform variants kept explicit.
+The frozen Sage.js mapper separately records its declared/candidate surface,
+all tracked test sources, provider/build declarations, and non-semantic joins
+to Sage while rejecting forbidden whole-CAS dependencies. Native doctest
+parsing, provider tracing, cluster
 assignment, SCC generation, and the independent sample error estimate remain
 open before M1 can exit.
 

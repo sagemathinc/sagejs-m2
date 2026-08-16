@@ -225,6 +225,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sage-source", type=Path)
     parser.add_argument("--artifact", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--check", action="store_true")
     parser.add_argument("--self-test-only", action="store_true")
     args = parser.parse_args()
     report = {"selfTest": self_test()}
@@ -234,7 +236,17 @@ def main() -> None:
                 "--sage-source and --artifact are required unless --self-test-only is used"
             )
         report["runtime"] = validate_runtime(args.sage_source, args.artifact)
-    print(json.dumps(report, indent=2, sort_keys=True))
+    content = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if args.check and args.output is None:
+        parser.error("--check requires --output")
+    if args.output is not None:
+        if args.check:
+            if not args.output.is_file() or args.output.read_text() != content:
+                fail(f"runtime validation receipt drift: {args.output}")
+        else:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(content)
+    print(content, end="")
 
 
 if __name__ == "__main__":

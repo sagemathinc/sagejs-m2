@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": 1,
+  "sagejs": {
+    "commit": "950f0134dd51ca66776dc3d6290a5807cf3fd77f",
+    "tree": "5e124cf9d1f8174caced41e3c309c70080eb526e",
+    "exactGitBlobs": true,
+    "inputPaths": 613,
+    "aggregateInputSha256": "fe9795a8dd22d0430a29ab1468100479d9bf40def0209ad91e18f2a3bd596f8c"
+  },
+  "sage": {
+    "commit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "generatedInputPaths": 4,
+    "aggregateInputSha256": "489ec1b7db3e8542d14fe54d705f0dc8491c607e4425534bedc60d8d3a920ebf",
+    "verifiedArtifacts": [
+      {
+        "name": "documented-modules.jsonl",
+        "rows": 2361,
+        "bytes": 325965,
+        "sha256": "c0c5090759f5a70e4d060e52a52985a5e1e59803f87bb9ea15ff5b804375382b"
+      },
+      {
+        "name": "public-symbol-candidates.jsonl",
+        "rows": 3029,
+        "bytes": 1472255,
+        "sha256": "1b1d878789b5813e6f82c39c970f3e8219b6ded7f1ce1433d60454db2bc6b375"
+      },
+      {
+        "name": "public-export-candidates.jsonl",
+        "rows": 171,
+        "bytes": 1933728,
+        "sha256": "f0aab3d4355144c65c90c687c6c9b936e6624c44c630ec25bf9317d44b5d4d71"
+      }
+    ],
+    "verificationFields": [
+      "rows",
+      "bytes",
+      "sha256"
+    ],
+    "joinIndex": {
+      "documentedModuleRecords": 2361,
+      "documentedModuleKeys": 2361,
+      "publicSymbolRecords": 3029,
+      "publicSymbolModuleKeys": 2641,
+      "duplicatePublicSymbolModuleRecords": 388,
+      "publicExportRecords": 171
+    }
+  },
+  "artifacts": [
+    {
+      "name": "sagejs-surface.jsonl",
+      "rows": 2245,
+      "bytes": 1110946,
+      "sha256": "84b2fa6bcbb0ec5d41cf1bf1590dcbc79608f68ff44bc1af206d5db09c720d7b"
+    },
+    {
+      "name": "sagejs-evidence.jsonl",
+      "rows": 1450,
+      "bytes": 1172696,
+      "sha256": "4b08331cdc381aff80b795ce1f2987d88e47714406290803da67f398a51c9f30"
+    },
+    {
+      "name": "sagejs-provider-platform.jsonl",
+      "rows": 1506,
+      "bytes": 1009041,
+      "sha256": "0a2a406094ea42aa7ad5b594ffaecc26baf09b2deebb66250f30f68bf15bc8cf"
+    },
+    {
+      "name": "sagejs-sage-links.jsonl",
+      "rows": 1152,
+      "bytes": 408812,
+      "sha256": "ad7a04f2f2884389be3f4e506f1f77f15d45ba19e8282f1eea3473959aead19e"
+    }
+  ],
+  "counts": {
+    "surface": {
+      "total": 2245,
+      "byKind": {
+        "docspec-declared": 268,
+        "facade-candidate": 1693,
+        "module-__all__": 278,
+        "npm-export": 6
+      },
+      "facadeCandidates": 1693,
+      "conventionalUserFacingFacadeCandidates": 600,
+      "docspecCompatibility": {
+        "compatible": 21,
+        "extension": 6,
+        "partial": 241
+      }
+    },
+    "evidence": {
+      "total": 1450,
+      "byKind": {
+        "benchmark-suite": 34,
+        "coarse-capability-claim": 40,
+        "reference-example": 133,
+        "test-script": 45,
+        "tracked-test-source": 247,
+        "upstream-sage-doctest": 951
+      },
+      "trackedTestSources": {
+        "total": 247,
+        "byExtension": {
+          "cjs": 203,
+          "js": 1,
+          "py": 43
+        },
+        "byClassification": {
+          "compiler-corpus": 32,
+          "compiler-import-fixture": 6,
+          "manual-audit-test": 1,
+          "node-test-manifest-member": 188,
+          "specialized-node-test": 12,
+          "test-fixture": 5,
+          "test-helper": 3
+        }
+      },
+      "staticNodeTestCallCandidates": 568
+    },
+    "providerPlatform": {
+      "total": 1506,
+      "byKind": {
+        "ci-job-declaration": 5,
+        "declared-ffi-function": 398,
+        "declared-ffi-resource": 27,
+        "dispatch-algorithm": 16,
+        "dispatch-selection-rule": 12,
+        "docspec-backend-label": 39,
+        "ffi-library": 4,
+        "forbidden-runtime-dependency-audit": 1,
+        "native-boundary": 961,
+        "native-build-manifest": 1,
+        "native-kernel": 22,
+        "native-platform-package": 4,
+        "npm-dependency": 7,
+        "npm-optional-dependency": 4,
+        "provider-workspace-manifest": 5
+      },
+      "forbiddenRuntimeDependencyAudit": {
+        "forbiddenProviders": [
+          "gap",
+          "maxima",
+          "pari",
+          "singular"
+        ],
+        "checkedIdentities": 4282,
+        "checkedSurfaces": [
+          "ffi-dynamic-package",
+          "ffi-native-dependency",
+          "native-build-manifest",
+          "pnpm-resolved-key",
+          "provider-build-source",
+          "provider-workspace-manifest:dependencies",
+          "provider-workspace-manifest:devDependencies",
+          "provider-workspace-manifest:scripts",
+          "root-npm-manifest:dependencies",
+          "root-npm-manifest:devDependencies",
+          "root-npm-manifest:optionalDependencies",
+          "root-npm-manifest:scripts"
+        ],
+        "matcherSelfTest": {
+          "positiveFixtures": 9,
+          "negativeFixtures": 10,
+          "status": "pass"
+        },
+        "hits": [],
+        "status": "pass"
+      }
+    },
+    "sageLinks": {
+      "total": 1152,
+      "byMatchKind": {
+        "exact-module-symbol": 20,
+        "exact-sage-all-name": 362,
+        "module-only": 123,
+        "none": 647
+      },
+      "semanticCompatibilityInferences": 0
+    },
+    "pythonParseErrors": 0,
+    "unresolvedReasons": {
+      "coarse-capability-not-method-evidence": 40,
+      "method-owner-not-in-static-census": 149,
+      "no-sage-counterpart": 647,
+      "platform-declared-not-receipted": 1422,
+      "provider-label-unmapped": 36,
+      "stale-upstream-revision": 951,
+      "umbrella-module": 123,
+      "undocumented-facade-candidate": 1572
+    }
+  },
+  "authority": {
+    "authoritative": [
+      "exact Sage.js Git blob paths and bytes at the frozen commit",
+      "DocSpec declarations and their declared compatibility metadata",
+      "package exports dependencies scripts and platform constraints",
+      "test manifest membership and imported fixture bytes",
+      "checked FFI dispatch architecture and kernel registry bytes",
+      "all tracked baseline test sources classified exactly once",
+      "Sage generated JSONL row byte and SHA-256 checks against its manifest",
+      "forbidden runtime dependency identities rejected across npm FFI and native build manifests"
+    ],
+    "candidatesNotSemanticProof": [
+      "static facade bindings",
+      "lexical test call counts",
+      "exact-name and exact-module Sage joins",
+      "coarse product capability claims",
+      "declared platform coverage without execution receipts"
+    ],
+    "excludedFromCrossProjectLinks": [
+      "facade candidates beginning with underscore or rho-sigma internal prefix"
+    ]
+  }
+}

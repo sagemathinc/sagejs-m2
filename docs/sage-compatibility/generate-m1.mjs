@@ -223,6 +223,13 @@ function buildArtifacts(sageSource) {
   const packageSurvey = packageInventory(sageSource);
   const packages = packageSurvey.packages;
   const exports = exportInventory(sageSource);
+  const exportRuntimeReceiptPath = join(here, "generated/sage-10.9/public-export-runtime-validation.json");
+  if (!existsSync(exportRuntimeReceiptPath)) fail(`missing runtime export receipt ${exportRuntimeReceiptPath}`);
+  const exportRuntimeReceipt = readFileSync(exportRuntimeReceiptPath, "utf8");
+  const exportRuntime = JSON.parse(exportRuntimeReceipt);
+  if (exportRuntime.runtime?.sageCommit !== expectedSageCommit || exportRuntime.runtime?.nameMismatches !== 0) {
+    fail("runtime export receipt does not validate the pinned Sage commit exactly");
+  }
 
   if (reference.areas.length !== 78) fail(`expected 78 reference areas, found ${reference.areas.length}`);
   if (reference.modules.length !== 2361) fail(`expected 2361 documented modules, found ${reference.modules.length}`);
@@ -239,6 +246,7 @@ function buildArtifacts(sageSource) {
     ["package-manifests.jsonl", jsonLines(packages)],
     ["package-unassigned-tree-entries.jsonl", jsonLines(packageSurvey.unassignedTreeEntries)],
     ["public-export-candidates.jsonl", jsonLines(exports.records)],
+    ["public-export-runtime-validation.json", exportRuntimeReceipt],
   ]);
   const inventory = [...artifacts].map(([name, content]) => ({
     name,
@@ -271,11 +279,12 @@ function buildArtifacts(sageSource) {
       ),
       packageEvidence: packageSurvey.counts,
       publicExportGraph: exports.summary,
+      publicExportRuntimeValidation: exportRuntime.runtime,
     },
     authority: {
-      authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations"],
+      authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations", "Linux Sage runtime public-export comparison receipt"],
       candidatesRequiringParserOrReview: ["public symbol visibility", "static all.py export candidates", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes"],
-      explicitlyPending: ["Sage runtime validation of dynamic and conditional all.py exports", "Sage 10.9 native doctest parser pass", "instrumented historical-backend traces", "Sage.js public-surface mapper", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
+      explicitlyPending: ["Sage 10.9 native doctest parser pass", "instrumented historical-backend traces", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
     },
   };
   artifacts.set("manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
