@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-implementation-receipt",
+  "cluster": {
+    "clusterId": "clu-000876",
+    "portfolioId": "plotting",
+    "title": "Arrow: Arrow operations",
+    "module": "sage.plot.arrow",
+    "operationCount": 15,
+    "occurrenceCount": 65,
+    "workflowId": "workflow-74c7c424a1d3237633e5f83b"
+  },
+  "progressDisposition": "implementation-partial-validation-pending",
+  "finalDisposition": "pending",
+  "compatibilityAccepted": false,
+  "implementation": {
+    "commit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+    "sourceReceipts": [
+      {
+        "path": "src/baselib/graphics.py",
+        "bytes": 190171,
+        "sha256": "482b19a1d68eaef0bc4f5827f267d5a0fa5907d4fb3227c2568757f15040bb3c",
+        "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+        "gitBlob": "a58f43c618b2865e827f47ff0ba51bf3b6cc6aa4"
+      }
+    ],
+    "testReceipts": [
+      {
+        "path": "test/graphics.cjs",
+        "bytes": 40459,
+        "sha256": "ebb47136b548a9a34bcffcc1ae18b4a96825e284d6e114ded1a588c43385e2fe",
+        "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+        "gitBlob": "e26b7cbde23bc39b36a6474920cffe2e73ff1cef"
+      }
+    ]
+  },
+  "authorityInputs": {
+    "pilotSelection": {
+      "path": "docs/sage-compatibility/m2/pilot-selection.json",
+      "bytes": 122579,
+      "sha256": "c20ce7785e2c9b58e23d9172a32f965e96dfff7600fd99fac1532d36954d8e65"
+    },
+    "clusterManifest": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/clusters/manifest.json",
+      "bytes": 29771,
+      "sha256": "de8600a3ee38de288277cb000c930deef487ca79f832c3aaa46f3797af77c950"
+    },
+    "canonicalOperationShards": [
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-000.jsonl.gz",
+        "bytes": 2362472,
+        "sha256": "66580560b575f1a3e73d270cd59587b6183f9b6bb861675a1831ae243efde5fb",
+        "rows": 9772,
+        "uncompressedBytes": 8388150,
+        "uncompressedSha256": "249961fc76ffa916203d143d194d4c4d941f36dd0c2cdca8b151fe6b6d97883a"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-001.jsonl.gz",
+        "bytes": 2373080,
+        "sha256": "5160c030f9da01cbc2aee679c9ac4d036e62fd65dd258ee64bd67b8793481de0",
+        "rows": 9676,
+        "uncompressedBytes": 8388580,
+        "uncompressedSha256": "63a183af71a9255325893aae33a29fee0010818b6551e9111f56a7b9a4a032f7"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-003.jsonl.gz",
+        "bytes": 2376612,
+        "sha256": "b2f4c3db9a82ad2e6faf31b5bd3dfdcde409ce56771cafb2459d76e5b7664147",
+        "rows": 9696,
+        "uncompressedBytes": 8388397,
+        "uncompressedSha256": "5343e4bfdf152b0834b6ad74075b23f98a919a8d62ad8ac49737e624b2fe4043"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-004.jsonl.gz",
+        "bytes": 2376713,
+        "sha256": "9f8e9dbb8f01c5edf8b42cdc0318edd26303be6c6ebf83f6b2357e20c02ea2b8",
+        "rows": 9674,
+        "uncompressedBytes": 8388221,
+        "uncompressedSha256": "75e9ca81fc494df495b14eda51380675377ae81ec4a8c9c73e1ddd61fbc63b94"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-005.jsonl.gz",
+        "bytes": 2361078,
+        "sha256": "9123418a5b99edd31dcb56644e8ea8323c7cb23fff4c1a08bb750a71d62b2f06",
+        "rows": 9730,
+        "uncompressedBytes": 8387655,
+        "uncompressedSha256": "dc8be105b69482e9e9e11a72c9ecde8075786ab4f9b4de79996119077d20ffeb"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-006.jsonl.gz",
+        "bytes": 2346976,
+        "sha256": "d6041d5bad7881c54b104338af17656d301c8e85ef0755ccf21e1df180c53350",
+        "rows": 9797,
+        "uncompressedBytes": 8388228,
+        "uncompressedSha256": "af16a167ce3af485d4659cd25902c2607a561136d5fbe652ef48817f6803ac73"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-007.jsonl.gz",
+        "bytes": 2367843,
+        "sha256": "3bbd634c069f5a8cb94f414da29b4525f5b14d1a0c43aeeed211d6c94b76354e",
+        "rows": 9735,
+        "uncompressedBytes": 8387999,
+        "uncompressedSha256": "4c993e6c0b3351142deaefb93acf0467158694d46796c1abb1d84ef635f8e5cf"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-008.jsonl.gz",
+        "bytes": 2375948,
+        "sha256": "3ddbf6fecb29ff872d39b20faf8b01babe002d48cd4e7c3bc8a07dcb3c06302c",
+        "rows": 9708,
+        "uncompressedBytes": 8388295,
+        "uncompressedSha256": "03e40a84700bb4c651ec847096411e9673df3db8bbf364fe5d69b7e280ba5a50"
+      },
+      {
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/canonical-operations-009.jsonl.gz",
+        "bytes": 2368871,
+        "sha256": "3b5624714f29edc0b3653cfc4f0568b897d02e8e1149faf306d25d7c67311230",
+        "rows": 9709,
+        "uncompressedBytes": 8388044,
+        "uncompressedSha256": "4b9d639f323c2b4cb64fa4858fcdc2495da6c67490af93f073e1b41da6516ff6"
+      }
+    ],
+    "workflowFrame": {
+      "path": "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz",
+      "bytes": 55395,
+      "sha256": "e7c7fbef2d28c8cf21212bd0ac7870635ef64e09510a3029904b6aea62829f5a"
+    },
+    "traceFrame": {
+      "path": "docs/sage-compatibility/m2/generated/traces/workflow-results.jsonl.gz",
+      "bytes": 28922,
+      "sha256": "65ee0b7aee68a4d902101cd289c18f22383d63cff91e7e11994900afe50837df"
+    },
+    "assessmentFrame": {
+      "path": "docs/sage-compatibility/m2/generated/assessments/pilot-cluster-assessments.jsonl.gz",
+      "bytes": 39869,
+      "sha256": "aaf7f051e840c4d0af7b85ebf5ab462341338be933d7ad9ccea7dc241ff7f82a"
+    },
+    "generator": {
+      "path": "docs/sage-compatibility/m2/generate-implementation-receipt.py",
+      "bytes": 16348,
+      "sha256": "208afd0f720ca0d12e95c7a77acc6d0b7cf088e7def37ceba1aef9517b96919d"
+    }
+  },
+  "operationCoverage": [
+    {
+      "operationId": "op-0b7dd07beedf980c334f4f20",
+      "owner": "sage.plot.arrow.Arrow.__init__",
+      "occurrenceCount": 2,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow.__init__",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:constructor/path semantics",
+        "focused-test:adversarial cases"
+      ]
+    },
+    {
+      "operationId": "op-10ac60a0ab816913b55c8885",
+      "owner": "sage.plot.arrow.CurveArrow._allowed_options",
+      "occurrenceCount": 2,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:CurveArrow._allowed_options",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:allowed-option names and descriptions"
+      ]
+    },
+    {
+      "operationId": "op-1bcaa55b18651348e23208c4",
+      "owner": "sage.plot.arrow.Arrow._repr_",
+      "occurrenceCount": 2,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow._repr_",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:primitive representation"
+      ]
+    },
+    {
+      "operationId": "op-50bb9e99783186179a8c76be",
+      "owner": "sage.plot.arrow.Arrow.plot3d",
+      "occurrenceCount": 6,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow.plot3d",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:3D promotion and thickness translation"
+      ]
+    },
+    {
+      "operationId": "op-6b797d2343dfb2315617267f",
+      "owner": "sage.plot.arrow.Arrow._render_on_subplot",
+      "occurrenceCount": 9,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow._render_on_subplot",
+        "test/graphics.cjs:Arrow cluster",
+        "docs/sage-compatibility/m2/test-arrow-plotly-browser.cjs"
+      ],
+      "oracleEvidence": [
+        "browser:rendered SVG direction and endpoint-tangent checks"
+      ]
+    },
+    {
+      "operationId": "op-8ca3b17292ced6502203ec23",
+      "owner": "sage.plot.arrow.Arrow",
+      "occurrenceCount": 3,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:constructor/path semantics",
+        "focused-test:adversarial cases"
+      ]
+    },
+    {
+      "operationId": "op-94944d892fb671bda6f16e37",
+      "owner": "sage.plot.arrow.Arrow.get_minmax_data",
+      "occurrenceCount": 3,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow.get_minmax_data",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:minmax bounds"
+      ]
+    },
+    {
+      "operationId": "op-a21a6f0ff6d917f4357b4b0d",
+      "owner": "sage.plot.arrow.CurveArrow.__init__",
+      "occurrenceCount": 3,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:CurveArrow.__init__",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:constructor/path semantics",
+        "focused-test:adversarial cases"
+      ]
+    },
+    {
+      "operationId": "op-ae203f6068efd8311be1a378",
+      "owner": "sage.plot.arrow.arrow",
+      "occurrenceCount": 3,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:arrow",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:constructor/path semantics",
+        "focused-test:adversarial cases"
+      ]
+    },
+    {
+      "operationId": "op-b0a08aa3256bcbe9c6034dd3",
+      "owner": "sage.plot.arrow.CurveArrow._repr_",
+      "occurrenceCount": 2,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:CurveArrow._repr_",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:primitive representation"
+      ]
+    },
+    {
+      "operationId": "op-bfcdb5decc948392ead13ad4",
+      "owner": "sage.plot.arrow.Arrow._allowed_options",
+      "occurrenceCount": 2,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow._allowed_options",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:allowed-option names and descriptions"
+      ]
+    },
+    {
+      "operationId": "op-c2d675fe7ea1c6cd62a044ed",
+      "owner": "sage.plot.arrow.arrow2d",
+      "occurrenceCount": 16,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:arrow2d",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:constructor/path semantics",
+        "focused-test:adversarial cases"
+      ]
+    },
+    {
+      "operationId": "op-d3cafcc734b51753c3590d27",
+      "owner": "sage.plot.arrow.Arrow._plot3d_options",
+      "occurrenceCount": 4,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:Arrow._plot3d_options",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:3D promotion and thickness translation"
+      ]
+    },
+    {
+      "operationId": "op-ed6dedab376c068d8841059b",
+      "owner": "sage.plot.arrow.CurveArrow._render_on_subplot",
+      "occurrenceCount": 1,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:CurveArrow._render_on_subplot",
+        "test/graphics.cjs:Arrow cluster",
+        "docs/sage-compatibility/m2/test-arrow-plotly-browser.cjs"
+      ],
+      "oracleEvidence": [
+        "browser:rendered SVG direction and endpoint-tangent checks"
+      ]
+    },
+    {
+      "operationId": "op-eee09f2fd7bfae7ee3e65c59",
+      "owner": "sage.plot.arrow.CurveArrow.get_minmax_data",
+      "occurrenceCount": 7,
+      "implementationEvidence": [
+        "src/baselib/graphics.py:CurveArrow.get_minmax_data",
+        "test/graphics.cjs:Arrow cluster"
+      ],
+      "oracleEvidence": [
+        "fixture:minmax bounds"
+      ]
+    }
+  ],
+  "oracleEvidence": {
+    "target": {
+      "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+      "sageVersion": "10.9"
+    },
+    "fixture": {
+      "path": "docs/sage-compatibility/m2/fixtures/arrow-sage-10.9.json",
+      "bytes": 3193,
+      "sha256": "78f06147125c570f22936177718adc9c53d4494ba8899fcd9380d7b9283062eb",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "8f451c1b5a7671c97fa2506bbc09b155172d35ad"
+    },
+    "factSha256": "f77439b0c596cbd6cd6f9c04695d63d863d945e40c1225f64a82d0af378d2c9c",
+    "captureTool": {
+      "path": "docs/sage-compatibility/m2/capture-arrow-oracle.py",
+      "bytes": 3451,
+      "sha256": "03c286f8daeb9cf611130461a8f954b78bbe4965ee7631e70013bdfc0a03f132",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "d2bca7bc2439daee761b952889fb86f94b172c2f"
+    },
+    "test": {
+      "path": "docs/sage-compatibility/m2/test_arrow_oracle.py",
+      "bytes": 4147,
+      "sha256": "d4117118faf0a7008583a307e2571d977f592558a782ad7bc7bd27e92afc74fb",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "b8018e9d38fc02276a19f8f894de24116538e7f4"
+    }
+  },
+  "validationEvidence": [
+    {
+      "scope": "Sage.js focused Arrow semantics and adversarial cases",
+      "command": "pnpm build && node --test test/graphics.cjs",
+      "status": "passed",
+      "authority": "checked-in-test"
+    },
+    {
+      "scope": "pinned Sage fixture, benchmarks, and Plotly figure integrity",
+      "command": "python3 -m unittest docs/sage-compatibility/m2/test_arrow_oracle.py",
+      "status": "passed",
+      "authority": "checked-in-test"
+    },
+    {
+      "scope": "actual browser SVG arrow direction and shortening behavior",
+      "command": "node docs/sage-compatibility/m2/test-arrow-plotly-browser.cjs",
+      "status": "passed",
+      "authority": "checked-in-test"
+    },
+    {
+      "scope": "exact Sage 10.9 oracle recapture",
+      "command": "/home/user/opt/sage-10.9/bin/python docs/sage-compatibility/m2/capture-arrow-oracle.py --output docs/sage-compatibility/m2/fixtures/arrow-sage-10.9.json --check",
+      "status": "passed",
+      "authority": "pinned-sage-oracle"
+    }
+  ],
+  "benchmarkEvidence": {
+    "comparisonPolicy": "non-comparable-observations",
+    "speedRatioProduced": false,
+    "reason": "Sage.js measures a warm persistent-kernel session.evaluate round trip; Sage 10.9 measures in-process construction and len. The timing boundaries do not support a speed ratio.",
+    "sageJsObservation": {
+      "path": "docs/sage-compatibility/m2/generated/implementations/clu-000876/m2-arrow-sagejs-benchmark.json",
+      "bytes": 1888,
+      "sha256": "7c174732f2b08e538c6e256bf28d0cc45996741ef4d847aa041d83a39add6030",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "be464c4b6cf98e88d75e89358d482e1bfea220b4"
+    },
+    "sageObservation": {
+      "path": "docs/sage-compatibility/m2/generated/implementations/clu-000876/m2-arrow-sage-benchmark.json",
+      "bytes": 1817,
+      "sha256": "469af21977afd3b7ffa12ec355daea0ce322685f94da53f53b52a79e90b83c4b",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "f2c69f337081f8afad09c69c1a212f9b15a9a1fb"
+    },
+    "sageJsDriver": {
+      "path": "docs/sage-compatibility/m2/benchmark-arrow.cjs",
+      "bytes": 2855,
+      "sha256": "c62cc537cd8fec1498a2c5814910d1c71add0a45bd6c1fa4cefbe55e29875b2e",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "955741bc21108487e9f105c4cbdc03abee2bd2af"
+    },
+    "sageDriver": {
+      "path": "docs/sage-compatibility/m2/benchmark-arrow-sage.py",
+      "bytes": 3082,
+      "sha256": "852826aafd2af17c21681aa33dbe68e0cadd69ebedfd3280b0d6739e3a563da4",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "fcae0e777805ca75cbca1e3d67610a0591bc6309"
+    }
+  },
+  "resourceEvidence": {
+    "status": "partial",
+    "measurementScope": "Pinned Sage 10.9 representative-workflow trace only; benchmark artifacts separately identify the shared AMD EPYC host.",
+    "sageWorkflowMaxRssKilobytes": 220488,
+    "implementationPeakMemoryBytes": null,
+    "implementationDiskBytes": null,
+    "caveat": "No isolated Sage.js peak-memory or incremental-disk measurement was captured, so this receipt makes no implementation resource requirement claim."
+  },
+  "rendererBoundary": {
+    "sageRenderer": "matplotlib FancyArrowPatch",
+    "sageJsRenderer": "Plotly scatter lines+markers",
+    "figureReceipt": {
+      "path": "docs/sage-compatibility/m2/generated/implementations/clu-000876/arrow-sagejs-plotly.json",
+      "bytes": 13243,
+      "sha256": "2fe57e351d617732b37d8662ee9775cf3ba96bd6e5ba89198f7b06619dd9cbac",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "cd94aaf3445e8df6cb0697a89c970c8e3e2f55bc"
+    },
+    "captureTool": {
+      "path": "docs/sage-compatibility/m2/capture-arrow-sagejs-figures.cjs",
+      "bytes": 2217,
+      "sha256": "145104d2722a54fb2102033b1debb2a2c14ec0edb8582acd3874504e00bc7520",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "14ca5d1de790220ed282ba0b6f35278c6712c37f"
+    },
+    "browserTest": {
+      "path": "docs/sage-compatibility/m2/test-arrow-plotly-browser.cjs",
+      "bytes": 6190,
+      "sha256": "d6d3ce9c02dfb7b62bcc6d8f885381a712c58c381787d226d0ea774e41de1095",
+      "gitCommit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+      "gitBlob": "3c19becb72505cc2933d34e53be32ca446832669"
+    },
+    "openGaps": [
+      {
+        "id": "plotly-arrowshorten-shaft",
+        "status": "open",
+        "description": "Plotly marker standoff moves arrowhead tips, but the scatter shaft remains unshortened instead of matching matplotlib shrinkA/shrinkB.",
+        "acceptanceImpact": "blocks-final-acceptance"
+      },
+      {
+        "id": "plotly-legend-color-rendering",
+        "status": "open",
+        "description": "legend_color is retained as semantic metadata but is not rendered as a distinct per-item legend-label color.",
+        "acceptanceImpact": "blocks-final-acceptance"
+      },
+      {
+        "id": "renderer-contract-boundary",
+        "status": "open",
+        "description": "_render_on_subplot targets Plotly add_trace rather than Sage's matplotlib add_patch boundary; equivalence is not established beyond checked SVG cases.",
+        "acceptanceImpact": "blocks-final-acceptance"
+      }
+    ]
+  },
+  "platformCi": {
+    "status": "pending",
+    "provider": "GitHub Actions",
+    "requiredPlatforms": [
+      "linux-x64",
+      "windows-x64-native"
+    ],
+    "runId": null,
+    "runUrl": null,
+    "headCommit": null,
+    "jobs": []
+  },
+  "gates": {
+    "exactOperationFrame": true,
+    "allOperationsMapped": true,
+    "oracleFixtureBound": true,
+    "implementationSourcesBound": true,
+    "focusedValidationPassed": true,
+    "benchmarkObservationsBound": true,
+    "benchmarkTimingComparable": false,
+    "rendererParityEstablished": false,
+    "exactPlatformCiReceipt": false,
+    "eligibleForFinalDisposition": false
+  }
+}

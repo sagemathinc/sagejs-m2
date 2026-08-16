@@ -135,6 +135,19 @@ The two benchmark receipts under
 preserve a shared construction-size ladder on the dedicated AMD EPYC worker.
 They deliberately support no Sage-versus-Sage.js speed ratio: Sage.js measures
 a warm kernel `session.evaluate` round trip, whereas the Sage oracle measures
-in-process construction. A follow-up implementation receipt binds the exact
-cluster frame, validation commands, platform evidence, and these non-comparable
-observations before any final disposition changes.
+in-process construction.
+
+The deterministic
+[`receipt.json`](generated/implementations/clu-000876/receipt.json) binds the
+exact 15-operation/65-occurrence cluster frame, implementation commit, Sage
+oracle, source and focused test bytes, browser figures, and both non-comparable
+benchmark observations. It deliberately remains
+`implementation-partial-validation-pending`: the three renderer gaps above are
+open and the exact Linux/Windows GitHub Actions run receipt is still pending.
+It therefore cannot be interpreted as an accepted implementation or as a
+changed final disposition. Reproduce and validate it with:
+
+```sh
+python3 docs/sage-compatibility/m2/generate-implementation-receipt.py --check
+python3 -m unittest docs/sage-compatibility/m2/test_implementation_receipts.py
+```

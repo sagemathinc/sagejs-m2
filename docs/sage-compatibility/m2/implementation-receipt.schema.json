@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schema/sage-compatibility/m2/implementation-receipt.schema.json",
+  "title": "Sage.js M2 implementation progress receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "cluster",
+    "progressDisposition",
+    "finalDisposition",
+    "compatibilityAccepted",
+    "implementation",
+    "authorityInputs",
+    "operationCoverage",
+    "oracleEvidence",
+    "validationEvidence",
+    "benchmarkEvidence",
+    "resourceEvidence",
+    "rendererBoundary",
+    "platformCi",
+    "gates"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-implementation-receipt" },
+    "cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clusterId",
+        "portfolioId",
+        "title",
+        "module",
+        "operationCount",
+        "occurrenceCount",
+        "workflowId"
+      ],
+      "properties": {
+        "clusterId": { "const": "clu-000876" },
+        "portfolioId": { "const": "plotting" },
+        "title": { "const": "Arrow: Arrow operations" },
+        "module": { "const": "sage.plot.arrow" },
+        "operationCount": { "const": 15 },
+        "occurrenceCount": { "const": 65 },
+        "workflowId": { "const": "workflow-74c7c424a1d3237633e5f83b" }
+      }
+    },
+    "progressDisposition": {
+      "const": "implementation-partial-validation-pending"
+    },
+    "finalDisposition": { "const": "pending" },
+    "compatibilityAccepted": { "const": false },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "sourceReceipts", "testReceipts"],
+      "properties": {
+        "commit": { "const": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8" },
+        "sourceReceipts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/gitReceipt" }
+        },
+        "testReceipts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/gitReceipt" }
+        }
+      }
+    },
+    "authorityInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pilotSelection",
+        "clusterManifest",
+        "canonicalOperationShards",
+        "workflowFrame",
+        "traceFrame",
+        "assessmentFrame",
+        "generator"
+      ],
+      "properties": {
+        "pilotSelection": { "$ref": "#/$defs/fileReceipt" },
+        "clusterManifest": { "$ref": "#/$defs/fileReceipt" },
+        "canonicalOperationShards": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/compressedReceipt" }
+        },
+        "workflowFrame": { "$ref": "#/$defs/fileReceipt" },
+        "traceFrame": { "$ref": "#/$defs/fileReceipt" },
+        "assessmentFrame": { "$ref": "#/$defs/fileReceipt" },
+        "generator": { "$ref": "#/$defs/fileReceipt" }
+      }
+    },
+    "operationCoverage": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "owner",
+          "occurrenceCount",
+          "implementationEvidence",
+          "oracleEvidence"
+        ],
+        "properties": {
+          "operationId": { "type": "string", "pattern": "^op-[0-9a-f]{24}$" },
+          "owner": { "type": "string", "pattern": "^sage\\.plot\\.arrow\\." },
+          "occurrenceCount": { "type": "integer", "minimum": 1 },
+          "implementationEvidence": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "oracleEvidence": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "oracleEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "fixture", "factSha256", "captureTool", "test"],
+      "properties": {
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sageVersion", "sageCommit"],
+          "properties": {
+            "sageVersion": { "const": "10.9" },
+            "sageCommit": { "const": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50" }
+          }
+        },
+        "fixture": { "$ref": "#/$defs/gitReceipt" },
+        "factSha256": { "$ref": "#/$defs/sha256" },
+        "captureTool": { "$ref": "#/$defs/gitReceipt" },
+        "test": { "$ref": "#/$defs/gitReceipt" }
+      }
+    },
+    "validationEvidence": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scope", "command", "status", "authority"],
+        "properties": {
+          "scope": { "type": "string", "minLength": 1 },
+          "command": { "type": "string", "minLength": 1 },
+          "status": { "const": "passed" },
+          "authority": { "enum": ["checked-in-test", "pinned-sage-oracle"] }
+        }
+      }
+    },
+    "benchmarkEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparisonPolicy",
+        "speedRatioProduced",
+        "reason",
+        "sageJsObservation",
+        "sageObservation",
+        "sageJsDriver",
+        "sageDriver"
+      ],
+      "properties": {
+        "comparisonPolicy": { "const": "non-comparable-observations" },
+        "speedRatioProduced": { "const": false },
+        "reason": { "type": "string", "minLength": 1 },
+        "sageJsObservation": { "$ref": "#/$defs/gitReceipt" },
+        "sageObservation": { "$ref": "#/$defs/gitReceipt" },
+        "sageJsDriver": { "$ref": "#/$defs/gitReceipt" },
+        "sageDriver": { "$ref": "#/$defs/gitReceipt" }
+      }
+    },
+    "resourceEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "measurementScope",
+        "sageWorkflowMaxRssKilobytes",
+        "implementationPeakMemoryBytes",
+        "implementationDiskBytes",
+        "caveat"
+      ],
+      "properties": {
+        "status": { "const": "partial" },
+        "measurementScope": { "type": "string", "minLength": 1 },
+        "sageWorkflowMaxRssKilobytes": { "type": "integer", "minimum": 1 },
+        "implementationPeakMemoryBytes": { "type": "null" },
+        "implementationDiskBytes": { "type": "null" },
+        "caveat": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rendererBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sageRenderer", "sageJsRenderer", "figureReceipt", "captureTool", "browserTest", "openGaps"],
+      "properties": {
+        "sageRenderer": { "const": "matplotlib FancyArrowPatch" },
+        "sageJsRenderer": { "const": "Plotly scatter lines+markers" },
+        "figureReceipt": { "$ref": "#/$defs/gitReceipt" },
+        "captureTool": { "$ref": "#/$defs/gitReceipt" },
+        "browserTest": { "$ref": "#/$defs/gitReceipt" },
+        "openGaps": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status", "description", "acceptanceImpact"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "status": { "const": "open" },
+              "description": { "type": "string", "minLength": 1 },
+              "acceptanceImpact": { "const": "blocks-final-acceptance" }
+            }
+          }
+        }
+      }
+    },
+    "platformCi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "provider", "requiredPlatforms", "runId", "runUrl", "headCommit", "jobs"],
+      "properties": {
+        "status": { "const": "pending" },
+        "provider": { "const": "GitHub Actions" },
+        "requiredPlatforms": {
+          "const": ["linux-x64", "windows-x64-native"]
+        },
+        "runId": { "type": "null" },
+        "runUrl": { "type": "null" },
+        "headCommit": { "type": "null" },
+        "jobs": { "const": [] }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exactOperationFrame",
+        "allOperationsMapped",
+        "oracleFixtureBound",
+        "implementationSourcesBound",
+        "focusedValidationPassed",
+        "benchmarkObservationsBound",
+        "benchmarkTimingComparable",
+        "rendererParityEstablished",
+        "exactPlatformCiReceipt",
+        "eligibleForFinalDisposition"
+      ],
+      "properties": {
+        "exactOperationFrame": { "const": true },
+        "allOperationsMapped": { "const": true },
+        "oracleFixtureBound": { "const": true },
+        "implementationSourcesBound": { "const": true },
+        "focusedValidationPassed": { "const": true },
+        "benchmarkObservationsBound": { "const": true },
+        "benchmarkTimingComparable": { "const": false },
+        "rendererParityEstablished": { "const": false },
+        "exactPlatformCiReceipt": { "const": false },
+        "eligibleForFinalDisposition": { "const": false }
+      }
+    }
+  },
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fileReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "gitReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitCommit", "gitBlob"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "gitCommit": { "$ref": "#/$defs/sha1" },
+        "gitBlob": { "$ref": "#/$defs/sha1" }
+      }
+    },
+    "compressedReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "rows",
+        "uncompressedBytes",
+        "uncompressedSha256"
+      ],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "rows": { "type": "integer", "minimum": 1 },
+        "uncompressedBytes": { "type": "integer", "minimum": 1 },
+        "uncompressedSha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}
