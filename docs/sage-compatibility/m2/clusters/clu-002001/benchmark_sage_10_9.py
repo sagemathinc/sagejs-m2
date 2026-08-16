@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import platform
 import statistics
 import sys
@@ -58,6 +59,7 @@ def main() -> None:
         {
             "schemaVersion": 1,
             "authority": {"release": "Sage 10.9", "python": platform.python_version()},
+            "benchmarkScriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
             "policy": {
                 "sizes": [list(size) for size in SIZES],
                 "repetitions": REPETITIONS,

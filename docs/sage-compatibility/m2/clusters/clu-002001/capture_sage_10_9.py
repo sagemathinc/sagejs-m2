@@ -42,6 +42,20 @@ def main() -> None:
     decoded = algorithm.decode(received)
     set_random_seed(20260816)
     decoded_via_decoder = decoder.decode_to_code(received)
+    calibrated = LeeBrickellISDAlgorithm(code, (0, 1))
+    set_random_seed(20260816)
+    calibrated.calibrate()
+    signatures = {}
+    for owner, names in (
+        (InformationSetAlgorithm, ("calibrate", "decode", "decoding_interval", "name", "parameters", "time_estimate")),
+        (LeeBrickellISDAlgorithm, ("calibrate", "decode")),
+        (LinearCodeInformationSetDecoder, ("algorithm", "decoding_interval", "decoding_radius", "known_algorithms")),
+    ):
+        signatures[owner.__name__] = {name: str(inspect.signature(getattr(owner, name))) for name in names}
+    signatures["classes"] = {
+        owner.__name__: str(inspect.signature(owner))
+        for owner in (InformationSetAlgorithm, LeeBrickellISDAlgorithm, LinearCodeInformationSetDecoder)
+    }
     out = {
         "schemaVersion": 1,
         "authority": {
@@ -50,7 +64,9 @@ def main() -> None:
             "sourcePath": source,
             "sourceBytes": len(source_bytes),
             "sourceSha256": hashlib.sha256(source_bytes).hexdigest(),
+            "captureScriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
         },
+        "signatures": signatures,
         "selectedSurface": {
             "InformationSetAlgorithm": {
                 "name": abstract.name(),
@@ -62,6 +78,8 @@ def main() -> None:
             },
             "LeeBrickellISDAlgorithm": {
                 "parameters": algorithm.parameters(),
+                "calibratedParameters": calibrated.parameters(),
+                "calibratedTimeEstimateFinitePositive": bool(0 <= calibrated.time_estimate() < float("inf")),
                 "decoded": [int(x) for x in decoded],
                 "distance": int((received - decoded).hamming_weight()),
                 "isCodeword": bool(decoded in code),

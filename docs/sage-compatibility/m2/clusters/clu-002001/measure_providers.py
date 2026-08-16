@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import builtins
+import hashlib
 import json
 import subprocess
 import sys
@@ -43,11 +44,13 @@ print(
         {
             "schemaVersion": 1,
             "authority": "Sage 10.9 focused runtime trace",
+            "traceScriptSha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
             "selectedWorkloadPassed": decoded == expected,
             "childProcesses": children,
             "providerImports": sorted(name for name in imports if name.startswith(provider_roots)),
-            "selectedProviderCalls": {},
-            "interpretation": "The focused Lee-Brickell workload uses in-process finite-field and matrix primitives and launched no external CAS provider.",
+            "observedProviderChildProcesses": [],
+            "inProcessProviderCallsMeasured": False,
+            "interpretation": "The focused workload launched no observed provider child process. Import observation does not instrument or exclude in-process provider calls.",
         },
         indent=2,
         sort_keys=True,

@@ -5,10 +5,9 @@
   "decision": "not-a-sound-leaf",
   "summary": "All 15 selected symbols have ordinary-Python reference logic, but the module is not independently implementable because Sage.js has no linear-code parent, Decoder protocol, DecodingError, ambient code/vector membership layer, sage.coding package ownership, or package-graph registration.",
   "providerConclusion": {
-    "algorithmProviderRequired": false,
-    "selectedProviderCalls": {},
+    "algorithmProviderRequired": "unresolved-in-process; no provider child process observed",
     "initializationOnly": ["GAP sysinfo", "uname"],
-    "interpretation": "The algorithm itself uses in-process finite-field and matrix operations. Broad sage.all initialization imports PARI, GAP, and Singular bindings, but the focused workload makes no selected provider call."
+    "interpretation": "Broad sage.all initialization imports PARI, GAP, and Singular bindings. The focused workload launches no provider child process, but the trace does not instrument in-process calls, so it cannot prove provider independence."
   },
   "platformConclusion": "The reference algorithm is portable ordinary Python over finite-field, matrix, vector, randomness, and process-time APIs. Native Windows x64 needs no special provider fallback, but implementation platform receipts remain a later package gate.",
   "resourceConclusion": "Sage 10.9 decoded seeded binary [16,8], [32,16], and [64,32] ladder cases with seven repetitions each; the largest observed run remained below 25 ms on compute-vm. Exponential worst-case behavior and nontermination outside the promised interval remain semantic properties, not resource guarantees.",
@@ -54,7 +53,7 @@
     "frozenScopeExact": true,
     "sageOracleComplete": true,
     "independentInvariantsPass": true,
-    "providerTraceQualified": true,
+    "providerTraceLimitationExplicit": true,
     "benchmarkBounded": true,
     "workPackagesPartitionSurface": true,
     "partialImplementationRejected": true,

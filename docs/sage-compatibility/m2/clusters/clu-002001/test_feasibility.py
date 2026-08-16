@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import subprocess
 import sys
 import unittest
@@ -18,6 +19,10 @@ def load(name: str):
     return json.loads((HERE / name).read_text())
 
 
+def digest(name: str) -> str:
+    return hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+
+
 class InformationSetDecoderFeasibilityTest(unittest.TestCase):
     def test_scope_is_frozen_and_exact(self):
         subprocess.run([sys.executable, HERE / "generate_scope.py", "--check"], check=True)
@@ -30,18 +35,24 @@ class InformationSetDecoderFeasibilityTest(unittest.TestCase):
         oracle = load("sage-10.9-oracle.json")
         self.assertEqual(oracle["authority"]["release"], "Sage 10.9")
         self.assertTrue(all(oracle["independentInvariants"].values()))
+        self.assertEqual(oracle["authority"]["captureScriptSha256"], digest("capture_sage_10_9.py"))
+        self.assertEqual(sum(len(row) for row in oracle["signatures"].values()), 15)
+        self.assertTrue(oracle["selectedSurface"]["LeeBrickellISDAlgorithm"]["calibratedTimeEstimateFinitePositive"])
         self.assertTrue(oracle["selectedSurface"]["LeeBrickellISDAlgorithm"]["isCodeword"])
         self.assertEqual(oracle["selectedSurface"]["LinearCodeInformationSetDecoder"]["knownAlgorithms"], ["Lee-Brickell"])
 
     def test_benchmark_and_provider_trace_are_bounded(self):
         benchmark = load("benchmark-sage-10.9.json")
         self.assertEqual(benchmark["policy"]["repetitions"], 7)
+        self.assertEqual(benchmark["benchmarkScriptSha256"], digest("benchmark_sage_10_9.py"))
         self.assertEqual(benchmark["policy"]["sizes"], [[16, 8], [32, 16], [64, 32]])
         self.assertTrue(all(row["invariantsPassed"] for row in benchmark["rows"]))
         self.assertLess(benchmark["rows"][-1]["maximumNanoseconds"], 1_000_000_000)
         providers = load("provider-measurement.json")
         self.assertTrue(providers["selectedWorkloadPassed"])
-        self.assertEqual(providers["selectedProviderCalls"], {})
+        self.assertEqual(providers["traceScriptSha256"], digest("measure_providers.py"))
+        self.assertEqual(providers["observedProviderChildProcesses"], [])
+        self.assertFalse(providers["inProcessProviderCallsMeasured"])
 
     def test_assessment_is_schema_valid_and_partitions_all_operations(self):
         assessment = load("assessment.json")
@@ -56,6 +67,8 @@ class InformationSetDecoderFeasibilityTest(unittest.TestCase):
 
     def test_leaf_rejection_is_current(self):
         audit = load("prerequisite-audit.json")
+        observed = subprocess.run([sys.executable, HERE / "audit_prerequisites.py"], check=True, capture_output=True, text=True).stdout
+        self.assertEqual(json.loads(observed), audit)
         self.assertFalse(audit["decision"]["leafImplementationSound"])
         self.assertEqual(audit["presentRequiredCanonicalPaths"], [])
         self.assertFalse(audit["packageGraphOwnsSageCoding"])

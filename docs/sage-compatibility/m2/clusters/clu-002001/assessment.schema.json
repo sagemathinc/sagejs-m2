@@ -11,10 +11,9 @@
     "summary": {"type": "string", "minLength": 1},
     "providerConclusion": {
       "type": "object",
-      "required": ["algorithmProviderRequired", "selectedProviderCalls", "initializationOnly", "interpretation"],
+      "required": ["algorithmProviderRequired", "initializationOnly", "interpretation"],
       "properties": {
-        "algorithmProviderRequired": {"const": false},
-        "selectedProviderCalls": {"type": "object", "maxProperties": 0},
+        "algorithmProviderRequired": {"const": "unresolved-in-process; no provider child process observed"},
         "initializationOnly": {"type": "array", "items": {"type": "string"}},
         "interpretation": {"type": "string"}
       },

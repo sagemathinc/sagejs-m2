@@ -1,5 +1,6 @@
 {
   "authority": {
+    "captureScriptSha256": "6121fb60fa6b547db8337353f289195d3da348e951ea5685def13e99083beffe",
     "python": "3.12.13",
     "release": "Sage 10.9",
     "sourceBytes": 43021,
@@ -44,6 +45,10 @@
       }
     },
     "LeeBrickellISDAlgorithm": {
+      "calibratedParameters": {
+        "search_size": 1
+      },
+      "calibratedTimeEstimateFinitePositive": true,
       "decoded": [
         1,
         0,
@@ -90,6 +95,31 @@
       "knownAlgorithms": [
         "Lee-Brickell"
       ]
+    }
+  },
+  "signatures": {
+    "InformationSetAlgorithm": {
+      "calibrate": "(self)",
+      "decode": "(self, r)",
+      "decoding_interval": "(self)",
+      "name": "(self)",
+      "parameters": "(self)",
+      "time_estimate": "(self)"
+    },
+    "LeeBrickellISDAlgorithm": {
+      "calibrate": "(self)",
+      "decode": "(self, r)"
+    },
+    "LinearCodeInformationSetDecoder": {
+      "algorithm": "(self)",
+      "decoding_interval": "(self)",
+      "decoding_radius": "(self)",
+      "known_algorithms": "(dictionary=False)"
+    },
+    "classes": {
+      "InformationSetAlgorithm": "(code, decoding_interval, algorithm_name, parameters=None)",
+      "LeeBrickellISDAlgorithm": "(code, decoding_interval, search_size=None)",
+      "LinearCodeInformationSetDecoder": "(code, number_errors, algorithm=None, **kwargs)"
     }
   }
 }

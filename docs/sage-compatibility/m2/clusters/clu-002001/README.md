@@ -12,7 +12,8 @@ decoding behavior. Independent checks establish code membership, Hamming
 distance, and generator/message agreement. The compute-vm benchmark records
 seven seeded repetitions at binary `[16,8]`, `[32,16]`, and `[64,32]` sizes.
 The focused provider trace distinguishes broad `sage.all` initialization from
-the selected workload: no provider call is attributed to the decoder.
+the selected workload: no provider child process was observed. It explicitly
+does not instrument in-process calls and therefore makes no provider-independence claim.
 
 Implementation is deliberately deferred as four finite packages in
 `assessment.json`. Integration must first own and implement the linear-code
