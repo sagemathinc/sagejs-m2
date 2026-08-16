@@ -36,13 +36,15 @@
     "node docs/sage-compatibility/validate.mjs",
     "node --check docs/sage-compatibility/validate.mjs",
     "node --check docs/sage-compatibility/generate-m1.mjs",
+    "node docs/sage-compatibility/extract-m1-packages.mjs --sage-source /home/user/sage-upstream-10.9-survey --self-test",
     "python3 -m py_compile docs/sage-compatibility/extract-m1-exports.py",
+    "/opt/cocalc-webdev-python/bin/python docs/sage-compatibility/validate-m1-exports-runtime.py --sage-source /home/user/sage-upstream-10.9-survey --artifact docs/sage-compatibility/generated/sage-10.9/public-export-candidates.jsonl",
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
   "runs": [],
   "handoff": {
-    "summary": "Published an independently reviewed Sage 10.9 survey baseline with a complete 78-area taxonomy, 23 portfolio seeds, a census schema, 42 library/oracle decisions, an advisory dependency map, serial and domain-local blockers, parallel work packages, benchmark contracts, milestone exit criteria, and a searchable static human viewer. The architecture and validator forbid PARI, Singular, GAP, and Maxima as runtime or distribution dependencies while retaining them as offline source/oracle records. Started M1 with a deterministic, content-hashed exact-commit generator covering reference areas, documented modules, all tracked src/sage files, lexical public-symbol candidates, doctest prompt locations, package manifests, and a recursive static all.py export graph. A predeclared audit plan now requires exact independent-frame reconciliation plus reproducible samples with simultaneous material-error bounds below one percent.",
+    "summary": "Published an independently reviewed Sage 10.9 survey baseline with a complete 78-area taxonomy, 23 portfolio seeds, a census schema, 42 library/oracle decisions, an advisory dependency map, serial and domain-local blockers, parallel work packages, benchmark contracts, milestone exit criteria, and a searchable static human viewer. The architecture and validator forbid PARI, Singular, GAP, and Maxima as runtime or distribution dependencies while retaining them as offline source/oracle records. Started M1 with a deterministic, content-hashed exact-commit generator covering reference areas, documented modules, all tracked src/sage files, lexical public-symbol candidates, doctest prompt locations, the complete 5,771-entry package Git tree, and a recursive static all.py export graph. A predeclared audit plan now requires exact independent-frame reconciliation plus reproducible samples with simultaneous material-error bounds below one percent.",
     "risks": [
       "The M1 generator checkpoint is not yet the exhaustive method census: public exports, Sage-native doctest records, provider traces, reviewed clusters, SCCs, and an independent error sample remain pending.",
       "The required docs and tutorial lane checks are not green at base 950f0134: generated reference documentation is already stale, and the tutorial run without bootstrapped native adapters produced 326 of 662 passes. No coverage claim in this checkpoint relies on those runs.",

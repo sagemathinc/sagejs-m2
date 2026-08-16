@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -182,37 +182,13 @@ function doctestCandidates(sageSource, sourceFiles) {
   return candidates;
 }
 
-function readOptional(path) {
-  return existsSync(path) ? readFileSync(path, "utf8") : null;
-}
-
 function packageInventory(sageSource) {
-  const packageRoot = join(sageSource, "build/pkgs");
-  const names = readdirSync(packageRoot).filter((name) => existsSync(join(packageRoot, name, "type"))).sort();
-  const known = new Set(names);
-  return names.map((name) => {
-    const root = join(packageRoot, name);
-    const type = readFileSync(join(root, "type"), "utf8").trim();
-    const version = readOptional(join(root, "package-version.txt"))?.trim() ?? null;
-    const dependenciesText = readOptional(join(root, "dependencies")) ?? "";
-    const dependencyNames = [...new Set(dependenciesText.match(/[A-Za-z0-9_.+-]+/g) ?? [])]
-      .filter((candidate) => candidate !== name && known.has(candidate))
-      .sort();
-    const metadataFiles = readdirSync(root).sort().filter((file) => lstatSync(join(root, file)).isFile());
-    const metadataSha256 = Object.fromEntries(metadataFiles.map((file) => [file, sha256(readFileSync(join(root, file)))]));
-    return {
-      name,
-      type,
-      version,
-      mathematicalPackage: existsSync(join(root, "math")),
-      sourceForm: existsSync(join(root, "checksums.ini")) ? "upstream-archive" : "script-system-or-no-archive",
-      dependencyNames,
-      dependenciesText: dependenciesText.trim() || null,
-      metadataFiles,
-      metadataSha256,
-      reviewNeeded: ["functionalRole", "featureTags", "licenseAndRedistribution", "platforms", "proposedSagejsRoute"],
-    };
-  });
+  const output = execFileSync(
+    "node",
+    [join(here, "extract-m1-packages.mjs"), "--sage-source", sageSource],
+    { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+  );
+  return JSON.parse(output);
 }
 
 function exportInventory(sageSource) {
@@ -244,7 +220,8 @@ function buildArtifacts(sageSource) {
       sha256: sha256(readFileSync(join(sageSource, path))),
     }));
   const doctests = doctestCandidates(sageSource, doctestFiles);
-  const packages = packageInventory(sageSource);
+  const packageSurvey = packageInventory(sageSource);
+  const packages = packageSurvey.packages;
   const exports = exportInventory(sageSource);
 
   if (reference.areas.length !== 78) fail(`expected 78 reference areas, found ${reference.areas.length}`);
@@ -260,6 +237,7 @@ function buildArtifacts(sageSource) {
     ["public-symbol-candidates.jsonl", jsonLines(symbols)],
     ["doctest-location-candidates.jsonl", jsonLines(doctests)],
     ["package-manifests.jsonl", jsonLines(packages)],
+    ["package-unassigned-tree-entries.jsonl", jsonLines(packageSurvey.unassignedTreeEntries)],
     ["public-export-candidates.jsonl", jsonLines(exports.records)],
   ]);
   const inventory = [...artifacts].map(([name, content]) => ({
@@ -286,8 +264,12 @@ function buildArtifacts(sageSource) {
       filesWithDoctestPrompts: doctests.length,
       doctestPromptLines: doctests.reduce((sum, value) => sum + value.promptCount, 0),
       packageManifests: packages.length,
-      packageTypes: countsBy(packages, "type"),
-      mathematicalPackagesByType: countsBy(packages.filter(({ mathematicalPackage }) => mathematicalPackage), "type"),
+      packageTypes: countsBy(packages.map(({ declared }) => ({ type: declared.type })), "type"),
+      mathematicalPackagesByType: countsBy(
+        packages.filter(({ declared }) => declared.markers.math).map(({ declared }) => ({ type: declared.type })),
+        "type",
+      ),
+      packageEvidence: packageSurvey.counts,
       publicExportGraph: exports.summary,
     },
     authority: {

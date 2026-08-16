@@ -106,12 +106,26 @@ node docs/sage-compatibility/generate-m1.mjs \
 JSONL artifact and records the census boundary. The checkpoint covers all 78
 reference areas, 2,361 documented module targets, 4,180 tracked `src/sage`
 files, 13,549 lexical public-symbol candidates, 440,622 doctest prompt
-locations, 437 package manifests, and a static graph of 171 `all.py` modules.
-That graph follows 125 star-import edges, accounts for 85 explicit deletions,
-and currently yields 1,821 `sage.all` public-name candidates through 117
-reachable `all.py` modules. It preserves 48 heuristically unresolved source
-classifications and five star imports into non-`all.py` modules rather than
-hiding them.
+locations, 437 package manifests with all 5,771 tracked package-tree entries,
+and a static graph of 171 `all.py` modules.
+That graph follows 125 star-import edges in source order, accounts for 85
+explicit deletions, and yields 1,875 `sage.all` public-name candidates through
+117 reachable `all.py` modules. All five star imports into non-`all.py` modules
+are resolved with per-name provenance. An independent Sage runtime check matches
+all 170 locally importable `all.py` modules exactly; the unavailable eclib wheel
+component remains explicit.
+
+Package evidence now includes all 38 symlinks and 410 typed dependency
+declarations. Of the 5,771 tracked entries, 5,761 belong to the 437 directories
+that contain a `type` manifest; the separate
+[`package-unassigned-tree-entries.jsonl`](generated/sage-10.9/package-unassigned-tree-entries.jsonl)
+artifact preserves the remaining ten legacy distro-map entries under
+`_python3.12`, `palettable`, and `pint`. The generator reconciles both sets so
+every tracked entry is serialized exactly once. Raw role, description,
+license, feature, artifact, and platform evidence remains separate from
+reviewed SPDX, redistribution, support, and Sage.js-route decisions. The one
+unrecognized dependency token and all 24 packages with a path to a forbidden
+whole-CAS provider are visible.
 
 This is the start of M1, not its completion. Public visibility, parsed doctest
 examples and metadata, runtime validation of dynamic and conditional exports,

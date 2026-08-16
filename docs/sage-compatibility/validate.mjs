@@ -13,6 +13,11 @@ async function json(name) {
   return JSON.parse(await readFile(resolve(root, name), "utf8"));
 }
 
+async function jsonLines(name) {
+  const text = await readFile(resolve(root, name), "utf8");
+  return text.trimEnd().split("\n").filter(Boolean).map((line) => JSON.parse(line));
+}
+
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -58,10 +63,20 @@ assert(m1.counts.trackedSourceFiles === 4180, "unexpected generated source-file 
 assert(m1.counts.publicSymbolCandidates === 13549, "unexpected generated public-symbol candidate count");
 assert(m1.counts.publicExportGraph.allModules === 171, "unexpected all.py module count");
 assert(m1.counts.publicExportGraph.rootReachableAllModules === 117, "unexpected sage.all reachable module count");
-assert(m1.counts.publicExportGraph.sageAllResolvedPublicNames === 1821, "unexpected sage.all candidate count");
-assert(m1.counts.publicExportGraph.unresolvedStarImports === 5, "unexpected unresolved star-import count");
+assert(m1.counts.publicExportGraph.sageAllResolvedPublicNames === 1875, "unexpected sage.all candidate count");
+assert(m1.counts.publicExportGraph.unresolvedStarImports === 0, "unexpected unresolved star-import count");
 assert(m1.counts.doctestPromptLines === 440622, "unexpected generated doctest prompt count");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
+assert(m1.counts.packageEvidence.treeEntries === 5771, "package evidence must cover the complete Git tree");
+assert(m1.counts.packageEvidence.treeSymlinks === 38, "package evidence must retain every symlink");
+assert(m1.counts.packageEvidence.assignedTreeEntries === 5761, "unexpected typed-package tree-entry count");
+assert(m1.counts.packageEvidence.unassignedTreeEntries === 10, "unexpected unassigned package-tree entry count");
+assert(m1.counts.packageEvidence.serializedTreeEntries === 5771, "serialized package-tree evidence must reconcile");
+assert(m1.counts.packageEvidence.serializedTreeFiles === 5733, "serialized package-tree file count must reconcile");
+assert(m1.counts.packageEvidence.serializedTreeSymlinks === 38, "serialized package-tree symlink count must reconcile");
+assert(m1.counts.packageEvidence.dependencyFiles === 410, "unexpected package dependency declaration count");
+assert(m1.counts.packageEvidence.dependencyTokensByKind.unresolved === 1, "unexpected unresolved dependency-token count");
+assert(m1.counts.packageEvidence.packagesWithForbiddenDependencyPath === 24, "unexpected forbidden-provider package path count");
 assert(m1.authority.explicitlyPending.length > 0, "M1 must expose incomplete census work");
 assert(auditPlan.planId === "sagejs-m1-audit-v1", "unexpected M1 audit plan");
 assert(auditPlan.target.sageCommit === baseline.sage.sourceCommit, "audit plan and baseline Sage commits differ");
@@ -78,6 +93,19 @@ for (const artifact of m1.artifacts) {
   assert(rows === artifact.rows, `${artifact.name}: row count drift`);
   assert(sha256(content) === artifact.sha256, `${artifact.name}: digest drift`);
 }
+const packageRows = await jsonLines("generated/sage-10.9/package-manifests.jsonl");
+const unassignedPackageTreeEntries = await jsonLines("generated/sage-10.9/package-unassigned-tree-entries.jsonl");
+assert(packageRows.length === 437, "package manifest artifact must contain 437 rows");
+assert(unassignedPackageTreeEntries.length === 10, "unassigned package-tree artifact must contain ten rows");
+const serializedPackageTreeEntries = [
+  ...packageRows.flatMap(({ treeEntries }) => treeEntries),
+  ...unassignedPackageTreeEntries,
+];
+const serializedPackageTreePaths = serializedPackageTreeEntries.map(({ path }) => path);
+unique(serializedPackageTreePaths, "serialized package-tree paths");
+assert(serializedPackageTreePaths.length === 5771, "serialized package-tree paths must cover all tracked entries");
+assert(serializedPackageTreeEntries.filter(({ kind }) => kind === "file").length === 5733, "serialized package-tree files must reconcile");
+assert(serializedPackageTreeEntries.filter(({ kind }) => kind === "symlink").length === 38, "serialized package-tree symlinks must reconcile");
 
 assert(ledger.schemaVersion === 1, "ledger schemaVersion must be 1");
 assert(ledger.ledgerKind === "portfolio-seed", "the committed seed must say it is not an exhaustive census");
@@ -179,7 +207,7 @@ for (const provider of providers.decisions) {
   for (const source of provider.sources) assert(/^https:\/\//.test(source), `${provider.id}: source must be HTTPS`);
 }
 
-for (const asset of ["index.html", "viewer.css", "viewer.js", "generate-m1.mjs", "extract-m1-exports.py"]) {
+for (const asset of ["index.html", "viewer.css", "viewer.js", "generate-m1.mjs", "extract-m1-exports.py", "extract-m1-packages.mjs"]) {
   assert(existsSync(resolve(root, asset)), `missing human viewer asset ${asset}`);
 }
 

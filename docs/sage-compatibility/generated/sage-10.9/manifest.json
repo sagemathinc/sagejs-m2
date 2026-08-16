@@ -38,14 +38,20 @@
     {
       "name": "package-manifests.jsonl",
       "rows": 437,
-      "bytes": 500180,
-      "sha256": "97dea89ebf493e4969147b300e69c324705c5e7a14d267fc27f2f720a9dbbdb5"
+      "bytes": 3855405,
+      "sha256": "31ffa279c1d102c388eae1947ff217f0c394795d7c49472e1df407eb25fd7cde"
+    },
+    {
+      "name": "package-unassigned-tree-entries.jsonl",
+      "rows": 10,
+      "bytes": 3212,
+      "sha256": "aa0c630462a3e9ee9c43939e751b7f7e3981a6c436268725d85d5c977ed0ce01"
     },
     {
       "name": "public-export-candidates.jsonl",
       "rows": 171,
-      "bytes": 447938,
-      "sha256": "cb948c49ee1761347bb86345d272165962a1988d8a413e00fc8f29d0728e9082"
+      "bytes": 1933728,
+      "sha256": "f0aab3d4355144c65c90c687c6c9b936e6624c44c630ec25bf9317d44b5d4d71"
     }
   ],
   "counts": {
@@ -130,15 +136,128 @@
       "optional": 94,
       "standard": 61
     },
+    "packageEvidence": {
+      "packages": 437,
+      "treeEntries": 5771,
+      "treeFiles": 5733,
+      "treeSymlinks": 38,
+      "assignedTreeEntries": 5761,
+      "unassignedTreeEntries": 10,
+      "serializedTreeEntries": 5771,
+      "serializedTreeFiles": 5733,
+      "serializedTreeSymlinks": 38,
+      "dependencyFiles": 410,
+      "dependencyFilesByBasename": {
+        "dependencies": 390,
+        "dependencies_check": 14,
+        "dependencies_optional": 4,
+        "dependencies_order_only": 2
+      },
+      "dependencyTokens": 1462,
+      "dependencyTokensByKind": {
+        "package": 910,
+        "virtual-macro": 531,
+        "file-or-generated-target": 18,
+        "force-sentinel": 2,
+        "unresolved": 1
+      },
+      "spkgDocuments": 431,
+      "spkgTitles": 431,
+      "spkgDescriptions": 418,
+      "nonemptyLicenseSections": 365,
+      "emptyLicenseSections": 20,
+      "absentLicenseSections": 46,
+      "packagesWithoutSpkgDocument": 6,
+      "featureEvidence": 109,
+      "packagesWithFeatureEvidence": 76,
+      "platformEvidence": 2813,
+      "wheelPlatformEvidence": 194,
+      "packagesWithForbiddenDependencyPath": 24
+    },
     "publicExportGraph": {
       "allModules": 171,
+      "conditionalBindings": 3,
       "deletedBindings": 85,
       "directBindings": 2141,
       "lazyBindings": 542,
+      "resolvedStaticStarSources": 5,
       "rootReachableAllModules": 117,
-      "sageAllResolvedPublicNames": 1821,
+      "sageAllResolvedPublicNames": 1875,
       "starImportEdges": 125,
-      "unresolvedStarImports": 5,
+      "staticStarSources": [
+        {
+          "bytes": 8765,
+          "distribution": "mpmath",
+          "exportedNames": 389,
+          "implicitPackageModules": [
+            "calculus",
+            "ctx_base",
+            "ctx_fp",
+            "ctx_iv",
+            "ctx_mp",
+            "ctx_mp_python",
+            "function_docs",
+            "functions",
+            "identification",
+            "libmp",
+            "math2",
+            "matrices",
+            "rational",
+            "usertools",
+            "visualization"
+          ],
+          "kind": "pinned-python-distribution",
+          "module": "mpmath",
+          "path": "mpmath/__init__.py",
+          "sha256": "b241584d2c1fc0304b0a1015ea923749d7b0800411dd406dcab7c82bf25d9fe8",
+          "version": "1.3.0"
+        },
+        {
+          "bytes": 3790,
+          "distribution": "mpmath",
+          "exportedNames": 326,
+          "implicitPackageModules": [
+            "backend",
+            "gammazeta",
+            "libelefun",
+            "libhyper",
+            "libintmath",
+            "libmpc",
+            "libmpf",
+            "libmpi"
+          ],
+          "kind": "pinned-python-distribution",
+          "module": "mpmath.libmp",
+          "path": "mpmath/libmp/__init__.py",
+          "sha256": "5020e32d9c386eb6e495a0a64a2c4270f74b747933f2c17ffba17fc2bd1db808",
+          "version": "1.3.0"
+        },
+        {
+          "bytes": 2510,
+          "exportedNames": 35,
+          "kind": "sage-source",
+          "module": "sage.categories.basic",
+          "path": "src/sage/categories/basic.py",
+          "sha256": "d1e5b2e02e746fbe75b72f624fd81b8d3e1731daf548a46d3314bd61c97eaf9c"
+        },
+        {
+          "bytes": 42220,
+          "exportedNames": 11,
+          "kind": "sage-source",
+          "module": "sage.groups.additive_abelian.additive_abelian_wrapper",
+          "path": "src/sage/groups/additive_abelian/additive_abelian_wrapper.py",
+          "sha256": "697c8ee7957c9fe65707fac6139b053c7d6cfe00f74749691e6236e0a9720aeb"
+        },
+        {
+          "bytes": 12376,
+          "exportedNames": 18,
+          "kind": "sage-source",
+          "module": "sage.misc.prandom",
+          "path": "src/sage/misc/prandom.py",
+          "sha256": "792bf628573fd0e97bd884a398fa271058f57e63d5ee21fe7ff4a1c30c9c8cd4"
+        }
+      ],
+      "unresolvedStarImports": 0,
       "unresolvedStatements": 0
     }
   },
