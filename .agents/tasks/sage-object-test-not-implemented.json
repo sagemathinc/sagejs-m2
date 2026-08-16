@@ -4,7 +4,7 @@
   "id": "sage-object-test-not-implemented",
   "title": "Sage Object Test Not Implemented",
   "lane": "integration",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Produce a deterministic bounded-feasibility candidate for SageObject._test_not_implemented_methods in M2 cluster clu-003838 and submit it for independent review",
   "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
@@ -228,6 +228,76 @@
       "started_at": "2026-08-16T13:20:59.167Z",
       "commit": "ec17dbc516661f7fdfb3d34577c265a6523968a2",
       "workspace_fingerprint": "2cfb29b135959dcc6d229a235965a11588de22fbfe9e95e6417ddce68d81ddbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-003838/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.152,
+      "started_at": "2026-08-16T13:35:23.479Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003838/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.455,
+      "started_at": "2026-08-16T13:35:29.370Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.924,
+      "started_at": "2026-08-16T13:35:35.566Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.155,
+      "started_at": "2026-08-16T13:35:40.887Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 26.516,
+      "started_at": "2026-08-16T13:35:52.150Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.935,
+      "started_at": "2026-08-16T13:36:25.543Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "git diff --exit-code 47a645e7 -- src/baselib/builtins.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.012,
+      "started_at": "2026-08-16T13:36:49.423Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
       "platform": "linux-x64"
     }
   ],
