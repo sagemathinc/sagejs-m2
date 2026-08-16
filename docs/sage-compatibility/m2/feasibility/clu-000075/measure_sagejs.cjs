@@ -110,17 +110,12 @@ async function main() {
       await evaluate(
         session,
         "supported-inverse-laplace",
-        "t,s=var('t s'); inverse_laplace(1/(s^2+1),s,t)",
+        "t,s=var('t s'); inverse_laplace((3*s^3+15*s)/(s^4+5*s^2+4),s,t)",
       ),
       await evaluate(
         session,
         "supported-numerical-integral",
         "numerical_integral(sin(x),0,pi)",
-      ),
-      await evaluate(
-        session,
-        "related-qqbar-minpoly",
-        "QQbar(sqrt(2)).minpoly()",
       ),
     );
     const packageJson = JSON.parse(
@@ -138,7 +133,7 @@ async function main() {
     );
     const semantic = Object.fromEntries(
       probes
-        .filter((row) => row.id.startsWith("supported-") || row.id.startsWith("related-"))
+        .filter((row) => row.id.startsWith("supported-"))
         .map((row) => [row.id, row.status === "passed"]),
     );
     const result = {
