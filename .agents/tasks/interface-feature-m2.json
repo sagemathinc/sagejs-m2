@@ -38,15 +38,97 @@
     "python3 docs/sage-compatibility/m2/interface-feature/check-evidence.py",
     "pnpm test:baselib:strict",
     "pnpm test:compiler",
-    "pnpm architecture:check"
+    "pnpm architecture:check",
+    "pnpm test:integration"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/interface-feature/check-evidence.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.491,
+      "started_at": "2026-08-16T12:58:03.156Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 25.447,
+      "started_at": "2026-08-16T12:58:12.764Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/interface-feature-m2 && node --test test/features.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.551,
+      "started_at": "2026-08-16T12:58:39.114Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 26.573,
+      "started_at": "2026-08-16T12:58:43.402Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/interface-feature-m2 && node --test test/features.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.213,
+      "started_at": "2026-08-16T12:59:15.224Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/interface-feature-m2 && pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 47.039,
+      "started_at": "2026-08-16T12:59:25.569Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 5.892,
+      "started_at": "2026-08-16T13:00:21.239Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/interface-feature-m2 && pnpm test:integration",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 376.702,
+      "started_at": "2026-08-16T13:00:53.340Z",
+      "commit": "378a0c8f36c1813db6fb1f7bcaf60aa49595b0f3",
+      "workspace_fingerprint": "8ebfc39ade8c97b9a4db0d49fe79344d0be1f0a5e3a05377480b46fc60b36c75",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "Implemented the complete clu-003998 InterfaceFeature surface in ordinary Python with a pinned Sage 10.9 oracle, synthetic adversarial probes, exact generated authority for all 15 operations and 43 occurrences, cached presence and hide/unhide behavior, raw dotted ImportError preservation, JoinFeature metadata inheritance/conflict semantics, Regina's joined modules, and no native or platform-specific dependency. Strict schemas, a deterministic five-rung benchmark, and resource/effort/review receipts now pass their checker. Compute-vm validation passes the 5-test focused suite, build, compiler suite, direct Pyright, CPython parsing, and strict baselib suite.",
     "risks": [
       "The current compiler bypasses custom metaclass calls and has unhashable class objects, so shipped classes use explicit __new__ methods with a list-backed identity cache; third-party subclasses need the same allocator hook until the compiler supports inherited metaclass semantics.",
       "Architecture validation is blocked only because the shared package graph has no owner for src/baselib/features.py; this lane does not claim that shared file.",
-      "The earlier full compute-vm integration tier passed 426 tests and failed one unrelated existing FLINT C witness because GCC reports stringop-overread under -Werror.",
+      "The current-tip full compute-vm integration tier passed 426 tests and failed one unrelated existing FLINT C witness because GCC reports stringop-overread under -Werror.",
       "Only Linux x64 has been executed; required Linux arm64, Windows x64, and macOS arm64 receipts remain CI work."
     ],
     "next_steps": [

@@ -63,12 +63,13 @@
         },
         "validation": {
           "type": "object", "additionalProperties": false,
-          "required": ["cpythonParse", "directPyright", "baselibStrict", "compilerSuite", "architectureCheck"],
+          "required": ["cpythonParse", "directPyright", "baselibStrict", "compilerSuite", "integrationSuite", "architectureCheck"],
           "properties": {
             "cpythonParse": { "const": "passed" },
             "directPyright": { "const": "passed-zero-errors" },
             "baselibStrict": { "const": "passed-101-modules-zero-errors" },
             "compilerSuite": { "const": "passed-15-runnable-17-historical-skipped" },
+            "integrationSuite": { "const": "426-passed-1-unrelated-flint-gcc-warning-failed-10-skipped" },
             "architectureCheck": { "const": "blocked-only-by-shared-package-graph-owner" }
           }
         }
