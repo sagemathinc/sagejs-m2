@@ -7,13 +7,13 @@
     "sageVersion": "10.9",
     "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
     "sagePrefix": "$SAGE_PREFIX",
-    "sagejsCommit": "764e7abea208aa106460c4721ad60e3484102789"
+    "sagejsCommit": "bc176df43efc53653eaad16b987a20834c668d21"
   },
   "inputs": {
     "runner": {
       "path": "docs/sage-compatibility/m2/feasibility/clu-000075/measure_sage.py",
-      "bytes": 25655,
-      "sha256": "02a975df5b927a05e83868165b4842acd6aa570b5ec7f809f06a4cf6376d3cda"
+      "bytes": 26446,
+      "sha256": "fc03dc138a19ceae54f0e76a4633c21cc862b039686f08c8872169fbde7c1ab0"
     },
     "workflow": {
       "path": "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz",
@@ -29,8 +29,14 @@
       "maxima-inverse-laplace": "93574335457d07605cce06e9aff84fdedb907e62b12ff20857a0359d97dcfdb7",
       "maxima-laplace": "35e0adc6466284e5a5c50b450e33bd139bb83f4fd22094598119fa0fc1aa23ab",
       "maxima-limit": "29992becf7170cf4ced89ed777cc0660072d2f8f4e6187fb1dff793f05c1fe02",
+      "maxima-limit-minus": "dfb91033c181b461495e6e2d5d3510c6e845d13b17e4965820a8e401b39a92ef",
+      "maxima-limit-plus": "3c7f8e3e48926579cf3e950f6d3e9dd1e523fd596b71890457edbf6341dac1b8",
+      "maxima-limit-taylor": "fe4e18a4d3f561fcb224a91d50c874ae2a151f183ee32df8476b727052c95a97",
+      "maxima-limit-taylor-minus": "e76d4137b21fbf801c02e6ed6dcdb11f88515de2719d32a456e3116017b23ffa",
+      "maxima-limit-taylor-plus": "1306dfa105faa26b2439b13c3dad4b5befb077884139f3663d6748803e8d343f",
       "maxima-nintegral": "84d45c3c36ad6f5644958d3900538845571491f38b5e7b6b074ce64f52ed7063",
       "maxima-string-parser": "e086d9c405fee499c6dcbd25bdb39696fcd6cb19af4ba3805c5c6dd88748140e",
+      "maxima-symbolic-product": "8c841399a87670ffbf52950319bea2e3e6a3fcf372dbdef54ba395f6a51ee3ef",
       "maxima-symbolic-sum": "6b1f6fc84a4e3146fdbaae7122af416007b736e7401ea4af678b64e782017839",
       "minpoly-simple": "443d535272942adf3c2c3879154f8f4114755ce6a832c52d69fe2caf2dd66c60",
       "provider-free-adapters": "4ba350f93f0bddbffbe8e33574e39b39875003a97087577e6c1e2d93b751c139"
@@ -59,10 +65,10 @@
       "probe": null,
       "status": "hard-timeout",
       "returnCode": -15,
-      "wallNanoseconds": 30064691519,
-      "sampledCpuNanoseconds": 26240000000,
-      "peakTreeRssKilobytes": 243404,
-      "workerMaxRssKilobytes": 221092,
+      "wallNanoseconds": 30133842239,
+      "sampledCpuNanoseconds": 26690000000,
+      "peakTreeRssKilobytes": 243980,
+      "workerMaxRssKilobytes": 220020,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
@@ -82,23 +88,23 @@
         {
           "event": "worker-start",
           "mode": "legacy-profile",
-          "monotonicNs": 12706889864057
+          "monotonicNs": 13186837811346
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 221092,
-          "monotonicNs": 12709178338348,
+          "maxRssKilobytes": 220020,
+          "monotonicNs": 13189213937247,
           "sageVersion": "10.9"
         },
         {
           "event": "legacy-profiler-enabled",
-          "monotonicNs": 12709189278098
+          "monotonicNs": 13189224232447
         },
         {
           "event": "statement-start",
           "exampleId": "db29a37d8172d7a71b040c55d584c35a283166122dc0420092f9e738a5227985",
           "line": 1001,
-          "monotonicNs": 12709206046868,
+          "monotonicNs": 13189238744977,
           "sourceSha256": "93b708d58362edcfe70ce18e2cdd82c06424919ae8d6a5a586925f817651e384",
           "statementIndex": 0
         }
@@ -137,10 +143,10 @@
       "probe": null,
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 6162620622,
-      "sampledCpuNanoseconds": 4720000000,
-      "peakTreeRssKilobytes": 319980,
-      "workerMaxRssKilobytes": 312236,
+      "wallNanoseconds": 8223825112,
+      "sampledCpuNanoseconds": 4820000000,
+      "peakTreeRssKilobytes": 309408,
+      "workerMaxRssKilobytes": 301896,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 120,
@@ -160,19 +166,19 @@
         {
           "event": "worker-start",
           "mode": "unprofiled",
-          "monotonicNs": 12706899029328
+          "monotonicNs": 13186829042926
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 222004,
-          "monotonicNs": 12709125675238,
+          "maxRssKilobytes": 218952,
+          "monotonicNs": 13189223557457,
           "sageVersion": "10.9"
         },
         {
           "event": "statement-start",
           "exampleId": "db29a37d8172d7a71b040c55d584c35a283166122dc0420092f9e738a5227985",
           "line": 1001,
-          "monotonicNs": 12709130655858,
+          "monotonicNs": 13189228321156,
           "sourceSha256": "93b708d58362edcfe70ce18e2cdd82c06424919ae8d6a5a586925f817651e384",
           "statementIndex": 0
         },
@@ -181,21 +187,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "30f196b15e5c4aac36d22e57040561cdc2217d1e712932f284782b3938de5fe7",
-          "maxRssKilobytes": 298576,
-          "monotonicNs": 12711155345349,
+          "maxRssKilobytes": 296836,
+          "monotonicNs": 13191378327857,
           "statementIndex": 0,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 8,
           "stdoutSha256": "30f196b15e5c4aac36d22e57040561cdc2217d1e712932f284782b3938de5fe7",
-          "wallNanoseconds": 2022609471
+          "wallNanoseconds": 2147722120
         },
         {
           "event": "statement-start",
           "exampleId": "3cbbab6883364f00479423a7a52c5950240e51d855366042617ecb5a8dd00bf9",
           "line": 1003,
-          "monotonicNs": 12711157713209,
+          "monotonicNs": 13191381229627,
           "sourceSha256": "da856f4f2b51a37ca67f00be6f69bcfb9f4074567b9c3e446a136a4103f4cf8d",
           "statementIndex": 1
         },
@@ -204,21 +210,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "8be184f641a5f045d85befe10f09a31de1b39983dd636e8c2c85f8cb23659af3",
-          "maxRssKilobytes": 298576,
-          "monotonicNs": 12711177668499,
+          "maxRssKilobytes": 296836,
+          "monotonicNs": 13191400200167,
           "statementIndex": 1,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 8,
           "stdoutSha256": "8be184f641a5f045d85befe10f09a31de1b39983dd636e8c2c85f8cb23659af3",
-          "wallNanoseconds": 17830050
+          "wallNanoseconds": 17127640
         },
         {
           "event": "statement-start",
           "exampleId": "53e1e5ca8aca824a9d3b48960b9f39eb09d5bd091f69712791b27b85ffc3221d",
           "line": 1005,
-          "monotonicNs": 12711179945789,
+          "monotonicNs": 13191402352407,
           "sourceSha256": "00e2f8c365e4b91ddf42a2151ea4e35e981d3f0aede32b1a4040c1ad8aef72f4",
           "statementIndex": 2
         },
@@ -227,21 +233,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "f1d0b99b73860920d183df493a78eb70ed9062d1474d0817e834225aab853174",
-          "maxRssKilobytes": 299112,
-          "monotonicNs": 12711289310809,
+          "maxRssKilobytes": 297376,
+          "monotonicNs": 13191513510887,
           "statementIndex": 2,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 16,
           "stdoutSha256": "f1d0b99b73860920d183df493a78eb70ed9062d1474d0817e834225aab853174",
-          "wallNanoseconds": 107447550
+          "wallNanoseconds": 109255100
         },
         {
           "event": "statement-start",
           "exampleId": "f16fb5d930eaf184c4595040b377f729b527f1ba38bc0e4fa67edb24c51943d0",
           "line": 1007,
-          "monotonicNs": 12711291566319,
+          "monotonicNs": 13191516099457,
           "sourceSha256": "60639a6c4f2cebaca3f4d37f8dfa22c0363dd334052e8c4c853819c90e8c6173",
           "statementIndex": 3
         },
@@ -250,21 +256,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "2e4b2870e40b727e1426ec16f6bb2e988f5860a578e28bca0bc229497942e710",
-          "maxRssKilobytes": 299112,
-          "monotonicNs": 12711313692039,
+          "maxRssKilobytes": 297376,
+          "monotonicNs": 13191538300387,
           "statementIndex": 3,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 40,
           "stdoutSha256": "2e4b2870e40b727e1426ec16f6bb2e988f5860a578e28bca0bc229497942e710",
-          "wallNanoseconds": 20103870
+          "wallNanoseconds": 20340810
         },
         {
           "event": "statement-start",
           "exampleId": "15b8efe5f2412fd478cd1c4f926c8e4e9b822b72096ae9815db2b306a8aef158",
           "line": 1015,
-          "monotonicNs": 12711315950099,
+          "monotonicNs": 13191540364997,
           "sourceSha256": "caba21d1ba310e70375c42c009a0430296e891d02f6662b895be299521307139",
           "statementIndex": 4
         },
@@ -273,21 +279,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "49a65a646fe08f2763f7d30a116b8a225c52941e562ae3820c1bd0fb5c8bc7d1",
-          "maxRssKilobytes": 299112,
-          "monotonicNs": 12711333141319,
+          "maxRssKilobytes": 297376,
+          "monotonicNs": 13191557681467,
           "statementIndex": 4,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 10,
           "stdoutSha256": "49a65a646fe08f2763f7d30a116b8a225c52941e562ae3820c1bd0fb5c8bc7d1",
-          "wallNanoseconds": 15445620
+          "wallNanoseconds": 15659030
         },
         {
           "event": "statement-start",
           "exampleId": "8f08569f6be741694cba92bdea34744b94e9a908050a9bf37aa1527d0c60d8f0",
           "line": 1017,
-          "monotonicNs": 12711335256469,
+          "monotonicNs": 13191559874417,
           "sourceSha256": "4abc5f63b92d31e25f1f4329b30fadf5bb58dad1a8c3137f60468c0fde1dde72",
           "statementIndex": 5
         },
@@ -296,21 +302,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "cc04e63d97626f3b15f697cb72e1e6e938c83cc490d86f8069ca8750c2d3cd77",
-          "maxRssKilobytes": 302120,
-          "monotonicNs": 12711405961259,
+          "maxRssKilobytes": 300412,
+          "monotonicNs": 13191647675237,
           "statementIndex": 5,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 31,
           "stdoutSha256": "cc04e63d97626f3b15f697cb72e1e6e938c83cc490d86f8069ca8750c2d3cd77",
-          "wallNanoseconds": 68577580
+          "wallNanoseconds": 85864220
         },
         {
           "event": "statement-start",
           "exampleId": "9c7470e439e5871be5d16b5077aa3a17927ef5f6f1207632f44b525b57989637",
           "line": 1019,
-          "monotonicNs": 12711408820169,
+          "monotonicNs": 13191650754547,
           "sourceSha256": "fdc789bfa9ed21f88ec9ce3008354829c1b4c8e9b5bd4ca4ec3c46e91529d7ca",
           "statementIndex": 6
         },
@@ -319,21 +325,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e07eb3447169759141e586ef1f134a508d92f648863055a66cdb4965fbc21a10",
-          "maxRssKilobytes": 310280,
-          "monotonicNs": 12711541885499,
+          "maxRssKilobytes": 300892,
+          "monotonicNs": 13191784183297,
           "statementIndex": 6,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 103,
           "stdoutSha256": "dd11828f8c9f8d3f5d5e1f79fbeef3ae3941c8dea06b1a6740a24143175174f3",
-          "wallNanoseconds": 131150730
+          "wallNanoseconds": 131283920
         },
         {
           "event": "statement-start",
           "exampleId": "2d1826abe8ed2c381c4a9c6ebae1b60c5d16f3e2b8e3d0e77cd02e9015463ed8",
           "line": 1028,
-          "monotonicNs": 12711544716799,
+          "monotonicNs": 13191787063687,
           "sourceSha256": "3799f3f58c6a9631d243334dbe8007ee7905b3eb95820dda13384b23efe0d3dc",
           "statementIndex": 7
         },
@@ -342,21 +348,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "03b116b3e0bb683eecf8075de36b36b63e08e4095be6dcd84d45a7e547f3a767",
-          "maxRssKilobytes": 310760,
-          "monotonicNs": 12711585271029,
+          "maxRssKilobytes": 300892,
+          "monotonicNs": 13191814370507,
           "statementIndex": 7,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 25,
           "stdoutSha256": "03b116b3e0bb683eecf8075de36b36b63e08e4095be6dcd84d45a7e547f3a767",
-          "wallNanoseconds": 38537200
+          "wallNanoseconds": 25323240
         },
         {
           "event": "statement-start",
           "exampleId": "73f422471a6e4a80a4f151f8f9d76041d172c7322273f6f4c1c339902a8b4e91",
           "line": 1030,
-          "monotonicNs": 12711587895989,
+          "monotonicNs": 13191816935757,
           "sourceSha256": "5d3eddbb198311d389b9efaeef7641ca7d70f85ba25d61289e5f370154a37d90",
           "statementIndex": 8
         },
@@ -365,21 +371,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311240,
-          "monotonicNs": 12711604856019,
+          "maxRssKilobytes": 301372,
+          "monotonicNs": 13191835822927,
           "statementIndex": 8,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 15110470
+          "wallNanoseconds": 16845249
         },
         {
           "event": "statement-start",
           "exampleId": "3318e1653abeacf63cde1a1eed2bb5de5edec2f666db6c4f303c7714fb62af0c",
           "line": 1031,
-          "monotonicNs": 12711607070319,
+          "monotonicNs": 13191838267608,
           "sourceSha256": "81bfa261c295d28449de04b98fe71394038088bc9b854d02f7635f4ebb075776",
           "statementIndex": 9
         },
@@ -388,21 +394,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "03b116b3e0bb683eecf8075de36b36b63e08e4095be6dcd84d45a7e547f3a767",
-          "maxRssKilobytes": 311240,
-          "monotonicNs": 12711609212759,
+          "maxRssKilobytes": 301372,
+          "monotonicNs": 13191840566068,
           "statementIndex": 9,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 25,
           "stdoutSha256": "03b116b3e0bb683eecf8075de36b36b63e08e4095be6dcd84d45a7e547f3a767",
-          "wallNanoseconds": 337800
+          "wallNanoseconds": 550370
         },
         {
           "event": "statement-start",
           "exampleId": "7873c3caabc71c1ea93f477a3275fc78897be4378c703511f6675bda5cb3c457",
           "line": 1037,
-          "monotonicNs": 12711610920179,
+          "monotonicNs": 13191842397657,
           "sourceSha256": "433f907641c0594f89b920b0b5d6f83fb7e542a169dfcc814f131aa3bd888a86",
           "statementIndex": 10
         },
@@ -411,21 +417,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311240,
-          "monotonicNs": 12711612818499,
+          "maxRssKilobytes": 301372,
+          "monotonicNs": 13191844324537,
           "statementIndex": 10,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 79460
+          "wallNanoseconds": 107000
         },
         {
           "event": "statement-start",
           "exampleId": "19ba95c40ded91680e87299670d5cccdb908df6b3019ef3348acce7876c6f7b6",
           "line": 1038,
-          "monotonicNs": 12711614560979,
+          "monotonicNs": 13191846036168,
           "sourceSha256": "3e9d6adfc98a7e8ec00fc47d40bcf6018f49363bda4b3ae4485c0d9d83148227",
           "statementIndex": 11
         },
@@ -434,21 +440,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311240,
-          "monotonicNs": 12711616569379,
+          "maxRssKilobytes": 301372,
+          "monotonicNs": 13191848046097,
           "statementIndex": 11,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 153930
+          "wallNanoseconds": 192690
         },
         {
           "event": "statement-start",
           "exampleId": "4997165256dc8d59344f042ca55ee5428d014315adbaec275dd60d36438a074a",
           "line": 1039,
-          "monotonicNs": 12711618327679,
+          "monotonicNs": 13191849781448,
           "sourceSha256": "c81846f127d8a00cc65ed78171ef806dfc9e09a7b88bbfb6a2f6d412935ebba3",
           "statementIndex": 12
         },
@@ -457,21 +463,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311240,
-          "monotonicNs": 12711635269509,
+          "maxRssKilobytes": 301372,
+          "monotonicNs": 13191870568877,
           "statementIndex": 12,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 15067860
+          "wallNanoseconds": 18814210
         },
         {
           "event": "statement-start",
           "exampleId": "d918eaf918d6ad7fafb8f7dd18862d623ec40f8532442e177632cbee14d4ded8",
           "line": 1040,
-          "monotonicNs": 12711637433249,
+          "monotonicNs": 13191872973787,
           "sourceSha256": "1ca29a9013861632904551018f272c5ff9d91cb0bbe98ac46d32ebc9800834d0",
           "statementIndex": 13
         },
@@ -480,21 +486,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "3e4f6d0ee5aa1221da47b6c732f89d34e803e36eb258feb0488051c8a282bca6",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711709259499,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13191969559417,
           "statementIndex": 13,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 121,
           "stdoutSha256": "db0e2514a053f7beff8657f4105b57a207dafd2e9fdff4e9e25915d517da75bd",
-          "wallNanoseconds": 70039460
+          "wallNanoseconds": 94528940
         },
         {
           "event": "statement-start",
           "exampleId": "72ad13385f0bad7eb51a69920bd02feac59092588d7a9af0e3bd9a61e3c3a623",
           "line": 1049,
-          "monotonicNs": 12711711789049,
+          "monotonicNs": 13191971940397,
           "sourceSha256": "08193b764825b12357c0255011435ea0ffbcac4db26230ee7a89a994c3d3b746",
           "statementIndex": 14
         },
@@ -503,21 +509,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711713900419,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13191973775988,
           "statementIndex": 14,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 117240
+          "wallNanoseconds": 140180
         },
         {
           "event": "statement-start",
           "exampleId": "c6ace3613e1a355045c6f43729310cd6708f7529de2578e8bb522b44b3a4c7dd",
           "line": 1050,
-          "monotonicNs": 12711715591489,
+          "monotonicNs": 13191975472857,
           "sourceSha256": "a0fd3a284781afbb56b6aad718e744c625ef23170c50705fa99d77a9a9412c97",
           "statementIndex": 15
         },
@@ -526,21 +532,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e07d83ae7e56e30adeca65b1a8f6f4d46be03d859406ad1524c1a3e7879eefcb",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711730986439,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13191994599908,
           "statementIndex": 15,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 116,
           "stdoutSha256": "f35cadb158448fbccf0411fd323527b0cde63004bd5d7c8763117b3fd6c416c0",
-          "wallNanoseconds": 13705900
+          "wallNanoseconds": 16751431
         },
         {
           "event": "statement-start",
           "exampleId": "6b6a1f7d0374bcd603c7f329c7ece2a333b7cf1ebb27755bd7a00b0fd14c8087",
           "line": 1053,
-          "monotonicNs": 12711733327979,
+          "monotonicNs": 13191997191868,
           "sourceSha256": "88eaa7c3570832da585cf7afa20f0c984099d0bb5faf2f4605928036f23f18d1",
           "statementIndex": 16
         },
@@ -549,21 +555,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "4f2d9ffc2b8b2a53f284da6d64f200eba6d270c0fb1150ac2329217bd33a9e8a",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711759568379,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192023857637,
           "statementIndex": 16,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 12,
           "stdoutSha256": "4f2d9ffc2b8b2a53f284da6d64f200eba6d270c0fb1150ac2329217bd33a9e8a",
-          "wallNanoseconds": 24509580
+          "wallNanoseconds": 25046669
         },
         {
           "event": "statement-start",
           "exampleId": "25d4b5a9fd81ecb682a30950e805edb043584738cd36e7ac50f5e5efafa26500",
           "line": 1061,
-          "monotonicNs": 12711762015449,
+          "monotonicNs": 13192026435937,
           "sourceSha256": "4ee073bc19f091df301a0b22edd68f67b82ba7b520ba07e11f410cece736391f",
           "statementIndex": 17
         },
@@ -572,21 +578,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711763981429,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192028409868,
           "statementIndex": 17,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 136390
+          "wallNanoseconds": 140620
         },
         {
           "event": "statement-start",
           "exampleId": "5fe2a52c36cb151b1d6dfe024dd96cf1dcd67ff313cb616f2d62b243c7e7cbec",
           "line": 1062,
-          "monotonicNs": 12711765934459,
+          "monotonicNs": 13192029951048,
           "sourceSha256": "a1a90a6ec1bfb87895ebaab85db60f6c8f3c83832409675199c03d5c825e89f2",
           "statementIndex": 18
         },
@@ -595,21 +601,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "cdbcabc9c9f2550676ce26fd7e2d83aae229b1c090639a6df004874468a7e284",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711797665709,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192061674648,
           "statementIndex": 18,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 39,
           "stdoutSha256": "cdbcabc9c9f2550676ce26fd7e2d83aae229b1c090639a6df004874468a7e284",
-          "wallNanoseconds": 29892510
+          "wallNanoseconds": 29804811
         },
         {
           "event": "statement-start",
           "exampleId": "b431130c93fe992e264f14ce628f125bf93c15cc8b8a421ecb841660d54d1e96",
           "line": 1064,
-          "monotonicNs": 12711799925429,
+          "monotonicNs": 13192064011988,
           "sourceSha256": "10c35a7484c82dc21c275296c5203597776bd9ee59249451fed16faa0316bf75",
           "statementIndex": 19
         },
@@ -618,21 +624,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "de6b7e898ebf8ba6d9bc3ca5e49c2c463482862d3b6046e11546f8bb2cd10f03",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711802157819,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192066219248,
           "statementIndex": 19,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 151,
           "stdoutSha256": "8cf3f1ff9cd586a50788f3d7ed44bfbf41f36ddf873c9574afac2f55efe8ec03",
-          "wallNanoseconds": 280230
+          "wallNanoseconds": 258471
         },
         {
           "event": "statement-start",
           "exampleId": "e9bda61351eb36047e396f2852a0dbc412ef7029e29246a09daee9c18b7d5ea6",
           "line": 1068,
-          "monotonicNs": 12711803847679,
+          "monotonicNs": 13192067905297,
           "sourceSha256": "db1164bc2b6d821a30f2d4eebc56b7f3a3bec352ad5d71bafa22ded6f8d3e77f",
           "statementIndex": 20
         },
@@ -641,21 +647,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711807273779,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192071323897,
           "statementIndex": 20,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 2,
           "stdoutSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
-          "wallNanoseconds": 1595750
+          "wallNanoseconds": 1789140
         },
         {
           "event": "statement-start",
           "exampleId": "c3be9e575ecb3c46dcf63fda833b83c2fcc6a149a6c05ef954b9bd7901837176",
           "line": 1073,
-          "monotonicNs": 12711809047509,
+          "monotonicNs": 13192073341697,
           "sourceSha256": "d0d650f42bc6704cd50821c688e8b4759fd753b818bb2dbc36f8f14b29bca525",
           "statementIndex": 21
         },
@@ -664,21 +670,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711811133809,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192075450677,
           "statementIndex": 21,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 144190
+          "wallNanoseconds": 122620
         },
         {
           "event": "statement-start",
           "exampleId": "4fc7f683030619016994b74b660f9e3100df2d61f325c2b8be239d3680c6b1b3",
           "line": 1074,
-          "monotonicNs": 12711812799169,
+          "monotonicNs": 13192077106197,
           "sourceSha256": "fb08cf523a9942e29d5a3f72523e650e2d73f397db621650a0e2b3b5a29c2458",
           "statementIndex": 22
         },
@@ -687,21 +693,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "cc04e63d97626f3b15f697cb72e1e6e938c83cc490d86f8069ca8750c2d3cd77",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711851362139,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192117060477,
           "statementIndex": 22,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 31,
           "stdoutSha256": "cc04e63d97626f3b15f697cb72e1e6e938c83cc490d86f8069ca8750c2d3cd77",
-          "wallNanoseconds": 36496390
+          "wallNanoseconds": 37925460
         },
         {
           "event": "statement-start",
           "exampleId": "f774a37714cd2fe67b794543dc54b07620d34ff0ff659b4f223a8c296c9a23e7",
           "line": 1076,
-          "monotonicNs": 12711853739819,
+          "monotonicNs": 13192119699208,
           "sourceSha256": "41c0889e108f725d8b45b72708991703bf170c22f81272195d30d35b81f2b91a",
           "statementIndex": 23
         },
@@ -710,21 +716,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "ca942bc2f8d9dc164ce1bad32e8b56ca3d24f77fc26ee9f5524e298d3723fa16",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711857387489,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192123405328,
           "statementIndex": 23,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 32,
           "stdoutSha256": "ca942bc2f8d9dc164ce1bad32e8b56ca3d24f77fc26ee9f5524e298d3723fa16",
-          "wallNanoseconds": 1782470
+          "wallNanoseconds": 1875000
         },
         {
           "event": "statement-start",
           "exampleId": "b4f0c4de2668556c25c9c27132c40173d03c1b955cadf10990bdc84943b9c388",
           "line": 1083,
-          "monotonicNs": 12711859210889,
+          "monotonicNs": 13192125253868,
           "sourceSha256": "61b3fada515dbc1aa168c0ce4fbd4543f230bbf085d3760f860c5c8123de2d90",
           "statementIndex": 24
         },
@@ -733,21 +739,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711861127909,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192127341917,
           "statementIndex": 24,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 132350
+          "wallNanoseconds": 119860
         },
         {
           "event": "statement-start",
           "exampleId": "e2abf340f62def823c70f2cc8ebb34cc6b7514ad2aa481c58805cd1ad620ad19",
           "line": 1084,
-          "monotonicNs": 12711862770419,
+          "monotonicNs": 13192129174377,
           "sourceSha256": "cf6b4810d6f7b2b93b4005be0973921172799da1fcb389e5f388791d6b543aaa",
           "statementIndex": 25
         },
@@ -756,21 +762,21 @@
           "errorType": "builtins.ValueError",
           "event": "statement-result",
           "expectedOutputSha256": "e663c3608c0564b7456e5d845062e09f9d6539d772a965015ae51f8d940194d5",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711865995549,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192132508617,
           "statementIndex": 25,
           "status": "expected-exception-observed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 1667290
+          "wallNanoseconds": 1669360
         },
         {
           "event": "statement-start",
           "exampleId": "ce4f71af12bb85933c832f01fb80483700524ea84c1038dcb2a8dc2954155c41",
           "line": 1088,
-          "monotonicNs": 12711867776259,
+          "monotonicNs": 13192134129497,
           "sourceSha256": "d4a6e27c8fe6e2d0ba8dddca7119ebe79dd44bbad897809ee673f122474163b9",
           "statementIndex": 26
         },
@@ -779,21 +785,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "2fe0524eef9615fc1a9ccb57fd7e95c30e651aecb55920d4484c96f537250908",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711886806699,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192152749788,
           "statementIndex": 26,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 17,
           "stdoutSha256": "2fe0524eef9615fc1a9ccb57fd7e95c30e651aecb55920d4484c96f537250908",
-          "wallNanoseconds": 17323170
+          "wallNanoseconds": 17119540
         },
         {
           "event": "statement-start",
           "exampleId": "0885dfe6f1698b53a01f60707fca3570e16caa1938d296590c384dd501c530f3",
           "line": 1093,
-          "monotonicNs": 12711888797019,
+          "monotonicNs": 13192155247557,
           "sourceSha256": "b01aae5698c2f138dc98af358a9f96acb9a52659897ed750705cf6181fcab8a7",
           "statementIndex": 27
         },
@@ -802,21 +808,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "b390927ca6d4c95e3c3d6f5a080bd71132448be949aac4ff96047b7d6950b219",
-          "maxRssKilobytes": 311756,
-          "monotonicNs": 12711895616109,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192162127348,
           "statementIndex": 27,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 113,
           "stdoutSha256": "b0090cdba869468effc294a5cb81fe29c95217326f6d9ec10f3f0dd914c7ca18",
-          "wallNanoseconds": 5150730
+          "wallNanoseconds": 5098320
         },
         {
           "event": "statement-start",
           "exampleId": "3c452a2cd95c31d7834465c3068003a3805d0867f96739dcefb236e5377c0c1b",
           "line": 1096,
-          "monotonicNs": 12711897658929,
+          "monotonicNs": 13192164081888,
           "sourceSha256": "d0d13bd5b4d1aa6ee599a72af134d02c027192e6113f43ccf65392f0fdf14064",
           "statementIndex": 28
         },
@@ -825,21 +831,21 @@
           "errorType": null,
           "event": "statement-result",
           "expectedOutputSha256": "b390927ca6d4c95e3c3d6f5a080bd71132448be949aac4ff96047b7d6950b219",
-          "maxRssKilobytes": 312236,
-          "monotonicNs": 12711964992349,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192235891008,
           "statementIndex": 28,
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 113,
           "stdoutSha256": "b0090cdba869468effc294a5cb81fe29c95217326f6d9ec10f3f0dd914c7ca18",
-          "wallNanoseconds": 65264260
+          "wallNanoseconds": 69827051
         },
         {
           "event": "statement-start",
           "exampleId": "c45944397ccba4b6dde06502bc52d68e0752611114aecf4763e03add0032cc60",
           "line": 1102,
-          "monotonicNs": 12711967295079,
+          "monotonicNs": 13192238489588,
           "sourceSha256": "381f0f96d6721603f705546c8de41eca13ce57a4c78d52db50b8b05fa3a0800f",
           "statementIndex": 29
         },
@@ -848,19 +854,19 @@
           "errorType": "builtins.ValueError",
           "event": "statement-result",
           "expectedOutputSha256": "7801689c5cd78e7d8acf1d2ec140e8e7a7d08f5adb9b0d8c46fe22e971603b39",
-          "maxRssKilobytes": 312236,
-          "monotonicNs": 12712051582639,
+          "maxRssKilobytes": 301896,
+          "monotonicNs": 13192322360977,
           "statementIndex": 29,
           "status": "expected-exception-observed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "wallNanoseconds": 82320520
+          "wallNanoseconds": 81862980
         },
         {
           "event": "workflow-complete",
-          "monotonicNs": 12712054159009,
+          "monotonicNs": 13192325748077,
           "profileCallCount": 0,
           "profileCallbackErrors": 0,
           "profileEdgesDropped": 0,
@@ -901,10 +907,10 @@
       "probe": "maxima-inverse-laplace",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4759471531,
-      "sampledCpuNanoseconds": 2170000000,
-      "peakTreeRssKilobytes": 278464,
-      "workerMaxRssKilobytes": 278464,
+      "wallNanoseconds": 5595147151,
+      "sampledCpuNanoseconds": 2520000000,
+      "peakTreeRssKilobytes": 273312,
+      "workerMaxRssKilobytes": 273312,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
@@ -924,30 +930,30 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12706894660548
+          "monotonicNs": 13186837227966
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 223088,
-          "monotonicNs": 12709064950538,
+          "maxRssKilobytes": 219144,
+          "monotonicNs": 13189203049296,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 278464,
+          "maxRssKilobytes": 273312,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12710978688839,
+          "monotonicNs": 13191218225387,
           "probe": "maxima-inverse-laplace",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 7,
           "stdoutSha256": "607a29ee5827bb050a4f0cd41b3b3d41664997a775b374dbef9db089ff1779ad",
-          "wallNanoseconds": 1910045131
+          "wallNanoseconds": 2011959011
         }
       ],
       "processExecs": [
@@ -984,10 +990,10 @@
       "probe": "maxima-laplace",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4644933682,
-      "sampledCpuNanoseconds": 2120000000,
-      "peakTreeRssKilobytes": 276676,
-      "workerMaxRssKilobytes": 276676,
+      "wallNanoseconds": 5666140372,
+      "sampledCpuNanoseconds": 2540000000,
+      "peakTreeRssKilobytes": 276408,
+      "workerMaxRssKilobytes": 276408,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
@@ -1007,30 +1013,30 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12706895839848
+          "monotonicNs": 13186830026506
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 221644,
-          "monotonicNs": 12708965450548,
+          "maxRssKilobytes": 221824,
+          "monotonicNs": 13189153919316,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 276676,
+          "maxRssKilobytes": 276408,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12710794952479,
+          "monotonicNs": 13191042319477,
           "probe": "maxima-laplace",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 12,
           "stdoutSha256": "cb04fead24e8bf84ac887822ee642bef3faa5d5d0795544c7fdf37fcd817eabd",
-          "wallNanoseconds": 1826001311
+          "wallNanoseconds": 1884646691
         }
       ],
       "processExecs": [
@@ -1067,10 +1073,10 @@
       "probe": "maxima-limit",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4779727551,
-      "sampledCpuNanoseconds": 2069999999,
-      "peakTreeRssKilobytes": 277628,
-      "workerMaxRssKilobytes": 277628,
+      "wallNanoseconds": 5515980021,
+      "sampledCpuNanoseconds": 2520000000,
+      "peakTreeRssKilobytes": 275064,
+      "workerMaxRssKilobytes": 275064,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
@@ -1090,30 +1096,445 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12706897955637
+          "monotonicNs": 13186834867776
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 220732,
-          "monotonicNs": 12709211157698,
+          "maxRssKilobytes": 220064,
+          "monotonicNs": 13189185322667,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 277628,
+          "maxRssKilobytes": 275064,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12711147462709,
+          "monotonicNs": 13191024437397,
           "probe": "maxima-limit",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 2,
           "stdoutSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
-          "wallNanoseconds": 1933057161
+          "wallNanoseconds": 1835664580
+        }
+      ],
+      "processExecs": [
+        {
+          "executable": "$SAGE_PREFIX/bin/python3.12",
+          "count": 1
+        },
+        {
+          "executable": "/bin/sh",
+          "count": 1
+        },
+        {
+          "executable": "/usr/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/sbin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/sbin/uname",
+          "count": 1
+        }
+      ],
+      "maximaProcessExecuted": false
+    },
+    {
+      "caseId": "probe-maxima-limit-minus",
+      "workerMode": "probe",
+      "probe": "maxima-limit-minus",
+      "status": "passed",
+      "returnCode": 0,
+      "wallNanoseconds": 5675933772,
+      "sampledCpuNanoseconds": 2520000000,
+      "peakTreeRssKilobytes": 272408,
+      "workerMaxRssKilobytes": 272408,
+      "peakTreeThreads": 2,
+      "limits": {
+        "wallSeconds": 30,
+        "cpuSeconds": 25,
+        "addressSpaceBytes": 17179869184,
+        "fileBytes": 134217728
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoints": [
+        {
+          "event": "worker-start",
+          "mode": "probe",
+          "monotonicNs": 13186840769966
+        },
+        {
+          "event": "sage-imported",
+          "maxRssKilobytes": 218728,
+          "monotonicNs": 13189230620027,
+          "sageVersion": "10.9"
+        },
+        {
+          "errorMessageSha256": null,
+          "errorType": null,
+          "event": "probe-result",
+          "maxRssKilobytes": 272408,
+          "maximaModulesImported": [
+            "sage.interfaces.maxima_lib"
+          ],
+          "monotonicNs": 13191124501357,
+          "probe": "maxima-limit-minus",
+          "status": "passed",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutBytes": 2,
+          "stdoutSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "wallNanoseconds": 1890650840
+        }
+      ],
+      "processExecs": [
+        {
+          "executable": "$SAGE_PREFIX/bin/python3.12",
+          "count": 1
+        },
+        {
+          "executable": "/bin/sh",
+          "count": 1
+        },
+        {
+          "executable": "/usr/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/sbin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/sbin/uname",
+          "count": 1
+        }
+      ],
+      "maximaProcessExecuted": false
+    },
+    {
+      "caseId": "probe-maxima-limit-plus",
+      "workerMode": "probe",
+      "probe": "maxima-limit-plus",
+      "status": "passed",
+      "returnCode": 0,
+      "wallNanoseconds": 7391731372,
+      "sampledCpuNanoseconds": 4010000000,
+      "peakTreeRssKilobytes": 284744,
+      "workerMaxRssKilobytes": 275356,
+      "peakTreeThreads": 2,
+      "limits": {
+        "wallSeconds": 30,
+        "cpuSeconds": 25,
+        "addressSpaceBytes": 17179869184,
+        "fileBytes": 134217728
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoints": [
+        {
+          "event": "worker-start",
+          "mode": "probe",
+          "monotonicNs": 13186842198336
+        },
+        {
+          "event": "sage-imported",
+          "maxRssKilobytes": 220852,
+          "monotonicNs": 13189292888437,
+          "sageVersion": "10.9"
+        },
+        {
+          "errorMessageSha256": null,
+          "errorType": null,
+          "event": "probe-result",
+          "maxRssKilobytes": 275356,
+          "maximaModulesImported": [
+            "sage.interfaces.maxima_lib"
+          ],
+          "monotonicNs": 13191172295337,
+          "probe": "maxima-limit-plus",
+          "status": "passed",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutBytes": 2,
+          "stdoutSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "wallNanoseconds": 1875678430
+        }
+      ],
+      "processExecs": [
+        {
+          "executable": "$SAGE_PREFIX/bin/python3.12",
+          "count": 1
+        },
+        {
+          "executable": "/bin/sh",
+          "count": 1
+        },
+        {
+          "executable": "/usr/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/sbin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/sbin/uname",
+          "count": 1
+        }
+      ],
+      "maximaProcessExecuted": false
+    },
+    {
+      "caseId": "probe-maxima-limit-taylor",
+      "workerMode": "probe",
+      "probe": "maxima-limit-taylor",
+      "status": "passed",
+      "returnCode": 0,
+      "wallNanoseconds": 5620898321,
+      "sampledCpuNanoseconds": 1240000000,
+      "peakTreeRssKilobytes": 275328,
+      "workerMaxRssKilobytes": 275328,
+      "peakTreeThreads": 1,
+      "limits": {
+        "wallSeconds": 30,
+        "cpuSeconds": 25,
+        "addressSpaceBytes": 17179869184,
+        "fileBytes": 134217728
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoints": [
+        {
+          "event": "worker-start",
+          "mode": "probe",
+          "monotonicNs": 13186846873246
+        },
+        {
+          "event": "sage-imported",
+          "maxRssKilobytes": 220900,
+          "monotonicNs": 13189241826577,
+          "sageVersion": "10.9"
+        },
+        {
+          "errorMessageSha256": null,
+          "errorType": null,
+          "event": "probe-result",
+          "maxRssKilobytes": 275328,
+          "maximaModulesImported": [
+            "sage.interfaces.maxima_lib"
+          ],
+          "monotonicNs": 13191209524047,
+          "probe": "maxima-limit-taylor",
+          "status": "passed",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutBytes": 2,
+          "stdoutSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "wallNanoseconds": 1964260010
+        }
+      ],
+      "processExecs": [
+        {
+          "executable": "$SAGE_PREFIX/bin/python3.12",
+          "count": 1
+        },
+        {
+          "executable": "/bin/sh",
+          "count": 1
+        },
+        {
+          "executable": "/usr/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/sbin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/sbin/uname",
+          "count": 1
+        }
+      ],
+      "maximaProcessExecuted": false
+    },
+    {
+      "caseId": "probe-maxima-limit-taylor-minus",
+      "workerMode": "probe",
+      "probe": "maxima-limit-taylor-minus",
+      "status": "passed",
+      "returnCode": 0,
+      "wallNanoseconds": 5342061211,
+      "sampledCpuNanoseconds": 1210000000,
+      "peakTreeRssKilobytes": 273812,
+      "workerMaxRssKilobytes": 273812,
+      "peakTreeThreads": 1,
+      "limits": {
+        "wallSeconds": 30,
+        "cpuSeconds": 25,
+        "addressSpaceBytes": 17179869184,
+        "fileBytes": 134217728
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoints": [
+        {
+          "event": "worker-start",
+          "mode": "probe",
+          "monotonicNs": 13192345968997
+        },
+        {
+          "event": "sage-imported",
+          "maxRssKilobytes": 219224,
+          "monotonicNs": 13194680536578,
+          "sageVersion": "10.9"
+        },
+        {
+          "errorMessageSha256": null,
+          "errorType": null,
+          "event": "probe-result",
+          "maxRssKilobytes": 273812,
+          "maximaModulesImported": [
+            "sage.interfaces.maxima_lib"
+          ],
+          "monotonicNs": 13196582454439,
+          "probe": "maxima-limit-taylor-minus",
+          "status": "passed",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutBytes": 2,
+          "stdoutSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "wallNanoseconds": 1898710431
+        }
+      ],
+      "processExecs": [
+        {
+          "executable": "$SAGE_PREFIX/bin/python3.12",
+          "count": 1
+        },
+        {
+          "executable": "/bin/sh",
+          "count": 1
+        },
+        {
+          "executable": "/usr/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/sbin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/sbin/uname",
+          "count": 1
+        }
+      ],
+      "maximaProcessExecuted": false
+    },
+    {
+      "caseId": "probe-maxima-limit-taylor-plus",
+      "workerMode": "probe",
+      "probe": "maxima-limit-taylor-plus",
+      "status": "passed",
+      "returnCode": 0,
+      "wallNanoseconds": 5435819462,
+      "sampledCpuNanoseconds": 1180000000,
+      "peakTreeRssKilobytes": 275472,
+      "workerMaxRssKilobytes": 275472,
+      "peakTreeThreads": 1,
+      "limits": {
+        "wallSeconds": 30,
+        "cpuSeconds": 25,
+        "addressSpaceBytes": 17179869184,
+        "fileBytes": 134217728
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoints": [
+        {
+          "event": "worker-start",
+          "mode": "probe",
+          "monotonicNs": 13192407097348
+        },
+        {
+          "event": "sage-imported",
+          "maxRssKilobytes": 220748,
+          "monotonicNs": 13194641022098,
+          "sageVersion": "10.9"
+        },
+        {
+          "errorMessageSha256": null,
+          "errorType": null,
+          "event": "probe-result",
+          "maxRssKilobytes": 275472,
+          "maximaModulesImported": [
+            "sage.interfaces.maxima_lib"
+          ],
+          "monotonicNs": 13196549050309,
+          "probe": "maxima-limit-taylor-plus",
+          "status": "passed",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutBytes": 2,
+          "stdoutSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "wallNanoseconds": 1904479231
         }
       ],
       "processExecs": [
@@ -1150,11 +1571,11 @@
       "probe": "maxima-nintegral",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4778431601,
-      "sampledCpuNanoseconds": 2150000000,
-      "peakTreeRssKilobytes": 277344,
-      "workerMaxRssKilobytes": 277344,
-      "peakTreeThreads": 2,
+      "wallNanoseconds": 5437037662,
+      "sampledCpuNanoseconds": 1220000000,
+      "peakTreeRssKilobytes": 276160,
+      "workerMaxRssKilobytes": 276160,
+      "peakTreeThreads": 1,
       "limits": {
         "wallSeconds": 30,
         "cpuSeconds": 25,
@@ -1173,30 +1594,30 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12706902490417
+          "monotonicNs": 13192449050937
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 221840,
-          "monotonicNs": 12709308194878,
+          "maxRssKilobytes": 220756,
+          "monotonicNs": 13194682835548,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 277344,
+          "maxRssKilobytes": 276160,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12711274399919,
+          "monotonicNs": 13196639950979,
           "probe": "maxima-nintegral",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 37,
           "stdoutSha256": "10f87713b1cc923b2860360cb60a98767893b960426fa82c169121a61d9734bf",
-          "wallNanoseconds": 1961822571
+          "wallNanoseconds": 1953829301
         }
       ],
       "processExecs": [
@@ -1233,10 +1654,10 @@
       "probe": "maxima-string-parser",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4748758161,
-      "sampledCpuNanoseconds": 1250000000,
-      "peakTreeRssKilobytes": 275740,
-      "workerMaxRssKilobytes": 275740,
+      "wallNanoseconds": 5506421112,
+      "sampledCpuNanoseconds": 1200000000,
+      "peakTreeRssKilobytes": 275588,
+      "workerMaxRssKilobytes": 275588,
       "peakTreeThreads": 1,
       "limits": {
         "wallSeconds": 30,
@@ -1256,30 +1677,113 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12706902272148
+          "monotonicNs": 13192492812508
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 221116,
-          "monotonicNs": 12709206108778,
+          "maxRssKilobytes": 221032,
+          "monotonicNs": 13194700566338,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 275740,
+          "maxRssKilobytes": 275588,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12711123704489,
+          "monotonicNs": 13196570287099,
           "probe": "maxima-string-parser",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 8,
           "stdoutSha256": "fe7702fd324291ecb9a04729055fb743e9e88db9d78f0cd91f68e41af79d77fb",
-          "wallNanoseconds": 1914217861
+          "wallNanoseconds": 1866453901
+        }
+      ],
+      "processExecs": [
+        {
+          "executable": "$SAGE_PREFIX/bin/python3.12",
+          "count": 1
+        },
+        {
+          "executable": "/bin/sh",
+          "count": 1
+        },
+        {
+          "executable": "/usr/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/bin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/local/sbin/uname",
+          "count": 1
+        },
+        {
+          "executable": "/usr/sbin/uname",
+          "count": 1
+        }
+      ],
+      "maximaProcessExecuted": false
+    },
+    {
+      "caseId": "probe-maxima-symbolic-product",
+      "workerMode": "probe",
+      "probe": "maxima-symbolic-product",
+      "status": "passed",
+      "returnCode": 0,
+      "wallNanoseconds": 5519661861,
+      "sampledCpuNanoseconds": 1210000000,
+      "peakTreeRssKilobytes": 276580,
+      "workerMaxRssKilobytes": 276580,
+      "peakTreeThreads": 1,
+      "limits": {
+        "wallSeconds": 30,
+        "cpuSeconds": 25,
+        "addressSpaceBytes": 17179869184,
+        "fileBytes": 134217728
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoints": [
+        {
+          "event": "worker-start",
+          "mode": "probe",
+          "monotonicNs": 13192512901237
+        },
+        {
+          "event": "sage-imported",
+          "maxRssKilobytes": 221284,
+          "monotonicNs": 13194821663648,
+          "sageVersion": "10.9"
+        },
+        {
+          "errorMessageSha256": null,
+          "errorType": null,
+          "event": "probe-result",
+          "maxRssKilobytes": 276580,
+          "maximaModulesImported": [
+            "sage.interfaces.maxima_lib"
+          ],
+          "monotonicNs": 13196705024349,
+          "probe": "maxima-symbolic-product",
+          "status": "passed",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutBytes": 2,
+          "stdoutSha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+          "wallNanoseconds": 1880006211
         }
       ],
       "processExecs": [
@@ -1316,11 +1820,11 @@
       "probe": "maxima-symbolic-sum",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4778148941,
-      "sampledCpuNanoseconds": 1210000000,
-      "peakTreeRssKilobytes": 277252,
-      "workerMaxRssKilobytes": 277252,
-      "peakTreeThreads": 1,
+      "wallNanoseconds": 4615246011,
+      "sampledCpuNanoseconds": 3700000000,
+      "peakTreeRssKilobytes": 283168,
+      "workerMaxRssKilobytes": 276016,
+      "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
         "cpuSeconds": 25,
@@ -1339,30 +1843,30 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12706910912278
+          "monotonicNs": 13194214891638
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 221524,
-          "monotonicNs": 12709237107458,
+          "maxRssKilobytes": 220516,
+          "monotonicNs": 13196485205949,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 277252,
+          "maxRssKilobytes": 276016,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12711046018269,
+          "monotonicNs": 13198289386999,
           "probe": "maxima-symbolic-sum",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 2,
           "stdoutSha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
-          "wallNanoseconds": 1805319961
+          "wallNanoseconds": 1800735060
         }
       ],
       "processExecs": [
@@ -1399,10 +1903,10 @@
       "probe": "minpoly-simple",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 4384519121,
-      "sampledCpuNanoseconds": 3930000000,
-      "peakTreeRssKilobytes": 305264,
-      "workerMaxRssKilobytes": 296376,
+      "wallNanoseconds": 4912884812,
+      "sampledCpuNanoseconds": 3910000000,
+      "peakTreeRssKilobytes": 303932,
+      "workerMaxRssKilobytes": 295900,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
@@ -1422,30 +1926,30 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12711542377409
+          "monotonicNs": 13195058892728
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 220976,
-          "monotonicNs": 12713733144879,
+          "maxRssKilobytes": 220200,
+          "monotonicNs": 13197328082139,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 296376,
+          "maxRssKilobytes": 295900,
           "maximaModulesImported": [
             "sage.interfaces.maxima_lib"
           ],
-          "monotonicNs": 12715589418200,
+          "monotonicNs": 13199368699199,
           "probe": "minpoly-simple",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 8,
           "stdoutSha256": "30f196b15e5c4aac36d22e57040561cdc2217d1e712932f284782b3938de5fe7",
-          "wallNanoseconds": 1852205891
+          "wallNanoseconds": 2037516871
         }
       ],
       "processExecs": [
@@ -1482,10 +1986,10 @@
       "probe": "provider-free-adapters",
       "status": "passed",
       "returnCode": 0,
-      "wallNanoseconds": 2755278821,
-      "sampledCpuNanoseconds": 1950000000,
-      "peakTreeRssKilobytes": 221920,
-      "workerMaxRssKilobytes": 221920,
+      "wallNanoseconds": 2634777121,
+      "sampledCpuNanoseconds": 2100000000,
+      "peakTreeRssKilobytes": 228932,
+      "workerMaxRssKilobytes": 220848,
       "peakTreeThreads": 2,
       "limits": {
         "wallSeconds": 30,
@@ -1505,28 +2009,28 @@
         {
           "event": "worker-start",
           "mode": "probe",
-          "monotonicNs": 12711650560929
+          "monotonicNs": 13197708504979
         },
         {
           "event": "sage-imported",
-          "maxRssKilobytes": 221396,
-          "monotonicNs": 12713982665439,
+          "maxRssKilobytes": 220368,
+          "monotonicNs": 13199925720710,
           "sageVersion": "10.9"
         },
         {
           "errorMessageSha256": null,
           "errorType": null,
           "event": "probe-result",
-          "maxRssKilobytes": 221920,
+          "maxRssKilobytes": 220848,
           "maximaModulesImported": [],
-          "monotonicNs": 12713989292159,
+          "monotonicNs": 13199931906080,
           "probe": "provider-free-adapters",
           "status": "passed",
           "stderrBytes": 0,
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdoutBytes": 168,
           "stdoutSha256": "1efd385565c4879e01a40f65c67f3774357dab5fad812722531f3f37d1507c43",
-          "wallNanoseconds": 3483420
+          "wallNanoseconds": 3245960
         }
       ],
       "processExecs": [
