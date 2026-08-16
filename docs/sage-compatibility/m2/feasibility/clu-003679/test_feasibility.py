@@ -310,6 +310,21 @@ class TernaryQuadraticFeasibilityTest(unittest.TestCase):
             stable_path = repository / sorted(module.REQUIRED_REVIEW_BINDINGS)[0]
             stable_path.write_text("changed after review\n", encoding="utf-8")
             self.assertFalse(module.review_gate(accepted_fixture, repository))
+            subprocess.run(
+                ["git", "checkout", "--", stable_path.relative_to(repository).as_posix()],
+                cwd=repository,
+                check=True,
+            )
+            (repository / "unrelated-lane.txt").write_text(
+                "unrelated integrated work\n", encoding="utf-8"
+            )
+            subprocess.run(["git", "add", "unrelated-lane.txt"], cwd=repository, check=True)
+            subprocess.run(
+                ["git", "commit", "-q", "-m", "integrate unrelated lane"],
+                cwd=repository,
+                check=True,
+            )
+            self.assertTrue(module.review_gate(accepted_fixture, repository))
         self.assertEqual(
             self.assessment["gates"]["reviewedDispositionCandidate"],
             self.review["currentDecision"] == "accepted",
