@@ -127,6 +127,17 @@ test("clu-000291 benchmark ladder and current Sage.js gap are measured", () => {
   assert.equal(sha256("benchmark-sage-10.9.py"), receipt.benchmarkEvidence.scriptSha256);
   assert.equal(sha256("sagejs-baseline.json"), receipt.sageJsBaseline.fixtureSha256);
   assert.equal(sha256("probe-sagejs.cjs"), receipt.sageJsBaseline.probeSha256);
+  const probe = spawnSync(
+    process.execPath,
+    [
+      path.join(evidence, "probe-sagejs.cjs"),
+      "--check",
+      path.join(evidence, "sagejs-baseline.json"),
+    ],
+    { cwd: root, encoding: "utf8", timeout: 120_000 },
+  );
+  assert.equal(probe.status, 0, probe.stderr || probe.stdout);
+  assert.equal(probe.stdout, "");
   assert.deepEqual(benchmark.policy.sizes, [1000, 10000, 100000, 1000000]);
   assert.equal(benchmark.policy.warmupsPerSize, 1);
   assert.equal(benchmark.policy.repetitionsPerSize, 5);
@@ -151,10 +162,48 @@ test("clu-000291 benchmark ladder and current Sage.js gap are measured", () => {
   );
 });
 
+test("clu-000291 generated bounded assessment is closed and review-gated", () => {
+  const assessment = load("assessment.json");
+  const generated = spawnSync(
+    "python3",
+    [path.join(evidence, "generate_assessment.py"), "--check"],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(generated.status, 0, generated.stderr || generated.stdout);
+  const validation = spawnSync(
+    "python3",
+    [
+      "-c",
+      [
+        "import json,jsonschema,sys",
+        "schema=json.load(open(sys.argv[1]))",
+        "document=json.load(open(sys.argv[2]))",
+        "jsonschema.Draft202012Validator.check_schema(schema)",
+        "jsonschema.Draft202012Validator(schema).validate(document)",
+      ].join(";"),
+      path.join(evidence, "assessment.schema.json"),
+      path.join(evidence, "assessment.json"),
+    ],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(validation.status, 0, validation.stderr || validation.stdout);
+  assert.match(assessment.assessmentFactSha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(
+    assessment.providerClueDispositions.map((row) => [row.kind, row.clueCount]),
+    [
+      ["historical", 0],
+      ["focused", 0],
+    ],
+  );
+  assert.equal(assessment.reviewState, "candidate-awaiting-independent-review");
+  assert.equal(assessment.gates.independentReviewApproved, false);
+  assert.equal(assessment.reviewReceipt.verdict, "blocked");
+});
+
 test("clu-000291 bounded work packages form a finite closed DAG", () => {
   const scope = load("scope.json");
   const receipt = load("receipt.json");
-  assert.equal(receipt.disposition, "bounded-feasibility");
+  assert.equal(receipt.disposition, "bounded-feasibility-candidate");
   assert.equal(receipt.workPackageDag.closed, true);
   assert.equal(receipt.workPackageDag.acyclic, true);
   assert.deepEqual(receipt.workPackageDag.externalDependencies, []);

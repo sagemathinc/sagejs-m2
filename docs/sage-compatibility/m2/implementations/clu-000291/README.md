@@ -1,6 +1,6 @@
 # M2 cluster `clu-000291`: Gaussian-mixture distributions
 
-This lane reaches a `bounded-feasibility` disposition for the frozen 15 public
+This lane proposes a `bounded-feasibility` candidate for the frozen 15 public
 symbols and 15 occurrences in `sage.stats.hmm.distributions` and
 `sage.stats.hmm.util`. It does not add a partial runtime class.
 
@@ -74,6 +74,7 @@ python3 generate-scope.py --check scope.json
 /path/to/sage-10.9/bin/python capture-sage-10.9.py \
   --source-root /path/to/sage-10.9 --check sage-10.9-oracle.json
 /path/to/sage-10.9/bin/python benchmark-sage-10.9.py
-node probe-sagejs.cjs
+node probe-sagejs.cjs --check
+python3 generate_assessment.py --check
 node --test ../../../../../test/statistics-hmm.cjs
 ```

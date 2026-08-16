@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schema/m2-clu-000291-bounded-feasibility-assessment-v1.json",
+  "title": "Sage.js clu-000291 bounded-feasibility assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "assessmentContract",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "reviewState",
+    "inputReceipts",
+    "scopeReceipt",
+    "providerClueDispositions",
+    "compatibilityGap",
+    "measuredBlockerIds",
+    "workPackages",
+    "reviewReceipt",
+    "dispositionRationale",
+    "reviewPolicy",
+    "gates",
+    "assessmentFactSha256"
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "identifier": { "type": "string", "minLength": 1 },
+    "inputReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/identifier" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "clueDisposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "selectionField", "providerCounts", "clueCount", "canonicalSha256", "disposition"],
+      "properties": {
+        "kind": { "enum": ["historical", "focused"] },
+        "selectionField": { "enum": ["historicalProviderClues", "focusedProviderClues"] },
+        "providerCounts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 },
+          "maxProperties": 0
+        },
+        "clueCount": { "const": 0 },
+        "canonicalSha256": { "$ref": "#/$defs/sha256" },
+        "disposition": { "const": "none-selected-no-provider-follow-up-required" }
+      }
+    },
+    "workPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "operationIds", "occurrenceIds", "dependencies", "acceptanceReceipt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "operationIds": { "type": "array", "items": { "type": "string", "pattern": "^op-[0-9a-f]{24}$" }, "uniqueItems": true },
+        "occurrenceIds": { "type": "array", "items": { "type": "string", "pattern": "^occ-symbol-[0-9a-f]{24}$" }, "uniqueItems": true },
+        "dependencies": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
+        "acceptanceReceipt": { "const": "required-not-produced" }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-bounded-feasibility-assessment" },
+    "assessmentContract": { "const": "sagejs-m2-bounded-feasibility-v1" },
+    "clusterId": { "const": "clu-000291" },
+    "portfolioId": { "const": "numerical-scientific" },
+    "dispositionCandidate": { "const": "bounded-feasibility" },
+    "reviewState": { "enum": ["candidate-awaiting-independent-review", "reviewed"] },
+    "inputReceipts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/inputReceipt" },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "scopeReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operationCount", "occurrenceCount", "operationIdsSha256", "occurrenceIdsSha256", "canonicalScopeSha256"],
+      "properties": {
+        "operationCount": { "const": 15 },
+        "occurrenceCount": { "const": 15 },
+        "operationIdsSha256": { "$ref": "#/$defs/sha256" },
+        "occurrenceIdsSha256": { "$ref": "#/$defs/sha256" },
+        "canonicalScopeSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "providerClueDispositions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clueDisposition" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "compatibilityGap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "unimplementedOperationIds", "operationCount", "occurrenceCount"],
+      "properties": {
+        "status": { "const": "preserved" },
+        "unimplementedOperationIds": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^op-[0-9a-f]{24}$" },
+          "minItems": 15,
+          "maxItems": 15,
+          "uniqueItems": true
+        },
+        "operationCount": { "const": 15 },
+        "occurrenceCount": { "const": 15 }
+      }
+    },
+    "measuredBlockerIds": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "minItems": 4, "maxItems": 4, "uniqueItems": true },
+    "workPackages": { "type": "array", "items": { "$ref": "#/$defs/workPackage" }, "minItems": 5, "maxItems": 5 },
+    "reviewReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "reviewer", "reviewedTaskCommit", "reviewedSemanticCommit", "verdict", "approvedSemanticCore"],
+      "properties": {
+        "path": { "$ref": "#/$defs/identifier" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "reviewer": { "$ref": "#/$defs/identifier" },
+        "reviewedTaskCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "reviewedSemanticCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "verdict": { "enum": ["blocked", "approved"] },
+        "approvedSemanticCore": { "type": "boolean" }
+      }
+    },
+    "dispositionRationale": { "$ref": "#/$defs/identifier" },
+    "reviewPolicy": { "$ref": "#/$defs/identifier" },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exactClusterBound",
+        "allOperationsAccounted",
+        "allOccurrencesAccounted",
+        "historicalProviderCluesDispositioned",
+        "focusedProviderCluesDispositioned",
+        "concreteMeasuredBlockers",
+        "compatibilityGapPreserved",
+        "finiteClosedWorkPackages",
+        "deterministicEvidenceValidated",
+        "independentReviewApproved"
+      ],
+      "properties": {
+        "exactClusterBound": { "const": true },
+        "allOperationsAccounted": { "const": true },
+        "allOccurrencesAccounted": { "const": true },
+        "historicalProviderCluesDispositioned": { "const": true },
+        "focusedProviderCluesDispositioned": { "const": true },
+        "concreteMeasuredBlockers": { "const": true },
+        "compatibilityGapPreserved": { "const": true },
+        "finiteClosedWorkPackages": { "const": true },
+        "deterministicEvidenceValidated": { "const": true },
+        "independentReviewApproved": { "type": "boolean" }
+      }
+    },
+    "assessmentFactSha256": { "$ref": "#/$defs/sha256" }
+  }
+}
