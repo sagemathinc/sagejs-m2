@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-pq-trees-005118",
+  "title": "M2 PQ-tree selected semantics",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Deliver an accepted provider-free implementation or rigorous bounded-feasibility disposition for exact selected PQ-tree cluster clu-005118 with canonical scope, pinned Sage behavior, deterministic oracles, benchmarks, platform and resource receipts",
+  "base_commit": "2115bf3ad304535f2361e2e44fec6ebc486e971e",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005118/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Pinned Sage 10.9 source and dynamic oracle on compute-vm",
+    "docs/sage-compatibility/m2/pilot-selection.json"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Pinned Sage 10.9 differential oracle plus independent PQ-tree ordering and contiguity invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
