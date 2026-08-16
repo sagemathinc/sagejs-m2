@@ -266,10 +266,10 @@
       "id": "eclib",
       "name": "eclib 20250627",
       "category": "focused-library",
-      "decision": "ineligible-until-pari-dependency-eliminated",
+      "decision": "investigate-fork-to-eliminate-pari",
       "runtimePolicy": "blocked",
       "priority": "P2",
-      "route": "Study and port difficult QQ rank/descent/saturation algorithms. A future focused eclib binding is eligible only after its PARI dependency is removed and the remaining narrow library boundary passes the standard qualification.",
+      "route": "Investigate a maintained Sage.js eclib fork that removes PARI and preserves the focused C++ curve library. In parallel, study and port difficult QQ rank/descent/saturation algorithms. The fork becomes eligible only after the forbidden dependency is gone and the remaining narrow boundary passes standard qualification.",
       "publicBoundary": "coarse curve jobs, bounds, generators, and certificates",
       "windows": "no convincing clean native route yet",
       "portable": "low early Wasm priority due dependency chain",
@@ -395,7 +395,7 @@
     },
     {
       "id": "compute-engine", "name": "Cortex Compute Engine 0.98.0", "category": "current-sagejs-provider", "decision": "integrated-symbolic-provider-audit", "priority": "P1",
-      "route": "Inventory the exact symbolic behavior currently delegated to Compute Engine and keep the Sage.js expression contract authoritative.",
+      "route": "Inventory and benchmark the exact symbolic behavior currently delegated to Compute Engine, including whether its integration, solving, simplification, assumptions, and special-function algorithms can satisfy Sage semantics. Deepen, fork, or contribute upstream when it is the strongest qualifying JavaScript library, while keeping the Sage.js expression contract authoritative.",
       "publicBoundary": "MathJSON-compatible Sage.js expressions", "windows": "portable JavaScript", "portable": "portable JavaScript", "license": "MIT",
       "sources": ["https://cortexjs.io/compute-engine/"]
     },

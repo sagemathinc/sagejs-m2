@@ -171,6 +171,14 @@ crossings, sparse/dense cases, and each long pole so estimates reflect reality.
 
 ### M1 — exhaustive generated census
 
+Current checkpoint: generator v1 has frozen and content-hashed all reference
+areas, documented module targets, tracked `src/sage` files, lexical public
+symbol candidates, doctest prompt locations, and package manifests at the
+pinned Sage commit. These are inventory inputs, not reviewed capability
+records. Sage-native doctest parsing, recursive public-export resolution,
+provider tracing, cluster assignment, SCC generation, and the independent
+sample error estimate remain open before M1 can exit.
+
 - Classify 78/78 reference areas and connect 2,361/2,361 documented module
   targets to source records.
 - Inventory 2,999/2,999 `.py`/`.pyx` files, all `sage.all` and recursive

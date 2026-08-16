@@ -3,6 +3,7 @@ const files = {
   ledger: "capability-ledger.seed.json",
   providers: "providers.json",
   taxonomy: "taxonomy.json",
+  m1: "generated/sage-10.9/manifest.json",
 };
 
 const state = {
@@ -76,19 +77,20 @@ function metric(value, label) {
 }
 
 function renderSummary() {
-  const { baseline, ledger, providers, taxonomy } = state.data;
+  const { baseline, ledger, providers, taxonomy, m1 } = state.data;
   const summary = byId("summary");
   summary.replaceChildren(
     metric(taxonomy.areas.length, "Sage reference areas"),
     metric(baseline.sage.census.documentedModuleTargets.toLocaleString(), "documented modules"),
+    metric(m1.counts.publicSymbolCandidates.toLocaleString(), "symbol candidates"),
+    metric(m1.counts.doctestPromptLines.toLocaleString(), "doctest prompt locations"),
     metric(ledger.records.length, "seed portfolios"),
-    metric(ledger.edges.length, "capability edges"),
-    metric(providers.decisions.length, "library/oracle records"),
     metric(providers.forbiddenRuntimeProviders.length, "forbidden CAS runtimes"),
   );
   byId("snapshot").textContent =
     `Pinned to Sage ${baseline.sage.version} at ${baseline.sage.sourceCommit.slice(0, 10)} and ` +
-    `Sage.js at ${baseline.sagejs.sourceCommit.slice(0, 10)}.`;
+    `Sage.js at ${baseline.sagejs.sourceCommit.slice(0, 10)}. ` +
+    `M1 generator v${m1.generatorVersion}; candidate facts still require the reviews named in its manifest.`;
 }
 
 function capabilityCard(record) {

@@ -35,19 +35,20 @@
   "validation": [
     "node docs/sage-compatibility/validate.mjs",
     "node --check docs/sage-compatibility/validate.mjs",
+    "node --check docs/sage-compatibility/generate-m1.mjs",
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
   "runs": [],
   "handoff": {
-    "summary": "Published an independently reviewed Sage 10.9 survey baseline with a complete 78-area taxonomy, 23 portfolio seeds, a census schema, 42 library/oracle decisions, an advisory dependency map, serial and domain-local blockers, parallel work packages, benchmark contracts, milestone exit criteria, and a searchable static human viewer. The architecture and validator forbid PARI, Singular, GAP, and Maxima as runtime or distribution dependencies while retaining them as offline source/oracle records.",
+    "summary": "Published an independently reviewed Sage 10.9 survey baseline with a complete 78-area taxonomy, 23 portfolio seeds, a census schema, 42 library/oracle decisions, an advisory dependency map, serial and domain-local blockers, parallel work packages, benchmark contracts, milestone exit criteria, and a searchable static human viewer. The architecture and validator forbid PARI, Singular, GAP, and Maxima as runtime or distribution dependencies while retaining them as offline source/oracle records. Started M1 with a deterministic, content-hashed exact-commit generator covering reference areas, documented modules, all tracked src/sage files, lexical public-symbol candidates, doctest prompt locations, and package manifests; the manifest names every review-dependent field and remaining closure step.",
     "risks": [
-      "The portfolio seed is deliberately not an exhaustive method census; M1 must generate symbol, doctest, provider-trace, source-kind, package, and executable capability-DAG artifacts.",
+      "The M1 generator checkpoint is not yet the exhaustive method census: public exports, Sage-native doctest records, provider traces, reviewed clusters, SCCs, and an independent error sample remain pending.",
       "The required docs and tutorial lane checks are not green at base 950f0134: generated reference documentation is already stale, and the tutorial run without bootstrapped native adapters produced 326 of 662 passes. No coverage claim in this checkpoint relies on those runs.",
       "Provider licensing and platform entries are engineering inventory, not legal or release approval; every shipped pin still requires notice, binary, and platform receipts."
     ],
     "next_steps": [
-      "Build the deterministic Sage 10.9 inventory generator and checked-in JSONL/drift artifacts.",
+      "Resolve sage.all and recursive all.py exports and parse doctests through Sage 10.9's native parser into stable records.",
       "Create a pinned Sage 10.9 offline oracle environment with method-level historical-backend tracing.",
       "Convert each traced PARI, Singular, GAP, and Maxima call into an owned algorithm/data replacement record; never add those systems to the runtime graph.",
       "Freeze the minimal object/coercion, lazy-registry, and serialization/worker contracts.",

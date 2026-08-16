@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -30,6 +31,11 @@ const baseline = await json("baseline.json");
 const ledger = await json("capability-ledger.seed.json");
 const providers = await json("providers.json");
 const taxonomy = await json("taxonomy.json");
+const m1 = await json("generated/sage-10.9/manifest.json");
+
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
 
 assert(baseline.schemaVersion === 1, "baseline schemaVersion must be 1");
 assert(baseline.sage.version === "10.9", "baseline must pin Sage 10.9");
@@ -41,6 +47,26 @@ assert(Object.values(baseline.sage.census.packageTypes).reduce((a, b) => a + b, 
 assert(Object.values(baseline.sagejs.capabilityDashboard.states).reduce((a, b) => a + b, 0) === baseline.sagejs.capabilityDashboard.records, "capability states must sum to dashboard total");
 assert(Object.values(baseline.sagejs.capabilityDashboard.evidenceQualities).reduce((a, b) => a + b, 0) === baseline.sagejs.capabilityDashboard.records, "capability evidence qualities must sum to dashboard total");
 assert(Object.values(baseline.sagejs.nativeExports.dispositions).reduce((a, b) => a + b, 0) === baseline.sagejs.nativeExports.total, "native dispositions must sum to export total");
+
+assert(m1.schemaVersion === 1, "M1 manifest schemaVersion must be 1");
+assert(m1.generatorVersion === 1, "unexpected M1 generator version");
+assert(m1.sageCommit === baseline.sage.sourceCommit, "M1 and baseline Sage commits differ");
+assert(m1.counts.referenceAreas === 78, "unexpected generated reference-area count");
+assert(m1.counts.documentedModules === 2361, "unexpected generated documented-module count");
+assert(m1.counts.trackedSourceFiles === 4180, "unexpected generated source-file count");
+assert(m1.counts.publicSymbolCandidates === 13549, "unexpected generated public-symbol candidate count");
+assert(m1.counts.doctestPromptLines === 440622, "unexpected generated doctest prompt count");
+assert(m1.counts.packageManifests === 437, "unexpected generated package count");
+assert(m1.authority.explicitlyPending.length > 0, "M1 must expose incomplete census work");
+unique(m1.artifacts.map(({ name }) => name), "M1 artifact names");
+for (const artifact of m1.artifacts) {
+  const content = await readFile(resolve(root, "generated/sage-10.9", artifact.name));
+  const text = content.toString("utf8");
+  const rows = text ? text.trimEnd().split("\n").length : 0;
+  assert(content.byteLength === artifact.bytes, `${artifact.name}: byte count drift`);
+  assert(rows === artifact.rows, `${artifact.name}: row count drift`);
+  assert(sha256(content) === artifact.sha256, `${artifact.name}: digest drift`);
+}
 
 assert(ledger.schemaVersion === 1, "ledger schemaVersion must be 1");
 assert(ledger.ledgerKind === "portfolio-seed", "the committed seed must say it is not an exhaustive census");

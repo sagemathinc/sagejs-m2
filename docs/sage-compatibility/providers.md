@@ -59,10 +59,14 @@ and useful JavaScript packages such as numpy-ts. Add cddlib, Normaliz, msolve,
 fplll, HiGHS, nauty, or another focused provider only after its public
 representation contract and benchmark workload exist. A focused library such
 as eclib is ineligible while it transitively requires a forbidden whole-system
-runtime; first remove that dependency or port the relevant algorithms. Defer
-wholesale NTL, LinBox, M4RIE, GSL, SciPy, and polymake integration unless a
-measured capability gap justifies their build, distribution, licensing, and
-Windows cost.
+runtime; an explicit option is to maintain a focused eclib fork that removes
+PARI, alongside porting the relevant algorithms. Existing JavaScript libraries
+also deserve algorithm-by-algorithm evaluation: Cortex Compute Engine may
+already supply strong symbolic integration or related clusters and should be
+deepened, forked, or improved upstream when it meets the semantic and
+performance contract. Defer wholesale NTL, LinBox, M4RIE, GSL, SciPy, and
+polymake integration unless a measured capability gap justifies their build,
+distribution, licensing, and Windows cost.
 
 One semantic discrepancy should be resolved early: Sage distinguishes
 `ComplexField`, represented by two MPFR components, from `MPComplexField`,

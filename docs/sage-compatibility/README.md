@@ -85,6 +85,32 @@ generic algebra, and the four long-pole domains from sharing incompatible
 scope, representation, provider, or oracle policies. Scheduling occurs at the
 smaller capability-cluster level, so portfolio count is not a concurrency cap.
 
+## M1 generated census
+
+The first M1 checkpoint is committed under
+[`generated/sage-10.9`](generated/sage-10.9/). It is regenerated only from a
+clean checkout at the exact pinned Sage commit:
+
+```sh
+node docs/sage-compatibility/generate-m1.mjs \
+  --sage-source /path/to/sage-at-686dc1a8d420c2e0aabadd4f602d9a0aa4690c50
+node docs/sage-compatibility/generate-m1.mjs \
+  --sage-source /path/to/sage-at-686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 \
+  --check
+```
+
+[`manifest.json`](generated/sage-10.9/manifest.json) content-hashes every
+JSONL artifact and records the census boundary. The checkpoint covers all 78
+reference areas, 2,361 documented module targets, 4,180 tracked `src/sage`
+files, 13,549 lexical public-symbol candidates, 440,622 doctest prompt
+locations, and 437 package manifests. It preserves 48 heuristically
+unresolved source classifications rather than hiding them.
+
+This is the start of M1, not its completion. Public visibility, parsed doctest
+examples and metadata, recursive `sage.all` exports, historical backend traces,
+capability clustering, dependency SCCs, and the independent error sample remain
+explicitly pending in the manifest.
+
 ## Validate
 
 From the repository root:
@@ -105,7 +131,8 @@ it contains no copied capability or provider data.
 
 The validator performs manual structural and cross-reference checks over the
 committed seed, including unique identities, taxonomy ownership, dependency
-and provider references, evidence-grade consistency, and pinned snapshot totals.
+and provider references, evidence-grade consistency, pinned snapshot totals,
+and the size, row count, and digest of every generated M1 artifact.
 The JSON Schemas remain the contract for generated census records; M1 should
 wire a standards-compliant JSON Schema validator into the generated-ledger
 pipeline.
