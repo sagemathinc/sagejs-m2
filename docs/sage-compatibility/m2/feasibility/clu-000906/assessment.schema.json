@@ -1,0 +1,987 @@
+{
+  "$id": "https://sagejs.org/schemas/m2/clu-000906-assessment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptedLimitations": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "const": "maxima-unmeasured"
+        },
+        {
+          "const": "focused-provider-representatives-not-exhaustive"
+        },
+        {
+          "const": "implementation-platform-receipts-pending"
+        }
+      ],
+      "type": "array"
+    },
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-source"
+    },
+    "clusterId": {
+      "const": "clu-000906"
+    },
+    "decisionReason": {
+      "const": "The complete 24-method surface is not a leaf port. Twelve prerequisite families are absent, including the abstract code parent, encoder/decoder and enumeration protocols, canonical equivalence, portable GAP/Guava replacement, designs, matroid/Tutte bridges, invariant polynomials, coset graphs, Galois closure, module composition, derived constructors, and publication. Partial implementation would invent incompatible code identity, enumeration, equivalence, capability, or polynomial semantics."
+    },
+    "disposition": {
+      "const": "bounded-feasibility"
+    },
+    "estimate": {
+      "additionalProperties": false,
+      "properties": {
+        "criticalPathPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "maximum": {
+              "const": 59
+            },
+            "minimum": {
+              "const": 36
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "type": "object"
+        },
+        "totalPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "maximum": {
+              "const": 85
+            },
+            "minimum": {
+              "const": 52
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "totalPersonDays",
+        "criticalPathPersonDays"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark-sage-10.9.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "6f92aa952143ebd14a8c99c977ef93a8eadefc773f660c8360229670a1b4c3dd"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisite-audit.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "1f94e793a9e71bbbcf34c9db0a440c1b7ffab0abbe38722fdcb5a9b9ee344e20"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "provider-measurement.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "8ed50f95d32a78cc73dc41a784c8073a5e490132319e639e3ac9fd6d2b1b76f9"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sage-10.9-oracle.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "44260ef2d0897267ee55368b4600b25c14e53bbcd7ef5d887bcb9b55dc8413fb"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "9f28a9f8c0968b38ad914eba02e56f1f27ba9cb3771cc94a4257932537bae33e"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope.json",
+        "sage-10.9-oracle.json",
+        "benchmark-sage-10.9.json",
+        "provider-measurement.json",
+        "prerequisite-audit.json"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkBounded": {
+          "const": true
+        },
+        "estimateArithmetic": {
+          "const": true
+        },
+        "exactScope": {
+          "const": true
+        },
+        "fourPlatformPlanPresent": {
+          "const": true
+        },
+        "independentReviewAccepted": {
+          "const": false
+        },
+        "oracleComplete": {
+          "const": true
+        },
+        "packageDagClosedAcyclic": {
+          "const": true
+        },
+        "packagePartitionClosed": {
+          "const": true
+        },
+        "prerequisiteAuditClosed": {
+          "const": true
+        },
+        "providerQualified": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactScope",
+        "packagePartitionClosed",
+        "packageDagClosedAcyclic",
+        "estimateArithmetic",
+        "oracleComplete",
+        "benchmarkBounded",
+        "providerQualified",
+        "prerequisiteAuditClosed",
+        "fourPlatformPlanPresent",
+        "independentReviewAccepted"
+      ],
+      "type": "object"
+    },
+    "packages": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "abstract code parent and canonical identity"
+                },
+                {
+                  "const": "codeword iteration and exact distance/spectrum"
+                },
+                {
+                  "const": "encoder/decoder registry boundaries"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "id": {
+              "const": "code-core-and-enumeration"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-0d176d9381c69fb10046830b"
+                },
+                {
+                  "const": "op-137735ec77ea1f13972683e5"
+                },
+                {
+                  "const": "op-8af95cda1d60cd73bedaa3b3"
+                },
+                {
+                  "const": "op-b66af81fb672e0c2aa7457c6"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 16
+                },
+                "minimum": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "weight and characteristic polynomials"
+                },
+                {
+                  "const": "zeta/Chinen invariants"
+                },
+                {
+                  "const": "genus and divisor semantics"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "code-core-and-enumeration"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "invariant-polynomials"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "op-63fdcd2f1037791bf3fc366c"
+                },
+                {
+                  "const": "op-76bd75b2e461fa3b613561f5"
+                },
+                {
+                  "const": "op-798456e4702a449f5605c01c"
+                },
+                {
+                  "const": "op-8b5b32efd67dd927b397e346"
+                },
+                {
+                  "const": "op-bb0975c4994fade4df100225"
+                },
+                {
+                  "const": "op-c06614b712846b8054f35b74"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 15
+                },
+                "minimum": {
+                  "const": 9
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "ordinary-Python permutation/semilinear canonicalization"
+                },
+                {
+                  "const": "automorphism generators and groups"
+                },
+                {
+                  "const": "Galois closure and module factors"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "code-core-and-enumeration"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "equivalence-and-automorphisms"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "op-0d578417d827b83e73d72561"
+                },
+                {
+                  "const": "op-17432334fdaa1535d51cdd7f"
+                },
+                {
+                  "const": "op-1be9b4472cfad5b12fa0eacb"
+                },
+                {
+                  "const": "op-4cc756b329d5e1044b27ba2a"
+                },
+                {
+                  "const": "op-4f403389263698e946ad0975"
+                },
+                {
+                  "const": "op-a0ab03c970281d9b99fd12e1"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 20
+                },
+                "minimum": {
+                  "const": 12
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "puncture and extension"
+                },
+                {
+                  "const": "product codes"
+                },
+                {
+                  "const": "construction X with parent/coercion parity"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "code-core-and-enumeration"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "derived-code-constructors"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-0e2d58bb8a4e7fc3ff5035de"
+                },
+                {
+                  "const": "op-500c447cedb137014aa1b653"
+                },
+                {
+                  "const": "op-7cc30509fd3aa9ca9875c97c"
+                },
+                {
+                  "const": "op-80953a51bec5641b71681f8d"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 11
+                },
+                "minimum": {
+                  "const": 7
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "Assmus-Mattson designs"
+                },
+                {
+                  "const": "coset graphs and covering radius"
+                },
+                {
+                  "const": "projectivity"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "code-core-and-enumeration"
+                },
+                {
+                  "const": "equivalence-and-automorphisms"
+                },
+                {
+                  "const": "invariant-polynomials"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "designs-graphs-and-radius"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-67eafb66a136acb655249624"
+                },
+                {
+                  "const": "op-69404c3338d9a0866a61ceac"
+                },
+                {
+                  "const": "op-7c5ee2a187756dffe991813d"
+                },
+                {
+                  "const": "op-b86420fbd345c8b296b40c30"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 15
+                },
+                "minimum": {
+                  "const": 9
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "canonical module publication"
+                },
+                {
+                  "const": "four-platform differential/resource receipts"
+                },
+                {
+                  "const": "forbidden-provider and capability assertions"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "code-core-and-enumeration"
+                },
+                {
+                  "const": "invariant-polynomials"
+                },
+                {
+                  "const": "equivalence-and-automorphisms"
+                },
+                {
+                  "const": "derived-code-constructors"
+                },
+                {
+                  "const": "designs-graphs-and-radius"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "publication-and-portability"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 8
+                },
+                "minimum": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "platformPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "linux-arm64": {
+          "const": "Repeat identical ordinary-Python corpus with no x64-only provider dependency."
+        },
+        "linux-x64": {
+          "const": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, and forbidden-provider assertions."
+        },
+        "macos-arm64": {
+          "const": "Repeat identical corpus and do not transfer ELF claims to Mach-O."
+        },
+        "windows-x64-native": {
+          "const": "Run natively with the same ordinary-Python canonicalization and no WSL/MSYS2/MinGW."
+        }
+      },
+      "required": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64-native",
+        "macos-arm64"
+      ],
+      "type": "object"
+    },
+    "providerConclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "clues": {
+          "const": "The historical and source-local views contain the same exact 28 GAP clue IDs, not 56 independent clues. Each remains static lexical evidence and is dispositioned as offline oracle/source authority only."
+        },
+        "runtimePolicy": {
+          "const": "GAP, Guava, PARI, Singular, and Maxima are forbidden runtime dependencies. Canonicalization, automorphisms, covering radius, and related behavior require ordinary-Python algorithms or explicit tested capability failures. Maxima is unmeasured by the ELF collector."
+        },
+        "traces": {
+          "const": "Both the initial selected workflow and focused 24-case oracle record zero selected ELF calls; focused imports record GAP, PARI, and Singular initialization. Zero selected calls do not negate explicit GAP/Guava branches or workloads outside the bounded representatives."
+        }
+      },
+      "required": [
+        "clues",
+        "traces",
+        "runtimePolicy"
+      ],
+      "type": "object"
+    },
+    "resourcePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "deterministicLadders": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "weight distributions at Hamming lengths 3/7/15/31"
+            },
+            {
+              "const": "minimum distance at lengths 3/7/15/31"
+            },
+            {
+              "const": "puncture at lengths 3/7/15/31"
+            },
+            {
+              "const": "automorphism groups at lengths 3/7/15/31"
+            }
+          ],
+          "type": "array"
+        },
+        "failurePolicy": {
+          "const": "Return explicit deterministic capability/resource errors for unsupported exhaustive enumeration or missing portable algorithms; never delegate to a forbidden CAS."
+        },
+        "implementationEnvelopes": {
+          "additionalProperties": false,
+          "properties": {
+            "caseTimeoutSeconds": {
+              "const": 120
+            },
+            "maximumLength": {
+              "const": 31
+            },
+            "memoryLimitMiB": {
+              "const": 1024
+            }
+          },
+          "required": [
+            "maximumLength",
+            "caseTimeoutSeconds",
+            "memoryLimitMiB"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deterministicLadders",
+        "implementationEnvelopes",
+        "failurePolicy"
+      ],
+      "type": "object"
+    },
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptedLimitations": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "artifactKind": {
+          "const": "sagejs-m2-independent-review-receipt"
+        },
+        "clusterId": {
+          "const": "clu-000906"
+        },
+        "currentDecision": {
+          "const": "pending"
+        },
+        "disposition": {
+          "const": "bounded-feasibility"
+        },
+        "findings": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "reviewedCommit": {
+          "type": "null"
+        },
+        "reviewedFileSha256": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "artifactKind",
+        "clusterId",
+        "currentDecision",
+        "disposition",
+        "reviewer",
+        "reviewedCommit",
+        "reviewedFileSha256",
+        "acceptedLimitations",
+        "findings"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "const": 24
+        },
+        "occurrenceCoverage": {
+          "const": 24
+        },
+        "occurrences": {
+          "const": 24
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 24,
+          "minItems": 24,
+          "prefixItems": [
+            {
+              "const": "op-0d176d9381c69fb10046830b"
+            },
+            {
+              "const": "op-0d578417d827b83e73d72561"
+            },
+            {
+              "const": "op-0e2d58bb8a4e7fc3ff5035de"
+            },
+            {
+              "const": "op-137735ec77ea1f13972683e5"
+            },
+            {
+              "const": "op-17432334fdaa1535d51cdd7f"
+            },
+            {
+              "const": "op-1be9b4472cfad5b12fa0eacb"
+            },
+            {
+              "const": "op-4cc756b329d5e1044b27ba2a"
+            },
+            {
+              "const": "op-4f403389263698e946ad0975"
+            },
+            {
+              "const": "op-500c447cedb137014aa1b653"
+            },
+            {
+              "const": "op-63fdcd2f1037791bf3fc366c"
+            },
+            {
+              "const": "op-67eafb66a136acb655249624"
+            },
+            {
+              "const": "op-69404c3338d9a0866a61ceac"
+            },
+            {
+              "const": "op-76bd75b2e461fa3b613561f5"
+            },
+            {
+              "const": "op-798456e4702a449f5605c01c"
+            },
+            {
+              "const": "op-7c5ee2a187756dffe991813d"
+            },
+            {
+              "const": "op-7cc30509fd3aa9ca9875c97c"
+            },
+            {
+              "const": "op-80953a51bec5641b71681f8d"
+            },
+            {
+              "const": "op-8af95cda1d60cd73bedaa3b3"
+            },
+            {
+              "const": "op-8b5b32efd67dd927b397e346"
+            },
+            {
+              "const": "op-a0ab03c970281d9b99fd12e1"
+            },
+            {
+              "const": "op-b66af81fb672e0c2aa7457c6"
+            },
+            {
+              "const": "op-b86420fbd345c8b296b40c30"
+            },
+            {
+              "const": "op-bb0975c4994fade4df100225"
+            },
+            {
+              "const": "op-c06614b712846b8054f35b74"
+            }
+          ],
+          "type": "array"
+        },
+        "operations": {
+          "const": 24
+        }
+      },
+      "required": [
+        "operations",
+        "occurrences",
+        "assignments",
+        "operationIds",
+        "occurrenceCoverage"
+      ],
+      "type": "object"
+    },
+    "title": {
+      "const": "Linear Code: Abstract Linear Code operations (part 2)"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "title",
+    "disposition",
+    "decisionReason",
+    "providerConclusion",
+    "packages",
+    "estimate",
+    "resourcePlan",
+    "platformPlan",
+    "acceptedLimitations",
+    "scope",
+    "evidence",
+    "review",
+    "gates"
+  ],
+  "type": "object"
+}

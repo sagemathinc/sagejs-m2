@@ -1,0 +1,252 @@
+{
+  "acceptedLimitations": [
+    "maxima-unmeasured",
+    "focused-provider-representatives-not-exhaustive",
+    "implementation-platform-receipts-pending"
+  ],
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-000906",
+  "decisionReason": "The complete 24-method surface is not a leaf port. Twelve prerequisite families are absent, including the abstract code parent, encoder/decoder and enumeration protocols, canonical equivalence, portable GAP/Guava replacement, designs, matroid/Tutte bridges, invariant polynomials, coset graphs, Galois closure, module composition, derived constructors, and publication. Partial implementation would invent incompatible code identity, enumeration, equivalence, capability, or polynomial semantics.",
+  "disposition": "bounded-feasibility",
+  "estimate": {
+    "criticalPathPersonDays": {
+      "maximum": 59,
+      "minimum": 36
+    },
+    "totalPersonDays": {
+      "maximum": 85,
+      "minimum": 52
+    }
+  },
+  "evidence": {
+    "benchmark-sage-10.9.json": {
+      "sha256": "6f92aa952143ebd14a8c99c977ef93a8eadefc773f660c8360229670a1b4c3dd"
+    },
+    "prerequisite-audit.json": {
+      "sha256": "1f94e793a9e71bbbcf34c9db0a440c1b7ffab0abbe38722fdcb5a9b9ee344e20"
+    },
+    "provider-measurement.json": {
+      "sha256": "8ed50f95d32a78cc73dc41a784c8073a5e490132319e639e3ac9fd6d2b1b76f9"
+    },
+    "sage-10.9-oracle.json": {
+      "sha256": "44260ef2d0897267ee55368b4600b25c14e53bbcd7ef5d887bcb9b55dc8413fb"
+    },
+    "scope.json": {
+      "sha256": "9f28a9f8c0968b38ad914eba02e56f1f27ba9cb3771cc94a4257932537bae33e"
+    }
+  },
+  "gates": {
+    "benchmarkBounded": true,
+    "estimateArithmetic": true,
+    "exactScope": true,
+    "fourPlatformPlanPresent": true,
+    "independentReviewAccepted": false,
+    "oracleComplete": true,
+    "packageDagClosedAcyclic": true,
+    "packagePartitionClosed": true,
+    "prerequisiteAuditClosed": true,
+    "providerQualified": true
+  },
+  "packages": [
+    {
+      "deliverables": [
+        "abstract code parent and canonical identity",
+        "codeword iteration and exact distance/spectrum",
+        "encoder/decoder registry boundaries"
+      ],
+      "dependsOn": [],
+      "id": "code-core-and-enumeration",
+      "operationIds": [
+        "op-0d176d9381c69fb10046830b",
+        "op-137735ec77ea1f13972683e5",
+        "op-8af95cda1d60cd73bedaa3b3",
+        "op-b66af81fb672e0c2aa7457c6"
+      ],
+      "personDays": {
+        "maximum": 16,
+        "minimum": 10
+      }
+    },
+    {
+      "deliverables": [
+        "weight and characteristic polynomials",
+        "zeta/Chinen invariants",
+        "genus and divisor semantics"
+      ],
+      "dependsOn": [
+        "code-core-and-enumeration"
+      ],
+      "id": "invariant-polynomials",
+      "operationIds": [
+        "op-63fdcd2f1037791bf3fc366c",
+        "op-76bd75b2e461fa3b613561f5",
+        "op-798456e4702a449f5605c01c",
+        "op-8b5b32efd67dd927b397e346",
+        "op-bb0975c4994fade4df100225",
+        "op-c06614b712846b8054f35b74"
+      ],
+      "personDays": {
+        "maximum": 15,
+        "minimum": 9
+      }
+    },
+    {
+      "deliverables": [
+        "ordinary-Python permutation/semilinear canonicalization",
+        "automorphism generators and groups",
+        "Galois closure and module factors"
+      ],
+      "dependsOn": [
+        "code-core-and-enumeration"
+      ],
+      "id": "equivalence-and-automorphisms",
+      "operationIds": [
+        "op-0d578417d827b83e73d72561",
+        "op-17432334fdaa1535d51cdd7f",
+        "op-1be9b4472cfad5b12fa0eacb",
+        "op-4cc756b329d5e1044b27ba2a",
+        "op-4f403389263698e946ad0975",
+        "op-a0ab03c970281d9b99fd12e1"
+      ],
+      "personDays": {
+        "maximum": 20,
+        "minimum": 12
+      }
+    },
+    {
+      "deliverables": [
+        "puncture and extension",
+        "product codes",
+        "construction X with parent/coercion parity"
+      ],
+      "dependsOn": [
+        "code-core-and-enumeration"
+      ],
+      "id": "derived-code-constructors",
+      "operationIds": [
+        "op-0e2d58bb8a4e7fc3ff5035de",
+        "op-500c447cedb137014aa1b653",
+        "op-7cc30509fd3aa9ca9875c97c",
+        "op-80953a51bec5641b71681f8d"
+      ],
+      "personDays": {
+        "maximum": 11,
+        "minimum": 7
+      }
+    },
+    {
+      "deliverables": [
+        "Assmus-Mattson designs",
+        "coset graphs and covering radius",
+        "projectivity"
+      ],
+      "dependsOn": [
+        "code-core-and-enumeration",
+        "equivalence-and-automorphisms",
+        "invariant-polynomials"
+      ],
+      "id": "designs-graphs-and-radius",
+      "operationIds": [
+        "op-67eafb66a136acb655249624",
+        "op-69404c3338d9a0866a61ceac",
+        "op-7c5ee2a187756dffe991813d",
+        "op-b86420fbd345c8b296b40c30"
+      ],
+      "personDays": {
+        "maximum": 15,
+        "minimum": 9
+      }
+    },
+    {
+      "deliverables": [
+        "canonical module publication",
+        "four-platform differential/resource receipts",
+        "forbidden-provider and capability assertions"
+      ],
+      "dependsOn": [
+        "code-core-and-enumeration",
+        "invariant-polynomials",
+        "equivalence-and-automorphisms",
+        "derived-code-constructors",
+        "designs-graphs-and-radius"
+      ],
+      "id": "publication-and-portability",
+      "operationIds": [],
+      "personDays": {
+        "maximum": 8,
+        "minimum": 5
+      }
+    }
+  ],
+  "platformPlan": {
+    "linux-arm64": "Repeat identical ordinary-Python corpus with no x64-only provider dependency.",
+    "linux-x64": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, and forbidden-provider assertions.",
+    "macos-arm64": "Repeat identical corpus and do not transfer ELF claims to Mach-O.",
+    "windows-x64-native": "Run natively with the same ordinary-Python canonicalization and no WSL/MSYS2/MinGW."
+  },
+  "providerConclusion": {
+    "clues": "The historical and source-local views contain the same exact 28 GAP clue IDs, not 56 independent clues. Each remains static lexical evidence and is dispositioned as offline oracle/source authority only.",
+    "runtimePolicy": "GAP, Guava, PARI, Singular, and Maxima are forbidden runtime dependencies. Canonicalization, automorphisms, covering radius, and related behavior require ordinary-Python algorithms or explicit tested capability failures. Maxima is unmeasured by the ELF collector.",
+    "traces": "Both the initial selected workflow and focused 24-case oracle record zero selected ELF calls; focused imports record GAP, PARI, and Singular initialization. Zero selected calls do not negate explicit GAP/Guava branches or workloads outside the bounded representatives."
+  },
+  "resourcePlan": {
+    "deterministicLadders": [
+      "weight distributions at Hamming lengths 3/7/15/31",
+      "minimum distance at lengths 3/7/15/31",
+      "puncture at lengths 3/7/15/31",
+      "automorphism groups at lengths 3/7/15/31"
+    ],
+    "failurePolicy": "Return explicit deterministic capability/resource errors for unsupported exhaustive enumeration or missing portable algorithms; never delegate to a forbidden CAS.",
+    "implementationEnvelopes": {
+      "caseTimeoutSeconds": 120,
+      "maximumLength": 31,
+      "memoryLimitMiB": 1024
+    }
+  },
+  "review": {
+    "acceptedLimitations": [],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-000906",
+    "currentDecision": "pending",
+    "disposition": "bounded-feasibility",
+    "findings": [],
+    "reviewedCommit": null,
+    "reviewedFileSha256": {},
+    "reviewer": null,
+    "schemaVersion": 1
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "assignments": 24,
+    "occurrenceCoverage": 24,
+    "occurrences": 24,
+    "operationIds": [
+      "op-0d176d9381c69fb10046830b",
+      "op-0d578417d827b83e73d72561",
+      "op-0e2d58bb8a4e7fc3ff5035de",
+      "op-137735ec77ea1f13972683e5",
+      "op-17432334fdaa1535d51cdd7f",
+      "op-1be9b4472cfad5b12fa0eacb",
+      "op-4cc756b329d5e1044b27ba2a",
+      "op-4f403389263698e946ad0975",
+      "op-500c447cedb137014aa1b653",
+      "op-63fdcd2f1037791bf3fc366c",
+      "op-67eafb66a136acb655249624",
+      "op-69404c3338d9a0866a61ceac",
+      "op-76bd75b2e461fa3b613561f5",
+      "op-798456e4702a449f5605c01c",
+      "op-7c5ee2a187756dffe991813d",
+      "op-7cc30509fd3aa9ca9875c97c",
+      "op-80953a51bec5641b71681f8d",
+      "op-8af95cda1d60cd73bedaa3b3",
+      "op-8b5b32efd67dd927b397e346",
+      "op-a0ab03c970281d9b99fd12e1",
+      "op-b66af81fb672e0c2aa7457c6",
+      "op-b86420fbd345c8b296b40c30",
+      "op-bb0975c4994fade4df100225",
+      "op-c06614b712846b8054f35b74"
+    ],
+    "operations": 24
+  },
+  "title": "Linear Code: Abstract Linear Code operations (part 2)"
+}
