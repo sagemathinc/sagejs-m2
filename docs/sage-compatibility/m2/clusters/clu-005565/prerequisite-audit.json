@@ -1,0 +1,383 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-gap-audit",
+  "clusterId": "clu-005565",
+  "decision": {
+    "architectureRoute": "ordinary CPython-parseable free-module and resolution source first; source-transparent acceleration or a mature focused library only after a correct dynamic algorithm exists",
+    "dispositionCandidate": "bounded-feasibility",
+    "existingGroebnerQualification": "The current FLINT boundary computes bounded ideal Groebner bases over QQ/ZZ, but exposes no module Groebner or syzygy/resolution operation. It is a prerequisite asset, not an implementation of this cluster.",
+    "leafImplementationSound": false,
+    "reason": "Implementing the four selected names alone would fabricate shift and Betti data without the missing exact module-resolution representation and syzygy engine. The selected concrete class has measured Singular execution for every algorithm; a forbidden whole-CAS runtime cannot be used as its Sage.js implementation."
+  },
+  "gates": {
+    "allCanonicalPrerequisitePathsAudited": true,
+    "canonicalPrerequisitePathsAbsent": true,
+    "existingGroebnerBasisPresent": true,
+    "existingPolynomialIdealPresent": true,
+    "flintIdealGroebnerPresent": true,
+    "flintSyzygyBoundaryAbsent": true,
+    "gradedResolutionMethodAbsent": true,
+    "pinnedSageSourceBound": true,
+    "selectedClassesAbsent": true,
+    "selectedSourceDefinitionsBound": true,
+    "syzygyApiAbsent": true,
+    "wholeCasDependencyAbsent": true
+  },
+  "host": {
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "release": "6.17.0-1022-gcp",
+    "system": "Linux"
+  },
+  "pinnedSageSource": {
+    "conclusion": "The selected base class and two methods are a thin graded view over a finite-free-resolution object, while the selected concrete subclass computes every nontrivial resolution through libSingular commands and conversion.",
+    "directProviderImports": [
+      "sage.libs.singular.singular.si2sa_resolution_graded",
+      "sage.libs.singular.function.singular_function"
+    ],
+    "directSingularCommands": [
+      "module",
+      "mres",
+      "std",
+      "sres",
+      "minres",
+      "nres",
+      "res"
+    ],
+    "files": [
+      {
+        "bytes": 19411,
+        "lines": 562,
+        "path": "src/sage/homology/graded_resolution.py",
+        "present": true,
+        "sha256": "d9db6d799fda6f87a13b52d3b4f6450d602869d5addfc075698ea394db99e7ce"
+      },
+      {
+        "bytes": 33494,
+        "lines": 922,
+        "path": "src/sage/homology/free_resolution.py",
+        "present": true,
+        "sha256": "088cb595ab9a658a17cce623b2454ba68691f5c6f91c5ad68f519155dc438558"
+      },
+      {
+        "bytes": 294140,
+        "lines": 8539,
+        "path": "src/sage/modules/free_module.py",
+        "present": true,
+        "sha256": "b70a0e1793e7bcf17856f8c70fca0b188f5372ae3f78041cb21eac7518b65f45"
+      },
+      {
+        "bytes": 195605,
+        "lines": 5504,
+        "path": "src/sage/modules/free_module_element.pyx",
+        "present": true,
+        "sha256": "38b2c9107a81ec251e87f7d2b96fb57e7b6726f7fbdce0e205758dbce6d76831"
+      },
+      {
+        "bytes": 60396,
+        "lines": 1868,
+        "path": "src/sage/rings/ideal.py",
+        "present": true,
+        "sha256": "ee66c79329db58e006fb22e6bc6a1f024f27b32b0f22895de6eaabb199c1e01e"
+      },
+      {
+        "bytes": 28772,
+        "lines": 790,
+        "path": "src/sage/rings/polynomial/laurent_polynomial_ring.py",
+        "present": true,
+        "sha256": "69c22e07d27d15398e6697aca21a9f1f8b9ef7c708d9f7d3e0b455d1cc91bade"
+      }
+    ],
+    "gradedResolutionDefinitions": [
+      {
+        "bases": [
+          "FiniteFreeResolution"
+        ],
+        "endLine": 309,
+        "kind": "class",
+        "line": 91,
+        "methods": [
+          {
+            "endLine": 163,
+            "line": 109,
+            "name": "__init__"
+          },
+          {
+            "endLine": 198,
+            "line": 165,
+            "name": "_repr_module"
+          },
+          {
+            "endLine": 228,
+            "line": 200,
+            "name": "shifts"
+          },
+          {
+            "endLine": 269,
+            "line": 230,
+            "name": "betti"
+          },
+          {
+            "endLine": 309,
+            "line": 271,
+            "name": "K_polynomial"
+          }
+        ],
+        "name": "GradedFiniteFreeResolution"
+      },
+      {
+        "bases": [
+          "GradedFiniteFreeResolution",
+          "FiniteFreeResolution_free_module"
+        ],
+        "endLine": 405,
+        "kind": "class",
+        "line": 312,
+        "methods": [
+          {
+            "endLine": 342,
+            "line": 325,
+            "name": "__init__"
+          },
+          {
+            "endLine": 405,
+            "line": 345,
+            "name": "_maps"
+          }
+        ],
+        "name": "GradedFiniteFreeResolution_free_module"
+      },
+      {
+        "bases": [
+          "GradedFiniteFreeResolution",
+          "FiniteFreeResolution_singular"
+        ],
+        "endLine": 562,
+        "kind": "class",
+        "line": 408,
+        "methods": [
+          {
+            "endLine": 485,
+            "line": 472,
+            "name": "__init__"
+          },
+          {
+            "endLine": 562,
+            "line": 488,
+            "name": "_maps"
+          }
+        ],
+        "name": "GradedFiniteFreeResolution_singular"
+      }
+    ],
+    "selectedDefinitions": [
+      {
+        "bases": [
+          "FiniteFreeResolution"
+        ],
+        "endLine": 309,
+        "kind": "class",
+        "line": 91,
+        "methods": [
+          {
+            "endLine": 163,
+            "line": 109,
+            "name": "__init__"
+          },
+          {
+            "endLine": 198,
+            "line": 165,
+            "name": "_repr_module"
+          },
+          {
+            "endLine": 228,
+            "line": 200,
+            "name": "shifts"
+          },
+          {
+            "endLine": 269,
+            "line": 230,
+            "name": "betti"
+          },
+          {
+            "endLine": 309,
+            "line": 271,
+            "name": "K_polynomial"
+          }
+        ],
+        "name": "GradedFiniteFreeResolution"
+      },
+      {
+        "bases": [
+          "GradedFiniteFreeResolution",
+          "FiniteFreeResolution_singular"
+        ],
+        "endLine": 562,
+        "kind": "class",
+        "line": 408,
+        "methods": [
+          {
+            "endLine": 485,
+            "line": 472,
+            "name": "__init__"
+          },
+          {
+            "endLine": 562,
+            "line": 488,
+            "name": "_maps"
+          }
+        ],
+        "name": "GradedFiniteFreeResolution_singular"
+      }
+    ],
+    "selectedMethods": {
+      "betti": {
+        "endLine": 269,
+        "line": 230,
+        "name": "betti"
+      },
+      "shifts": {
+        "endLine": 228,
+        "line": 200,
+        "name": "shifts"
+      }
+    }
+  },
+  "sagejsSource": {
+    "canonicalPathStatus": [
+      {
+        "path": "src/lib/sage/homology/graded_resolution.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/homology/free_resolution.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/modules/free_module.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/modules/free_module_element.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/rings/ideal.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/rings/polynomial/laurent_polynomial_ring.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/libs/singular/function.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/libs/singular/singular.py",
+        "present": false
+      }
+    ],
+    "capabilityBoundary": {
+      "absent": [
+        "canonical free-module/module-element representation and morphisms",
+        "finite-free-resolution object model and exact-complex maps",
+        "module Groebner bases and syzygy/resolution engine",
+        "graded module shifts and multigrading protocol",
+        "sage.homology.free_resolution and sage.homology.graded_resolution publication"
+      ],
+      "present": [
+        "exact QQ multivariate polynomial elements and ideals",
+        "bounded FLINT ideal Groebner bases",
+        "exact matrices and multiplication"
+      ]
+    },
+    "dependencyNames": [
+      "@astral-sh/ruff-wasm-nodejs",
+      "@cortex-js/compute-engine",
+      "@cowasm/memfs",
+      "@sagemath/sagejs-darwin-arm64",
+      "@sagemath/sagejs-fflas",
+      "@sagemath/sagejs-flint",
+      "@sagemath/sagejs-graph",
+      "@sagemath/sagejs-linux-arm64",
+      "@sagemath/sagejs-linux-x64",
+      "@sagemath/sagejs-m4ri",
+      "@sagemath/sagejs-win32-x64",
+      "@types/node",
+      "assert",
+      "buffer",
+      "esbuild",
+      "events",
+      "fflate",
+      "node-gyp",
+      "numpy-ts",
+      "path-browserify",
+      "playwright-core",
+      "plotly.js-dist-min",
+      "prismjs",
+      "process",
+      "pyright",
+      "stream-browserify",
+      "tree-sitter-cli",
+      "tree-sitter-macaulay2",
+      "tree-sitter-python",
+      "typescript",
+      "util",
+      "wasi-js",
+      "web-tree-sitter",
+      "zeromq"
+    ],
+    "presentRequiredCanonicalPaths": 0,
+    "supportFiles": [
+      {
+        "bytes": 216784,
+        "lines": 5528,
+        "path": "src/baselib/polynomial.py",
+        "present": true,
+        "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+      },
+      {
+        "bytes": 379140,
+        "lines": 9479,
+        "path": "src/baselib/matrix.py",
+        "present": true,
+        "sha256": "f7d70c69dd3950a848af54dc837b63e2cd9e9557dadd3220066c569f46e54957"
+      },
+      {
+        "bytes": 57845,
+        "lines": 1644,
+        "path": "packages/flint/src/multivariate.c",
+        "present": true,
+        "sha256": "0a4c770f49673e548b74227d77982dd255ae2d473496f19d37f4115efc2a5300"
+      },
+      {
+        "bytes": 141423,
+        "lines": 4403,
+        "path": "packages/flint/src/addon.c",
+        "present": true,
+        "sha256": "90ea5e9a814c23a86c7960ef0e8fa626b094752e4101a0fd57c8fe32b5ae86a5"
+      }
+    ],
+    "termMatches": {
+      "class FiniteFreeResolution": [],
+      "class FreeModule": [],
+      "class GradedFiniteFreeResolution": [],
+      "class GradedFiniteFreeResolution_singular": [],
+      "class PolynomialIdeal": [
+        "src/baselib/polynomial.py"
+      ],
+      "def graded_free_resolution": [],
+      "def groebner_basis": [
+        "src/baselib/polynomial.py"
+      ],
+      "def syzygies": [],
+      "def syzygy_module": []
+    }
+  },
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sagejsCommit": "0a5e0e76f7d6919f80ae17af5299b1a875419c06"
+  }
+}

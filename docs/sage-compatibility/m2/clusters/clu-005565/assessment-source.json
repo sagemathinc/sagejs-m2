@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-005565",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "awaiting-independent-review",
+  "semanticBoundary": {
+    "included": [
+      "the canonical GradedFiniteFreeResolution class identity and construction contract",
+      "the concrete GradedFiniteFreeResolution_singular class with minimal, shreyer, standard, and heuristic resolution algorithms",
+      "shifts(i) for valid, out-of-range, and negative homological indices in standard and multigraded resolutions",
+      "betti(i, a=None), including Sage 10.9's mutable-vector-key TypeError for all-degree multigraded queries"
+    ],
+    "excludedButRequiredAsPrerequisites": [
+      "general finite free resolution accessors and differential/module representation",
+      "polynomial module Groebner bases, syzygies, and resolution computation",
+      "ideal and free-module dispatch into the canonical homology modules"
+    ],
+    "neighborClustersNotMerged": [
+      "GradedFiniteFreeResolution_free_module and K_polynomial belong to a separately reviewed ideal-protocol cluster",
+      "the remaining nine doctest-block graded-resolution operations belong to a separate homology/cohomology cluster"
+    ]
+  },
+  "compatibilityGap": {
+    "status": "selected-api-and-prerequisite-stack-absent",
+    "requiredBehavior": "Publish canonical graded finite-free-resolution objects whose computed maps, shifts, and Betti numbers agree with Sage 10.9 for ideals/modules, all four algorithm selectors, standard grading, multigrading, boundary indices, and errors.",
+    "currentAssets": [
+      "exact QQ multivariate polynomial elements and polynomial ideals",
+      "bounded FLINT ideal Groebner bases",
+      "exact dense matrices and multiplication"
+    ],
+    "measuredBlocker": "Sage.js has no canonical free-module or finite-free-resolution object model, no module Groebner/syzygy engine, no graded-shift protocol, and no sage.homology publication. All four Sage 10.9 algorithm paths execute measured libSingular calls; a whole Singular runtime is forbidden.",
+    "leafImplementationRejected": "Adding four names with hand-authored shifts would not compute resolutions, preserve exact-complex maps, support arbitrary homogeneous ideals, or reproduce multigrading and error semantics. It would therefore be a false compatibility implementation."
+  },
+  "historicalProviderReplacement": {
+    "provider": "singular",
+    "sourceProvenance": [
+      "Sage 10.9 src/sage/homology/graded_resolution.py at commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+      "Singular algorithms mres, sres/std/minres, nres/std/minres, and res/std/minres as invoked by the pinned Sage source"
+    ],
+    "replacementClassification": "algorithm-and-representation",
+    "candidateRoute": "Implement ordinary-Python free modules and a correct module Buchberger/Schreyer syzygy path over Sage.js polynomial representations first. Reuse the existing focused FLINT ideal Groebner boundary only where it preserves the required module/order semantics; evaluate a mature focused cross-platform library through declared FFI only if the dynamic reference remains correct.",
+    "certificateRequirements": [
+      "every consecutive differential product is exactly zero",
+      "the image/kernel exactness certificate passes at every internal homological degree on bounded fixtures",
+      "shifts make every differential homogeneous",
+      "Betti ranks equal matrix module ranks and reproduce independent Hilbert numerators"
+    ],
+    "forbiddenRoutes": [
+      "Singular, Sage, PARI, GAP, or Maxima runtime/subprocess",
+      "WSL, MSYS2, or MinGW as the Windows implementation",
+      "hard-coded Betti tables or fixtures presented as general algorithms"
+    ]
+  },
+  "benchmarkContract": {
+    "coldWarmPolicy": "one fresh-process cold receipt per target; two discarded warmups then seven measured fresh resolution constructions per size",
+    "dispersion": [
+      "minimum",
+      "median",
+      "maximum",
+      "median absolute deviation"
+    ],
+    "outputEquivalence": "Accept a timing only after exact shifts, Betti ranks, complex-zero certificates, and the package-specific invariant match the pinned Sage oracle.",
+    "targets": [
+      "Sage 10.9",
+      "dynamic Sage.js ordinary-Python fallback",
+      "compiled Sage.js only for source-transparent eligible kernels",
+      "eligible focused-library boundary when selected"
+    ],
+    "timeoutSecondsPerSample": 300
+  },
+  "platformContract": {
+    "linuxX64": "required dynamic receipt and any selected source-transparent/focused-library acceleration receipt",
+    "linuxArm64": "required dynamic receipt and any selected source-transparent/focused-library acceleration receipt",
+    "windowsX64Native": "required native Windows dynamic receipt; acceleration may expose a named capability-off state only when the same correct ordinary-Python oracle cases pass",
+    "macosArm64": "required dynamic receipt and any selected source-transparent/focused-library acceleration receipt",
+    "fallback": "ordinary CPython-parseable source with no whole-CAS runtime; lack of a compiler or optional focused library must not make results wrong",
+    "unsupportedPaths": [
+      "WSL",
+      "MSYS2",
+      "MinGW",
+      "whole-CAS subprocess or runtime"
+    ]
+  },
+  "effort": {
+    "model": "Codex agent; exact deployment model identifier is not exposed to this lane",
+    "reasoningLevel": "high",
+    "reasoningClass": "agentic implementation planning plus adversarial algebraic boundary review",
+    "elapsedImplementerSecondsAtAssessment": 3720,
+    "reviewCyclesAtCandidate": 0,
+    "failedApproaches": [
+      "The frozen production workflow imported the module only, so its zero selected-provider frame could not disposition any of the thirteen static Singular clues.",
+      "A first multigraded oracle assumed betti(i, a) accepted mutable Sage vectors; Sage 10.9 instead requires a hashable degree and raises TypeError for the all-degree mutable-key path, so the fixture was corrected and both behaviors frozen.",
+      "Foreground Sage.js builds exceeded the orchestration command window; a persistent VM build exposed an independent disposable module-cache publication failure, so the current dynamic gap was measured separately and the source audit remains the authority for prerequisite presence."
+    ]
+  },
+  "workPackages": [
+    {
+      "id": "clu-005565-wp-graded-module-representation",
+      "kind": "prerequisite",
+      "deliverable": "Canonical finitely generated graded free-module elements, bases, homogeneous maps, shifts, and single/multigrading degree arithmetic over supported polynomial rings.",
+      "dependsOn": [],
+      "operationIds": [],
+      "occurrenceIds": [],
+      "externalPrerequisites": [],
+      "estimatedPersonDays": {
+        "low": 12,
+        "high": 22
+      },
+      "benchmarkSizes": [
+        "rank 1 with 2 variables",
+        "rank 4 with 4 variables",
+        "rank 16 with 8 variables",
+        "rank 64 with 12 variables"
+      ],
+      "independentInvariants": [
+        "basis coordinates round-trip exactly",
+        "degree addition agrees with monomial exponent dot products",
+        "homogeneous map composition adds shifts"
+      ],
+      "exitCriteria": "Canonical parents/elements and homogeneous morphisms pass Sage differential examples and invariant fuzzing without native-only storage assumptions.",
+      "resourceEnvelope": {
+        "peakRamGiB": {
+          "low": 2,
+          "high": 6
+        },
+        "peakScratchDiskGiB": {
+          "low": 1,
+          "high": 4
+        },
+        "ciCpuHours": {
+          "low": 1,
+          "high": 4
+        }
+      }
+    },
+    {
+      "id": "clu-005565-wp-free-resolution-core",
+      "kind": "prerequisite",
+      "deliverable": "FiniteFreeResolution object model, differential access, exact-complex representation, module ranks, printing, and validated zero maps.",
+      "dependsOn": [
+        "clu-005565-wp-graded-module-representation"
+      ],
+      "operationIds": [],
+      "occurrenceIds": [],
+      "externalPrerequisites": [],
+      "estimatedPersonDays": {
+        "low": 10,
+        "high": 18
+      },
+      "benchmarkSizes": [
+        "complex length 1 ranks 1-4",
+        "complex length 3 ranks up to 16",
+        "complex length 6 ranks up to 64"
+      ],
+      "independentInvariants": [
+        "every consecutive differential product is zero",
+        "matrix dimensions agree with adjacent module ranks",
+        "out-of-range differentials and modules have canonical zero dimensions"
+      ],
+      "exitCriteria": "The ordinary-Python resolution core reproduces Sage object identity, indexing, matrices, and exact zero-map semantics independently of any resolution algorithm.",
+      "resourceEnvelope": {
+        "peakRamGiB": {
+          "low": 2,
+          "high": 8
+        },
+        "peakScratchDiskGiB": {
+          "low": 1,
+          "high": 4
+        },
+        "ciCpuHours": {
+          "low": 1,
+          "high": 5
+        }
+      }
+    },
+    {
+      "id": "clu-005565-wp-module-syzygy-engine",
+      "kind": "provider-replacement",
+      "deliverable": "Provider-free module Groebner bases and graded syzygy/resolution algorithms matching the four selected Sage algorithm selectors or explicitly documenting a reviewed selector-to-correct-engine mapping.",
+      "dependsOn": [
+        "clu-005565-wp-free-resolution-core"
+      ],
+      "operationIds": [
+        "op-435b1a150afdf64478a01649"
+      ],
+      "occurrenceIds": [
+        "occ-symbol-9541c0e7ffee30761a306b42"
+      ],
+      "externalPrerequisites": [
+        "reviewed algorithm provenance for Schreyer/module Buchberger resolution",
+        "focused-library evaluation only if it supports Linux x64/arm64, native Windows x64, and macOS arm64"
+      ],
+      "estimatedPersonDays": {
+        "low": 24,
+        "high": 48
+      },
+      "benchmarkSizes": [
+        "quadratic complete intersections with 2 generators",
+        "quadratic complete intersections with 4 generators",
+        "quadratic complete intersections with 6 generators",
+        "quadratic complete intersections with 8 generators"
+      ],
+      "independentInvariants": [
+        "Koszul complete-intersection shifts equal binomial ranks",
+        "every consecutive differential product is zero",
+        "bounded exactness certificates pass",
+        "twisted-cubic Hilbert numerator is 1 - 3*t^2 + 2*t^3"
+      ],
+      "exitCriteria": "All four selectors compute equivalent certified resolutions on the frozen corpus without naming or loading a forbidden whole CAS.",
+      "resourceEnvelope": {
+        "peakRamGiB": {
+          "low": 4,
+          "high": 32
+        },
+        "peakScratchDiskGiB": {
+          "low": 2,
+          "high": 12
+        },
+        "ciCpuHours": {
+          "low": 4,
+          "high": 20
+        }
+      }
+    },
+    {
+      "id": "clu-005565-wp-graded-resolution-api",
+      "kind": "implementation",
+      "deliverable": "GradedFiniteFreeResolution, shifts, and betti with exact standard/multigraded construction, indexing, lazy computation, repr, and Sage 10.9 error semantics.",
+      "dependsOn": [
+        "clu-005565-wp-module-syzygy-engine"
+      ],
+      "operationIds": [
+        "op-47e26c0c8d4ac1e11d685fe4",
+        "op-817741f7c6ed064a3b0aa381",
+        "op-85764587f38329883736616e"
+      ],
+      "occurrenceIds": [
+        "occ-symbol-0659e207605b46bfb0325ef5",
+        "occ-symbol-c55e9897b6790dcd513602e4",
+        "occ-symbol-fbc8162e2b732c7211815c0a"
+      ],
+      "externalPrerequisites": [],
+      "estimatedPersonDays": {
+        "low": 5,
+        "high": 9
+      },
+      "benchmarkSizes": [
+        "twisted cubic standard grading",
+        "two-generator complete intersection",
+        "two-variable bigraded complete intersection",
+        "homological indices -1 through length+2"
+      ],
+      "independentInvariants": [
+        "Betti multiplicities equal counts of shifts",
+        "Betti ranks equal differential matrix dimensions",
+        "standard and multigraded Hilbert numerators match independent products",
+        "negative indices and mutable multigraded keys retain frozen exception semantics"
+      ],
+      "exitCriteria": "All four selected operations and all four occurrences pass exact Sage fixtures plus independent invariants in ordinary Python mode.",
+      "resourceEnvelope": {
+        "peakRamGiB": {
+          "low": 2,
+          "high": 8
+        },
+        "peakScratchDiskGiB": {
+          "low": 1,
+          "high": 4
+        },
+        "ciCpuHours": {
+          "low": 1,
+          "high": 5
+        }
+      }
+    },
+    {
+      "id": "clu-005565-wp-canonical-integration",
+      "kind": "integration",
+      "deliverable": "Canonical sage.homology.free_resolution and sage.homology.graded_resolution publication plus ideal/free-module dispatch, documentation, and serialization identity.",
+      "dependsOn": [
+        "clu-005565-wp-graded-resolution-api"
+      ],
+      "operationIds": [],
+      "occurrenceIds": [],
+      "externalPrerequisites": [],
+      "estimatedPersonDays": {
+        "low": 5,
+        "high": 10
+      },
+      "benchmarkSizes": [
+        "cold canonical import",
+        "100 repeated canonical imports",
+        "100 ideal dispatches",
+        "serialization round trips at ranks 1, 8, and 32"
+      ],
+      "independentInvariants": [
+        "repeated imports preserve class identity",
+        "ideal dispatch returns the canonical published subclass",
+        "serialization preserves parent, maps, shifts, and Betti data"
+      ],
+      "exitCriteria": "Canonical module identity and public dispatch work without global aliases, duplicate classes, or eager startup loading of the resolution engine.",
+      "resourceEnvelope": {
+        "peakRamGiB": {
+          "low": 2,
+          "high": 8
+        },
+        "peakScratchDiskGiB": {
+          "low": 1,
+          "high": 5
+        },
+        "ciCpuHours": {
+          "low": 2,
+          "high": 6
+        }
+      }
+    },
+    {
+      "id": "clu-005565-wp-oracle-platform-closure",
+      "kind": "validation",
+      "deliverable": "Differential fixtures, exactness/Hilbert certificates, deterministic resource ladder, architecture receipt, and four-platform CI closure.",
+      "dependsOn": [
+        "clu-005565-wp-canonical-integration"
+      ],
+      "operationIds": [],
+      "occurrenceIds": [],
+      "externalPrerequisites": [
+        "native CI capacity for Linux x64, Linux arm64, Windows x64, and macOS arm64"
+      ],
+      "estimatedPersonDays": {
+        "low": 8,
+        "high": 16
+      },
+      "benchmarkSizes": [
+        "complete intersections with 2, 3, 4, 5, 6, and 8 generators",
+        "twisted cubic across all four selectors",
+        "multigraded fixtures with 2, 4, and 8 variables",
+        "invalid degrees, shifts, indices, zero generators, and nonhomogeneous inputs"
+      ],
+      "independentInvariants": [
+        "exact differential products and bounded exactness certificates",
+        "Hilbert numerator equality",
+        "cross-selector Betti and shift equality",
+        "byte-stable exception class/message fixtures"
+      ],
+      "exitCriteria": "Dynamic Sage.js, every eligible acceleration, Sage 10.9, architecture checks, and all four native platform receipts pass with output equivalence before timing acceptance.",
+      "resourceEnvelope": {
+        "peakRamGiB": {
+          "low": 8,
+          "high": 48
+        },
+        "peakScratchDiskGiB": {
+          "low": 4,
+          "high": 20
+        },
+        "ciCpuHours": {
+          "low": 10,
+          "high": 40
+        }
+      }
+    }
+  ],
+  "risks": [
+    "The frozen M2 workflow is import-only; semantic/provider coverage comes from the separately bound focused probes.",
+    "The ELF collector covers GAP, PARI, and Singular but not Maxima; Maxima is unmeasured rather than assigned zero. The selected source has no Maxima clue.",
+    "Exactness beyond differential products needs bounded kernel/image certificates; zero composition alone is necessary but insufficient.",
+    "The existing FLINT ideal Groebner boundary may not preserve the module order and transformation data required by Schreyer resolutions.",
+    "Sage 10.9's multigraded betti all-degrees TypeError is frozen compatibility evidence and should not be silently 'fixed' without an intentional documented incompatibility decision."
+  ]
+}
