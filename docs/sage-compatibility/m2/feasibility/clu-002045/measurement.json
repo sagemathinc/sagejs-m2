@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-sage-oracle-measurement",
+  "clusterId": "clu-002045",
+  "authority": "pinned Sage 10.9 offline oracle on Linux x86-64",
+  "environment": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "logicalCpus": 60,
+    "sageVersion": "10.9",
+    "sagePrefix": "$SAGE_PREFIX",
+    "python": "Python 3.12.13"
+  },
+  "policy": {
+    "processIsolation": "one fresh Sage Python process per case",
+    "hardTimeoutSeconds": 30.0,
+    "pythonHashSeed": 0
+  },
+  "inputs": {
+    "runnerPath": "run_measurements.py",
+    "runnerSha256": "ad3187eb1093fece88d26db228295940e5f9b2125bb3cb29f1902697b2907551",
+    "probePath": "probe_sage.py",
+    "probeSha256": "dfc2a9cddf265836cbc52a5a733c223ccce6d8fbce9ae81e194fcf2f3fe897cf"
+  },
+  "summary": {
+    "cases": 9,
+    "passed": 9,
+    "totalWallNanoseconds": 3185226720,
+    "peakRssKilobytes": 113408
+  },
+  "results": [
+    {
+      "caseId": "factory-and-class",
+      "status": "passed",
+      "wallNanoseconds": 296672348,
+      "userCpuNanoseconds": 5569796999,
+      "systemCpuNanoseconds": 70060000,
+      "maxRssKilobytes": 70092,
+      "stdoutBytes": 506,
+      "stdoutSha256": "56a0a18a0d9fdea10976b3e40e9059b4ab0d7ca0dc7eb0cdb56e1a6f25e0b270",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "cacheIdentity": true,
+        "classModule": "sage.rings.complex_interval_field",
+        "className": "ComplexIntervalField_class_with_category",
+        "defaultRepr": "Complex Interval Field with 53 bits of precision",
+        "directConstructorEqual": true,
+        "directConstructorIdentity": false,
+        "elementAttributeModule": "sage.rings.complex_interval",
+        "elementAttributeName": "ComplexIntervalFieldElement",
+        "elementInstance": true,
+        "equalHashes": true,
+        "isInstance": true,
+        "namesIgnoredIdentity": true
+      }
+    },
+    {
+      "caseId": "field-properties",
+      "status": "passed",
+      "wallNanoseconds": 276523268,
+      "userCpuNanoseconds": 4199025000,
+      "systemCpuNanoseconds": 73192000,
+      "maxRssKilobytes": 69756,
+      "stdoutBytes": 330,
+      "stdoutSha256": "12a1ba93d23f4262319058827ff6a1812423543436f429a7480a6b22343ebb54",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "characteristic": 0,
+        "isExact": false,
+        "isFieldDefault": true,
+        "isFieldNoProof": true,
+        "ngens": 1,
+        "prec": 80,
+        "precision": 80,
+        "repr": "Complex Interval Field with 80 bits of precision",
+        "to125Precision": 125,
+        "to53Repr": "Complex Interval Field with 53 bits of precision",
+        "to80Identity": true
+      }
+    },
+    {
+      "caseId": "construction-and-middle",
+      "status": "passed",
+      "wallNanoseconds": 332161968,
+      "userCpuNanoseconds": 5804074999,
+      "systemCpuNanoseconds": 79233000,
+      "maxRssKilobytes": 80908,
+      "stdoutBytes": 289,
+      "stdoutSha256": "9aea7e8a485dfb1f7fdc609944ccde0ee83a24ca332beac64150a38ba1a243c0",
+      "stderrBytes": 186,
+      "stderrSha256": "81080c78861691f3cbe51e64354c462341debe70da81a88497eac1c360863850",
+      "observation": {
+        "basePrecision": 91,
+        "baseRepr": "Real Interval Field with 91 bits of precision",
+        "functorRepr": "AlgebraicClosureFunctor",
+        "middleCached": true,
+        "middlePrecision": 91,
+        "middleRepr": "Complex Field with 91 bits of precision",
+        "reconstructs": true
+      }
+    },
+    {
+      "caseId": "generator-and-element",
+      "status": "passed",
+      "wallNanoseconds": 286193228,
+      "userCpuNanoseconds": 4794665999,
+      "systemCpuNanoseconds": 104426999,
+      "maxRssKilobytes": 70120,
+      "stdoutBytes": 673,
+      "stdoutSha256": "30c86aa31469ead3ea6555e72afca9c556b534ebbc1e7f115958461e54b6c2d5",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "explicitZeroSame": true,
+        "generator": {
+          "imag": {
+            "lower": "1.000000000000000000",
+            "repr": "1",
+            "upper": "1.000000000000000000"
+          },
+          "parent": "Complex Interval Field with 67 bits of precision",
+          "real": {
+            "lower": "0.0000000000000000000",
+            "repr": "0",
+            "upper": "-0.0000000000000000000"
+          },
+          "repr": "1*I"
+        },
+        "invalidGenerator": {
+          "message": "n must be 0",
+          "type": "IndexError"
+        },
+        "parentIdentity": true,
+        "square": {
+          "imag": {
+            "lower": "0.0000000000000000000",
+            "repr": "0",
+            "upper": "-0.0000000000000000000"
+          },
+          "parent": "Complex Interval Field with 67 bits of precision",
+          "real": {
+            "lower": "-1.000000000000000000",
+            "repr": "-1",
+            "upper": "-1.000000000000000000"
+          },
+          "repr": "-1"
+        }
+      }
+    },
+    {
+      "caseId": "constants",
+      "status": "passed",
+      "wallNanoseconds": 340868448,
+      "userCpuNanoseconds": 5868316000,
+      "systemCpuNanoseconds": 90096999,
+      "maxRssKilobytes": 81364,
+      "stdoutBytes": 1656,
+      "stdoutSha256": "57ee45a096db3022808ebefd3c4ed35e7a030a0dcebaf6c4be5187fb15fee523",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "pi": {
+          "imag": {
+            "lower": "0.00000000000000000000000000000",
+            "repr": "0",
+            "upper": "-0.00000000000000000000000000000"
+          },
+          "parent": "Complex Interval Field with 100 bits of precision",
+          "real": {
+            "lower": "3.1415926535897932384626433832",
+            "repr": "3.14159265358979323846264338328?",
+            "upper": "3.1415926535897932384626433833"
+          },
+          "repr": "3.14159265358979323846264338328?"
+        },
+        "zeta0": {
+          "message": "cannot access local variable 'x' where it is not associated with a value",
+          "type": "UnboundLocalError"
+        },
+        "zeta1": {
+          "imag": {
+            "lower": "0.00000000000000000000000000000",
+            "repr": "0",
+            "upper": "-0.00000000000000000000000000000"
+          },
+          "parent": "Complex Interval Field with 100 bits of precision",
+          "real": {
+            "lower": "1.0000000000000000000000000000",
+            "repr": "1",
+            "upper": "1.0000000000000000000000000000"
+          },
+          "repr": "1"
+        },
+        "zeta2": {
+          "imag": {
+            "lower": "0.00000000000000000000000000000",
+            "repr": "0",
+            "upper": "-0.00000000000000000000000000000"
+          },
+          "parent": "Complex Interval Field with 100 bits of precision",
+          "real": {
+            "lower": "-1.0000000000000000000000000000",
+            "repr": "-1",
+            "upper": "-1.0000000000000000000000000000"
+          },
+          "repr": "-1"
+        },
+        "zeta5": {
+          "imag": {
+            "lower": "0.95105651629515357211643933337",
+            "repr": "0.95105651629515357211643933338?",
+            "upper": "0.95105651629515357211643933339"
+          },
+          "parent": "Complex Interval Field with 100 bits of precision",
+          "real": {
+            "lower": "0.30901699437494742410229341718",
+            "repr": "0.30901699437494742410229341719?",
+            "upper": "0.30901699437494742410229341719"
+          },
+          "repr": "0.30901699437494742410229341719? + 0.95105651629515357211643933338?*I"
+        },
+        "zetaNegative": {
+          "message": "cannot access local variable 'x' where it is not associated with a value",
+          "type": "UnboundLocalError"
+        }
+      }
+    },
+    {
+      "caseId": "scientific-notation",
+      "status": "passed",
+      "wallNanoseconds": 473265687,
+      "userCpuNanoseconds": 6604825000,
+      "systemCpuNanoseconds": 110762000,
+      "maxRssKilobytes": 112828,
+      "stdoutBytes": 230,
+      "stdoutSha256": "3cc6037c1e6eebf454631fe43ac9d0fe89e1c99e2e73641348c89e85a2579157",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "after": true,
+        "before": false,
+        "ordinary": "0.025000000000000002? + 2*I",
+        "restored": "0.025000000000000002? + 2*I",
+        "scientific": "2.5000000000000002?e-2 + 2*I",
+        "setterResult": null
+      }
+    },
+    {
+      "caseId": "random-elements",
+      "status": "passed",
+      "wallNanoseconds": 349254488,
+      "userCpuNanoseconds": 5970934999,
+      "systemCpuNanoseconds": 84239000,
+      "maxRssKilobytes": 81644,
+      "stdoutBytes": 450,
+      "stdoutSha256": "46233da0fba48b41146570573e88a8b56c66d512f521f25932404fdd0fd0fa2c",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "imagWithinBounds": true,
+        "parentIdentity": true,
+        "realWithinBounds": true,
+        "seedRepeat": true,
+        "value": {
+          "imag": {
+            "lower": "19.3404213267211",
+            "repr": "19.340421326721128?",
+            "upper": "19.3404213267212"
+          },
+          "parent": "Complex Interval Field with 53 bits of precision",
+          "real": {
+            "lower": "13.6225736387011",
+            "repr": "13.622573638701129?",
+            "upper": "13.6225736387012"
+          },
+          "repr": "13.622573638701129? + 19.340421326721128?*I"
+        }
+      }
+    },
+    {
+      "caseId": "rectangular-semantics",
+      "status": "passed",
+      "wallNanoseconds": 470727697,
+      "userCpuNanoseconds": 6010972000,
+      "systemCpuNanoseconds": 97852999,
+      "maxRssKilobytes": 113408,
+      "stdoutBytes": 786,
+      "stdoutSha256": "d25c3776dc5cc150a27d79b30ba41574decb0309a0509aed1794910653bbe8de",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "box": {
+          "imag": {
+            "lower": "3.00000000000000",
+            "repr": "4.?",
+            "upper": "4.00000000000000"
+          },
+          "parent": "Complex Interval Field with 53 bits of precision",
+          "real": {
+            "lower": "-2.00000000000000",
+            "repr": "0.?e1",
+            "upper": "2.00000000000000"
+          },
+          "repr": "0.?e1 + 4.?*I"
+        },
+        "boxContainsCorners": true,
+        "boxEndpoints": [
+          "-2.00000000000000 + 3.00000000000000*I",
+          "2.00000000000000 + 4.00000000000000*I",
+          "-2.00000000000000 + 4.00000000000000*I",
+          "2.00000000000000 + 3.00000000000000*I"
+        ],
+        "divisionByZeroBox": {
+          "imag": {
+            "lower": "NaN",
+            "repr": "[.. NaN ..]",
+            "upper": "NaN"
+          },
+          "parent": "Complex Interval Field with 53 bits of precision",
+          "real": {
+            "lower": "NaN",
+            "repr": "[.. NaN ..]",
+            "upper": "NaN"
+          },
+          "repr": "[.. NaN ..] + [.. NaN ..]*I"
+        },
+        "overlapSelf": true,
+        "zeroInDenominator": true
+      }
+    },
+    {
+      "caseId": "precision-enclosures",
+      "status": "passed",
+      "wallNanoseconds": 359559588,
+      "userCpuNanoseconds": 6169541000,
+      "systemCpuNanoseconds": 128510999,
+      "maxRssKilobytes": 80500,
+      "stdoutBytes": 1890,
+      "stdoutSha256": "d699ccce5ac7c4fcbc2d41a2e42dab74281e0a193b9089ab1704e1c55c4b5213",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "observations": [
+          {
+            "box": {
+              "imag": {
+                "lower": "0.00",
+                "repr": "0",
+                "upper": "-0.00"
+              },
+              "parent": "Complex Interval Field with 10 bits of precision",
+              "real": {
+                "lower": "0.33",
+                "repr": "0.334?",
+                "upper": "0.34"
+              },
+              "repr": "0.334?"
+            },
+            "containsExactThird": true,
+            "diameter": "0.00049",
+            "precision": 10
+          },
+          {
+            "box": {
+              "imag": {
+                "lower": "0.000000000000000",
+                "repr": "0",
+                "upper": "-0.000000000000000"
+              },
+              "parent": "Complex Interval Field with 53 bits of precision",
+              "real": {
+                "lower": "0.333333333333333",
+                "repr": "0.3333333333333334?",
+                "upper": "0.333333333333334"
+              },
+              "repr": "0.3333333333333334?"
+            },
+            "containsExactThird": true,
+            "diameter": "5.55111512312578e-17",
+            "precision": 53
+          },
+          {
+            "box": {
+              "imag": {
+                "lower": "0.00000000000000000000000000000",
+                "repr": "0",
+                "upper": "-0.00000000000000000000000000000"
+              },
+              "parent": "Complex Interval Field with 100 bits of precision",
+              "real": {
+                "lower": "0.33333333333333333333333333333",
+                "repr": "0.333333333333333333333333333334?",
+                "upper": "0.33333333333333333333333333334"
+              },
+              "repr": "0.333333333333333333333333333334?"
+            },
+            "containsExactThird": true,
+            "diameter": "3.9443045261050590270586428264e-31",
+            "precision": 100
+          },
+          {
+            "box": {
+              "imag": {
+                "lower": "0.0000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "repr": "0",
+                "upper": "-0.0000000000000000000000000000000000000000000000000000000000000000000000000000"
+              },
+              "parent": "Complex Interval Field with 256 bits of precision",
+              "real": {
+                "lower": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333",
+                "repr": "0.33333333333333333333333333333333333333333333333333333333333333333333333333334?",
+                "upper": "0.3333333333333333333333333333333333333333333333333333333333333333333333333334"
+              },
+              "repr": "0.33333333333333333333333333333333333333333333333333333333333333333333333333334?"
+            },
+            "containsExactThird": true,
+            "diameter": "4.318084277547222312693175931400199785558000182218140692511851735084295901581e-78",
+            "precision": 256
+          }
+        ]
+      }
+    }
+  ]
+}
