@@ -1,0 +1,1422 @@
+{
+  "$id": "https://sagejs.org/schemas/clu-000691-sage-10.9-oracle-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "const": {
+    "artifactKind": "sagejs-m2-randstate-sage-10.9-oracle",
+    "clusterId": "clu-000691",
+    "execution": {
+      "freshProcessPerRepetition": true,
+      "repetitions": 5,
+      "timeoutSeconds": 300
+    },
+    "probe": {
+      "bytes": 7196,
+      "path": "probe_case.py",
+      "sha256": "09369adc70d04cf915b8bc0b2934fded28d03fbd4329746a0a602656420a3978"
+    },
+    "runs": [
+      {
+        "artifactKind": "sagejs-m2-randstate-sage-10.9-probe-run",
+        "benchmarks": {
+          "benchmarkLibc100000": {
+            "elapsedNanoseconds": [
+              504340,
+              500650,
+              500380,
+              501960,
+              498140
+            ],
+            "repetitions": 5
+          },
+          "benchmarkMt100000": {
+            "elapsedNanoseconds": [
+              648960,
+              654180,
+              650100,
+              647700,
+              659300
+            ],
+            "repetitions": 5
+          },
+          "moduleRandom100000": {
+            "elapsedNanoseconds": [
+              7555030,
+              6667410,
+              6440300,
+              6417350,
+              6418030
+            ],
+            "repetitions": 5
+          },
+          "pythonRandom100000": {
+            "elapsedNanoseconds": [
+              10562810,
+              10421889,
+              10357050,
+              10806580,
+              10361280
+            ],
+            "repetitions": 5
+          }
+        },
+        "core": {
+          "cRandomEqualsModuleRandom": {
+            "direct": 2008037228,
+            "equal": true,
+            "module": 2008037228
+          },
+          "contextIsolation": {
+            "after": [
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "before": 1527565919,
+            "enterIdentity": true,
+            "inner": [
+              935901756,
+              1651553309
+            ],
+            "matchesReference": true,
+            "reference": [
+              1527565919,
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "restoredAfterException": true
+          },
+          "doubleSequence": [
+            0.22437207488974298,
+            0.0350128835277268,
+            0.896369805079125,
+            0.759338949852345
+          ],
+          "explicitPythonSeed": [
+            0.32383276483316237,
+            323946139
+          ],
+          "initialSeed": 17,
+          "longSeedSequence": [
+            256056279774514099508607350947089272595,
+            139480515404391439980278156870895660987,
+            329203979432121923823208598867059759937
+          ],
+          "pythonRandom": {
+            "cachedIdentity": true,
+            "getrandbits37": 29981811329,
+            "random": 0.013558022446944151,
+            "randrange1000": 557
+          },
+          "randomSequences": {
+            "-12345": [
+              2092109815,
+              1031976728,
+              814094032,
+              2096529494
+            ],
+            "0": [
+              968665204,
+              1490187595,
+              43003183,
+              1984426947,
+              1745599944,
+              347717857
+            ],
+            "1": [
+              41400635,
+              1189998798,
+              1570822098,
+              102330983,
+              395371631,
+              1657570907
+            ]
+          },
+          "seedAliasIdentity": true,
+          "zzSeedSequence": [
+            48314508034782595865062786044921182484,
+            7497086257641698555926418311766340035,
+            92566492846713370208896410057953427714
+          ]
+        },
+        "host": {
+          "logicalCpus": 60,
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "release": "6.17.0-1022-gcp",
+          "system": "Linux"
+        },
+        "providerModulesAfter": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.saved_workspace",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesBefore": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providers": {
+          "gap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, \n  1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "gp": {
+            "status": "available",
+            "value": {
+              "random": "23289294"
+            }
+          },
+          "libc": {
+            "documentedNonPortable": true,
+            "values": [
+              1070075918,
+              1795195376,
+              63528819,
+              1904535505
+            ]
+          },
+          "libgap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "ntl": {
+            "status": "available",
+            "value": {
+              "ZZRandom10Pow40": "1495283511775355459459209288047895196007"
+            }
+          },
+          "pari": {
+            "status": "available",
+            "value": {
+              "random": "1821882730",
+              "seedType": "t_INT"
+            }
+          }
+        },
+        "repetition": 0,
+        "schemaVersion": 1,
+        "source": {
+          "bytes": 39542,
+          "path": "src/sage/misc/randstate.pyx",
+          "sha256": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+        },
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifactKind": "sagejs-m2-randstate-sage-10.9-probe-run",
+        "benchmarks": {
+          "benchmarkLibc100000": {
+            "elapsedNanoseconds": [
+              492220,
+              523160,
+              499140,
+              509480,
+              490920
+            ],
+            "repetitions": 5
+          },
+          "benchmarkMt100000": {
+            "elapsedNanoseconds": [
+              652690,
+              668940,
+              651140,
+              657740,
+              678650
+            ],
+            "repetitions": 5
+          },
+          "moduleRandom100000": {
+            "elapsedNanoseconds": [
+              7566530,
+              6531750,
+              6417720,
+              6431510,
+              6397570
+            ],
+            "repetitions": 5
+          },
+          "pythonRandom100000": {
+            "elapsedNanoseconds": [
+              10827380,
+              10754770,
+              10689930,
+              10778010,
+              10675790
+            ],
+            "repetitions": 5
+          }
+        },
+        "core": {
+          "cRandomEqualsModuleRandom": {
+            "direct": 2008037228,
+            "equal": true,
+            "module": 2008037228
+          },
+          "contextIsolation": {
+            "after": [
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "before": 1527565919,
+            "enterIdentity": true,
+            "inner": [
+              935901756,
+              1651553309
+            ],
+            "matchesReference": true,
+            "reference": [
+              1527565919,
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "restoredAfterException": true
+          },
+          "doubleSequence": [
+            0.22437207488974298,
+            0.0350128835277268,
+            0.896369805079125,
+            0.759338949852345
+          ],
+          "explicitPythonSeed": [
+            0.32383276483316237,
+            323946139
+          ],
+          "initialSeed": 17,
+          "longSeedSequence": [
+            256056279774514099508607350947089272595,
+            139480515404391439980278156870895660987,
+            329203979432121923823208598867059759937
+          ],
+          "pythonRandom": {
+            "cachedIdentity": true,
+            "getrandbits37": 29981811329,
+            "random": 0.013558022446944151,
+            "randrange1000": 557
+          },
+          "randomSequences": {
+            "-12345": [
+              2092109815,
+              1031976728,
+              814094032,
+              2096529494
+            ],
+            "0": [
+              968665204,
+              1490187595,
+              43003183,
+              1984426947,
+              1745599944,
+              347717857
+            ],
+            "1": [
+              41400635,
+              1189998798,
+              1570822098,
+              102330983,
+              395371631,
+              1657570907
+            ]
+          },
+          "seedAliasIdentity": true,
+          "zzSeedSequence": [
+            48314508034782595865062786044921182484,
+            7497086257641698555926418311766340035,
+            92566492846713370208896410057953427714
+          ]
+        },
+        "host": {
+          "logicalCpus": 60,
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "release": "6.17.0-1022-gcp",
+          "system": "Linux"
+        },
+        "providerModulesAfter": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.saved_workspace",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesBefore": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providers": {
+          "gap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, \n  1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "gp": {
+            "status": "available",
+            "value": {
+              "random": "23289294"
+            }
+          },
+          "libc": {
+            "documentedNonPortable": true,
+            "values": [
+              1070075918,
+              1795195376,
+              63528819,
+              1904535505
+            ]
+          },
+          "libgap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "ntl": {
+            "status": "available",
+            "value": {
+              "ZZRandom10Pow40": "1495283511775355459459209288047895196007"
+            }
+          },
+          "pari": {
+            "status": "available",
+            "value": {
+              "random": "1821882730",
+              "seedType": "t_INT"
+            }
+          }
+        },
+        "repetition": 1,
+        "schemaVersion": 1,
+        "source": {
+          "bytes": 39542,
+          "path": "src/sage/misc/randstate.pyx",
+          "sha256": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+        },
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifactKind": "sagejs-m2-randstate-sage-10.9-probe-run",
+        "benchmarks": {
+          "benchmarkLibc100000": {
+            "elapsedNanoseconds": [
+              500940,
+              495050,
+              497600,
+              495750,
+              498550
+            ],
+            "repetitions": 5
+          },
+          "benchmarkMt100000": {
+            "elapsedNanoseconds": [
+              652280,
+              663970,
+              661350,
+              658040,
+              654250
+            ],
+            "repetitions": 5
+          },
+          "moduleRandom100000": {
+            "elapsedNanoseconds": [
+              7908580,
+              6605650,
+              6475599,
+              6456061,
+              6464419
+            ],
+            "repetitions": 5
+          },
+          "pythonRandom100000": {
+            "elapsedNanoseconds": [
+              10815790,
+              10728440,
+              10709840,
+              10735940,
+              10705540
+            ],
+            "repetitions": 5
+          }
+        },
+        "core": {
+          "cRandomEqualsModuleRandom": {
+            "direct": 2008037228,
+            "equal": true,
+            "module": 2008037228
+          },
+          "contextIsolation": {
+            "after": [
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "before": 1527565919,
+            "enterIdentity": true,
+            "inner": [
+              935901756,
+              1651553309
+            ],
+            "matchesReference": true,
+            "reference": [
+              1527565919,
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "restoredAfterException": true
+          },
+          "doubleSequence": [
+            0.22437207488974298,
+            0.0350128835277268,
+            0.896369805079125,
+            0.759338949852345
+          ],
+          "explicitPythonSeed": [
+            0.32383276483316237,
+            323946139
+          ],
+          "initialSeed": 17,
+          "longSeedSequence": [
+            256056279774514099508607350947089272595,
+            139480515404391439980278156870895660987,
+            329203979432121923823208598867059759937
+          ],
+          "pythonRandom": {
+            "cachedIdentity": true,
+            "getrandbits37": 29981811329,
+            "random": 0.013558022446944151,
+            "randrange1000": 557
+          },
+          "randomSequences": {
+            "-12345": [
+              2092109815,
+              1031976728,
+              814094032,
+              2096529494
+            ],
+            "0": [
+              968665204,
+              1490187595,
+              43003183,
+              1984426947,
+              1745599944,
+              347717857
+            ],
+            "1": [
+              41400635,
+              1189998798,
+              1570822098,
+              102330983,
+              395371631,
+              1657570907
+            ]
+          },
+          "seedAliasIdentity": true,
+          "zzSeedSequence": [
+            48314508034782595865062786044921182484,
+            7497086257641698555926418311766340035,
+            92566492846713370208896410057953427714
+          ]
+        },
+        "host": {
+          "logicalCpus": 60,
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "release": "6.17.0-1022-gcp",
+          "system": "Linux"
+        },
+        "providerModulesAfter": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.saved_workspace",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesBefore": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providers": {
+          "gap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, \n  1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "gp": {
+            "status": "available",
+            "value": {
+              "random": "23289294"
+            }
+          },
+          "libc": {
+            "documentedNonPortable": true,
+            "values": [
+              1070075918,
+              1795195376,
+              63528819,
+              1904535505
+            ]
+          },
+          "libgap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "ntl": {
+            "status": "available",
+            "value": {
+              "ZZRandom10Pow40": "1495283511775355459459209288047895196007"
+            }
+          },
+          "pari": {
+            "status": "available",
+            "value": {
+              "random": "1821882730",
+              "seedType": "t_INT"
+            }
+          }
+        },
+        "repetition": 2,
+        "schemaVersion": 1,
+        "source": {
+          "bytes": 39542,
+          "path": "src/sage/misc/randstate.pyx",
+          "sha256": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+        },
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifactKind": "sagejs-m2-randstate-sage-10.9-probe-run",
+        "benchmarks": {
+          "benchmarkLibc100000": {
+            "elapsedNanoseconds": [
+              496860,
+              506580,
+              497110,
+              506140,
+              495860
+            ],
+            "repetitions": 5
+          },
+          "benchmarkMt100000": {
+            "elapsedNanoseconds": [
+              651380,
+              646260,
+              654360,
+              654760,
+              652840
+            ],
+            "repetitions": 5
+          },
+          "moduleRandom100000": {
+            "elapsedNanoseconds": [
+              7723880,
+              6763030,
+              6551120,
+              6556940,
+              6523600
+            ],
+            "repetitions": 5
+          },
+          "pythonRandom100000": {
+            "elapsedNanoseconds": [
+              10543860,
+              10483120,
+              10476370,
+              10482780,
+              10452349
+            ],
+            "repetitions": 5
+          }
+        },
+        "core": {
+          "cRandomEqualsModuleRandom": {
+            "direct": 2008037228,
+            "equal": true,
+            "module": 2008037228
+          },
+          "contextIsolation": {
+            "after": [
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "before": 1527565919,
+            "enterIdentity": true,
+            "inner": [
+              935901756,
+              1651553309
+            ],
+            "matchesReference": true,
+            "reference": [
+              1527565919,
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "restoredAfterException": true
+          },
+          "doubleSequence": [
+            0.22437207488974298,
+            0.0350128835277268,
+            0.896369805079125,
+            0.759338949852345
+          ],
+          "explicitPythonSeed": [
+            0.32383276483316237,
+            323946139
+          ],
+          "initialSeed": 17,
+          "longSeedSequence": [
+            256056279774514099508607350947089272595,
+            139480515404391439980278156870895660987,
+            329203979432121923823208598867059759937
+          ],
+          "pythonRandom": {
+            "cachedIdentity": true,
+            "getrandbits37": 29981811329,
+            "random": 0.013558022446944151,
+            "randrange1000": 557
+          },
+          "randomSequences": {
+            "-12345": [
+              2092109815,
+              1031976728,
+              814094032,
+              2096529494
+            ],
+            "0": [
+              968665204,
+              1490187595,
+              43003183,
+              1984426947,
+              1745599944,
+              347717857
+            ],
+            "1": [
+              41400635,
+              1189998798,
+              1570822098,
+              102330983,
+              395371631,
+              1657570907
+            ]
+          },
+          "seedAliasIdentity": true,
+          "zzSeedSequence": [
+            48314508034782595865062786044921182484,
+            7497086257641698555926418311766340035,
+            92566492846713370208896410057953427714
+          ]
+        },
+        "host": {
+          "logicalCpus": 60,
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "release": "6.17.0-1022-gcp",
+          "system": "Linux"
+        },
+        "providerModulesAfter": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.saved_workspace",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesBefore": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providers": {
+          "gap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, \n  1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "gp": {
+            "status": "available",
+            "value": {
+              "random": "23289294"
+            }
+          },
+          "libc": {
+            "documentedNonPortable": true,
+            "values": [
+              1070075918,
+              1795195376,
+              63528819,
+              1904535505
+            ]
+          },
+          "libgap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "ntl": {
+            "status": "available",
+            "value": {
+              "ZZRandom10Pow40": "1495283511775355459459209288047895196007"
+            }
+          },
+          "pari": {
+            "status": "available",
+            "value": {
+              "random": "1821882730",
+              "seedType": "t_INT"
+            }
+          }
+        },
+        "repetition": 3,
+        "schemaVersion": 1,
+        "source": {
+          "bytes": 39542,
+          "path": "src/sage/misc/randstate.pyx",
+          "sha256": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+        },
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifactKind": "sagejs-m2-randstate-sage-10.9-probe-run",
+        "benchmarks": {
+          "benchmarkLibc100000": {
+            "elapsedNanoseconds": [
+              506160,
+              492110,
+              502020,
+              491210,
+              503330
+            ],
+            "repetitions": 5
+          },
+          "benchmarkMt100000": {
+            "elapsedNanoseconds": [
+              653640,
+              658080,
+              657000,
+              669100,
+              642030
+            ],
+            "repetitions": 5
+          },
+          "moduleRandom100000": {
+            "elapsedNanoseconds": [
+              8286410,
+              6538470,
+              6599690,
+              6519170,
+              6558180
+            ],
+            "repetitions": 5
+          },
+          "pythonRandom100000": {
+            "elapsedNanoseconds": [
+              10665630,
+              10587960,
+              10600029,
+              10581429,
+              10578170
+            ],
+            "repetitions": 5
+          }
+        },
+        "core": {
+          "cRandomEqualsModuleRandom": {
+            "direct": 2008037228,
+            "equal": true,
+            "module": 2008037228
+          },
+          "contextIsolation": {
+            "after": [
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "before": 1527565919,
+            "enterIdentity": true,
+            "inner": [
+              935901756,
+              1651553309
+            ],
+            "matchesReference": true,
+            "reference": [
+              1527565919,
+              891959955,
+              1280291834,
+              1102985375,
+              411435011
+            ],
+            "restoredAfterException": true
+          },
+          "doubleSequence": [
+            0.22437207488974298,
+            0.0350128835277268,
+            0.896369805079125,
+            0.759338949852345
+          ],
+          "explicitPythonSeed": [
+            0.32383276483316237,
+            323946139
+          ],
+          "initialSeed": 17,
+          "longSeedSequence": [
+            256056279774514099508607350947089272595,
+            139480515404391439980278156870895660987,
+            329203979432121923823208598867059759937
+          ],
+          "pythonRandom": {
+            "cachedIdentity": true,
+            "getrandbits37": 29981811329,
+            "random": 0.013558022446944151,
+            "randrange1000": 557
+          },
+          "randomSequences": {
+            "-12345": [
+              2092109815,
+              1031976728,
+              814094032,
+              2096529494
+            ],
+            "0": [
+              968665204,
+              1490187595,
+              43003183,
+              1984426947,
+              1745599944,
+              347717857
+            ],
+            "1": [
+              41400635,
+              1189998798,
+              1570822098,
+              102330983,
+              395371631,
+              1657570907
+            ]
+          },
+          "seedAliasIdentity": true,
+          "zzSeedSequence": [
+            48314508034782595865062786044921182484,
+            7497086257641698555926418311766340035,
+            92566492846713370208896410057953427714
+          ]
+        },
+        "host": {
+          "logicalCpus": 60,
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "release": "6.17.0-1022-gcp",
+          "system": "Linux"
+        },
+        "providerModulesAfter": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.saved_workspace",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesBefore": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.gap",
+          "sage.libs.gap.element",
+          "sage.libs.gap.libgap",
+          "sage.libs.gap.util",
+          "sage.libs.ntl",
+          "sage.libs.ntl.all",
+          "sage.libs.ntl.convert",
+          "sage.libs.ntl.error",
+          "sage.libs.ntl.ntl_GF2",
+          "sage.libs.ntl.ntl_GF2E",
+          "sage.libs.ntl.ntl_GF2EContext",
+          "sage.libs.ntl.ntl_GF2EX",
+          "sage.libs.ntl.ntl_GF2X",
+          "sage.libs.ntl.ntl_ZZ",
+          "sage.libs.ntl.ntl_ZZX",
+          "sage.libs.ntl.ntl_ZZ_p",
+          "sage.libs.ntl.ntl_ZZ_pContext",
+          "sage.libs.ntl.ntl_ZZ_pE",
+          "sage.libs.ntl.ntl_ZZ_pEContext",
+          "sage.libs.ntl.ntl_ZZ_pEX",
+          "sage.libs.ntl.ntl_ZZ_pX",
+          "sage.libs.ntl.ntl_lzz_p",
+          "sage.libs.ntl.ntl_lzz_pContext",
+          "sage.libs.ntl.ntl_lzz_pX",
+          "sage.libs.ntl.ntl_mat_GF2",
+          "sage.libs.ntl.ntl_mat_GF2E",
+          "sage.libs.ntl.ntl_mat_ZZ",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providers": {
+          "gap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, \n  1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "gp": {
+            "status": "available",
+            "value": {
+              "random": "23289294"
+            }
+          },
+          "libc": {
+            "documentedNonPortable": true,
+            "values": [
+              1070075918,
+              1795195376,
+              63528819,
+              1904535505
+            ]
+          },
+          "libgap": {
+            "status": "available",
+            "value": {
+              "classic35": "[ 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1 ]",
+              "random1To10Pow50": "1496738263332555434474532297768680634540939580077"
+            }
+          },
+          "ntl": {
+            "status": "available",
+            "value": {
+              "ZZRandom10Pow40": "1495283511775355459459209288047895196007"
+            }
+          },
+          "pari": {
+            "status": "available",
+            "value": {
+              "random": "1821882730",
+              "seedType": "t_INT"
+            }
+          }
+        },
+        "repetition": 4,
+        "schemaVersion": 1,
+        "source": {
+          "bytes": 39542,
+          "path": "src/sage/misc/randstate.pyx",
+          "sha256": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+        },
+        "stderrBytes": 0,
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "schemaVersion": 1
+  },
+  "title": "sage-10.9-oracle-v1"
+}

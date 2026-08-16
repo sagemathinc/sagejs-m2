@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-randstate-000691",
+  "title": "M2 randstate cluster",
+  "lane": "compiler-runtime",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-000691, implementing the complete portable sage.misc.randstate selected surface only if exact Sage 10.9 semantics are feasible, otherwise closing a deterministic fail-closed bounded-feasibility plan.",
+  "base_commit": "28096f1f9047570db8edc47783680294a39ca6fe",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000691/"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 sage.misc.randstate"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 differential oracle for every selected operation and occurrence"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
