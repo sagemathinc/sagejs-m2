@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "planId": "sagejs-m1-audit-v1",
+  "manifest": {
+    "file": "manifest.json",
+    "schemaVersion": 1,
+    "generatorVersion": 1,
+    "verifyAllArtifacts": true
+  },
+  "artifactContracts": [
+    { "name": "reference-areas.jsonl", "format": "jsonl" },
+    { "name": "documented-modules.jsonl", "format": "jsonl" },
+    { "name": "source-files.jsonl", "format": "jsonl" },
+    { "name": "public-symbol-candidates.jsonl", "format": "jsonl" },
+    { "name": "package-manifests.jsonl", "format": "jsonl" },
+    { "name": "public-export-candidates.jsonl", "format": "jsonl" },
+    { "name": "native-doctests.jsonl.gz", "format": "jsonl-gzip", "required": false },
+    { "name": "reviewed-capability-assignments.jsonl", "format": "jsonl", "required": false }
+  ],
+  "populations": [
+    {
+      "id": "reference-areas",
+      "selection": "census",
+      "authority": "authoritative",
+      "source": {
+        "artifact": "reference-areas.jsonl",
+        "identity": { "prefix": "reference-area", "fields": [{ "scope": "row", "pointer": "/id" }] },
+        "payload": "row"
+      }
+    },
+    {
+      "id": "packages",
+      "selection": "census",
+      "authority": "authoritative",
+      "source": {
+        "artifact": "package-manifests.jsonl",
+        "identity": { "prefix": "package", "fields": [{ "scope": "row", "pointer": "/name" }] },
+        "payload": "row"
+      }
+    },
+    {
+      "id": "documented-module-source-links",
+      "selection": "sample",
+      "authority": "preliminary",
+      "reason": "The present artifact is the lexical M1 seed; the independent Sphinx inventory is not yet integrated into the root manifest.",
+      "source": {
+        "artifact": "documented-modules.jsonl",
+        "arrayPointer": "/documentationLocations",
+        "identity": {
+          "prefix": "documented-module-source-link",
+          "fields": [
+            { "scope": "row", "pointer": "/module" },
+            { "scope": "record", "pointer": "/path" },
+            { "scope": "record", "pointer": "/line" }
+          ]
+        },
+        "payload": "record"
+      }
+    },
+    {
+      "id": "source-records-and-classifications",
+      "selection": "sample",
+      "authority": "authoritative",
+      "source": {
+        "artifact": "source-files.jsonl",
+        "identity": { "prefix": "source-record", "fields": [{ "scope": "row", "pointer": "/path" }] },
+        "payload": "row"
+      }
+    },
+    {
+      "id": "flattened-public-symbol-facts",
+      "selection": "sample",
+      "authority": "preliminary",
+      "reason": "Top-level lexical candidates are not the reviewed public-symbol denominator.",
+      "source": {
+        "artifact": "public-symbol-candidates.jsonl",
+        "arrayPointer": "/symbols",
+        "identity": {
+          "prefix": "public-symbol-candidate",
+          "fields": [
+            { "scope": "row", "pointer": "/path" },
+            { "scope": "record", "pointer": "/name" },
+            { "scope": "record", "pointer": "/line" }
+          ]
+        },
+        "payload": "record"
+      }
+    },
+    {
+      "id": "flattened-namespace-export-facts",
+      "selection": "sample",
+      "authority": "preliminary",
+      "reason": "The export graph is generated evidence; the final reviewed public-export denominator is not yet declared.",
+      "source": {
+        "artifact": "public-export-candidates.jsonl",
+        "arrayPointer": "/resolvedPublicBindings",
+        "identity": {
+          "prefix": "namespace-export",
+          "fields": [
+            { "scope": "row", "pointer": "/module" },
+            { "scope": "record", "pointer": "/name" }
+          ]
+        },
+        "payload": "record"
+      }
+    },
+    {
+      "id": "native-parsed-doctest-examples-and-metadata",
+      "selection": "sample",
+      "authority": "pending",
+      "reason": "The Sage-native parsed doctest shards and their artifact contract are not yet integrated.",
+      "source": {
+        "artifact": "native-doctests.jsonl.gz",
+        "identity": { "prefix": "native-doctest", "fields": [{ "scope": "row", "pointer": "/id" }] },
+        "payload": "row"
+      }
+    },
+    {
+      "id": "generated-fact-to-cluster-assignments",
+      "selection": "sample",
+      "authority": "pending",
+      "reason": "Reviewed one-primary-cluster-or-unresolved assignments do not exist yet.",
+      "source": {
+        "artifact": "reviewed-capability-assignments.jsonl",
+        "identity": { "prefix": "capability-assignment", "fields": [{ "scope": "row", "pointer": "/factId" }] },
+        "payload": "row"
+      }
+    }
+  ],
+  "frameReconciliations": [
+    { "id": "reference-areas", "status": "pending", "reason": "Pinned Sphinx reference-toctree frame adapter is not yet integrated." },
+    { "id": "documented-modules", "status": "pending", "reason": "Pinned Sphinx directives and Python-domain inventory are not yet integrated into the root manifest." },
+    { "id": "source-files", "status": "pending", "reason": "The independent pinned Git-tree frame is not yet serialized as a contracted audit input." },
+    { "id": "public-symbols", "status": "pending", "reason": "The reviewed public-symbol artifact and independent union frame do not exist yet." },
+    { "id": "doctests", "status": "pending", "reason": "Native parser reconciliation against prompt locations is not yet integrated." },
+    { "id": "packages", "status": "pending", "reason": "The independent build/pkgs directory frame is not yet serialized as a separate contracted audit input." },
+    { "id": "cluster-assignments", "status": "pending", "reason": "The generated fact universe and reviewed assignments do not exist yet." }
+  ],
+  "riskSupplements": [
+    {
+      "populationId": "source-records-and-classifications",
+      "strata": [
+        { "id": "source-extension", "scope": "row", "pointer": "/extension" },
+        { "id": "source-classification", "scope": "row", "pointer": "/classification" }
+      ]
+    },
+    {
+      "populationId": "flattened-public-symbol-facts",
+      "strata": [{ "id": "symbol-kind", "scope": "record", "pointer": "/kind" }]
+    },
+    {
+      "populationId": "packages",
+      "strata": [
+        { "id": "package-type", "scope": "row", "pointer": "/declared/type" },
+        { "id": "math-marker", "scope": "row", "pointer": "/declared/markers/math" },
+        { "id": "license-declaration-status", "scope": "row", "pointer": "/documentation/license/declarationStatus", "missingValue": "absent-document" }
+      ]
+    }
+  ]
+}
