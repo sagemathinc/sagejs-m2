@@ -1,0 +1,46 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-puiseux-series",
+  "title": "M2 PuiseuxSeriesRing calibrated pilot",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 14 PuiseuxSeriesRing operations in frozen cluster clu-004868 with exact Sage 10.9 workflows, prerequisite and rational-exponent representation analysis, differential/invariant oracles, resource benchmarks, and either a complete portable implementation or closed bounded-feasibility work packages",
+  "base_commit": "d840fcbcd333bc095cb76d52b64f8349802f1f02",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-004868/",
+    "src/baselib/series.py",
+    "test/series.cjs"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.rings.puiseux_series_ring",
+    "docs/sage-compatibility/m2/pilot-selection.json#clu-004868"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 exact workflow transcripts",
+      "Deterministic rational-exponent invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
