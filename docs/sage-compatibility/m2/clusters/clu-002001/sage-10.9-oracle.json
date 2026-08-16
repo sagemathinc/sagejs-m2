@@ -1,0 +1,125 @@
+{
+  "authority": {
+    "captureScriptSha256": "6121fb60fa6b547db8337353f289195d3da348e951ea5685def13e99083beffe",
+    "python": "3.12.13",
+    "release": "Sage 10.9",
+    "sourceBytes": 43021,
+    "sourcePath": "/home/user/opt/sage-10.9/lib/python3.12/site-packages/sage/coding/information_set_decoder.py",
+    "sourceSha256": "bca0d7112e303f5cd34a1433693f5c4ff8e22eae263192ef0b205c437ae80692"
+  },
+  "independentInvariants": {
+    "algorithmRecoveredExpected": true,
+    "decoderRecoveredExpected": true,
+    "expectedCodeword": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "generatorTimesMessage": true,
+    "receivedDistanceOne": true
+  },
+  "schemaVersion": 1,
+  "selectedSurface": {
+    "InformationSetAlgorithm": {
+      "calibrateError": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "decodeError": {
+        "message": "",
+        "type": "NotImplementedError"
+      },
+      "decodingInterval": [
+        0,
+        1
+      ],
+      "name": "Abstract",
+      "parameters": {
+        "probe": 7
+      },
+      "timeEstimateError": {
+        "message": "",
+        "type": "NotImplementedError"
+      }
+    },
+    "LeeBrickellISDAlgorithm": {
+      "calibratedParameters": {
+        "search_size": 1
+      },
+      "calibratedTimeEstimateFinitePositive": true,
+      "decoded": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "distance": 1,
+      "invalidLargeSearch": {
+        "message": "The search size parameter has to be at most the maximal number of allowed errors",
+        "type": "ValueError"
+      },
+      "invalidNegativeSearch": {
+        "message": "The search size parameter has to be a positive integer",
+        "type": "ValueError"
+      },
+      "isCodeword": true,
+      "parameters": {
+        "search_size": 1
+      }
+    },
+    "LinearCodeInformationSetDecoder": {
+      "algorithmName": "Lee-Brickell",
+      "decoded": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "decodingInterval": [
+        0,
+        1
+      ],
+      "decodingRadius": 1,
+      "invalidAlgorithm": {
+        "message": "Unknown ISD algorithm 'missing'. The known algorithms are ['Lee-Brickell'].",
+        "type": "ValueError"
+      },
+      "invalidInterval": {
+        "message": "number_errors should be a positive integer or a valid interval within the positive integers",
+        "type": "ValueError"
+      },
+      "knownAlgorithms": [
+        "Lee-Brickell"
+      ]
+    }
+  },
+  "signatures": {
+    "InformationSetAlgorithm": {
+      "calibrate": "(self)",
+      "decode": "(self, r)",
+      "decoding_interval": "(self)",
+      "name": "(self)",
+      "parameters": "(self)",
+      "time_estimate": "(self)"
+    },
+    "LeeBrickellISDAlgorithm": {
+      "calibrate": "(self)",
+      "decode": "(self, r)"
+    },
+    "LinearCodeInformationSetDecoder": {
+      "algorithm": "(self)",
+      "decoding_interval": "(self)",
+      "decoding_radius": "(self)",
+      "known_algorithms": "(dictionary=False)"
+    },
+    "classes": {
+      "InformationSetAlgorithm": "(code, decoding_interval, algorithm_name, parameters=None)",
+      "LeeBrickellISDAlgorithm": "(code, decoding_interval, search_size=None)",
+      "LinearCodeInformationSetDecoder": "(code, number_errors, algorithm=None, **kwargs)"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-002001",
+  "reviewedEvidenceCommit": "178f56c0dcaadded72c9afe7954edafa286adf5e",
+  "decision": "accepted",
+  "disposition": "bounded-feasibility",
+  "reviewMode": "independent-read-only-git-archive",
+  "checks": {
+    "frozenSurfaceComplete": "passed",
+    "sageOracleQualified": "passed",
+    "independentInvariants": "passed",
+    "providerBoundaryQualified": "passed-with-explicit-in-process-limitation",
+    "benchmarkBounded": "passed",
+    "prerequisiteDecisionDerived": "passed",
+    "finitePackagePartition": "passed"
+  },
+  "acceptedLimitations": [
+    "Sage 10.9 artifacts are bound to capture-script hashes rather than regenerated on hosts without Sage.",
+    "Provider tracing observes imports and child processes but cannot exclude in-process calls; provider independence remains unresolved.",
+    "The benchmark is limited to seeded binary one-error search-size-1 cases at [16,8], [32,16], and [64,32].",
+    "Implementation, q-ary/multiple-error ladders, and four-platform receipts remain gates of later work packages."
+  ],
+  "blockingFindings": []
+}
