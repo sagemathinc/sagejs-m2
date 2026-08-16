@@ -47,10 +47,20 @@
       "commit": "da99e45425dadf04e5b3069d451594acba1ea335",
       "workspace_fingerprint": "2bb4bf781aa6e39c9dbd4cf522ad85786832c3be0d6ef212e71d6bbf28607347",
       "platform": "linux-x64"
+    },
+    {
+      "command": "env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-001909/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 14.982,
+      "started_at": "2026-08-16T12:32:08.804Z",
+      "commit": "ffa25dc0887eeec25921697b46ef8aab75c837b8",
+      "workspace_fingerprint": "2913e8a4d1dbf701f7325eafc0b464e450860b04d9608fc226cf272253360367",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
-    "summary": "Lane-reviewed bounded-feasibility candidate for clu-001909. Exact receipts account for 25 operations, 218 occurrences, and 298 Singular clues; the compute-vm measurement binds the pinned Sage 10.9 source, 481 passing doctests, semantic invariants, a sparse benchmark ladder, and the forbidden provider footprint. Four finite provider-free packages partition every operation and occurrence exactly once.",
+    "summary": "Lane-reviewed bounded-feasibility candidate for clu-001909. Exact receipts account for 25 operations, 218 occurrences, and 298 Singular clues; readelf distinguishes 11 direct DT_NEEDED libraries (including libSingular for every extension) from ldd's 20-library transitive closure, and parent-only RSS is explicitly scoped. Four finite provider-free packages partition every operation and occurrence exactly once with an acyclic dependency receipt. Windows x64 is not applicable only to this documentation lane; every implementation package still requires native Windows evidence or a tested same-source fallback.",
     "risks": [
       "The trace has module-provider authority but no exact static-line proof; 80 clues mean only unobserved in the completed selected workflow.",
       "The ring/debug/resource portion exposes provider-owned representations, so integration must preserve the explicit semantic split rather than add pointer-shaped shims.",
