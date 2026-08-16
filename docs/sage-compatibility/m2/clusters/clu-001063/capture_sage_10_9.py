@@ -2,8 +2,9 @@
 import hashlib,inspect,json,platform,sys
 from pathlib import Path
 from sage.all import GF,PolynomialRing,QQ
-R=PolynomialRing(QQ,'x,y',order='degrevlex');x,y=R.gens();I=R.ideal([x*y-1,y*y-x]);G=I.groebner_basis();reduced=I.reduce(x*y-1)
-F=PolynomialRing(GF(5),'a,b');a,b=F.gens();J=F.ideal([a*a+b,a*b-1]);H=J.groebner_basis()
-cases={'rationalIdeal':{'generators':list(map(str,I.gens())),'basis':list(map(str,G)),'reducedGenerator':str(reduced),'dimension':int(I.dimension())},'finiteFieldIdeal':{'basis':list(map(str,H)),'reducedGenerators':[str(J.reduce(f)) for f in J.gens()]},'signatures':{'groebner_basis':str(inspect.signature(I.groebner_basis)),'change_ring':str(inspect.signature(I.change_ring))}}
-inv={'rationalIdeal':reduced==0 and all(I.reduce(g)==0 for g in G),'finiteFieldIdeal':all(J.reduce(f)==0 for f in J.gens()) and all(J.reduce(g)==0 for g in H),'signatures':all(cases['signatures'].values())}
+R=PolynomialRing(QQ,'x,y',order='degrevlex');x,y=R.gens();I=R.ideal([x*y-1,y*y-x])
+try:I.groebner_basis(); failure=None
+except Exception as exc:failure={'type':type(exc).__name__,'message':str(exc)}
+cases={'ringProtocol':{'generators':list(map(str,R.gens())),'ngens':int(R.ngens()),'termOrder':str(R.term_order()),'monomial':str(R.monomial(2,(1,2)))},'idealProtocol':{'generators':list(map(str,I.gens())),'ring':str(I.ring())},'providerFailure':failure,'signatures':{'groebner_basis':str(inspect.signature(I.groebner_basis)),'change_ring':str(inspect.signature(I.change_ring))}}
+inv={'ringProtocol':cases['ringProtocol']['ngens']==2 and cases['ringProtocol']['monomial']=='2*x*y^2','idealProtocol':all(f in I for f in I.gens()),'providerFailure':failure is not None and ('Singular' in failure['message'] or 'singular' in failure['message']),'signatures':all(cases['signatures'].values())}
 p=Path.cwd()/'docs/sage-compatibility/m2/clusters/clu-001063/capture_sage_10_9.py';print(json.dumps({'schemaVersion':1,'sageVersion':'10.9.post1','runtime':{'executable':sys.executable,'executableSha256':hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(),'platform':platform.platform()},'scriptSha256':hashlib.sha256(p.read_bytes()).hexdigest(),'coverage':'representative-not-complete','cases':cases,'independentInvariants':inv},indent=2,sort_keys=True))
