@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-pq-tree-runtime-measurement",
+  "clusterId": "clu-005118",
+  "target": {
+    "commit": "8ac86b4c690301bd6f2ec603cadc79f3eb91bf31",
+    "node": "v26.7.0"
+  },
+  "host": {
+    "hostname": "project-52d00914-04c1-4c7a-83d6-69240c2570f1",
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "6.17.0-1022-gcp",
+    "logicalCpuCount": 16,
+    "cpuModel": "AMD EPYC 7B13",
+    "totalMemoryBytes": 67418693632
+  },
+  "implementation": {
+    "path": "src/lib/sage/graphs/pq_trees.py",
+    "bytes": 12394,
+    "lines": 357,
+    "sha256": "7a34bc1d21d392515893ba15a3c773b7675566c6552d48cc652ebe2d7d7d08a6",
+    "imports": [
+      "__future__",
+      "itertools",
+      "typing"
+    ]
+  },
+  "benchmark": [
+    {
+      "familySize": 8,
+      "repetitions": 7,
+      "wallNanoseconds": [
+        70774665,
+        42596216,
+        47270487,
+        35908327,
+        41450577,
+        35847447,
+        40001687
+      ],
+      "medianWallNanoseconds": 41450577,
+      "minimumWallNanoseconds": 35847447,
+      "maximumWallNanoseconds": 70774665,
+      "boundary": "end-to-end session.evaluate including generated-code execution; one session; first sample retained"
+    },
+    {
+      "familySize": 16,
+      "repetitions": 7,
+      "wallNanoseconds": [
+        85069143,
+        84758824,
+        96726392,
+        103784282,
+        83154484,
+        79825554,
+        80818523
+      ],
+      "medianWallNanoseconds": 84758824,
+      "minimumWallNanoseconds": 79825554,
+      "maximumWallNanoseconds": 103784282,
+      "boundary": "end-to-end session.evaluate including generated-code execution; one session; first sample retained"
+    },
+    {
+      "familySize": 32,
+      "repetitions": 7,
+      "wallNanoseconds": [
+        260163010,
+        254873720,
+        236749761,
+        241787792,
+        236484161,
+        247293071,
+        259225030
+      ],
+      "medianWallNanoseconds": 247293071,
+      "minimumWallNanoseconds": 236484161,
+      "maximumWallNanoseconds": 260163010,
+      "boundary": "end-to-end session.evaluate including generated-code execution; one session; first sample retained"
+    },
+    {
+      "familySize": 64,
+      "repetitions": 7,
+      "wallNanoseconds": [
+        1009050642,
+        935072738,
+        899198011,
+        928147138,
+        909281560,
+        905836919,
+        965289795
+      ],
+      "medianWallNanoseconds": 928147138,
+      "minimumWallNanoseconds": 899198011,
+      "maximumWallNanoseconds": 1009050642,
+      "boundary": "end-to-end session.evaluate including generated-code execution; one session; first sample retained"
+    },
+    {
+      "familySize": 128,
+      "repetitions": 7,
+      "wallNanoseconds": [
+        4773979931,
+        4682945148,
+        4699992677,
+        4739077694,
+        4619408413,
+        4634553992,
+        4653142770
+      ],
+      "medianWallNanoseconds": 4682945148,
+      "minimumWallNanoseconds": 4619408413,
+      "maximumWallNanoseconds": 4773979931,
+      "boundary": "end-to-end session.evaluate including generated-code execution; one session; first sample retained"
+    }
+  ],
+  "benchmarkCap": {
+    "maximumMeasuredFamilySize": 128,
+    "repetitionsPerCell": 7,
+    "rationale": "The evidence collector is capped below the 120-second lane budget; larger families belong to the retained post-integration performance ladder."
+  },
+  "dependencyScan": {
+    "manifestPaths": [
+      "package.json",
+      "packages/fflas/package.json",
+      "packages/flint-wasm/package.json",
+      "packages/flint/package.json",
+      "packages/graph/package.json",
+      "packages/m4ri/package.json",
+      "packages/native-darwin-arm64/package.json",
+      "packages/native-linux-arm64/package.json",
+      "packages/native-linux-x64/package.json",
+      "packages/native-win32-x64/package.json"
+    ],
+    "dependencyNames": [
+      "@astral-sh/ruff-wasm-nodejs",
+      "@cortex-js/compute-engine",
+      "@cowasm/memfs",
+      "@sagemath/sagejs-darwin-arm64",
+      "@sagemath/sagejs-fflas",
+      "@sagemath/sagejs-flint",
+      "@sagemath/sagejs-graph",
+      "@sagemath/sagejs-linux-arm64",
+      "@sagemath/sagejs-linux-x64",
+      "@sagemath/sagejs-m4ri",
+      "@sagemath/sagejs-win32-x64",
+      "@types/node",
+      "assert",
+      "buffer",
+      "esbuild",
+      "events",
+      "fflate",
+      "node-gyp",
+      "numpy-ts",
+      "path-browserify",
+      "playwright-core",
+      "plotly.js-dist-min",
+      "prismjs",
+      "process",
+      "pyright",
+      "stream-browserify",
+      "tree-sitter-cli",
+      "tree-sitter-macaulay2",
+      "tree-sitter-python",
+      "typescript",
+      "util",
+      "wasi-js",
+      "web-tree-sitter",
+      "zeromq"
+    ]
+  },
+  "resourceObservation": {
+    "userCPUTime": 44265923,
+    "systemCPUTime": 576881,
+    "maxRSS": 1385776,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 121644,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 144,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 4892,
+    "involuntaryContextSwitches": 921,
+    "qualifier": "Node process RUSAGE_SELF after one session and benchmark ladder; not a process-tree measurement"
+  },
+  "gates": {
+    "completeLadder": true,
+    "allResultsCertified": true,
+    "ordinaryPythonOnly": true,
+    "forbiddenProviderImportAbsent": true,
+    "forbiddenWholeCasDependencyAbsent": true
+  }
+}
