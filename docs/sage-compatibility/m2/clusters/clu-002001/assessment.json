@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-002001",
+  "disposition": "bounded-feasibility",
+  "decision": "not-a-sound-leaf",
+  "summary": "All 15 selected symbols have ordinary-Python reference logic, but the module is not independently implementable because Sage.js has no linear-code parent, Decoder protocol, DecodingError, ambient code/vector membership layer, sage.coding package ownership, or package-graph registration.",
+  "providerConclusion": {
+    "algorithmProviderRequired": false,
+    "selectedProviderCalls": {},
+    "initializationOnly": ["GAP sysinfo", "uname"],
+    "interpretation": "The algorithm itself uses in-process finite-field and matrix operations. Broad sage.all initialization imports PARI, GAP, and Singular bindings, but the focused workload makes no selected provider call."
+  },
+  "platformConclusion": "The reference algorithm is portable ordinary Python over finite-field, matrix, vector, randomness, and process-time APIs. Native Windows x64 needs no special provider fallback, but implementation platform receipts remain a later package gate.",
+  "resourceConclusion": "Sage 10.9 decoded seeded binary [16,8], [32,16], and [64,32] ladder cases with seven repetitions each; the largest observed run remained below 25 ms on compute-vm. Exponential worst-case behavior and nontermination outside the promised interval remain semantic properties, not resource guarantees.",
+  "workPackages": [
+    {
+      "id": "linear-code-foundation",
+      "operationIds": [],
+      "deliverables": ["sage.coding package ownership and registration", "Decoder and DecodingError protocol", "LinearCode generator/ambient membership and encoder contract"],
+      "dependsOn": [],
+      "effort": "large",
+      "platformAndFallback": "Ordinary Python over existing portable finite-field and matrix fallbacks; no provider or native-only dependency.",
+      "benchmarkLadder": ["construct and membership over binary and nonbinary [n,k] codes", "decoder registration and ambient-vector validation"]
+    },
+    {
+      "id": "information-set-algorithm-protocol",
+      "operationIds": ["op-19b1987fb6b87a100ad84194", "op-4241edaa06b2737be7629bcc", "op-9116cd46240fcc9c0a6ce8e7", "op-923c0ac6e0a9bcf65c82a16b", "op-9a6562476e10fc8c909749ea", "op-afbdfdf9a1f8a9e39608c966", "op-c2e4f7e2cac9c3609b7457fc"],
+      "deliverables": ["abstract protocol", "lazy calibration state", "exact validation, equality, representation, and interval semantics"],
+      "dependsOn": ["linear-code-foundation"],
+      "effort": "small",
+      "platformAndFallback": "Ordinary Python dynamic implementation with the same source on all native hosts.",
+      "benchmarkLadder": ["protocol construction and cached parameter access", "abstract fail-closed exceptions"]
+    },
+    {
+      "id": "lee-brickell-algorithm",
+      "operationIds": ["op-96fa41ea4502c2f904f76433", "op-ae711e3ce099c1896393ae0f", "op-c39fdeebc7eead9ec8563dc5"],
+      "deliverables": ["seedable Lee-Brickell decoding", "search-size calibration", "binary and q-ary differential and invariant oracles"],
+      "dependsOn": ["linear-code-foundation", "information-set-algorithm-protocol"],
+      "effort": "medium",
+      "platformAndFallback": "Ordinary Python using portable matrix inverse, combinations, products, and random sampling; no native/provider requirement.",
+      "benchmarkLadder": ["[16,8], [32,16], [64,32] seeded one-error cases", "q-ary and multiple-error resource cases"]
+    },
+    {
+      "id": "linear-code-information-set-decoder",
+      "operationIds": ["op-007b031a0582007d2f272e95", "op-3c8e23016642d68b57a65cc4", "op-51e5c5229d9fe1bbbf50466f", "op-64b48ced4ff77722a55efbec", "op-9734ef080312945d3944bd2c"],
+      "deliverables": ["decoder wrapper and registry", "algorithm selection and argument validation", "decode-to-code integration"],
+      "dependsOn": ["linear-code-foundation", "lee-brickell-algorithm"],
+      "effort": "medium",
+      "platformAndFallback": "Ordinary Python dynamic implementation, preserving deterministic errors and probabilistic/nontermination warnings.",
+      "benchmarkLadder": ["already-codeword fast path", "wrapper decode across binary and q-ary codes"]
+    }
+  ],
+  "gates": {
+    "frozenScopeExact": true,
+    "sageOracleComplete": true,
+    "independentInvariantsPass": true,
+    "providerTraceQualified": true,
+    "benchmarkBounded": true,
+    "workPackagesPartitionSurface": true,
+    "partialImplementationRejected": true,
+    "implementationDeferredUntilFoundation": true
+  }
+}

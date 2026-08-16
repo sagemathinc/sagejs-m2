@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "information-set-decoder-feasibility",
+  "title": "Information-set decoder M2 feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 15 frozen clu-002001 InformationSetAlgorithm, LeeBrickellISDAlgorithm, and LinearCodeInformationSetDecoder operations with a Sage 10.9-authoritative finite bounded-feasibility package, establishing whether a complete portable implementation is possible and failing closed unless integration assigns the currently unowned src/lib/sage/coding boundary",
+  "base_commit": "1aa389fe1d46ee2b9ac050b8bd97045eb52cb38f",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-002001/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.coding.information_set_decoder"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact API and decoding behavior",
+      "Independent finite-field syndrome and Hamming-distance invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
