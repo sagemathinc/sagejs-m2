@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sagejs.org/schemas/m2-interface-feature-implementation-receipt-v2.json",
+  "$id": "https://sagejs.org/schemas/m2-interface-feature-implementation-receipt-v3.json",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -145,14 +145,33 @@
     "integration": {
       "type": "object", "additionalProperties": false,
       "required": ["commit", "receipts"],
-      "properties": { "commit": { "const": "bad19ab50501c5d330a40c3e6960763977eb4958" }, "receipts": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/gitReceipt" } } }
+      "properties": {
+        "commit": { "const": "bad19ab50501c5d330a40c3e6960763977eb4958" },
+        "receipts": {
+          "type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/gitReceipt" },
+          "allOf": [
+            { "contains": { "properties": { "path": { "const": "src/baselib/features.py" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "properties": { "path": { "const": "tools/self.js" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "properties": { "path": { "const": "test/features.cjs" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "properties": { "path": { "const": "architecture/package-graph.json" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 },
+            { "contains": { "properties": { "path": { "const": "pyrightconfig.json" } }, "required": ["path"] }, "minContains": 1, "maxContains": 1 }
+          ]
+        }
+      }
     },
     "platformCi": {
       "type": "object", "additionalProperties": false,
       "required": ["receipt", "receiptSha256", "workflow", "runId", "runUrl", "headCommit", "linuxJobId", "windowsJobId", "status"],
       "properties": {
         "receipt": { "const": "platform-ci.json" }, "receiptSha256": { "$ref": "#/$defs/sha256" },
-        "workflow": { "$ref": "#/$defs/gitReceipt" }, "runId": { "const": 31950964206 },
+        "workflow": {
+          "allOf": [
+            { "$ref": "#/$defs/gitReceipt" },
+            { "properties": { "path": { "const": ".github/workflows/m2-interface-feature.yml" } } }
+          ]
+        },
+        "runId": { "const": 31950964206 },
         "runUrl": { "const": "https://github.com/sagemathinc/sagejs/actions/runs/31950964206" },
         "headCommit": { "const": "bad19ab50501c5d330a40c3e6960763977eb4958" },
         "linuxJobId": { "const": 95174234973 }, "windowsJobId": { "const": 95174235103 }, "status": { "const": "passed" }

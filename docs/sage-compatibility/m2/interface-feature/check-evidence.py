@@ -112,6 +112,18 @@ def main() -> int:
         raise RuntimeError("stale benchmark receipt hash")
 
     integration = receipt["integration"]
+    expected_integration_paths = {
+        "src/baselib/features.py",
+        "tools/self.js",
+        "test/features.cjs",
+        "architecture/package-graph.json",
+        "pyrightconfig.json",
+    }
+    integration_paths = {item["path"] for item in integration["receipts"]}
+    if integration_paths != expected_integration_paths:
+        raise RuntimeError("integration receipt path set differs")
+    if len(integration["receipts"]) != len(integration_paths):
+        raise RuntimeError("integration receipts contain duplicate paths")
     for item in integration["receipts"]:
         check_git_receipt(integration["commit"], item)
 
@@ -128,17 +140,35 @@ def main() -> int:
         raise RuntimeError("platform CI head differs from implementation receipt")
     if platform["headCommit"] != integration["commit"]:
         raise RuntimeError("platform CI did not test the receipted integration commit")
+    if platform["workflow"]["path"] != ".github/workflows/m2-interface-feature.yml":
+        raise RuntimeError("platform CI workflow receipt path differs")
+
+    for ancestor, descendant, label in (
+        (
+            receipt["review"]["secondIndependentReview"]["tip"],
+            integration["commit"],
+            "independent review tip",
+        ),
+        (integration["commit"], "HEAD", "integration commit"),
+    ):
+        result = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", ancestor, descendant],
+            cwd=REPO,
+            check=False,
+        )
+        if result.returncode != 0:
+            raise RuntimeError(f"{label} is not in the accepted ancestry")
 
     expected_jobs = {
         "InterfaceFeature semantics (linux-x64)": platform["linuxJobId"],
         "InterfaceFeature semantics (windows-x64-native)": platform["windowsJobId"],
     }
     expected_steps = {
-        "Build current source",
-        "Validate strict mathematical source",
-        "Run InterfaceFeature differential tests",
-        "Verify exact InterfaceFeature evidence",
-        "Verify package ownership and architecture budgets",
+        "Build current source": 8,
+        "Validate strict mathematical source": 9,
+        "Run InterfaceFeature differential tests": 10,
+        "Verify exact InterfaceFeature evidence": 11,
+        "Verify package ownership and architecture budgets": 12,
     }
     if platform_ci["run"]["status"] != "completed" or platform_ci["run"]["conclusion"] != "success":
         raise RuntimeError("platform CI run did not complete successfully")
@@ -149,13 +179,21 @@ def main() -> int:
         if job["status"] != "completed" or job["conclusion"] != "success":
             raise RuntimeError(f"platform CI job failed: {name}")
         steps = {step["name"]: step for step in job["requiredSteps"]}
-        if set(steps) != expected_steps:
+        if set(steps) != set(expected_steps):
             raise RuntimeError(f"platform CI step set differs: {name}")
+        if any(steps[step]["number"] != number for step, number in expected_steps.items()):
+            raise RuntimeError(f"platform CI step numbers differ: {name}")
         if any(
             step["status"] != "completed" or step["conclusion"] != "success"
             for step in steps.values()
         ):
             raise RuntimeError(f"required platform CI step failed: {name}")
+        expected_url = (
+            "https://github.com/sagemathinc/sagejs/actions/runs/31950964206/job/"
+            f"{job['id']}"
+        )
+        if job["url"] != expected_url:
+            raise RuntimeError(f"platform CI job URL differs: {name}")
 
     if set(expected_jobs.values()) != {job["id"] for job in platform_ci["jobs"]}:
         raise RuntimeError("platform CI jobs are incomplete")
