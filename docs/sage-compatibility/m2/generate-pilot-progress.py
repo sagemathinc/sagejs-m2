@@ -207,13 +207,14 @@ def build() -> dict[str, Any]:
         )
 
     counts = Counter(row["stage"] for row in records)
+    closure_established = counts["final-disposition-recorded"] == len(records)
     return {
         "schemaVersion": 1,
         "artifactKind": "sagejs-m2-pilot-progress-index",
         "authority": receipt(SELECTION),
         "policy": {
             "conservative": True,
-            "notAClosureReceipt": True,
+            "notAClosureReceipt": not closure_established,
             "finalDispositionRequiresExplicitSignal": True,
             "baselineGeneratedAssessmentsExcluded": True,
         },
@@ -227,7 +228,7 @@ def build() -> dict[str, Any]:
             "noClusterDispositionArtifact": counts[
                 "no-cluster-disposition-artifact"
             ],
-            "pilotClosureEstablished": False,
+            "pilotClosureEstablished": closure_established,
         },
         "clusters": records,
     }

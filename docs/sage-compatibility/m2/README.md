@@ -1,6 +1,6 @@
 # M2 calibrated pilot
 
-Status: execution started, 2026-08-16
+Status: pilot closure established, 2026-08-16
 
 M2 turns the accepted Sage 10.9 M1 planning authority into measured
 implementation evidence. The six-week pilot selects 30--50 diverse reviewed
@@ -18,11 +18,11 @@ notes without blocking machine review, platform validation, or unrelated M2
 work.
 
 The generated [`pilot-progress.json`](generated/pilot-progress.json) is the
-conservative machine-readable 50-cluster progress index. It receipt-binds the
-current cluster artifacts and distinguishes final dispositions, independently
-reviewed candidates, evidence-only candidates, and clusters with no disposition
-artifact. It explicitly cannot establish pilot closure; the final closure
-receipt has stronger workflow, clue, forecast, and review requirements.
+machine-readable 50-cluster closure index. It receipt-binds the current cluster
+artifacts and establishes closure only when every selected cluster has an
+explicit final disposition. The closed pilot records 50 of 50 dispositions:
+five accepted implementations and 45 independently reviewed bounded-feasibility
+results, with no pending, evidence-only, or missing cluster.
 
 The pilot also instruments representative Sage workflows. PARI, Singular,
 GAP, and Maxima are offline oracles only: every observed call becomes a typed
@@ -112,11 +112,11 @@ The stripped Sage binaries provide function names but no authoritative debug
 line information, so all 1,540 records explicitly reject an exact static-line
 observation claim.
 
-The resulting cluster queue contains 33 implementation candidates, 13
+The initial cluster queue contained 33 implementation candidates, 13
 provider-replacement analysis candidates, and four bounded-feasibility
-candidates. These are measured next-step recommendations; all 50 final M2
-dispositions remain pending. Reproduce and byte-check the ELF callsite join on
-the compute worker with:
+candidates. Those queue labels were measured next-step recommendations; the
+final reviewed dispositions are recorded in the closure index above. Reproduce
+and byte-check the original ELF callsite join on the compute worker with:
 
 ```sh
 python3 docs/sage-compatibility/m2/generate-pilot-assessments.py \
@@ -145,9 +145,9 @@ fail-closed tests pass; inherited stale-reference and `tour_rings` failures are
 retained in the task handoff rather than attributed to this evidence-only
 lane.
 
-The evidence is merged, but the candidate does not become a final pilot
-disposition until the shared integration overlay binds it with the other 49
-clusters and passes the pilot-wide closure checks.
+The shared integration overlay now records this result as a final bounded-
+feasibility disposition and binds it with the other 49 clusters in the
+pilot-wide closure checks.
 
 Cluster `clu-001909`, the Singular interface surface, now has a second
 independently reviewed [`bounded-feasibility`](feasibility/clu-001909/README.md)

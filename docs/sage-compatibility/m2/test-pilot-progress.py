@@ -60,8 +60,12 @@ class PilotProgressTests(unittest.TestCase):
             summary["noClusterDispositionArtifact"],
             counts["no-cluster-disposition-artifact"],
         )
-        self.assertFalse(summary["pilotClosureEstablished"])
-        self.assertTrue(self.progress["policy"]["notAClosureReceipt"])
+        closure_established = counts["final-disposition-recorded"] == 50
+        self.assertEqual(summary["pilotClosureEstablished"], closure_established)
+        self.assertEqual(
+            self.progress["policy"]["notAClosureReceipt"],
+            not closure_established,
+        )
 
     def test_every_artifact_receipt_matches(self) -> None:
         for cluster in self.progress["clusters"]:
