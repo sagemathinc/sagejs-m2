@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-002048",
+  "dispositionCandidate": "bounded-feasibility",
+  "implementedInThisLane": false,
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "reason": "The frozen unit is 30 doctest groups and 376 runnable occurrences spanning the complete low-level libSingular multivariate element protocol, ideal construction, field guards, noncommutative g-algebra standard/two-sided bases and syzygies, substitution, and Weil restriction. Current Sage.js has a useful commutative FLINT-backed PolynomialIdeal/Groebner prerequisite but neither selected Sage module, noncommutative free/g-algebra ideals, nor the full element protocol."
+  },
+  "boundedFeasibilityDecision": {
+    "result": "defer-runtime-implementation-until-all-closed-packages-are-complete",
+    "whyNotPartial": "Exposing only the commutative ideal wrapper or a few Python dunder methods would misrepresent the frozen surface and split parent/coercion/provider state. No selected operation is implemented by this evidence lane.",
+    "existingPrerequisites": [
+      "ordinary-Python commutative multivariate polynomial parent and element contracts",
+      "FLINT-backed PolynomialIdeal, Groebner basis, and membership support",
+      "source-transparent dynamic/native architecture and native package matrix"
+    ],
+    "missingFoundations": [
+      "complete selected libSingular-compatible element protocol including division, mapping, serialization, and error semantics",
+      "noncommutative free/g-algebra parents and NC ideal standard bases, two-sided bases, substitutions, and syzygies",
+      "Weil restriction with finite-extension coefficient decomposition",
+      "reviewed Singular replacement/provider boundary and optional msolve accelerator with forced-off behavior",
+      "all four native platform, SEA, license, resource, and benchmark receipts"
+    ]
+  },
+  "providerPolicy": {
+    "offlineOracleOnly": "Pinned Sage 10.9, Singular, and msolve may generate normalized fixtures and certificates but are never runtime fallbacks.",
+    "forbiddenFallbacks": [
+      "whole Sage",
+      "Singular executable subprocess",
+      "arbitrary subprocess CAS",
+      "WSL",
+      "MSYS2",
+      "MinGW"
+    ],
+    "singular": "Either replace selected algorithms provider-free or use a narrow direct library capability that passes native Windows x64 and all other target receipts; forced-off behavior must be complete and state-safe.",
+    "msolve": "Optional focused direct-library acceleration only. Missing/ineligible msolve must be explicit unless a complete provider-free route returns equivalent values, parents, representations, warnings, and errors."
+  },
+  "workPackages": [
+    {
+      "id": "clu-002048-wp1-element-lifecycle",
+      "title": "Multivariate element lifecycle and identity semantics",
+      "operationSuffixes": [".__init__", ".__bool__", ".__copy__", ".__deepcopy__", ".__hash__", ".__reduce__"],
+      "operationNames": [],
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 8, "high": 14},
+      "deliverables": ["ordinary-Python parent/coercion construction", "copy/deepcopy/pickle identity and version semantics", "stable equality/hash and zero truth semantics"]
+    },
+    {
+      "id": "clu-002048-wp2-element-arithmetic",
+      "title": "Multivariate element arithmetic",
+      "operationSuffixes": [".__neg__", ".__pow__", "._add_", "._lmul_", "._mul_"],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp1-element-lifecycle"],
+      "estimateImplementerDays": {"low": 8, "high": 14},
+      "deliverables": ["coercion-preserving addition, multiplication, scalar multiplication, negation, and powers", "zero/unit/incompatible-parent/large-exponent fixtures", "dynamic/native output equivalence"]
+    },
+    {
+      "id": "clu-002048-wp3-element-access-maps",
+      "title": "Element indexing, evaluation, maps, iteration, display, and constants",
+      "operationSuffixes": [".__call__", ".__getitem__", ".__iter__", "._im_gens_", "._latex_", "._macaulay2_", "._new_constant_poly"],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp1-element-lifecycle"],
+      "estimateImplementerDays": {"low": 9, "high": 16},
+      "deliverables": ["exact substitution/evaluation and exponent access", "ordering-preserving iteration and map-to-new-parent semantics", "LaTeX and constant construction", "explicit Macaulay2 capability absence without subprocess fallback"]
+    },
+    {
+      "id": "clu-002048-wp4-element-division-calculus",
+      "title": "Division, differentiation, and homogenization",
+      "operationSuffixes": ["._derivative", "._div_", "._floordiv_", "._homogenize"],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp2-element-arithmetic", "clu-002048-wp3-element-access-maps"],
+      "estimateImplementerDays": {"low": 9, "high": 17},
+      "deliverables": ["field/nonfield exact division and quotient/error behavior", "multi-index derivatives and chain/linearity invariants", "homogenization parent and degree certificates"]
+    },
+    {
+      "id": "clu-002048-wp5-ideal-protocol",
+      "title": "Ideal construction, sequences, and field guards",
+      "operationSuffixes": [".NCPolynomialIdeal.Sequence_generic"],
+      "operationNames": ["sage.rings.polynomial.multi_polynomial_ideal", "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__"],
+      "dependsOn": ["clu-002048-wp4-element-division-calculus"],
+      "estimateImplementerDays": {"low": 9, "high": 16},
+      "deliverables": ["Sage-compatible ideal parents, immutable generator sequences, equality, and membership", "exact RequireField acceptance/errors", "commutative ideal cache and ordering invariants"]
+    },
+    {
+      "id": "clu-002048-wp6-noncommutative-ideals",
+      "title": "Noncommutative g-algebra ideal algorithms",
+      "operationSuffixes": [".NCPolynomialIdeal.std", ".NCPolynomialIdeal.subs", ".NCPolynomialIdeal.syzygy_module", ".NCPolynomialIdeal.twostd"],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp5-ideal-protocol"],
+      "estimateImplementerDays": {"low": 16, "high": 28},
+      "deliverables": ["free/g-algebra parent and relation normalization", "left/right/two-sided standard basis and substitution semantics", "syzygy module certificates and exception-safe provider state"]
+    },
+    {
+      "id": "clu-002048-wp7-weil-msolve",
+      "title": "Weil restriction and focused msolve capability",
+      "operationSuffixes": [".NCPolynomialIdeal.weil_restriction"],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp5-ideal-protocol"],
+      "estimateImplementerDays": {"low": 8, "high": 15},
+      "deliverables": ["finite-extension Weil restriction with coefficient and parent certificates", "direct msolve eligibility and forced-off policy for all four focused clues", "complete provider-free fallback or explicit deterministic unavailability"]
+    },
+    {
+      "id": "clu-002048-wp8-provider-packaging",
+      "title": "Provider, resource, packaging, and state closure",
+      "operationSuffixes": [],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp6-noncommutative-ideals", "clu-002048-wp7-weil-msolve"],
+      "estimateImplementerDays": {"low": 11, "high": 20},
+      "deliverables": ["all 577 Singular and four msolve clue dispositions", "forced-off/provider-free and success/exception state-restoration receipts", "SEA assets, provenance, licenses, checksums, and platform-specific capability manifests"]
+    },
+    {
+      "id": "clu-002048-wp9-acceptance",
+      "title": "Complete semantic, benchmark, resource, and platform acceptance",
+      "operationSuffixes": [],
+      "operationNames": [],
+      "dependsOn": ["clu-002048-wp8-provider-packaging"],
+      "estimateImplementerDays": {"low": 7, "high": 13},
+      "deliverables": ["all 30 operations and 376 occurrences accounted exactly once", "differential and independent ideal-theoretic invariants", "Linux x64/arm64, native Windows x64, and macOS arm64 receipts", "benchmark ladder and hard resource caps with output/certificate equality"]
+    }
+  ],
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "generatorCounts": [2, 4, 8, 16, 32, 64],
+      "variableCounts": [2, 4, 8],
+      "degrees": [2, 4, 8, 16],
+      "coefficientDomains": ["QQ", "ZZ", "GF(7)", "GF(2^8)", "finite extensions"],
+      "idealSides": ["commutative", "left", "right", "twosided"],
+      "fixedSeed": 2048,
+      "warmupRuns": 2,
+      "measuredRuns": 7,
+      "metrics": ["wallNanoseconds", "cpuNanoseconds", "peakRssBytes", "scratchBytes", "outputSha256", "certificateSha256"]
+    },
+    "resourceEnvelopePerLargestCase": {"elapsedSeconds": 900, "cpuCores": 8, "rssMiB": 8192, "scratchMiB": 4096, "outputMiB": 256},
+    "platformPolicy": {
+      "linuxX64": "required",
+      "linuxArm64": "required",
+      "nativeWindowsX64": "required",
+      "macosArm64": "required",
+      "dynamicFallback": "required and forced in tests",
+      "forbiddenFallbacks": ["whole Sage", "Singular executable subprocess", "arbitrary subprocess CAS", "WSL", "MSYS2", "MinGW"]
+    }
+  }
+}

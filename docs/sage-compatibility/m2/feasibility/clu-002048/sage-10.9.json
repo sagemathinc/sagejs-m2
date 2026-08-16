@@ -1,0 +1,2168 @@
+{
+  "artifactKind": "sagejs-m2-pinned-sage-oracle",
+  "clusterId": "clu-002048",
+  "executable": "/home/user/opt/sage-10.9/bin/python3.12",
+  "fullLongDoctest": {
+    "capturedAt": "2026-08-16T19:41:49Z",
+    "command": "python3 -m sage.doctest --long multi_polynomial_ideal.py multi_polynomial_libsingular.pyx",
+    "cpuSystemSeconds": 1.86,
+    "cpuUserSeconds": 36.58,
+    "elapsedSeconds": 42.24,
+    "files": 2,
+    "maximumRssKilobytes": 1145772,
+    "qualification": "Fresh compute-vm run against the exact source receipts above; all 982 ideal.py and 1370 libsingular.pyx long doctests passed.",
+    "status": "passed",
+    "tests": 2352
+  },
+  "probe": {
+    "bytes": 8781,
+    "path": "probe_case.py",
+    "sha256": "accf52206db7a7ba8f7c06c380403d9950fbfe96cb7c03b5c85ce5dbc276cba3"
+  },
+  "runs": [
+    {
+      "benchmark": [
+        {
+          "basisLength": 3,
+          "elapsedNanoseconds": 740830,
+          "generatorCount": 2,
+          "outputSha256": "8d3b116d7f3e2e38647a2c6c9a2caad6a60252cdc2d1eea6b34817948306c212"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 500300,
+          "generatorCount": 4,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 498780,
+          "generatorCount": 8,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 556630,
+          "generatorCount": 16,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        }
+      ],
+      "cases": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal",
+          "elapsedNanoseconds": 1601309,
+          "result": {
+            "status": "returned",
+            "value": {
+              "containsGenerator": true,
+              "generatorCount": 2,
+              "idealType": "MPolynomialIdeal"
+            }
+          },
+          "resultSha256": "ec5639d8a15e005597cb0e61c028fb234bdc8f8d5c4f1721392df4228fbd72eb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "elapsedNanoseconds": 9511,
+          "result": {
+            "status": "returned",
+            "value": {
+              "immutable": true,
+              "length": 2,
+              "sequenceType": "PolynomialSequence_generic"
+            }
+          },
+          "resultSha256": "cafab49ce8f7498e4c5258153ab5b7206f304b9268c7167ccc1dcb04d31bcb87"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "elapsedNanoseconds": 259909,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "idempotent": true,
+              "side": "left"
+            }
+          },
+          "resultSha256": "2f2e5c5d7d4f8c2c863f26a5a53fa7c81a6f062e09cee9683db9ba44b46c617c"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "elapsedNanoseconds": 13269,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 3,
+              "identityStable": true
+            }
+          },
+          "resultSha256": "561d92f0a3d59d201a50f793a2465ca9f3e97469d6164bf9acdf5c58280841ee"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "elapsedNanoseconds": 4662729,
+          "result": {
+            "status": "returned",
+            "value": {
+              "columns": 3,
+              "rows": 9
+            }
+          },
+          "resultSha256": "195b2b075128e426a7fa5c636f2603dab66ea2ee9e733b1730a5e4e174d841d8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd",
+          "elapsedNanoseconds": 173360,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "side": "twosided"
+            }
+          },
+          "resultSha256": "62a3abf5b5e20df1a5460d173a789bb45cf3e5f05ef60eeb98549eb8e74a34d6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction",
+          "elapsedNanoseconds": 169817979,
+          "result": {
+            "status": "returned",
+            "value": {
+              "baseDegree": 2,
+              "restrictedBase": "Finite Field of size 2"
+            }
+          },
+          "resultSha256": "92b8c1c8257875bcbe155c80f830d859a1752f0cf339cb5b7ddafa930242b1fd"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__",
+          "elapsedNanoseconds": 6657910,
+          "result": {
+            "status": "returned",
+            "value": {
+              "fieldAccepted": {
+                "status": "returned",
+                "value": [
+                  "x^2 + y",
+                  "x*y - 1",
+                  "y^2 + x"
+                ]
+              },
+              "nonfieldRejected": {
+                "exceptionType": "ValueError",
+                "message": "Coefficient ring must be a field for function 'variety'.",
+                "status": "raised"
+              }
+            }
+          },
+          "resultSha256": "8106cdf1fa27fcca8eba909327d9f22819987390c24eb9c0d482392044afe061"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__",
+          "elapsedNanoseconds": 3890,
+          "result": {
+            "status": "returned",
+            "value": [
+              true,
+              false
+            ]
+          },
+          "resultSha256": "3ccfdb41d1be0d152c058cdb0e3f8c38593df03b5a81ae9d5deb3c1984a563cb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__",
+          "elapsedNanoseconds": 200170,
+          "result": {
+            "status": "returned",
+            "value": {
+              "substitutionIdentity": true,
+              "value": "23"
+            }
+          },
+          "resultSha256": "fc9f95f61b95eba966629331033d7471d216b08ae2665945667238c7079d10d4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__",
+          "elapsedNanoseconds": 11200,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+          "elapsedNanoseconds": 16430,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__",
+          "elapsedNanoseconds": 16080,
+          "result": {
+            "status": "returned",
+            "value": {
+              "absent": "0",
+              "present": "2"
+            }
+          },
+          "resultSha256": "6c34353db516115df25c9773e6f28a2bacd80f9fcba980809913dcb0780175e5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__",
+          "elapsedNanoseconds": 17780,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equalObjectsShareHash": true,
+              "hashable": true
+            }
+          },
+          "resultSha256": "cfc5de46cef4c6dae6d6d040a756d3d365d3edabb107aeb58c00207abf9fc61f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__",
+          "elapsedNanoseconds": 111820,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "type": "MPolynomial_libsingular"
+            }
+          },
+          "resultSha256": "6bc060725f2fbcf5c8a6254e3781c5620abe271070a16a5bbcebf3c22386fc06"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__",
+          "elapsedNanoseconds": 62310,
+          "result": {
+            "status": "returned",
+            "value": [
+              [
+                [
+                  "2"
+                ],
+                "x^2*y"
+              ],
+              [
+                [
+                  "3"
+                ],
+                "y*z"
+              ],
+              [
+                [
+                  "1"
+                ],
+                "1"
+              ]
+            ]
+          },
+          "resultSha256": "2d65f6c4a0861e15362fdeac745c57862ac4eda13b8fe75616c27170be0ce4a3"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__",
+          "elapsedNanoseconds": 16770,
+          "result": {
+            "status": "returned",
+            "value": {
+              "involution": true,
+              "value": "-2*x^2*y - 3*y*z - 1"
+            }
+          },
+          "resultSha256": "518abb716c8c0fe42b187da5f73c573702750bd1c15947e4b4c27f170b89f503"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__",
+          "elapsedNanoseconds": 23920,
+          "result": {
+            "status": "returned",
+            "value": {
+              "cube": "x^3 + 3*x^2*y + 3*x*y^2 + y^3 + 3*x^2 + 6*x*y + 3*y^2 + 3*x + 3*y + 1",
+              "zeroPower": true
+            }
+          },
+          "resultSha256": "35bd36dfbcf766bc2f5d7b2e262135c7d816f9a9f52d174aea81c3c38b4f4b7a"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__",
+          "elapsedNanoseconds": 208420,
+          "result": {
+            "status": "returned",
+            "value": {
+              "parentRoundTrip": true,
+              "roundTrip": true
+            }
+          },
+          "resultSha256": "cb7cb97d3ad6d59c96e0e604074e2001eaabf6d6af4ac2c556ada68d86075354"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_",
+          "elapsedNanoseconds": 39850,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "2*x^2*y + 3*y*z + x + y + 2"
+            }
+          },
+          "resultSha256": "9a84e265ed67834b08f80f13485c15c4f1038ff88fa3341e096a16a4c40fd4a5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative",
+          "elapsedNanoseconds": 24600,
+          "result": {
+            "status": "returned",
+            "value": {
+              "linearity": true,
+              "value": "4*x*y"
+            }
+          },
+          "resultSha256": "1416f26b00b92ded5af478138b70f8113642e3a1e623af4ac6e4e447d73fccdf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_",
+          "elapsedNanoseconds": 32170,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "x^2*y + 3/2*y*z + 1/2"
+            }
+          },
+          "resultSha256": "1ab5c9f7f5fd2ebcc95d7134cafdb647c1b03a21c505f73a3bcd64176259e6e8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_",
+          "elapsedNanoseconds": 94910,
+          "result": {
+            "status": "returned",
+            "value": {
+              "exactQuotient": "2*x^2*y + 3*y*z + 1",
+              "inverse": true
+            }
+          },
+          "resultSha256": "545390ad9985b69bfea4fe67437bbd118182215bbb9c8e0f5c503d66c6a167f4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize",
+          "elapsedNanoseconds": 1210340,
+          "result": {
+            "status": "returned",
+            "value": {
+              "homogeneous": true,
+              "value": "2*x^2*y + 3*y*z*h + h^3"
+            }
+          },
+          "resultSha256": "af21a535f583d4fc0d4afb4b9a51e4a70a1129b29378f45962417d13e863282f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_",
+          "elapsedNanoseconds": 159340,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "expected": "2*x*y^2 + 3*x*z + 1",
+              "swapped": "2*x*y^2 + 3*x*z + 1"
+            }
+          },
+          "resultSha256": "03e6322b9dd932e752e33dc546e38e172d372eb436e32dd94cdb96bc1128e59b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_",
+          "elapsedNanoseconds": 56150,
+          "result": {
+            "status": "returned",
+            "value": "2 x^{2} y + 3 y z + 1"
+          },
+          "resultSha256": "64e7df00dbd5c627feccf0164e44604d4eea0e5bf2a601a904195b4284c17baf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_",
+          "elapsedNanoseconds": 26350,
+          "result": {
+            "status": "returned",
+            "value": {
+              "distributes": true,
+              "value": "6*x^2*y + 9*y*z + 3"
+            }
+          },
+          "resultSha256": "bdbeab481f914c1284e767b30a9c633c59e8a454b2df02fa5905e07050408d09"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_",
+          "elapsedNanoseconds": 4780,
+          "result": {
+            "status": "returned",
+            "value": {
+              "methodPresent": true,
+              "runtimeProviderPolicy": "external-macaulay2-not-invoked"
+            }
+          },
+          "resultSha256": "b1adbc4560c18c162b5f917221c440c318c1360037bece1a3ec41e15e2d26c7b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_",
+          "elapsedNanoseconds": 19650,
+          "result": {
+            "status": "returned",
+            "value": {
+              "commutes": true,
+              "value": "2*x^3*y + 2*x^2*y^2 + 2*x^2*y + 3*x*y*z + 3*y^2*z + 3*y*z + x + y + 1"
+            }
+          },
+          "resultSha256": "bbb9bc3c27379c4f7774c70cf0a9d31565f65ac58e0a4be9e52fd27db3ae8bac"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly",
+          "elapsedNanoseconds": 14190,
+          "result": {
+            "status": "returned",
+            "value": {
+              "isConstant": true,
+              "value": "5"
+            }
+          },
+          "resultSha256": "87060a85f957c1caccfe30d9cb46a62ecf54da5f8e34f619550d6f937d068e28"
+        }
+      ],
+      "elapsedNanoseconds": 1259352550,
+      "maxChildRssKilobytes": 242236,
+      "repetition": 0,
+      "returnCode": 0,
+      "stderr": {
+        "bytes": 743,
+        "sha256": "424bb75f04f6250787a2139aa9df4909587d4064fd813ec4dca567559efd765a"
+      }
+    },
+    {
+      "benchmark": [
+        {
+          "basisLength": 3,
+          "elapsedNanoseconds": 717730,
+          "generatorCount": 2,
+          "outputSha256": "8d3b116d7f3e2e38647a2c6c9a2caad6a60252cdc2d1eea6b34817948306c212"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 499130,
+          "generatorCount": 4,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 490340,
+          "generatorCount": 8,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 541670,
+          "generatorCount": 16,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        }
+      ],
+      "cases": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal",
+          "elapsedNanoseconds": 1504230,
+          "result": {
+            "status": "returned",
+            "value": {
+              "containsGenerator": true,
+              "generatorCount": 2,
+              "idealType": "MPolynomialIdeal"
+            }
+          },
+          "resultSha256": "ec5639d8a15e005597cb0e61c028fb234bdc8f8d5c4f1721392df4228fbd72eb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "elapsedNanoseconds": 9020,
+          "result": {
+            "status": "returned",
+            "value": {
+              "immutable": true,
+              "length": 2,
+              "sequenceType": "PolynomialSequence_generic"
+            }
+          },
+          "resultSha256": "cafab49ce8f7498e4c5258153ab5b7206f304b9268c7167ccc1dcb04d31bcb87"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "elapsedNanoseconds": 243900,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "idempotent": true,
+              "side": "left"
+            }
+          },
+          "resultSha256": "2f2e5c5d7d4f8c2c863f26a5a53fa7c81a6f062e09cee9683db9ba44b46c617c"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "elapsedNanoseconds": 14720,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 3,
+              "identityStable": true
+            }
+          },
+          "resultSha256": "561d92f0a3d59d201a50f793a2465ca9f3e97469d6164bf9acdf5c58280841ee"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "elapsedNanoseconds": 4674910,
+          "result": {
+            "status": "returned",
+            "value": {
+              "columns": 3,
+              "rows": 9
+            }
+          },
+          "resultSha256": "195b2b075128e426a7fa5c636f2603dab66ea2ee9e733b1730a5e4e174d841d8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd",
+          "elapsedNanoseconds": 166360,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "side": "twosided"
+            }
+          },
+          "resultSha256": "62a3abf5b5e20df1a5460d173a789bb45cf3e5f05ef60eeb98549eb8e74a34d6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction",
+          "elapsedNanoseconds": 171246778,
+          "result": {
+            "status": "returned",
+            "value": {
+              "baseDegree": 2,
+              "restrictedBase": "Finite Field of size 2"
+            }
+          },
+          "resultSha256": "92b8c1c8257875bcbe155c80f830d859a1752f0cf339cb5b7ddafa930242b1fd"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__",
+          "elapsedNanoseconds": 6738940,
+          "result": {
+            "status": "returned",
+            "value": {
+              "fieldAccepted": {
+                "status": "returned",
+                "value": [
+                  "x^2 + y",
+                  "x*y - 1",
+                  "y^2 + x"
+                ]
+              },
+              "nonfieldRejected": {
+                "exceptionType": "ValueError",
+                "message": "Coefficient ring must be a field for function 'variety'.",
+                "status": "raised"
+              }
+            }
+          },
+          "resultSha256": "8106cdf1fa27fcca8eba909327d9f22819987390c24eb9c0d482392044afe061"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__",
+          "elapsedNanoseconds": 4170,
+          "result": {
+            "status": "returned",
+            "value": [
+              true,
+              false
+            ]
+          },
+          "resultSha256": "3ccfdb41d1be0d152c058cdb0e3f8c38593df03b5a81ae9d5deb3c1984a563cb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__",
+          "elapsedNanoseconds": 173630,
+          "result": {
+            "status": "returned",
+            "value": {
+              "substitutionIdentity": true,
+              "value": "23"
+            }
+          },
+          "resultSha256": "fc9f95f61b95eba966629331033d7471d216b08ae2665945667238c7079d10d4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__",
+          "elapsedNanoseconds": 9610,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+          "elapsedNanoseconds": 16880,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__",
+          "elapsedNanoseconds": 14550,
+          "result": {
+            "status": "returned",
+            "value": {
+              "absent": "0",
+              "present": "2"
+            }
+          },
+          "resultSha256": "6c34353db516115df25c9773e6f28a2bacd80f9fcba980809913dcb0780175e5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__",
+          "elapsedNanoseconds": 17160,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equalObjectsShareHash": true,
+              "hashable": true
+            }
+          },
+          "resultSha256": "cfc5de46cef4c6dae6d6d040a756d3d365d3edabb107aeb58c00207abf9fc61f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__",
+          "elapsedNanoseconds": 105580,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "type": "MPolynomial_libsingular"
+            }
+          },
+          "resultSha256": "6bc060725f2fbcf5c8a6254e3781c5620abe271070a16a5bbcebf3c22386fc06"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__",
+          "elapsedNanoseconds": 63760,
+          "result": {
+            "status": "returned",
+            "value": [
+              [
+                [
+                  "2"
+                ],
+                "x^2*y"
+              ],
+              [
+                [
+                  "3"
+                ],
+                "y*z"
+              ],
+              [
+                [
+                  "1"
+                ],
+                "1"
+              ]
+            ]
+          },
+          "resultSha256": "2d65f6c4a0861e15362fdeac745c57862ac4eda13b8fe75616c27170be0ce4a3"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__",
+          "elapsedNanoseconds": 16290,
+          "result": {
+            "status": "returned",
+            "value": {
+              "involution": true,
+              "value": "-2*x^2*y - 3*y*z - 1"
+            }
+          },
+          "resultSha256": "518abb716c8c0fe42b187da5f73c573702750bd1c15947e4b4c27f170b89f503"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__",
+          "elapsedNanoseconds": 23840,
+          "result": {
+            "status": "returned",
+            "value": {
+              "cube": "x^3 + 3*x^2*y + 3*x*y^2 + y^3 + 3*x^2 + 6*x*y + 3*y^2 + 3*x + 3*y + 1",
+              "zeroPower": true
+            }
+          },
+          "resultSha256": "35bd36dfbcf766bc2f5d7b2e262135c7d816f9a9f52d174aea81c3c38b4f4b7a"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__",
+          "elapsedNanoseconds": 199970,
+          "result": {
+            "status": "returned",
+            "value": {
+              "parentRoundTrip": true,
+              "roundTrip": true
+            }
+          },
+          "resultSha256": "cb7cb97d3ad6d59c96e0e604074e2001eaabf6d6af4ac2c556ada68d86075354"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_",
+          "elapsedNanoseconds": 23350,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "2*x^2*y + 3*y*z + x + y + 2"
+            }
+          },
+          "resultSha256": "9a84e265ed67834b08f80f13485c15c4f1038ff88fa3341e096a16a4c40fd4a5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative",
+          "elapsedNanoseconds": 21080,
+          "result": {
+            "status": "returned",
+            "value": {
+              "linearity": true,
+              "value": "4*x*y"
+            }
+          },
+          "resultSha256": "1416f26b00b92ded5af478138b70f8113642e3a1e623af4ac6e4e447d73fccdf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_",
+          "elapsedNanoseconds": 28800,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "x^2*y + 3/2*y*z + 1/2"
+            }
+          },
+          "resultSha256": "1ab5c9f7f5fd2ebcc95d7134cafdb647c1b03a21c505f73a3bcd64176259e6e8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_",
+          "elapsedNanoseconds": 91920,
+          "result": {
+            "status": "returned",
+            "value": {
+              "exactQuotient": "2*x^2*y + 3*y*z + 1",
+              "inverse": true
+            }
+          },
+          "resultSha256": "545390ad9985b69bfea4fe67437bbd118182215bbb9c8e0f5c503d66c6a167f4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize",
+          "elapsedNanoseconds": 1156860,
+          "result": {
+            "status": "returned",
+            "value": {
+              "homogeneous": true,
+              "value": "2*x^2*y + 3*y*z*h + h^3"
+            }
+          },
+          "resultSha256": "af21a535f583d4fc0d4afb4b9a51e4a70a1129b29378f45962417d13e863282f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_",
+          "elapsedNanoseconds": 153850,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "expected": "2*x*y^2 + 3*x*z + 1",
+              "swapped": "2*x*y^2 + 3*x*z + 1"
+            }
+          },
+          "resultSha256": "03e6322b9dd932e752e33dc546e38e172d372eb436e32dd94cdb96bc1128e59b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_",
+          "elapsedNanoseconds": 53150,
+          "result": {
+            "status": "returned",
+            "value": "2 x^{2} y + 3 y z + 1"
+          },
+          "resultSha256": "64e7df00dbd5c627feccf0164e44604d4eea0e5bf2a601a904195b4284c17baf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_",
+          "elapsedNanoseconds": 31990,
+          "result": {
+            "status": "returned",
+            "value": {
+              "distributes": true,
+              "value": "6*x^2*y + 9*y*z + 3"
+            }
+          },
+          "resultSha256": "bdbeab481f914c1284e767b30a9c633c59e8a454b2df02fa5905e07050408d09"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_",
+          "elapsedNanoseconds": 4460,
+          "result": {
+            "status": "returned",
+            "value": {
+              "methodPresent": true,
+              "runtimeProviderPolicy": "external-macaulay2-not-invoked"
+            }
+          },
+          "resultSha256": "b1adbc4560c18c162b5f917221c440c318c1360037bece1a3ec41e15e2d26c7b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_",
+          "elapsedNanoseconds": 20150,
+          "result": {
+            "status": "returned",
+            "value": {
+              "commutes": true,
+              "value": "2*x^3*y + 2*x^2*y^2 + 2*x^2*y + 3*x*y*z + 3*y^2*z + 3*y*z + x + y + 1"
+            }
+          },
+          "resultSha256": "bbb9bc3c27379c4f7774c70cf0a9d31565f65ac58e0a4be9e52fd27db3ae8bac"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly",
+          "elapsedNanoseconds": 14330,
+          "result": {
+            "status": "returned",
+            "value": {
+              "isConstant": true,
+              "value": "5"
+            }
+          },
+          "resultSha256": "87060a85f957c1caccfe30d9cb46a62ecf54da5f8e34f619550d6f937d068e28"
+        }
+      ],
+      "elapsedNanoseconds": 1296183019,
+      "maxChildRssKilobytes": 242236,
+      "repetition": 1,
+      "returnCode": 0,
+      "stderr": {
+        "bytes": 743,
+        "sha256": "424bb75f04f6250787a2139aa9df4909587d4064fd813ec4dca567559efd765a"
+      }
+    },
+    {
+      "benchmark": [
+        {
+          "basisLength": 3,
+          "elapsedNanoseconds": 693890,
+          "generatorCount": 2,
+          "outputSha256": "8d3b116d7f3e2e38647a2c6c9a2caad6a60252cdc2d1eea6b34817948306c212"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 483660,
+          "generatorCount": 4,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 467910,
+          "generatorCount": 8,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 533860,
+          "generatorCount": 16,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        }
+      ],
+      "cases": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal",
+          "elapsedNanoseconds": 1423280,
+          "result": {
+            "status": "returned",
+            "value": {
+              "containsGenerator": true,
+              "generatorCount": 2,
+              "idealType": "MPolynomialIdeal"
+            }
+          },
+          "resultSha256": "ec5639d8a15e005597cb0e61c028fb234bdc8f8d5c4f1721392df4228fbd72eb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "elapsedNanoseconds": 9280,
+          "result": {
+            "status": "returned",
+            "value": {
+              "immutable": true,
+              "length": 2,
+              "sequenceType": "PolynomialSequence_generic"
+            }
+          },
+          "resultSha256": "cafab49ce8f7498e4c5258153ab5b7206f304b9268c7167ccc1dcb04d31bcb87"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "elapsedNanoseconds": 237010,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "idempotent": true,
+              "side": "left"
+            }
+          },
+          "resultSha256": "2f2e5c5d7d4f8c2c863f26a5a53fa7c81a6f062e09cee9683db9ba44b46c617c"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "elapsedNanoseconds": 13350,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 3,
+              "identityStable": true
+            }
+          },
+          "resultSha256": "561d92f0a3d59d201a50f793a2465ca9f3e97469d6164bf9acdf5c58280841ee"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "elapsedNanoseconds": 4405220,
+          "result": {
+            "status": "returned",
+            "value": {
+              "columns": 3,
+              "rows": 9
+            }
+          },
+          "resultSha256": "195b2b075128e426a7fa5c636f2603dab66ea2ee9e733b1730a5e4e174d841d8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd",
+          "elapsedNanoseconds": 175320,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "side": "twosided"
+            }
+          },
+          "resultSha256": "62a3abf5b5e20df1a5460d173a789bb45cf3e5f05ef60eeb98549eb8e74a34d6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction",
+          "elapsedNanoseconds": 169433048,
+          "result": {
+            "status": "returned",
+            "value": {
+              "baseDegree": 2,
+              "restrictedBase": "Finite Field of size 2"
+            }
+          },
+          "resultSha256": "92b8c1c8257875bcbe155c80f830d859a1752f0cf339cb5b7ddafa930242b1fd"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__",
+          "elapsedNanoseconds": 6499040,
+          "result": {
+            "status": "returned",
+            "value": {
+              "fieldAccepted": {
+                "status": "returned",
+                "value": [
+                  "x^2 + y",
+                  "x*y - 1",
+                  "y^2 + x"
+                ]
+              },
+              "nonfieldRejected": {
+                "exceptionType": "ValueError",
+                "message": "Coefficient ring must be a field for function 'variety'.",
+                "status": "raised"
+              }
+            }
+          },
+          "resultSha256": "8106cdf1fa27fcca8eba909327d9f22819987390c24eb9c0d482392044afe061"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__",
+          "elapsedNanoseconds": 4110,
+          "result": {
+            "status": "returned",
+            "value": [
+              true,
+              false
+            ]
+          },
+          "resultSha256": "3ccfdb41d1be0d152c058cdb0e3f8c38593df03b5a81ae9d5deb3c1984a563cb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__",
+          "elapsedNanoseconds": 149960,
+          "result": {
+            "status": "returned",
+            "value": {
+              "substitutionIdentity": true,
+              "value": "23"
+            }
+          },
+          "resultSha256": "fc9f95f61b95eba966629331033d7471d216b08ae2665945667238c7079d10d4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__",
+          "elapsedNanoseconds": 8570,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+          "elapsedNanoseconds": 15680,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__",
+          "elapsedNanoseconds": 14730,
+          "result": {
+            "status": "returned",
+            "value": {
+              "absent": "0",
+              "present": "2"
+            }
+          },
+          "resultSha256": "6c34353db516115df25c9773e6f28a2bacd80f9fcba980809913dcb0780175e5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__",
+          "elapsedNanoseconds": 17560,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equalObjectsShareHash": true,
+              "hashable": true
+            }
+          },
+          "resultSha256": "cfc5de46cef4c6dae6d6d040a756d3d365d3edabb107aeb58c00207abf9fc61f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__",
+          "elapsedNanoseconds": 102030,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "type": "MPolynomial_libsingular"
+            }
+          },
+          "resultSha256": "6bc060725f2fbcf5c8a6254e3781c5620abe271070a16a5bbcebf3c22386fc06"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__",
+          "elapsedNanoseconds": 59520,
+          "result": {
+            "status": "returned",
+            "value": [
+              [
+                [
+                  "2"
+                ],
+                "x^2*y"
+              ],
+              [
+                [
+                  "3"
+                ],
+                "y*z"
+              ],
+              [
+                [
+                  "1"
+                ],
+                "1"
+              ]
+            ]
+          },
+          "resultSha256": "2d65f6c4a0861e15362fdeac745c57862ac4eda13b8fe75616c27170be0ce4a3"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__",
+          "elapsedNanoseconds": 14960,
+          "result": {
+            "status": "returned",
+            "value": {
+              "involution": true,
+              "value": "-2*x^2*y - 3*y*z - 1"
+            }
+          },
+          "resultSha256": "518abb716c8c0fe42b187da5f73c573702750bd1c15947e4b4c27f170b89f503"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__",
+          "elapsedNanoseconds": 25890,
+          "result": {
+            "status": "returned",
+            "value": {
+              "cube": "x^3 + 3*x^2*y + 3*x*y^2 + y^3 + 3*x^2 + 6*x*y + 3*y^2 + 3*x + 3*y + 1",
+              "zeroPower": true
+            }
+          },
+          "resultSha256": "35bd36dfbcf766bc2f5d7b2e262135c7d816f9a9f52d174aea81c3c38b4f4b7a"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__",
+          "elapsedNanoseconds": 189070,
+          "result": {
+            "status": "returned",
+            "value": {
+              "parentRoundTrip": true,
+              "roundTrip": true
+            }
+          },
+          "resultSha256": "cb7cb97d3ad6d59c96e0e604074e2001eaabf6d6af4ac2c556ada68d86075354"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_",
+          "elapsedNanoseconds": 22230,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "2*x^2*y + 3*y*z + x + y + 2"
+            }
+          },
+          "resultSha256": "9a84e265ed67834b08f80f13485c15c4f1038ff88fa3341e096a16a4c40fd4a5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative",
+          "elapsedNanoseconds": 22560,
+          "result": {
+            "status": "returned",
+            "value": {
+              "linearity": true,
+              "value": "4*x*y"
+            }
+          },
+          "resultSha256": "1416f26b00b92ded5af478138b70f8113642e3a1e623af4ac6e4e447d73fccdf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_",
+          "elapsedNanoseconds": 29770,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "x^2*y + 3/2*y*z + 1/2"
+            }
+          },
+          "resultSha256": "1ab5c9f7f5fd2ebcc95d7134cafdb647c1b03a21c505f73a3bcd64176259e6e8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_",
+          "elapsedNanoseconds": 90020,
+          "result": {
+            "status": "returned",
+            "value": {
+              "exactQuotient": "2*x^2*y + 3*y*z + 1",
+              "inverse": true
+            }
+          },
+          "resultSha256": "545390ad9985b69bfea4fe67437bbd118182215bbb9c8e0f5c503d66c6a167f4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize",
+          "elapsedNanoseconds": 1141780,
+          "result": {
+            "status": "returned",
+            "value": {
+              "homogeneous": true,
+              "value": "2*x^2*y + 3*y*z*h + h^3"
+            }
+          },
+          "resultSha256": "af21a535f583d4fc0d4afb4b9a51e4a70a1129b29378f45962417d13e863282f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_",
+          "elapsedNanoseconds": 144020,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "expected": "2*x*y^2 + 3*x*z + 1",
+              "swapped": "2*x*y^2 + 3*x*z + 1"
+            }
+          },
+          "resultSha256": "03e6322b9dd932e752e33dc546e38e172d372eb436e32dd94cdb96bc1128e59b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_",
+          "elapsedNanoseconds": 53610,
+          "result": {
+            "status": "returned",
+            "value": "2 x^{2} y + 3 y z + 1"
+          },
+          "resultSha256": "64e7df00dbd5c627feccf0164e44604d4eea0e5bf2a601a904195b4284c17baf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_",
+          "elapsedNanoseconds": 31610,
+          "result": {
+            "status": "returned",
+            "value": {
+              "distributes": true,
+              "value": "6*x^2*y + 9*y*z + 3"
+            }
+          },
+          "resultSha256": "bdbeab481f914c1284e767b30a9c633c59e8a454b2df02fa5905e07050408d09"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_",
+          "elapsedNanoseconds": 4960,
+          "result": {
+            "status": "returned",
+            "value": {
+              "methodPresent": true,
+              "runtimeProviderPolicy": "external-macaulay2-not-invoked"
+            }
+          },
+          "resultSha256": "b1adbc4560c18c162b5f917221c440c318c1360037bece1a3ec41e15e2d26c7b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_",
+          "elapsedNanoseconds": 18670,
+          "result": {
+            "status": "returned",
+            "value": {
+              "commutes": true,
+              "value": "2*x^3*y + 2*x^2*y^2 + 2*x^2*y + 3*x*y*z + 3*y^2*z + 3*y*z + x + y + 1"
+            }
+          },
+          "resultSha256": "bbb9bc3c27379c4f7774c70cf0a9d31565f65ac58e0a4be9e52fd27db3ae8bac"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly",
+          "elapsedNanoseconds": 12750,
+          "result": {
+            "status": "returned",
+            "value": {
+              "isConstant": true,
+              "value": "5"
+            }
+          },
+          "resultSha256": "87060a85f957c1caccfe30d9cb46a62ecf54da5f8e34f619550d6f937d068e28"
+        }
+      ],
+      "elapsedNanoseconds": 1225842870,
+      "maxChildRssKilobytes": 242236,
+      "repetition": 2,
+      "returnCode": 0,
+      "stderr": {
+        "bytes": 743,
+        "sha256": "424bb75f04f6250787a2139aa9df4909587d4064fd813ec4dca567559efd765a"
+      }
+    },
+    {
+      "benchmark": [
+        {
+          "basisLength": 3,
+          "elapsedNanoseconds": 754010,
+          "generatorCount": 2,
+          "outputSha256": "8d3b116d7f3e2e38647a2c6c9a2caad6a60252cdc2d1eea6b34817948306c212"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 503130,
+          "generatorCount": 4,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 501120,
+          "generatorCount": 8,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 532740,
+          "generatorCount": 16,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        }
+      ],
+      "cases": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal",
+          "elapsedNanoseconds": 1427580,
+          "result": {
+            "status": "returned",
+            "value": {
+              "containsGenerator": true,
+              "generatorCount": 2,
+              "idealType": "MPolynomialIdeal"
+            }
+          },
+          "resultSha256": "ec5639d8a15e005597cb0e61c028fb234bdc8f8d5c4f1721392df4228fbd72eb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "elapsedNanoseconds": 8500,
+          "result": {
+            "status": "returned",
+            "value": {
+              "immutable": true,
+              "length": 2,
+              "sequenceType": "PolynomialSequence_generic"
+            }
+          },
+          "resultSha256": "cafab49ce8f7498e4c5258153ab5b7206f304b9268c7167ccc1dcb04d31bcb87"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "elapsedNanoseconds": 260870,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "idempotent": true,
+              "side": "left"
+            }
+          },
+          "resultSha256": "2f2e5c5d7d4f8c2c863f26a5a53fa7c81a6f062e09cee9683db9ba44b46c617c"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "elapsedNanoseconds": 13380,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 3,
+              "identityStable": true
+            }
+          },
+          "resultSha256": "561d92f0a3d59d201a50f793a2465ca9f3e97469d6164bf9acdf5c58280841ee"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "elapsedNanoseconds": 4533170,
+          "result": {
+            "status": "returned",
+            "value": {
+              "columns": 3,
+              "rows": 9
+            }
+          },
+          "resultSha256": "195b2b075128e426a7fa5c636f2603dab66ea2ee9e733b1730a5e4e174d841d8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd",
+          "elapsedNanoseconds": 164850,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "side": "twosided"
+            }
+          },
+          "resultSha256": "62a3abf5b5e20df1a5460d173a789bb45cf3e5f05ef60eeb98549eb8e74a34d6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction",
+          "elapsedNanoseconds": 173540939,
+          "result": {
+            "status": "returned",
+            "value": {
+              "baseDegree": 2,
+              "restrictedBase": "Finite Field of size 2"
+            }
+          },
+          "resultSha256": "92b8c1c8257875bcbe155c80f830d859a1752f0cf339cb5b7ddafa930242b1fd"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__",
+          "elapsedNanoseconds": 6681770,
+          "result": {
+            "status": "returned",
+            "value": {
+              "fieldAccepted": {
+                "status": "returned",
+                "value": [
+                  "x^2 + y",
+                  "x*y - 1",
+                  "y^2 + x"
+                ]
+              },
+              "nonfieldRejected": {
+                "exceptionType": "ValueError",
+                "message": "Coefficient ring must be a field for function 'variety'.",
+                "status": "raised"
+              }
+            }
+          },
+          "resultSha256": "8106cdf1fa27fcca8eba909327d9f22819987390c24eb9c0d482392044afe061"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__",
+          "elapsedNanoseconds": 4390,
+          "result": {
+            "status": "returned",
+            "value": [
+              true,
+              false
+            ]
+          },
+          "resultSha256": "3ccfdb41d1be0d152c058cdb0e3f8c38593df03b5a81ae9d5deb3c1984a563cb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__",
+          "elapsedNanoseconds": 159310,
+          "result": {
+            "status": "returned",
+            "value": {
+              "substitutionIdentity": true,
+              "value": "23"
+            }
+          },
+          "resultSha256": "fc9f95f61b95eba966629331033d7471d216b08ae2665945667238c7079d10d4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__",
+          "elapsedNanoseconds": 8980,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+          "elapsedNanoseconds": 17650,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__",
+          "elapsedNanoseconds": 15340,
+          "result": {
+            "status": "returned",
+            "value": {
+              "absent": "0",
+              "present": "2"
+            }
+          },
+          "resultSha256": "6c34353db516115df25c9773e6f28a2bacd80f9fcba980809913dcb0780175e5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__",
+          "elapsedNanoseconds": 15810,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equalObjectsShareHash": true,
+              "hashable": true
+            }
+          },
+          "resultSha256": "cfc5de46cef4c6dae6d6d040a756d3d365d3edabb107aeb58c00207abf9fc61f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__",
+          "elapsedNanoseconds": 119250,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "type": "MPolynomial_libsingular"
+            }
+          },
+          "resultSha256": "6bc060725f2fbcf5c8a6254e3781c5620abe271070a16a5bbcebf3c22386fc06"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__",
+          "elapsedNanoseconds": 52440,
+          "result": {
+            "status": "returned",
+            "value": [
+              [
+                [
+                  "2"
+                ],
+                "x^2*y"
+              ],
+              [
+                [
+                  "3"
+                ],
+                "y*z"
+              ],
+              [
+                [
+                  "1"
+                ],
+                "1"
+              ]
+            ]
+          },
+          "resultSha256": "2d65f6c4a0861e15362fdeac745c57862ac4eda13b8fe75616c27170be0ce4a3"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__",
+          "elapsedNanoseconds": 15610,
+          "result": {
+            "status": "returned",
+            "value": {
+              "involution": true,
+              "value": "-2*x^2*y - 3*y*z - 1"
+            }
+          },
+          "resultSha256": "518abb716c8c0fe42b187da5f73c573702750bd1c15947e4b4c27f170b89f503"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__",
+          "elapsedNanoseconds": 23760,
+          "result": {
+            "status": "returned",
+            "value": {
+              "cube": "x^3 + 3*x^2*y + 3*x*y^2 + y^3 + 3*x^2 + 6*x*y + 3*y^2 + 3*x + 3*y + 1",
+              "zeroPower": true
+            }
+          },
+          "resultSha256": "35bd36dfbcf766bc2f5d7b2e262135c7d816f9a9f52d174aea81c3c38b4f4b7a"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__",
+          "elapsedNanoseconds": 184360,
+          "result": {
+            "status": "returned",
+            "value": {
+              "parentRoundTrip": true,
+              "roundTrip": true
+            }
+          },
+          "resultSha256": "cb7cb97d3ad6d59c96e0e604074e2001eaabf6d6af4ac2c556ada68d86075354"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_",
+          "elapsedNanoseconds": 37320,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "2*x^2*y + 3*y*z + x + y + 2"
+            }
+          },
+          "resultSha256": "9a84e265ed67834b08f80f13485c15c4f1038ff88fa3341e096a16a4c40fd4a5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative",
+          "elapsedNanoseconds": 45120,
+          "result": {
+            "status": "returned",
+            "value": {
+              "linearity": true,
+              "value": "4*x*y"
+            }
+          },
+          "resultSha256": "1416f26b00b92ded5af478138b70f8113642e3a1e623af4ac6e4e447d73fccdf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_",
+          "elapsedNanoseconds": 29560,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "x^2*y + 3/2*y*z + 1/2"
+            }
+          },
+          "resultSha256": "1ab5c9f7f5fd2ebcc95d7134cafdb647c1b03a21c505f73a3bcd64176259e6e8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_",
+          "elapsedNanoseconds": 93730,
+          "result": {
+            "status": "returned",
+            "value": {
+              "exactQuotient": "2*x^2*y + 3*y*z + 1",
+              "inverse": true
+            }
+          },
+          "resultSha256": "545390ad9985b69bfea4fe67437bbd118182215bbb9c8e0f5c503d66c6a167f4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize",
+          "elapsedNanoseconds": 1207610,
+          "result": {
+            "status": "returned",
+            "value": {
+              "homogeneous": true,
+              "value": "2*x^2*y + 3*y*z*h + h^3"
+            }
+          },
+          "resultSha256": "af21a535f583d4fc0d4afb4b9a51e4a70a1129b29378f45962417d13e863282f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_",
+          "elapsedNanoseconds": 163070,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "expected": "2*x*y^2 + 3*x*z + 1",
+              "swapped": "2*x*y^2 + 3*x*z + 1"
+            }
+          },
+          "resultSha256": "03e6322b9dd932e752e33dc546e38e172d372eb436e32dd94cdb96bc1128e59b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_",
+          "elapsedNanoseconds": 53860,
+          "result": {
+            "status": "returned",
+            "value": "2 x^{2} y + 3 y z + 1"
+          },
+          "resultSha256": "64e7df00dbd5c627feccf0164e44604d4eea0e5bf2a601a904195b4284c17baf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_",
+          "elapsedNanoseconds": 26210,
+          "result": {
+            "status": "returned",
+            "value": {
+              "distributes": true,
+              "value": "6*x^2*y + 9*y*z + 3"
+            }
+          },
+          "resultSha256": "bdbeab481f914c1284e767b30a9c633c59e8a454b2df02fa5905e07050408d09"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_",
+          "elapsedNanoseconds": 4830,
+          "result": {
+            "status": "returned",
+            "value": {
+              "methodPresent": true,
+              "runtimeProviderPolicy": "external-macaulay2-not-invoked"
+            }
+          },
+          "resultSha256": "b1adbc4560c18c162b5f917221c440c318c1360037bece1a3ec41e15e2d26c7b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_",
+          "elapsedNanoseconds": 18530,
+          "result": {
+            "status": "returned",
+            "value": {
+              "commutes": true,
+              "value": "2*x^3*y + 2*x^2*y^2 + 2*x^2*y + 3*x*y*z + 3*y^2*z + 3*y*z + x + y + 1"
+            }
+          },
+          "resultSha256": "bbb9bc3c27379c4f7774c70cf0a9d31565f65ac58e0a4be9e52fd27db3ae8bac"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly",
+          "elapsedNanoseconds": 13860,
+          "result": {
+            "status": "returned",
+            "value": {
+              "isConstant": true,
+              "value": "5"
+            }
+          },
+          "resultSha256": "87060a85f957c1caccfe30d9cb46a62ecf54da5f8e34f619550d6f937d068e28"
+        }
+      ],
+      "elapsedNanoseconds": 1329751159,
+      "maxChildRssKilobytes": 242236,
+      "repetition": 3,
+      "returnCode": 0,
+      "stderr": {
+        "bytes": 743,
+        "sha256": "424bb75f04f6250787a2139aa9df4909587d4064fd813ec4dca567559efd765a"
+      }
+    },
+    {
+      "benchmark": [
+        {
+          "basisLength": 3,
+          "elapsedNanoseconds": 795270,
+          "generatorCount": 2,
+          "outputSha256": "8d3b116d7f3e2e38647a2c6c9a2caad6a60252cdc2d1eea6b34817948306c212"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 537870,
+          "generatorCount": 4,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 488610,
+          "generatorCount": 8,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "basisLength": 1,
+          "elapsedNanoseconds": 523690,
+          "generatorCount": 16,
+          "outputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        }
+      ],
+      "cases": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal",
+          "elapsedNanoseconds": 1693720,
+          "result": {
+            "status": "returned",
+            "value": {
+              "containsGenerator": true,
+              "generatorCount": 2,
+              "idealType": "MPolynomialIdeal"
+            }
+          },
+          "resultSha256": "ec5639d8a15e005597cb0e61c028fb234bdc8f8d5c4f1721392df4228fbd72eb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "elapsedNanoseconds": 8900,
+          "result": {
+            "status": "returned",
+            "value": {
+              "immutable": true,
+              "length": 2,
+              "sequenceType": "PolynomialSequence_generic"
+            }
+          },
+          "resultSha256": "cafab49ce8f7498e4c5258153ab5b7206f304b9268c7167ccc1dcb04d31bcb87"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "elapsedNanoseconds": 270940,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "idempotent": true,
+              "side": "left"
+            }
+          },
+          "resultSha256": "2f2e5c5d7d4f8c2c863f26a5a53fa7c81a6f062e09cee9683db9ba44b46c617c"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "elapsedNanoseconds": 13820,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 3,
+              "identityStable": true
+            }
+          },
+          "resultSha256": "561d92f0a3d59d201a50f793a2465ca9f3e97469d6164bf9acdf5c58280841ee"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "elapsedNanoseconds": 4656200,
+          "result": {
+            "status": "returned",
+            "value": {
+              "columns": 3,
+              "rows": 9
+            }
+          },
+          "resultSha256": "195b2b075128e426a7fa5c636f2603dab66ea2ee9e733b1730a5e4e174d841d8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd",
+          "elapsedNanoseconds": 177640,
+          "result": {
+            "status": "returned",
+            "value": {
+              "generatorCount": 6,
+              "side": "twosided"
+            }
+          },
+          "resultSha256": "62a3abf5b5e20df1a5460d173a789bb45cf3e5f05ef60eeb98549eb8e74a34d6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction",
+          "elapsedNanoseconds": 178054929,
+          "result": {
+            "status": "returned",
+            "value": {
+              "baseDegree": 2,
+              "restrictedBase": "Finite Field of size 2"
+            }
+          },
+          "resultSha256": "92b8c1c8257875bcbe155c80f830d859a1752f0cf339cb5b7ddafa930242b1fd"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__",
+          "elapsedNanoseconds": 6943170,
+          "result": {
+            "status": "returned",
+            "value": {
+              "fieldAccepted": {
+                "status": "returned",
+                "value": [
+                  "x^2 + y",
+                  "x*y - 1",
+                  "y^2 + x"
+                ]
+              },
+              "nonfieldRejected": {
+                "exceptionType": "ValueError",
+                "message": "Coefficient ring must be a field for function 'variety'.",
+                "status": "raised"
+              }
+            }
+          },
+          "resultSha256": "8106cdf1fa27fcca8eba909327d9f22819987390c24eb9c0d482392044afe061"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__",
+          "elapsedNanoseconds": 4020,
+          "result": {
+            "status": "returned",
+            "value": [
+              true,
+              false
+            ]
+          },
+          "resultSha256": "3ccfdb41d1be0d152c058cdb0e3f8c38593df03b5a81ae9d5deb3c1984a563cb"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__",
+          "elapsedNanoseconds": 178630,
+          "result": {
+            "status": "returned",
+            "value": {
+              "substitutionIdentity": true,
+              "value": "23"
+            }
+          },
+          "resultSha256": "fc9f95f61b95eba966629331033d7471d216b08ae2665945667238c7079d10d4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__",
+          "elapsedNanoseconds": 8650,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+          "elapsedNanoseconds": 17260,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "sameObject": false
+            }
+          },
+          "resultSha256": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__",
+          "elapsedNanoseconds": 15360,
+          "result": {
+            "status": "returned",
+            "value": {
+              "absent": "0",
+              "present": "2"
+            }
+          },
+          "resultSha256": "6c34353db516115df25c9773e6f28a2bacd80f9fcba980809913dcb0780175e5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__",
+          "elapsedNanoseconds": 17310,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equalObjectsShareHash": true,
+              "hashable": true
+            }
+          },
+          "resultSha256": "cfc5de46cef4c6dae6d6d040a756d3d365d3edabb107aeb58c00207abf9fc61f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__",
+          "elapsedNanoseconds": 130560,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "type": "MPolynomial_libsingular"
+            }
+          },
+          "resultSha256": "6bc060725f2fbcf5c8a6254e3781c5620abe271070a16a5bbcebf3c22386fc06"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__",
+          "elapsedNanoseconds": 62290,
+          "result": {
+            "status": "returned",
+            "value": [
+              [
+                [
+                  "2"
+                ],
+                "x^2*y"
+              ],
+              [
+                [
+                  "3"
+                ],
+                "y*z"
+              ],
+              [
+                [
+                  "1"
+                ],
+                "1"
+              ]
+            ]
+          },
+          "resultSha256": "2d65f6c4a0861e15362fdeac745c57862ac4eda13b8fe75616c27170be0ce4a3"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__",
+          "elapsedNanoseconds": 15590,
+          "result": {
+            "status": "returned",
+            "value": {
+              "involution": true,
+              "value": "-2*x^2*y - 3*y*z - 1"
+            }
+          },
+          "resultSha256": "518abb716c8c0fe42b187da5f73c573702750bd1c15947e4b4c27f170b89f503"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__",
+          "elapsedNanoseconds": 23450,
+          "result": {
+            "status": "returned",
+            "value": {
+              "cube": "x^3 + 3*x^2*y + 3*x*y^2 + y^3 + 3*x^2 + 6*x*y + 3*y^2 + 3*x + 3*y + 1",
+              "zeroPower": true
+            }
+          },
+          "resultSha256": "35bd36dfbcf766bc2f5d7b2e262135c7d816f9a9f52d174aea81c3c38b4f4b7a"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__",
+          "elapsedNanoseconds": 195630,
+          "result": {
+            "status": "returned",
+            "value": {
+              "parentRoundTrip": true,
+              "roundTrip": true
+            }
+          },
+          "resultSha256": "cb7cb97d3ad6d59c96e0e604074e2001eaabf6d6af4ac2c556ada68d86075354"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_",
+          "elapsedNanoseconds": 22950,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "2*x^2*y + 3*y*z + x + y + 2"
+            }
+          },
+          "resultSha256": "9a84e265ed67834b08f80f13485c15c4f1038ff88fa3341e096a16a4c40fd4a5"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative",
+          "elapsedNanoseconds": 22480,
+          "result": {
+            "status": "returned",
+            "value": {
+              "linearity": true,
+              "value": "4*x*y"
+            }
+          },
+          "resultSha256": "1416f26b00b92ded5af478138b70f8113642e3a1e623af4ac6e4e447d73fccdf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_",
+          "elapsedNanoseconds": 43430,
+          "result": {
+            "status": "returned",
+            "value": {
+              "inverse": true,
+              "value": "x^2*y + 3/2*y*z + 1/2"
+            }
+          },
+          "resultSha256": "1ab5c9f7f5fd2ebcc95d7134cafdb647c1b03a21c505f73a3bcd64176259e6e8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_",
+          "elapsedNanoseconds": 120210,
+          "result": {
+            "status": "returned",
+            "value": {
+              "exactQuotient": "2*x^2*y + 3*y*z + 1",
+              "inverse": true
+            }
+          },
+          "resultSha256": "545390ad9985b69bfea4fe67437bbd118182215bbb9c8e0f5c503d66c6a167f4"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize",
+          "elapsedNanoseconds": 1238740,
+          "result": {
+            "status": "returned",
+            "value": {
+              "homogeneous": true,
+              "value": "2*x^2*y + 3*y*z*h + h^3"
+            }
+          },
+          "resultSha256": "af21a535f583d4fc0d4afb4b9a51e4a70a1129b29378f45962417d13e863282f"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_",
+          "elapsedNanoseconds": 167710,
+          "result": {
+            "status": "returned",
+            "value": {
+              "equal": true,
+              "expected": "2*x*y^2 + 3*x*z + 1",
+              "swapped": "2*x*y^2 + 3*x*z + 1"
+            }
+          },
+          "resultSha256": "03e6322b9dd932e752e33dc546e38e172d372eb436e32dd94cdb96bc1128e59b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_",
+          "elapsedNanoseconds": 61090,
+          "result": {
+            "status": "returned",
+            "value": "2 x^{2} y + 3 y z + 1"
+          },
+          "resultSha256": "64e7df00dbd5c627feccf0164e44604d4eea0e5bf2a601a904195b4284c17baf"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_",
+          "elapsedNanoseconds": 27160,
+          "result": {
+            "status": "returned",
+            "value": {
+              "distributes": true,
+              "value": "6*x^2*y + 9*y*z + 3"
+            }
+          },
+          "resultSha256": "bdbeab481f914c1284e767b30a9c633c59e8a454b2df02fa5905e07050408d09"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_",
+          "elapsedNanoseconds": 4600,
+          "result": {
+            "status": "returned",
+            "value": {
+              "methodPresent": true,
+              "runtimeProviderPolicy": "external-macaulay2-not-invoked"
+            }
+          },
+          "resultSha256": "b1adbc4560c18c162b5f917221c440c318c1360037bece1a3ec41e15e2d26c7b"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_",
+          "elapsedNanoseconds": 18820,
+          "result": {
+            "status": "returned",
+            "value": {
+              "commutes": true,
+              "value": "2*x^3*y + 2*x^2*y^2 + 2*x^2*y + 3*x*y*z + 3*y^2*z + 3*y*z + x + y + 1"
+            }
+          },
+          "resultSha256": "bbb9bc3c27379c4f7774c70cf0a9d31565f65ac58e0a4be9e52fd27db3ae8bac"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly",
+          "elapsedNanoseconds": 14380,
+          "result": {
+            "status": "returned",
+            "value": {
+              "isConstant": true,
+              "value": "5"
+            }
+          },
+          "resultSha256": "87060a85f957c1caccfe30d9cb46a62ecf54da5f8e34f619550d6f937d068e28"
+        }
+      ],
+      "elapsedNanoseconds": 1335214769,
+      "maxChildRssKilobytes": 242236,
+      "repetition": 4,
+      "returnCode": 0,
+      "stderr": {
+        "bytes": 743,
+        "sha256": "424bb75f04f6250787a2139aa9df4909587d4064fd813ec4dca567559efd765a"
+      }
+    }
+  ],
+  "sageVersion": "10.9",
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "bytes": 228143,
+      "path": "src/sage/rings/polynomial/multi_polynomial_ideal.py",
+      "sha256": "a4628f2c831f76e4e70af1c14040394197fe7e3962347a0340e77d00dba012ec"
+    },
+    {
+      "bytes": 218731,
+      "path": "src/sage/rings/polynomial/multi_polynomial_libsingular.pyx",
+      "sha256": "64ae12fa8494ef62019504dd5102530c2ce652e08fff27a074be1e5c31380f96"
+    }
+  ]
+}
