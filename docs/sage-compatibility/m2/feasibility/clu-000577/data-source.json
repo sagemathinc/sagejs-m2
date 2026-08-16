@@ -67,7 +67,14 @@
         "finding": "The maintained upstream data repository declares Artistic-2.0."
       }
     ],
-    "packagingDecision": "Do not bundle the 613,924,864-byte optional database in the core package. Support it as a checksum-pinned, user-installed read-only capability with a deterministic absence fallback to the standard mini database."
+    "packagingDecision": "Do not bundle the 613,924,864-byte optional database in the core package. Support it as a checksum-pinned, user-installed read-only capability. Only auto-mode absence falls back to standard mini; configured corruption and absent/corrupt explicit-full requests fail closed.",
+    "capabilityPolicy": {
+      "autoModeOptionalDataAbsent": "use-standard-mini",
+      "autoModeConfiguredDataCorruptOrHashMismatch": "fail-closed-integrity-error",
+      "explicitFullDataAbsent": "fail-closed-capability-error",
+      "explicitFullDataCorruptOrHashMismatch": "fail-closed-integrity-error",
+      "silentNetworkRecovery": "forbidden"
+    }
   },
   "licenseDisposition": {
     "status": "implementation-gate",

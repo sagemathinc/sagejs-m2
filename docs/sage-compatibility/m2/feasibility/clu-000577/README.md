@@ -37,6 +37,13 @@ packages, an 8–15 person-day critical path, exact data/license gates, a lookup
 benchmark ladder, and Linux x64, Linux arm64, macOS arm64 and native Windows
 x64 acceptance plans.
 
+The optional-data policy is fail closed. Auto mode may use standard mini data
+when the optional database is absent. A configured database that is corrupt or
+does not match its pinned checksum raises a deterministic integrity error. An
+explicit full-data request raises a deterministic capability error when absent
+and an integrity error when corrupt; it never silently returns mini-data
+results and never attempts network recovery.
+
 ## Reproduce and validate
 
 Generate and validate repository-derived artifacts:

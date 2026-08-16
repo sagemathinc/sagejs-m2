@@ -172,7 +172,7 @@
   ],
   "platformPlan": {
     "browser": "Portable mini projection required; installed SQLite optional data is a declared unavailable capability.",
-    "dynamicFallback": "The portable checksum-pinned mini projection is the correct fallback when filesystem SQLite or the optional data pack is unavailable.",
+    "dynamicFallback": "The portable checksum-pinned mini projection is the fallback only for standard mode or auto mode when optional full data is absent. Configured corruption/checksum mismatch and every absent or corrupt explicit-full request fail closed with deterministic integrity/capability errors.",
     "linuxArm64": "required standard and portable fallback; optional data smoke receipt",
     "linuxX64": "required standard, portable fallback and optional-data receipts",
     "macosArm64": "required standard and portable fallback; optional data smoke receipt",
@@ -195,9 +195,9 @@
       "sha256": "d80f44770b1b9bd71397195fa91bedcc69270df445cf685e0b49c56b22b1507b"
     },
     {
-      "bytes": 3621,
+      "bytes": 4041,
       "path": "data-source.json",
-      "sha256": "9057afa811e807faa1c127f686304f113021d6c468ea998ea1d93a39087f128e"
+      "sha256": "6f859d50b3bb9627ace2eeb4f3b7889e0e468ce214c8d03da64fb602808d898f"
     },
     {
       "bytes": 922,
@@ -205,9 +205,9 @@
       "sha256": "1e47266c545378d659b9ef344b6e8c558cad7fa392a2c179a56e50ca4a07ca6c"
     },
     {
-      "bytes": 9538,
+      "bytes": 10270,
       "path": "assessment-source.json",
-      "sha256": "15ce4cf548faa54cd9d084c504489aa44b5a4c25e9597f03f38aecf3bd70597a"
+      "sha256": "116e50ae36a292436ca7bf202e21a9deb51825fa0849393ddca9cce12bfbc562"
     },
     {
       "bytes": 6554,
@@ -284,8 +284,10 @@
       "exitCriteria": [
         "standard data is found in checkout, npm and SEA layouts",
         "optional data is loaded only when its checksum-pinned capability is configured",
-        "missing or corrupt optional data falls back to mini without network access",
-        "forced file/SQLite capability-off mode uses the same portable mini semantics"
+        "auto mode falls back to standard mini only when optional full data is absent",
+        "configured optional data that is corrupt or checksum-mismatched fails closed with a deterministic integrity error",
+        "an explicit full-data request that is absent raises a deterministic capability error and one that is corrupt raises a deterministic integrity error; neither falls back to mini",
+        "forced file/SQLite capability-off mode uses portable mini semantics in auto/standard mode and raises the explicit-full capability error in full mode"
       ],
       "id": "clu-000577-wp2-resource-loader",
       "kind": "implementation",
@@ -350,6 +352,7 @@
       "exitCriteria": [
         "frozen fixtures cover every selected occurrence in both applicable data modes",
         "database row counts, conductor bounds, schemas and hashes match receipts",
+        "negative fixtures prove that configured corruption and explicit-full absence/corruption fail closed without mini fallback",
         "PARI/cypari2 import and profiled-call counts remain zero",
         "benchmark records cold lookup plus 1, 10, 100 and 1,000 warm queries with output hashes"
       ],
@@ -385,7 +388,7 @@
       },
       "exitCriteria": [
         "Linux x64, Linux arm64, macOS arm64 and native Windows x64 pass the exact corpus",
-        "every platform passes standard mini and forced optional-absent modes",
+        "every platform passes standard mini and auto optional-absent modes plus explicit-full absence and configured-corruption failure cases",
         "an opt-in cached job validates the full 20190911 data pack without committing it",
         "npm and SEA contents account for every bundled data byte"
       ],

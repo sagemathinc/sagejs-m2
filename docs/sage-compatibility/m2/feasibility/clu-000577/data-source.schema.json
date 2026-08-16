@@ -32,6 +32,34 @@
     "optionalFullData": {
       "additionalProperties": false,
       "properties": {
+        "capabilityPolicy": {
+          "additionalProperties": false,
+          "properties": {
+            "autoModeConfiguredDataCorruptOrHashMismatch": {
+              "type": "string"
+            },
+            "autoModeOptionalDataAbsent": {
+              "type": "string"
+            },
+            "explicitFullDataAbsent": {
+              "type": "string"
+            },
+            "explicitFullDataCorruptOrHashMismatch": {
+              "type": "string"
+            },
+            "silentNetworkRecovery": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "autoModeOptionalDataAbsent",
+            "autoModeConfiguredDataCorruptOrHashMismatch",
+            "explicitFullDataAbsent",
+            "explicitFullDataCorruptOrHashMismatch",
+            "silentNetworkRecovery"
+          ],
+          "type": "object"
+        },
         "classRows": {
           "type": "integer"
         },
@@ -178,7 +206,8 @@
         "conductorBounds",
         "selectedOptionalRecord",
         "licenseEvidence",
-        "packagingDecision"
+        "packagingDecision",
+        "capabilityPolicy"
       ],
       "type": "object"
     },

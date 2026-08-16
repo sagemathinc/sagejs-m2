@@ -60,8 +60,10 @@
       "exitCriteria": [
         "standard data is found in checkout, npm and SEA layouts",
         "optional data is loaded only when its checksum-pinned capability is configured",
-        "missing or corrupt optional data falls back to mini without network access",
-        "forced file/SQLite capability-off mode uses the same portable mini semantics"
+        "auto mode falls back to standard mini only when optional full data is absent",
+        "configured optional data that is corrupt or checksum-mismatched fails closed with a deterministic integrity error",
+        "an explicit full-data request that is absent raises a deterministic capability error and one that is corrupt raises a deterministic integrity error; neither falls back to mini",
+        "forced file/SQLite capability-off mode uses portable mini semantics in auto/standard mode and raises the explicit-full capability error in full mode"
       ],
       "estimatePersonDays": {"low": 2, "high": 4},
       "resourceEnvelope": {"cpuCores": 2, "peakRamMiB": 512, "scratchDiskMiB": 1800, "persistentCoreMiB": 9}
@@ -107,6 +109,7 @@
       "exitCriteria": [
         "frozen fixtures cover every selected occurrence in both applicable data modes",
         "database row counts, conductor bounds, schemas and hashes match receipts",
+        "negative fixtures prove that configured corruption and explicit-full absence/corruption fail closed without mini fallback",
         "PARI/cypari2 import and profiled-call counts remain zero",
         "benchmark records cold lookup plus 1, 10, 100 and 1,000 warm queries with output hashes"
       ],
@@ -130,7 +133,7 @@
       "deliverable": "Four-platform dynamic/capability-off receipts and npm/SEA packaging receipts.",
       "exitCriteria": [
         "Linux x64, Linux arm64, macOS arm64 and native Windows x64 pass the exact corpus",
-        "every platform passes standard mini and forced optional-absent modes",
+        "every platform passes standard mini and auto optional-absent modes plus explicit-full absence and configured-corruption failure cases",
         "an opt-in cached job validates the full 20190911 data pack without committing it",
         "npm and SEA contents account for every bundled data byte"
       ],
@@ -156,7 +159,7 @@
     "linuxArm64": "required standard and portable fallback; optional data smoke receipt",
     "macosArm64": "required standard and portable fallback; optional data smoke receipt",
     "windowsX64Native": "required standard and portable fallback; optional data smoke receipt using native paths and Node, never WSL/MSYS2/MinGW",
-    "dynamicFallback": "The portable checksum-pinned mini projection is the correct fallback when filesystem SQLite or the optional data pack is unavailable.",
+    "dynamicFallback": "The portable checksum-pinned mini projection is the fallback only for standard mode or auto mode when optional full data is absent. Configured corruption/checksum mismatch and every absent or corrupt explicit-full request fail closed with deterministic integrity/capability errors.",
     "browser": "Portable mini projection required; installed SQLite optional data is a declared unavailable capability."
   }
 }

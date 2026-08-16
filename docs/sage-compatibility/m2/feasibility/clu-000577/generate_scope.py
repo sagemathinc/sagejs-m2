@@ -15,6 +15,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 CLUSTER_ID = "clu-000577"
 OPERATION_ID = "op-fdb480a04a13a7808c84248d"
+REPRESENTATIVE_OPERATION_IDENTITY = {
+    "id": OPERATION_ID,
+    "module": "sage.databases.cremona",
+    "name": "sage.databases.cremona.MiniCremonaDatabase.data_from_coefficients",
+}
 OCCURRENCE_IDS = [
     "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
     "d3392c0f0a9d4d2605cd2d6271baeb0ebf4424de088fa643e9d5cd8948b52cfa",
@@ -42,6 +47,19 @@ def receipt(path: str) -> dict[str, Any]:
         "bytes": value.stat().st_size,
         "sha256": hashlib.sha256(value.read_bytes()).hexdigest(),
     }
+
+
+def assert_pilot_authority(selection: dict[str, Any]) -> None:
+    """Fail closed if the frozen pilot representative operation drifts."""
+
+    representatives = selection.get("representativeOperations")
+    if not isinstance(representatives, list) or len(representatives) != 1:
+        raise RuntimeError("pilot representative operation cardinality drifted")
+    identity = {
+        key: representatives[0].get(key) for key in REPRESENTATIVE_OPERATION_IDENTITY
+    }
+    if identity != REPRESENTATIVE_OPERATION_IDENTITY:
+        raise RuntimeError("pilot representative operation identity drifted")
 
 
 def schema_for(value: Any) -> dict[str, Any]:
@@ -88,20 +106,22 @@ def build() -> dict[str, Any]:
     workflow_path = (
         "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz"
     )
-    trace_path = (
-        "docs/sage-compatibility/m2/generated/traces/workflow-results.jsonl.gz"
-    )
+    trace_path = "docs/sage-compatibility/m2/generated/traces/workflow-results.jsonl.gz"
     clues_path = (
         "docs/sage-compatibility/m2/generated/assessments/"
         "pilot-clue-dispositions.jsonl.gz"
     )
 
     selection = next(
-        row for row in load(selection_path)["clusters"] if row["clusterId"] == CLUSTER_ID
+        row
+        for row in load(selection_path)["clusters"]
+        if row["clusterId"] == CLUSTER_ID
     )
     operation = next(row for row in rows(operations_path) if row["id"] == OPERATION_ID)
     reviewed = next(row for row in rows(reviewed_path) if row["id"] == CLUSTER_ID)
-    workflow = next(row for row in rows(workflow_path) if row["clusterId"] == CLUSTER_ID)
+    workflow = next(
+        row for row in rows(workflow_path) if row["clusterId"] == CLUSTER_ID
+    )
     trace = next(row for row in rows(trace_path) if row["clusterId"] == CLUSTER_ID)
     clues = sorted(
         [row for row in rows(clues_path) if CLUSTER_ID in row["clusterIds"]],
@@ -123,6 +143,7 @@ def build() -> dict[str, Any]:
         raise RuntimeError("reviewed cluster operation set drifted")
     if selection["operationCount"] != 1 or selection["occurrenceCount"] != 7:
         raise RuntimeError("pilot selection counts drifted")
+    assert_pilot_authority(selection)
     if len(clues) != 4:
         raise RuntimeError("expected exactly four historical PARI clue dispositions")
 
