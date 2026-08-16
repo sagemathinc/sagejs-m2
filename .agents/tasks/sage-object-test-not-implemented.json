@@ -33,8 +33,12 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "pnpm build",
+    "pnpm test:baselib:strict",
+    "node --test test/sage-object-not-implemented.cjs",
     "pnpm docs:check",
-    "pnpm test:tutorial"
+    "pnpm test:tutorial",
+    "pnpm architecture:check"
   ],
   "runs": [],
   "handoff": {

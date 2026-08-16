@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assessmentContract": "sagejs-m2-cluster-implementation-v1",
+  "clusterId": "clu-003838",
+  "portfolioId": "object-model",
+  "title": "Sage Object — Categories And Generic Methods",
+  "operationIds": [
+    "op-8b25f215999fe2fe6ceeac12"
+  ],
+  "occurrenceCount": 7,
+  "implementation": {
+    "strategy": "dynamic-python",
+    "source": "src/baselib/builtins.py",
+    "forbiddenWholeCasRuntimeRequired": false,
+    "nativeDependencyRequired": false,
+    "portableFallbackRequired": false
+  },
+  "evidence": {
+    "sageOracle": "sage-10.9-oracle.json",
+    "sageOracleSha256": "2e638696b53e5e0f70e402ba07546171b4b7fd6703a993939afd1dfd8ed9db5d",
+    "sageOracleCapture": "capture-sage-10.9.py",
+    "focusedRegression": "test/sage-object-not-implemented.cjs",
+    "originalWorkflowStatus": "passed",
+    "originalWorkflowNativeCalls": 0,
+    "originalWorkflowPythonBoundaryCalls": 0,
+    "originalWorkflowProcessExecEvents": 6
+  },
+  "compatibility": {
+    "selectedDoctestRunsWithIsolatedOracleDescriptors": true,
+    "requiredAbstractMethodsFail": true,
+    "concreteOverridesPass": true,
+    "optionalAbstractMethodsPass": true,
+    "unrelatedNotImplementedErrorsPass": true,
+    "matchingIsCaseSensitiveAndTextBased": true,
+    "attributeNamesAreCheckedAlphabetically": true,
+    "customTesterCanCollectAllFailures": true,
+    "baseExceptionsPropagate": true
+  },
+  "staticClues": {
+    "count": 17,
+    "disposition": "excluded-module-neighbor-not-operation-dependency",
+    "reason": "Every clue is after the selected method's source region and belongs to unrelated SageObject conversion helpers; the completed workflow made no provider-native calls.",
+    "ids": [
+      "backend-clue:0693994889e305b63399410f",
+      "backend-clue:0766eeb363d5b3b2c6b1cf0b",
+      "backend-clue:33bdc958ef53ab07007f57cb",
+      "backend-clue:59f8109f49db92dc791e2d81",
+      "backend-clue:63a114f755aa9656abe43e20",
+      "backend-clue:65c80cad017b45fc22bc9a7b",
+      "backend-clue:6cdc911ef28447bfb568df25",
+      "backend-clue:70157c9ca3304faf77eb49bc",
+      "backend-clue:83220d05cbf74a39af0b11b5",
+      "backend-clue:9ab5a116add6236774d4ab15",
+      "backend-clue:a11129361e3d9bf80d3cfbf7",
+      "backend-clue:b67ada6e8d1372c835302af8",
+      "backend-clue:c1bbbe0f118d840136c03dd8",
+      "backend-clue:dd7f98083c9e5e472f7582fb",
+      "backend-clue:e5561fd64593518962cfdf07",
+      "backend-clue:eb0bdad15550d8ac92f13628",
+      "backend-clue:f99e310253d1d2c08952cc95"
+    ]
+  },
+  "finalDisposition": "implementation-complete-platform-receipts-pending",
+  "remainingGates": [
+    "The separate abstract_method and lazy_attribute compatibility surfaces are not part of this cluster and remain dependencies for running the source block without test-local fixtures.",
+    "Record Windows x64 and macOS arm64 validation receipts on the integrated commit."
+  ]
+}

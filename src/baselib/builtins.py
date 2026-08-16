@@ -7578,6 +7578,23 @@ class SageObject:
     def __hash__(self) -> _Int:
         return id(self)
 
+    def _test_not_implemented_methods(self, **options: Any) -> None:
+        """Fail for attributes bearing Sage's `abstract method` marker."""
+        tester = runtime.native_get(options, "tester")
+        names = dir(self)
+        names.sort()
+        for name in names:
+            try:
+                getattr(self, name)
+            except NotImplementedError as error:
+                if "abstract method" in str(error):
+                    message = "Not implemented method: " + name
+                    if tester is runtime.undefined or tester is None:
+                        raise AssertionError(message)  # noqa: B904
+                    tester.fail(message)
+            except Exception:
+                pass
+
 
 def _builtins_object_new(cls: Any) -> Any:
     if not _builtins_is_python_class(cls):
