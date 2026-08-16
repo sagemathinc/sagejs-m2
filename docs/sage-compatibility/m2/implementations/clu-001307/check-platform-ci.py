@@ -134,44 +134,103 @@ def main() -> int:
             raise RuntimeError(f"platform CI step number differs: {name}")
 
     evidence = json.loads((HERE / "evidence.json").read_text())
+    reviewed_evidence = json.loads(
+        git(
+            "show",
+            f"{review['reviewedTip']}:docs/sage-compatibility/m2/implementations/clu-001307/evidence.json",
+        )
+    )
+    acceptance_keys = {
+        "progressDisposition",
+        "finalDisposition",
+        "compatibilityAccepted",
+        "review",
+        "platformValidation",
+        "gates",
+    }
+    semantic_evidence = {
+        key: value for key, value in evidence.items() if key not in acceptance_keys
+    }
+    reviewed_semantic_evidence = {
+        key: value
+        for key, value in reviewed_evidence.items()
+        if key not in acceptance_keys
+    }
+    if semantic_evidence != reviewed_semantic_evidence:
+        raise RuntimeError("semantic evidence differs from the reviewed tip")
+    expected_review = {
+        "status": "independent-re-review-approved",
+        "blockedTip": "a608982d9532c39dc3511303007cd8361e269c63",
+        "blockersResolved": [
+            "CallableExpression-only formal argument authority with duck adversarial oracle",
+            "non-string linestyle AttributeError instead of string coercion",
+            "deterministic exact 4-operation/4-occurrence authority scope and complete receipts",
+        ],
+        "correctedSemanticTip": review["reviewedSemanticTip"],
+        "reviewer": review["reviewer"],
+        "reviewCommit": review["reviewedTip"],
+        "reviewDisposition": review["decision"],
+    }
+    if evidence["review"] != expected_review:
+        raise RuntimeError("independent semantic review evidence differs")
     platform = evidence["platformValidation"]
-    linux = platform["linux-x64"]
-    linux_arm = platform["linux-arm64"]
-    windows = platform["windows-x64"]
-    macos = platform["macos-arm64"]
     expected_commands = [
         "pnpm test:baselib:strict",
         "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs",
         "python -m unittest docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
         "pnpm architecture:check",
     ]
-    if linux["commands"] != expected_commands:
-        raise RuntimeError("Linux CI command claims differ from the workflow")
+    run_id = receipt["run"]["id"]
+    run_url = receipt["run"]["url"]
+    expected_platform = {
+        "required": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+        "linux-x64": {
+            "status": "passed-github-actions",
+            "commit": head,
+            "host": "GitHub Actions ubuntu-24.04",
+            "runId": run_id,
+            "jobId": expected_jobs["Plot misc semantics (linux-x64)"]["id"],
+            "runUrl": run_url,
+            "commands": expected_commands,
+        },
+        "linux-arm64": {
+            "status": "passed-github-actions",
+            "runId": run_id,
+            "jobId": expected_jobs["Plot misc semantics (linux-arm64)"]["id"],
+            "runUrl": run_url,
+            "headCommit": head,
+        },
+        "windows-x64": {
+            "status": "passed-native-github-actions",
+            "nativeWindowsRequired": True,
+            "runId": run_id,
+            "jobId": expected_jobs["Plot misc semantics (windows-x64-native)"]["id"],
+            "runUrl": run_url,
+            "headCommit": head,
+        },
+        "macos-arm64": {
+            "status": "passed-github-actions",
+            "runId": run_id,
+            "jobId": expected_jobs["Plot misc semantics (macos-arm64)"]["id"],
+            "runUrl": run_url,
+            "headCommit": head,
+        },
+    }
+    if platform != expected_platform:
+        raise RuntimeError("complete evidence platform matrix differs from CI receipt")
+    expected_gates = dict(reviewed_evidence["gates"])
+    expected_gates.update(
+        {
+            "exactPlatformCiReceipt": True,
+            "independentReviewApproved": True,
+            "eligibleForFinalDisposition": True,
+        }
+    )
     if (
-        linux["runId"] != receipt["run"]["id"]
-        or linux["jobId"] != expected_jobs["Plot misc semantics (linux-x64)"]["id"]
-        or linux["commit"] != head
-        or windows["runId"] != receipt["run"]["id"]
-        or windows["jobId"]
-        != expected_jobs["Plot misc semantics (windows-x64-native)"]["id"]
-        or windows["headCommit"] != head
-        or linux_arm["runId"] != receipt["run"]["id"]
-        or linux_arm["jobId"]
-        != expected_jobs["Plot misc semantics (linux-arm64)"]["id"]
-        or linux_arm["headCommit"] != head
-        or macos["runId"] != receipt["run"]["id"]
-        or macos["jobId"] != expected_jobs["Plot misc semantics (macos-arm64)"]["id"]
-        or macos["headCommit"] != head
-    ):
-        raise RuntimeError("evidence platform mappings differ from the CI receipt")
-    if (
-        linux_arm["status"] != "passed-github-actions"
-        or macos["status"] != "passed-github-actions"
+        evidence["progressDisposition"] != "accepted-implementation"
         or evidence["finalDisposition"] != "accepted-implementation"
         or evidence["compatibilityAccepted"] is not True
-        or evidence["gates"]["exactPlatformCiReceipt"] is not True
-        or evidence["gates"]["independentReviewApproved"] is not True
-        or evidence["gates"]["eligibleForFinalDisposition"] is not True
+        or evidence["gates"] != expected_gates
     ):
         raise RuntimeError("accepted platform/final-disposition state differs")
 
