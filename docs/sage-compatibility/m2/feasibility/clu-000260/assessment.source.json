@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-000260",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "All 27 operations are methods on Sage's canonical Expression object, but delivery divides into finite elementary, introspection, exact algebra, normalization, and adapter packages over a shared expression/publication contract."
+  },
+  "providerPolicy": {
+    "historicalStaticClues": 0,
+    "sourceBackendClues": 0,
+    "focusedCoveredNativeCalls": 0,
+    "focusedProcessExecutions": 6,
+    "qualification": "The focused oracle crosses no covered GAP/PARI/Singular symbol after the selected token. That zero does not cover Pynac/GiNaC or Python providers. Exact source-span receipts preserve lexical Maxima, Giac, SymPy, and PARI clues as clues rather than runtime proof.",
+    "runtimeDecision": "The delivered Sage.js surface must use ordinary project-owned semantics and explicit mature libraries that meet platform policy. Sage, Maxima, Giac, SymPy subprocesses, provider-by-name switching, and whole-CAS fallbacks are forbidden."
+  },
+  "effort": {
+    "implementationStatus": "blocked on unclaimed runtime paths and incomplete shared Expression, canonical publication, exact algebra, normalization, numerical, solve, and plotting prerequisites",
+    "estimateBasis": "Exact 27-operation scope, one Sage 10.9 case per operation, exact source spans, focused native/process tracing, current Sage.js AST audit, and five measured size ladders."
+  },
+  "workPackages": [
+    {
+      "id": "wp-000260-expression-contract",
+      "kind": "shared-prerequisite",
+      "dependsOn": [],
+      "publicNames": [],
+      "effortBandPersonDays": [8, 14],
+      "deliverable": "Claim and publish sage.symbolic.expression, preserve Expression identity, coercion, callable-expression behavior, error staging, keyword signatures, and source-transparent backend boundaries.",
+      "oracleAndInvariants": "Pinned import identity, method signatures, parent/coercion identity, exact repr/error fixtures, CPython parsing, strict typing, and dynamic/native differential checks.",
+      "benchmarkLadder": "Expression construction and method dispatch batches [1, 100, 10000, 100000], two warmups and seven repetitions.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the required dynamic fallback."
+    },
+    {
+      "id": "wp-000260-elementary-functions",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-000260-expression-contract"],
+      "publicNames": [
+        "sage.symbolic.expression.Expression.arcsin",
+        "sage.symbolic.expression.Expression.arctan2",
+        "sage.symbolic.expression.Expression.log",
+        "sage.symbolic.expression.Expression.tanh"
+      ],
+      "effortBandPersonDays": [12, 20],
+      "deliverable": "Four branch-aware elementary methods with hold semantics, base handling, exact special values, symbolic canonical forms, and numerical continuation consistent with Sage.",
+      "oracleAndInvariants": "Exact symbolic forms, held/unheld identity, real/complex branch cuts, special values, assumptions, arbitrary precision, derivative identities, and round-trip numerical checks.",
+      "benchmarkLadder": "Elementary construction sizes [4,16,64,128] plus precision [53,100,500,2000] and branch-boundary grids.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 4 GiB scratch, 1200 seconds per largest precision/grid job.",
+      "platformAndFallback": "Ordinary Python semantic layer over an explicitly qualified portable elementary backend on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback."
+    },
+    {
+      "id": "wp-000260-introspection-relations",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-000260-expression-contract"],
+      "publicNames": [
+        "sage.symbolic.expression.Expression.is_square",
+        "sage.symbolic.expression.Expression.test_relation",
+        "sage.symbolic.expression.Expression.is_symbol",
+        "sage.symbolic.expression.Expression.is_callable"
+      ],
+      "effortBandPersonDays": [10, 18],
+      "deliverable": "Exact symbol/callable introspection, constant square classification, and proof-aware relation testing with Sage-compatible unknown and exception behavior.",
+      "oracleAndInvariants": "Boolean/type/error fixtures across constants, symbols, callable rings, relations, assumptions, proof flags, and deterministic seeded randomized relation tests.",
+      "benchmarkLadder": "Expression tree sizes [1,10,100,1000] and relation trials [1,20,100,500], fixed seeds and exact outcomes.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 900 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and remote proof engines are forbidden."
+    },
+    {
+      "id": "wp-000260-rational-polynomial",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": ["wp-000260-expression-contract"],
+      "publicNames": [
+        "sage.symbolic.expression.Expression.rational_simplify",
+        "sage.symbolic.expression.Expression.roots",
+        "sage.symbolic.expression.Expression.lcm",
+        "sage.symbolic.expression.Expression.unit_content_primitive",
+        "sage.symbolic.expression.Expression.numerator_denominator",
+        "sage.symbolic.expression.Expression.content",
+        "sage.symbolic.expression.Expression.resultant",
+        "sage.symbolic.expression.Expression.polynomial"
+      ],
+      "effortBandPersonDays": [28, 48],
+      "deliverable": "Eight exact rational/polynomial bridges with ring-sensitive content/unit conventions, normalization, multiplicities, explicit-solution policy, coercion, resultant, and error semantics.",
+      "oracleAndInvariants": "Cross-ring QQ/ZZ/finite-field fixtures; fraction reconstruction; primitive/content/unit factorization; gcd/lcm identities; resultant elimination; root substitution and multiplicity certificates; exact exceptions.",
+      "benchmarkLadder": "Rational sizes [2,4,8,12], resultant degrees [2,8,16,32], coefficient heights [8,64,512,4096], and multivariate term counts [10,100,1000,10000].",
+      "resourceEnvelope": "16 CPUs, 24 GiB RSS, 16 GiB scratch, 3600 seconds per largest exact-algebra job.",
+      "platformAndFallback": "Ordinary CPython-parseable adapters over project-owned rings on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback, with no Maxima, Sage, or whole-CAS route."
+    },
+    {
+      "id": "wp-000260-normal-forms",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": ["wp-000260-expression-contract", "wp-000260-rational-polynomial"],
+      "publicNames": [
+        "sage.symbolic.expression.Expression.gamma_normalize",
+        "sage.symbolic.expression.Expression.simplify_rectform",
+        "sage.symbolic.expression.Expression.is_terminating_series",
+        "sage.symbolic.expression.Expression.hypergeometric_simplify",
+        "sage.symbolic.expression.Expression.to_gamma",
+        "sage.symbolic.expression.Expression.simplify",
+        "sage.symbolic.expression.Expression.rectform"
+      ],
+      "effortBandPersonDays": [25, 45],
+      "deliverable": "Seven deterministic normal-form APIs with exact algorithm-option behavior, gamma/hypergeometric transformations, rectangular complex forms, termination classification, and simplification stability.",
+      "oracleAndInvariants": "Idempotence, semantic numerical equality away from poles/cuts, exact canonical fixtures, algorithm keyword/error matrix, termination certificates, gamma recurrence, and rectangular real/imaginary reconstruction.",
+      "benchmarkLadder": "Gamma sizes [2,8,24,48], expression DAG nodes [10,100,1000,10000], precision [53,200,1000,4000], and adversarial non-simplifying families.",
+      "resourceEnvelope": "16 CPUs, 24 GiB RSS, 16 GiB scratch, 3600 seconds per largest normalization job.",
+      "platformAndFallback": "Ordinary Python canonicalization on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and Maxima/Giac/SymPy subprocess algorithms are forbidden."
+    },
+    {
+      "id": "wp-000260-solve-numerical-plot",
+      "kind": "selected-operations-and-adapters",
+      "dependsOn": ["wp-000260-expression-contract", "wp-000260-rational-polynomial", "wp-000260-normal-forms"],
+      "publicNames": [
+        "sage.symbolic.expression.Expression.plot",
+        "sage.symbolic.expression.Expression.nintegrate",
+        "sage.symbolic.expression.Expression.compositional_inverse",
+        "sage.symbolic.expression.Expression.solve"
+      ],
+      "effortBandPersonDays": [24, 42],
+      "deliverable": "Four integration APIs spanning graphics delegation, numerical integration telemetry, callable compositional inverse branch policy, and symbolic solve result/option semantics.",
+      "oracleAndInvariants": "Graphics primitive/domain fixtures; quadrature value/error/evaluation tuple checks; inverse composition and multivalued policy; solve substitution, multiplicity, dict, domain, algorithm, and unsolved-result fixtures.",
+      "benchmarkLadder": "Oscillation [1,16,64,256], plot points [32,128,512,2048], polynomial degree [1,2,4,8], and inverse DAG nodes [10,100,1000,10000].",
+      "resourceEnvelope": "16 CPUs, 24 GiB RSS, 16 GiB scratch, 3600 seconds per largest adapter job.",
+      "platformAndFallback": "Ordinary Python adapters on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and external CAS subprocesses/network services are forbidden."
+    },
+    {
+      "id": "wp-000260-integration",
+      "kind": "integration-acceptance",
+      "dependsOn": [
+        "wp-000260-elementary-functions",
+        "wp-000260-introspection-relations",
+        "wp-000260-normal-forms",
+        "wp-000260-solve-numerical-plot"
+      ],
+      "publicNames": [],
+      "effortBandPersonDays": [8, 14],
+      "deliverable": "Close all 27 operations/occurrences with canonical imports, strict source, provider audit, documentation, performance thresholds, and four-platform receipts.",
+      "oracleAndInvariants": "Full pinned Sage differential corpus, adversarial branch/ring/algorithm cases, metamorphic certificates, public identity tests, and fail-closed provider/process scans.",
+      "benchmarkLadder": "Full selected corpus batches [1,27,270,2700] plus every package maximum, two warmups and seven repetitions.",
+      "resourceEnvelope": "32 CPUs, 32 GiB RSS, 32 GiB scratch/evidence, 7200 seconds per platform job.",
+      "platformAndFallback": "Required acceptance on Linux x64, Linux arm64, native Windows x64, and macOS arm64; dynamic ordinary Python is the only fallback and WSL, MSYS2, MinGW, whole-CAS, and network routes are excluded."
+    }
+  ]
+}
