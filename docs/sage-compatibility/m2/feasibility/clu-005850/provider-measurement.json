@@ -1,0 +1,1939 @@
+{
+  "artifactKind": "sagejs-m2-generic-polynomial-provider-measurement",
+  "clusterId": "clu-005850",
+  "evidenceKind": "linux-elf-symbol-interposition-boundary-count",
+  "inputs": {
+    "builderAdapter": {
+      "bytes": 798,
+      "path": "build_provider_interposer.py",
+      "sha256": "7342098be4d11e592f1a2dbf7b40609025da70b764ebcd37ab487105e2f5bbc7"
+    },
+    "probe": {
+      "bytes": 11834,
+      "path": "probe_case.py",
+      "sha256": "d5347cf72d8a10957a2d120855861de0573257695aefd74e77da980e47bbf03b"
+    },
+    "runner": {
+      "bytes": 5138,
+      "path": "run_provider_probes.py",
+      "sha256": "bd45d876be001e34849488666bddf5281e515e3c7d3ab0da692e11c36cb385f6"
+    },
+    "sharedBuilder": {
+      "bytes": 12711,
+      "path": "build-provider-interposer.py",
+      "sha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2"
+    }
+  },
+  "interposer": {
+    "architecture": "x86_64-sysv-elf",
+    "artifactKind": "sagejs-m2-native-provider-interposer",
+    "files": {
+      "libm2-provider-trace.so": {
+        "bytes": 786584,
+        "sha256": "f9c3f8053e858605509b832a811922da72d4d4cd9b4bb7afd4ca2587868512a3"
+      },
+      "provider-interposer.S": {
+        "bytes": 1945844,
+        "sha256": "92bad7cff1cce6e910eba6da746e8404866572128a0efaa0a9a51601396cd769"
+      },
+      "provider-interposer.c": {
+        "bytes": 166156,
+        "sha256": "f9740d81fe0a3f468c843efe4e033b7dac7d9489d8d56c5c4f8bd587be74b96a"
+      },
+      "provider-symbols.json": {
+        "bytes": 272293,
+        "sha256": "5e53bc1635c4a33963321b4ef11f0b1bd0db5c47679b9cc61cbf3c477fedf5fd"
+      }
+    },
+    "schemaVersion": 1,
+    "symbolCount": 2089,
+    "symbolFrameSha256": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab",
+    "symbolsByProvider": {
+      "gap": 51,
+      "gmp": 182,
+      "mpfr": 184,
+      "ntl": 436,
+      "pari": 1204,
+      "singular": 32
+    }
+  },
+  "results": [
+    {
+      "nativeFunctions": [
+        {
+          "count": 20,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 10,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 40,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 40,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 20,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 40,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 75,
+        "mpfr": 140
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "545c0c62ba4aaded1e8d145ca2e0b3ddd53c4fd0afb191927d00a05708054f39"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 40,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 30,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 20,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 30,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 30,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 80,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 80,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 40,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 80,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 150,
+        "mpfr": 280
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "f5ddf534736213647cfb2ed63a3df526a79982feb8b3d01e9ba90608ba175142"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 16,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 32,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 32,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 16,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 32,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 60,
+        "mpfr": 112
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "479cdb506152a6283f831400c3629567f84965a74a7691f832ba4719b0070972"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 28,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 21,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_fits_sint_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 21,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 21,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 56,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 56,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 28,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 56,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 107,
+        "mpfr": 196
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "6aa7875f9c2c864abd2707d0f17589bd08553dadba5ab2d540894c6c4a53604a"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 52,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 39,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 26,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 39,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 39,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 104,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 104,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 52,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 104,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 195,
+        "mpfr": 364
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "5c2584e75837dcdc70c12b49a65b9e72d926b2836417e3c862a88d3afa7552f5"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 48,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 36,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 24,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 36,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 36,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 96,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 96,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 48,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 96,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 180,
+        "mpfr": 336
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "ea6e9299ffcac21fdd590f5eb93a304e297186ee76aa36ccef96d3cf90e79732"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "1da3dc5af4ab0b0ad755efc57572bb7ddb648a8f079fd484ee386e1067b47dd4"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 92,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 69,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 46,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_fits_sint_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 69,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 69,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 184,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 184,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 92,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 184,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 349,
+        "mpfr": 644
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "094347196766cad2c7503082d6cf08f79ae6238b411763d0ba8305efdddf40da"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 3,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 16,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "5bcd3a85f562a10932bb70ed9767b74fbe925c785816457f695fa25acf131262"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 3,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 16,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "6563e4c9e180251cdde906e0c440761d36210710f6d6804ff913492d1cfa93de"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 6,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 32,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "805484960f1fd40194f3243438b9be7a36c69e0ddacdd606027ceec4d81477bd"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 6,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 32,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "1e5d244abc7123bbb2c8f62a76cb51b2a32c4768a52e0dd92f5da7af01cf868a"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 43,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "ab544cc771369fb7962f44ff5c25d316f7c7e7610fee50be2202c0db1c32685e"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 6,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 32,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "56f16718663e23307ab5fb4de1ef6372e0c578a0258fa2bb84049db8a14ac841"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 12,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 24,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 102,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "9dd852261a72bc15a3f5b8531000bee618bd9fef271a3b608389243e2b2ae0a8"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 27,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "f461aeffa80bc321005da3129338aee686fd6e366f93dd5b34ee82133b67add5"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 7,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 38,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "73ec5e9a0b8cb7d92b2d1c6ef929c51bb037c2e56ef4da5ffbcc88208607bc7b"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 30,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "8b77abcc51757aa491f5a41fd8fabb9d2d8c2cbf24ccd5041d2cc730004b502e"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 48,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "2f2aaea1782bbe665de5ec09036a03b6f323deab50e28616b1379dcd7618d715"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 4,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 16,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 64,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e5a98c907c2e4961c9bf647f38c175b1b5525972b617e11997b7844d1f3bf00f"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 10,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 10,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 9,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 16,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 103,
+        "singular": 1
+      },
+      "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "2308264db683437350b869caa7f1561d0366ac7842c35a12578030a1931a6dab"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "89fafdc01b5f00b74592edd0ba221d6115e5d5f257888979b8cfa813e252c015"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 27
+      },
+      "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "3404c8ba8428df0fb6f1d19f2e447dcf814442a19dc41ae488bf8780497a9a9a"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 11
+      },
+      "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "09b5b0dd8fe7de70da098c8c5813e8bd83164eb87dd577ee093ede3879dbd1b8"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 3,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 48
+      },
+      "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "7c4ae19eec3dbc23f10b1a93d3afcfb62743781f02329f78213902caaec24842"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 2
+      },
+      "publicName": "sage.rings.polynomial.polydict.monomial_exponent",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "334f182d449f47b10b219d9cb56fefafc8aaaed0fe86d05ec50e0355df2a7f78"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 4,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 8,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 4,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 8,
+          "function": "mpfr_set_z",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 15,
+        "mpfr": 28
+      },
+      "publicName": "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "f7426a4277ddee6caf7c062427ae40500ad9c4b8bc758d2ddcf02ac44f6783c8"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 3,
+          "function": "__gmpn_get_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_export",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_fdiv_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_get_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_sizeinbase",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15,
+          "function": "_Z10_ntl_gcopyP17_ntl_gbigint_bodyPS0_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 16,
+          "function": "_Z10_ntl_gfreeP17_ntl_gbigint_body",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_Z10_ntl_gsaddP17_ntl_gbigint_bodylPS0_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_Z10_ntl_gsmulP17_ntl_gbigint_bodylPS0_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 7,
+          "function": "_Z10_ntl_gzeroPP17_ntl_gbigint_body",
+          "providerId": "ntl"
+        },
+        {
+          "count": 4,
+          "function": "_Z11_ntl_gintozlPP17_ntl_gbigint_body",
+          "providerId": "ntl"
+        },
+        {
+          "count": 8,
+          "function": "_Z13_ntl_gcompareP17_ntl_gbigint_bodyS0_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_Z14_ntl_gscompareP17_ntl_gbigint_bodyl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 4,
+          "function": "_Z15_ntl_gfrombytesPP17_ntl_gbigint_bodyPKhl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 17,
+          "function": "_Z15_ntl_gsetlengthPP17_ntl_gbigint_bodyl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_Z9_ntl_gdivP17_ntl_gbigint_bodyS0_PS0_S1_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_Z9_ntl_gmodP17_ntl_gbigint_bodyS0_PS0_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL12BlockDestroyEPNS_4ZZ_pEl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTL14BlockConstructEPNS_4ZZ_pEl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL27MatPrime_crt_helper_deleterEPNS_19MatPrime_crt_helperE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTL5ZZ_pX9normalizeEv",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTL5coeffERKNS_5ZZ_pXEl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTL8SetCoeffERNS_5ZZ_pXElRKNS_4ZZ_pE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 2,
+          "function": "_ZN3NTL8SetCoeffERNS_5zz_pXElNS_4zz_pE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTL8SetCoeffERNS_5zz_pXEll",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL9ZZ_pInfoTC1ERKNS_2ZZE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTLrsERSiRNS_2ZZE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTLrsERSiRNS_4ZZ_pE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 19,
+          "function": "_ZNK3NTL11ZZ_pContext7restoreEv",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZNK3NTL11zz_pContext7restoreEv",
+          "providerId": "ntl"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 50,
+        "ntl": 130
+      },
+      "publicName": "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "cfd7b7595889191ea5bb947df3396e6f5ae631d8f8f3c02ed84c08f0b99b1bf3"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "__gmpn_copyi",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpn_lshift",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpn_popcount",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpn_scan1",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "mpfr_clear",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 6,
+          "function": "mpfr_init2",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 3,
+          "function": "mpfr_set4",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 2,
+          "function": "mpfr_set_si_2exp",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 1,
+          "function": "mpfr_set_str",
+          "providerId": "mpfr"
+        },
+        {
+          "count": 1,
+          "function": "mpfr_strtofr",
+          "providerId": "mpfr"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 7,
+        "mpfr": 16
+      },
+      "publicName": "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e9821c42b483b7027112da3fcef6391a9e8a89133fe12313f8ec90a45205c679"
+    }
+  ],
+  "schemaVersion": 1
+}

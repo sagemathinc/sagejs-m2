@@ -1,0 +1,83 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-mpolydict-coefficient-005850",
+  "title": "M2 multivariate polynomial coefficient cluster",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-005850, implementing the complete coefficient surface only when correct and portable, otherwise closing a measured fail-closed bounded-feasibility plan",
+  "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005850/"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 differential oracle for every selected operation and occurrence"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-005850/test_feasibility.py",
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-005850/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.507,
+      "started_at": "2026-08-16T19:10:39.834Z",
+      "commit": "0a431dc66979c563c4a156e0f6efb1f712ffdbec",
+      "workspace_fingerprint": "626e6ca55957ac085988e9ea5e0f1a7c7147d4cc8f69d1e1d3e41f62770b05f5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 14.744,
+      "started_at": "2026-08-16T19:10:45.950Z",
+      "commit": "0a431dc66979c563c4a156e0f6efb1f712ffdbec",
+      "workspace_fingerprint": "626e6ca55957ac085988e9ea5e0f1a7c7147d4cc8f69d1e1d3e41f62770b05f5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 714.36,
+      "started_at": "2026-08-16T19:11:06.333Z",
+      "commit": "0a431dc66979c563c4a156e0f6efb1f712ffdbec",
+      "workspace_fingerprint": "626e6ca55957ac085988e9ea5e0f1a7c7147d4cc8f69d1e1d3e41f62770b05f5",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently approved fail-closed bounded-feasibility result for all 29 frozen operations and 29 occurrences. Five fresh Sage 10.9 runs bind every selected semantic result and an eight-cell coefficient benchmark; isolated interposition binds exact GMP, MPFR, NTL, and Singular call vectors; five built Sage.js runs reproduce the missing exact surface. Six finite packages partition the complete surface with derived 38-67 implementer-days total and a 29-51 day critical path.",
+    "risks": [
+      "This lane deliberately preserves the compatibility gap and contains no partial implementation.",
+      "Exact provider tracing is Linux x86_64 ELF evidence; implementation acceptance still requires declared native Windows x64, Linux arm64, and macOS arm64 provider and forced-fallback receipts.",
+      "The measured Sage benchmark is an authority-side coefficient ladder, not a Sage-to-Sage.js performance comparison; package acceptance must produce new same-workload resource and output-equivalence receipts.",
+      "The constructor package spans p-adic, NTL, and MPFR representations; an unsupported native-Windows dependency must use the required correct capability-off fallback rather than a whole-CAS route."
+    ],
+    "next_steps": [
+      "Integrate this reviewed bounded-feasibility assessment without merging this lane directly.",
+      "If implementation is authorized, start with wp1 unified multivariate contracts and wp3 constructors in parallel, plus the independent wp4 monomial-exponent primitive.",
+      "Complete wp2 provider-free monomial-ring operations after wp1, then close provider policy in wp5 and all four-platform, benchmark, resource, and forced-fallback receipts in wp6."
+    ]
+  }
+}

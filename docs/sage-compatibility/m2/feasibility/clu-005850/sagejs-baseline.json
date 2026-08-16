@@ -1,0 +1,1580 @@
+{
+  "artifactKind": "sagejs-m2-generic-polynomial-sagejs-baseline",
+  "clusterId": "clu-005850",
+  "execution": {
+    "host": {
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "nativeAddon": {
+      "bytes": 22821432,
+      "path": "packages/flint/build/Release/sagejs_flint.node",
+      "sha256": "0151ef6d83c6bce8eaa387f57d5e0cb8af62b308270dba05e1ca39b03bf22cdb"
+    },
+    "processIsolation": "fresh Sage.js process per repetition",
+    "repetitions": 5,
+    "sagejsCommit": "2dff2b0d79b5a233ae4463c279b748230346c54f"
+  },
+  "probe": {
+    "bytes": 3841,
+    "path": "probe_sagejs.py",
+    "sha256": "85781b245d3be9dd60603ab902824a78ab8a0633715a8889a069eedcb69e3964"
+  },
+  "runs": [
+    {
+      "elapsedNanoseconds": 827603515,
+      "maxChildRssKilobytes": 259352,
+      "repetition": 0,
+      "result": {
+        "artifactKind": "sagejs-m2-generic-polynomial-runtime-probe",
+        "clusterId": "clu-005850",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "multivariateConstruction": {
+          "countAndNames": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "namesList": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "symbolicBase": {
+            "message": "FLINT multivariate polynomial rings currently support ZZ, QQ, finite fields, Zmod(n), and approximate real fields",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "prerequisites": {
+          "modularRing": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.integer_mod_ring.IntegerModRing_generic_with_category'>",
+            "value": "Ring of integers modulo 16"
+          },
+          "univariateQQ": {
+            "status": "present",
+            "type": "<class 'PolynomialElement'>",
+            "value": "3*u^2 + 2*u + 1"
+          },
+          "univariateReal": {
+            "message": "unable to convert value to Real Field with 53 bits of precision",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict.monomial_exponent": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element.make_generic_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "unifiedMultivariate": {
+          "coefficient": {
+            "message": "The attribute coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "constant_coefficient": {
+            "message": "The attribute constant_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_generator": {
+            "message": "The attribute is_generator is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_monomial": {
+            "message": "The attribute is_monomial is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_univariate": {
+            "message": "The attribute is_univariate is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_all_divisors": {
+            "message": "The attribute monomial_all_divisors is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficient": {
+            "message": "The attribute monomial_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficients": {
+            "message": "The attribute monomial_coefficients is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_divides": {
+            "message": "The attribute monomial_divides is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_lcm": {
+            "message": "The attribute monomial_lcm is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_pairwise_prime": {
+            "message": "The attribute monomial_pairwise_prime is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_quotient": {
+            "message": "The attribute monomial_quotient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_reduce": {
+            "message": "The attribute monomial_reduce is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "univariate_polynomial": {
+            "status": "present",
+            "type": "<class 'function'>",
+            "value": "<function univariate_polynomial>"
+          }
+        }
+      },
+      "resultSha256": "40102336eafaa6c13693aad674d729bf0a932a1e0b0b2c6d846a6fb015411cfb",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 821127625,
+      "maxChildRssKilobytes": 259352,
+      "repetition": 1,
+      "result": {
+        "artifactKind": "sagejs-m2-generic-polynomial-runtime-probe",
+        "clusterId": "clu-005850",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "multivariateConstruction": {
+          "countAndNames": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "namesList": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "symbolicBase": {
+            "message": "FLINT multivariate polynomial rings currently support ZZ, QQ, finite fields, Zmod(n), and approximate real fields",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "prerequisites": {
+          "modularRing": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.integer_mod_ring.IntegerModRing_generic_with_category'>",
+            "value": "Ring of integers modulo 16"
+          },
+          "univariateQQ": {
+            "status": "present",
+            "type": "<class 'PolynomialElement'>",
+            "value": "3*u^2 + 2*u + 1"
+          },
+          "univariateReal": {
+            "message": "unable to convert value to Real Field with 53 bits of precision",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict.monomial_exponent": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element.make_generic_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "unifiedMultivariate": {
+          "coefficient": {
+            "message": "The attribute coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "constant_coefficient": {
+            "message": "The attribute constant_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_generator": {
+            "message": "The attribute is_generator is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_monomial": {
+            "message": "The attribute is_monomial is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_univariate": {
+            "message": "The attribute is_univariate is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_all_divisors": {
+            "message": "The attribute monomial_all_divisors is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficient": {
+            "message": "The attribute monomial_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficients": {
+            "message": "The attribute monomial_coefficients is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_divides": {
+            "message": "The attribute monomial_divides is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_lcm": {
+            "message": "The attribute monomial_lcm is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_pairwise_prime": {
+            "message": "The attribute monomial_pairwise_prime is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_quotient": {
+            "message": "The attribute monomial_quotient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_reduce": {
+            "message": "The attribute monomial_reduce is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "univariate_polynomial": {
+            "status": "present",
+            "type": "<class 'function'>",
+            "value": "<function univariate_polynomial>"
+          }
+        }
+      },
+      "resultSha256": "40102336eafaa6c13693aad674d729bf0a932a1e0b0b2c6d846a6fb015411cfb",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 819281874,
+      "maxChildRssKilobytes": 259352,
+      "repetition": 2,
+      "result": {
+        "artifactKind": "sagejs-m2-generic-polynomial-runtime-probe",
+        "clusterId": "clu-005850",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "multivariateConstruction": {
+          "countAndNames": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "namesList": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "symbolicBase": {
+            "message": "FLINT multivariate polynomial rings currently support ZZ, QQ, finite fields, Zmod(n), and approximate real fields",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "prerequisites": {
+          "modularRing": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.integer_mod_ring.IntegerModRing_generic_with_category'>",
+            "value": "Ring of integers modulo 16"
+          },
+          "univariateQQ": {
+            "status": "present",
+            "type": "<class 'PolynomialElement'>",
+            "value": "3*u^2 + 2*u + 1"
+          },
+          "univariateReal": {
+            "message": "unable to convert value to Real Field with 53 bits of precision",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict.monomial_exponent": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element.make_generic_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "unifiedMultivariate": {
+          "coefficient": {
+            "message": "The attribute coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "constant_coefficient": {
+            "message": "The attribute constant_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_generator": {
+            "message": "The attribute is_generator is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_monomial": {
+            "message": "The attribute is_monomial is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_univariate": {
+            "message": "The attribute is_univariate is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_all_divisors": {
+            "message": "The attribute monomial_all_divisors is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficient": {
+            "message": "The attribute monomial_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficients": {
+            "message": "The attribute monomial_coefficients is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_divides": {
+            "message": "The attribute monomial_divides is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_lcm": {
+            "message": "The attribute monomial_lcm is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_pairwise_prime": {
+            "message": "The attribute monomial_pairwise_prime is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_quotient": {
+            "message": "The attribute monomial_quotient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_reduce": {
+            "message": "The attribute monomial_reduce is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "univariate_polynomial": {
+            "status": "present",
+            "type": "<class 'function'>",
+            "value": "<function univariate_polynomial>"
+          }
+        }
+      },
+      "resultSha256": "40102336eafaa6c13693aad674d729bf0a932a1e0b0b2c6d846a6fb015411cfb",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 841573775,
+      "maxChildRssKilobytes": 259352,
+      "repetition": 3,
+      "result": {
+        "artifactKind": "sagejs-m2-generic-polynomial-runtime-probe",
+        "clusterId": "clu-005850",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "multivariateConstruction": {
+          "countAndNames": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "namesList": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "symbolicBase": {
+            "message": "FLINT multivariate polynomial rings currently support ZZ, QQ, finite fields, Zmod(n), and approximate real fields",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "prerequisites": {
+          "modularRing": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.integer_mod_ring.IntegerModRing_generic_with_category'>",
+            "value": "Ring of integers modulo 16"
+          },
+          "univariateQQ": {
+            "status": "present",
+            "type": "<class 'PolynomialElement'>",
+            "value": "3*u^2 + 2*u + 1"
+          },
+          "univariateReal": {
+            "message": "unable to convert value to Real Field with 53 bits of precision",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict.monomial_exponent": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element.make_generic_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "unifiedMultivariate": {
+          "coefficient": {
+            "message": "The attribute coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "constant_coefficient": {
+            "message": "The attribute constant_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_generator": {
+            "message": "The attribute is_generator is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_monomial": {
+            "message": "The attribute is_monomial is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_univariate": {
+            "message": "The attribute is_univariate is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_all_divisors": {
+            "message": "The attribute monomial_all_divisors is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficient": {
+            "message": "The attribute monomial_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficients": {
+            "message": "The attribute monomial_coefficients is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_divides": {
+            "message": "The attribute monomial_divides is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_lcm": {
+            "message": "The attribute monomial_lcm is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_pairwise_prime": {
+            "message": "The attribute monomial_pairwise_prime is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_quotient": {
+            "message": "The attribute monomial_quotient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_reduce": {
+            "message": "The attribute monomial_reduce is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "univariate_polynomial": {
+            "status": "present",
+            "type": "<class 'function'>",
+            "value": "<function univariate_polynomial>"
+          }
+        }
+      },
+      "resultSha256": "40102336eafaa6c13693aad674d729bf0a932a1e0b0b2c6d846a6fb015411cfb",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 810035424,
+      "maxChildRssKilobytes": 259376,
+      "repetition": 4,
+      "result": {
+        "artifactKind": "sagejs-m2-generic-polynomial-runtime-probe",
+        "clusterId": "clu-005850",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "multivariateConstruction": {
+          "countAndNames": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "namesList": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "symbolicBase": {
+            "message": "FLINT multivariate polynomial rings currently support ZZ, QQ, finite fields, Zmod(n), and approximate real fields",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "prerequisites": {
+          "modularRing": {
+            "status": "present",
+            "type": "<class 'sage.rings.finite_rings.integer_mod_ring.IntegerModRing_generic_with_category'>",
+            "value": "Ring of integers modulo 16"
+          },
+          "univariateQQ": {
+            "status": "present",
+            "type": "<class 'PolynomialElement'>",
+            "value": "3*u^2 + 2*u + 1"
+          },
+          "univariateReal": {
+            "message": "unable to convert value to Real Field with 53 bits of precision",
+            "status": "failed",
+            "type": "<function TypeError>"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polydict.monomial_exponent": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_element.make_generic_polynomial": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "unifiedMultivariate": {
+          "coefficient": {
+            "message": "The attribute coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "constant_coefficient": {
+            "message": "The attribute constant_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_generator": {
+            "message": "The attribute is_generator is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_monomial": {
+            "message": "The attribute is_monomial is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "is_univariate": {
+            "message": "The attribute is_univariate is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_all_divisors": {
+            "message": "The attribute monomial_all_divisors is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficient": {
+            "message": "The attribute monomial_coefficient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_coefficients": {
+            "message": "The attribute monomial_coefficients is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_divides": {
+            "message": "The attribute monomial_divides is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_lcm": {
+            "message": "The attribute monomial_lcm is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_pairwise_prime": {
+            "message": "The attribute monomial_pairwise_prime is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_quotient": {
+            "message": "The attribute monomial_quotient is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "monomial_reduce": {
+            "message": "The attribute monomial_reduce is not present",
+            "status": "failed",
+            "type": "<class 'AttributeError'>"
+          },
+          "univariate_polynomial": {
+            "status": "present",
+            "type": "<class 'function'>",
+            "value": "<function univariate_polynomial>"
+          }
+        }
+      },
+      "resultSha256": "40102336eafaa6c13693aad674d729bf0a932a1e0b0b2c6d846a6fb015411cfb",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "bytes": 599583,
+    "path": "scope.json",
+    "sha256": "194b5e0a0fc5f2a42c57a6339d0b062b4be3237ee6807354e070365a4bc4d099"
+  },
+  "sourceReceipts": [
+    {
+      "bytes": 216784,
+      "path": "src/baselib/polynomial.py",
+      "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+    }
+  ]
+}
