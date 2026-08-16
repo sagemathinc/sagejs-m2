@@ -82,15 +82,29 @@ class IndexedFreeGroupFeasibilityTest(unittest.TestCase):
         )
         initial = self.scope["initialWorkflowTrace"]
         self.assertEqual(initial["selectedProviderCalls"], {})
-        self.assertEqual(initial["initializationProviderCalls"], {"pari": 11, "singular": 4})
+        self.assertEqual(
+            initial["initializationProviderCalls"], {"pari": 11, "singular": 4}
+        )
         self.assertEqual(self.providers["selectedProviderCalls"], {})
-        self.assertEqual(self.providers["initializationProviderCalls"], {"pari": 11, "singular": 4})
-        self.assertEqual(self.providers["collector"]["coveredProviders"], ["gap", "pari", "singular"])
-        self.assertEqual(self.providers["collector"]["uncoveredForbiddenProviders"], ["maxima"])
+        self.assertEqual(
+            self.providers["initializationProviderCalls"], {"pari": 11, "singular": 4}
+        )
+        self.assertEqual(
+            self.providers["collector"]["coveredProviders"], ["gap", "pari", "singular"]
+        )
+        self.assertEqual(
+            self.providers["collector"]["uncoveredForbiddenProviders"], ["maxima"]
+        )
         self.assertEqual(self.providers["oracleCaseDigest"], self.oracle["caseDigest"])
-        self.assertEqual(self.providers["oracleSourceSha256"], self.oracle["source"]["sha256"])
-        self.assertEqual(self.providers["inputs"]["runnerSha256"], sha256("measure_providers.py"))
-        self.assertEqual(self.providers["inputs"]["probeSha256"], sha256("capture_sage_10_9.py"))
+        self.assertEqual(
+            self.providers["oracleSourceSha256"], self.oracle["source"]["sha256"]
+        )
+        self.assertEqual(
+            self.providers["inputs"]["runnerSha256"], sha256("measure_providers.py")
+        )
+        self.assertEqual(
+            self.providers["inputs"]["probeSha256"], sha256("capture_sage_10_9.py")
+        )
 
     def test_oracle_has_differentials_and_independent_invariants(self) -> None:
         cases = self.oracle["cases"]
@@ -118,62 +132,101 @@ class IndexedFreeGroupFeasibilityTest(unittest.TestCase):
         ]
         self.assertEqual(len(largest), 1)
         self.assertLess(largest[0]["medianNanoseconds"], 100_000_000)
-        self.assertFalse(self.assessment["resourceObservations"]["implementationBenchmarkRequired"])
+        self.assertFalse(
+            self.assessment["resourceObservations"]["implementationBenchmarkRequired"]
+        )
 
     def test_gap_and_package_graph_are_finite_and_exactly_partitioned(self) -> None:
         self.assertFalse(self.prerequisites["decision"]["leafImplementationSound"])
-        self.assertEqual(self.prerequisites["sagejsSource"]["presentRequiredCanonicalPaths"], 0)
-        self.assertEqual(self.prerequisites["sagejsSource"]["indexedFreeGroupModuleRegistrations"], 0)
+        self.assertEqual(
+            self.prerequisites["sagejsSource"]["presentRequiredCanonicalPaths"], 0
+        )
+        self.assertEqual(
+            self.prerequisites["sagejsSource"]["indexedFreeGroupModuleRegistrations"], 0
+        )
         generator_path = HERE / "generate_assessment.py"
-        spec = importlib.util.spec_from_file_location("clu_002264_assessment", generator_path)
+        spec = importlib.util.spec_from_file_location(
+            "clu_002264_assessment", generator_path
+        )
         self.assertIsNotNone(spec)
         self.assertIsNotNone(spec.loader)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         packages = self.assessment["workPackages"]
-        self.assertEqual(module.forecast(packages), self.assessment["effort"]["implementationForecast"])
+        self.assertEqual(
+            module.forecast(packages),
+            self.assessment["effort"]["implementationForecast"],
+        )
         assigned_operations = [item for row in packages for item in row["operationIds"]]
-        assigned_occurrences = [item for row in packages for item in row["occurrenceIds"]]
+        assigned_occurrences = [
+            item for row in packages for item in row["occurrenceIds"]
+        ]
         self.assertEqual(len(assigned_operations), len(set(assigned_operations)), 15)
         self.assertEqual(len(assigned_occurrences), len(set(assigned_occurrences)), 19)
-        self.assertTrue(all("ordinary python" in row["platformAndFallback"].lower() for row in packages))
+        self.assertTrue(
+            all(
+                "ordinary python" in row["platformAndFallback"].lower()
+                for row in packages
+            )
+        )
         self.assertTrue(all(row["benchmarkLadder"] for row in packages))
         self.assertTrue(all(row["resourceEnvelope"] for row in packages))
 
-    def test_candidate_fails_closed_until_independent_review(self) -> None:
-        self.assertEqual(self.review["currentDecision"], "pending-independent-review")
-        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
-        self.assertTrue(
-            all(
-                value
-                for name, value in self.assessment["gates"].items()
-                if name != "reviewedDispositionCandidate"
-            )
+    def test_candidate_is_bound_to_the_independent_approval(self) -> None:
+        self.assertEqual(self.review["currentDecision"], "accepted")
+        self.assertEqual(self.review["disposition"], "bounded-feasibility")
+        self.assertEqual(
+            self.review["reviewedCommit"],
+            "de335a10d809bc4f2adc6a2ed895f9d3e4aad758",
         )
-        accepted = {
+        self.assertEqual(
+            self.review["reviewedEvidenceCommit"],
+            "36279ffb0ae11af4ab0c387e9afbe2a67ce5906a",
+        )
+        self.assertEqual(
+            {row["id"] for row in self.review["acceptedLimitations"]},
+            {
+                "maxima-unmeasured",
+                "initial-trace-import-only",
+                "implementation-platform-receipts-pending",
+            },
+        )
+        self.assertTrue(self.assessment["gates"]["reviewedDispositionCandidate"])
+        self.assertEqual(
+            self.assessment["reviewState"],
+            "independently-reviewed-awaiting-integration",
+        )
+        self.assertTrue(all(value for value in self.assessment["gates"].values()))
+        stale = {
             **self.review,
-            "currentDecision": "accepted",
-            "reviewer": "independent-reviewer",
             "reviewedEvidenceCommit": "0" * 40,
         }
         generator_path = HERE / "generate_assessment.py"
-        spec = importlib.util.spec_from_file_location("clu_002264_review", generator_path)
+        spec = importlib.util.spec_from_file_location(
+            "clu_002264_review", generator_path
+        )
         self.assertIsNotNone(spec)
         self.assertIsNotNone(spec.loader)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         source = load("assessment.source.json")
-        accepted_gates = module.derive_gates(
+        stale_gates = module.derive_gates(
             source,
             self.scope,
             self.oracle,
             self.benchmark,
             self.providers,
             self.prerequisites,
-            accepted,
+            stale,
         )
-        self.assertTrue(accepted_gates["reviewedDispositionCandidate"])
-        self.assertTrue(all(accepted_gates.values()))
+        self.assertFalse(stale_gates["reviewedDispositionCandidate"])
+        self.assertTrue(
+            all(
+                value
+                for name, value in stale_gates.items()
+                if name != "reviewedDispositionCandidate"
+            )
+        )
 
 
 if __name__ == "__main__":

@@ -13,6 +13,13 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
+REVIEWED_CANDIDATE_COMMIT = "de335a10d809bc4f2adc6a2ed895f9d3e4aad758"
+REVIEWED_EVIDENCE_COMMIT = "36279ffb0ae11af4ab0c387e9afbe2a67ce5906a"
+REQUIRED_ACCEPTED_LIMITATIONS = {
+    "maxima-unmeasured",
+    "initial-trace-import-only",
+    "implementation-platform-receipts-pending",
+}
 
 
 def load(name: str) -> Any:
@@ -113,12 +120,17 @@ def derive_gates(
     operation_ids = {row["id"] for row in scope["operations"]}
     occurrence_ids = {row["id"] for row in scope["occurrences"]}
     assigned_operations = [
-        operation for package in source["workPackages"] for operation in package["operationIds"]
+        operation
+        for package in source["workPackages"]
+        for operation in package["operationIds"]
     ]
     assigned_occurrences = [
-        occurrence for package in source["workPackages"] for occurrence in package["occurrenceIds"]
+        occurrence
+        for package in source["workPackages"]
+        for occurrence in package["occurrenceIds"]
     ]
     provider_inputs = providers["inputs"]
+    accepted_limitations = review.get("acceptedLimitations", [])
     return {
         "exactScope": scope["counts"]["operations"] == 15
         and scope["counts"]["occurrences"] == 19
@@ -151,19 +163,28 @@ def derive_gates(
         and prerequisites["sagejsSource"]["indexedFreeGroupModuleRegistrations"] == 0,
         "packageDagClosed": forecast(source["workPackages"])["dependencyIdsClosed"]
         and forecast(source["workPackages"])["acyclic"],
-        "operationPartitionExact": len(assigned_operations) == len(set(assigned_operations))
+        "operationPartitionExact": len(assigned_operations)
+        == len(set(assigned_operations))
         and set(assigned_operations) == operation_ids,
-        "occurrencePartitionExact": len(assigned_occurrences) == len(set(assigned_occurrences))
+        "occurrencePartitionExact": len(assigned_occurrences)
+        == len(set(assigned_occurrences))
         and set(assigned_occurrences) == occurrence_ids,
         "portableFallbackPlanned": all(
             "ordinary python" in package["platformAndFallback"].lower()
             for package in source["workPackages"]
         ),
-        "reviewedDispositionCandidate": review["currentDecision"] == "accepted"
-        and isinstance(review["reviewer"], str)
+        "reviewedDispositionCandidate": review.get("currentDecision") == "accepted"
+        and review.get("disposition") == "bounded-feasibility"
+        and isinstance(review.get("reviewer"), str)
         and bool(review["reviewer"])
-        and isinstance(review["reviewedEvidenceCommit"], str)
-        and len(review["reviewedEvidenceCommit"]) == 40
+        and review.get("reviewedCommit") == REVIEWED_CANDIDATE_COMMIT
+        and review.get("reviewedEvidenceCommit") == REVIEWED_EVIDENCE_COMMIT
+        and {row.get("id") for row in accepted_limitations}
+        == REQUIRED_ACCEPTED_LIMITATIONS
+        and all(
+            row.get("status") == "accepted-qualified-limitation"
+            for row in accepted_limitations
+        )
         and all(finding.get("status") == "resolved" for finding in review["findings"]),
     }
 
@@ -176,8 +197,16 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
     providers = load("provider-measurement.json")
     prerequisites = load("prerequisite-audit.json")
     review = load("review-receipt.json")
+    review_accepted = derive_gates(
+        source, scope, oracle, benchmark, providers, prerequisites, review
+    )["reviewedDispositionCandidate"]
     result = {
         **source,
+        "reviewState": (
+            "independently-reviewed-awaiting-integration"
+            if review_accepted
+            else source["reviewState"]
+        ),
         "scopeReceipt": {
             **receipt("scope.json"),
             "operations": scope["counts"]["operations"],
@@ -223,10 +252,15 @@ def main() -> int:
     result, schema = generate()
     outputs = {
         HERE / "assessment.json": json.dumps(result, indent=2, sort_keys=True) + "\n",
-        HERE / "assessment.schema.json": json.dumps(schema, indent=2, sort_keys=True) + "\n",
+        HERE / "assessment.schema.json": json.dumps(schema, indent=2, sort_keys=True)
+        + "\n",
     }
     if args.check:
-        stale = [str(path) for path, payload in outputs.items() if not path.is_file() or path.read_text() != payload]
+        stale = [
+            str(path)
+            for path, payload in outputs.items()
+            if not path.is_file() or path.read_text() != payload
+        ]
         if stale:
             raise SystemExit("stale generated artifacts: " + ", ".join(stale))
     else:

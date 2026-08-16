@@ -1,7 +1,7 @@
 # M2 cluster `clu-002264`: indexed free groups
 
-Disposition candidate: **`bounded-feasibility`**, awaiting independent review.
-This is not an implementation or acceptance receipt.
+Disposition: independently reviewed **`bounded-feasibility`**. This is an
+accepted feasibility result, not a Sage.js implementation receipt.
 
 ## Result
 
@@ -64,8 +64,9 @@ Key artifacts:
 - [`assessment.source.json`](assessment.source.json) holds the reviewed semantic
   analysis and closed work-package contracts. [`generate_assessment.py`](generate_assessment.py)
   receipt-binds the evidence and generates the exact schema and assessment.
-- [`review-receipt.json`](review-receipt.json) fails the final gate closed until
-  a different reviewer accepts the evidence tip.
+- [`review-receipt.json`](review-receipt.json) binds the independent approval to
+  the exact candidate/evidence commits and preserves the Maxima-unmeasured,
+  import-only initial trace, and implementation-platform-pending limitations.
 
 Validate locally:
 
