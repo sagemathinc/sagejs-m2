@@ -121,10 +121,41 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual(len(self.assessment["workPackages"]), 8)
         self.assertEqual(len(assigned), len(set(assigned)))
         self.assertEqual(set(assigned), selected)
+        selected_occurrences = {
+            occurrence["id"]
+            for binding in self.scope["operationBindings"]
+            for occurrence in binding["occurrences"]
+        }
+        assigned_occurrences = [
+            occurrence_id
+            for package in self.assessment["workPackages"]
+            for occurrence_id in package["occurrenceIds"]
+        ]
+        self.assertEqual(len(assigned_occurrences), len(set(assigned_occurrences)))
+        self.assertEqual(set(assigned_occurrences), selected_occurrences)
+        package_ids = {package["id"] for package in self.assessment["workPackages"]}
+        external_ids = {
+            receipt["id"]
+            for receipt in self.assessment["semanticBoundary"][
+                "externalPrerequisiteReceipts"
+            ]
+        }
         for package in self.assessment["workPackages"]:
             low, high = package["effortBandPersonDays"]
             self.assertGreater(low, 0)
             self.assertGreaterEqual(high, low)
+            self.assertTrue(
+                set(package["prerequisitePackageIds"]).issubset(package_ids)
+            )
+            self.assertTrue(
+                set(package["externalPrerequisiteReceiptIds"]).issubset(
+                    external_ids
+                )
+            )
+            self.assertTrue(package["benchmarkPlan"])
+            self.assertTrue(package["oraclePlan"])
+            self.assertIn("Windows", package["platformPolicy"])
+            self.assertIn("Planning cap:", package["resourceEnvelope"])
             self.assertTrue(package["exit"])
 
     def test_every_maxima_clue_has_forced_branch_evidence(self):
@@ -142,6 +173,28 @@ class AssessmentTests(unittest.TestCase):
             self.assertTrue(resolution["probeIds"])
             self.assertTrue(set(resolution["probeIds"]).issubset(measured_probes))
             self.assertFalse(resolution["exactStaticLineObserved"])
+            self.assertEqual(
+                resolution["observationQualifier"],
+                "forced-source-branch-and-module-boundary-observed-not-line-profiled",
+            )
+        expected_probes_by_line = {
+            430: "probe-maxima-symbolic-sum",
+            637: "probe-maxima-symbolic-sum",
+            900: "probe-maxima-symbolic-product",
+            1596: "probe-maxima-limit",
+            1598: "probe-maxima-limit-plus",
+            1600: "probe-maxima-limit-minus",
+            1603: "probe-maxima-limit-taylor",
+            1605: "probe-maxima-limit-taylor-plus",
+            1607: "probe-maxima-limit-taylor-minus",
+        }
+        self.assertEqual(
+            {
+                row["line"]: row["probeIds"][0]
+                for row in resolutions
+            },
+            expected_probes_by_line,
+        )
 
     def test_timeout_is_separated_from_the_real_provider_blocker(self):
         by_case = {row["caseId"]: row for row in self.measurement["cases"]}

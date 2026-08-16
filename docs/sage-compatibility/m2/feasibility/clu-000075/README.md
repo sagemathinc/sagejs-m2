@@ -53,7 +53,11 @@ packages:
 8. explicit policy for the optional online Mathematica helper.
 
 Each package has prerequisites, a finite effort band, and an observable exit in
-the machine-readable assessment. Their ranges are feasibility bounds, not a
+the machine-readable assessment. Each also binds its exact occurrences, a
+deterministic benchmark ladder, independent invariant/certificate plan,
+Linux/native-Windows policy, and a planning resource cap. The `minpoly` package
+names two still-missing prerequisite receipt IDs rather than hiding them as
+free-form assumptions. These ranges and caps are planning envelopes, not a
 delivery promise or a symbolic-calculus throughput forecast.
 
 ## Evidence and reproduction
