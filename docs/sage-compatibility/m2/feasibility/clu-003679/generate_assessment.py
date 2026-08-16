@@ -65,10 +65,23 @@ REQUIRED_REVIEW_BINDINGS = {
     "docs/sage-compatibility/m2/feasibility/clu-003679/source-analysis.json",
     "docs/sage-compatibility/m2/feasibility/clu-003679/test_feasibility.py",
 }
+ALLOWED_POST_REVIEW_PATHS = {
+    ".agents/tasks/m2-ternary-quadratic.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.schema.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/review-receipt.json",
+}
 
 
 def git_file(repo: Path, commit: str, path: str) -> bytes:
     return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=repo)
+
+
+def git_paths(repo: Path, *arguments: str) -> set[str]:
+    output = subprocess.check_output(
+        ["git", *arguments], cwd=repo, text=True, encoding="utf-8"
+    )
+    return {line for line in output.splitlines() if line}
 
 
 def review_gate(review: dict[str, Any], repo: Path = REPOSITORY) -> bool:
@@ -114,6 +127,26 @@ def review_gate(review: dict[str, Any], repo: Path = REPOSITORY) -> bool:
                 return False
             if hashlib.sha256(data).hexdigest() != binding.get("sha256"):
                 return False
+        if subprocess.run(
+            ["git", "merge-base", "--is-ancestor", commit, "HEAD"],
+            cwd=repo,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        ).returncode != 0:
+            return False
+        committed_changes = git_paths(repo, "diff", "--name-only", f"{commit}..HEAD")
+        working_changes = git_paths(repo, "diff", "--name-only")
+        staged_changes = git_paths(repo, "diff", "--cached", "--name-only")
+        untracked = {
+            line[3:]
+            for line in git_paths(repo, "status", "--porcelain", "--untracked-files=all")
+            if line.startswith("?? ")
+        }
+        if not (
+            committed_changes | working_changes | staged_changes | untracked
+        ).issubset(ALLOWED_POST_REVIEW_PATHS):
+            return False
         return True
     except (KeyError, OSError, subprocess.CalledProcessError, TypeError):
         return False
@@ -175,6 +208,7 @@ def build() -> dict[str, Any]:
     source_analysis = load("source-analysis.json")
     sagejs = load("sagejs-measurement.json")
     review = load("review-receipt.json")
+    review_accepted = review_gate(review, REPOSITORY)
 
     operations = {row["owner"].rsplit(".", 1)[-1]: row for row in scope["operations"]}
     if set(operations) != set(CASE_BY_OWNER):
@@ -347,7 +381,7 @@ def build() -> dict[str, Any]:
         ),
         "forbiddenWholeCasRejected": source["providerPolicy"]["runtimeDecision"]
         == "reject-all-forbidden-whole-cas-dependencies",
-        "reviewedDispositionCandidate": review_gate(review, REPOSITORY),
+        "reviewedDispositionCandidate": review_accepted,
     }
 
     paths = [
@@ -376,7 +410,11 @@ def build() -> dict[str, Any]:
         "clusterId": CLUSTER_ID,
         "portfolioId": source["portfolioId"],
         "dispositionCandidate": source["dispositionCandidate"],
-        "reviewState": source["reviewState"],
+        "reviewState": (
+            "independently-reviewed-awaiting-integration"
+            if review_accepted
+            else source["reviewState"]
+        ),
         "evidenceAuthority": source["evidenceAuthority"],
         "evidenceReceipts": [receipt(path) for path in paths],
         "scopeReceipt": {
