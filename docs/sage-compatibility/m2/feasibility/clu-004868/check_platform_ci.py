@@ -50,11 +50,20 @@ INTEGRATION = {
     "runHeadCommit": RUN_HEAD,
     "integrationTip": INTEGRATION_TIP,
 }
-PENDING_ACCEPTANCE = {
-    "decision": "pending-independent-review",
-    "reviewer": None,
-    "reviewedCandidate": None,
-    "verdict": None,
+ACCEPTED_PLATFORM_REVIEW = {
+    "decision": "accepted",
+    "reviewer": "/root/m2_clu_002494",
+    "reviewedCandidate": "778c2ab26e62f98d3b908afeaf636f9bed30912e",
+    "verdict": (
+        "APPROVE corrected Puiseux platform-acceptance candidate exact SHA "
+        "778c2ab26e62f98d3b908afeaf636f9bed30912e. Exact delta only removes "
+        "the two flagged EOF blank lines and adds repo-root test import "
+        "hardening; receipt/schema parsed semantics unchanged. Checker passes; "
+        "both repo-root and discovery unittests 7/7; full f6ff66fe..tip "
+        "diff-check and parallel:check pass. Prior substantive live run, tuple, "
+        "ancestry/immutability, schema/FormatChecker, and adversarial review "
+        "remains valid; no blockers."
+    ),
 }
 PLATFORMS = {
     "linux-arm64": {
@@ -179,8 +188,8 @@ def validate(receipt: dict[str, object]) -> None:
         raise RuntimeError("semantic review identity drifted")
     if receipt["integration"] != INTEGRATION:
         raise RuntimeError("integration boundary drifted")
-    if receipt["platformAcceptance"] != PENDING_ACCEPTANCE:
-        raise RuntimeError("platform acceptance must remain pending")
+    if receipt["platformAcceptance"] != ACCEPTED_PLATFORM_REVIEW:
+        raise RuntimeError("platform acceptance review drifted")
 
     jobs = {row["platform"]: row for row in receipt["jobs"]}
     if set(jobs) != set(PLATFORMS) or len(jobs) != len(receipt["jobs"]):
@@ -268,7 +277,7 @@ def main() -> int:
     validate(receipt)
     print(
         "Puiseux platform CI receipt passed: Linux x64/ARM64, native Windows "
-        "x64, and macOS ARM64; acceptance remains pending review"
+        "x64, and macOS ARM64; independent acceptance review is bound"
     )
     return 0
 

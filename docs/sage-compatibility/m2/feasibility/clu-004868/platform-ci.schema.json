@@ -210,16 +210,20 @@
       "properties": {
         "decision": {
           "type": "string",
-          "const": "pending-independent-review"
+          "const": "accepted"
         },
         "reviewer": {
-          "type": "null"
+          "type": "string",
+          "const": "/root/m2_clu_002494"
         },
         "reviewedCandidate": {
-          "type": "null"
+          "type": "string",
+          "const": "778c2ab26e62f98d3b908afeaf636f9bed30912e",
+          "pattern": "^[0-9a-f]{40}$"
         },
         "verdict": {
-          "type": "null"
+          "type": "string",
+          "const": "APPROVE corrected Puiseux platform-acceptance candidate exact SHA 778c2ab26e62f98d3b908afeaf636f9bed30912e. Exact delta only removes the two flagged EOF blank lines and adds repo-root test import hardening; receipt/schema parsed semantics unchanged. Checker passes; both repo-root and discovery unittests 7/7; full f6ff66fe..tip diff-check and parallel:check pass. Prior substantive live run, tuple, ancestry/immutability, schema/FormatChecker, and adversarial review remains valid; no blockers."
         }
       }
     },

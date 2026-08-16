@@ -75,7 +75,7 @@ class PuiseuxPlatformCiTests(unittest.TestCase):
         }.items():
             self.rejects(lambda x, k=key, v=value: x["run"].__setitem__(k, v))
 
-    def test_review_integration_and_pending_gate_are_fail_closed(self) -> None:
+    def test_review_integration_and_acceptance_gate_are_fail_closed(self) -> None:
         for key in self.receipt["semanticReview"]:
             self.rejects(
                 lambda x, k=key: x["semanticReview"].__setitem__(k, "forged")
@@ -85,7 +85,9 @@ class PuiseuxPlatformCiTests(unittest.TestCase):
                 lambda x, k=key: x["integration"].__setitem__(k, "0" * 40)
             )
         self.rejects(
-            lambda x: x["platformAcceptance"].__setitem__("decision", "accepted")
+            lambda x: x["platformAcceptance"].__setitem__(
+                "decision", "pending-independent-review"
+            )
         )
         self.rejects(
             lambda x: x["platformAcceptance"].__setitem__("reviewer", "self")
