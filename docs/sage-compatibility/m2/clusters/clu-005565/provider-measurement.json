@@ -1,0 +1,1578 @@
+{
+  "allStaticClueLinesObserved": true,
+  "artifactKind": "sagejs-m2-bounded-feasibility-provider-measurement",
+  "clusterId": "clu-005565",
+  "collectorCoverage": {
+    "coveredProviders": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "uncoveredForbiddenProviders": [
+      "maxima"
+    ],
+    "zeroSemantics": "An omitted covered provider has zero interposed calls in that phase; an uncovered provider has no numeric zero claim."
+  },
+  "evidenceKind": "linux-x86-64-elf-symbol-interposition-plus-python-line-events",
+  "execution": {
+    "externalHardCapSecondsPerCase": 300,
+    "processIsolation": "one Sage process per semantic case",
+    "pythonBoundaryProfilerEnabled": false,
+    "pythonLineTracer": "restricted to the exact pinned graded_resolution.py suffix"
+  },
+  "inputs": {
+    "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
+    "probeSha256": "a1e1efda09586dc83f0c58cb8f4d5fa76aa45138aae47d84d4cca2bf103b5474",
+    "runnerSha256": "d5cf89382da908d9b463ccbb57a4ea63d9bb7d9cd22669fdadcf0bf85ae32bd8",
+    "scopeSha256": "b342f643f71c3539121557b76ec3afa4d7216b3cc3fe2a218b472436e3d098ec"
+  },
+  "interposer": {
+    "architecture": "x86_64-sysv-elf",
+    "symbolCount": 1287,
+    "symbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7",
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    }
+  },
+  "observedStaticClueLineUnion": [
+    508,
+    509,
+    517,
+    521,
+    524,
+    525,
+    526,
+    529,
+    530,
+    533,
+    534,
+    535,
+    538
+  ],
+  "results": [
+    {
+      "caseId": "twisted-minimal",
+      "executedSelectedSourceLines": {
+        "109": 2,
+        "110": 1,
+        "132": 1,
+        "134": 1,
+        "136": 1,
+        "137": 1,
+        "139": 1,
+        "142": 1,
+        "143": 1,
+        "144": 1,
+        "150": 1,
+        "151": 1,
+        "152": 1,
+        "158": 1,
+        "160": 1,
+        "161": 1,
+        "162": 1,
+        "163": 1,
+        "165": 1,
+        "185": 3,
+        "186": 3,
+        "189": 3,
+        "190": 1,
+        "192": 2,
+        "194": 3,
+        "197": 15,
+        "198": 12,
+        "2": 1,
+        "200": 1,
+        "218": 11,
+        "220": 11,
+        "221": 2,
+        "222": 9,
+        "223": 2,
+        "225": 7,
+        "226": 7,
+        "228": 11,
+        "230": 1,
+        "258": 7,
+        "260": 7,
+        "261": 4,
+        "263": 3,
+        "265": 38,
+        "267": 7,
+        "268": 4,
+        "269": 3,
+        "271": 1,
+        "312": 2,
+        "313": 1,
+        "325": 1,
+        "344": 2,
+        "345": 2,
+        "408": 3,
+        "409": 1,
+        "410": 1,
+        "472": 3,
+        "473": 2,
+        "484": 1,
+        "485": 1,
+        "487": 2,
+        "488": 2,
+        "508": 1,
+        "509": 1,
+        "517": 1,
+        "518": 1,
+        "520": 1,
+        "521": 1,
+        "522": 1,
+        "538": 1,
+        "541": 1,
+        "542": 1,
+        "543": 3,
+        "544": 2,
+        "545": 2,
+        "546": 2,
+        "547": 7,
+        "548": 5,
+        "549": 5,
+        "552": 5,
+        "553": 5,
+        "554": 5,
+        "555": 5,
+        "556": 5,
+        "557": 5,
+        "558": 2,
+        "559": 2,
+        "561": 1,
+        "562": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "86": 1,
+        "91": 2,
+        "92": 1
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 9
+      },
+      "nativeCallsites": [
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x218d2",
+          "count": 1,
+          "function": "_Z12iiExprArith2P6sleftvS0_iS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21826",
+          "count": 1,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_ideal_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac18",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x27a3f",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x17ac4",
+          "count": 2,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e58",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e9a",
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf396",
+          "count": 5,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith2P6sleftvS0_iS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "count": 5,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "observedStaticClueLines": [
+        508,
+        509,
+        517,
+        521,
+        538
+      ],
+      "rawFiles": 3,
+      "selectedProviderCalls": {
+        "singular": 13
+      },
+      "semanticIndependentInvariants": {
+        "complexSquaresToZero": true,
+        "expectedBetti": true,
+        "expectedShifts": true,
+        "twistedCubicHilbertNumerator": true
+      },
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "925222c26dab8adc69d04431bc83b4975b7ea81fb27dc6c694b7d3d9d5c3df09",
+      "wallNanoseconds": 1129588323
+    },
+    {
+      "caseId": "twisted-shreyer",
+      "executedSelectedSourceLines": {
+        "109": 2,
+        "110": 1,
+        "132": 1,
+        "134": 1,
+        "136": 1,
+        "137": 1,
+        "139": 1,
+        "142": 1,
+        "143": 1,
+        "144": 1,
+        "150": 1,
+        "151": 1,
+        "152": 1,
+        "158": 1,
+        "160": 1,
+        "161": 1,
+        "162": 1,
+        "163": 1,
+        "165": 1,
+        "185": 3,
+        "186": 3,
+        "189": 3,
+        "190": 1,
+        "192": 2,
+        "194": 3,
+        "197": 15,
+        "198": 12,
+        "2": 1,
+        "200": 1,
+        "218": 11,
+        "220": 11,
+        "221": 2,
+        "222": 9,
+        "223": 2,
+        "225": 7,
+        "226": 7,
+        "228": 11,
+        "230": 1,
+        "258": 7,
+        "260": 7,
+        "261": 4,
+        "263": 3,
+        "265": 38,
+        "267": 7,
+        "268": 4,
+        "269": 3,
+        "271": 1,
+        "312": 2,
+        "313": 1,
+        "325": 1,
+        "344": 2,
+        "345": 2,
+        "408": 3,
+        "409": 1,
+        "410": 1,
+        "472": 3,
+        "473": 2,
+        "484": 1,
+        "485": 1,
+        "487": 2,
+        "488": 2,
+        "508": 1,
+        "509": 1,
+        "517": 1,
+        "518": 1,
+        "520": 1,
+        "523": 1,
+        "524": 1,
+        "525": 1,
+        "526": 1,
+        "527": 1,
+        "538": 1,
+        "541": 1,
+        "542": 1,
+        "543": 3,
+        "544": 2,
+        "545": 2,
+        "546": 2,
+        "547": 7,
+        "548": 5,
+        "549": 5,
+        "552": 5,
+        "553": 5,
+        "554": 5,
+        "555": 5,
+        "556": 5,
+        "557": 5,
+        "558": 2,
+        "559": 2,
+        "561": 1,
+        "562": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "86": 1,
+        "91": 2,
+        "92": 1
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 9
+      },
+      "nativeCallsites": [
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21443",
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x218d2",
+          "count": 1,
+          "function": "_Z12iiExprArith2P6sleftvS0_iS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21826",
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_ideal_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac18",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x27a3f",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x17ac4",
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e58",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e9a",
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf396",
+          "count": 9,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith2P6sleftvS0_iS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "count": 9,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "observedStaticClueLines": [
+        508,
+        509,
+        517,
+        524,
+        525,
+        526,
+        538
+      ],
+      "rawFiles": 3,
+      "selectedProviderCalls": {
+        "singular": 21
+      },
+      "semanticIndependentInvariants": {
+        "complexSquaresToZero": true,
+        "expectedBetti": true,
+        "expectedShifts": true,
+        "twistedCubicHilbertNumerator": true
+      },
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "4789e7fe8f8dd071d1a525ec02ed1342a96f59760c7476f0d0988a244968ffed",
+      "wallNanoseconds": 1071268833
+    },
+    {
+      "caseId": "twisted-standard",
+      "executedSelectedSourceLines": {
+        "109": 2,
+        "110": 1,
+        "132": 1,
+        "134": 1,
+        "136": 1,
+        "137": 1,
+        "139": 1,
+        "142": 1,
+        "143": 1,
+        "144": 1,
+        "150": 1,
+        "151": 1,
+        "152": 1,
+        "158": 1,
+        "160": 1,
+        "161": 1,
+        "162": 1,
+        "163": 1,
+        "165": 1,
+        "185": 3,
+        "186": 3,
+        "189": 3,
+        "190": 1,
+        "192": 2,
+        "194": 3,
+        "197": 15,
+        "198": 12,
+        "2": 1,
+        "200": 1,
+        "218": 11,
+        "220": 11,
+        "221": 2,
+        "222": 9,
+        "223": 2,
+        "225": 7,
+        "226": 7,
+        "228": 11,
+        "230": 1,
+        "258": 7,
+        "260": 7,
+        "261": 4,
+        "263": 3,
+        "265": 38,
+        "267": 7,
+        "268": 4,
+        "269": 3,
+        "271": 1,
+        "312": 2,
+        "313": 1,
+        "325": 1,
+        "344": 2,
+        "345": 2,
+        "408": 3,
+        "409": 1,
+        "410": 1,
+        "472": 3,
+        "473": 2,
+        "484": 1,
+        "485": 1,
+        "487": 2,
+        "488": 2,
+        "508": 1,
+        "509": 1,
+        "517": 1,
+        "518": 1,
+        "520": 1,
+        "523": 1,
+        "528": 1,
+        "529": 1,
+        "530": 1,
+        "531": 1,
+        "538": 1,
+        "541": 1,
+        "542": 1,
+        "543": 3,
+        "544": 2,
+        "545": 2,
+        "546": 2,
+        "547": 7,
+        "548": 5,
+        "549": 5,
+        "552": 5,
+        "553": 5,
+        "554": 5,
+        "555": 5,
+        "556": 5,
+        "557": 5,
+        "558": 2,
+        "559": 2,
+        "561": 1,
+        "562": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "86": 1,
+        "91": 2,
+        "92": 1
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 9
+      },
+      "nativeCallsites": [
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21443",
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x218d2",
+          "count": 1,
+          "function": "_Z12iiExprArith2P6sleftvS0_iS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21826",
+          "count": 1,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_ideal_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac18",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x27a3f",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x17ac4",
+          "count": 3,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e58",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e9a",
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf396",
+          "count": 7,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith2P6sleftvS0_iS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 3,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "count": 7,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "observedStaticClueLines": [
+        508,
+        509,
+        517,
+        529,
+        530,
+        538
+      ],
+      "rawFiles": 3,
+      "selectedProviderCalls": {
+        "singular": 17
+      },
+      "semanticIndependentInvariants": {
+        "complexSquaresToZero": true,
+        "expectedBetti": true,
+        "expectedShifts": true,
+        "twistedCubicHilbertNumerator": true
+      },
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "439d587d5b55f70a73c8ad576f5d64a0cd940ea7e8643e43530af51c614a41bd",
+      "wallNanoseconds": 1145041632
+    },
+    {
+      "caseId": "twisted-heuristic",
+      "executedSelectedSourceLines": {
+        "109": 2,
+        "110": 1,
+        "132": 1,
+        "134": 1,
+        "136": 1,
+        "137": 1,
+        "139": 1,
+        "142": 1,
+        "143": 1,
+        "144": 1,
+        "150": 1,
+        "151": 1,
+        "152": 1,
+        "158": 1,
+        "160": 1,
+        "161": 1,
+        "162": 1,
+        "163": 1,
+        "165": 1,
+        "185": 3,
+        "186": 3,
+        "189": 3,
+        "190": 1,
+        "192": 2,
+        "194": 3,
+        "197": 15,
+        "198": 12,
+        "2": 1,
+        "200": 1,
+        "218": 11,
+        "220": 11,
+        "221": 2,
+        "222": 9,
+        "223": 2,
+        "225": 7,
+        "226": 7,
+        "228": 11,
+        "230": 1,
+        "258": 7,
+        "260": 7,
+        "261": 4,
+        "263": 3,
+        "265": 38,
+        "267": 7,
+        "268": 4,
+        "269": 3,
+        "271": 1,
+        "312": 2,
+        "313": 1,
+        "325": 1,
+        "344": 2,
+        "345": 2,
+        "408": 3,
+        "409": 1,
+        "410": 1,
+        "472": 3,
+        "473": 2,
+        "484": 1,
+        "485": 1,
+        "487": 2,
+        "488": 2,
+        "508": 1,
+        "509": 1,
+        "517": 1,
+        "518": 1,
+        "520": 1,
+        "523": 1,
+        "528": 1,
+        "532": 1,
+        "533": 1,
+        "534": 1,
+        "535": 1,
+        "536": 1,
+        "538": 1,
+        "541": 1,
+        "542": 1,
+        "543": 3,
+        "544": 2,
+        "545": 2,
+        "546": 2,
+        "547": 7,
+        "548": 5,
+        "549": 5,
+        "552": 5,
+        "553": 5,
+        "554": 5,
+        "555": 5,
+        "556": 5,
+        "557": 5,
+        "558": 2,
+        "559": 2,
+        "561": 1,
+        "562": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "86": 1,
+        "91": 2,
+        "92": 1
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 9
+      },
+      "nativeCallsites": [
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12632",
+          "count": 1,
+          "function": "_Z11iiMake_procP5idrecP11sip_packageP6sleftv",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21443",
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21826",
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_ideal_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac18",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x27a3f",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x17ac4",
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x181b7",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e58",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e9a",
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12688",
+          "count": 1,
+          "function": "_ZN6sleftv4CopyEPS_",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x22780",
+          "count": 1,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf396",
+          "count": 7,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "_Z11iiMake_procP5idrecP11sip_packageP6sleftv",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_ZN6sleftv4CopyEPS_",
+          "providerId": "singular"
+        },
+        {
+          "count": 8,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "observedStaticClueLines": [
+        508,
+        509,
+        517,
+        533,
+        534,
+        535,
+        538
+      ],
+      "rawFiles": 3,
+      "selectedProviderCalls": {
+        "singular": 22
+      },
+      "semanticIndependentInvariants": {
+        "complexSquaresToZero": true,
+        "expectedBetti": true,
+        "expectedShifts": true,
+        "twistedCubicHilbertNumerator": true
+      },
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "043ffba06407b5a5e0daa2dc3d1f07288541724dbca9e5074a557ead1223a7ea",
+      "wallNanoseconds": 1099525543
+    },
+    {
+      "caseId": "complete-intersection",
+      "executedSelectedSourceLines": {
+        "109": 2,
+        "110": 1,
+        "132": 1,
+        "134": 1,
+        "136": 1,
+        "137": 1,
+        "139": 1,
+        "142": 1,
+        "143": 1,
+        "144": 1,
+        "150": 1,
+        "151": 1,
+        "152": 1,
+        "158": 1,
+        "160": 1,
+        "161": 1,
+        "162": 1,
+        "163": 1,
+        "165": 1,
+        "185": 3,
+        "186": 3,
+        "189": 3,
+        "190": 1,
+        "192": 2,
+        "194": 3,
+        "197": 13,
+        "198": 10,
+        "2": 1,
+        "200": 1,
+        "218": 8,
+        "220": 8,
+        "221": 2,
+        "222": 6,
+        "223": 2,
+        "225": 4,
+        "226": 4,
+        "228": 8,
+        "230": 1,
+        "258": 4,
+        "260": 4,
+        "261": 4,
+        "265": 14,
+        "267": 4,
+        "268": 4,
+        "271": 1,
+        "312": 2,
+        "313": 1,
+        "325": 1,
+        "344": 2,
+        "345": 2,
+        "408": 3,
+        "409": 1,
+        "410": 1,
+        "472": 3,
+        "473": 2,
+        "484": 1,
+        "485": 1,
+        "487": 2,
+        "488": 2,
+        "508": 1,
+        "509": 1,
+        "517": 1,
+        "518": 1,
+        "520": 1,
+        "523": 1,
+        "528": 1,
+        "532": 1,
+        "533": 1,
+        "534": 1,
+        "535": 1,
+        "536": 1,
+        "538": 1,
+        "541": 1,
+        "542": 1,
+        "543": 3,
+        "544": 2,
+        "545": 2,
+        "546": 2,
+        "547": 5,
+        "548": 3,
+        "549": 3,
+        "552": 3,
+        "553": 3,
+        "554": 3,
+        "555": 3,
+        "556": 3,
+        "557": 3,
+        "558": 2,
+        "559": 2,
+        "561": 1,
+        "562": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "86": 1,
+        "91": 2,
+        "92": 1
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 6
+      },
+      "nativeCallsites": [
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12632",
+          "count": 1,
+          "function": "_Z11iiMake_procP5idrecP11sip_packageP6sleftv",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21443",
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21826",
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_ideal_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac18",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x27a3f",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x17ac4",
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x181b7",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e58",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e9a",
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12688",
+          "count": 1,
+          "function": "_ZN6sleftv4CopyEPS_",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x22780",
+          "count": 1,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf396",
+          "count": 7,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "_Z11iiMake_procP5idrecP11sip_packageP6sleftv",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_ZN6sleftv4CopyEPS_",
+          "providerId": "singular"
+        },
+        {
+          "count": 8,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "observedStaticClueLines": [
+        508,
+        509,
+        517,
+        533,
+        534,
+        535,
+        538
+      ],
+      "rawFiles": 3,
+      "selectedProviderCalls": {
+        "singular": 22
+      },
+      "semanticIndependentInvariants": {
+        "completeIntersectionNumerator": true,
+        "complexSquaresToZero": true,
+        "koszulShifts": true
+      },
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "82351094f02b68342b69c168304aa88103e99d2a938ecef4e12d6becdc6bfc0b",
+      "wallNanoseconds": 1130368052
+    },
+    {
+      "caseId": "multigraded",
+      "executedSelectedSourceLines": {
+        "109": 2,
+        "110": 1,
+        "132": 1,
+        "134": 1,
+        "136": 1,
+        "139": 1,
+        "142": 1,
+        "146": 3,
+        "147": 1,
+        "148": 1,
+        "150": 1,
+        "151": 1,
+        "152": 1,
+        "158": 1,
+        "160": 1,
+        "161": 1,
+        "162": 1,
+        "163": 1,
+        "165": 1,
+        "185": 3,
+        "186": 3,
+        "189": 3,
+        "190": 1,
+        "192": 2,
+        "194": 3,
+        "197": 13,
+        "198": 10,
+        "2": 1,
+        "200": 1,
+        "218": 8,
+        "220": 8,
+        "221": 1,
+        "222": 7,
+        "223": 1,
+        "225": 6,
+        "226": 6,
+        "228": 8,
+        "230": 1,
+        "258": 4,
+        "260": 4,
+        "261": 2,
+        "263": 2,
+        "265": 16,
+        "267": 2,
+        "269": 2,
+        "271": 1,
+        "312": 2,
+        "313": 1,
+        "325": 1,
+        "344": 2,
+        "345": 2,
+        "408": 3,
+        "409": 1,
+        "410": 1,
+        "472": 3,
+        "473": 2,
+        "484": 1,
+        "485": 1,
+        "487": 2,
+        "488": 2,
+        "508": 1,
+        "509": 1,
+        "517": 1,
+        "518": 1,
+        "520": 1,
+        "523": 1,
+        "528": 1,
+        "532": 1,
+        "533": 1,
+        "534": 1,
+        "535": 1,
+        "536": 1,
+        "538": 1,
+        "541": 1,
+        "542": 1,
+        "543": 3,
+        "544": 2,
+        "545": 2,
+        "546": 2,
+        "547": 5,
+        "548": 3,
+        "549": 3,
+        "552": 3,
+        "553": 3,
+        "554": 3,
+        "555": 3,
+        "556": 3,
+        "557": 3,
+        "558": 2,
+        "559": 2,
+        "561": 1,
+        "562": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "86": 1,
+        "91": 2,
+        "92": 1
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 6
+      },
+      "nativeCallsites": [
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12632",
+          "count": 1,
+          "function": "_Z11iiMake_procP5idrecP11sip_packageP6sleftv",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21443",
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x21826",
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_ideal_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac18",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/polynomial/multi_polynomial_libsingular.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x27a3f",
+          "count": 1,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x17ac4",
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x181b7",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e58",
+          "count": 1,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18e9a",
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12688",
+          "count": 1,
+          "function": "_ZN6sleftv4CopyEPS_",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x22780",
+          "count": 1,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/libs/singular/function.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf396",
+          "count": 7,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "_Z11iiMake_procP5idrecP11sip_packageP6sleftv",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z12iiExprArith1P6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z12iiExprArithMP6sleftvS0_i",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 4,
+          "function": "_Z5IsCmdPKcRi",
+          "providerId": "singular"
+        },
+        {
+          "count": 2,
+          "function": "_Z6ggetidPKc",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_Z7enteridPKciiPP5idrecii",
+          "providerId": "singular"
+        },
+        {
+          "count": 1,
+          "function": "_ZN6sleftv4CopyEPS_",
+          "providerId": "singular"
+        },
+        {
+          "count": 8,
+          "function": "_ZN6sleftv7CleanUpEP8ip_sring",
+          "providerId": "singular"
+        }
+      ],
+      "observedStaticClueLines": [
+        508,
+        509,
+        517,
+        533,
+        534,
+        535,
+        538
+      ],
+      "rawFiles": 3,
+      "selectedProviderCalls": {
+        "singular": 22
+      },
+      "semanticIndependentInvariants": {
+        "bigradedKoszulShifts": true,
+        "complexSquaresToZero": true,
+        "knownSage109MutableKeyBoundary": true
+      },
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "2615a30e4524542c0c81e9b8f4381df5b6f2022fd042c0eff10f29fe10f38a81",
+      "wallNanoseconds": 1243389923
+    }
+  ],
+  "schemaVersion": 1,
+  "staticClueLineFrame": [
+    508,
+    509,
+    517,
+    521,
+    524,
+    525,
+    526,
+    529,
+    530,
+    533,
+    534,
+    535,
+    538
+  ],
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sourceSha256": "d9db6d799fda6f87a13b52d3b4f6450d602869d5addfc075698ea394db99e7ce"
+  }
+}

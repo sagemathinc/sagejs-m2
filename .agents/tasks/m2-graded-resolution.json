@@ -1,0 +1,178 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-graded-resolution",
+  "title": "M2 Graded Resolution",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-005565 with exact 4-operation/4-occurrence authority, pinned Sage 10.9 semantics and provider traces, and either a complete portable implementation or reviewed bounded feasibility",
+  "base_commit": "45460662ca12f903842401998fda4ac8885d476c",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-005565/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.homology.graded_resolution source and runtime",
+    "M2 pilot selection and reviewed canonical cluster corpus"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 differential semantics",
+      "Independent Hilbert-series and exact-complex invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_scope.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+    "pnpm architecture:check",
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_scope.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.97,
+      "started_at": "2026-08-16T16:01:55.909Z",
+      "commit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+      "workspace_fingerprint": "02f3ea5084bef974fd27f01d305bbce3970e2bcfe5c976c81ef21faeb20b3a62",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.196,
+      "started_at": "2026-08-16T16:02:08.581Z",
+      "commit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+      "workspace_fingerprint": "02f3ea5084bef974fd27f01d305bbce3970e2bcfe5c976c81ef21faeb20b3a62",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.658,
+      "started_at": "2026-08-16T16:02:18.447Z",
+      "commit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+      "workspace_fingerprint": "02f3ea5084bef974fd27f01d305bbce3970e2bcfe5c976c81ef21faeb20b3a62",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 12.64,
+      "started_at": "2026-08-16T16:02:41.039Z",
+      "commit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+      "workspace_fingerprint": "02f3ea5084bef974fd27f01d305bbce3970e2bcfe5c976c81ef21faeb20b3a62",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 41.948,
+      "started_at": "2026-08-16T16:03:00.573Z",
+      "commit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+      "workspace_fingerprint": "02f3ea5084bef974fd27f01d305bbce3970e2bcfe5c976c81ef21faeb20b3a62",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 1343.196,
+      "started_at": "2026-08-16T16:03:54.440Z",
+      "commit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+      "workspace_fingerprint": "02f3ea5084bef974fd27f01d305bbce3970e2bcfe5c976c81ef21faeb20b3a62",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_scope.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.672,
+      "started_at": "2026-08-16T16:31:50.552Z",
+      "commit": "bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2",
+      "workspace_fingerprint": "33b47c1d2666de919257f7cb76c970ac4fa6c915d20a939179e99e07da83d494",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.645,
+      "started_at": "2026-08-16T16:32:02.628Z",
+      "commit": "bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2",
+      "workspace_fingerprint": "33b47c1d2666de919257f7cb76c970ac4fa6c915d20a939179e99e07da83d494",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 12.718,
+      "started_at": "2026-08-16T16:32:11.178Z",
+      "commit": "bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2",
+      "workspace_fingerprint": "33b47c1d2666de919257f7cb76c970ac4fa6c915d20a939179e99e07da83d494",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 11.233,
+      "started_at": "2026-08-16T16:32:29.646Z",
+      "commit": "bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2",
+      "workspace_fingerprint": "33b47c1d2666de919257f7cb76c970ac4fa6c915d20a939179e99e07da83d494",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 33.256,
+      "started_at": "2026-08-16T16:32:45.934Z",
+      "commit": "bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2",
+      "workspace_fingerprint": "33b47c1d2666de919257f7cb76c970ac4fa6c915d20a939179e99e07da83d494",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 1241.116,
+      "started_at": "2026-08-16T16:56:43.744Z",
+      "commit": "bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2",
+      "workspace_fingerprint": "33b47c1d2666de919257f7cb76c970ac4fa6c915d20a939179e99e07da83d494",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently approved bounded-feasibility result for frozen cluster clu-005565: exact 4-operation/4-occurrence authority, pinned Sage 10.9 semantics and provider traces, independent complex/Hilbert certificates, measured Sage.js prerequisite gap, and a closed six-package implementation graph with a derived 64--123 person-day total and critical path. Reviewer /root/m2-manifold-feasibility approved exact candidate 54483a3f3b28c1995b3f06a666b6213eb2c8983e; commit bc3b67c3e9bbf3cd11d11e82ad0f5a4b732200f2 records the artifact-bound approval receipt and fail-closed review gates. No Sage.js implementation is included because canonical free modules, finite free resolutions, module syzygies, graded shifts, and the homology module are absent prerequisites.",
+    "risks": [
+      "This is a bounded-feasibility result, not a partial implementation; adding only the four selected names would fabricate general graded-resolution results without the measured missing module stack.",
+      "The frozen M2 workflow is import-only and not semantic evidence; focused isolated Sage probes provide the semantic and Singular-call evidence. Maxima is explicitly unmeasured rather than assigned a numeric zero.",
+      "Linux x64 evidence is feasibility-only; Linux arm64, native Windows x64, macOS arm64, and ordinary-Python fallback receipts remain implementation-package exit requirements.",
+      "The exact-tip pnpm test:native run passed correctness and native integration stages but failed the broad noisy performance budget only for multiply_500 (30.30 ms normalized versus 25 ms); no native-suite pass is claimed."
+    ],
+    "next_steps": [
+      "Integrate the immutable approved receipt tip without reclassifying the accepted evidence limitations as implementation coverage.",
+      "If implementation is authorized, execute the six assessment packages in dependency order and retain ordinary CPython fallbacks plus all four required platform gates.",
+      "Recheck the repository-wide finite-field multiply_500 performance budget on the integration host independently of this documentation-only feasibility lane."
+    ]
+  }
+}

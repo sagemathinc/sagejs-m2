@@ -1,0 +1,33 @@
+{
+  "artifactKind": "sagejs-m2-compute-host-resource-receipt",
+  "clusterId": "clu-005565",
+  "collectorSha256": "239d0cb25e8a012f3e485fbb744f793c3fe21f1cca00bd8e9d84b39359a37ea4",
+  "host": {
+    "cpuModel": "AMD EPYC 7B13",
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "logicalCpus": 60,
+    "machine": "x86_64",
+    "memoryBytes": 253325811712,
+    "release": "6.17.0-1022-gcp",
+    "system": "Linux"
+  },
+  "persistentVolume": {
+    "freeBytes": 477560958976,
+    "path": "/home/user/m2-clu-005565",
+    "totalBytes": 527295578112,
+    "usedBytes": 49717841920
+  },
+  "reproductionEnvelope": {
+    "minimumFreeDiskBytes": 10947230604,
+    "minimumRamBytes": 4294967296,
+    "qualification": "The measured probes are low-memory and mostly single-process; the recommendation leaves space for the pinned Sage install, two Sage.js worktrees/builds, native interposer scratch, and generated receipts. The 60-core/235-GiB VM is convenient but not required to reproduce this cluster evidence.",
+    "recommendedLogicalCpus": 8
+  },
+  "schemaVersion": 1,
+  "treeBytes": {
+    "evidenceRoot": 461557892,
+    "sagePrefix": 5412056587,
+    "sageSource": 292127569,
+    "sagejsSource": 1621523224
+  }
+}

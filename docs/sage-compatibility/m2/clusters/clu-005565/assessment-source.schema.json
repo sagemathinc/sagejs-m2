@@ -1,0 +1,1686 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment-source",
+      "type": "string"
+    },
+    "benchmarkContract": {
+      "additionalProperties": false,
+      "properties": {
+        "coldWarmPolicy": {
+          "const": "one fresh-process cold receipt per target; two discarded warmups then seven measured fresh resolution constructions per size",
+          "type": "string"
+        },
+        "dispersion": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "minimum",
+              "type": "string"
+            },
+            {
+              "const": "median",
+              "type": "string"
+            },
+            {
+              "const": "maximum",
+              "type": "string"
+            },
+            {
+              "const": "median absolute deviation",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "outputEquivalence": {
+          "const": "Accept a timing only after exact shifts, Betti ranks, complex-zero certificates, and the package-specific invariant match the pinned Sage oracle.",
+          "type": "string"
+        },
+        "targets": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "Sage 10.9",
+              "type": "string"
+            },
+            {
+              "const": "dynamic Sage.js ordinary-Python fallback",
+              "type": "string"
+            },
+            {
+              "const": "compiled Sage.js only for source-transparent eligible kernels",
+              "type": "string"
+            },
+            {
+              "const": "eligible focused-library boundary when selected",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "timeoutSecondsPerSample": {
+          "const": 300,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "coldWarmPolicy",
+        "dispersion",
+        "outputEquivalence",
+        "targets",
+        "timeoutSecondsPerSample"
+      ],
+      "type": "object"
+    },
+    "clusterId": {
+      "const": "clu-005565",
+      "type": "string"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "currentAssets": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "exact QQ multivariate polynomial elements and polynomial ideals",
+              "type": "string"
+            },
+            {
+              "const": "bounded FLINT ideal Groebner bases",
+              "type": "string"
+            },
+            {
+              "const": "exact dense matrices and multiplication",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "leafImplementationRejected": {
+          "const": "Adding four names with hand-authored shifts would not compute resolutions, preserve exact-complex maps, support arbitrary homogeneous ideals, or reproduce multigrading and error semantics. It would therefore be a false compatibility implementation.",
+          "type": "string"
+        },
+        "measuredBlocker": {
+          "const": "Sage.js has no canonical free-module or finite-free-resolution object model, no module Groebner/syzygy engine, no graded-shift protocol, and no sage.homology publication. All four Sage 10.9 algorithm paths execute measured libSingular calls; a whole Singular runtime is forbidden.",
+          "type": "string"
+        },
+        "requiredBehavior": {
+          "const": "Publish canonical graded finite-free-resolution objects whose computed maps, shifts, and Betti numbers agree with Sage 10.9 for ideals/modules, all four algorithm selectors, standard grading, multigrading, boundary indices, and errors.",
+          "type": "string"
+        },
+        "status": {
+          "const": "selected-api-and-prerequisite-stack-absent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "currentAssets",
+        "leafImplementationRejected",
+        "measuredBlocker",
+        "requiredBehavior",
+        "status"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility",
+      "type": "string"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "elapsedImplementerSecondsAtAssessment": {
+          "const": 3720,
+          "type": "integer"
+        },
+        "failedApproaches": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "The frozen production workflow imported the module only, so its zero selected-provider frame could not disposition any of the thirteen static Singular clues.",
+              "type": "string"
+            },
+            {
+              "const": "A first multigraded oracle assumed betti(i, a) accepted mutable Sage vectors; Sage 10.9 instead requires a hashable degree and raises TypeError for the all-degree mutable-key path, so the fixture was corrected and both behaviors frozen.",
+              "type": "string"
+            },
+            {
+              "const": "Foreground Sage.js builds exceeded the orchestration command window; a persistent VM build exposed an independent disposable module-cache publication failure, so the current dynamic gap was measured separately and the source audit remains the authority for prerequisite presence.",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "model": {
+          "const": "Codex agent; exact deployment model identifier is not exposed to this lane",
+          "type": "string"
+        },
+        "reasoningClass": {
+          "const": "agentic implementation planning plus adversarial algebraic boundary review",
+          "type": "string"
+        },
+        "reasoningLevel": {
+          "const": "high",
+          "type": "string"
+        },
+        "reviewCyclesAtCandidate": {
+          "const": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "elapsedImplementerSecondsAtAssessment",
+        "failedApproaches",
+        "model",
+        "reasoningClass",
+        "reasoningLevel",
+        "reviewCyclesAtCandidate"
+      ],
+      "type": "object"
+    },
+    "historicalProviderReplacement": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateRoute": {
+          "const": "Implement ordinary-Python free modules and a correct module Buchberger/Schreyer syzygy path over Sage.js polynomial representations first. Reuse the existing focused FLINT ideal Groebner boundary only where it preserves the required module/order semantics; evaluate a mature focused cross-platform library through declared FFI only if the dynamic reference remains correct.",
+          "type": "string"
+        },
+        "certificateRequirements": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "every consecutive differential product is exactly zero",
+              "type": "string"
+            },
+            {
+              "const": "the image/kernel exactness certificate passes at every internal homological degree on bounded fixtures",
+              "type": "string"
+            },
+            {
+              "const": "shifts make every differential homogeneous",
+              "type": "string"
+            },
+            {
+              "const": "Betti ranks equal matrix module ranks and reproduce independent Hilbert numerators",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "forbiddenRoutes": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "Singular, Sage, PARI, GAP, or Maxima runtime/subprocess",
+              "type": "string"
+            },
+            {
+              "const": "WSL, MSYS2, or MinGW as the Windows implementation",
+              "type": "string"
+            },
+            {
+              "const": "hard-coded Betti tables or fixtures presented as general algorithms",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "provider": {
+          "const": "singular",
+          "type": "string"
+        },
+        "replacementClassification": {
+          "const": "algorithm-and-representation",
+          "type": "string"
+        },
+        "sourceProvenance": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "Sage 10.9 src/sage/homology/graded_resolution.py at commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+              "type": "string"
+            },
+            {
+              "const": "Singular algorithms mres, sres/std/minres, nres/std/minres, and res/std/minres as invoked by the pinned Sage source",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidateRoute",
+        "certificateRequirements",
+        "forbiddenRoutes",
+        "provider",
+        "replacementClassification",
+        "sourceProvenance"
+      ],
+      "type": "object"
+    },
+    "platformContract": {
+      "additionalProperties": false,
+      "properties": {
+        "fallback": {
+          "const": "ordinary CPython-parseable source with no whole-CAS runtime; lack of a compiler or optional focused library must not make results wrong",
+          "type": "string"
+        },
+        "linuxArm64": {
+          "const": "required dynamic receipt and any selected source-transparent/focused-library acceleration receipt",
+          "type": "string"
+        },
+        "linuxX64": {
+          "const": "required dynamic receipt and any selected source-transparent/focused-library acceleration receipt",
+          "type": "string"
+        },
+        "macosArm64": {
+          "const": "required dynamic receipt and any selected source-transparent/focused-library acceleration receipt",
+          "type": "string"
+        },
+        "unsupportedPaths": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "WSL",
+              "type": "string"
+            },
+            {
+              "const": "MSYS2",
+              "type": "string"
+            },
+            {
+              "const": "MinGW",
+              "type": "string"
+            },
+            {
+              "const": "whole-CAS subprocess or runtime",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "windowsX64Native": {
+          "const": "required native Windows dynamic receipt; acceleration may expose a named capability-off state only when the same correct ordinary-Python oracle cases pass",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fallback",
+        "linuxArm64",
+        "linuxX64",
+        "macosArm64",
+        "unsupportedPaths",
+        "windowsX64Native"
+      ],
+      "type": "object"
+    },
+    "reviewState": {
+      "const": "independently-reviewed-awaiting-integration",
+      "type": "string"
+    },
+    "risks": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "const": "The frozen M2 workflow is import-only; semantic/provider coverage comes from the separately bound focused probes.",
+          "type": "string"
+        },
+        {
+          "const": "The ELF collector covers GAP, PARI, and Singular but not Maxima; Maxima is unmeasured rather than assigned zero. The selected source has no Maxima clue.",
+          "type": "string"
+        },
+        {
+          "const": "Exactness beyond differential products needs bounded kernel/image certificates; zero composition alone is necessary but insufficient.",
+          "type": "string"
+        },
+        {
+          "const": "The existing FLINT ideal Groebner boundary may not preserve the module order and transformation data required by Schreyer resolutions.",
+          "type": "string"
+        },
+        {
+          "const": "Sage 10.9's multigraded betti all-degrees TypeError is frozen compatibility evidence and should not be silently 'fixed' without an intentional documented incompatibility decision.",
+          "type": "string"
+        }
+      ],
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "type": "integer"
+    },
+    "semanticBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "excludedButRequiredAsPrerequisites": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "general finite free resolution accessors and differential/module representation",
+              "type": "string"
+            },
+            {
+              "const": "polynomial module Groebner bases, syzygies, and resolution computation",
+              "type": "string"
+            },
+            {
+              "const": "ideal and free-module dispatch into the canonical homology modules",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "included": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "the canonical GradedFiniteFreeResolution class identity and construction contract",
+              "type": "string"
+            },
+            {
+              "const": "the concrete GradedFiniteFreeResolution_singular class with minimal, shreyer, standard, and heuristic resolution algorithms",
+              "type": "string"
+            },
+            {
+              "const": "shifts(i) for valid, out-of-range, and negative homological indices in standard and multigraded resolutions",
+              "type": "string"
+            },
+            {
+              "const": "betti(i, a=None), including Sage 10.9's mutable-vector-key TypeError for all-degree multigraded queries",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "neighborClustersNotMerged": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "const": "GradedFiniteFreeResolution_free_module and K_polynomial belong to a separately reviewed ideal-protocol cluster",
+              "type": "string"
+            },
+            {
+              "const": "the remaining nine doctest-block graded-resolution operations belong to a separate homology/cohomology cluster",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "excludedButRequiredAsPrerequisites",
+        "included",
+        "neighborClustersNotMerged"
+      ],
+      "type": "object"
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkSizes": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "rank 1 with 2 variables",
+                  "type": "string"
+                },
+                {
+                  "const": "rank 4 with 4 variables",
+                  "type": "string"
+                },
+                {
+                  "const": "rank 16 with 8 variables",
+                  "type": "string"
+                },
+                {
+                  "const": "rank 64 with 12 variables",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Canonical finitely generated graded free-module elements, bases, homogeneous maps, shifts, and single/multigrading degree arithmetic over supported polynomial rings.",
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "estimatedPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 22,
+                  "type": "integer"
+                },
+                "low": {
+                  "const": 12,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "high",
+                "low"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "const": "Canonical parents/elements and homogeneous morphisms pass Sage differential examples and invariant fuzzing without native-only storage assumptions.",
+              "type": "string"
+            },
+            "externalPrerequisites": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "clu-005565-wp-graded-module-representation",
+              "type": "string"
+            },
+            "independentInvariants": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "basis coordinates round-trip exactly",
+                  "type": "string"
+                },
+                {
+                  "const": "degree addition agrees with monomial exponent dot products",
+                  "type": "string"
+                },
+                {
+                  "const": "homogeneous map composition adds shifts",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "kind": {
+              "const": "prerequisite",
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "ciCpuHours": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 4,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakRamGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 6,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 2,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakScratchDiskGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 4,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ciCpuHours",
+                "peakRamGiB",
+                "peakScratchDiskGiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "benchmarkSizes",
+            "deliverable",
+            "dependsOn",
+            "estimatedPersonDays",
+            "exitCriteria",
+            "externalPrerequisites",
+            "id",
+            "independentInvariants",
+            "kind",
+            "occurrenceIds",
+            "operationIds",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkSizes": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "complex length 1 ranks 1-4",
+                  "type": "string"
+                },
+                {
+                  "const": "complex length 3 ranks up to 16",
+                  "type": "string"
+                },
+                {
+                  "const": "complex length 6 ranks up to 64",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "FiniteFreeResolution object model, differential access, exact-complex representation, module ranks, printing, and validated zero maps.",
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-005565-wp-graded-module-representation",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatedPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 18,
+                  "type": "integer"
+                },
+                "low": {
+                  "const": 10,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "high",
+                "low"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "const": "The ordinary-Python resolution core reproduces Sage object identity, indexing, matrices, and exact zero-map semantics independently of any resolution algorithm.",
+              "type": "string"
+            },
+            "externalPrerequisites": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "clu-005565-wp-free-resolution-core",
+              "type": "string"
+            },
+            "independentInvariants": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "every consecutive differential product is zero",
+                  "type": "string"
+                },
+                {
+                  "const": "matrix dimensions agree with adjacent module ranks",
+                  "type": "string"
+                },
+                {
+                  "const": "out-of-range differentials and modules have canonical zero dimensions",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "kind": {
+              "const": "prerequisite",
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "ciCpuHours": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 5,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakRamGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 8,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 2,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakScratchDiskGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 4,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ciCpuHours",
+                "peakRamGiB",
+                "peakScratchDiskGiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "benchmarkSizes",
+            "deliverable",
+            "dependsOn",
+            "estimatedPersonDays",
+            "exitCriteria",
+            "externalPrerequisites",
+            "id",
+            "independentInvariants",
+            "kind",
+            "occurrenceIds",
+            "operationIds",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkSizes": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "quadratic complete intersections with 2 generators",
+                  "type": "string"
+                },
+                {
+                  "const": "quadratic complete intersections with 4 generators",
+                  "type": "string"
+                },
+                {
+                  "const": "quadratic complete intersections with 6 generators",
+                  "type": "string"
+                },
+                {
+                  "const": "quadratic complete intersections with 8 generators",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Provider-free module Groebner bases and graded syzygy/resolution algorithms matching the four selected Sage algorithm selectors or explicitly documenting a reviewed selector-to-correct-engine mapping.",
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-005565-wp-free-resolution-core",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatedPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 48,
+                  "type": "integer"
+                },
+                "low": {
+                  "const": 24,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "high",
+                "low"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "const": "All four selectors compute equivalent certified resolutions on the frozen corpus without naming or loading a forbidden whole CAS.",
+              "type": "string"
+            },
+            "externalPrerequisites": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "reviewed algorithm provenance for Schreyer/module Buchberger resolution",
+                  "type": "string"
+                },
+                {
+                  "const": "focused-library evaluation only if it supports Linux x64/arm64, native Windows x64, and macOS arm64",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "clu-005565-wp-module-syzygy-engine",
+              "type": "string"
+            },
+            "independentInvariants": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "Koszul complete-intersection shifts equal binomial ranks",
+                  "type": "string"
+                },
+                {
+                  "const": "every consecutive differential product is zero",
+                  "type": "string"
+                },
+                {
+                  "const": "bounded exactness certificates pass",
+                  "type": "string"
+                },
+                {
+                  "const": "twisted-cubic Hilbert numerator is 1 - 3*t^2 + 2*t^3",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "kind": {
+              "const": "provider-replacement",
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-9541c0e7ffee30761a306b42",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "op-435b1a150afdf64478a01649",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "ciCpuHours": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 20,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 4,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakRamGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 32,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 4,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakScratchDiskGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 12,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 2,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ciCpuHours",
+                "peakRamGiB",
+                "peakScratchDiskGiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "benchmarkSizes",
+            "deliverable",
+            "dependsOn",
+            "estimatedPersonDays",
+            "exitCriteria",
+            "externalPrerequisites",
+            "id",
+            "independentInvariants",
+            "kind",
+            "occurrenceIds",
+            "operationIds",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkSizes": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "twisted cubic standard grading",
+                  "type": "string"
+                },
+                {
+                  "const": "two-generator complete intersection",
+                  "type": "string"
+                },
+                {
+                  "const": "two-variable bigraded complete intersection",
+                  "type": "string"
+                },
+                {
+                  "const": "homological indices -1 through length+2",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "GradedFiniteFreeResolution, shifts, and betti with exact standard/multigraded construction, indexing, lazy computation, repr, and Sage 10.9 error semantics.",
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-005565-wp-module-syzygy-engine",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatedPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 9,
+                  "type": "integer"
+                },
+                "low": {
+                  "const": 5,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "high",
+                "low"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "const": "All four selected operations and all four occurrences pass exact Sage fixtures plus independent invariants in ordinary Python mode.",
+              "type": "string"
+            },
+            "externalPrerequisites": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "clu-005565-wp-graded-resolution-api",
+              "type": "string"
+            },
+            "independentInvariants": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "Betti multiplicities equal counts of shifts",
+                  "type": "string"
+                },
+                {
+                  "const": "Betti ranks equal differential matrix dimensions",
+                  "type": "string"
+                },
+                {
+                  "const": "standard and multigraded Hilbert numerators match independent products",
+                  "type": "string"
+                },
+                {
+                  "const": "negative indices and mutable multigraded keys retain frozen exception semantics",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "kind": {
+              "const": "implementation",
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-0659e207605b46bfb0325ef5",
+                  "type": "string"
+                },
+                {
+                  "const": "occ-symbol-c55e9897b6790dcd513602e4",
+                  "type": "string"
+                },
+                {
+                  "const": "occ-symbol-fbc8162e2b732c7211815c0a",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "op-47e26c0c8d4ac1e11d685fe4",
+                  "type": "string"
+                },
+                {
+                  "const": "op-817741f7c6ed064a3b0aa381",
+                  "type": "string"
+                },
+                {
+                  "const": "op-85764587f38329883736616e",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "ciCpuHours": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 5,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakRamGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 8,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 2,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakScratchDiskGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 4,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ciCpuHours",
+                "peakRamGiB",
+                "peakScratchDiskGiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "benchmarkSizes",
+            "deliverable",
+            "dependsOn",
+            "estimatedPersonDays",
+            "exitCriteria",
+            "externalPrerequisites",
+            "id",
+            "independentInvariants",
+            "kind",
+            "occurrenceIds",
+            "operationIds",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkSizes": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "cold canonical import",
+                  "type": "string"
+                },
+                {
+                  "const": "100 repeated canonical imports",
+                  "type": "string"
+                },
+                {
+                  "const": "100 ideal dispatches",
+                  "type": "string"
+                },
+                {
+                  "const": "serialization round trips at ranks 1, 8, and 32",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Canonical sage.homology.free_resolution and sage.homology.graded_resolution publication plus ideal/free-module dispatch, documentation, and serialization identity.",
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-005565-wp-graded-resolution-api",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatedPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 10,
+                  "type": "integer"
+                },
+                "low": {
+                  "const": 5,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "high",
+                "low"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "const": "Canonical module identity and public dispatch work without global aliases, duplicate classes, or eager startup loading of the resolution engine.",
+              "type": "string"
+            },
+            "externalPrerequisites": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "clu-005565-wp-canonical-integration",
+              "type": "string"
+            },
+            "independentInvariants": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "repeated imports preserve class identity",
+                  "type": "string"
+                },
+                {
+                  "const": "ideal dispatch returns the canonical published subclass",
+                  "type": "string"
+                },
+                {
+                  "const": "serialization preserves parent, maps, shifts, and Betti data",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "kind": {
+              "const": "integration",
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "ciCpuHours": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 6,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 2,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakRamGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 8,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 2,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakScratchDiskGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 5,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ciCpuHours",
+                "peakRamGiB",
+                "peakScratchDiskGiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "benchmarkSizes",
+            "deliverable",
+            "dependsOn",
+            "estimatedPersonDays",
+            "exitCriteria",
+            "externalPrerequisites",
+            "id",
+            "independentInvariants",
+            "kind",
+            "occurrenceIds",
+            "operationIds",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkSizes": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "complete intersections with 2, 3, 4, 5, 6, and 8 generators",
+                  "type": "string"
+                },
+                {
+                  "const": "twisted cubic across all four selectors",
+                  "type": "string"
+                },
+                {
+                  "const": "multigraded fixtures with 2, 4, and 8 variables",
+                  "type": "string"
+                },
+                {
+                  "const": "invalid degrees, shifts, indices, zero generators, and nonhomogeneous inputs",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Differential fixtures, exactness/Hilbert certificates, deterministic resource ladder, architecture receipt, and four-platform CI closure.",
+              "type": "string"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-005565-wp-canonical-integration",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "estimatedPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 16,
+                  "type": "integer"
+                },
+                "low": {
+                  "const": 8,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "high",
+                "low"
+              ],
+              "type": "object"
+            },
+            "exitCriteria": {
+              "const": "Dynamic Sage.js, every eligible acceleration, Sage 10.9, architecture checks, and all four native platform receipts pass with output equivalence before timing acceptance.",
+              "type": "string"
+            },
+            "externalPrerequisites": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "native CI capacity for Linux x64, Linux arm64, Windows x64, and macOS arm64",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "clu-005565-wp-oracle-platform-closure",
+              "type": "string"
+            },
+            "independentInvariants": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "exact differential products and bounded exactness certificates",
+                  "type": "string"
+                },
+                {
+                  "const": "Hilbert numerator equality",
+                  "type": "string"
+                },
+                {
+                  "const": "cross-selector Betti and shift equality",
+                  "type": "string"
+                },
+                {
+                  "const": "byte-stable exception class/message fixtures",
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "kind": {
+              "const": "validation",
+              "type": "string"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "ciCpuHours": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 40,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 10,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakRamGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 48,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 8,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                },
+                "peakScratchDiskGiB": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "high": {
+                      "const": 20,
+                      "type": "integer"
+                    },
+                    "low": {
+                      "const": 4,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "high",
+                    "low"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "ciCpuHours",
+                "peakRamGiB",
+                "peakScratchDiskGiB"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "benchmarkSizes",
+            "deliverable",
+            "dependsOn",
+            "estimatedPersonDays",
+            "exitCriteria",
+            "externalPrerequisites",
+            "id",
+            "independentInvariants",
+            "kind",
+            "occurrenceIds",
+            "operationIds",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "artifactKind",
+    "benchmarkContract",
+    "clusterId",
+    "compatibilityGap",
+    "dispositionCandidate",
+    "effort",
+    "historicalProviderReplacement",
+    "platformContract",
+    "reviewState",
+    "risks",
+    "schemaVersion",
+    "semanticBoundary",
+    "workPackages"
+  ],
+  "title": "Closed clu-005565 assessment source",
+  "type": "object"
+}

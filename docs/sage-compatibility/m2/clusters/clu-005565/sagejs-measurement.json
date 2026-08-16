@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-clu-005565-gap-measurement",
+  "clusterId": "clu-005565",
+  "target": {
+    "sagejsCommit": "0a5e0e76f7d6919f80ae17af5299b1a875419c06",
+    "node": "v26.5.1"
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "machine": "x64",
+    "logicalCpus": 60,
+    "cpuModel": "AMD EPYC 7B13",
+    "kernel": "6.17.0-1022-gcp"
+  },
+  "probes": [
+    {
+      "id": "exact-module-import",
+      "sourceSha256": "78701dca2bd8406ce998936e7781ac5e810c00d108686157cad1b502db51500b",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ImportError",
+      "errorMessageSha256": "fb662e9a2ea8b0ede43b8478f59ca71e4b84bfe7a052a60527f0fbb3c5d99f7d",
+      "wallNanoseconds": 54975620,
+      "userCpuMicroseconds": 51645,
+      "systemCpuMicroseconds": 6212
+    },
+    {
+      "id": "global-graded-resolution-class",
+      "sourceSha256": "34c4476fcc0f1deb65f83b451dddc65c59d294c570936254bc173c4486c91ed3",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "a460d2800eaca525755fa6dcdec4f8959eb6fe1964c648168b650f8b2c3e65bf",
+      "wallNanoseconds": 40158640,
+      "userCpuMicroseconds": 41524,
+      "systemCpuMicroseconds": 2046
+    },
+    {
+      "id": "existing-polynomial-ideal",
+      "sourceSha256": "982f332dbfdd5caab4a5734fcca2e191cacea1158466708d044af3ed691ff2f3",
+      "status": "passed",
+      "repr": "(2, (x^2, y^3))",
+      "reprSha256": "3d0bd114e7a0681c3b695d4ac8301e5bd3b512db2fe6abc8994dce75c4a0fc0e",
+      "errorClass": null,
+      "wallNanoseconds": 224865529,
+      "userCpuMicroseconds": 2635480,
+      "systemCpuMicroseconds": 17341
+    },
+    {
+      "id": "existing-groebner-basis",
+      "sourceSha256": "b00adb5bf2800618db2194cb831d94133e0582b208d31cf12d2972a27f3ee4a0",
+      "status": "passed",
+      "repr": "[x^2, y^3]",
+      "reprSha256": "43cd91081f2ca614737623f87baf6a656484e47e190185f200c6a21215144d60",
+      "errorClass": null,
+      "wallNanoseconds": 170328059,
+      "userCpuMicroseconds": 4510522,
+      "systemCpuMicroseconds": 23869
+    },
+    {
+      "id": "selected-constructor-workflow",
+      "sourceSha256": "0fcc03694eb99cda56b8416b8cb91d3674423f94a622239f7b36501b3b55a947",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "AttributeError",
+      "errorMessageSha256": "7691f2afde72d2b240367f955767973d2be936635152e52dab8a63c8bdc87019",
+      "wallNanoseconds": 187817689,
+      "userCpuMicroseconds": 4730074,
+      "systemCpuMicroseconds": 13067
+    },
+    {
+      "id": "existing-matrix-product",
+      "sourceSha256": "c0ca9af0b6b71ba3850c59490fe5e3c7a12b1ee39e2a8c87ee0b3de54d2a4163",
+      "status": "passed",
+      "repr": "[0]",
+      "reprSha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+      "errorClass": null,
+      "wallNanoseconds": 152753799,
+      "userCpuMicroseconds": 1620683,
+      "systemCpuMicroseconds": 21226
+    }
+  ],
+  "sourceScan": {
+    "roots": [
+      "src",
+      "packages"
+    ],
+    "excludedDirectories": [
+      "node_modules",
+      "dist",
+      "build",
+      "generated",
+      "vendor"
+    ],
+    "fileCount": 19363,
+    "terms": {
+      "class GradedFiniteFreeResolution": [],
+      "class GradedFiniteFreeResolution_singular": [],
+      "class FiniteFreeResolution": [],
+      "def graded_free_resolution": [],
+      "def syzygy_module": [],
+      "def syzygies": [],
+      "class FreeModule": [],
+      "class PolynomialIdeal": [
+        "src/baselib/polynomial.py"
+      ],
+      "def groebner_basis": [
+        "src/baselib/polynomial.py"
+      ]
+    }
+  },
+  "canonicalPathStatus": [
+    {
+      "path": "src/lib/sage/homology/graded_resolution.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/homology/free_resolution.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/modules/free_module.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/modules/free_module_element.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/rings/ideal.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/rings/polynomial/laurent_polynomial_ring.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/libs/singular/function.py",
+      "present": false
+    },
+    {
+      "path": "src/lib/sage/libs/singular/singular.py",
+      "present": false
+    }
+  ],
+  "dependencyScan": {
+    "manifestPaths": [
+      "package.json",
+      "packages/fflas/package.json",
+      "packages/flint-wasm/package.json",
+      "packages/flint/package.json",
+      "packages/graph/package.json",
+      "packages/m4ri/package.json",
+      "packages/native-darwin-arm64/package.json",
+      "packages/native-linux-arm64/package.json",
+      "packages/native-linux-x64/package.json",
+      "packages/native-win32-x64/package.json"
+    ],
+    "dependencyNames": [
+      "@astral-sh/ruff-wasm-nodejs",
+      "@cortex-js/compute-engine",
+      "@cowasm/memfs",
+      "@sagemath/sagejs-darwin-arm64",
+      "@sagemath/sagejs-fflas",
+      "@sagemath/sagejs-flint",
+      "@sagemath/sagejs-graph",
+      "@sagemath/sagejs-linux-arm64",
+      "@sagemath/sagejs-linux-x64",
+      "@sagemath/sagejs-m4ri",
+      "@sagemath/sagejs-win32-x64",
+      "@types/node",
+      "assert",
+      "buffer",
+      "esbuild",
+      "events",
+      "fflate",
+      "node-gyp",
+      "numpy-ts",
+      "path-browserify",
+      "playwright-core",
+      "plotly.js-dist-min",
+      "prismjs",
+      "process",
+      "pyright",
+      "stream-browserify",
+      "tree-sitter-cli",
+      "tree-sitter-macaulay2",
+      "tree-sitter-python",
+      "typescript",
+      "util",
+      "wasi-js",
+      "web-tree-sitter",
+      "zeromq"
+    ]
+  },
+  "resourceObservation": {
+    "userCPUTime": 20133402,
+    "systemCPUTime": 667233,
+    "maxRSS": 229492,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 119627,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 48,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 4594,
+    "involuntaryContextSwitches": 5774,
+    "qualifier": "Node process RUSAGE_SELF only"
+  },
+  "gates": {
+    "exactModuleAbsent": true,
+    "globalClassAbsent": true,
+    "selectedWorkflowFailsClosed": true,
+    "selectedClassesAbsent": true,
+    "gradedResolutionMethodAbsent": true,
+    "syzygyApiAbsent": true,
+    "canonicalPrerequisitePathsAbsent": true,
+    "polynomialIdealAndGroebnerPresent": true,
+    "exactMatrixProductPresent": true,
+    "forbiddenWholeCasDependencyAbsent": true
+  }
+}
