@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sagejs-conway-current-gap-measurement-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "runtime", "caps", "inventory", "cases", "processMaximumResidentSetBytes", "gates"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-conway-current-gap-measurement" },
+    "clusterId": { "const": "clu-000073" },
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nodeVersion", "platform", "architecture", "gitCommit"],
+      "properties": {
+        "nodeVersion": { "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+" },
+        "platform": { "type": "string", "minLength": 1 },
+        "architecture": { "type": "string", "minLength": 1 },
+        "gitCommit": { "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "caps": {
+      "type": "object", "additionalProperties": false,
+      "required": ["caseCount", "caseTimeoutMilliseconds"],
+      "properties": { "caseCount": { "const": 4 }, "caseTimeoutMilliseconds": { "const": 10000 } }
+    },
+    "inventory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["trackedSourceFileCount", "conwayDataOrModuleFiles", "conwayPolynomialsSymbolFiles"],
+      "properties": {
+        "trackedSourceFileCount": { "type": "integer", "minimum": 1 },
+        "conwayDataOrModuleFiles": { "const": [] },
+        "conwayPolynomialsSymbolFiles": { "const": [] }
+      }
+    },
+    "cases": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": { "$ref": "#/$defs/case" }
+    },
+    "processMaximumResidentSetBytes": { "type": "integer", "minimum": 1 },
+    "gates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["controlPassed", "canonicalImportAbsent", "upstreamDataPackageAbsent", "facadeNameAbsent", "noTrackedImplementationOrData"],
+      "properties": {
+        "controlPassed": { "const": true },
+        "canonicalImportAbsent": { "const": true },
+        "upstreamDataPackageAbsent": { "const": true },
+        "facadeNameAbsent": { "const": true },
+        "noTrackedImplementationOrData": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "error": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["name", "message"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "message": { "type": "string", "minLength": 1 } }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "repr", "error"],
+      "properties": {
+        "status": { "enum": ["passed", "error"] },
+        "repr": { "type": ["string", "null"] },
+        "error": { "$ref": "#/$defs/error" }
+      }
+    },
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "sourceSha256", "wallNanoseconds", "rssBytesBefore", "rssBytesAfter", "observation", "observationSha256"],
+      "properties": {
+        "id": { "enum": ["runtime-control", "canonical-import", "upstream-data-import", "historical-facade-name"] },
+        "sourceSha256": { "$ref": "#/$defs/sha256" },
+        "wallNanoseconds": { "type": "integer", "minimum": 1 },
+        "rssBytesBefore": { "type": "integer", "minimum": 1 },
+        "rssBytesAfter": { "type": "integer", "minimum": 1 },
+        "observation": { "$ref": "#/$defs/observation" },
+        "observationSha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 CASE_IDS = ("cold-load", "warm-lookups", "full-scan")
+CASE_REPETITIONS = {"cold-load": 11, "warm-lookups": 7, "full-scan": 7}
 TIMEOUT_SECONDS = 30
 LOOKUP_ROUNDS = 20_000
 LADDER_LIMITS = (1, 100, 1_000, 10_000, 47_090)
@@ -34,7 +35,7 @@ def stable_digest(value: Any) -> str:
     ).hexdigest()
 
 
-def worker(case_id: str) -> dict[str, Any]:
+def worker(case_id: str, sample_index: int) -> dict[str, Any]:
     rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     cpu_before = time.process_time_ns()
     wall_before = time.perf_counter_ns()
@@ -100,14 +101,11 @@ def worker(case_id: str) -> dict[str, Any]:
     elif case_id == "warm-lookups":
         keys = [(2, 5), (3, 21), (97, 12), (60859, 4), (109987, 3)]
         accumulator = 0
-        lookup_start = time.perf_counter_ns()
         for index in range(LOOKUP_ROUNDS):
             coefficients = database[keys[index % len(keys)]]
             accumulator += coefficients[0] + len(coefficients)
-        lookup_wall = time.perf_counter_ns() - lookup_start
         result["lookupCount"] = LOOKUP_ROUNDS
         result["lookupAccumulator"] = accumulator
-        result["lookupNanoseconds"] = lookup_wall
     elif case_id == "full-scan":
         digest = hashlib.sha256()
         ladder = []
@@ -143,6 +141,7 @@ def worker(case_id: str) -> dict[str, Any]:
     rss_after = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return {
         "id": case_id,
+        "sampleIndex": sample_index,
         "status": "passed",
         "wallNanoseconds": wall_ns,
         "cpuNanoseconds": cpu_ns,
@@ -154,51 +153,97 @@ def worker(case_id: str) -> dict[str, Any]:
 
 
 def run_workers() -> dict[str, Any]:
+    from sage.version import version as installed_sage_version
+
     cases = []
     started = time.perf_counter_ns()
     for case_id in CASE_IDS:
-        completed = subprocess.run(
-            [sys.executable, str(Path(__file__).resolve()), "--worker", case_id],
-            text=True,
-            capture_output=True,
-            timeout=TIMEOUT_SECONDS,
-            check=False,
-            env={
-                "HOME": os.environ.get("HOME", ""),
-                "PATH": os.environ.get("PATH", ""),
-                "PYTHONHASHSEED": "0",
-            },
-        )
-        if completed.returncode != 0:
-            raise RuntimeError(
-                f"{case_id} failed ({completed.returncode}): {completed.stderr}"
+        for sample_index in range(CASE_REPETITIONS[case_id]):
+            completed = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).resolve()),
+                    "--worker",
+                    case_id,
+                    "--sample-index",
+                    str(sample_index),
+                ],
+                text=True,
+                capture_output=True,
+                timeout=TIMEOUT_SECONDS,
+                check=False,
+                env={
+                    "HOME": os.environ.get("HOME", ""),
+                    "PATH": os.environ.get("PATH", ""),
+                    "PYTHONHASHSEED": "0",
+                },
             )
-        cases.append(json.loads(completed.stdout))
+            if completed.returncode != 0:
+                raise RuntimeError(
+                    f"{case_id} sample {sample_index} failed "
+                    f"({completed.returncode}): {completed.stderr}"
+                )
+            cases.append(json.loads(completed.stdout))
+    summaries = {}
+    for case_id in CASE_IDS:
+        rows = [row for row in cases if row["id"] == case_id]
+        durations = sorted(row["wallNanoseconds"] for row in rows)
+        median = durations[len(durations) // 2]
+        deviations = sorted(abs(value - median) for value in durations)
+        summaries[case_id] = {
+            "samples": len(rows),
+            "minimumWallNanoseconds": durations[0],
+            "medianWallNanoseconds": median,
+            "medianAbsoluteDeviationNanoseconds": deviations[len(deviations) // 2],
+            "maximumWallNanoseconds": durations[-1],
+            "maximumRssKilobytes": max(row["maxRssKilobytesAfter"] for row in rows),
+            "resultSha256": rows[0]["resultSha256"],
+        }
     return {
         "schemaVersion": 1,
         "artifactKind": "sagejs-conway-sage-measurement",
         "clusterId": "clu-000073",
         "runtime": {
-            "sageVersion": "10.9",
+            "sageVersion": installed_sage_version,
             "pythonVersion": platform.python_version(),
             "platform": platform.system(),
             "machine": platform.machine(),
             "executable": sys.executable,
+            "osRelease": platform.release(),
+            "cpuCount": os.cpu_count(),
         },
         "caps": {
             "workerTimeoutSeconds": TIMEOUT_SECONDS,
-            "workerCount": len(CASE_IDS),
+            "workerCount": len(cases),
+            "caseRepetitions": CASE_REPETITIONS,
             "lookupRounds": LOOKUP_ROUNDS,
             "ladderLimits": list(LADDER_LIMITS),
         },
         "cases": cases,
+        "summaries": summaries,
         "totalControllerWallNanoseconds": time.perf_counter_ns() - started,
         "gates": {
             "allWorkersPassed": all(row["status"] == "passed" for row in cases),
             "recordCountIs47090": all(
                 row["result"]["recordCount"] == 47090 for row in cases
             ),
-            "ladderIsComplete": cases[-1]["result"]["ladder"][-1]["records"] == 47090,
+            "ladderIsComplete": all(
+                row["result"]["ladder"][-1]["records"] == 47090
+                for row in cases
+                if row["id"] == "full-scan"
+            ),
+            "sampleKeysAreUnique": len(
+                {(row["id"], row["sampleIndex"]) for row in cases}
+            )
+            == len(cases),
+            "caseCountsAreExact": all(
+                sum(row["id"] == case_id for row in cases) == CASE_REPETITIONS[case_id]
+                for case_id in CASE_IDS
+            ),
+            "resultsAreStable": all(
+                len({row["resultSha256"] for row in cases if row["id"] == case_id}) == 1
+                for case_id in CASE_IDS
+            ),
             "noWorkerExceededCap": all(
                 row["wallNanoseconds"] < TIMEOUT_SECONDS * 1_000_000_000
                 for row in cases
@@ -210,10 +255,11 @@ def run_workers() -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--worker", choices=CASE_IDS)
+    parser.add_argument("--sample-index", type=int, default=0)
     parser.add_argument("--output", type=Path, default=HERE / "sage-measurement.json")
     args = parser.parse_args()
     if args.worker:
-        print(json.dumps(worker(args.worker), sort_keys=True))
+        print(json.dumps(worker(args.worker, args.sample_index), sort_keys=True))
         return 0
     result = run_workers()
     if not all(result["gates"].values()):

@@ -3,7 +3,7 @@
   "$id": "sagejs-conway-sage-measurement-v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "artifactKind", "clusterId", "runtime", "caps", "cases", "totalControllerWallNanoseconds", "gates"],
+  "required": ["schemaVersion", "artifactKind", "clusterId", "runtime", "caps", "cases", "summaries", "totalControllerWallNanoseconds", "gates"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "artifactKind": { "const": "sagejs-conway-sage-measurement" },
@@ -11,41 +11,57 @@
     "runtime": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sageVersion", "pythonVersion", "platform", "machine", "executable"],
+      "required": ["sageVersion", "pythonVersion", "platform", "machine", "executable", "osRelease", "cpuCount"],
       "properties": {
         "sageVersion": { "const": "10.9" },
         "pythonVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
         "platform": { "type": "string", "minLength": 1 },
         "machine": { "type": "string", "minLength": 1 },
-        "executable": { "type": "string", "minLength": 1 }
+        "executable": { "type": "string", "minLength": 1 },
+        "osRelease": { "type": "string", "minLength": 1 },
+        "cpuCount": { "type": "integer", "minimum": 1 }
       }
     },
     "caps": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["workerTimeoutSeconds", "workerCount", "lookupRounds", "ladderLimits"],
+      "required": ["workerTimeoutSeconds", "workerCount", "caseRepetitions", "lookupRounds", "ladderLimits"],
       "properties": {
         "workerTimeoutSeconds": { "const": 30 },
-        "workerCount": { "const": 3 },
+        "workerCount": { "const": 25 },
+        "caseRepetitions": { "const": { "cold-load": 11, "warm-lookups": 7, "full-scan": 7 } },
         "lookupRounds": { "const": 20000 },
         "ladderLimits": { "const": [1, 100, 1000, 10000, 47090] }
       }
     },
     "cases": {
       "type": "array",
-      "minItems": 3,
-      "maxItems": 3,
+      "minItems": 25,
+      "maxItems": 25,
       "items": { "$ref": "#/$defs/case" }
+    },
+    "summaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cold-load", "warm-lookups", "full-scan"],
+      "properties": {
+        "cold-load": { "$ref": "#/$defs/summary" },
+        "warm-lookups": { "$ref": "#/$defs/summary" },
+        "full-scan": { "$ref": "#/$defs/summary" }
+      }
     },
     "totalControllerWallNanoseconds": { "type": "integer", "minimum": 1 },
     "gates": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["allWorkersPassed", "recordCountIs47090", "ladderIsComplete", "noWorkerExceededCap"],
+      "required": ["allWorkersPassed", "recordCountIs47090", "ladderIsComplete", "sampleKeysAreUnique", "caseCountsAreExact", "resultsAreStable", "noWorkerExceededCap"],
       "properties": {
         "allWorkersPassed": { "const": true },
         "recordCountIs47090": { "const": true },
         "ladderIsComplete": { "const": true },
+        "sampleKeysAreUnique": { "const": true },
+        "caseCountsAreExact": { "const": true },
+        "resultsAreStable": { "const": true },
         "noWorkerExceededCap": { "const": true }
       }
     }
@@ -103,7 +119,6 @@
         "primeCount": { "const": 10453 },
         "lookupCount": { "type": "integer", "minimum": 0 },
         "lookupAccumulator": { "type": "integer", "minimum": 0 },
-        "lookupNanoseconds": { "type": "integer", "minimum": 1 },
         "ladder": { "type": "array", "maxItems": 5, "items": { "$ref": "#/$defs/ladderRow" } },
         "canonicalDigest": { "$ref": "#/$defs/sha256" },
         "representative": { "$ref": "#/$defs/representative" },
@@ -114,9 +129,10 @@
     "case": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "status", "wallNanoseconds", "cpuNanoseconds", "maxRssKilobytesBefore", "maxRssKilobytesAfter", "resultSha256", "result"],
+      "required": ["id", "sampleIndex", "status", "wallNanoseconds", "cpuNanoseconds", "maxRssKilobytesBefore", "maxRssKilobytesAfter", "resultSha256", "result"],
       "properties": {
         "id": { "enum": ["cold-load", "warm-lookups", "full-scan"] },
+        "sampleIndex": { "type": "integer", "minimum": 0, "maximum": 10 },
         "status": { "const": "passed" },
         "wallNanoseconds": { "type": "integer", "minimum": 1 },
         "cpuNanoseconds": { "type": "integer", "minimum": 1 },
@@ -124,6 +140,20 @@
         "maxRssKilobytesAfter": { "type": "integer", "minimum": 1 },
         "resultSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
         "result": { "$ref": "#/$defs/result" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["samples", "minimumWallNanoseconds", "medianWallNanoseconds", "medianAbsoluteDeviationNanoseconds", "maximumWallNanoseconds", "maximumRssKilobytes", "resultSha256"],
+      "properties": {
+        "samples": { "enum": [7, 11] },
+        "minimumWallNanoseconds": { "type": "integer", "minimum": 1 },
+        "medianWallNanoseconds": { "type": "integer", "minimum": 1 },
+        "medianAbsoluteDeviationNanoseconds": { "type": "integer", "minimum": 0 },
+        "maximumWallNanoseconds": { "type": "integer", "minimum": 1 },
+        "maximumRssKilobytes": { "type": "integer", "minimum": 1 },
+        "resultSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
       }
     }
   }

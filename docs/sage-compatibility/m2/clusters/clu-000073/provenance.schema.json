@@ -3,7 +3,7 @@
   "$id": "sagejs-conway-upstream-provenance-v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "artifactKind", "clusterId", "package", "data", "license", "integrityGates"],
+  "required": ["schemaVersion", "artifactKind", "clusterId", "package", "releaseArtifacts", "gitAuthority", "data", "license", "integrityGates"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "artifactKind": { "const": "sagejs-conway-upstream-provenance" },
@@ -22,6 +22,33 @@
         "requiresPython": { "type": "string", "minLength": 1 },
         "moduleBytes": { "type": "integer", "minimum": 1 },
         "moduleSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "releaseArtifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "wheelFilename", "wheelBytes", "wheelSha256", "sdistFilename", "sdistBytes", "sdistSha256"],
+      "properties": {
+        "index": { "const": "Python Package Index" },
+        "wheelFilename": { "const": "conway_polynomials-0.10-py3-none-any.whl" },
+        "wheelBytes": { "const": 212618 },
+        "wheelSha256": { "const": "a354b4ac0a9985da75e2ac6ec6d7de2902396eff48913eeed86a962486171c28" },
+        "sdistFilename": { "const": "conway_polynomials-0.10.tar.gz" },
+        "sdistBytes": { "const": 307447 },
+        "sdistSha256": { "const": "4f619f64f81a3eb16c4e26c5a284feeec27a6f4aad647643e79af289801ae0f3" }
+      }
+    },
+    "gitAuthority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tagObject", "tagObjectType", "peeledCommit", "peeledCommitType", "dataBlob", "dataBlobType"],
+      "properties": {
+        "tagObject": { "const": "2cdffd01c76f8bf416ed7895e2fd796df4ff78ec" },
+        "tagObjectType": { "const": "tag" },
+        "peeledCommit": { "const": "2f61f5026ef7224e66dc5c78721efbed614e1cb9" },
+        "peeledCommitType": { "const": "commit" },
+        "dataBlob": { "const": "b0a6b9769275896aeba5a66788299c2be5ddb3b8" },
+        "dataBlobType": { "const": "blob" }
       }
     },
     "data": {
@@ -46,7 +73,7 @@
     "license": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["upstreamSpdx", "sageJsSpdx", "compatibleBySelectingVersion3", "copyingBytes", "copyingSha256", "licenseBytes", "licenseSha256", "redistributionRequirements"],
+      "required": ["upstreamSpdx", "sageJsSpdx", "compatibleBySelectingVersion3", "copyingBytes", "copyingSha256", "licenseBytes", "licenseSha256", "installedCopyingMatchesGit", "installedLicenseMatchesGit", "redistributionRequirements"],
       "properties": {
         "upstreamSpdx": { "const": "GPL-3.0-or-later" },
         "sageJsSpdx": { "const": "GPL-3.0-only" },
@@ -55,18 +82,25 @@
         "copyingSha256": { "$ref": "#/$defs/sha256" },
         "licenseBytes": { "const": 35149 },
         "licenseSha256": { "$ref": "#/$defs/sha256" },
+        "installedCopyingMatchesGit": { "const": true },
+        "installedLicenseMatchesGit": { "const": true },
         "redistributionRequirements": { "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": { "type": "string", "minLength": 20 } }
       }
     },
     "integrityGates": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["versionIsPinned", "recordCountIs47090", "sourceDataMatchesTag", "copyingMatchesTag"],
+      "required": ["versionIsPinned", "annotatedTagIsPinned", "tagPeelsToPinnedCommit", "dataBlobIsPinned", "recordCountIs47090", "sourceDataMatchesTag", "copyingMatchesTag", "wheelMatchesPypi", "sdistMatchesPypi"],
       "properties": {
         "versionIsPinned": { "const": true },
+        "annotatedTagIsPinned": { "const": true },
+        "tagPeelsToPinnedCommit": { "const": true },
+        "dataBlobIsPinned": { "const": true },
         "recordCountIs47090": { "const": true },
         "sourceDataMatchesTag": { "const": true },
-        "copyingMatchesTag": { "const": true }
+        "copyingMatchesTag": { "const": true },
+        "wheelMatchesPypi": { "const": true },
+        "sdistMatchesPypi": { "const": true }
       }
     }
   },
