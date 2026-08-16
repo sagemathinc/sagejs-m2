@@ -234,14 +234,17 @@ class ComplexIntervalFeasibilityTest(unittest.TestCase):
         self.assertIsNotNone(spec.loader)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
-        self.assertTrue(
-            all(
-                value
-                for name, value in self.assessment["gates"].items()
-                if name != "reviewedDispositionCandidate"
-            )
+        self.assertTrue(all(self.assessment["gates"].values()))
+        blocked = {
+            **self.review,
+            "currentDecision": "blocked",
+            "semanticBoundaryDecision": "blocked",
+            "packageClosureDecision": "blocked",
+        }
+        blocked_gates = module.derive_gates(
+            self.source, self.scope, self.measurement, self.boundary, blocked
         )
+        self.assertFalse(blocked_gates["reviewedDispositionCandidate"])
         accepted = {
             **self.review,
             "currentDecision": "accepted",

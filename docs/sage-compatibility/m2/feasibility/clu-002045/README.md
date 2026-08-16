@@ -1,6 +1,6 @@
 # M2 bounded feasibility: `clu-002045`
 
-Disposition candidate: **`bounded-feasibility`**, blocked pending same-reviewer re-review.
+Disposition candidate: **`bounded-feasibility`**, independently approved and awaiting integration review.
 
 This is not an implementation receipt. It preserves the full compatibility gap
 for all 16 selected `ComplexIntervalField` operations and all 16 authoritative
