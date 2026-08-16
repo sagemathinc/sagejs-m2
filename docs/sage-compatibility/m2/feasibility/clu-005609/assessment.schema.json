@@ -44,7 +44,7 @@
       "const": "bounded-feasibility"
     },
     "reviewState": {
-      "const": "lane-reviewed-awaiting-integration-review"
+      "const": "lane-remediated-awaiting-same-reviewer"
     },
     "evidenceAuthority": {
       "type": "object",
@@ -56,7 +56,8 @@
         "nativeProviders",
         "staticFocusedClues",
         "sageJsGap",
-        "limitations"
+        "limitations",
+        "gateDerivation"
       ],
       "properties": {
         "sageSemantics": {
@@ -95,6 +96,30 @@
               "const": "No Sage.js implementation or cross-platform runtime was built in this bounded study."
             }
           ]
+        },
+        "gateDerivation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "generator",
+            "reviewReceipt",
+            "reviewDecision",
+            "rule"
+          ],
+          "properties": {
+            "generator": {
+              "const": "generate_assessment.py derive_gates()"
+            },
+            "reviewReceipt": {
+              "const": "review-receipt.json"
+            },
+            "reviewDecision": {
+              "const": "pending-same-reviewer-re-review"
+            },
+            "rule": {
+              "const": "nine evidence gates are computed from checked artifacts; reviewedDispositionCandidate additionally requires an accepted independent-review receipt"
+            }
+          }
         }
       }
     },
@@ -115,10 +140,10 @@
           "const": "scope.json"
         },
         "bytes": {
-          "const": 13155
+          "const": 31807
         },
         "sha256": {
-          "const": "a68dc3d3ce037f55cfdbd24420c1c2cd6151caa79812c3a8d1558c4b694a79df"
+          "const": "635f150ffce78ebf300e6bb123f3ea089b8dde235fd60c4e91a33579f89b1027"
         },
         "operations": {
           "const": 5
@@ -140,7 +165,8 @@
       "required": [
         "semantic",
         "providers",
-        "facts"
+        "facts",
+        "review"
       ],
       "properties": {
         "semantic": {
@@ -159,10 +185,10 @@
               "const": "measurement.json"
             },
             "bytes": {
-              "const": 8549
+              "const": 8636
             },
             "sha256": {
-              "const": "70a71357b812d5859d31a16afacb49ae7eed5d432e33242f38dffbcf14ef443c"
+              "const": "1f6b751fd9d59ebb00f943b51cab696062b2c923130fc89cf6f23a79b310b27a"
             },
             "cases": {
               "const": 8
@@ -244,10 +270,30 @@
               "const": "evidence-facts.json"
             },
             "bytes": {
-              "const": 7388
+              "const": 26654
             },
             "sha256": {
-              "const": "00780762107e4c0e7839f40ba09a522294c0ccdeda819b3299c0b3c6b986e3ea"
+              "const": "1372c1e59dc76a0257a2f6c6df9e8a60fdb8d0c823a85a97d8740fdc335e5b9e"
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "bytes": {
+              "const": 1687
+            },
+            "sha256": {
+              "const": "444c3033486e424a1b4e0dfd11b66e6e6438e1420613362ffd2bc0001a1ecefb"
             }
           }
         }
@@ -3537,7 +3583,8 @@
         "forecastBasis",
         "integrationPersonDays",
         "independentReviewCyclesRequired",
-        "measurementReproductionModelEffort"
+        "measurementReproductionModelEffort",
+        "derivedCriticalPath"
       ],
       "properties": {
         "studyElapsedImplementerMinutes": {
@@ -3577,15 +3624,15 @@
           ],
           "properties": {
             "low": {
-              "const": 30
+              "const": 26
             },
             "high": {
-              "const": 51
+              "const": 44
             }
           }
         },
         "forecastBasis": {
-          "const": "finite package decomposition above; ranges include implementation and focused validation but exclude queue delay and independent review"
+          "const": "longest path derived from the package DAG: wp2 -> wp3 -> wp4 -> wp5 -> wp6; ranges include implementation and focused validation but exclude queue delay and independent review"
         },
         "integrationPersonDays": {
           "type": "array",
@@ -3605,6 +3652,68 @@
         },
         "measurementReproductionModelEffort": {
           "const": "mechanical scripts; no model judgment required"
+        },
+        "derivedCriticalPath": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lowPersonDays",
+            "highPersonDays",
+            "lowPathPackageIds",
+            "highPathPackageIds"
+          ],
+          "properties": {
+            "lowPersonDays": {
+              "const": 26
+            },
+            "highPersonDays": {
+              "const": 44
+            },
+            "lowPathPackageIds": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "const": "clu-005609-wp2-number-field-protocols"
+                },
+                {
+                  "const": "clu-005609-wp3-mac-lane-valuations"
+                },
+                {
+                  "const": "clu-005609-wp4-ideal-selection"
+                },
+                {
+                  "const": "clu-005609-wp5-provider-replacements"
+                },
+                {
+                  "const": "clu-005609-wp6-acceptance"
+                }
+              ]
+            },
+            "highPathPackageIds": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "const": "clu-005609-wp2-number-field-protocols"
+                },
+                {
+                  "const": "clu-005609-wp3-mac-lane-valuations"
+                },
+                {
+                  "const": "clu-005609-wp4-ideal-selection"
+                },
+                {
+                  "const": "clu-005609-wp5-provider-replacements"
+                },
+                {
+                  "const": "clu-005609-wp6-acceptance"
+                }
+              ]
+            }
+          }
         }
       }
     },
@@ -3631,7 +3740,7 @@
       ]
     },
     "dispositionRationale": {
-      "const": "Retain clu-005609 and advance it as a bounded-feasibility candidate. The original 180-second timeout was caused by trace instrumentation, and the complete Sage semantic cases are fast. Implementation is nevertheless not a bounded leaf change: Sage.js lacks the required p-adic extension, relative number-field, valuation, Mac Lane, and ideal-selection representations, while four of five operation groups exercise forbidden PARI paths in the offline oracle. Six finite work packages, explicit certificates, provider replacement facts, resource bounds, and acceptance gates now bound the gap without pretending it is implemented."
+      "const": "Retain clu-005609 and advance it as a bounded-feasibility candidate. The original 180-second timeout was caused by trace instrumentation, and the complete Sage semantic cases are fast. Implementation is nevertheless not a bounded leaf change: Sage.js lacks the required p-adic extension, relative number-field, valuation, Mac Lane, and ideal-selection representations, while four of five operation groups exercise forbidden PARI paths in the offline oracle. Six finite work packages on a derived 26-44 person-day critical path, explicit certificates, provider replacement facts, resource bounds, and acceptance gates now bound the gap without pretending it is implemented."
     },
     "gates": {
       "type": "object",
@@ -3677,7 +3786,7 @@
           "const": true
         },
         "reviewedDispositionCandidate": {
-          "const": true
+          "const": false
         }
       }
     }

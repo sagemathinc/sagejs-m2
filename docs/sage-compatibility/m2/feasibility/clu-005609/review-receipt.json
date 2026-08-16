@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-review-receipt",
+  "clusterId": "clu-005609",
+  "reviewerRole": "independent-feasibility-reviewer",
+  "reviewContinuity": "same-reviewer-requested",
+  "priorReviewedTip": "03eec5bfe6e6f9385f6ee16c539a1732d70adb19",
+  "priorDecision": "blocked",
+  "currentDecision": "pending-same-reviewer-re-review",
+  "blockingFindings": [
+    {
+      "id": "review-03eec5bf-effort-dag",
+      "status": "addressed-awaiting-re-review",
+      "requirement": "The forecast must equal the derived package-DAG critical path, 26-44 person-days."
+    },
+    {
+      "id": "review-03eec5bf-occurrence-authority",
+      "status": "addressed-awaiting-re-review",
+      "requirement": "Scope generation must load and receipt authoritative input-occurrences and validate all 23 owner/path/line/source-SHA bindings."
+    },
+    {
+      "id": "review-03eec5bf-semantic-collector",
+      "status": "addressed-awaiting-re-review",
+      "requirement": "The semantic receipt must bind run_capped_probes.py and be freshly reproduced from that collector."
+    },
+    {
+      "id": "review-03eec5bf-derived-gates",
+      "status": "addressed-awaiting-re-review",
+      "requirement": "Assessment gates must be derived from evidence assertions and the independent review decision, never flipped true unconditionally."
+    }
+  ],
+  "acceptanceRule": "reviewedDispositionCandidate is true only when currentDecision is accepted by this independent reviewer role.",
+  "nextAction": "The same independent reviewer re-runs deterministic checks and records accepted or blocked without changing the substantive candidate unless new evidence requires it."
+}

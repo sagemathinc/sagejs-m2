@@ -39,7 +39,7 @@ The real feasibility blockers are elsewhere:
   dependency.
 
 [`assessment.json`](assessment.json) gives the six prerequisite work packages,
-certificate requirements, 30--51 implementer-day critical-path estimate,
+certificate requirements, derived 26--44 implementer-day critical-path estimate,
 provider replacements, risks, and machine/resource observations. Every package
 has a deterministic input-size ladder, fixed seed/repetition policy,
 independent oracle plus invariant/output-equivalence checks, a native Windows
@@ -69,6 +69,10 @@ and valuation algorithms.
   analysis. [`generate_assessment.py`](generate_assessment.py) receipt-binds it
   to the current evidence, adds the finite package contracts, and generates the
   exact closed Draft 2020-12 schema and assessment.
+- [`review-receipt.json`](review-receipt.json) preserves the independent
+  review's blocked decision and the four remediated findings. Nine evidence
+  gates are derived from the checked artifacts; the disposition-review gate
+  remains false until the same reviewer records acceptance.
 - [`assessment.schema.json`](assessment.schema.json) and
   [`test_feasibility.py`](test_feasibility.py) fail closed on scope, receipt,
   provider, semantic, and finite-package drift.

@@ -80,6 +80,12 @@ def generate(repo_root: Path) -> dict[str, Any]:
         "staticFrame": {
             "operationIds": operation_ids,
             "occurrenceIds": occurrence_ids,
+            "authoritativeOccurrenceBindings": scope[
+                "authoritativeOccurrenceBindings"
+            ],
+            "authoritativeInputOccurrenceShards": scope[
+                "authoritativeInputOccurrenceShards"
+            ],
             "focusedClueIds": static_clues,
             "historicalClueIds": [],
             "sourceFiles": scope["sourceFiles"],
