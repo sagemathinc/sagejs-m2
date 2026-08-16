@@ -242,7 +242,7 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
 
         valid = [[a, b, (a + b) % 2] for a in range(2) for b in range(2)]
         invalid = [row[:] for row in valid]
-        invalid[-1][-1] = 0
+        invalid[-1][-1] = 1
         return (
             lambda: {
                 "valid": bool(is_orthogonal_array(valid, 3, 2)),
@@ -590,18 +590,18 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
                 "blockSizes": sorted({len(block) for block in design.blocks()}),
                 "resolvable": bool(resolution[0]),
                 "classSizes": [len(row) for row in resolution[1]],
-                "exists": bool(exists),
-                "impossibleExists": bool(impossible_exists),
+                "exists": exists,
+                "impossibleExists": impossible_exists,
                 "impossible": captured_result(impossible),
             }
 
         return call, summarize
 
     if public_name.endswith("twographs.is_twograph"):
-        from sage.combinat.designs.twographs import TwoGraph, is_twograph
+        from sage.combinat.designs.twographs import is_twograph
 
         positive = graphs.PetersenGraph().twograph()
-        negative = TwoGraph([[1, 2, 3], [1, 2, 4]])
+        negative = designs.projective_plane(2)
         return (
             lambda: {
                 "positive": bool(is_twograph(positive)),
@@ -618,7 +618,7 @@ def benchmark() -> list[dict[str, Any]]:
     from sage.combinat.designs.designs_pyx import is_orthogonal_array
 
     output = []
-    for order in (3, 5, 7, 11):
+    for order in (31, 61, 127, 251):
         array = [[a, b, (a + b) % order] for a in range(order) for b in range(order)]
         started = time.perf_counter_ns()
         value = bool(is_orthogonal_array(array, 3, order))
@@ -633,7 +633,7 @@ def benchmark() -> list[dict[str, Any]]:
                 "outputSha256": digest(value),
             }
         )
-    for rows in (5, 7, 9, 11):
+    for rows in (11, 13, 15, 17):
         started = time.perf_counter_ns()
         value = Kleitman_Spencer_Katona(rows)
         elapsed = time.perf_counter_ns() - started
