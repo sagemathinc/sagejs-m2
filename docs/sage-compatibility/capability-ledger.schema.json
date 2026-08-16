@@ -128,7 +128,18 @@
           "properties": {
             "route": { "type": "string" },
             "canonicalRepresentation": { "type": "string" },
-            "providerDecisions": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+            "providerDecisions": {
+              "description": "Focused libraries or Sage.js implementation policies eligible for the runtime architecture.",
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "historicalOracleDecisions": {
+              "description": "Pinned systems used only outside the product as source, differential oracles, or benchmark competitors.",
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
           }
         },
         "oracles": { "type": "array", "items": { "type": "string" }, "minItems": 1 },

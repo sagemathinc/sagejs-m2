@@ -53,7 +53,8 @@ Reviewed judgments include:
 
 - semantic clustering and inclusion decisions;
 - the canonical Sage.js representation;
-- whether to port an algorithm, bind a focused library, or isolate an engine;
+- whether to implement or port an algorithm, bind a focused kernel library, or
+  defer the capability while its prerequisites are built;
 - dependency edges, representative workloads, effort, uncertainty, and risk;
 - what constitutes an acceptable intentional incompatibility.
 
@@ -154,26 +155,31 @@ planned, but they do not create false mathematical dependencies.
 
 ## Provider decision procedure
 
-For each provider seam, decide in this order:
+For each implementation seam, decide in this order:
 
 1. ordinary CPython-parseable typed Python;
 2. source-transparent `@native` compilation of the same algorithm;
 3. a mature, focused library through generated resource or packed FFI;
 4. a port of a well-proven algorithm with exact source and literature
    provenance;
-5. a narrow isolated engine protocol when replacing a broad CAS is not yet
-   credible.
+5. an explicit deferral with a bounded blocker and a replacement research
+   program when no owned implementation is yet credible.
 
-A provider never becomes the public Sage.js object model. Raw `GEN`, Singular
-ring state, GAP objects, Maxima expressions, or engine workspaces must not leak
-across the boundary. Conversions are immediate, ownership is explicit, and a
-tested correct fallback or capability flag is required on native Windows x64.
+PARI, Singular, GAP, and Maxima are not eligible runtime or distribution
+providers. They may be used in isolated development environments as pinned
+historical source, differential oracles, and benchmark competitors. Their
+processes, runtimes, memory models, workspaces, packages, and serialized objects
+must never be required by a Sage.js installation or compatibility receipt.
+Public semantics and hot data remain in Sage.js-owned representations so that
+algorithms can compose without conversion cliffs and be optimized end to end.
+A tested correct implementation or an explicit unavailable capability is
+required on native Windows x64; a foreign-engine fallback does not satisfy it.
 
-Each decision records license, version, build systems, Windows and Wasm status,
-binary/startup cost, thread/process safety, serialization, cancellation,
-determinism, and oracle value. A credible WebAssembly build can be the Windows
-fallback for an isolated engine; WSL, MSYS2, and MinGW are not supported user
-paths.
+Each decision records algorithm provenance, license, representation and
+prerequisite contracts, relevant focused libraries, benchmark families,
+certificates, determinism, portability, and oracle value. Foreign-engine
+Windows or WebAssembly builds are relevant only to development-oracle
+reproducibility. WSL, MSYS2, and MinGW are not supported user paths.
 
 ## Prioritization without a misleading master score
 

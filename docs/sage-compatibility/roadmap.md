@@ -46,9 +46,11 @@ concurrently after the minimal global spine exists:
 | Packed permutation/group/map contracts | Group algorithms, actions, coding, and combinatorial symmetry | Stable permutations, BSGS, actions, homomorphisms, canonical transfer |
 | Polyhedron H/V contract | Discrete geometry, lattice algorithms, fans, and optimization | Exact provider-neutral H/V values, faces, conversions, and certificates |
 
-An isolated-engine protocol is a risk-reduction project, not a universal
-blocker. It blocks only a capability whose reviewed route actually selects an
-engine rather than a port or focused library.
+A Sage.js-owned worker/task protocol supports parallelism, cancellation, and
+portable execution, but it is not a bridge to another computer-algebra system.
+No capability may select PARI, Singular, GAP, or Maxima as its runtime,
+fallback, optional provider, distribution dependency, or required test
+dependency.
 
 The four deepest algorithmic long poles start immediately behind those
 contracts:
@@ -58,9 +60,11 @@ contracts:
 3. permutation, finitely presented, polycyclic, matrix, and character groups;
 4. symbolic expressions, assumptions, simplification, and calculus.
 
-PARI, Singular, GAP, and Maxima worker prototypes reduce delivery risk and
-provide high-quality oracles, but they do not erase the need for Sage.js-owned
-semantics or long-term algorithm work.
+PARI, Singular, GAP, and Maxima remain pinned offline oracles, benchmark
+competitors, and readable sources only. Their historical seams define concrete
+replacement programs: class groups and Galois groups, Groebner and module
+algorithms, broad finite-group algorithms, and symbolic calculus rules must be
+implemented over unified Sage.js-owned representations.
 
 ## Work that can run in parallel
 
@@ -74,8 +78,9 @@ Recommended lanes are deliberately narrower than the portfolio records:
 
 1. **Ledger and inventory:** Sphinx/module/symbol/doctest import, drift reports,
    current Sage.js mapping, and coverage views.
-2. **Provider tracer:** instrumented Sage executions that attribute actual
-   algorithms, optional packages, and data use per workflow.
+2. **Historical backend tracer:** instrumented Sage executions that attribute
+   actual algorithms, optional packages, and data use per workflow and turn
+   every broad-CAS call into a replacement work item.
 3. **Semantic spine:** parent/coercion/map/category contracts and cross-domain
    integration, owned by one lane.
 4. **Representations:** sparse exact matrix, polynomial/ideal, graph,
@@ -87,9 +92,10 @@ Recommended lanes are deliberately narrower than the portfolio records:
 6. **Breadth factory:** bounded clusters in combinatorics, graphs, matrices,
    modular forms, topology, coding, statistics, plotting, elementary
    arithmetic, and educational domains after their dependencies stabilize.
-7. **Provider and platform cells:** PARI, Singular, GAP, Maxima, cddlib,
-   Normaliz, msolve, eclib, HiGHS, and other prototypes with license/build/
-   Windows/Wasm/size/startup dossiers.
+7. **Library and platform cells:** focused C/C++ and JavaScript libraries such
+   as FLINT, igraph, msolve, cddlib, Normaliz, HiGHS, and numpy-ts, with narrow
+   API, ownership, license, build, Windows, portable, size, and performance
+   dossiers. Historical broad CAS systems are oracle inputs, never candidates.
 8. **Independent audit:** sample ledger records, rerun differential oracles,
    review provenance, and calibrate effort/performance claims.
 
@@ -111,16 +117,17 @@ versioned.
 |---|---|---|---|
 | Sage 10.9 inventory generator | None | Deterministic manuals/modules/symbols/doctests/packages JSONL and drift tool | Trustworthy denominator and all scheduling |
 | Current Sage.js mapper | None | Public symbols/tests/providers/platforms mapped to generated Sage facts | Honest current-state and gap views |
+| Human ledger viewer | Seed JSON | Searchable/filterable capability, library/oracle, readiness, and dependency views derived directly from JSON | Review and prioritization by humans |
 | Workflow corpus and priority evidence | None | Representative research/teaching workflows with privacy-reviewed usage evidence | User-value scores and release milestones |
-| Dynamic Sage provider tracer | Exact Sage 10.9 environment | Method-level backend/data/algorithm traces for representative workflows | PARI/Singular/GAP/Maxima decisions |
+| Dynamic Sage historical-backend tracer | Exact Sage 10.9 environment | Method-level backend/data/algorithm traces mapped to sources, publications, representations, certificates, benchmarks, and replacement tasks | Long-pole algorithm DAGs |
 | Object/coercion contract | None | Versioned minimal Parent/Element/Map/Homset/Action/coercion interfaces and cross-domain fixtures | Most domain implementation lanes |
-| Serialization/worker contract | Minimal scalar/domain vocabulary | Canonical wire values, lifecycle, limits, cancellation, hashes, and capability discovery | Native/Wasm/engine/data portability |
+| Serialization/worker contract | Minimal scalar/domain vocabulary | Canonical Sage.js values, lifecycle, limits, cancellation, hashes, and capability discovery | Native tasks, browser workers, focused kernels, and data portability |
 | Polynomial/ideal contract | Object contract v0 | Coefficient domains, sparse terms, term orders, ideals/modules/certificates | Commutative algebra, fields, schemes |
 | Sparse matrix/module contract | Object contract v0 | Domain-neutral sparse storage, maps, normal forms, transfer, benchmark families | Homology, modular forms, matroids, representations |
 | Expression/assumption contract | Object contract v0 | Canonical DAG, assumptions, branches, substitution, serialization | Calculus, special functions, manifolds |
 | Permutation/group/map contract | Object contract v0 | Packed permutations, BSGS, actions, maps, transfer | Group, coding, and symmetry lanes |
 | Graph and polyhedron contracts | Serialization plus exact rings | Packed graphs and exact provider-neutral H/V polyhedra | Graph breadth, matroids, discrete/toric geometry |
-| Long-pole seam prototypes | Relevant domain contract plus provider traces | Time-boxed bind/port/isolate/defer records with license/platform/performance evidence | Only the traced clusters selecting that seam |
+| Long-pole algorithm laboratories | Relevant domain contract plus historical traces | Owned algorithm implementations or bounded research records with source/publication provenance, certificates, and size-ladder benchmarks | Only their explicit mathematical prerequisites |
 | Breadth pilot cells | One stable consuming contract | 30–50 accepted or bounded-feasibility clusters with calibrated receipts | Forecast calibration, not shared semantics |
 
 Before shared contracts stabilize, 6–10 useful survey/contract/risk lanes are
@@ -193,8 +200,9 @@ crossings, sparse/dense cases, and each long pole so estimates reflect reality.
 
 - Review cluster boundaries and all unknown provider edges in 30–50 diverse
   clusters.
-- Instrument representative Sage calls for PARI/Singular/GAP/Maxima/provider
-  attribution.
+- Instrument representative Sage calls for historical-backend and focused-
+  library attribution, turning every PARI/Singular/GAP/Maxima call into an
+  explicit algorithm/data replacement record.
 - Execute each cluster with either accepted implementation/adversarial/oracle/
   benchmark receipts or a bounded feasibility result that measures its
   blocker without expanding the pilot into an open-ended long-pole project.
@@ -202,17 +210,21 @@ crossings, sparse/dense cases, and each long pole so estimates reflect reality.
   review cycles, integration cost, model usage, platform failures, and
   uncertainty.
 
-### M3 — foundation contracts and provider risk decisions
+### M3 — foundation contracts and algorithm replacement plans
 
 - Review and version the object model, lazy registry, serialization, sparse
   matrix, polynomial/ideal, graph, expression, permutation, and polyhedron
   interfaces.
 - Resolve the highest-value dynamically traced PARI, GAP, Singular, and Maxima
-  seams through time-boxed prototypes or source analysis, then record a
-  bind/port/isolate/defer decision for each selected seam. Not every engine or
-  browser prototype is a global phase gate.
-- Decide each attempted prototype with license, size/startup, cancellation,
-  deterministic behavior, Windows, browser, and fallback evidence.
+  seams into owned algorithm work packages through source, publication, and
+  data analysis. Each package names its representation prerequisites,
+  algorithm family, certificates, reference corpus, benchmark ladder, and
+  parallel subproblems.
+- Select focused C/C++ or JavaScript libraries only through the library
+  eligibility contract. Reject any candidate that introduces one of the four
+  forbidden systems directly or transitively.
+- Keep unsupported hard tails explicit; do not disguise deferral with a
+  foreign-engine fallback.
 
 ### M4 — breadth factory plus long poles
 
@@ -256,8 +268,9 @@ The pilot should produce evidence for these policy choices rather than guess:
 - which optional data ships, downloads on demand, or remains unsupported;
 - what real privacy-preserving CoCalc usage data may inform priority;
 - acceptable performance ratios and platform fallbacks by capability family;
-- when an isolated engine can move from oracle/prototype to a shipped optional
-  provider, and when a port is sufficient to remove it.
+- when an offline historical oracle has enough independent certificates and
+  owned differential coverage to be removed from a capability's required
+  development matrix.
 
 Until then, the three queues in [`methodology.md`](methodology.md)—critical
 path, breadth/value, and risk burn-down—are more honest than a single ranked

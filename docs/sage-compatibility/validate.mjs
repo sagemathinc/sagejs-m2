@@ -51,6 +51,27 @@ unique(ledger.records.map(({ id }) => id), "record IDs");
 const recordIds = new Set(ledger.records.map(({ id }) => id));
 const providerIds = new Set(providers.decisions.map(({ id }) => id));
 unique([...providerIds], "provider IDs");
+unique(providers.forbiddenRuntimeProviders, "forbidden runtime providers");
+const forbiddenRuntimeProviderIds = new Set(providers.forbiddenRuntimeProviders);
+keysExact(
+  Object.fromEntries([...forbiddenRuntimeProviderIds].map((id) => [id, true])),
+  ["pari", "singular", "gap", "maxima"],
+  "forbidden runtime providers",
+);
+for (const id of forbiddenRuntimeProviderIds) {
+  const decision = providers.decisions.find((provider) => provider.id === id);
+  assert(decision !== undefined, `missing forbidden-provider record ${id}`);
+  assert(decision.runtimePolicy === "forbidden", `${id}: runtimePolicy must remain forbidden`);
+  assert(decision.decision === "offline-oracle-and-source-only", `${id}: decision must remain oracle/source only`);
+  for (const use of ["runtime-dependency", "distribution-dependency", "fallback", "optional-provider", "required-test-dependency"]) {
+    assert(decision.forbiddenUses.includes(use), `${id}: missing forbidden use ${use}`);
+  }
+}
+for (const decision of providers.decisions) {
+  if (decision.category === "historical-sage-backend-and-oracle") {
+    assert(forbiddenRuntimeProviderIds.has(decision.id), `${decision.id}: historical CAS must be runtime-forbidden`);
+  }
+}
 unique(providers.dependencyEdges.map(({ from, to }) => `${from}|${to}`), "provider dependency edges");
 for (const edge of providers.dependencyEdges) {
   assert(providerIds.has(edge.from), `unknown provider dependency source ${edge.from}`);
@@ -90,7 +111,16 @@ for (const record of ledger.records) {
   for (const [key, value] of Object.entries(record.readiness)) assert(readiness.has(value), `${record.id}: invalid readiness ${key}`);
   keysExact(record.priority.score, scoreKeys, `${record.id} score`);
   for (const [key, value] of Object.entries(record.priority.score)) assert(Number.isInteger(value) && value >= 0 && value <= 5, `${record.id}: invalid score ${key}`);
-  for (const provider of record.implementation.providerDecisions) assert(providerIds.has(provider), `${record.id}: unknown provider ${provider}`);
+  for (const provider of record.implementation.providerDecisions) {
+    assert(providerIds.has(provider), `${record.id}: unknown provider ${provider}`);
+    assert(!forbiddenRuntimeProviderIds.has(provider), `${record.id}: forbidden runtime provider ${provider}`);
+    const decision = providers.decisions.find(({ id }) => id === provider);
+    assert(decision.runtimePolicy !== "blocked", `${record.id}: blocked provider ${provider}`);
+  }
+  for (const oracle of record.implementation.historicalOracleDecisions ?? []) {
+    assert(providerIds.has(oracle), `${record.id}: unknown historical oracle ${oracle}`);
+    assert(forbiddenRuntimeProviderIds.has(oracle), `${record.id}: historical oracle ${oracle} is not runtime-forbidden`);
+  }
   if (record.current.state === "absent") assert(record.current.bestObservedEvidenceGrade === "E0", `${record.id}: absent portfolios must be E0 in the seed`);
   if (record.current.bestObservedEvidenceGrade === "E0") assert(record.current.state === "absent", `${record.id}: E0 must be absent in the seed`);
 }
@@ -110,6 +140,10 @@ for (const provider of providers.decisions) {
   }
   assert(Array.isArray(provider.sources) && provider.sources.length > 0, `${provider.id}: missing primary sources`);
   for (const source of provider.sources) assert(/^https:\/\//.test(source), `${provider.id}: source must be HTTPS`);
+}
+
+for (const asset of ["index.html", "viewer.css", "viewer.js"]) {
+  assert(existsSync(resolve(root, asset)), `missing human viewer asset ${asset}`);
 }
 
 process.stdout.write(

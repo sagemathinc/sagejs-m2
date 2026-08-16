@@ -1,65 +1,68 @@
 # Provider strategy
 
-Sage functionality is not the sum of its dependencies, but four broad systems
-currently provide a disproportionate amount of its hard mathematics: PARI,
-Singular, GAP, and Maxima. Pretending they can all be replaced before useful
-compatibility work starts would serialize the program for years. Exposing
-their internal object models would create the opposite problem: Sage.js would
-inherit global state, historical implementation choices, fragile ABI
-contracts, and poor Windows portability.
+Sage.js must be one composable mathematical system, not an orchestration layer
+over several complete computer-algebra systems. PARI, Singular, GAP, and
+Maxima are therefore forbidden as runtime, distribution, optional-provider,
+fallback, or required-test dependencies. This is machine-checked in
+[`validate.mjs`](validate.mjs), not merely a preference in prose.
 
-The recommended bridge to evaluate is a single isolated native-or-Wasm engine
-protocol:
+The prohibition addresses whole systems with independent object models,
+allocators, global state, dispatch rules, runtimes, and performance profiles.
+Repeated conversions between those worlds prevent end-to-end optimization and
+can combine a strong algorithm in one layer with a poor downstream kernel in
+another. Sage.js instead owns its parents, elements, expressions, polynomials,
+ideals, groups, matrices, maps, certificates, caches, and hot data layouts.
 
-```text
-Sage.js parent/element
-    -> canonical versioned request
-    -> isolated worker (native or Wasm)
-    -> canonical value/certificate/provenance
-    -> Sage.js parent/element
-```
+External **libraries** remain welcome. A focused C/C++ library such as FLINT,
+igraph, msolve, M4RI, OpenBLAS, or cddlib can be an excellent component, as can
+a well-designed JavaScript ecosystem package such as numpy-ts. A candidate is
+eligible when:
 
-Workers provide limits, cancellation, deterministic seeding, capability
-discovery, versioned data packages, and crash isolation. Raw PARI `GEN`,
-Singular ring/polynomial pointers, GAP objects, Maxima expressions, allocators,
-and workspaces never cross the boundary. The same wire schema can allow native
-Unix providers and qualified Wasm providers on Windows without making WSL,
-MSYS2, MinGW, or Cygwin part of the supported user path. Maturity differs
-sharply: PARI has mature official Wasm at roughly 15% of native speed; GAP
-4.15.1 has a functional but large SharedArrayBuffer-dependent prototype;
-Singular-in-browser remains an experimental qualification target.
+- it is designed as a library rather than a second interactive mathematical
+  universe;
+- its boundary is narrow, typed, ownership-safe, and compatible with
+  Sage.js-owned representations;
+- it supplies a measured algorithmic advantage instead of duplicating a broad
+  runtime;
+- failures, cancellation, determinism, threads, and resource lifetimes can be
+  controlled by Sage.js;
+- native Windows, portable fallback, license, notices, and reproducible builds
+  are proven; and
+- a benchmark ladder shows where it wins and where a unified Sage.js pipeline
+  should bypass it.
 
-This is a delivery and oracle bridge, not a decision to stop porting. Every
-method-level trace identifies whether the long-term route is:
+## Historical systems: source and oracle only
 
-- already covered by FLINT/Arb or another focused provider;
-- ordinary Sage/Python algorithm source that can be ported directly;
-- a small algorithm worth porting from the engine with exact provenance;
-- a focused native library such as msolve, eclib, cddlib, or Normaliz;
-- a genuinely deep engine capability that should remain isolated for now.
+The four systems still matter enormously as readable implementations,
+publication maps, differential oracles, and benchmark competitors. They run
+only in separate development or research environments. No release, standard
+test, or supported computation may require them.
 
-## Highest-leverage systems
-
-| System | What realistically depends on it | First boundary | Long-term direction |
-|---|---|---|---|
-| PARI/GP 2.17.1 | General number fields, ideals, class/unit/class-field work, advanced elliptic and L-function methods | Worker-local PARI stack; immediate canonical conversion | Replace high-volume operations with FLINT/Arb and ported algorithms; retain the difficult `bnf`/`bnr` tail and explicit GP sessions until evidence supports removal |
-| Singular 4.4.1 | Broad polynomial ideals/modules, syzygies, resolutions, primary decomposition, local/noncommutative algebra | Worker-local current ring and allocators; canonical sparse polynomials/orders | Own polynomial/ideal/module semantics; grow FLINT mpoly, msolve, and ported algorithms; keep the hard tail isolated |
-| GAP 4.15.1 | Broad permutation/matrix/FP/polycyclic groups, recognition, homomorphisms, characters, packages/data | Rooted worker-local handles; canonical groups/maps/permutations | Own packed permutations, BSGS, maps, and common groups; port algorithms and data incrementally |
-| Maxima 5.47.0 | Sage-default solve, simplify, integrate, limits, sums, transforms, ODEs, assumptions | Persistent process with canonical expression/assumption conversion | Keep the Sage.js expression tree authoritative and port rule families; use Maxima for fidelity and oracle coverage during the transition |
+| Historical system | Algorithms to inventory and reimplement | Permitted use |
+|---|---|---|
+| PARI/GP 2.17.1 | General number fields, ideals, class and unit groups, class fields, Galois groups, local/global arithmetic, advanced curves and L-functions | Source study, traced Sage attribution, offline differential tests, benchmark comparison |
+| Singular 4.4.1 | Groebner bases, polynomial modules, syzygies, resolutions, elimination, primary decomposition, local and noncommutative algebra | Source study, offline differential/certificate tests, benchmark comparison |
+| GAP 4.15.1 | Permutation, finitely presented, polycyclic and matrix groups, recognition, homomorphisms, characters, representations, packages and data | Source/package/data inventory, offline differential tests, benchmark comparison |
+| Maxima 5.47.0 | Assumptions, simplification, solving, integration, limits, sums, transforms, ODEs, and special functions | Source/rule study, offline expression corpus generation, differential and benchmark comparison |
 
 The pinned Sage source contains direct literal PARI/GP references in 313 files,
 Singular references in 160, GAP references in 194, and Maxima references in 21.
-Those are lower bounds, not a transitive call graph. Dynamic provider tracing
-is required before estimating what an engine prototype unlocks.
+Those lower bounds identify replacement work; they are not candidate runtime
+seams. Dynamic tracing should map each call to an owned representation,
+algorithm family, publication/source reference, certificate, benchmark family,
+and prerequisite DAG node.
 
 ## Focused libraries
 
-Keep and deepen GMP, MPFR, MPC, FLINT/Arb, OpenBLAS, M4RI, FFLAS-FFPACK, and
-igraph. Add cddlib, Normaliz, msolve, eclib, fplll, HiGHS, nauty, or another
-focused provider only after its public representation contract and benchmark
-workload exist. Defer wholesale NTL, LinBox, M4RIE, GSL, SciPy, and polymake
-integration unless a measured capability gap justifies their build,
-distribution, licensing, and Windows cost.
+Keep and deepen GMP, MPFR, MPC, FLINT/Arb, OpenBLAS, M4RI, FFLAS-FFPACK, igraph,
+and useful JavaScript packages such as numpy-ts. Add cddlib, Normaliz, msolve,
+fplll, HiGHS, nauty, or another focused provider only after its public
+representation contract and benchmark workload exist. A focused library such
+as eclib is ineligible while it transitively requires a forbidden whole-system
+runtime; first remove that dependency or port the relevant algorithms. Defer
+wholesale NTL, LinBox, M4RIE, GSL, SciPy, and polymake integration unless a
+measured capability gap justifies their build, distribution, licensing, and
+Windows cost.
 
 One semantic discrepancy should be resolved early: Sage distinguishes
 `ComplexField`, represented by two MPFR components, from `MPComplexField`,

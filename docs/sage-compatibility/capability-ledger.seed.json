@@ -199,12 +199,13 @@
       },
       "semantics": ["ring and term-order identity", "ideal equality versus generating sets", "algorithm selection", "standard-basis normalization", "module orders", "certificates and dimension conventions"],
       "implementation": {
-        "route": "Own the polynomial/ideal/module model; extend FLINT mpoly and typed algorithms, prototype msolve, and isolate Singular only where replacement is not credible.",
-        "canonicalRepresentation": "Sage.js ideals, polynomial modules, term orders, and certificates with immediate conversion at engine boundaries.",
-        "providerDecisions": ["flint", "msolve", "singular", "sage-algorithm-port"]
+        "route": "Own the polynomial/ideal/module model; extend FLINT mpoly, typed algorithms, and focused msolve kernels, and rewrite the remaining Groebner/module/syzygy/resolution algorithms without a Singular runtime dependency.",
+        "canonicalRepresentation": "Sage.js ideals, polynomial modules, term orders, and certificates with narrow conversion only at focused-library boundaries.",
+        "providerDecisions": ["flint", "msolve", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["singular"]
       },
       "oracles": ["Sage and Singular doctests", "ideal membership and certificate checks", "Macaulay-style invariant corpora", "cross-provider benchmarks"],
-      "platforms": { "native": "focused kernels or isolated engine", "windows": "typed/FLINT path first; Wasm-isolated engine prototype", "portable": "typed correct subset plus capability flags" },
+      "platforms": { "native": "typed algorithms and focused libraries", "windows": "typed/FLINT/msolve path with no Singular dependency", "portable": "typed correct subset plus focused portable kernels" },
       "priority": {
         "queues": ["critical-path", "risk-burn-down"],
         "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 5, "nativeRisk": 5, "licenseRisk": 3, "distributionCost": 5, "parallelizability": 3, "uncertainty": 5 },
@@ -228,12 +229,13 @@
       },
       "semantics": ["defining versus absolute polynomials", "embeddings and coercion", "orders and ideals", "precision models", "places and valuations", "canonical versus algorithm-dependent presentations"],
       "implementation": {
-        "route": "Build on FLINT fields and p-adics, port Sage algorithms, and use PARI only behind a narrow conversion-safe engine seam while replacement work matures.",
-        "canonicalRepresentation": "Sage.js fields, orders, ideals, places, and precision descriptors independent of PARI GEN state.",
-        "providerDecisions": ["flint", "pari", "sage-algorithm-port"]
+        "route": "Build on FLINT fields and p-adics and implement the class-group, unit-group, ideal, valuation, local/global field, and Galois algorithms over Sage.js-owned representations.",
+        "canonicalRepresentation": "Sage.js fields, orders, ideals, places, and precision descriptors.",
+        "providerDecisions": ["flint", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
       },
       "oracles": ["Sage and PARI differential corpora", "ideal/class/unit certificates", "precision and embedding adversarial tests"],
-      "platforms": { "native": "FLINT plus optional isolated PARI", "windows": "FLINT and typed algorithms; Wasm PARI prototype for gaps", "portable": "correct bounded subset with capability reporting" },
+      "platforms": { "native": "FLINT plus Sage.js-owned algorithms", "windows": "the same FLINT and typed algorithms with no PARI dependency", "portable": "correct bounded subset with capability reporting" },
       "priority": {
         "queues": ["critical-path", "risk-burn-down"],
         "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 3, "distributionCost": 4, "parallelizability": 3, "uncertainty": 5 },
@@ -257,19 +259,20 @@
       },
       "semantics": ["group parent and element identity", "permutation conventions", "generator and presentation ordering", "homomorphisms and actions", "finite versus unknown cardinality", "canonical labels and randomness"],
       "implementation": {
-        "route": "Own packed permutations, BSGS, maps, and group objects; port algorithms/data; use GAP as oracle and prototype an isolated engine only for the hard tail.",
-        "canonicalRepresentation": "Packed Sage.js permutations and explicit group presentations/maps, never public GAP objects or workspaces.",
-        "providerDecisions": ["gap", "sage-algorithm-port"]
+        "route": "Own packed permutations, BSGS, maps, and group objects and implement the finite, finitely presented, polycyclic, matrix, recognition, character, and representation algorithms and required datasets directly.",
+        "canonicalRepresentation": "Packed Sage.js permutations and explicit Sage.js-owned group presentations, elements, maps, and representations.",
+        "providerDecisions": ["sage-algorithm-port"],
+        "historicalOracleDecisions": ["gap"]
       },
       "oracles": ["Sage/GAP doctests", "group-law and homomorphism properties", "order/stabilizer/character certificates", "small-group exhaustive corpus"],
-      "platforms": { "native": "typed algorithms plus optional isolated GAP", "windows": "typed algorithms and Wasm-isolated GAP prototype", "portable": "same typed core with explicit capability gaps" },
+      "platforms": { "native": "Sage.js-owned typed/native algorithms", "windows": "the same algorithms with no GAP dependency", "portable": "same typed core with explicit capability gaps" },
       "priority": {
         "queues": ["critical-path", "risk-burn-down"],
         "score": { "userValue": 5, "fanout": 4, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 3, "distributionCost": 4, "parallelizability": 3, "uncertainty": 5 },
         "reason": "A major independent long pole whose core representations unlock combinatorics, coding, and symmetry consumers."
       },
       "readiness": { "correctness": "partial", "oracles": "partial", "performance": "missing", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
-      "decomposition": ["packed permutations and BSGS", "group maps/actions", "finitely presented groups", "polycyclic/abelian groups", "matrix groups", "characters and representations", "isolated GAP prototype"]
+      "decomposition": ["packed permutations and BSGS", "group maps/actions", "finitely presented groups", "polycyclic/abelian groups", "matrix groups and recognition", "characters and representations", "group databases and algorithm provenance"]
     },
     {
       "id": "combinatorics",
@@ -404,7 +407,8 @@
       "implementation": {
         "route": "Use FLINT/Arb for certified arithmetic, port Sage algorithms, and consider focused primecount/fplll/ECM/L-function providers only per measured cluster.",
         "canonicalRepresentation": "Sage.js arithmetic objects and explicit certificates/error balls.",
-        "providerDecisions": ["flint", "pari", "fplll", "primecount", "ecm", "sage-algorithm-port"]
+        "providerDecisions": ["flint", "fplll", "primecount", "ecm", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
       },
       "oracles": ["Sage/PARI differential corpora", "certified numerical identities", "known tables with independent provenance", "proof/certificate verification"],
       "platforms": { "native": "FLINT/Arb plus focused providers", "windows": "native FLINT and tested capability fallbacks", "portable": "typed/ball subset and explicit unavailable features" },
@@ -431,12 +435,13 @@
       },
       "semantics": ["base schemes and change of base", "projective/affine coordinates", "model and minimality conventions", "points and morphisms", "rank/proof status", "database-backed versus computed results"],
       "implementation": {
-        "route": "Port generic scheme/curve Python atop stable ideal and field protocols; use eclib as a focused QQ provider and PARI only at explicit seams.",
+        "route": "Port generic scheme/curve algorithms atop stable ideal and field protocols; use qualifying focused curve libraries only when they do not introduce a forbidden CAS dependency.",
         "canonicalRepresentation": "Sage.js schemes, curves, points, maps, and model metadata independent of provider objects.",
-        "providerDecisions": ["eclib", "pari", "smalljac", "sage-algorithm-port"]
+        "providerDecisions": ["smalljac", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
       },
       "oracles": ["Sage arithmetic-geometry doctests", "curve/model invariants", "point and morphism certificates", "LMFDB-style data only with independent provenance"],
-      "platforms": { "native": "typed algorithms plus focused eclib/PARI seams", "windows": "typed core; provider must have native or tested isolated fallback", "portable": "typed correct subset" },
+      "platforms": { "native": "typed algorithms plus qualifying focused curve libraries", "windows": "typed core; every focused library must have a native or correct Sage.js fallback and no forbidden CAS dependency", "portable": "typed correct subset" },
       "priority": {
         "queues": ["breadth-value", "risk-burn-down"],
         "score": { "userValue": 5, "fanout": 4, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 3, "distributionCost": 4, "parallelizability": 4, "uncertainty": 4 },
@@ -462,10 +467,11 @@
       "implementation": {
         "route": "Continue porting Sage algorithms over exact sparse matrices and field protocols; introduce focused providers only for measured bottlenecks.",
         "canonicalRepresentation": "Sage.js modular symbols/forms spaces, elements, q-expansions, and Hecke maps.",
-        "providerDecisions": ["flint", "pari", "sage-algorithm-port"]
+        "providerDecisions": ["flint", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
       },
       "oracles": ["Sage modular doctests", "dimension and trace formulas", "Hecke relations", "q-expansion/Sturm-bound comparisons"],
-      "platforms": { "native": "FLINT/typed exact core plus qualified optional providers", "windows": "same FLINT/typed core; PARI-dependent gaps need qualified Wasm or explicit capability flags", "portable": "typed correct path with performance capability reporting" },
+      "platforms": { "native": "FLINT/typed exact core plus qualifying focused libraries", "windows": "same FLINT/typed core with no PARI dependency", "portable": "typed correct path with performance capability reporting" },
       "priority": {
         "queues": ["breadth-value"],
         "score": { "userValue": 5, "fanout": 3, "oracleQuality": 5, "effort": 4, "nativeRisk": 3, "licenseRisk": 2, "distributionCost": 3, "parallelizability": 4, "uncertainty": 3 },
@@ -489,12 +495,13 @@
       },
       "semantics": ["canonical expression identity", "assumptions and domains", "exact versus approximate evaluation", "branch cuts", "unevaluated results", "function and substitution semantics", "printing/MathJSON transfer"],
       "implementation": {
-        "route": "Keep the Sage.js expression tree authoritative, port Sage/Pynac/Maxima rule families with provenance, and isolate a foreign CAS only as a temporary oracle or narrow capability.",
+        "route": "Keep the Sage.js expression tree authoritative and implement the assumption, simplification, solving, limit, integration, transform, ODE, and special-function rule families with source and publication provenance.",
         "canonicalRepresentation": "Sage.js MathJSON-compatible expression DAG and explicit assumption context.",
-        "providerDecisions": ["compute-engine", "mpmath", "maxima", "pynac", "sage-algorithm-port"]
+        "providerDecisions": ["compute-engine", "mpmath", "pynac", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["maxima"]
       },
       "oracles": ["Sage symbolic doctests", "independent numeric substitution checks", "identity/canonicalization properties", "branch-cut adversarial corpus"],
-      "platforms": { "native": "portable Sage.js rules plus an optional qualified Maxima fidelity bridge", "windows": "same typed rule subset; desktop Maxima capabilities are separate", "portable": "Sage.js expression/rule subset with no assumed Maxima availability" },
+      "platforms": { "native": "portable Sage.js rules plus focused numerical kernels", "windows": "the same Sage.js expression and rule implementation with no Maxima dependency", "portable": "the same Sage.js expression/rule subset" },
       "priority": {
         "queues": ["critical-path", "risk-burn-down"],
         "score": { "userValue": 5, "fanout": 5, "oracleQuality": 4, "effort": 5, "nativeRisk": 2, "licenseRisk": 2, "distributionCost": 3, "parallelizability": 3, "uncertainty": 5 },
@@ -665,7 +672,7 @@
       "implementation": {
         "route": "Use isolated versioned provider protocols and generated focused FFI; keep optional engines and datasets outside the base object model.",
         "canonicalRepresentation": "Sage.js capability descriptors, canonical worker values, package metadata, and signed artifacts.",
-        "providerDecisions": ["wasm-engine-protocol", "zeromq"]
+        "providerDecisions": ["sagejs-worker-protocol", "zeromq"]
       },
       "oracles": ["Sage interface doctests", "conversion/session/error tests", "package inventory checks", "clean-room release tests"],
       "platforms": { "native": "base runtime plus optional providers", "windows": "native base and first-class provider fallbacks; production signing is pending", "portable": "Wasm worker and browser capability protocol" },

@@ -41,6 +41,8 @@ The initial survey consists of:
   that require prototypes;
 - [`roadmap.md`](roadmap.md): dependency critical path, three prioritization
   queues, parallel work lanes, milestones, and phase exit criteria;
+- [`index.html`](index.html): a dependency-free searchable human viewer over
+  the committed ledger, provider, dependency, taxonomy, and baseline JSON;
 - [`validate.mjs`](validate.mjs): structural and cross-reference validation for
   the committed machine-readable data.
 
@@ -57,6 +59,18 @@ Singular, GAP, Maxima, or another backend, nor exposing those systems' internal
 objects. A capability is complete only when its semantics, oracles,
 performance envelope, platforms, fallback, provenance, documentation, and
 serialization obligations are satisfied.
+
+PARI, Singular, GAP, and Maxima are expressly forbidden as Sage.js runtime,
+distribution, optional-provider, fallback, or required-test dependencies. They
+are pinned only for source study, offline differential oracles, historical
+provider tracing, and performance comparison. The validator enforces this
+ratchet in both the provider registry and capability ledger.
+
+This restriction does not reject external libraries. Focused C/C++ libraries
+such as FLINT, igraph, and msolve, and well-designed JavaScript ecosystem
+packages such as numpy-ts, are eligible when they expose a narrow library API,
+compose with Sage.js-owned representations, have measurable value, and meet
+license, provenance, native Windows, portable fallback, and lifecycle tests.
 
 The seed ledger is intentionally coarse. The first program milestone expands
 it into an exhaustive, generated census of documented modules, public symbols,
@@ -79,6 +93,15 @@ From the repository root:
 node docs/sage-compatibility/validate.mjs
 pnpm parallel:check
 ```
+
+To browse the human view locally:
+
+```sh
+python3 -m http.server --directory docs/sage-compatibility 8000
+```
+
+Then open `http://localhost:8000/`. The viewer reads the JSON files directly;
+it contains no copied capability or provider data.
 
 The validator performs manual structural and cross-reference checks over the
 committed seed, including unique identities, taxonomy ownership, dependency

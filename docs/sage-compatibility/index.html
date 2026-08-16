@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sage.js compatibility survey</title>
+    <link rel="stylesheet" href="viewer.css" />
+    <script type="module" src="viewer.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Sage.js planning data</p>
+        <h1>Sage compatibility survey</h1>
+        <p id="snapshot" class="lede">Loading the pinned survey…</p>
+      </div>
+      <a class="source-link" href="README.md">Methodology and source notes</a>
+    </header>
+
+    <main>
+      <section id="summary" class="summary" aria-label="Survey summary"></section>
+
+      <nav class="view-tabs" aria-label="Survey views">
+        <button type="button" data-view="capabilities" aria-pressed="true">Capabilities</button>
+        <button type="button" data-view="providers" aria-pressed="false">Libraries and oracles</button>
+        <button type="button" data-view="dependencies" aria-pressed="false">Dependencies</button>
+      </nav>
+
+      <section class="controls" aria-label="Filters">
+        <label class="search">
+          <span>Search</span>
+          <input id="search" type="search" placeholder="Title, algorithm, provider, area…" autocomplete="off" />
+        </label>
+        <label>
+          <span>Status</span>
+          <select id="status-filter">
+            <option value="">All statuses</option>
+          </select>
+        </label>
+        <label>
+          <span>Queue or category</span>
+          <select id="group-filter">
+            <option value="">All groups</option>
+          </select>
+        </label>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </section>
+
+      <div id="error" class="error" hidden></div>
+      <section id="content" class="card-grid" aria-live="polite"></section>
+    </main>
+
+    <footer>
+      <p>
+        This viewer reads the committed JSON directly. It is a human projection,
+        not a second source of truth.
+      </p>
+    </footer>
+  </body>
+</html>
