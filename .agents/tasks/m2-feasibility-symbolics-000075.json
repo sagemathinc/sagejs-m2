@@ -34,16 +34,79 @@
     "python3 docs/sage-compatibility/m2/feasibility/clu-000075/test_feasibility.py",
     "python3 docs/sage-compatibility/m2/feasibility/clu-000075/generate_scope.py --check",
     "node --check docs/sage-compatibility/m2/feasibility/clu-000075/measure_sagejs.cjs",
+    "git diff --check",
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000075/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.314,
+      "started_at": "2026-08-16T11:57:08.185Z",
+      "commit": "dd2eda896c9e7207928f9ff332660976be5b397d",
+      "workspace_fingerprint": "09e03ecc1e9d65b875a14f88b09e11183fa03ade60708077397c66c6467b40fe",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000075/generate_scope.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.395,
+      "started_at": "2026-08-16T11:57:15.348Z",
+      "commit": "dd2eda896c9e7207928f9ff332660976be5b397d",
+      "workspace_fingerprint": "09e03ecc1e9d65b875a14f88b09e11183fa03ade60708077397c66c6467b40fe",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --check docs/sage-compatibility/m2/feasibility/clu-000075/measure_sagejs.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.039,
+      "started_at": "2026-08-16T11:57:21.603Z",
+      "commit": "dd2eda896c9e7207928f9ff332660976be5b397d",
+      "workspace_fingerprint": "09e03ecc1e9d65b875a14f88b09e11183fa03ade60708077397c66c6467b40fe",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 258.839,
+      "started_at": "2026-08-16T11:57:26.083Z",
+      "commit": "dd2eda896c9e7207928f9ff332660976be5b397d",
+      "workspace_fingerprint": "09e03ecc1e9d65b875a14f88b09e11183fa03ade60708077397c66c6467b40fe",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 266.443,
+      "started_at": "2026-08-16T12:02:07.237Z",
+      "commit": "dd2eda896c9e7207928f9ff332660976be5b397d",
+      "workspace_fingerprint": "09e03ecc1e9d65b875a14f88b09e11183fa03ade60708077397c66c6467b40fe",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "git diff --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.05,
+      "started_at": "2026-08-16T12:07:24.407Z",
+      "commit": "dd2eda896c9e7207928f9ff332660976be5b397d",
+      "workspace_fingerprint": "09e03ecc1e9d65b875a14f88b09e11183fa03ade60708077397c66c6467b40fe",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "Bounded feasibility is complete for all 20 operations and 20 occurrences in clu-000075. Capped Sage 10.9 measurements show the historical 180-second failure was legacy profiler overhead: the unprofiled 30-statement workflow passed in 8.224 seconds, while the legacy profiler timed out after 30 seconds before recording statement zero. Fourteen targeted probes resolved all nine Maxima clues, and a separately built Sage.js probe measured the current public-surface gap. The candidate rejects a bundled whole-CAS dependency and partitions the remaining work into eight finite packages with occurrence receipts, benchmark ladders, independent oracles, native-Windows policies, resource envelopes, and mechanically closed prerequisites.",
     "risks": [
       "Forced-branch observations establish the Maxima module boundary but are deliberately not represented as exact source-line profiling.",
       "Work-package resource envelopes are bounded planning estimates and must be replaced by measured receipts during implementation.",
-      "The candidate remains lane-reviewed and requires integration review before it can become a portfolio disposition."
+      "The candidate remains lane-reviewed and requires integration review before it can become a portfolio disposition.",
+      "Two mandated lane acceptance gates remain red for inherited reasons, so the task contract stays active: pnpm docs:check reports pre-existing stale generated reference documentation, and pnpm test:tutorial reaches 656 passes with six existing tour_rings complex-number failures. This documentation-only lane changes no reference generator inputs, tutorial sources, or runtime code."
     ],
     "next_steps": [
       "Integration lane reviews assessment.json and consumes only the candidate disposition and immutable evidence receipts.",
