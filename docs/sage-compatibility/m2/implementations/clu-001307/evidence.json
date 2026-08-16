@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "artifactKind": "sagejs-m2-cluster-implementation-evidence",
   "cluster": {
     "clusterId": "clu-001307",
@@ -14,25 +14,70 @@
   "finalDisposition": "pending",
   "compatibilityAccepted": false,
   "implementation": {
-    "commit": "53167e09f27119d2f9df6c28dc6ac8c68f57d502",
+    "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
     "source": {
       "path": "src/baselib/graphics.py",
-      "bytes": 201433,
-      "sha256": "5f9d83f113a3d071af867555d18ab72cc50ae88dfb3cf2fff9e6e758763ffc3d",
-      "gitBlob": "12589eee57e7f634207fb5d1be9175daea8cab65"
+      "bytes": 201411,
+      "sha256": "048f1c6bf5701739bcda09117b497053b19f2cf91338ea4e3f7522ed3ab75ed7",
+      "gitBlob": "4eb4f3a7e0a9f06db3b0bc927d558d673be4acf6"
     },
     "test": {
       "path": "docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs",
-      "bytes": 6650,
-      "sha256": "e950abf4025f3d7fecc671f4dc6ffb84dcaeca3ef06ea947153a6d4ffde87bee",
-      "gitBlob": "7ed103892cc7f5ae40ec48c90d4926ec47d7cd77"
-    }
+      "bytes": 7061,
+      "sha256": "1d8ce04c32dc6c921bc8330c3fe0d4f665591286a17ab179ab3f7e7829d3312b",
+      "gitBlob": "c0c23aab7b7e5e235521ec5d87884c8d6a2e3bba"
+    },
+    "strategy": "ordinary dynamic Python with the existing runtime boundary",
+    "fallback": "same source; no native implementation or alternate backend",
+    "newNativeCode": false,
+    "newDependencies": false
+  },
+  "authorityScope": {
+    "scopeSha256": "b1ff15488ed0eadfa3518562c65de645c29a8921eacf6f14afd82554173547f4",
+    "scope": {
+      "path": "docs/sage-compatibility/m2/implementations/clu-001307/scope.json",
+      "bytes": 5342,
+      "sha256": "b359d66c408a3797b423413dad407cfe602a0dada4dc8b0a160050957b090c53",
+      "gitBlob": "971cd72145f6e25953973696042b9563936239b4"
+    },
+    "schema": {
+      "path": "docs/sage-compatibility/m2/implementations/clu-001307/scope.schema.json",
+      "bytes": 5635,
+      "sha256": "39e04079b3afcb336289f3e8b158df934e22660eca0121804d604362c0ddeeee",
+      "gitBlob": "39322817060a9a259863a4415690fc3f89c14e86"
+    },
+    "generator": {
+      "path": "docs/sage-compatibility/m2/implementations/clu-001307/generate-scope.py",
+      "bytes": 7794,
+      "sha256": "7223a7e58ed66d066c24c809065954fc111ff1979a165c81ae9f998af50d59b8",
+      "gitBlob": "c822c9b567b99fd3c3f4712a12b982b109ef20f2"
+    },
+    "validator": {
+      "path": "docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+      "bytes": 3904,
+      "sha256": "7320b60a32ee8aaed09563f7347a66ab560ad9c60db4240aaa294d32efc4f0d9",
+      "gitBlob": "83f1cf8ebd316d4c409579a068d2c3b05c2a0c7d"
+    },
+    "checkCommand": "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+    "checkStatus": "passed",
+    "operationIds": [
+      "op-41c1352dbe32965335d7f0c9",
+      "op-5f85feabb78c823f63816ed2",
+      "op-c10459efe90df3aaecaf5f50",
+      "op-de9dbbf6791c4b253017f93f"
+    ],
+    "occurrenceIds": [
+      "occ-symbol-8d7d626076f8608c82f8979c",
+      "occ-symbol-c8349394c8e8125b2e681d1a",
+      "occ-symbol-e92a578eeb0b288a9c965bcb",
+      "occ-symbol-f5ba3f98719f7100c6a26c2a"
+    ]
   },
   "operationCoverage": [
     {
       "operationId": "op-41c1352dbe32965335d7f0c9",
       "owner": "FastCallablePlotWrapper",
-      "occurrenceCount": 1,
+      "occurrenceIds": ["occ-symbol-f5ba3f98719f7100c6a26c2a"],
       "evidence": [
         "type identity",
         "real conversion",
@@ -43,95 +88,232 @@
     {
       "operationId": "op-5f85feabb78c823f63816ed2",
       "owner": "get_matplotlib_linestyle",
-      "occurrenceCount": 1,
+      "occurrenceIds": ["occ-symbol-8d7d626076f8608c82f8979c"],
       "evidence": [
         "short and long forms",
         "empty and None forms",
         "drawing-style prefixes",
-        "exact invalid-style error"
+        "exact invalid-style error",
+        "non-string AttributeError boundary"
+      ]
+    },
+    {
+      "operationId": "op-c10459efe90df3aaecaf5f50",
+      "owner": "unify_arguments",
+      "occurrenceIds": ["occ-symbol-e92a578eeb0b288a9c965bcb"],
+      "evidence": [
+        "CallableExpression formal arguments",
+        "ordinary Expression free variables",
+        "duck lookalike rejection",
+        "sorting, deduplication, and constants"
       ]
     },
     {
       "operationId": "op-de9dbbf6791c4b253017f93f",
       "owner": "setup_for_eval_on_grid",
-      "occurrenceCount": 1,
+      "occurrenceIds": ["occ-symbol-c8349394c8e8125b2e681d1a"],
       "evidence": [
         "explicit and inferred variables",
         "range reversal and step calculation",
         "callable, symbolic, and constant inputs",
         "five exact error cases"
       ]
-    },
-    {
-      "operationId": "op-c10459efe90df3aaecaf5f50",
-      "owner": "unify_arguments",
-      "occurrenceCount": 1,
-      "evidence": [
-        "callable arguments",
-        "free variables",
-        "sorting and deduplication",
-        "constant input"
-      ]
     }
   ],
   "oracle": {
-    "runtime": "/home/user/opt/sage-10.9/bin/python",
+    "target": {
+      "sageVersion": "10.9",
+      "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+      "runtime": "/home/user/opt/sage-10.9/bin/python",
+      "host": "compute-vm"
+    },
     "source": "src/sage/plot/misc.py",
     "sourceSha256": "b3612ffbb1eb4ac8841e2c5b93ff4e19350a68e070dcea7920700c6c52665b41",
-    "fixture": "sage-10.9-oracle.json",
-    "fixtureBytes": 5030,
-    "fixtureSha256": "b1f35d7e5b90b9ab7ca840b1999725cdf71637d74a5d4fe1b6621ad4023ca751",
-    "factsSha256": "cd66c7004e61fb9e94ddfeef1039fe30523528dfd7f9e55f7057bd8552a0cc23",
-    "captureCheck": "passed"
+    "fixture": {
+      "path": "docs/sage-compatibility/m2/implementations/clu-001307/sage-10.9-oracle.json",
+      "bytes": 5335,
+      "sha256": "ce58c7f255e2a112b94c341f692c2abb8d7d2e716f450cf76211cab8c7516442",
+      "gitBlob": "e86ca78eecd1738375df40d5eb716d6c977b3039"
+    },
+    "captureTool": {
+      "path": "docs/sage-compatibility/m2/implementations/clu-001307/capture-sage-oracle.py",
+      "bytes": 7200,
+      "sha256": "c6673998287d537e443b3bd14452abd86996d7d6e93719788a936161ba8e41e0",
+      "gitBlob": "bda4d480dd7dc86824ce7f3f9304d675381db478"
+    },
+    "factsSha256": "2ad3b6f9bc474d3f741fc8064473b862aae82b71fd78b92ee4d2ccfa0658b5e9",
+    "captureCheck": "passed-byte-identical-on-compute-vm"
   },
-  "authority": {
-    "workflowStatus": "passed",
-    "workflowCoverageKind": "import-only",
-    "workflowWallNanoseconds": 21834060,
+  "workflowAuthority": {
+    "status": "passed",
+    "coverageKind": "import-only",
+    "wallNanoseconds": 21834060,
     "nativeProviderCalls": 0,
+    "pythonBoundaryCalls": 0,
     "recommendedDisposition": "implementation-candidate"
   },
-  "benchmarks": {
-    "comparisonPolicy": "non-comparable timing boundaries; no ratio",
+  "benchmarkEvidence": {
+    "comparisonPolicy": "non-comparable-observations",
+    "speedRatioProduced": false,
+    "reason": "Sage.js measures a warm persistent-kernel session.evaluate round trip; Sage 10.9 measures direct in-process setup and evaluation. These timing boundaries do not support a speed ratio.",
     "sizes": [10, 100, 1000, 10000],
     "repetitions": 7,
     "sage": {
-      "artifact": "benchmark-sage.json",
-      "sha256": "1f2d3c2dab7d0bbcb1d25cab44d54786599dc3a3e92ee9b4a3300e7cda4c047a",
+      "driver": {
+        "path": "docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sage.py",
+        "bytes": 1723,
+        "sha256": "5a976a35a2df434ee6d32d3ddc01474b5f86b1eddaf7742199192693ca88c148",
+        "gitBlob": "45b9185ab1aaba22c5f65dc0c1a58a92a428c9f1"
+      },
+      "observation": {
+        "path": "docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sage.json",
+        "bytes": 1284,
+        "sha256": "1f2d3c2dab7d0bbcb1d25cab44d54786599dc3a3e92ee9b4a3300e7cda4c047a",
+        "gitBlob": "330455ed6da6ccaeb6158dff9e721d7c60bb47c9"
+      },
+      "resourceObservation": {
+        "path": "docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sage.time.txt",
+        "bytes": 924,
+        "sha256": "2fbcc0c787801cf6a68ae5ce0513de2a4a348c28eebcbbffa69516d1a8e4a5a0",
+        "gitBlob": "32b62f92e832002cc35dbea2c6e372e8a45b631e"
+      },
+      "timingBoundary": "setup_for_eval_on_grid plus all numeric calls",
       "medianNanoseconds": [320270, 377870, 1436141, 12243580],
       "peakRssKilobytes": 224168
     },
     "sagejs": {
-      "artifact": "benchmark-sagejs.json",
-      "sha256": "88ef0bc40c6f7489bf81760222dbc305480083aa5d74ea304f708a231c28cbb5",
+      "driver": {
+        "path": "docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sagejs.cjs",
+        "bytes": 2053,
+        "sha256": "280b4f17e22054c46edef6c65a3065454bd3cb396eca966e8e577c9e823d6814",
+        "gitBlob": "0b73bfde9bde3b79f4d1268b1c67c2f58642bdfb"
+      },
+      "observation": {
+        "path": "docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sagejs.json",
+        "bytes": 1442,
+        "sha256": "88ef0bc40c6f7489bf81760222dbc305480083aa5d74ea304f708a231c28cbb5",
+        "gitBlob": "7377db170303eef388af8f114af91d4562859c29"
+      },
+      "resourceObservation": {
+        "path": "docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sagejs.time.txt",
+        "bytes": 864,
+        "sha256": "96ceb0d6f2151290ed2e44ac8a24c76832f3157ef24f6fa35bf60ea83c343c6c",
+        "gitBlob": "40c96e3f8a298f72fbf0090a564ddca4cf474a1f"
+      },
+      "timingBoundary": "session.evaluate round trip, setup_for_eval_on_grid, and all numeric calls",
       "medianNanoseconds": [27753340, 26018170, 27556260, 54407009],
       "peakRssKilobytes": 262952
     },
     "checksumAgreement": "all sizes agree within binary64 rounding"
   },
-  "resources": {
+  "resourceEvidence": {
     "host": "compute-vm",
     "cpu": "AMD EPYC 7B13",
     "logicalCpuCount": 60,
     "memoryBytes": 253325811712,
+    "semanticTipTrackedClusterBytes": 57702,
+    "boundSourceOracleScopeBenchmarkBytes": 251972,
+    "boundEvidenceBytesExcludingSharedGraphicsSource": 50561,
+    "observedLocalBuildTreeBytes": 343951840,
+    "observedLocalBuildTreeCommand": "du -sb dist",
+    "persistentRuntimeStorageBytes": 0,
     "newNativeCode": false,
     "newDependencies": false,
-    "persistentRuntimeStorageBytes": 0
+    "caveat": "The build tree is shared project scratch, not an incremental runtime requirement; the cluster and bound-file byte counts are exact at semantic commit a211674c."
+  },
+  "effort": {
+    "implementationModelFamily": "OpenAI Codex GPT-5 family",
+    "deploymentId": null,
+    "deploymentIdLimitation": "The runtime does not expose a more specific immutable model deployment identifier to the lane.",
+    "reasoningLevel": "high",
+    "humanEquivalentEstimatePersonDays": {
+      "minimum": 0.5,
+      "maximum": 1.0
+    },
+    "estimateScope": "implementation, exact oracle capture, adversarial remediation, deterministic authority generator, benchmarks, and receipts",
+    "measuredContinuousWallTimeSeconds": null,
+    "measurementLimitation": "Work spanned queued and interrupted agent turns, so no defensible continuous wall-time receipt exists."
+  },
+  "review": {
+    "status": "independent-re-review-requested",
+    "blockedTip": "a608982d9532c39dc3511303007cd8361e269c63",
+    "blockersResolved": [
+      "CallableExpression-only formal argument authority with duck adversarial oracle",
+      "non-string linestyle AttributeError instead of string coercion",
+      "deterministic exact 4-operation/4-occurrence authority scope and complete receipts"
+    ],
+    "correctedSemanticTip": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+    "reviewer": null,
+    "reviewCommit": null,
+    "reviewDisposition": "pending"
+  },
+  "platformValidation": {
+    "required": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+    "linux-x64": {
+      "status": "passed-focused-and-strict",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "host": "compute-vm and CoCalc Linux x64",
+      "commands": [
+        "pnpm test:baselib:strict",
+        "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
+        "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+        "pnpm architecture:check",
+        "exact Sage 10.9 oracle capture --check"
+      ]
+    },
+    "linux-arm64": {
+      "status": "pending-ci",
+      "runId": null,
+      "runUrl": null,
+      "headCommit": null
+    },
+    "windows-x64": {
+      "status": "pending-ci",
+      "nativeWindowsRequired": true,
+      "runId": null,
+      "runUrl": null,
+      "headCommit": null
+    },
+    "macos-arm64": {
+      "status": "pending-ci",
+      "runId": null,
+      "runUrl": null,
+      "headCommit": null
+    }
   },
   "validation": {
-    "linuxX64": [
-      "pnpm build",
-      "pnpm test:baselib:strict",
-      "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
-      "exact Sage 10.9 oracle capture --check"
+    "formalTaskRunCommit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+    "formalTaskWorkspaceFingerprint": "da2a3220cdd16e7d7709659cc5e571f77cf4adca46cfbc01f3b50d462595ca2a",
+    "formalTaskRuns": [
+      {"command": "pnpm test:baselib:strict", "status": "passed", "seconds": 19.871},
+      {"command": "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs", "status": "passed", "seconds": 4.327},
+      {"command": "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py", "status": "passed", "seconds": 5.048},
+      {"command": "pnpm architecture:check", "status": "passed", "seconds": 17.557}
     ],
-    "windowsX64": "pending CI",
-    "linuxArm64": "portable Python path; pending CI",
-    "macosArm64": "portable Python path; pending CI"
+    "fullIntegration": {
+      "status": "failed-inherited-arrow-doc-drift",
+      "commit": "a835911d103e2ec320650344747496efaa428e5e",
+      "passes": 434,
+      "failures": 1,
+      "skipped": 2,
+      "laneImpact": "none; failure is generated API documentation for inherited Arrow changes outside this lane"
+    }
   },
   "scope": {
     "arrowOverlap": false,
     "rendererChanges": false,
     "knownSemanticDifferences": []
+  },
+  "gates": {
+    "exactAuthorityScope": true,
+    "allOperationsMapped": true,
+    "oracleFixtureBound": true,
+    "implementationSourcesBound": true,
+    "focusedValidationPassed": true,
+    "benchmarkObservationsBound": true,
+    "benchmarkTimingComparable": false,
+    "exactPlatformCiReceipt": false,
+    "independentReviewApproved": false,
+    "eligibleForFinalDisposition": false
   }
 }
