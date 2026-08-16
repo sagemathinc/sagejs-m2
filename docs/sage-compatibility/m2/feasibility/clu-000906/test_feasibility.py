@@ -44,6 +44,8 @@ class LinearCodePartTwoFeasibilityTests(unittest.TestCase):
     def test_sage_oracle_is_exact(self) -> None:
         self.assertEqual(len(self.oracle["cases"]), 24)
         self.assertEqual({row["operationId"] for row in self.oracle["cases"]}, {row["id"] for row in self.scope["operations"]})
+        self.assertTrue(all(row["directInvocation"] for row in self.oracle["cases"]))
+        self.assertEqual({row["method"] for row in self.oracle["cases"]}, {row["publicName"].rsplit(".", 1)[-1] for row in self.scope["operations"]})
         self.assertTrue(all(self.oracle["invariants"].values()))
 
     def test_provider_evidence_is_qualified(self) -> None:
