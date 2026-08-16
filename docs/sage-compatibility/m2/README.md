@@ -17,6 +17,13 @@ and candidate checkouts on `compute-vm`, gives short probes, and accepts human
 notes without blocking machine review, platform validation, or unrelated M2
 work.
 
+The generated [`pilot-progress.json`](generated/pilot-progress.json) is the
+conservative machine-readable 50-cluster progress index. It receipt-binds the
+current cluster artifacts and distinguishes final dispositions, independently
+reviewed candidates, evidence-only candidates, and clusters with no disposition
+artifact. It explicitly cannot establish pilot closure; the final closure
+receipt has stronger workflow, clue, forecast, and review requirements.
+
 The pilot also instruments representative Sage workflows. PARI, Singular,
 GAP, and Maxima are offline oracles only: every observed call becomes a typed
 algorithm, data, representation, or certificate replacement record. None may
