@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-000291",
+  "title": "Hmm: Gaussian Mixture Distribution operations",
+  "portfolioId": "numerical-scientific",
+  "disposition": "bounded-feasibility",
+  "operationCount": 15,
+  "occurrenceCount": 15,
+  "scopeEvidence": {
+    "fixture": "scope.json",
+    "generator": "generate-scope.py",
+    "fixtureSha256": "b33249cbd18d721ad7a3340da35f51e3498413483327758eb70e90649c3f336d",
+    "generatorSha256": "2f7882a243731ba09f4f09584a0b976aa115bad24a4cc92f47321ffa1dc4e779",
+    "canonicalScopeSha256": "b01a568da54c9401925fd79d6f00700be0a0544b2b247b23ab0f43f0eac764c8",
+    "resourceFileCount": 100
+  },
+  "sageOracle": {
+    "version": "10.9",
+    "sourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "fixture": "sage-10.9-oracle.json",
+    "capture": "capture-sage-10.9.py",
+    "fixtureSha256": "892d960326dcfb1b62940f4fde1c8dcf9216ac66522d0c1a5ee654a2ab37af50",
+    "captureSha256": "662170535781f91ee89411caba8a8b92ef9e9d6131638431e24e1ba8f38d7894",
+    "repeatability": "two consecutive compute-vm recaptures were byte-identical",
+    "statisticalCertificate": {
+      "seed": 20260816,
+      "sampleCount": 50000,
+      "analyticMean": 2.6,
+      "analyticVariance": 94.53999999999999,
+      "empiricalMean": 2.5845984083692297,
+      "empiricalSecondCentralMoment": 94.02025585943325,
+      "unionFailureBound": 0.01923467088,
+      "derivation": "Chebyshev bounds for the empirical mean and true-centered second moment, using the checked analytic fourth central moment"
+    }
+  },
+  "benchmarkEvidence": {
+    "fixture": "benchmark-sage-10.9.json",
+    "script": "benchmark-sage-10.9.py",
+    "fixtureSha256": "2392dee213edf43e7b3474f1f61998f32f288ae1438545193b621e3b12498429",
+    "scriptSha256": "3715e663383cc2f19114f78b0cdd88684219dddc3aa39f96fb0821b0f04f6700",
+    "sizes": [1000, 10000, 100000, 1000000],
+    "warmupsPerSize": 1,
+    "repetitionsPerSize": 5,
+    "statistics": ["minimum", "median", "maximum", "maximum/median"],
+    "oneMillionReferenceMediansSeconds": {
+      "sample": 0.10075926900026388,
+      "prob": 0.0884141489987087,
+      "normalize": 0.0015572399970551487
+    },
+    "peakResidentKiB": 334164
+  },
+  "sageJsBaseline": {
+    "fixture": "sagejs-baseline.json",
+    "probe": "probe-sagejs.cjs",
+    "fixtureSha256": "1e1f1ee31e823c8628914ea66977f3eba3e89433dadaa5da4cdf1abd60f04cfd",
+    "probeSha256": "026180cc2e53dc73a357811d9da04441f7e021792de20a200a0efac20a9d770b",
+    "measuredCommit": "54c0ba6915740d03d6743d2c3170ceb48a812964",
+    "observations": [
+      "GaussianMixtureDistribution is not exposed",
+      "the existing mutable TimeSeries is reusable but lacks Sage sum/list helpers",
+      "set_random_seed(20260816) produces a different first five random doubles than Sage's GMP randstate"
+    ]
+  },
+  "providerAuthority": {
+    "source": "Sage GPL-2-or-later Cython source at the pinned commit",
+    "sourceFiles": {
+      "distributions.pyx": "c48f2cca7137681a9f7521f94ad7c8db308ae2f225b0b5d7aba514827d9aa286",
+      "distributions.pxd": "fa61d7c3c29b1ed45616270f32f3b497c09101ba398c9089e56a56c3b940777d",
+      "util.pyx": "af2f7f89b2544c1c30e7ab731bd745c031da41ace5a84ed993a377e2e1b50901",
+      "time_series.pyx": "210676e0eccb14cc4c6fd0a11b48b3b178b37b0acb9ea7c11075ddce5c3acdb2",
+      "intlist.pyx": "544b40364267cbea337bf2babd69b624357e411cf98936722ffb1384695d1b7f",
+      "randstate.pyx": "2a83cdb8ce9ee134e1bea1ad78c4dc6ae4b60fbf46f01dfb0654275485a9341d"
+    },
+    "installedModuleSha256": {
+      "distributions": "a2f227d84ff5b6545d581ead1935592bea3167885b59ecd9c3d7edd63380c410",
+      "util": "02952c0f0c75c2dcbc5b5e24b076c0d07632d050267b3a63e55e5d1b50348f8f",
+      "timeSeries": "c3aa896a20a301a79678044b5d889c4a8ab39c91dfb614613626086379061413"
+    },
+    "runtimeProviders": {
+      "densityAndNormalization": "system exp/log/sqrt and direct Cython loops; no GSL call",
+      "random": "GMP 6.3.0 gmp_randstate_t, two gmp_urandomb_ui draws per c_rand_double, then polar Box-Muller",
+      "plot": "sage.plot.plot adaptive function plot",
+      "storage": "Sage TimeSeries doubles and IntList flags"
+    },
+    "dependencyDecision": "A portable ordinary-Python core needs no NumPy, Cython, GSL, or new native dependency. Exact seeded streams need an explicit GMP-compatible RNG authority with a tested dynamic Windows path."
+  },
+  "semanticFindings": [
+    "Distribution is a constructible nominal base whose sample and prob stubs raise bare NotImplementedError; DiscreteDistribution and GaussianDistribution are skeletal subclasses.",
+    "GaussianMixtureDistribution clamps negative weights even with normalize=False, replaces only nonpositive standard deviations, normalizes nonzero sums, and uniformizes all-zero weights.",
+    "Density is the weighted Gaussian sum and prob equals the exact floating sum of prob_m over valid components in the captured table.",
+    "fix, unfix, and is_fixed accept Python negative component indices and mutate IntList state.",
+    "TimeSeries normalization mutates only the half-open slice, clips negatives, uniformizes a zero slice, treats i>=j as a no-op, and rejects bounds outside [0,len].",
+    "Sampling selects by one GMP random double and then uses polar Box-Muller, discarding the second normal; sample(n) returns TimeSeries even for n=0 or 1.",
+    "The source unpickler assigns raw TimeSeries and IntList caches without validation; Sage.js must not import executable legacy pickle as its safe public format.",
+    "Sage 10.9 noexcept suppresses invalid prob_m and underweighted-sampling exceptions, prints to stderr, and returns 0.0; a candidate must record whether it reproduces or intentionally corrects this upstream defect."
+  ],
+  "measuredBlockers": [
+    {
+      "id": "blk-module-ownership",
+      "measurement": "The selected sage.stats.hmm modules and all 15 symbols are absent. The current lane registry has no numerical-statistics source location; adding one or exposing classes through a shared bootstrap file is integration-owned.",
+      "conclusion": "A docs-only lane cannot honestly ship the selected import surface without a reviewed source/lane ownership decision."
+    },
+    {
+      "id": "blk-rng-authority",
+      "measurement": "For seed 20260816 Sage's first raw doubles begin [0.16484754168544857, 0.19262661871633346, 0.6449526079804885], while Sage.js begins [0.5768275272566825, 0.07587490230798721, 0.9078321752604097].",
+      "conclusion": "Using the current Sage.js RNG would be reproducible and statistically plausible but not seeded Sage-compatible. Exact GMP-stream or explicitly reviewed incompatibility work must precede acceptance."
+    },
+    {
+      "id": "blk-safe-serialization",
+      "measurement": "Sage's selected unpickler trusts four raw native cache objects and legacy pickle can execute reducer names; Sage.js dumps/loads uses safe SagePack and has no Gaussian-mixture codec.",
+      "conclusion": "Full selected unpickle/roundtrip behavior needs a validated canonical codec and a deliberate legacy-pickle rejection policy."
+    },
+    {
+      "id": "blk-platform-receipts",
+      "measurement": "Exact Sage/oracle and benchmark evidence exists on Linux x86_64 only; no Linux arm64, macOS arm64, or native Windows x64 candidate exists to test.",
+      "conclusion": "The selected cluster cannot receive an accepted implementation disposition in this lane."
+    }
+  ],
+  "operationDispositions": [
+    {"id": "op-07d2023d399f09eb032a8e02", "occurrenceId": "occ-symbol-1f6d0509a85609a7208a9a90", "status": "bounded-core"},
+    {"id": "op-0c5df30dd2ae8c88994160f2", "occurrenceId": "occ-symbol-4c901b90b99be3f91d25483e", "status": "bounded-core"},
+    {"id": "op-1ac3aeec9274f7f3f46110af", "occurrenceId": "occ-symbol-8d235b9887ad83c495005cd5", "status": "bounded-core"},
+    {"id": "op-369d01eec759efbc04f78bd8", "occurrenceId": "occ-symbol-f9792e8a042844b297edc656", "status": "bounded-core"},
+    {"id": "op-381af6aef68b5871ba2daf50", "occurrenceId": "occ-symbol-3eb5f7e3e0aab4f46addddbb", "status": "bounded-core"},
+    {"id": "op-50a58db5c86c32786b6e0961", "occurrenceId": "occ-symbol-de8959087dd63fbbe876c6e9", "status": "bounded-core"},
+    {"id": "op-79a2daa0709aa505c7dc1a80", "occurrenceId": "occ-symbol-af6bba50a3595da1e1014fef", "status": "bounded-core"},
+    {"id": "op-8e96551d382fe5229691349d", "occurrenceId": "occ-symbol-cd0c76bd664c34331f97aba7", "status": "bounded-core"},
+    {"id": "op-bb7da8d59949200b0bf7232c", "occurrenceId": "occ-symbol-4c6e231a67b84b17d059974d", "status": "bounded-plot"},
+    {"id": "op-ca3716da09e7f9c9e680226a", "occurrenceId": "occ-symbol-d228c3e5279b949da74cd378", "status": "bounded-core"},
+    {"id": "op-cd3b40a9674875f0dcc6d4b7", "occurrenceId": "occ-symbol-ff59d6fa5e860694825e3be6", "status": "bounded-core"},
+    {"id": "op-d0fc987f164adc27b9869074", "occurrenceId": "occ-symbol-85c2e19aaf9f907126244754", "status": "bounded-core"},
+    {"id": "op-e2381a9035a0cd6a2f9fdb89", "occurrenceId": "occ-symbol-e13a1f521092bcedeaa7c951", "status": "bounded-core"},
+    {"id": "op-e665403afd8a1133464394b4", "occurrenceId": "occ-symbol-f44c080a6e9ca934c9cd8ec6", "status": "bounded-rng"},
+    {"id": "op-fc2744c21c32ebd23324fb82", "occurrenceId": "occ-symbol-b56c69182df77673c6623429", "status": "bounded-serialization"}
+  ],
+  "workPackages": [
+    {
+      "id": "clu-000291-core",
+      "dependsOn": [],
+      "operations": ["op-07d2023d399f09eb032a8e02", "op-0c5df30dd2ae8c88994160f2", "op-1ac3aeec9274f7f3f46110af", "op-369d01eec759efbc04f78bd8", "op-381af6aef68b5871ba2daf50", "op-50a58db5c86c32786b6e0961", "op-79a2daa0709aa505c7dc1a80", "op-8e96551d382fe5229691349d", "op-ca3716da09e7f9c9e680226a", "op-cd3b40a9674875f0dcc6d4b7", "op-d0fc987f164adc27b9869074", "op-e2381a9035a0cd6a2f9fdb89"],
+      "occurrenceIds": ["occ-symbol-1f6d0509a85609a7208a9a90", "occ-symbol-4c901b90b99be3f91d25483e", "occ-symbol-8d235b9887ad83c495005cd5", "occ-symbol-f9792e8a042844b297edc656", "occ-symbol-3eb5f7e3e0aab4f46addddbb", "occ-symbol-de8959087dd63fbbe876c6e9", "occ-symbol-af6bba50a3595da1e1014fef", "occ-symbol-cd0c76bd664c34331f97aba7", "occ-symbol-d228c3e5279b949da74cd378", "occ-symbol-ff59d6fa5e860694825e3be6", "occ-symbol-85c2e19aaf9f907126244754", "occ-symbol-e13a1f521092bcedeaa7c951"],
+      "deliverable": "Ordinary CPython-parseable distribution classes, density/component evaluation, constructor normalization, fixed flags, indexing/repr, and in-place TimeSeries slice normalization under a reviewed module owner.",
+      "oracleAndCertificates": ["checked Sage 10.9 fixture", "component densities sum to total density", "analytic normalization and first four moments", "slice nonnegativity/sum and untouched-prefix/suffix invariants"],
+      "benchmarkLadder": {"sizes": [1, 4, 16, 64, 256], "evaluationPoints": [1000, 10000, 100000, 1000000], "warmups": 1, "runs": 5, "metrics": ["min", "median", "max", "peakRssBytes", "outputSha256"]},
+      "platformPolicy": {"targets": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"], "windowsFallback": "same ordinary-Python math/list implementation; no NumPy or native dependency"},
+      "resourceEnvelope": {"cpuCores": 1, "rssMiB": 512, "diskMiB": 32, "largestCaseSeconds": 2},
+      "estimateImplementerDays": {"low": 2, "high": 3},
+      "acceptanceReceipt": "required-not-produced"
+    },
+    {
+      "id": "clu-000291-rng",
+      "dependsOn": ["clu-000291-core"],
+      "operations": ["op-e665403afd8a1133464394b4"],
+      "occurrenceIds": ["occ-symbol-f44c080a6e9ca934c9cd8ec6"],
+      "deliverable": "Resolve shared RNG authority, implement mixture selection plus polar Box-Muller, and preserve scalar/TimeSeries/error contracts.",
+      "oracleAndCertificates": ["raw GMP draw and seeded sample fixtures", "same-seed cross-process repeatability", "analytic mean/variance/fourth moment", "Chebyshev moment gate with union failure <=0.02", "separated-component Hoeffding frequency gate with failure <=1e-6"],
+      "benchmarkLadder": {"sampleCounts": [1000, 10000, 100000, 1000000], "seed": 20260816, "warmups": 1, "runs": 5, "largestMedianSeconds": 5, "maximumToMedian": 1.5, "metrics": ["min", "median", "max", "peakRssBytes", "sampleBytesSha256"]},
+      "platformPolicy": {"targets": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"], "windowsFallback": "a portable same-seed dynamic implementation is mandatory; optional GMP acceleration cannot be the only correct path"},
+      "resourceEnvelope": {"cpuCores": 1, "rssMiB": 1024, "diskMiB": 64, "largestCaseSeconds": 5},
+      "estimateImplementerDays": {"low": 3, "high": 5},
+      "acceptanceReceipt": "required-not-produced"
+    },
+    {
+      "id": "clu-000291-plot",
+      "dependsOn": ["clu-000291-core"],
+      "operations": ["op-bb7da8d59949200b0bf7232c"],
+      "occurrenceIds": ["occ-symbol-4c6e231a67b84b17d059974d"],
+      "deliverable": "Route Distribution.plot through the existing Graphics/Line surface with deterministic domain and probability data.",
+      "oracleAndCertificates": ["Graphics/Line type and primitive count", "strictly increasing seeded domain", "every emitted y equals prob(x)", "seed reset reproduces adaptive points"],
+      "benchmarkLadder": {"plotPoints": [9, 33, 129, 513], "componentCounts": [1, 4, 16, 64], "warmups": 1, "runs": 5, "metrics": ["min", "median", "max", "peakRssBytes", "pointBytesSha256"]},
+      "platformPolicy": {"targets": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"], "windowsFallback": "existing pure dynamic Graphics path with no renderer subprocess"},
+      "resourceEnvelope": {"cpuCores": 1, "rssMiB": 512, "diskMiB": 16, "largestCaseSeconds": 2},
+      "estimateImplementerDays": {"low": 1, "high": 2},
+      "acceptanceReceipt": "required-not-produced"
+    },
+    {
+      "id": "clu-000291-safe-serialization",
+      "dependsOn": ["clu-000291-core"],
+      "operations": ["op-fc2744c21c32ebd23324fb82"],
+      "occurrenceIds": ["occ-symbol-b56c69182df77673c6623429"],
+      "deliverable": "Validated canonical SagePack representation for component parameters and fixed flags, direct selected unpickler semantics for valid caches, and explicit rejection of executable legacy pickle.",
+      "oracleAndCertificates": ["Sage reducer field fixture", "roundtrip equality and distinct identity", "malformed length/type/nonfinite fuzz corpus", "canonical endian-independent bytes"],
+      "benchmarkLadder": {"componentCounts": [1, 16, 256, 4096], "warmups": 1, "runs": 5, "metrics": ["encodeMedian", "decodeMedian", "peakRssBytes", "encodedSha256"]},
+      "platformPolicy": {"targets": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"], "windowsFallback": "same safe canonical codec; never execute a legacy reducer"},
+      "resourceEnvelope": {"cpuCores": 1, "rssMiB": 512, "diskMiB": 32, "largestCaseSeconds": 2},
+      "estimateImplementerDays": {"low": 2, "high": 3},
+      "acceptanceReceipt": "required-not-produced"
+    },
+    {
+      "id": "clu-000291-platform-receipts",
+      "dependsOn": ["clu-000291-core", "clu-000291-rng", "clu-000291-plot", "clu-000291-safe-serialization"],
+      "operations": ["op-07d2023d399f09eb032a8e02", "op-0c5df30dd2ae8c88994160f2", "op-1ac3aeec9274f7f3f46110af", "op-369d01eec759efbc04f78bd8", "op-381af6aef68b5871ba2daf50", "op-50a58db5c86c32786b6e0961", "op-79a2daa0709aa505c7dc1a80", "op-8e96551d382fe5229691349d", "op-bb7da8d59949200b0bf7232c", "op-ca3716da09e7f9c9e680226a", "op-cd3b40a9674875f0dcc6d4b7", "op-d0fc987f164adc27b9869074", "op-e2381a9035a0cd6a2f9fdb89", "op-e665403afd8a1133464394b4", "op-fc2744c21c32ebd23324fb82"],
+      "occurrenceIds": ["occ-symbol-1f6d0509a85609a7208a9a90", "occ-symbol-4c901b90b99be3f91d25483e", "occ-symbol-8d235b9887ad83c495005cd5", "occ-symbol-f9792e8a042844b297edc656", "occ-symbol-3eb5f7e3e0aab4f46addddbb", "occ-symbol-de8959087dd63fbbe876c6e9", "occ-symbol-af6bba50a3595da1e1014fef", "occ-symbol-cd0c76bd664c34331f97aba7", "occ-symbol-4c6e231a67b84b17d059974d", "occ-symbol-d228c3e5279b949da74cd378", "occ-symbol-ff59d6fa5e860694825e3be6", "occ-symbol-85c2e19aaf9f907126244754", "occ-symbol-e13a1f521092bcedeaa7c951", "occ-symbol-f44c080a6e9ca934c9cd8ec6", "occ-symbol-b56c69182df77673c6623429"],
+      "deliverable": "Fresh focused, strict, statistical, benchmark, plot, serialization, and fallback receipts on every supported native platform.",
+      "oracleAndCertificates": ["checked Sage fixture plus platform-tolerant density/moment invariants", "same-seed repeatability", "all package acceptance receipts"],
+      "benchmarkLadder": {"commands": ["focused", "strict", "statistical", "benchmark", "plot", "serialization"], "runs": 5, "metrics": ["exitCode", "wallSeconds", "peakRssBytes", "outputSha256"]},
+      "platformPolicy": {"targets": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"], "windowsFallback": "none: native Windows x64 is a required receipt and all dynamic fallbacks must pass there"},
+      "resourceEnvelope": {"cpuCores": 2, "rssMiB": 2048, "diskMiB": 2048, "largestCaseSeconds": 1200},
+      "estimateImplementerDays": {"low": 1, "high": 2},
+      "acceptanceReceipt": "required-not-produced"
+    }
+  ],
+  "workPackageDag": {
+    "roots": ["clu-000291-core"],
+    "terminal": "clu-000291-platform-receipts",
+    "closed": true,
+    "acyclic": true,
+    "externalDependencies": [],
+    "totalImplementerDays": {"low": 9, "high": 15},
+    "criticalPathDays": {"low": 6, "high": 10}
+  },
+  "architecture": {
+    "candidateStrategy": "ordinary CPython-parseable dynamic Python",
+    "candidateFallback": "same-source or tested dynamic capability on every platform",
+    "newDependencies": [],
+    "newNativeCode": false,
+    "sharedIntegrationNeeded": ["numerical-statistics source/lane ownership", "public sage.stats.hmm module exposure", "shared RNG authority decision", "safe serialization codec registration"]
+  },
+  "executionEvidence": {
+    "implementer": "/root/impl_power_series",
+    "independentResearchers": ["/root/impl_power_series/gaussian_source_review", "/root/impl_power_series/gaussian_stat_oracle"],
+    "modelFamily": "GPT-5 Codex",
+    "computeVm": {"processor": "32 physical AMD EPYC CPUs", "totalMemoryBytes": 253325811712, "storage": "persistent /home/user", "sageRuntime": "/home/user/opt/sage-10.9/bin/python"},
+    "oracleRecaptures": 2,
+    "benchmarkHost": "compute-vm Linux x86_64",
+    "platformReceipts": {"linux-x64": "feasibility evidence only", "linux-arm64": "pending", "macos-arm64": "pending", "windows-x64": "pending"}
+  }
+}
