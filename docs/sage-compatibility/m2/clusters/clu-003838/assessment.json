@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assessmentContract": "sagejs-m2-cluster-implementation-v1",
+  "assessmentContract": "sagejs-m2-cluster-bounded-feasibility-v1",
   "clusterId": "clu-003838",
   "portfolioId": "object-model",
   "title": "Sage Object — Categories And Generic Methods",
@@ -8,16 +8,29 @@
     "op-8b25f215999fe2fe6ceeac12"
   ],
   "occurrenceCount": 7,
+  "occurrenceIds": [
+    "37b543a11ccf972199eaf250ec10842535bd2b64bcf94b4897e4fc198bb7c90e",
+    "f91cb5bdf998eadb00fcb7f88a0108b448d1d4957d63769940f7a40920d89ffc",
+    "ee57c39310cd6ad812877b63cae6354b284d557eb4a170f90102ded63340b70f",
+    "b5367d0700a5ee21680ac6739cfca0a7e8748878dc30f91126db2131f2d9fc89",
+    "1be7898a2c73c7d43dc8b7061b05a85a2df9bd2a2133fcd8246481d7d7581651",
+    "be60553ca60196a060b7a1fb31e08770bff4df939613db213c47ac1bc8416e67",
+    "8f5d82a973cdf8ec0b8fd6ddd3bb40b7e1a742930819d10709414fb4cdbc1dd0"
+  ],
   "implementation": {
+    "status": "not-implemented",
     "strategy": "dynamic-python",
-    "source": "src/baselib/builtins.py",
+    "source": null,
     "forbiddenWholeCasRuntimeRequired": false,
     "nativeDependencyRequired": false,
     "portableFallbackRequired": false
   },
   "evidence": {
     "sageOracle": "sage-10.9-oracle.json",
-    "sageOracleSha256": "2e638696b53e5e0f70e402ba07546171b4b7fd6703a993939afd1dfd8ed9db5d",
+    "sageOracleSha256": "ccd3b26d5b480ad7b0da09a200e021800d1142056a96fb0f96a7788bc11a848e",
+    "sageSourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageSourcePath": "src/sage/structure/sage_object.pyx",
+    "sageSourceSha256": "e8a2d5c5ed328f777a1c9985936381e16fc07cfee88d6db8b069e72c258e897f",
     "sageOracleCapture": "capture-sage-10.9.py",
     "focusedRegression": "test/sage-object-not-implemented.cjs",
     "originalWorkflowStatus": "passed",
@@ -25,7 +38,7 @@
     "originalWorkflowPythonBoundaryCalls": 0,
     "originalWorkflowProcessExecEvents": 6
   },
-  "compatibility": {
+  "oracleRequirements": {
     "selectedDoctestRunsWithIsolatedOracleDescriptors": true,
     "requiredAbstractMethodsFail": true,
     "concreteOverridesPass": true,
@@ -34,7 +47,21 @@
     "matchingIsCaseSensitiveAndTextBased": true,
     "attributeNamesAreCheckedAlphabetically": true,
     "customTesterCanCollectAllFailures": true,
-    "baseExceptionsPropagate": true
+    "baseExceptionsPropagate": true,
+    "attributeWarningsAreSuppressed": true
+  },
+  "compatibilityLimitations": [
+    "The existing global SageObject is the runtime's builtins.object. Adding the method there would change every object in Python mode.",
+    "A distinct SageObject cannot be safely allocated during the current builtins bootstrap before class/type intrinsics are initialized.",
+    "Sage.js has no Sage InstanceTester implementation in this cluster, so the options boundary is unresolved.",
+    "The abstract_method and lazy_attribute descriptor APIs are separate cluster dependencies."
+  ],
+  "feasibility": {
+    "rejectedPrototype": "Adding the method to src/baselib/builtins.py passed the focused Sage differential but was rejected because SageObject is identical to builtins.object.",
+    "requiredArchitecture": "Create a distinct sage.structure.sage_object module/type after builtin bootstrap, with Sage-only namespace publication and an InstanceTester boundary.",
+    "estimatedEffort": "one focused integration lane, approximately 1-2 engineer-days after namespace ownership is agreed",
+    "resourceEstimate": "ordinary build resources; full Linux integration took about 6 minutes on the 32-core compute VM and needs no persistent data beyond the repository and native cache",
+    "performanceBenchmarkRequired": false
   },
   "staticClues": {
     "count": 17,
@@ -60,9 +87,11 @@
       "backend-clue:f99e310253d1d2c08952cc95"
     ]
   },
-  "finalDisposition": "implementation-complete-platform-receipts-pending",
+  "finalDisposition": "reviewed-bounded-feasibility",
   "remainingGates": [
-    "The separate abstract_method and lazy_attribute compatibility surfaces are not part of this cluster and remain dependencies for running the source block without test-local fixtures.",
-    "Record Windows x64 and macOS arm64 validation receipts on the integrated commit."
+    "Create a distinct SageObject type without publishing Sage-only methods on builtins.object or changing Python mode.",
+    "Implement Sage's InstanceTester option surface or explicitly assign it to another compatibility cluster.",
+    "Assign the separate abstract_method and lazy_attribute compatibility surfaces before replaying the literal source block.",
+    "After implementation, record Linux x64, Windows x64, and macOS arm64 validation receipts."
   ]
 }

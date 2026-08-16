@@ -115,6 +115,11 @@ def capture() -> dict[str, object]:
         "clusterId": "clu-003838",
         "operationId": "op-8b25f215999fe2fe6ceeac12",
         "sageVersion": SAGE_VERSION,
+        "sageSource": {
+            "commit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+            "path": "src/sage/structure/sage_object.pyx",
+            "sha256": "e8a2d5c5ed328f777a1c9985936381e16fc07cfee88d6db8b069e72c258e897f",
+        },
         "cases": {
             "concrete": outcome(Concrete()),
             "incomplete": outcome(Incomplete()),

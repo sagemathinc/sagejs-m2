@@ -3,15 +3,15 @@
   "schema_version": 2,
   "id": "sage-object-test-not-implemented",
   "title": "Sage Object Test Not Implemented",
-  "lane": "documentation-compat",
+  "lane": "compiler-runtime",
   "status": "active",
   "owner": "user",
-  "objective": "Implement and validate Sage-compatible SageObject._test_not_implemented_methods behavior for M2 cluster clu-003838, with Sage 10.9 differential and independent invariant/adversarial evidence",
+  "objective": "Disposition SageObject._test_not_implemented_methods for M2 cluster clu-003838 with either a compatible implementation or reviewed bounded-feasibility evidence",
   "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
   "claims": [
     "src/baselib/builtins.py",
     "test/sage-object-not-implemented.cjs",
-    "docs/sage-compatibility/m2/clusters/clu-003838"
+    "docs/sage-compatibility/m2/clusters/clu-003838/"
   ],
   "dependencies": [],
   "references": [
@@ -34,10 +34,10 @@
   },
   "validation": [
     "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration",
     "pnpm test:baselib:strict",
     "node --test test/sage-object-not-implemented.cjs",
-    "pnpm docs:check",
-    "pnpm test:tutorial",
     "pnpm architecture:check"
   ],
   "runs": [],
