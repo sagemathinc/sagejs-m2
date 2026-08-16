@@ -305,10 +305,10 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
 
         return (
             lambda: {
-                "eight": hadamard_difference_set_product_parameters(8),
-                "eighteen": hadamard_difference_set_product_parameters(18),
+                "eight": hadamard_difference_set_product_parameters(ZZ(8)),
+                "eighteen": hadamard_difference_set_product_parameters(ZZ(18)),
                 "invalid": exception(
-                    lambda: hadamard_difference_set_product_parameters(7)
+                    lambda: hadamard_difference_set_product_parameters(ZZ(7))
                 ),
             },
             lambda value: value,
