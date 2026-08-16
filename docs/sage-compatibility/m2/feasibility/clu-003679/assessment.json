@@ -1,0 +1,1503 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-003679",
+  "portfolioId": "analytic-number-theory",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "evidenceAuthority": {
+    "canonicalScope": "Frozen M1 reviewed cluster, canonical operation corpus, and authoritative input-occurrence shards.",
+    "sageSemantics": "Pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50; Sage remains an offline oracle only.",
+    "sourceStructure": "Exact src/sage/quadratic_forms/ternary.pyx bytes at SHA-256 31827088a588a05d4c67e2667d53172fc25c4ea6b241c7476f2d2badf787e564.",
+    "nativeProviders": "Linux x86-64 ELF interposition for covered PARI, GAP, and Singular symbols, separated into initialization and exact semantic-group phases.",
+    "sageJsGap": "Dynamic probes and an implementation-root scan at the receipt-bound Sage.js commit.",
+    "limitations": [
+      "The ELF interposer does not cover Maxima, so Maxima has no numeric zero-call claim; the exact static frame independently has no Maxima clue.",
+      "Stripped native objects preserve caller object and return offset, not a Cython source-line identity.",
+      "Linux measurements cannot discharge native Windows x64, Linux arm64, or macOS arm64 acceptance.",
+      "The source-structure result establishes portability shape, not correctness of a future port."
+    ]
+  },
+  "evidenceReceipts": [
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/scope.json",
+      "bytes": 79145,
+      "sha256": "8493fa5e7f395f4887f6e55c7c7d0b64029e577117643db5ffccf6d1a9ea8ffe"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/measurement.json",
+      "bytes": 25779,
+      "sha256": "d0034a8009b6f75d510e19e0f460b50b799baa74a607dff075321cfe0455145a"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/provider-measurement.json",
+      "bytes": 8720,
+      "sha256": "5337b19a374e9aba6e2ca1610a0773b1b43dbddddacfe22e4b7296126efb3c29"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/source-analysis.json",
+      "bytes": 16985,
+      "sha256": "e8acbbd445509109479c2d12270b99b554e662f7d6ae1910be8bb8f8291b4683"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/sagejs-measurement.json",
+      "bytes": 5751,
+      "sha256": "7e5119f6d2c2f6476d80dd1fa65dfc44b67d98408756e31235e6954d77a76c01"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/assessment-source.json",
+      "bytes": 21773,
+      "sha256": "38fdbc02102f02ae20347d59ea7317cf9fb071358dd859c41d66c9405b0aa425"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/review-receipt.json",
+      "bytes": 166,
+      "sha256": "88d6e66368741e7dd52e182bb3ed8714d55109665d88cf65cd9ad6fbc46a2768"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/generate_scope.py",
+      "bytes": 9664,
+      "sha256": "5774293af80dce93931348e730ee03cf088cf29b7dcd867ab6a30b086597da12"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/probe_case.py",
+      "bytes": 13327,
+      "sha256": "e8f4a70c1db9fa0d85f40a34ae4bc6017e06f392b878ee9cb50d8ce52fc38166"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/run_measurements.py",
+      "bytes": 5608,
+      "sha256": "9293c3821ed8684c6b13511c7badf43cd5e3a4d6c1edc536934b7cd99f552f00"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/run_provider_probes.py",
+      "bytes": 8512,
+      "sha256": "9cc43c3b41ff3d9b222dad52a66f4b5d3c44ad3df003cab3b6aac670fc69d644"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/collect_source_analysis.py",
+      "bytes": 8185,
+      "sha256": "cdabfd86d4ba9f983557728d43384c8e62cfbbc7f55d082ad3aa0e6fedb0e1d8"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/measure_sagejs.cjs",
+      "bytes": 6981,
+      "sha256": "8975c755ce3916530d8f4ffe6051f5eceeca03dcb732baaa25b7d7a528f2b279"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py",
+      "bytes": 17438,
+      "sha256": "134fcd6bd4ad3c0f305db2561066e5b80474ec6349ea4e8727b1508c92aa01e2"
+    }
+  ],
+  "scopeReceipt": {
+    "operations": 15,
+    "occurrences": 111,
+    "historicalProviderClues": 0,
+    "focusedProviderClues": 0,
+    "path": "docs/sage-compatibility/m2/feasibility/clu-003679/scope.json",
+    "bytes": 79145,
+    "sha256": "8493fa5e7f395f4887f6e55c7c7d0b64029e577117643db5ffccf6d1a9ea8ffe"
+  },
+  "semanticMeasurement": {
+    "groups": 6,
+    "passed": 6,
+    "doctestsPassed": 111,
+    "maximumSemanticCaseNanoseconds": 16321230,
+    "maximumRssKilobytes": 224484,
+    "benchmarkLadders": {
+      "evaluateLadder": [
+        {
+          "iterations": 10000,
+          "maximumNanoseconds": 22194140,
+          "medianNanoseconds": 22177040,
+          "minimumNanoseconds": 21638730,
+          "repetitions": 3,
+          "resultSummary": 109558457
+        },
+        {
+          "iterations": 100000,
+          "maximumNanoseconds": 220888708,
+          "medianNanoseconds": 215978099,
+          "minimumNanoseconds": 215697758,
+          "repetitions": 3,
+          "resultSummary": 1098269623
+        },
+        {
+          "iterations": 1000000,
+          "maximumNanoseconds": 2208235863,
+          "medianNanoseconds": 2165938254,
+          "minimumNanoseconds": 2162979434,
+          "repetitions": 3,
+          "resultSummary": 10985778107
+        }
+      ],
+      "formEnumerationLadder": [
+        {
+          "discriminant": 11,
+          "level": 44,
+          "maximumNanoseconds": 262050,
+          "medianNanoseconds": 35710,
+          "minimumNanoseconds": 31500,
+          "repetitions": 5,
+          "resultSummary": 2
+        },
+        {
+          "discriminant": 1936,
+          "level": 44,
+          "maximumNanoseconds": 209270,
+          "medianNanoseconds": 152960,
+          "minimumNanoseconds": 149040,
+          "repetitions": 5,
+          "resultSummary": 2
+        },
+        {
+          "discriminant": 43,
+          "level": 172,
+          "maximumNanoseconds": 81410,
+          "medianNanoseconds": 62610,
+          "minimumNanoseconds": 61910,
+          "repetitions": 5,
+          "resultSummary": 3
+        }
+      ],
+      "reductionLadder": [
+        {
+          "coefficientScale": 1,
+          "maximumNanoseconds": 36590,
+          "medianNanoseconds": 3900,
+          "minimumNanoseconds": 3740,
+          "repetitions": 9,
+          "resultSummary": [
+            1,
+            2,
+            2,
+            -1,
+            0,
+            -1
+          ]
+        },
+        {
+          "coefficientScale": 1000000,
+          "maximumNanoseconds": 20620,
+          "medianNanoseconds": 5660,
+          "minimumNanoseconds": 5450,
+          "repetitions": 9,
+          "resultSummary": [
+            1000000,
+            2000000,
+            2000000,
+            -1000000,
+            0,
+            -1000000
+          ]
+        },
+        {
+          "coefficientScale": 1000000000000,
+          "maximumNanoseconds": 15720,
+          "medianNanoseconds": 8980,
+          "minimumNanoseconds": 8170,
+          "repetitions": 9,
+          "resultSummary": [
+            1000000000000,
+            2000000000000,
+            2000000000000,
+            -1000000000000,
+            0,
+            -1000000000000
+          ]
+        }
+      ],
+      "zeroEnumerationLadder": [
+        {
+          "maximumNanoseconds": 3780750,
+          "medianNanoseconds": 684269,
+          "minimumNanoseconds": 683671,
+          "prime": 101,
+          "repetitions": 3,
+          "resultSummary": 102
+        },
+        {
+          "maximumNanoseconds": 4003371,
+          "medianNanoseconds": 3689640,
+          "minimumNanoseconds": 3459600,
+          "prime": 1009,
+          "repetitions": 3,
+          "resultSummary": 1010
+        },
+        {
+          "maximumNanoseconds": 17820630,
+          "medianNanoseconds": 17405100,
+          "minimumNanoseconds": 17254990,
+          "prime": 5003,
+          "repetitions": 3,
+          "resultSummary": 5004
+        }
+      ]
+    },
+    "path": "docs/sage-compatibility/m2/feasibility/clu-003679/measurement.json",
+    "bytes": 25779,
+    "sha256": "d0034a8009b6f75d510e19e0f460b50b799baa74a607dff075321cfe0455145a"
+  },
+  "sourceAnalysisReceipt": {
+    "sourceBytes": 37075,
+    "sourceLines": 1153,
+    "selectedNonblankLines": 970,
+    "cythonScalarDeclarations": 38,
+    "typedSignatures": 4,
+    "cimports": 0,
+    "externalCDeclarations": 0,
+    "pointerTokens": 0,
+    "memoryviewTokens": 0,
+    "portabilityConclusion": {
+      "ordinaryPythonPortStructurallyFeasible": true,
+      "basis": "The selected module has only ordinary Sage imports and scalar Cython declarations; it has no cimport, extern-C declaration, pointer, or typed-memoryview boundary. This is structural evidence, not a correctness or effort claim.",
+      "semanticHazards": [
+        "four functions expose signed long-long arguments and must preserve Sage overflow behavior or deliberately document/test a wider exact-integer contract",
+        "floating cube/square-root search bounds in the form enumerators need boundary differential tests",
+        "true-division expressions in p-neighbor construction require exact rational semantics",
+        "the randomized modular-zero seed must preserve validity and distribution-independent API guarantees"
+      ]
+    },
+    "path": "docs/sage-compatibility/m2/feasibility/clu-003679/source-analysis.json",
+    "bytes": 16985,
+    "sha256": "e8acbbd445509109479c2d12270b99b554e662f7d6ae1910be8bb8f8291b4683"
+  },
+  "sageJsGapReceipt": {
+    "gates": {
+      "exactModuleAbsent": true,
+      "publicTernaryQFAbsent": true,
+      "selectedWorkflowFailsClosed": true,
+      "selectedAlgorithmBodiesAbsent": true,
+      "selectedValueTypeAbsent": true,
+      "arithmeticPrerequisitesPresent": true,
+      "arithmeticPrerequisiteSourcesPresent": true,
+      "forbiddenWholeCasDependencyAbsent": true
+    },
+    "path": "docs/sage-compatibility/m2/feasibility/clu-003679/sagejs-measurement.json",
+    "bytes": 5751,
+    "sha256": "7e5119f6d2c2f6476d80dd1fa65dfc44b67d98408756e31235e6954d77a76c01"
+  },
+  "reviewReceipt": {
+    "currentDecision": "pending",
+    "rounds": 0,
+    "path": "docs/sage-compatibility/m2/feasibility/clu-003679/review-receipt.json",
+    "bytes": 166,
+    "sha256": "88d6e66368741e7dd52e182bb3ed8714d55109665d88cf65cd9ad6fbc46a2768"
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The 15 owners are the complete helper-algorithm layer used by the ternary quadratic form value type: exact evaluation and content primitives, Eisenstein reduction, projective conic zeros, discriminant/level enumeration, and p-neighbor construction. Splitting the accounting boundary would hide the shared TernaryQF and exact-matrix certificate contract exercised by the 111 occurrences.",
+    "selectedModule": "sage.quadratic_forms.ternary",
+    "observableContracts": [
+      "exact coefficient tuples and exception behavior",
+      "Eisenstein-reduced representatives with optional unimodular transformation matrices",
+      "complete normalized projective zeros of nonsingular ternary conics over F_p",
+      "complete reduced-form enumeration for an admissible level/discriminant pair",
+      "p-neighbor representatives and rational transformation certificates",
+      "the exact 111 frozen Sage doctest occurrences"
+    ],
+    "nonGoals": [
+      "general PARI emulation",
+      "runtime Sage subprocesses or network oracles",
+      "unselected quadratic-form modules",
+      "preserving Cython's internal storage representation"
+    ]
+  },
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "currentState": "Sage.js has working exact xgcd, inverse_mod, and matrix determinants, but no sage.quadratic_forms.ternary module, no TernaryQF value type, and none of the 15 selected algorithm bodies. The exact selected workflow fails closed at import.",
+    "whyNotLeafImplementation": "The 970 nonblank selected source lines are structurally portable, but porting them alone would not satisfy the 111 selected occurrences: those occurrences construct, call, print, reduce, inspect level/discriminant, and compare TernaryQF values and matrices. A helper-only implementation would be an incomplete compatibility claim.",
+    "architectureConclusion": "A complete implementation is compatible with the ordinary-Python-first architecture and needs no new handwritten native code. It first requires a stable TernaryQF contract and then a provider-free port with certificate oracles and cross-platform receipts.",
+    "preservedSemantics": [
+      "signed exact coefficient and rational transformation arithmetic",
+      "Sage exception types and admissibility conditions",
+      "Eisenstein reduction uniqueness and equivalence",
+      "complete projective conic-zero enumeration",
+      "complete level/discriminant form enumeration",
+      "p-neighbor lattice equivalence",
+      "random-seed-independent validity and completeness"
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "missing-ternary-qf-contract",
+      "evidence": "Dynamic and source probes find no TernaryQF, while frozen occurrences require construction, evaluation, representation, disc(), level(), reciprocal_reduced(), is_eisenstein_reduced(), and matrix action.",
+      "packageId": "clu-003679-wp1-ternary-qf-contract"
+    },
+    {
+      "id": "missing-selected-algorithms",
+      "evidence": "All three representative selected-body search terms and the exact module are absent from current Sage.js; the selected import/workflow fail closed.",
+      "packageId": "clu-003679-wp2-exact-foundations"
+    },
+    {
+      "id": "provider-square-test",
+      "evidence": "Direct pseudorandom seed selection and its wrapper each cross one PARI Zn_issquare call plus six CyPari ownership calls; adjacent expansion, mod-2, reduction, enumeration, and neighbor groups record zero covered provider calls.",
+      "packageId": "clu-003679-wp4-conic-zeros"
+    },
+    {
+      "id": "numeric-search-boundaries",
+      "evidence": "The two form enumerators use double cube/square-root bounds around exact integer loops; a port needs exact conservative bounds and boundary certificates rather than blindly copying floating cutoff behavior.",
+      "packageId": "clu-003679-wp5-form-enumeration"
+    },
+    {
+      "id": "platform-acceptance",
+      "evidence": "All retained dynamic evidence is Linux x86-64. Native Windows x64 and portable fallback receipts do not yet exist.",
+      "packageId": "clu-003679-wp7-integration-platform"
+    }
+  ],
+  "staticProviderResolution": {
+    "historicalClues": [],
+    "focusedClues": [],
+    "conclusion": "The exact static corpus attributes no provider clue to the selected Cython source; this is not dynamic proof of provider-free execution."
+  },
+  "dynamicProviderResolution": [
+    {
+      "operationId": "op-4e2ae7a1202dbeeeabb1cbeb",
+      "owner": "sage.quadratic_forms.ternary._basic_lemma",
+      "probeCaseId": "primitive-arithmetic",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-696ee97a2ffe136969f7a654",
+      "owner": "sage.quadratic_forms.ternary._basic_lemma_vec",
+      "probeCaseId": "primitive-arithmetic",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-2e33db50524072b989cfd9b9",
+      "owner": "sage.quadratic_forms.ternary._find_a_ternary_qf_by_level_disc",
+      "probeCaseId": "form-enumeration",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-91fa1d7bc796b28a8cd1cdb0",
+      "owner": "sage.quadratic_forms.ternary._find_all_ternary_qf_by_level_disc",
+      "probeCaseId": "form-enumeration",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-e5774f28957b69cb2a1b5ead",
+      "owner": "sage.quadratic_forms.ternary._find_p_neighbor_from_vec",
+      "probeCaseId": "p-neighbor",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-0646b87b88bc3f276cf02ce7",
+      "owner": "sage.quadratic_forms.ternary._find_zeros_mod_p",
+      "probeCaseId": "provider-zero-wrapper",
+      "coveredProviderCalls": {
+        "pari": 7
+      },
+      "mathematicalPariCalls": 1,
+      "representationPariCalls": 6,
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12c157",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa67ad",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 2
+        }
+      ],
+      "disposition": "observed-offline-oracle-provider-replacement-required",
+      "replacement": "ordinary-Python Euler criterion or existing Sage.js finite-field square test; CyPari clone/reference calls disappear with the PARI representation",
+      "certificate": "Euler criterion/residue witness plus Q(v)=0 and complete normalized p+1 projective-zero set"
+    },
+    {
+      "operationId": "op-12c2133e4ef948df11bed7de",
+      "owner": "sage.quadratic_forms.ternary._find_zeros_mod_p_2",
+      "probeCaseId": "provider-zero-two",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-2af74b2153cb2b0e27470b1b",
+      "owner": "sage.quadratic_forms.ternary._find_zeros_mod_p_odd",
+      "probeCaseId": "provider-zero-expansion",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-63ec9b2568dbc67f22483408",
+      "owner": "sage.quadratic_forms.ternary._reduced_ternary_form_eisenstein_with_matrix",
+      "probeCaseId": "reduction",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-0d914e216381940a2849301b",
+      "owner": "sage.quadratic_forms.ternary._reduced_ternary_form_eisenstein_without_matrix",
+      "probeCaseId": "reduction",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-791cfbd57adca0c04d276f28",
+      "owner": "sage.quadratic_forms.ternary.evaluate",
+      "probeCaseId": "primitive-arithmetic",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-5a29fc857501b1a0a7a702c3",
+      "owner": "sage.quadratic_forms.ternary.extend",
+      "probeCaseId": "primitive-arithmetic",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-ce05ebd7a69f58644a0752ea",
+      "owner": "sage.quadratic_forms.ternary.primitivize",
+      "probeCaseId": "primitive-arithmetic",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    },
+    {
+      "operationId": "op-6048a12c42f7954dcd0f5442",
+      "owner": "sage.quadratic_forms.ternary.pseudorandom_primitive_zero_mod_p",
+      "probeCaseId": "provider-pseudorandom",
+      "coveredProviderCalls": {
+        "pari": 7
+      },
+      "mathematicalPariCalls": 1,
+      "representationPariCalls": 6,
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12c157",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa67ad",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 2
+        }
+      ],
+      "disposition": "observed-offline-oracle-provider-replacement-required",
+      "replacement": "ordinary-Python Euler criterion or existing Sage.js finite-field square test; CyPari clone/reference calls disappear with the PARI representation",
+      "certificate": "Euler criterion/residue witness plus Q(v)=0 and complete normalized p+1 projective-zero set"
+    },
+    {
+      "operationId": "op-46449bf041a605c8306b68fe",
+      "owner": "sage.quadratic_forms.ternary.red_mfact",
+      "probeCaseId": "primitive-arithmetic",
+      "coveredProviderCalls": {},
+      "mathematicalPariCalls": 0,
+      "representationPariCalls": 0,
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "disposition": "covered-zero-in-completed-selected-semantic-group",
+      "replacement": "ordinary-Python selected body; no covered whole-CAS role to replace",
+      "certificate": "operation-specific independent certificate named by its work package"
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": [
+      "pari",
+      "singular",
+      "gap",
+      "maxima"
+    ],
+    "runtimeDecision": "reject-all-forbidden-whole-cas-dependencies",
+    "observedSelectedCaseProviders": [
+      "pari"
+    ],
+    "eligibleReplacement": "ordinary-Python Euler criterion or Sage.js finite-field square testing; no new native dependency is required",
+    "offlineOraclePolicy": "Sage 10.9 and its PARI path may generate bounded fixtures only; no delivered code or test requires them",
+    "collectorCoverage": {
+      "coveredProviders": [
+        "gap",
+        "pari",
+        "singular"
+      ],
+      "uncoveredForbiddenProviders": [
+        "maxima"
+      ],
+      "zeroSemantics": "An omitted covered provider has zero interposed calls in that phase; an uncovered provider has no numeric zero claim."
+    },
+    "initializationCallsPerProcess": {
+      "pari": 11,
+      "singular": 4
+    }
+  },
+  "workPackages": [
+    {
+      "id": "clu-003679-wp1-ternary-qf-contract",
+      "title": "Selected TernaryQF value and certificate contract",
+      "dependsOn": [],
+      "owners": [],
+      "operationIds": [],
+      "occurrenceIds": [],
+      "deliverables": [
+        "ordinary CPython-parseable TernaryQF coefficient value with selected constructor, repr, equality, and call semantics",
+        "exact Gram/matrix action, discriminant, level, reciprocal_reduced, and Eisenstein-condition protocols required by the frozen occurrences",
+        "independent coefficient/matrix certificate verifier and malformed-certificate rejection"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 fixtures for every TernaryQF use in the 111 occurrences",
+        "direct coefficient expansion for evaluation and matrix action",
+        "determinant/content identities for discriminant and level",
+        "all published Eisenstein inequalities checked independently"
+      ],
+      "benchmarkPlan": {
+        "coefficientBits": [
+          8,
+          32,
+          128,
+          512,
+          2048
+        ],
+        "batchSizes": [
+          1,
+          100,
+          10000
+        ],
+        "repetitions": 9,
+        "wallCapSecondsPerCell": 30,
+        "metrics": [
+          "wall-ns",
+          "certificate-bytes",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          4,
+          7
+        ],
+        "integrationDays": [
+          1,
+          2
+        ],
+        "computeHours": [
+          5,
+          15
+        ],
+        "peakRamGiB": 2,
+        "scratchDiskGiB": 2,
+        "persistentReceiptsMiB": 30
+      },
+      "exitCriteria": [
+        "every selected TernaryQF occurrence dependency executes",
+        "certificate verifier shares no constructor implementation path",
+        "arbitrary exact coefficients never silently coerce through binary64"
+      ],
+      "acceptanceReceipt": "clu-003679-wp1-ternary-qf-contract-acceptance-v1"
+    },
+    {
+      "id": "clu-003679-wp2-exact-foundations",
+      "title": "Exact scalar, vector, and extension helpers",
+      "dependsOn": [
+        "clu-003679-wp1-ternary-qf-contract"
+      ],
+      "owners": [
+        "red_mfact",
+        "primitivize",
+        "evaluate",
+        "extend",
+        "_basic_lemma_vec",
+        "_basic_lemma"
+      ],
+      "operationIds": [
+        "op-46449bf041a605c8306b68fe",
+        "op-ce05ebd7a69f58644a0752ea",
+        "op-791cfbd57adca0c04d276f28",
+        "op-5a29fc857501b1a0a7a702c3",
+        "op-696ee97a2ffe136969f7a654",
+        "op-4e2ae7a1202dbeeeabb1cbeb"
+      ],
+      "occurrenceIds": [
+        "08973bcf1434c44f9ea58a97e71030de73b3780b58a823565266da5dc719bfd2",
+        "094477809d852dc684bc4afd3bb6ca561e04ae4979895dbc1934e4ff86e3ceac",
+        "396f9acfead6807e7527040456f273feee0e6a8c93e6e0e9830f0b7d5209aa4c",
+        "6b4a495b2154e7e31ce5047c334df42ac7e6c0aec291c722f397a47d13d0bc3d",
+        "e8da16f9994ec53064400b0c071b4637791082f20175934967ad9fa8975f828e",
+        "fe837709d6dc392a9722725078bf7324c32aadcf41281ad420f20d6732b2eb15",
+        "2a07b2a022bd2f773896107dadc1dcdd71dbf8152f445454b2083df0cc7bdb0c",
+        "6324de9e1219422f871968e5e9013ec4267f29283d242981c210e8df762f395c",
+        "77a7de7112ff3286a3778ffb4fb45f9917d84621c028c316ef01df64776d7449",
+        "b1d9eddf81c17c6621b9bd8b6b40c3f10942c27686cd6f00468849964538baf9",
+        "c260412b9acffe56fcdec3e6dd08e5007ef886e50452da99bffc29f160428da3",
+        "0132f6c6654dd162f14012725d81f3ca26524e1a14b61edb72599208656e36d6",
+        "3ceb5d666a7a704115a6e8a9205a4af9bc92afe638cf1e208c4fba1bf6a20a00",
+        "3e3993ce55590f32d7942368ee00b33f5edb4090ae9aab3a8e9cffb84213472e",
+        "465456ad7bcc021f1764031fdc12d97dd844115e80201951a90dfaf27a1e4cb2",
+        "6f9ec585461a597ba8fc319373d560192a6e04da5a1fec97df73a09b1c2ba096",
+        "71d051d9fca3da8b008f5b95fce21626449b91b831bf1ecf531060447a41f200",
+        "8340a440674ed1f466dba2eb2ba857c08ec5bbf42f93872be72693b097bef741",
+        "853102b953772bf70c91c80844c7e5cdf9698f3336d8cab0090f9ada17087901",
+        "9394684154617ddaee995ac4e188b2be95482f47334f52839e94a347a7c3f6cb",
+        "96d772f8f0eddca0569320d5c0bcd728507db7be12b5d1f5501e9622ebb912ad",
+        "99c38d159a9bbba77ce1bacb282386f6a5fbfaa54ae2d6a8a1f7dcaa6f0b6362",
+        "a10e5c8e0f955d25ee276c47671fd70c12450c37194961b1a6d1d74de27291db",
+        "b414796f877375e1bb2f53f757ee45d8c2e6649c6afeeaebc0a4f46a711e34f0",
+        "cfed9a69b887770aebda4fc4fa7cb6ec1e02ba64eb62db34b9073907bff19ad2",
+        "e4980c5a3130d6f37ec0bc6959b9771e41ad3a1eea5fe2fc5fc635410fe316b1",
+        "ef6bbf873a719ebb62d5eb0ec733766ab0b0ebebb3848c79603435a5214c4590",
+        "2d11be82397b682513d61f2d4bde25828ccc4b47c7ac11871bc57ab1f2570686",
+        "4e229711bd13143bd57a49f207ca5fc2ab8b4a7838bb0249e5dd5a2eff4ae076",
+        "8174515ee930fd0426bd521683299e809022de0e5b5aa97073093c887f0a55bb",
+        "c34fa7f83c4075a2f7b337c8d8e0dc51001053d54c5938f25a071819b4ae2536",
+        "e99e9a6fa14ffb521b3f38efe4d893703fa6f1767e0bff9dffbe2043e8d22ed6",
+        "0ebdb9851906f088532268fb4956adf823e0882eef97049f6cec13bb53ab8448",
+        "3ca5a2a62c059043d65f50d865f7f8831d014737e1461d1a1b3ada9192298c39",
+        "a164bde05b39830601aebda2cd0212c7062b68fe43d97f10952f50cdc89192ef"
+      ],
+      "deliverables": [
+        "ordinary-Python implementations of all six assigned owners",
+        "signed quotient, modular inverse, xgcd, primitive-vector, and 3x3 extension semantics",
+        "explicit signed-64 compatibility tests for the one typed public boundary and wider exact-integer policy outside it"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 exhaustive small-integer differential corpus",
+        "Bezout identities for extend and xgcd",
+        "first-column and determinant-equals-gcd matrix certificate",
+        "direct polynomial evaluation identity"
+      ],
+      "benchmarkPlan": {
+        "integerBits": [
+          8,
+          32,
+          64,
+          256,
+          1024,
+          4096
+        ],
+        "batchSizes": [
+          1,
+          1000,
+          100000
+        ],
+        "repetitions": 9,
+        "wallCapSecondsPerCell": 30,
+        "metrics": [
+          "operations-per-second",
+          "wall-ns",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          3,
+          5
+        ],
+        "integrationDays": [
+          1,
+          2
+        ],
+        "computeHours": [
+          5,
+          15
+        ],
+        "peakRamGiB": 2,
+        "scratchDiskGiB": 2,
+        "persistentReceiptsMiB": 40
+      },
+      "exitCriteria": [
+        "all assigned occurrences pass exactly",
+        "every matrix certificate replays independently",
+        "signed and zero edge cases match the frozen Sage contract"
+      ],
+      "acceptanceReceipt": "clu-003679-wp2-exact-foundations-acceptance-v1"
+    },
+    {
+      "id": "clu-003679-wp3-eisenstein-reduction",
+      "title": "Certified Eisenstein ternary reduction",
+      "dependsOn": [
+        "clu-003679-wp1-ternary-qf-contract",
+        "clu-003679-wp2-exact-foundations"
+      ],
+      "owners": [
+        "_reduced_ternary_form_eisenstein_with_matrix",
+        "_reduced_ternary_form_eisenstein_without_matrix"
+      ],
+      "operationIds": [
+        "op-63ec9b2568dbc67f22483408",
+        "op-0d914e216381940a2849301b"
+      ],
+      "occurrenceIds": [
+        "10ac1a3b50e19eee53fb087aa623a4fd19292b8e7f0c70274090ec041c40a42b",
+        "5b8be850f0065e7cb86523d700d5cb8e4a94aebbcc485261a7bb6c9dac307d73",
+        "8278edcc15da85d37903b00d6cf6e4363bb8b8d41bbe0faac046b269b1ed9885",
+        "8381eabe0dc761d872f2b8111e62311c5d464828c9d30c60fd87311e9adaf3be",
+        "de5af89bc4d4f70f3061e153a43da5f258c64984659e8fbf92dc119bdb59a4c4",
+        "e2ed35b88727f1173c50bf136d14d21aa614eaf7db2ef4c29dda67d08a9836cf",
+        "e4f303f94ae32a74993f2315a0d8e6e1e48acfc896ccfbe6f558c767fa0d353d",
+        "f7bd8287a1375c50b1a22e532cbc58337dbefaae16568140507230b3664c1761",
+        "0772224c3ace56da877f2ad93146d6e6c0e619deb75e732b5e98006fe301d57d",
+        "5ad6dbd43ec3213422e64ae3f71bfffd5a7ed7bce068a019c2036151ea27bdbd",
+        "6864ae89c91dab8b69ad425edc170385a347937725005be76a5efc5090fd1e2a",
+        "b1edbde2060aeeb2d22830114da95c76d7559f3bac517082eae01347a9692001",
+        "c1f36712316713d3d36a00b3bd6a75acc6ff616521e8a4a7a64ec0a462afc9dd",
+        "cddf46414b3678acefff2c7b960cb56e5afee2526474db2712b98c65ac34ce9b"
+      ],
+      "deliverables": [
+        "ordinary-Python reduction preserving the exact Dickson/Eisenstein branch conditions",
+        "with-matrix and without-matrix paths with identical reduced coefficients",
+        "termination witness and transformation replay certificate"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 differentials across fixed-seed positive-definite forms",
+        "Q(M)=Q_reduced coefficient identity",
+        "unimodular determinant and discriminant preservation",
+        "independent Eisenstein inequality verifier"
+      ],
+      "benchmarkPlan": {
+        "coefficientBits": [
+          8,
+          32,
+          128,
+          512,
+          2048
+        ],
+        "conditionFamilies": [
+          "already-reduced",
+          "near-boundary",
+          "large-transform"
+        ],
+        "repetitions": 9,
+        "wallCapSecondsPerCell": 30,
+        "metrics": [
+          "wall-ns",
+          "iterations",
+          "transform-bits",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          4,
+          7
+        ],
+        "integrationDays": [
+          1,
+          2
+        ],
+        "computeHours": [
+          10,
+          25
+        ],
+        "peakRamGiB": 3,
+        "scratchDiskGiB": 3,
+        "persistentReceiptsMiB": 80
+      },
+      "exitCriteria": [
+        "all assigned occurrences and randomized differentials pass",
+        "both APIs return the same reduced coefficients",
+        "every result has a replayable transformation and reduction certificate"
+      ],
+      "acceptanceReceipt": "clu-003679-wp3-eisenstein-reduction-acceptance-v1"
+    },
+    {
+      "id": "clu-003679-wp4-conic-zeros",
+      "title": "Provider-free projective conic zero enumeration",
+      "dependsOn": [
+        "clu-003679-wp1-ternary-qf-contract",
+        "clu-003679-wp2-exact-foundations"
+      ],
+      "owners": [
+        "_find_zeros_mod_p_2",
+        "pseudorandom_primitive_zero_mod_p",
+        "_find_zeros_mod_p_odd",
+        "_find_zeros_mod_p"
+      ],
+      "operationIds": [
+        "op-12c2133e4ef948df11bed7de",
+        "op-6048a12c42f7954dcd0f5442",
+        "op-2af74b2153cb2b0e27470b1b",
+        "op-0646b87b88bc3f276cf02ce7"
+      ],
+      "occurrenceIds": [
+        "25d19f7e495f43c369cd824511690a88fdfdfd5bdf503e613770d474d2e0839b",
+        "3f2aeaecde188fe0aaa496466f243d2d1d14153a7bc3e3e4ef41bf191aa027cf",
+        "876928c930790ec11dc23d102360ffc6e721c3c4cb6d8bc13821817ee4a3611f",
+        "8933ec455290ddb49f7b1560c32118bf573239ea80d6d1af9039a267b7e9654b",
+        "b1e0daba990d236c96cc813a3d4595f60ebebf8439fbafafcaa48c971907ce83",
+        "d18409cb8fe8dc13090989c49af3a70fd9c63f1c412835c55d22a34d86e3de7a",
+        "ffb2671625403b76f6585e31d6d6db0fee6bc233006b52b8128e4593af18d751",
+        "308970288d76e0744f7210f6dfc3f3498efa1583a604585f9bf1026e330f0bd7",
+        "4772e3353ba037c1593fb5f7f27cdc1e8c7981bb981e31137d5ed6ffcdfd9cd8",
+        "5abf01e1c01ba1dfe7eb83f0645af210bac8355b71d3220152895ff486f86b15",
+        "6d76e1dfd42835c0c2287d39266795f49258b04e7879656895c2395a6ccb5786",
+        "86a6ebc2b604f767e6ecd40325336a977d27055184cfd9b48386cfb0d55f441b",
+        "fdac19363b5aeb685873350c562e6302151debeccbcfb0d3aa7581c99161c373",
+        "2187a97c9f3dd82b20684cd541a12472ca5d2b08b60e5d164a2bddf311435c7d",
+        "387c55bb692732aaa81f57b49d2f634461cfb02210ebc93ffdf24ff247140cc8",
+        "4fb2494c86b9dbf40429a430c9b645c3d79f8c7c9a416e57b21004c694920f1c",
+        "6f23dea616e9c2fe3f1ac73de0d31ccb2bafe6547d7113f2139bf7aa9440cf63",
+        "81f491b8c74069eed3edf10d9b4312aa8948d5b3e6d33e5ad475f781ed6144f4",
+        "9b733eaf194fecd2af970fa412d470842b6bc6345b63625dc4e4e45a1ddc333f",
+        "ad0ba4a517c20f47ee6d296914837ea51ab6790f785b1f9eebeece286062c975",
+        "b97c5371d9a1e4be70937d434ec671dbc003d341f3f477af1a4e3798ed4995f5",
+        "cf2f1a07f2706228e22c04ff8d45fe06a9bf283e7fc96ed1429798912b0b19fd",
+        "ed002ac3d5906508e5667c7e7ecce6fd3ae78b2146ba1283ecf1c52751311661",
+        "09d4d144ed0d68345f05df0244d09552ae06996f1cd6008ac0b82f643870b7e5",
+        "1f312a194b6981eba69b81691388c2eaf34c928d02198259cdeeeff09e8b3eb6",
+        "31d77f3872e75a3f8fe21d54ecaaeed05959fbd51b6198618296e022323b33b4",
+        "32fd1c0306326ecd097ee14196555934f79cac7dfde49455ef8f0be58a88ee81",
+        "6116089437e0530d5092ca96cc29f93ff4b64c36c45d1612f30784a970f81c4a",
+        "8b6bd435d9f2e28d7f0f7d5a1547b54b3d8aa55697f2506fbb14c18da534605b",
+        "94c6678ecfd2ba545dbb9fa057b9f9c87f06f94647d7fc8490bc495052d3d91b",
+        "b41b8fa6eda236d98389379eeb943edcae5b5a23093da60c3bf3e07edff515db",
+        "e24ab45d5f77084dca0a848d40009f6342ce233f4211f2a6bed7eea94ed193af",
+        "f1f1d3959ce9023a23575757d4418b8ec647c4185f299888575cfb87eaad9fc0"
+      ],
+      "deliverables": [
+        "provider-free ordinary-Python seed selection and complete normalized P^2(F_p) zero enumeration",
+        "Euler-criterion or focused finite-field square test replacing measured Zn_issquare",
+        "deterministic test seed policy without changing validity for ordinary randomized calls"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 fixtures for p=2 and odd primes",
+        "independent brute-force P^2(F_p) enumeration through p=101",
+        "every vector primitive, normalized, unique, and Q(v)=0 mod p",
+        "p+1 completeness certificate for nonsingular conics"
+      ],
+      "benchmarkPlan": {
+        "primes": [
+          2,
+          11,
+          101,
+          1009,
+          5003,
+          10007,
+          65537
+        ],
+        "formFamilies": [
+          "diagonal",
+          "mixed",
+          "near-singular-rejected"
+        ],
+        "repetitions": 7,
+        "wallCapSecondsPerCell": 60,
+        "metrics": [
+          "zeros-per-second",
+          "wall-ns",
+          "provider-call-count",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          4,
+          7
+        ],
+        "integrationDays": [
+          1,
+          2
+        ],
+        "computeHours": [
+          15,
+          45
+        ],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 4,
+        "persistentReceiptsMiB": 100
+      },
+      "exitCriteria": [
+        "all assigned occurrences pass",
+        "provider-free trace records zero forbidden whole-CAS calls",
+        "independent completeness verifier accepts every retained corpus case",
+        "native Windows and dynamic fallback return equivalent normalized sets"
+      ],
+      "acceptanceReceipt": "clu-003679-wp4-conic-zeros-acceptance-v1"
+    },
+    {
+      "id": "clu-003679-wp5-form-enumeration",
+      "title": "Certified level/discriminant ternary-form enumeration",
+      "dependsOn": [
+        "clu-003679-wp1-ternary-qf-contract",
+        "clu-003679-wp2-exact-foundations"
+      ],
+      "owners": [
+        "_find_all_ternary_qf_by_level_disc",
+        "_find_a_ternary_qf_by_level_disc"
+      ],
+      "operationIds": [
+        "op-91fa1d7bc796b28a8cd1cdb0",
+        "op-2e33db50524072b989cfd9b9"
+      ],
+      "occurrenceIds": [
+        "0f9bcf646af36bca0b3e86c945845c0aed70d30d226e2ef0a5e7a1556190b85f",
+        "143fd6175806638d31e5b21fab3a4bfd3a525c4cc8003a6fb1229aab44c1d671",
+        "37ea86fbb0b574a64e2e9c5486b5272a8307ed181166badf01ced41558b47350",
+        "50a6071ff4cc4dfd9c5e5dfe446d3e5840fabd44f09885edadcb72cddab3c93f",
+        "578ea4a11e0fe6bacd4040e7b205a79d54bc81a92d757d5b10c918eafa63a322",
+        "6c78d9c3db9f874caa766444b92a930863ce2f25718f1c1c1bb00ad63e7c872d",
+        "dc7ef9f739bc89efc6e196ae7d1b2d0bb7c1c36ada91b0b4640af58708b76fb7",
+        "ed5d4f3a6bb881c64055001e3eb539deba8035b755ba68e3a9bce877eac79dfc",
+        "09e400140124fdd48532c02e9ed63c2c58b186b25072a27ed85fd2cd05063d27",
+        "207634a6e5e16af8d267f9cca79e7d34aa324cbb4de4da8dd7a11c84a70eeb23",
+        "2c0f92d557d515f78bd5dd8000bc8ebe2e095db6340d2f50dc0e3bbb8a8bbfee",
+        "5d421fa65ee2291839ee82b03c4676fdbc4bc7b88544ed235e0bcef2eae706a7",
+        "69eb6400c4303c0de8acb26ed7138cbc2f6c4b8d6c28b58847264cf96da5f12f",
+        "8041cc92e9ae0ae114ab41edc33c7218052779636cf61dd6ab327ac4ff27cd9a",
+        "da662960e2f212367192ffdaed4940af72d728fc6e00d557387725d8c236c2d0",
+        "edb31330239cf10d533251833d34190307acb4a3b14187db27a96b837ec88298",
+        "f83f2e27aec15a760c8362f5ae9950458e260a0bea01f864704b5cae7bca809f"
+      ],
+      "deliverables": [
+        "ordinary-Python admissibility and reduced-form enumeration",
+        "exact conservative cube/square-root loop bounds replacing unsafe binary64 cutoffs",
+        "first-result projection that agrees with complete enumeration and preserves None/error behavior"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 differential ladders across admissible and rejected pairs",
+        "each output has exact requested level/discriminant and is Eisenstein reduced",
+        "independent exhaustive small-bound enumerator",
+        "search-domain exhaustion certificate and one-is-first-of-all invariant"
+      ],
+      "benchmarkPlan": {
+        "discriminantBits": [
+          4,
+          8,
+          12,
+          16,
+          24,
+          32
+        ],
+        "outputCardinalityTargets": [
+          0,
+          1,
+          2,
+          10,
+          100
+        ],
+        "repetitions": 7,
+        "wallCapSecondsPerCell": 120,
+        "metrics": [
+          "candidates",
+          "forms-per-second",
+          "wall-ns",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          4,
+          8
+        ],
+        "integrationDays": [
+          1,
+          3
+        ],
+        "computeHours": [
+          15,
+          50
+        ],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 5,
+        "persistentReceiptsMiB": 120
+      },
+      "exitCriteria": [
+        "all assigned occurrences and invalid-input contracts pass",
+        "small ranges match independent exhaustive enumeration",
+        "floating-boundary adversarial cases cannot omit a form",
+        "resource caps return explicit capability outcomes, never provider fallback"
+      ],
+      "acceptanceReceipt": "clu-003679-wp5-form-enumeration-acceptance-v1"
+    },
+    {
+      "id": "clu-003679-wp6-p-neighbor",
+      "title": "Certified ternary p-neighbor construction",
+      "dependsOn": [
+        "clu-003679-wp1-ternary-qf-contract",
+        "clu-003679-wp2-exact-foundations",
+        "clu-003679-wp3-eisenstein-reduction",
+        "clu-003679-wp4-conic-zeros"
+      ],
+      "owners": [
+        "_find_p_neighbor_from_vec"
+      ],
+      "operationIds": [
+        "op-e5774f28957b69cb2a1b5ead"
+      ],
+      "occurrenceIds": [
+        "051374668020d389dc6067af12644c424ff7d2bc0698807e6ec5e5e9122f8968",
+        "28953c6cecdcfcc7b173a422cbc06b1b4507945398d64fa4dacbf3c6425aac2e",
+        "392ddda19f4010680dc26476907e6c8040003db4e7df7e5d85deb65c2a2436a0",
+        "3a64d78d1780130f1dc1c24faae6d2a08eea9861f8a956ee0bdc3d7e00fc046a",
+        "41525e8a4a46b8ecdc89aae765f1d89002311b693cd3161706e73efd6dde53c9",
+        "769bf3689ebb27b6b992e51236360254db1d66838342966a3e99575ad14d4cc7",
+        "787d1a9430317c43b251aa4ce431f9e0b57531a4fe5402092be271b41d42781b",
+        "791d513200bf63c4e31d17048e760bd5f4b7f00191d4a51e6f223bf4f2290804",
+        "c00fa281c75d3054f2aa12f1ff64904130fa5b726186c823600dc8780d444dc8",
+        "c510ad238c4ced75623dedac9bc32103a034c699ac2af5b58178a2084f74f700",
+        "d0e056b441b24dd7b2f437ccb160041620516ea62bba3217b613023385f2e647",
+        "dfa8448e7d5689ae5f101b4797c54373c83240e6e20eaf48b9953487fbd3157e"
+      ],
+      "deliverables": [
+        "ordinary-Python p-neighbor construction for both matrix and coefficient-only modes",
+        "exact rational matrix arithmetic without binary64 coercion",
+        "neighbor lattice and reduced-representative certificate"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 differentials for every zero at fixed primes/forms",
+        "Q(M)=Q_neighbor exact coefficient identity",
+        "discriminant preservation and p-index lattice determinant identity",
+        "independent Eisenstein reduction verification"
+      ],
+      "benchmarkPlan": {
+        "primes": [
+          2,
+          3,
+          11,
+          101,
+          1009,
+          5003
+        ],
+        "coefficientBits": [
+          8,
+          32,
+          128,
+          512
+        ],
+        "repetitions": 7,
+        "wallCapSecondsPerCell": 60,
+        "metrics": [
+          "neighbors-per-second",
+          "matrix-entry-bits",
+          "wall-ns",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          4,
+          7
+        ],
+        "integrationDays": [
+          1,
+          2
+        ],
+        "computeHours": [
+          10,
+          30
+        ],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 4,
+        "persistentReceiptsMiB": 100
+      },
+      "exitCriteria": [
+        "all assigned occurrences pass",
+        "every matrix certificate replays exactly",
+        "all projective zeros produce valid neighbors or the exact documented rejection",
+        "coefficient-only and matrix modes agree"
+      ],
+      "acceptanceReceipt": "clu-003679-wp6-p-neighbor-acceptance-v1"
+    },
+    {
+      "id": "clu-003679-wp7-integration-platform",
+      "title": "Public imports, exact corpus, and cross-platform acceptance",
+      "dependsOn": [
+        "clu-003679-wp1-ternary-qf-contract",
+        "clu-003679-wp2-exact-foundations",
+        "clu-003679-wp3-eisenstein-reduction",
+        "clu-003679-wp4-conic-zeros",
+        "clu-003679-wp5-form-enumeration",
+        "clu-003679-wp6-p-neighbor"
+      ],
+      "owners": [],
+      "operationIds": [],
+      "occurrenceIds": [],
+      "deliverables": [
+        "sage.quadratic_forms.ternary import surface and selected TernaryQF exports",
+        "all 15 operations and 111 occurrences in the deterministic differential corpus",
+        "Linux x64, Linux arm64, macOS arm64, and native Windows x64 fallback receipts",
+        "provider/subprocess/network dependency audit and optional source-transparent accelerator audit"
+      ],
+      "oraclesAndCertificates": [
+        "frozen exact scope and Sage 10.9 fixtures",
+        "all package certificate verifiers",
+        "same deterministic corpus on every target",
+        "provider-free runtime and dependency traces"
+      ],
+      "benchmarkPlan": {
+        "platforms": [
+          "linux-x64",
+          "linux-arm64",
+          "macos-arm64",
+          "windows-x64"
+        ],
+        "modes": [
+          "ordinary-dynamic",
+          "source-transparent-native-when-eligible"
+        ],
+        "repetitions": 5,
+        "wallCapSecondsPerCell": 120,
+        "metrics": [
+          "wall-ns",
+          "artifact-bytes",
+          "certificate-verification-ns",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+        "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+      },
+      "resourceEnvelope": {
+        "implementerDays": [
+          3,
+          5
+        ],
+        "integrationDays": [
+          2,
+          4
+        ],
+        "computeHours": [
+          10,
+          30
+        ],
+        "peakRamGiB": 6,
+        "scratchDiskGiB": 8,
+        "persistentReceiptsMiB": 200
+      },
+      "exitCriteria": [
+        "all 111 occurrences pass on every required platform",
+        "native Windows uses no WSL, MSYS2, or MinGW path",
+        "ordinary Python fallback is always correct and available",
+        "runtime dependency graph has zero PARI, CyPari, Sage subprocess, or network route"
+      ],
+      "acceptanceReceipt": "clu-003679-wp7-integration-platform-acceptance-v1"
+    }
+  ],
+  "packageGraph": {
+    "rootPackageIds": [
+      "clu-003679-wp1-ternary-qf-contract"
+    ],
+    "terminalPackageIds": [
+      "clu-003679-wp7-integration-platform"
+    ],
+    "closed": true,
+    "acyclic": true,
+    "selectedOperationsAssignedExactlyOnce": true,
+    "selectedOccurrencesAssignedExactlyOnce": true
+  },
+  "benchmarkEnvelope": {
+    "retainedBaseline": "Sage measurement.json records exact ladders and one Linux x86-64 baseline; it is not projected Sage.js performance.",
+    "statistics": "retain every sample plus median/min/max, fixed seeds, cold first sample, explicit timeout outcome, process/tree RSS qualifier, and artifact/certificate bytes",
+    "regressionPolicy": "No more than 2x median regression per fixed ladder cell without reviewed explanation; certificate verification must not exceed construction time; caps fail explicitly"
+  },
+  "resourceObservations": {
+    "computeHost": {
+      "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+      "architecture": "x86_64",
+      "logicalCpus": 60,
+      "ramGiBProvided": 256,
+      "persistentHomeGiBProvided": 400
+    },
+    "measuredRuntime": {
+      "maximumSemanticCaseNanoseconds": 16321230,
+      "maximumRssKilobytes": 224484,
+      "completeDoctestReportedWallSeconds": 0.07,
+      "providerProbeGroups": 8
+    },
+    "measuredDiskBytes": {
+      "sageInstalledPrefix": 5412056517,
+      "pinnedSageSourceTree": 292127569,
+      "remoteSageJsWorktree": 553383613,
+      "retainedClusterArtifactsAtMeasurement": 51813,
+      "persistentVolumeSize": 527295578112,
+      "persistentVolumeAvailable": 495195635712
+    },
+    "sufficiency": "The dedicated VM is ample for all Linux package ladders. Durable artifacts remain in GitHub because the VM has no backups; native Windows and other target receipts require their respective CI runners."
+  },
+  "platformPolicy": {
+    "linuxX64": "required",
+    "linuxArm64": "required",
+    "macosArm64": "required",
+    "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+    "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+    "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+  },
+  "effort": {
+    "studyImplementerMinutes": 75,
+    "modelReasoning": "frontier agentic coding model with high reasoning recommended for reduction termination, exact enumeration bounds, and certificate design",
+    "humanExpertise": [
+      "integral ternary quadratic forms",
+      "lattice reduction",
+      "finite-field conics",
+      "cross-platform exact arithmetic"
+    ],
+    "forecastCriticalPathImplementerDays": [
+      22,
+      38
+    ],
+    "forecastTotalImplementerDays": [
+      26,
+      46
+    ],
+    "forecastIntegrationDays": [
+      8,
+      17
+    ],
+    "forecastComputeHours": [
+      70,
+      210
+    ],
+    "forecastReviewCycles": [
+      3,
+      6
+    ],
+    "parallelism": "After WP1 and WP2 freeze their contracts, WP3, WP4, and WP5 can proceed in parallel; WP6 waits for WP3/WP4; WP7 is terminal."
+  },
+  "risks": [
+    {
+      "risk": "Cython long-long overflow behavior is accidentally widened or narrowed",
+      "mitigation": "freeze signed-64 boundary cases and explicitly document/test any intentional wider exact-integer behavior"
+    },
+    {
+      "risk": "floating search cutoffs omit a boundary form",
+      "mitigation": "replace them with exact conservative integer bounds and independent exhaustion certificates"
+    },
+    {
+      "risk": "randomized conic seeding hides incompleteness",
+      "mitigation": "compare normalized sets, not seed order, and verify p+1 completeness plus brute-force small primes"
+    },
+    {
+      "risk": "matrix output looks plausible but does not certify equivalence",
+      "mitigation": "replay Q(M)=Q' coefficient identities in an independent verifier for every retained case"
+    },
+    {
+      "risk": "an optional accelerator becomes required on Unix only",
+      "mitigation": "ordinary-Python fallback is normative; native Windows CI and fallback differential tests are acceptance gates"
+    }
+  ],
+  "dispositionRationale": "Advance clu-003679 as bounded feasibility, not rejection and not an implementation receipt. The pinned algorithms are fast, provider use is confined to one replaceable modular-square query, and the Cython source is structurally portable. Current Sage.js nevertheless lacks the TernaryQF contract and every selected body, so a helper-only port cannot satisfy the complete 15-operation/111-occurrence boundary. Seven finite, acyclic packages preserve every occurrence, specify independent certificates, resource/benchmark ladders, provider replacement, and native-Windows/fallback acceptance.",
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsAccounted": true,
+    "allOccurrencesAccounted": true,
+    "everyHistoricalClueResolved": true,
+    "everyFocusedClueResolved": true,
+    "everyOperationProviderResolved": true,
+    "exactProviderOwnershipResolved": true,
+    "semanticGroupsPassed": true,
+    "allFrozenDoctestsPassed": true,
+    "sourceStructureBound": true,
+    "sageJsGapMeasured": true,
+    "selectedOperationsAssignedExactlyOnce": true,
+    "selectedOccurrencesAssignedExactlyOnce": true,
+    "packageGraphClosed": true,
+    "packageGraphAcyclic": true,
+    "finiteResourceEnvelopes": true,
+    "platformFallbackComplete": true,
+    "forbiddenWholeCasRejected": true,
+    "reviewedDispositionCandidate": false
+  }
+}
