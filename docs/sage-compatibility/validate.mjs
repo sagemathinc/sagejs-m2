@@ -55,6 +55,10 @@ assert(m1.counts.referenceAreas === 78, "unexpected generated reference-area cou
 assert(m1.counts.documentedModules === 2361, "unexpected generated documented-module count");
 assert(m1.counts.trackedSourceFiles === 4180, "unexpected generated source-file count");
 assert(m1.counts.publicSymbolCandidates === 13549, "unexpected generated public-symbol candidate count");
+assert(m1.counts.publicExportGraph.allModules === 171, "unexpected all.py module count");
+assert(m1.counts.publicExportGraph.rootReachableAllModules === 117, "unexpected sage.all reachable module count");
+assert(m1.counts.publicExportGraph.sageAllResolvedPublicNames === 1821, "unexpected sage.all candidate count");
+assert(m1.counts.publicExportGraph.unresolvedStarImports === 5, "unexpected unresolved star-import count");
 assert(m1.counts.doctestPromptLines === 440622, "unexpected generated doctest prompt count");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
 assert(m1.authority.explicitlyPending.length > 0, "M1 must expose incomplete census work");
@@ -168,7 +172,7 @@ for (const provider of providers.decisions) {
   for (const source of provider.sources) assert(/^https:\/\//.test(source), `${provider.id}: source must be HTTPS`);
 }
 
-for (const asset of ["index.html", "viewer.css", "viewer.js"]) {
+for (const asset of ["index.html", "viewer.css", "viewer.js", "generate-m1.mjs", "extract-m1-exports.py"]) {
   assert(existsSync(resolve(root, asset)), `missing human viewer asset ${asset}`);
 }
 

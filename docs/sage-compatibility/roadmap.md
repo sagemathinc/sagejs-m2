@@ -173,11 +173,12 @@ crossings, sparse/dense cases, and each long pole so estimates reflect reality.
 
 Current checkpoint: generator v1 has frozen and content-hashed all reference
 areas, documented module targets, tracked `src/sage` files, lexical public
-symbol candidates, doctest prompt locations, and package manifests at the
-pinned Sage commit. These are inventory inputs, not reviewed capability
-records. Sage-native doctest parsing, recursive public-export resolution,
-provider tracing, cluster assignment, SCC generation, and the independent
-sample error estimate remain open before M1 can exit.
+symbol candidates, doctest prompt locations, package manifests, and the static
+recursive `all.py` export graph at the pinned Sage commit. These are inventory
+inputs, not reviewed capability records. Sage runtime validation of dynamic and
+conditional exports, native doctest parsing, provider tracing, cluster
+assignment, SCC generation, and the independent sample error estimate remain
+open before M1 can exit.
 
 - Classify 78/78 reference areas and connect 2,361/2,361 documented module
   targets to source records.

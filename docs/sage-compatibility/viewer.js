@@ -83,6 +83,7 @@ function renderSummary() {
     metric(taxonomy.areas.length, "Sage reference areas"),
     metric(baseline.sage.census.documentedModuleTargets.toLocaleString(), "documented modules"),
     metric(m1.counts.publicSymbolCandidates.toLocaleString(), "symbol candidates"),
+    metric(m1.counts.publicExportGraph.sageAllResolvedPublicNames.toLocaleString(), "sage.all name candidates"),
     metric(m1.counts.doctestPromptLines.toLocaleString(), "doctest prompt locations"),
     metric(ledger.records.length, "seed portfolios"),
     metric(providers.forbiddenRuntimeProviders.length, "forbidden CAS runtimes"),

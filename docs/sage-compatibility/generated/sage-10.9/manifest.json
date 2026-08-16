@@ -40,6 +40,12 @@
       "rows": 437,
       "bytes": 500180,
       "sha256": "97dea89ebf493e4969147b300e69c324705c5e7a14d267fc27f2f720a9dbbdb5"
+    },
+    {
+      "name": "public-export-candidates.jsonl",
+      "rows": 171,
+      "bytes": 447938,
+      "sha256": "cb948c49ee1761347bb86345d272165962a1988d8a413e00fc8f29d0728e9082"
     }
   ],
   "counts": {
@@ -123,6 +129,17 @@
       "experimental": 8,
       "optional": 94,
       "standard": 61
+    },
+    "publicExportGraph": {
+      "allModules": 171,
+      "deletedBindings": 85,
+      "directBindings": 2141,
+      "lazyBindings": 542,
+      "rootReachableAllModules": 117,
+      "sageAllResolvedPublicNames": 1821,
+      "starImportEdges": 125,
+      "unresolvedStarImports": 5,
+      "unresolvedStatements": 0
     }
   },
   "authority": {
@@ -136,13 +153,14 @@
     ],
     "candidatesRequiringParserOrReview": [
       "public symbol visibility",
+      "static all.py export candidates",
       "doctest example IDs and metadata",
       "source classification heuristics",
       "package roles licenses platforms and Sage.js routes"
     ],
     "explicitlyPending": [
+      "Sage runtime validation of dynamic and conditional all.py exports",
       "Sage 10.9 native doctest parser pass",
-      "sage.all and recursive all.py export resolution",
       "instrumented historical-backend traces",
       "Sage.js public-surface mapper",
       "reviewed capability clustering",

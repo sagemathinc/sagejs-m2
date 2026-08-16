@@ -103,13 +103,17 @@ node docs/sage-compatibility/generate-m1.mjs \
 JSONL artifact and records the census boundary. The checkpoint covers all 78
 reference areas, 2,361 documented module targets, 4,180 tracked `src/sage`
 files, 13,549 lexical public-symbol candidates, 440,622 doctest prompt
-locations, and 437 package manifests. It preserves 48 heuristically
-unresolved source classifications rather than hiding them.
+locations, 437 package manifests, and a static graph of 171 `all.py` modules.
+That graph follows 125 star-import edges, accounts for 85 explicit deletions,
+and currently yields 1,821 `sage.all` public-name candidates through 117
+reachable `all.py` modules. It preserves 48 heuristically unresolved source
+classifications and five star imports into non-`all.py` modules rather than
+hiding them.
 
 This is the start of M1, not its completion. Public visibility, parsed doctest
-examples and metadata, recursive `sage.all` exports, historical backend traces,
-capability clustering, dependency SCCs, and the independent error sample remain
-explicitly pending in the manifest.
+examples and metadata, runtime validation of dynamic and conditional exports,
+historical backend traces, capability clustering, dependency SCCs, and the
+independent error sample remain explicitly pending in the manifest.
 
 ## Validate
 

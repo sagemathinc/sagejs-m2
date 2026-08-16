@@ -215,6 +215,15 @@ function packageInventory(sageSource) {
   });
 }
 
+function exportInventory(sageSource) {
+  const output = execFileSync(
+    "python3",
+    [join(here, "extract-m1-exports.py"), "--sage-source", sageSource],
+    { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+  );
+  return JSON.parse(output);
+}
+
 function countsBy(values, field) {
   const counts = {};
   for (const value of values) counts[value[field]] = (counts[value[field]] ?? 0) + 1;
@@ -236,6 +245,7 @@ function buildArtifacts(sageSource) {
     }));
   const doctests = doctestCandidates(sageSource, doctestFiles);
   const packages = packageInventory(sageSource);
+  const exports = exportInventory(sageSource);
 
   if (reference.areas.length !== 78) fail(`expected 78 reference areas, found ${reference.areas.length}`);
   if (reference.modules.length !== 2361) fail(`expected 2361 documented modules, found ${reference.modules.length}`);
@@ -250,6 +260,7 @@ function buildArtifacts(sageSource) {
     ["public-symbol-candidates.jsonl", jsonLines(symbols)],
     ["doctest-location-candidates.jsonl", jsonLines(doctests)],
     ["package-manifests.jsonl", jsonLines(packages)],
+    ["public-export-candidates.jsonl", jsonLines(exports.records)],
   ]);
   const inventory = [...artifacts].map(([name, content]) => ({
     name,
@@ -277,11 +288,12 @@ function buildArtifacts(sageSource) {
       packageManifests: packages.length,
       packageTypes: countsBy(packages, "type"),
       mathematicalPackagesByType: countsBy(packages.filter(({ mathematicalPackage }) => mathematicalPackage), "type"),
+      publicExportGraph: exports.summary,
     },
     authority: {
       authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations"],
-      candidatesRequiringParserOrReview: ["public symbol visibility", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes"],
-      explicitlyPending: ["Sage 10.9 native doctest parser pass", "sage.all and recursive all.py export resolution", "instrumented historical-backend traces", "Sage.js public-surface mapper", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
+      candidatesRequiringParserOrReview: ["public symbol visibility", "static all.py export candidates", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes"],
+      explicitlyPending: ["Sage runtime validation of dynamic and conditional all.py exports", "Sage 10.9 native doctest parser pass", "instrumented historical-backend traces", "Sage.js public-surface mapper", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
     },
   };
   artifacts.set("manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
