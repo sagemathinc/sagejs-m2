@@ -11,6 +11,12 @@ clusters and gives each one either:
 - a bounded feasibility result that identifies and measures the blocker
   without silently expanding the pilot into an open-ended long-pole project.
 
+Exploratory feedback is tracked separately in the
+[`HUMAN-REVIEW.md`](HUMAN-REVIEW.md) ledger. It lists usable implementations
+and candidate checkouts on `compute-vm`, gives short probes, and accepts human
+notes without blocking machine review, platform validation, or unrelated M2
+work.
+
 The pilot also instruments representative Sage workflows. PARI, Singular,
 GAP, and Maxima are offline oracles only: every observed call becomes a typed
 algorithm, data, representation, or certificate replacement record. None may
