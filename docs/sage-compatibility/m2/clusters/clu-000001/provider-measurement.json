@@ -1,0 +1,25 @@
+{
+  "authority": "Sage 10.9 phase-separated runtime and source trace",
+  "conclusion": "GAP/libgap is an explicit required in-process provider for selected order, database-cardinality, direct-product, and HAP paths. The selected phase launched GAP's sysinfo shell probe while initializing that provider; individual in-process calls are not instrumented.",
+  "inProcessProviderCallsMeasured": false,
+  "initializationChildren": [],
+  "initializationProviderImports": [],
+  "libgapRuntimeType": "sage.libs.gap.libgap.Gap",
+  "providerSourceClues": {
+    "TransitiveGroupsOfDegree.cardinality": true,
+    "direct_product_permgroups": true,
+    "load_hap": true,
+    "permgroup imports libgap": true
+  },
+  "schemaVersion": 1,
+  "selectedWorkloadChildren": [
+    [
+      ". \"/home/user/opt/sage-10.9/lib/gap/sysinfo.gap\" && echo \":$GAP_VERSION:$GAParch\""
+    ]
+  ],
+  "selectedWorkloadPassed": true,
+  "selectedWorkloadProviderImports": [
+    "sage.interfaces.gap_workspace"
+  ],
+  "traceScriptSha256": "ff0f66387a0ed205dd202ced48f455707021b370da7eff98cda3a666261be21c"
+}

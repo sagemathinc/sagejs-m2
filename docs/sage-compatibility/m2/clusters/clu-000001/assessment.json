@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-000001",
+  "disposition": "bounded-feasibility",
+  "decision": "not-a-sound-leaf",
+  "summary": "The exact 29-operation surface requires absent permutation elements, group parents and actions, homsets/coercion, an owned sage.groups.perm_gps package, and a deliberate GAP/libgap provider capability. A partial TransitiveGroupsOfDegree catalog would not satisfy the selected generic-group contracts.",
+  "providerConclusion": {
+    "required": ["GAP/libgap for group construction, order, conjugacy, direct products, regular subgroups, and the transitive-group database"],
+    "optional": ["GAP HAP package for load_hap and hap_decorator paths"],
+    "notRequired": ["Magma runtime for _magma_init_, which only serializes a declaration"],
+    "limitation": "The trace observes imports, source clues, runtime provider type, and child processes but does not instrument individual in-process libgap calls."
+  },
+  "platformConclusion": "Linux x64 Sage evidence is measured on compute-vm. A future ordinary-Python implementation must preserve a deterministic GAP capability boundary on Linux x64/arm64, native Windows x64, and macOS arm64; this evidence adds no native dependency and claims no unmeasured platform receipt.",
+  "resourceConclusion": "Seven calls at degrees 4, 8, 10, and 12 measure first-access and cached cardinality/order paths under a 120-second and 16-GiB process envelope. Peak RSS is recorded; no timing or database-size extrapolation beyond degree 12 is made.",
+  "workPackages": [
+    {
+      "id": "permutation-foundation",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "dependsOn": [],
+      "deliverables": ["owned sage.groups.perm_gps package and package-graph registration", "PermutationGroupElement cycle parsing, composition, equality, hashing, order, parent identity, and GAP conversion", "PermutationGroup parent generators, finite iteration, subgroup/ambient identity, domain and degree contracts", "finite group Homset/coercion hooks used by the selected operations"],
+      "exitCriteria": "Exact cycle, parent, domain, coercion, subgroup, homset, equality, and iteration differential fixtures pass without implicit global state.",
+      "providerAndFallback": "Ordinary Python element/group representations are mandatory; provider-backed operations use the separate explicit libgap capability package.",
+      "benchmarkLadder": ["cyclic, dihedral, alternating, and symmetric groups through degree 12", "subgroup/coercion and complete iteration through 10000 elements"],
+      "resourceEnvelope": {"implementerHoursLow": 40, "implementerHoursHigh": 100, "integrationHoursLow": 12, "integrationHoursHigh": 30, "ciCpuHoursLow": 2, "ciCpuHoursHigh": 8, "peakRamGiBLow": 2, "peakRamGiBHigh": 8, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 4, "uncertainty": "planning-grade +/-50%; re-estimate after cyclic and subgroup exit criteria"}
+    },
+    {
+      "id": "libgap-permutation-capability",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "dependsOn": ["permutation-foundation"],
+      "deliverables": ["explicit owned GAP/libgap provider boundary", "conversion for permutation groups/elements/domains and error translation", "packaged transitive-group database capability through degree 31", "deterministic capability errors when GAP or optional HAP data is unavailable"],
+      "exitCriteria": "Provider presence/absence, conversion identity, database bounds, GAP errors, Windows fallback, and cleanup pass differential tests.",
+      "providerAndFallback": "Mature GAP/libgap is required for selected provider paths; pure-Python generic group behavior remains correct and missing provider data fails deterministically.",
+      "benchmarkLadder": ["provider startup and conversion at degrees 1/4/8/12/31", "transitive counts and representative construction through database bounds"],
+      "resourceEnvelope": {"implementerHoursLow": 50, "implementerHoursHigh": 120, "integrationHoursLow": 20, "integrationHoursHigh": 50, "ciCpuHoursLow": 3, "ciCpuHoursHigh": 12, "peakRamGiBLow": 2, "peakRamGiBHigh": 8, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 8, "uncertainty": "planning-grade +/-60%; packaging and native Windows provider availability dominate"}
+    },
+    {
+      "id": "generic-permutation-contracts",
+      "kind": "implementation",
+      "operationIds": ["op-1aa3eb69fc32973890f7faf1", "op-2c59cecd7b7eba4b3b0b56d7", "op-2ff4e36266e0de9d828cd886", "op-38b5e215d496095175e6198b", "op-3e30c3cbfe44085237f178f0", "op-589e911303989c1f69a0b8dd", "op-7317917b6480d03a6aac0d2c", "op-91a96f635ea0488c80511144", "op-93a1f560009d7a6fb15fe1e4", "op-a8c2aca86891e430cf633de3", "op-b1eac2f9a8287234e576d873", "op-c7cf6972284c311801f8421e", "op-cce1844f400210e24fd86abc", "op-d4ba0d16d9abfa58b21a24db", "op-de1f0d33d781757138c34822", "op-e5df8112c5db8454241a81b0"],
+      "dependsOn": ["permutation-foundation", "libgap-permutation-capability"],
+      "deliverables": ["selected construction, repr/LaTeX/copy/hash/comparison contracts", "finite iteration and monogenic fast path", "order optimization, domain conversion, subgroup construction, Homset and coercion", "from_gap_list parser with exact parent identity"],
+      "exitCriteria": "Every assigned operation has positive, boundary, and invalid-input Sage fixtures plus equality/hash/coercion invariants.",
+      "providerAndFallback": "Ordinary Python covers representation and finite combinatorics; selected GAP conversions use the named capability boundary.",
+      "benchmarkLadder": ["group sizes 1/4/24/720/10000", "natural and labelled domains with subgroup/coercion chains depth 1/2/4"],
+      "resourceEnvelope": {"implementerHoursLow": 35, "implementerHoursHigh": 80, "integrationHoursLow": 10, "integrationHoursHigh": 25, "ciCpuHoursLow": 2, "ciCpuHoursHigh": 7, "peakRamGiBLow": 1, "peakRamGiBHigh": 6, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 3, "uncertainty": "planning-grade +/-40%; coercion and hash identity are highest risk"}
+    },
+    {
+      "id": "permutation-actions",
+      "kind": "implementation",
+      "operationIds": ["op-7080d7bbb8a6aace3ee80cd2", "op-ab3d26589938ba935c4eccc8", "op-d649e37a25a52465bc84adf4"],
+      "dependsOn": ["permutation-foundation"],
+      "deliverables": ["cyclic and generated action construction", "deterministic orbit decomposition", "domain-preserving action representation"],
+      "exitCriteria": "Orbit partitions cover each domain exactly once and agree with Sage for cyclic, conjugation, and trivial actions.",
+      "providerAndFallback": "Portable ordinary Python orbit decomposition; no provider required for the selected action surface.",
+      "benchmarkLadder": ["domains of 1/7/64/1024 points", "1/2/4/8 action generators"],
+      "resourceEnvelope": {"implementerHoursLow": 10, "implementerHoursHigh": 24, "integrationHoursLow": 4, "integrationHoursHigh": 10, "ciCpuHoursLow": 1, "ciCpuHoursHigh": 4, "peakRamGiBLow": 1, "peakRamGiBHigh": 4, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 2, "uncertainty": "planning-grade +/-30%; domain element hashing may widen it"}
+    },
+    {
+      "id": "gap-group-operations",
+      "kind": "implementation",
+      "operationIds": ["op-3516c44e42be70e26ecf41e1", "op-7742b420b7244d7d6970db2f", "op-9385f41daa3dad3aaae19103"],
+      "dependsOn": ["permutation-foundation", "libgap-permutation-capability", "generic-permutation-contracts"],
+      "deliverables": ["direct products with exact degree/order and parent conversion", "element/subgroup conjugacy", "regular-subgroup GAP witnesses"],
+      "exitCriteria": "Product order is multiplicative, conjugacy is symmetric and class-preserving, and regular-subgroup output converts deterministically.",
+      "providerAndFallback": "Explicit GAP/libgap capability required; absence raises the tested deterministic capability error.",
+      "benchmarkLadder": ["products of 0/1/2/4 factors through degree 24", "conjugacy and regular-subgroup cases at group orders 6/24/120/720"],
+      "resourceEnvelope": {"implementerHoursLow": 18, "implementerHoursHigh": 45, "integrationHoursLow": 7, "integrationHoursHigh": 18, "ciCpuHoursLow": 1, "ciCpuHoursHigh": 6, "peakRamGiBLow": 1, "peakRamGiBHigh": 6, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 3, "uncertainty": "planning-grade +/-45%; provider conversion and database behavior dominate"}
+    },
+    {
+      "id": "external-bridge-surface",
+      "kind": "implementation",
+      "operationIds": ["op-0c4727f0be1a02d23aacae8b", "op-247616d13b4d0d44f4c11900", "op-769e5e43d32dcb71e45834c8"],
+      "dependsOn": ["permutation-foundation", "libgap-permutation-capability"],
+      "deliverables": ["Magma declaration serialization without invoking Magma", "optional HAP feature detection/loading", "hap_decorator primality validation and exact errors"],
+      "exitCriteria": "Serialization is byte-exact; HAP present/absent and valid/invalid prime cases match Sage without silently changing generic functionality.",
+      "providerAndFallback": "Magma is not invoked. HAP is optional and fails through a named tested capability when missing.",
+      "benchmarkLadder": ["Magma serialization at degrees 1/4/12/31", "HAP load present/absent and p=0/2/composite cases"],
+      "resourceEnvelope": {"implementerHoursLow": 8, "implementerHoursHigh": 20, "integrationHoursLow": 3, "integrationHoursHigh": 8, "ciCpuHoursLow": 1, "ciCpuHoursHigh": 3, "peakRamGiBLow": 1, "peakRamGiBHigh": 4, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 2, "uncertainty": "planning-grade +/-35%; optional HAP packaging is the main variable"}
+    },
+    {
+      "id": "transitive-group-catalog",
+      "kind": "implementation",
+      "operationIds": ["op-3cf2cdb53892338d81dbf7d8", "op-8816bdc02e2dc37f30de059e", "op-8d1aec94215c0d91d96a272c", "op-e9e152fc526d544ca3cbc3f9"],
+      "dependsOn": ["permutation-foundation", "libgap-permutation-capability", "generic-permutation-contracts"],
+      "deliverables": ["cached finite-enumerated-set parent by degree", "representation, truth, membership, cardinality, and degree-bound errors", "GAP database count conversion with exact Sage integers"],
+      "exitCriteria": "Counts for degrees 0 through 31, degree-32 error, representative identity, membership, repr, and cache behavior match Sage.",
+      "providerAndFallback": "GAP transitive-groups database is required above degree 1; missing data raises a deterministic capability error rather than shipping an incomplete catalog.",
+      "benchmarkLadder": ["counts and parent cache at degrees 0/1/4/8/10/12/31", "representative construction for first/middle/last catalog entries"],
+      "resourceEnvelope": {"implementerHoursLow": 12, "implementerHoursHigh": 30, "integrationHoursLow": 5, "integrationHoursHigh": 12, "ciCpuHoursLow": 1, "ciCpuHoursHigh": 4, "peakRamGiBLow": 1, "peakRamGiBHigh": 4, "peakScratchGiBLow": 1, "peakScratchGiBHigh": 3, "uncertainty": "planning-grade +/-35%; database packaging across native hosts dominates"}
+    }
+  ],
+  "gates": {
+    "frozenScopeExact": true,
+    "sageOracleBound": true,
+    "independentInvariantsPass": true,
+    "providerRequiredExplicit": true,
+    "providerTraceLimitationExplicit": true,
+    "benchmarkBounded": true,
+    "platformCoverageHonest": true,
+    "resourcesBounded": true,
+    "packagesPartitionOperations": true,
+    "partialImplementationRejected": true
+  }
+}

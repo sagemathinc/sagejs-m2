@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "transitive-groups-degree-feasibility",
+  "title": "Transitive groups M2 feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve the exact frozen clu-000001 TransitiveGroupsOfDegree scope with Sage-authoritative provider-qualified bounded evidence and implement only if the complete selected surface is a sound portable leaf",
+  "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-000001/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact construction, enumeration, cardinality, indexing, and representation behavior",
+      "Independent transitive-group count and permutation-action invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

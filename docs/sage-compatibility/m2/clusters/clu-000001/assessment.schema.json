@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "clusterId", "disposition", "decision", "summary", "providerConclusion", "platformConclusion", "resourceConclusion", "workPackages", "gates"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "clusterId": {"const": "clu-000001"},
+    "disposition": {"const": "bounded-feasibility"},
+    "decision": {"const": "not-a-sound-leaf"},
+    "summary": {"type": "string", "minLength": 40},
+    "providerConclusion": {"type": "object", "additionalProperties": false, "required": ["required", "optional", "notRequired", "limitation"], "properties": {"required": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "optional": {"type": "array", "items": {"type": "string"}}, "notRequired": {"type": "array", "items": {"type": "string"}}, "limitation": {"type": "string"}}},
+    "platformConclusion": {"type": "string"},
+    "resourceConclusion": {"type": "string"},
+    "workPackages": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/package"}},
+    "gates": {"type": "object", "minProperties": 10, "additionalProperties": {"const": true}}
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "operationIds", "dependsOn", "deliverables", "exitCriteria", "providerAndFallback", "benchmarkLadder", "resourceEnvelope"],
+      "properties": {
+        "id": {"type": "string", "minLength": 3},
+        "kind": {"enum": ["prerequisite", "implementation", "integration"]},
+        "operationIds": {"type": "array", "items": {"type": "string", "pattern": "^op-[0-9a-f]{24}$"}},
+        "dependsOn": {"type": "array", "items": {"type": "string"}},
+        "deliverables": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "exitCriteria": {"type": "string", "minLength": 20},
+        "providerAndFallback": {"type": "string", "minLength": 20},
+        "benchmarkLadder": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "resourceEnvelope": {"$ref": "#/$defs/resources"}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementerHoursLow", "implementerHoursHigh", "integrationHoursLow", "integrationHoursHigh", "ciCpuHoursLow", "ciCpuHoursHigh", "peakRamGiBLow", "peakRamGiBHigh", "peakScratchGiBLow", "peakScratchGiBHigh", "uncertainty"],
+      "properties": {
+        "implementerHoursLow": {"type": "number", "minimum": 0}, "implementerHoursHigh": {"type": "number", "minimum": 0},
+        "integrationHoursLow": {"type": "number", "minimum": 0}, "integrationHoursHigh": {"type": "number", "minimum": 0},
+        "ciCpuHoursLow": {"type": "number", "minimum": 0}, "ciCpuHoursHigh": {"type": "number", "minimum": 0},
+        "peakRamGiBLow": {"type": "number", "minimum": 0}, "peakRamGiBHigh": {"type": "number", "minimum": 0},
+        "peakScratchGiBLow": {"type": "number", "minimum": 0}, "peakScratchGiBHigh": {"type": "number", "minimum": 0},
+        "uncertainty": {"type": "string", "minLength": 20}
+      }
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "authority": {
+    "captureScriptSha256": "f8e6a6975486f5965d7c3457604badb843d4dddd1c3e89fe40d48e9ef334d073",
+    "python": "3.12.13",
+    "release": "Sage 10.9",
+    "sources": {
+      "sage.groups.perm_gps.permgroup": {
+        "bytes": 198378,
+        "path": "/home/user/opt/sage-10.9/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup.py",
+        "sha256": "9a7ab311730d153a78f099a4b000c0a7db4240e80e3801ac048ccd46622b7333"
+      },
+      "sage.groups.perm_gps.permgroup_named": {
+        "bytes": 120057,
+        "path": "/home/user/opt/sage-10.9/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup_named.py",
+        "sha256": "2ed0acc0a319095cc83595cbcd3759f3352fe0e6fe0780cc50d32444f5fe68e5"
+      }
+    }
+  },
+  "cases": {
+    "generic": {
+      "a4Magma": "PermutationGroup<4 | (1,2,3), (2,3,4)>",
+      "actionOrbits": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          3,
+          6,
+          5
+        ]
+      ],
+      "coerceFromSelf": true,
+      "conjugacyNegative": true,
+      "conjugacyPositive": true,
+      "copyDistinct": false,
+      "copyEqual": true,
+      "directProductDegree": 7,
+      "directProductOrder": 24,
+      "domainGapType": "str",
+      "elementConstructor": "(1,2,3,4)",
+      "iteration": [
+        "()",
+        "(1,2,3,4)",
+        "(1,3)(2,4)",
+        "(1,4,3,2)"
+      ],
+      "latex": "\\langle (1,2,3,4) \\rangle",
+      "naturalDomain": true,
+      "order": 4,
+      "parsed": [
+        "(1,2,3,4)",
+        "(1,3)(2,4)"
+      ],
+      "parsedParents": [
+        true,
+        true
+      ],
+      "repr": "Permutation Group with generators [(1,2,3,4)]",
+      "v4Order": 4
+    },
+    "transitiveGroups": {
+      "bool": true,
+      "countsDegree0Through12": [
+        1,
+        1,
+        1,
+        2,
+        5,
+        5,
+        16,
+        7,
+        50,
+        34,
+        45,
+        8,
+        301
+      ],
+      "degree32Error": {
+        "message": "only the transitive groups of degree at most 31 are available in GAP's database",
+        "type": "NotImplementedError"
+      },
+      "degree4Orders": [
+        4,
+        4,
+        8,
+        12,
+        24
+      ],
+      "degree4Representatives": [
+        "Transitive group number 1 of degree 4",
+        "Transitive group number 2 of degree 4",
+        "Transitive group number 3 of degree 4",
+        "Transitive group number 4 of degree 4",
+        "Transitive group number 5 of degree 4"
+      ],
+      "membershipNegative": true,
+      "membershipPositive": true,
+      "repr": "Transitive Groups of degree 4"
+    }
+  },
+  "independentInvariants": {
+    "actionOrbitPartitionsDomain": true,
+    "cyclicClosure": true,
+    "degree4CountAndOrders": true,
+    "directProductOrderMultiplicative": true,
+    "knownTransitiveCounts": true,
+    "parsedElementsRetainParent": true
+  },
+  "operationCoverage": {
+    "op-0c4727f0be1a02d23aacae8b": [
+      "signatures._magma_init_",
+      "cases.generic.a4Magma"
+    ],
+    "op-1aa3eb69fc32973890f7faf1": [
+      "signatures.from_gap_list",
+      "cases.generic.parsed"
+    ],
+    "op-247616d13b4d0d44f4c11900": [
+      "signatures.load_hap",
+      "providerSourceClues.load_hap"
+    ],
+    "op-2c59cecd7b7eba4b3b0b56d7": [
+      "signatures._order",
+      "cases.generic.order"
+    ],
+    "op-2ff4e36266e0de9d828cd886": [
+      "signatures._coerce_map_from_",
+      "cases.generic.coerceFromSelf"
+    ],
+    "op-3516c44e42be70e26ecf41e1": [
+      "signatures.direct_product_permgroups",
+      "cases.generic.directProductOrder"
+    ],
+    "op-38b5e215d496095175e6198b": [
+      "signatures._has_natural_domain",
+      "cases.generic.naturalDomain"
+    ],
+    "op-3cf2cdb53892338d81dbf7d8": [
+      "signatures.TransitiveGroupsOfDegree._repr_",
+      "cases.transitiveGroups.repr"
+    ],
+    "op-3e30c3cbfe44085237f178f0": [
+      "signatures._element_constructor_",
+      "cases.generic.elementConstructor"
+    ],
+    "op-589e911303989c1f69a0b8dd": [
+      "signatures._domain_gap",
+      "cases.generic.domainGapType"
+    ],
+    "op-7080d7bbb8a6aace3ee80cd2": [
+      "signatures.PermutationGroup_action",
+      "cases.generic.actionOrbits"
+    ],
+    "op-7317917b6480d03a6aac0d2c": [
+      "signatures.__iter__",
+      "cases.generic.iteration"
+    ],
+    "op-769e5e43d32dcb71e45834c8": [
+      "signatures.hap_decorator",
+      "providerSourceClues.load_hap"
+    ],
+    "op-7742b420b7244d7d6970db2f": [
+      "signatures.are_conjugate",
+      "cases.generic.conjugacyPositive"
+    ],
+    "op-8816bdc02e2dc37f30de059e": [
+      "signatures.TransitiveGroupsOfDegree",
+      "cases.transitiveGroups.bool"
+    ],
+    "op-8d1aec94215c0d91d96a272c": [
+      "signatures.TransitiveGroupsOfDegree",
+      "cases.transitiveGroups.degree4Representatives"
+    ],
+    "op-91a96f635ea0488c80511144": [
+      "signatures.__richcmp__",
+      "cases.generic.copyEqual"
+    ],
+    "op-9385f41daa3dad3aaae19103": [
+      "signatures._regular_subgroup_gap",
+      "providerSourceClues.permgroup imports libgap"
+    ],
+    "op-93a1f560009d7a6fb15fe1e4": [
+      "cases.generic.repr",
+      "cases.generic.order"
+    ],
+    "op-a8c2aca86891e430cf633de3": [
+      "signatures._repr_",
+      "cases.generic.repr"
+    ],
+    "op-ab3d26589938ba935c4eccc8": [
+      "signatures.PermutationGroup_action.__init__",
+      "cases.generic.actionOrbits"
+    ],
+    "op-b1eac2f9a8287234e576d873": [
+      "signatures.__copy__",
+      "cases.generic.copyEqual"
+    ],
+    "op-c7cf6972284c311801f8421e": [
+      "signatures._latex_",
+      "cases.generic.latex"
+    ],
+    "op-cce1844f400210e24fd86abc": [
+      "signatures._Hom_",
+      "cases.generic.coerceFromSelf"
+    ],
+    "op-d4ba0d16d9abfa58b21a24db": [
+      "signatures.__hash__",
+      "cases.generic.copyEqual"
+    ],
+    "op-d649e37a25a52465bc84adf4": [
+      "signatures.PermutationGroup_action.orbits",
+      "cases.generic.actionOrbits"
+    ],
+    "op-de1f0d33d781757138c34822": [
+      "signatures._subgroup_constructor",
+      "cases.generic.v4Order"
+    ],
+    "op-e5df8112c5db8454241a81b0": [
+      "signatures._iteration_monogen",
+      "cases.generic.iteration"
+    ],
+    "op-e9e152fc526d544ca3cbc3f9": [
+      "signatures.TransitiveGroupsOfDegree.cardinality",
+      "cases.transitiveGroups.countsDegree0Through12"
+    ]
+  },
+  "schemaVersion": 1,
+  "signatures": {
+    "PermutationGroup_action": "(gens, action, domain, gap_group=None, category=None, canonicalize=None)",
+    "PermutationGroup_action.__init__": "(self, gens, action, domain, gap_group=None, category=None, canonicalize=None)",
+    "PermutationGroup_action.orbits": "(self)",
+    "TransitiveGroupsOfDegree": "(n)",
+    "TransitiveGroupsOfDegree._repr_": "(self)",
+    "TransitiveGroupsOfDegree.cardinality": "(self)",
+    "_Hom_": "(self, G, category=None, check=True)",
+    "__copy__": "(self)",
+    "__hash__": "(self)",
+    "__iter__": "(self)",
+    "__richcmp__": "(self, right, op)",
+    "_coerce_map_from_": "(self, G)",
+    "_domain_gap": "(self, domain=None)",
+    "_element_constructor_": "(self, x, check=True)",
+    "_has_natural_domain": "(self)",
+    "_iteration_monogen": "(self)",
+    "_latex_": "(self)",
+    "_magma_init_": "(self, magma)",
+    "_order": "(self)",
+    "_regular_subgroup_gap": "(self)",
+    "_repr_": "(self)",
+    "_subgroup_constructor": "(self, libgap_group)",
+    "are_conjugate": "(self, H1, H2)",
+    "direct_product_permgroups": "(P)",
+    "from_gap_list": "(G, src)",
+    "hap_decorator": "(f)",
+    "load_hap": "()"
+  }
+}
