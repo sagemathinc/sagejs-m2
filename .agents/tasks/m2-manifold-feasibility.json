@@ -32,13 +32,67 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python docs/sage-compatibility/m2/feasibility/clu-001090/test_feasibility.py",
+    "python docs/sage-compatibility/m2/feasibility/clu-003290/test_feasibility.py",
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python docs/sage-compatibility/m2/feasibility/clu-001090/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.177,
+      "started_at": "2026-08-16T12:47:15.402Z",
+      "commit": "b4d84f1eff7b3cb7c9eae528cc24f0f4a12dc349",
+      "workspace_fingerprint": "215635e258cf56ff05bbc4b329a5b897175a3fbf72ec0ad7098482a0f44a832f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python docs/sage-compatibility/m2/feasibility/clu-003290/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.51,
+      "started_at": "2026-08-16T12:47:19.397Z",
+      "commit": "b4d84f1eff7b3cb7c9eae528cc24f0f4a12dc349",
+      "workspace_fingerprint": "215635e258cf56ff05bbc4b329a5b897175a3fbf72ec0ad7098482a0f44a832f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 274.899,
+      "started_at": "2026-08-16T12:47:26.977Z",
+      "commit": "b4d84f1eff7b3cb7c9eae528cc24f0f4a12dc349",
+      "workspace_fingerprint": "215635e258cf56ff05bbc4b329a5b897175a3fbf72ec0ad7098482a0f44a832f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 274.229,
+      "started_at": "2026-08-16T12:53:20.254Z",
+      "commit": "b4d84f1eff7b3cb7c9eae528cc24f0f4a12dc349",
+      "workspace_fingerprint": "215635e258cf56ff05bbc4b329a5b897175a3fbf72ec0ad7098482a0f44a832f",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Measured both hard-timeout workflows under finite OS caps on compute-vm, proved the timeout is profiler overhead rather than Sage workload cost, retained the exact disjoint 30-operation/15-operation boundary, and published receipt-bound bounded-feasibility candidates. The cluster-local packages now include deterministic collectors/generators, closed JSON Schemas, fail-closed provider and DAG checks, four-step benchmark ladders, Sage plus independent invariant oracles, native Windows fallback policy, and bounded time/CPU/RAM/disk estimates.",
+    "risks": [
+      "Disposition remains a candidate until independent review and integration approval; this lane does not promote it.",
+      "The reviewed clu-000438 finite-rank edge is receipt-bound but explicitly unimplemented; every dependent package must validate that prerequisite before entry.",
+      "The full changed suite passed architecture, unit, compiler, integration, and native phases but stopped at stale generated reference documentation. Updating shared generated docs is outside this lane's claims and belongs to integration.",
+      "The inherited tutorial suite reports 656 passes and six ring-tour failures; the manifold evidence does not touch tutorial or ring implementation files.",
+      "Current measurements are Linux x64 receipts. Native Windows x64 and macOS arm64 are mandatory future delivery gates, with the ordinary dynamic implementation as the tested fallback when compilation is unavailable."
+    ],
+    "next_steps": [
+      "Obtain independent read-only review of the exact pushed tip and address any remaining evidence-contract findings.",
+      "Have integration regenerate shared reference documentation and rerun docs and changed checks after merge.",
+      "Implement and validate the manifold/domain and receipt-bound finite-rank prerequisites before opening parallel implementation packages.",
+      "Execute each package's frozen Sage 10.9 equivalence cases, independent invariants, four-step benchmark ladder, and required platform receipts before promoting compatibility."
+    ]
   }
 }
