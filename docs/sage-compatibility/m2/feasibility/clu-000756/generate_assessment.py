@@ -10,6 +10,7 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[4]
 
 
 def load(name: str):
@@ -27,6 +28,18 @@ def is_acyclic(packages: list[dict]) -> bool:
             return False
         remaining = {name: edges - ready for name, edges in remaining.items() if name not in ready}
     return True
+
+
+def receipt_matches(receipt: dict, base: Path) -> bool:
+    path = (base / receipt["path"]).resolve()
+    try:
+        path.relative_to(base.resolve())
+    except ValueError:
+        return False
+    if not path.is_file():
+        return False
+    data = path.read_bytes()
+    return len(data) == receipt["bytes"] and hashlib.sha256(data).hexdigest() == receipt["sha256"]
 
 
 def package_for(name: str) -> str:
@@ -133,7 +146,9 @@ def generate() -> dict:
                     and all(item["status"] == "missing" for item in row["result"]["providerModules"])
                     for row in baseline_runs
                 )
-                and hashlib.sha256((HERE / baseline["probe"]["path"]).read_bytes()).hexdigest() == baseline["probe"]["sha256"]
+                and receipt_matches(baseline["probe"], HERE)
+                and receipt_matches(baseline["scope"], HERE)
+                and all(receipt_matches(receipt, REPO) for receipt in baseline["sourceReceipts"])
             ),
             "packagePartitionClosed": selected_ids == assigned_ids,
             "packageDagClosed": is_acyclic(packages),
