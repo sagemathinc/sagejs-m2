@@ -1,0 +1,84 @@
+{
+  "inProcessProviderCallsMeasured": false,
+  "initializationChildren": [
+    [
+      ". \"/home/user/opt/sage-10.9/lib/gap/sysinfo.gap\" && echo \":$GAP_VERSION:$GAParch\""
+    ],
+    [
+      "uname",
+      "-p"
+    ]
+  ],
+  "interpretation": "Child processes are phase-separated; in-process provider calls remain unresolved.",
+  "policy": {
+    "boundary": "first call is reported as cold; following six calls form the warm median and may use Sage caches",
+    "repetitions": 7,
+    "scope": "bounded representative semantic blocks"
+  },
+  "release": "Sage 10.9",
+  "rows": [
+    {
+      "coldNanoseconds": 13182080,
+      "maximumNanoseconds": 13182080,
+      "name": "Hamming-GF3",
+      "warmMedianNanoseconds": 85489,
+      "warmSamplesNanoseconds": [
+        106240,
+        84349,
+        76549,
+        99820,
+        86629,
+        73231
+      ],
+      "witness": "(13, 10)"
+    },
+    {
+      "coldNanoseconds": 705549,
+      "maximumNanoseconds": 705549,
+      "name": "Golay-GF3",
+      "warmMedianNanoseconds": 84754,
+      "warmSamplesNanoseconds": [
+        331820,
+        95580,
+        81240,
+        79771,
+        88269,
+        76740
+      ],
+      "witness": "(12, 6)"
+    },
+    {
+      "coldNanoseconds": 5439520,
+      "maximumNanoseconds": 5439520,
+      "name": "Hamming-weight-distribution",
+      "warmMedianNanoseconds": 528751,
+      "warmSamplesNanoseconds": [
+        1510520,
+        561891,
+        529191,
+        528311,
+        514511,
+        515820
+      ],
+      "witness": "2048"
+    },
+    {
+      "coldNanoseconds": 7775349,
+      "maximumNanoseconds": 7775349,
+      "name": "LFSR",
+      "warmMedianNanoseconds": 334935,
+      "warmSamplesNanoseconds": [
+        377571,
+        336660,
+        333280,
+        317830,
+        318110,
+        336590
+      ],
+      "witness": "x^4 + x + 1"
+    }
+  ],
+  "schemaVersion": 1,
+  "scriptSha256": "0567d8790b3a0808e54e85d9148e11d4d199d7185f838c3f54591840dbafc2fa",
+  "selectedWorkloadChildren": []
+}
