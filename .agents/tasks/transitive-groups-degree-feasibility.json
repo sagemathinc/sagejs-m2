@@ -4,7 +4,7 @@
   "id": "transitive-groups-degree-feasibility",
   "title": "Transitive groups M2 feasibility",
   "lane": "documentation-compat",
-  "status": "review",
+  "status": "active",
   "owner": "user",
   "objective": "Resolve the exact frozen clu-000001 TransitiveGroupsOfDegree scope with Sage-authoritative provider-qualified bounded evidence and implement only if the complete selected surface is a sound portable leaf",
   "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
@@ -33,7 +33,8 @@
   "validation": [
     "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
     "pnpm parallel:check",
-    "pnpm docs:check"
+    "pnpm docs:check",
+    "pnpm test:tutorial"
   ],
   "runs": [
     {
