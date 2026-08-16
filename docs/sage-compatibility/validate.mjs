@@ -5,6 +5,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(root, "../..");
@@ -71,7 +72,11 @@ assert(exportRuntime.runtime.sageCommit === baseline.sage.sourceCommit, "runtime
 assert(exportRuntime.runtime.runtimeValidatedModules === 170, "unexpected runtime-validated export-module count");
 assert(exportRuntime.runtime.nameMismatches === 0, "runtime export receipt contains namespace mismatches");
 assert(exportRuntime.runtime.runtimeUnavailableModules.length === 1, "unexpected runtime-unavailable export modules");
-assert(m1.counts.doctestPromptLines === 440622, "unexpected generated doctest prompt count");
+assert(m1.counts.nativeDoctests.eligibleTrackedFiles === 4308, "unexpected native doctest Git-tree frame");
+assert(m1.counts.nativeDoctests.examples === 448828, "unexpected native doctest example count");
+assert(m1.counts.nativeDoctests.lexicalSagePromptLines === 455260, "unexpected lexical Sage prompt count");
+assert(m1.counts.nativeDoctests.nativePythonExamplePromptLines === 31, "native Python prompts must remain explicit");
+assert(m1.counts.nativeDoctests.failures === 0, "native doctest extraction failures must be zero");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
 assert(m1.counts.packageEvidence.treeEntries === 5771, "package evidence must cover the complete Git tree");
 assert(m1.counts.packageEvidence.treeSymlinks === 38, "package evidence must retain every symlink");
@@ -105,6 +110,15 @@ for (const artifact of m1.artifacts) {
   assert(content.byteLength === artifact.bytes, `${artifact.name}: byte count drift`);
   assert(rows === artifact.rows, `${artifact.name}: row count drift`);
   assert(sha256(content) === artifact.sha256, `${artifact.name}: digest drift`);
+}
+for (const artifact of m1.externalArtifactSets.nativeDoctests.artifacts) {
+  const content = await readFile(resolve(root, "generated/sage-10.9/native-doctests", artifact.name));
+  assert(content.byteLength === artifact.compressedBytes, `${artifact.name}: compressed byte count drift`);
+  assert(sha256(content) === artifact.compressedSha256, `${artifact.name}: compressed hash drift`);
+  const decompressed = gunzipSync(content);
+  assert(decompressed.byteLength === artifact.uncompressedBytes, `${artifact.name}: uncompressed byte count drift`);
+  assert(sha256(decompressed) === artifact.uncompressedSha256, `${artifact.name}: uncompressed hash drift`);
+  assert(decompressed.toString("utf8").trimEnd().split("\n").filter(Boolean).length === artifact.rows, `${artifact.name}: native doctest row count drift`);
 }
 for (const artifact of m1Sagejs.artifacts) {
   const content = await readFile(resolve(root, "generated/sagejs-950f0134", artifact.name));

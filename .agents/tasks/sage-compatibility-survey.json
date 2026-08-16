@@ -38,6 +38,8 @@
     "node --check docs/sage-compatibility/generate-m1.mjs",
     "node docs/sage-compatibility/extract-m1-packages.mjs --sage-source /home/user/sage-upstream-10.9-survey --self-test",
     "node docs/sage-compatibility/extract-m1-sagejs.mjs --check",
+    "python3 docs/sage-compatibility/test_extract_m1_doctests.py",
+    "python3 docs/sage-compatibility/extract-m1-doctests.py --sage-source /home/user/sage-upstream-10.9-survey --output docs/sage-compatibility/generated/sage-10.9/native-doctests --check --jobs 8",
     "python3 -m py_compile docs/sage-compatibility/extract-m1-exports.py",
     "/opt/cocalc-webdev-python/bin/python docs/sage-compatibility/validate-m1-exports-runtime.py --sage-source /home/user/sage-upstream-10.9-survey --artifact docs/sage-compatibility/generated/sage-10.9/public-export-candidates.jsonl --output docs/sage-compatibility/generated/sage-10.9/public-export-runtime-validation.json --check",
     "pnpm docs:check",

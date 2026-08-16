@@ -155,33 +155,6 @@ function symbolCandidates(sageSource, sourceFiles) {
   return candidates;
 }
 
-function doctestCandidates(sageSource, sourceFiles) {
-  const candidates = [];
-  const eligible = new Set(["py", "pyx", "pxd", "pxi", "rst"]);
-  for (const source of sourceFiles) {
-    if (!eligible.has(source.extension)) continue;
-    const lines = readFileSync(join(sageSource, source.path), "utf8").split(/\r?\n/);
-    const promptLines = [];
-    let continuationLines = 0;
-    for (let index = 0; index < lines.length; index += 1) {
-      if (/^\s*sage:/.test(lines[index])) promptLines.push(index + 1);
-      else if (/^\s*\.\.\.\.:/.test(lines[index])) continuationLines += 1;
-    }
-    if (promptLines.length) {
-      candidates.push({
-        path: source.path,
-        sourceSha256: source.sha256,
-        parser: "prompt-location-candidate-v1",
-        promptCount: promptLines.length,
-        continuationCount: continuationLines,
-        firstPromptLine: promptLines[0],
-        lastPromptLine: promptLines.at(-1),
-      });
-    }
-  }
-  return candidates;
-}
-
 function packageInventory(sageSource) {
   const output = execFileSync(
     "node",
@@ -211,15 +184,6 @@ function buildArtifacts(sageSource) {
   const sourceFiles = sourceInventory(sageSource);
   const reference = referenceInventory(sageSource, taxonomy);
   const symbols = symbolCandidates(sageSource, sourceFiles);
-  const doctestFiles = trackedFiles(sageSource, "src")
-    .filter((path) => ["py", "pyx", "pxd", "pxi", "rst"].includes(extname(path).slice(1).toLowerCase()))
-    .filter((path) => existsSync(join(sageSource, path)) && !lstatSync(join(sageSource, path)).isSymbolicLink())
-    .map((path) => ({
-      path,
-      extension: extname(path).slice(1).toLowerCase(),
-      sha256: sha256(readFileSync(join(sageSource, path))),
-    }));
-  const doctests = doctestCandidates(sageSource, doctestFiles);
   const packageSurvey = packageInventory(sageSource);
   const packages = packageSurvey.packages;
   const exports = exportInventory(sageSource);
@@ -230,19 +194,31 @@ function buildArtifacts(sageSource) {
   if (exportRuntime.runtime?.sageCommit !== expectedSageCommit || exportRuntime.runtime?.nameMismatches !== 0) {
     fail("runtime export receipt does not validate the pinned Sage commit exactly");
   }
+  const nativeDoctestDirectory = join(here, "generated/sage-10.9/native-doctests");
+  const nativeDoctestSummaryPath = join(nativeDoctestDirectory, "native-doctest-summary.json");
+  if (!existsSync(nativeDoctestSummaryPath)) fail(`missing native doctest summary ${nativeDoctestSummaryPath}`);
+  const nativeDoctestSummaryContent = readFileSync(nativeDoctestSummaryPath, "utf8");
+  const nativeDoctestSummary = JSON.parse(nativeDoctestSummaryContent);
+  if (nativeDoctestSummary.sageCommit !== expectedSageCommit || nativeDoctestSummary.counts?.failures !== 0) {
+    fail("native doctest summary does not validate the pinned Sage commit without failures");
+  }
+  for (const artifact of nativeDoctestSummary.artifacts) {
+    const content = readFileSync(join(nativeDoctestDirectory, artifact.name));
+    if (content.byteLength !== artifact.compressedBytes || sha256(content) !== artifact.compressedSha256) {
+      fail(`native doctest compressed artifact drift: ${artifact.name}`);
+    }
+  }
 
   if (reference.areas.length !== 78) fail(`expected 78 reference areas, found ${reference.areas.length}`);
   if (reference.modules.length !== 2361) fail(`expected 2361 documented modules, found ${reference.modules.length}`);
   if (sourceFiles.filter(({ extension }) => extension === "py" || extension === "pyx").length !== 2999) fail("unexpected .py/.pyx source count");
   if (packages.length !== 437) fail(`expected 437 package manifests, found ${packages.length}`);
-  if (doctests.reduce((sum, value) => sum + value.promptCount, 0) !== 440622) fail("unexpected doctest prompt count");
 
   const artifacts = new Map([
     ["reference-areas.jsonl", jsonLines(reference.areas)],
     ["documented-modules.jsonl", jsonLines(reference.modules)],
     ["source-files.jsonl", jsonLines(sourceFiles)],
     ["public-symbol-candidates.jsonl", jsonLines(symbols)],
-    ["doctest-location-candidates.jsonl", jsonLines(doctests)],
     ["package-manifests.jsonl", jsonLines(packages)],
     ["package-unassigned-tree-entries.jsonl", jsonLines(packageSurvey.unassignedTreeEntries)],
     ["public-export-candidates.jsonl", jsonLines(exports.records)],
@@ -269,8 +245,6 @@ function buildArtifacts(sageSource) {
       sourceClassifications: countsBy(sourceFiles, "classification"),
       filesWithPublicSymbolCandidates: symbols.length,
       publicSymbolCandidates: symbols.reduce((sum, value) => sum + value.symbols.length, 0),
-      filesWithDoctestPrompts: doctests.length,
-      doctestPromptLines: doctests.reduce((sum, value) => sum + value.promptCount, 0),
       packageManifests: packages.length,
       packageTypes: countsBy(packages.map(({ declared }) => ({ type: declared.type })), "type"),
       mathematicalPackagesByType: countsBy(
@@ -280,11 +254,23 @@ function buildArtifacts(sageSource) {
       packageEvidence: packageSurvey.counts,
       publicExportGraph: exports.summary,
       publicExportRuntimeValidation: exportRuntime.runtime,
+      nativeDoctests: nativeDoctestSummary.counts,
+    },
+    externalArtifactSets: {
+      nativeDoctests: {
+        directory: "native-doctests",
+        summary: {
+          name: "native-doctest-summary.json",
+          bytes: Buffer.byteLength(nativeDoctestSummaryContent),
+          sha256: sha256(nativeDoctestSummaryContent),
+        },
+        artifacts: nativeDoctestSummary.artifacts,
+      },
     },
     authority: {
       authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations", "Linux Sage runtime public-export comparison receipt"],
       candidatesRequiringParserOrReview: ["public symbol visibility", "static all.py export candidates", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes"],
-      explicitlyPending: ["Sage 10.9 native doctest parser pass", "instrumented historical-backend traces", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
+      explicitlyPending: ["instrumented historical-backend traces", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
     },
   };
   artifacts.set("manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);

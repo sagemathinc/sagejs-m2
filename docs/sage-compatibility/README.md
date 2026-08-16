@@ -105,8 +105,9 @@ node docs/sage-compatibility/generate-m1.mjs \
 [`manifest.json`](generated/sage-10.9/manifest.json) content-hashes every
 JSONL artifact and records the census boundary. The checkpoint covers all 78
 reference areas, 2,361 documented module targets, 4,180 tracked `src/sage`
-files, 13,549 lexical public-symbol candidates, 440,622 doctest prompt
-locations, 437 package manifests with all 5,771 tracked package-tree entries,
+files, 13,549 lexical public-symbol candidates, the initial 440,622-prompt
+sparse doctest checkpoint, 437 package manifests with all 5,771 tracked
+package-tree entries,
 and a static graph of 171 `all.py` modules.
 That graph follows 125 star-import edges in source order, accounts for 85
 explicit deletions, and yields 1,875 `sage.all` public-name candidates through
@@ -134,8 +135,15 @@ candidate links to Sage. It classifies all 247 tracked test sources and checks
 PARI, Singular, GAP, or Maxima runtime dependency is present. Exact-name links
 remain candidates and never become semantic compatibility claims.
 
-This is the start of M1, not its completion. Reviewed public visibility, parsed
-doctest examples and metadata, historical backend traces, capability
+The Sage-native parser corpus supersedes that sparse prompt checkpoint. It
+reads 4,308 regular blobs directly from the pinned Git tree, records 448,828
+unique examples, preserves all 31 Python prompts, and partitions all 455,260
+Sage prompt lines into examples, directives, comments, or explicit parser
+exclusions. Its 23 deterministic gzip shards are content-hashed in compressed
+and uncompressed form, and extraction has zero failures.
+
+This is the start of M1, not its completion. Reviewed public visibility,
+historical backend traces, capability
 clustering, dependency SCCs, and the independent error sample remain explicitly
 pending in the manifest.
 
