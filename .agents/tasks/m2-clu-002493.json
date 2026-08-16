@@ -33,7 +33,28 @@
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-002493/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.279,
+      "started_at": "2026-08-16T20:26:30.724Z",
+      "commit": "25f5cb009e15485182bb5cf9438b0726df4f0666",
+      "workspace_fingerprint": "96d4123e077eef5842b3c9be5090b37e33fec19f922a8c525a64bb34fb42efd7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.413,
+      "started_at": "2026-08-16T20:26:38.793Z",
+      "commit": "25f5cb009e15485182bb5cf9438b0726df4f0666",
+      "workspace_fingerprint": "96d4123e077eef5842b3c9be5090b37e33fec19f922a8c525a64bb34fb42efd7",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "Preserved the complete clu-002493 compatibility gap as an independently approved bounded-feasibility package. Exact evidence binds 29 public operations and occurrences, 58 neighbor-only GAP clues, pinned Sage 10.9 semantics and benchmark ladders, a variability-safe 5x29 provider boundary, the current 12-module/29-symbol Sage.js gap, and seven closed implementation packages totaling 86-150 implementer-days with a 62-108-day critical path.",
     "risks": [
