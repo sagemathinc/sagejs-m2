@@ -1,0 +1,1036 @@
+{
+  "$id": "https://sagejs.org/schemas/m2/clu-004983-assessment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptedLimitations": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "const": "maxima-unmeasured"
+        },
+        {
+          "const": "focused-provider-representatives-not-exhaustive"
+        },
+        {
+          "const": "implementation-platform-receipts-pending"
+        }
+      ],
+      "type": "array"
+    },
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-source"
+    },
+    "clusterId": {
+      "const": "clu-004983"
+    },
+    "decisionReason": {
+      "const": "The complete 29-symbol modular-form surface is not a leaf port. Sage.js already supplies exact arithmetic, matrices, Dirichlet/cyclotomic fields, congruence subgroups, cusps, an Eisenstein form/q-expansion foundation, modular symbols, dimensions, and portable FLINT/GMP packaging. Ten higher-level families remain absent: canonical modform publication, cuspidal modular-form parents, the selected EisensteinSeries API, Eisenstein submodule variants, cyclotomic restriction maps, portable modular-form L-series, parameter enumeration, Delta/Victor-Miller publication, binary quadratic theta series, and the cuspidal modform-to-symbol bridge. Partial publication would invent incompatible parent identity, character parameters, change-ring, L-series, or modular-symbol coercion semantics."
+    },
+    "disposition": {
+      "const": "bounded-feasibility"
+    },
+    "estimate": {
+      "additionalProperties": false,
+      "properties": {
+        "criticalPathPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "maximum": {
+              "const": 65
+            },
+            "minimum": {
+              "const": 39
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "type": "object"
+        },
+        "totalPersonDays": {
+          "additionalProperties": false,
+          "properties": {
+            "maximum": {
+              "const": 85
+            },
+            "minimum": {
+              "const": 51
+            }
+          },
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "totalPersonDays",
+        "criticalPathPersonDays"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark-sage-10.9.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "541707ee6b67be34c24346f07f6c0c1be65a4890ccbe16a2d5a4236e8b0fd06a"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisite-audit.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "b34da34ff4886780ca11c8fd97f5e9e7db05e51fb3206f0b9fd6fd849f140d5f"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "provider-measurement.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "90bc70c5b3cf88aa54ee7fa2f0151c17e8f49c6f313a596d883bc36e3d2fe350"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sage-10.9-oracle.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "e5316b951a5ae9edaf8adac4dfaf59914b3c5d4b7067686e93ab0b0a44d5d4a9"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope.json": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "const": "29da8ae506050bdb242630e3430dc873f7e46af317a6afd409ce8294fb99afc8"
+            }
+          },
+          "required": [
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope.json",
+        "sage-10.9-oracle.json",
+        "benchmark-sage-10.9.json",
+        "provider-measurement.json",
+        "prerequisite-audit.json"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkBounded": {
+          "const": true
+        },
+        "estimateArithmetic": {
+          "const": true
+        },
+        "exactScope": {
+          "const": true
+        },
+        "fourPlatformPlanPresent": {
+          "const": true
+        },
+        "independentReviewAccepted": {
+          "const": false
+        },
+        "oracleComplete": {
+          "const": true
+        },
+        "packageDagClosedAcyclic": {
+          "const": true
+        },
+        "packagePartitionClosed": {
+          "const": true
+        },
+        "prerequisiteAuditClosed": {
+          "const": true
+        },
+        "providerClueFramesQualified": {
+          "const": true
+        },
+        "providerQualified": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactScope",
+        "providerClueFramesQualified",
+        "packagePartitionClosed",
+        "packageDagClosedAcyclic",
+        "estimateArithmetic",
+        "oracleComplete",
+        "benchmarkBounded",
+        "providerQualified",
+        "prerequisiteAuditClosed",
+        "fourPlatformPlanPresent",
+        "independentReviewAccepted"
+      ],
+      "type": "object"
+    },
+    "packages": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "canonical CuspForms and EisensteinForms parent identity"
+                },
+                {
+                  "const": "constructor parameter normalization and coercions"
+                },
+                {
+                  "const": "containment semantics and canonical module boundary"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "canonical-constructors-and-cuspidal-spaces"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-63810c93604b07d1a4d2a6d1"
+                },
+                {
+                  "const": "op-64236ac5ba7c3d3428dd1ce7"
+                },
+                {
+                  "const": "op-8679b81dbf4ead813814e0da"
+                },
+                {
+                  "const": "op-9decc777634444a2dcd9a376"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 12
+                },
+                "minimum": {
+                  "const": 7
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "reuse and publication of exact Eisenstein q-expansions"
+                },
+                {
+                  "const": "Delta/Victor-Miller q-expansion"
+                },
+                {
+                  "const": "ordinary-Python binary quadratic theta series with allowed FLINT acceleration"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "id": {
+              "const": "qexp-delta-and-theta-kernels"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-4c29b48a16c13a754cdfdb5a"
+                },
+                {
+                  "const": "op-6b4086d513007bdd68735fcb"
+                },
+                {
+                  "const": "op-f2536ca0f14d08b3694a303f"
+                },
+                {
+                  "const": "op-f4b04c07cca44a80de46745e"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 13
+                },
+                "minimum": {
+                  "const": 8
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "Gamma0/Gamma1/GammaH/character submodule variants"
+                },
+                {
+                  "const": "exact character-parameter enumeration and change-ring semantics"
+                },
+                {
+                  "const": "cyclotomic compositum restriction maps"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "canonical-constructors-and-cuspidal-spaces"
+                },
+                {
+                  "const": "qexp-delta-and-theta-kernels"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "eisenstein-parameters-and-submodules"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 9,
+              "minItems": 9,
+              "prefixItems": [
+                {
+                  "const": "op-152b47758c622a284f0e9a04"
+                },
+                {
+                  "const": "op-3ce9704ba1425036af9f8093"
+                },
+                {
+                  "const": "op-40103aca7d8d7633e1ccc2f2"
+                },
+                {
+                  "const": "op-6845eff0e858787d08d40bb3"
+                },
+                {
+                  "const": "op-6bdc516622dbf16d5bd16094"
+                },
+                {
+                  "const": "op-6ecf86302413d41877cbde12"
+                },
+                {
+                  "const": "op-b2d8ac205fe6104b33392f28"
+                },
+                {
+                  "const": "op-bda661437386de185fe0af47"
+                },
+                {
+                  "const": "op-ddc3eb6d2f01aeb550376bd1"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 20
+                },
+                "minimum": {
+                  "const": 12
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "Sage-compatible EisensteinSeries class and parent identity"
+                },
+                {
+                  "const": "chi/psi/t/conductor/new-level parameter semantics"
+                },
+                {
+                  "const": "character identity and deterministic display behavior"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "canonical-constructors-and-cuspidal-spaces"
+                },
+                {
+                  "const": "qexp-delta-and-theta-kernels"
+                },
+                {
+                  "const": "eisenstein-parameters-and-submodules"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "eisenstein-series-elements"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 9,
+              "minItems": 9,
+              "prefixItems": [
+                {
+                  "const": "op-0d0ffe51d619ef690d812ab2"
+                },
+                {
+                  "const": "op-2c00bc2037adccb12276827a"
+                },
+                {
+                  "const": "op-32d598c7226f6f01c315875b"
+                },
+                {
+                  "const": "op-582cbfe1967a2328de93651c"
+                },
+                {
+                  "const": "op-6a9b3ed36da63cebd1d16255"
+                },
+                {
+                  "const": "op-79c1acf3b6ad9a5c8033449c"
+                },
+                {
+                  "const": "op-a2c9d2f9f3f8c8f444da563b"
+                },
+                {
+                  "const": "op-cb260747a0ec5ffcaaeda810"
+                },
+                {
+                  "const": "op-e6ceebea98d338b9077e4c28"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 15
+                },
+                "minimum": {
+                  "const": 9
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "cuspidal modular-form to modular-symbol correspondence"
+                },
+                {
+                  "const": "sign, level, weight, and base-ring preservation"
+                },
+                {
+                  "const": "differential parent/coercion receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "canonical-constructors-and-cuspidal-spaces"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "cuspidal-modular-symbol-bridge"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "op-b5cb217da0dd9f6c746d039e"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 8
+                },
+                "minimum": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "deliverables": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "portable Eisenstein and Delta L-series without PARI"
+                },
+                {
+                  "const": "canonical nine-module publication"
+                },
+                {
+                  "const": "four-platform differential/resource and forbidden-provider receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "qexp-delta-and-theta-kernels"
+                },
+                {
+                  "const": "eisenstein-series-elements"
+                },
+                {
+                  "const": "cuspidal-modular-symbol-bridge"
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "portable-l-series-and-publication"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "op-631479c3bab6695bc696754e"
+                },
+                {
+                  "const": "op-a7e7ad67798d99d83112af3a"
+                }
+              ],
+              "type": "array"
+            },
+            "personDays": {
+              "additionalProperties": false,
+              "properties": {
+                "maximum": {
+                  "const": 17
+                },
+                "minimum": {
+                  "const": 10
+                }
+              },
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "personDays",
+            "deliverables"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "platformPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "linux-arm64": {
+          "const": "Repeat the identical ordinary-Python corpus and allowed FLINT/GMP fallback path without x64-only assumptions."
+        },
+        "linux-x64": {
+          "const": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, allowed-provider capability checks, and forbidden-CAS assertions."
+        },
+        "macos-arm64": {
+          "const": "Repeat the identical corpus with native FLINT/GMP packaging and do not transfer Linux ELF trace claims to Mach-O."
+        },
+        "windows-x64-native": {
+          "const": "Run natively with the pinned FLINT/GMP vcpkg boundary, ordinary-Python fallbacks, and no WSL/MSYS2/MinGW user path."
+        }
+      },
+      "required": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64-native",
+        "macos-arm64"
+      ],
+      "type": "object"
+    },
+    "providerConclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "clues": {
+          "const": "The historical frame contains 14 PARI clue IDs. The source-local frame contains those same 14 PARI clues plus 12 FLINT and one GMP clue, for 27 total; the overlapping PARI views are not double-counted as independent evidence."
+        },
+        "runtimePolicy": {
+          "const": "FLINT and GMP are allowed only through the existing portable, native-Windows-tested Sage.js provider boundary with ordinary-Python correctness fallbacks. GAP, PARI, Singular, Maxima, and whole-CAS delegation are forbidden runtime dependencies. Selected L-series and parameter behavior require portable algorithms or explicit deterministic capability failures. Maxima is unmeasured by the ELF collector."
+        },
+        "traces": {
+          "const": "The initial selected-module-neighbor workflow records two PARI calls. The focused 29-symbol oracle records 17,725 FLINT, 68,350 GMP, 3,751 PARI, and three Singular selected calls after an exact native-token round trip, plus 1,633 FLINT, 20,419 GMP, 11 PARI, and four Singular initialization calls. This bounded trace confirms provider activity but is not exhaustive for every weight, level, character, or precision."
+        }
+      },
+      "required": [
+        "clues",
+        "traces",
+        "runtimePolicy"
+      ],
+      "type": "object"
+    },
+    "resourcePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "deterministicLadders": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "Eisenstein q-expansions at precisions 32/128/512/2048"
+            },
+            {
+              "const": "Delta q-expansions at precisions 32/128/512/2048"
+            },
+            {
+              "const": "binary theta series at bounds 100/500/2000/5000"
+            },
+            {
+              "const": "modular-form spaces at levels 11/14/15/20"
+            }
+          ],
+          "type": "array"
+        },
+        "failurePolicy": {
+          "const": "Return explicit deterministic capability/resource errors for unsupported weights, levels, character fields, precisions, or missing portable L-series algorithms; never delegate to a forbidden CAS."
+        },
+        "implementationEnvelopes": {
+          "additionalProperties": false,
+          "properties": {
+            "caseTimeoutSeconds": {
+              "const": 180
+            },
+            "maximumLevel": {
+              "const": 20
+            },
+            "maximumPrecision": {
+              "const": 2048
+            },
+            "maximumThetaBound": {
+              "const": 5000
+            },
+            "memoryLimitMiB": {
+              "const": 512
+            }
+          },
+          "required": [
+            "maximumPrecision",
+            "maximumThetaBound",
+            "maximumLevel",
+            "caseTimeoutSeconds",
+            "memoryLimitMiB"
+          ],
+          "type": "object"
+        },
+        "observedSageEnvelope": {
+          "additionalProperties": false,
+          "properties": {
+            "maximumPeakRssKilobytes": {
+              "const": 231768
+            },
+            "rows": {
+              "const": 16
+            }
+          },
+          "required": [
+            "rows",
+            "maximumPeakRssKilobytes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "deterministicLadders",
+        "implementationEnvelopes",
+        "observedSageEnvelope",
+        "failurePolicy"
+      ],
+      "type": "object"
+    },
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptedLimitations": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "artifactKind": {
+          "const": "sagejs-m2-independent-review-receipt"
+        },
+        "clusterId": {
+          "const": "clu-004983"
+        },
+        "currentDecision": {
+          "const": "pending"
+        },
+        "disposition": {
+          "const": "bounded-feasibility"
+        },
+        "findings": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "reviewedCommit": {
+          "type": "null"
+        },
+        "reviewedFileSha256": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "artifactKind",
+        "clusterId",
+        "currentDecision",
+        "disposition",
+        "reviewer",
+        "reviewedCommit",
+        "reviewedFileSha256",
+        "acceptedLimitations",
+        "findings"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "assignments": {
+          "const": 29
+        },
+        "occurrenceCoverage": {
+          "const": 29
+        },
+        "occurrences": {
+          "const": 29
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 29,
+          "minItems": 29,
+          "prefixItems": [
+            {
+              "const": "op-0d0ffe51d619ef690d812ab2"
+            },
+            {
+              "const": "op-152b47758c622a284f0e9a04"
+            },
+            {
+              "const": "op-2c00bc2037adccb12276827a"
+            },
+            {
+              "const": "op-32d598c7226f6f01c315875b"
+            },
+            {
+              "const": "op-3ce9704ba1425036af9f8093"
+            },
+            {
+              "const": "op-40103aca7d8d7633e1ccc2f2"
+            },
+            {
+              "const": "op-4c29b48a16c13a754cdfdb5a"
+            },
+            {
+              "const": "op-582cbfe1967a2328de93651c"
+            },
+            {
+              "const": "op-631479c3bab6695bc696754e"
+            },
+            {
+              "const": "op-63810c93604b07d1a4d2a6d1"
+            },
+            {
+              "const": "op-64236ac5ba7c3d3428dd1ce7"
+            },
+            {
+              "const": "op-6845eff0e858787d08d40bb3"
+            },
+            {
+              "const": "op-6a9b3ed36da63cebd1d16255"
+            },
+            {
+              "const": "op-6b4086d513007bdd68735fcb"
+            },
+            {
+              "const": "op-6bdc516622dbf16d5bd16094"
+            },
+            {
+              "const": "op-6ecf86302413d41877cbde12"
+            },
+            {
+              "const": "op-79c1acf3b6ad9a5c8033449c"
+            },
+            {
+              "const": "op-8679b81dbf4ead813814e0da"
+            },
+            {
+              "const": "op-9decc777634444a2dcd9a376"
+            },
+            {
+              "const": "op-a2c9d2f9f3f8c8f444da563b"
+            },
+            {
+              "const": "op-a7e7ad67798d99d83112af3a"
+            },
+            {
+              "const": "op-b2d8ac205fe6104b33392f28"
+            },
+            {
+              "const": "op-b5cb217da0dd9f6c746d039e"
+            },
+            {
+              "const": "op-bda661437386de185fe0af47"
+            },
+            {
+              "const": "op-cb260747a0ec5ffcaaeda810"
+            },
+            {
+              "const": "op-ddc3eb6d2f01aeb550376bd1"
+            },
+            {
+              "const": "op-e6ceebea98d338b9077e4c28"
+            },
+            {
+              "const": "op-f2536ca0f14d08b3694a303f"
+            },
+            {
+              "const": "op-f4b04c07cca44a80de46745e"
+            }
+          ],
+          "type": "array"
+        },
+        "operations": {
+          "const": 29
+        }
+      },
+      "required": [
+        "operations",
+        "occurrences",
+        "assignments",
+        "operationIds",
+        "occurrenceCoverage"
+      ],
+      "type": "object"
+    },
+    "title": {
+      "const": "Modular Symbols: Modform"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "title",
+    "disposition",
+    "decisionReason",
+    "providerConclusion",
+    "packages",
+    "estimate",
+    "resourcePlan",
+    "platformPlan",
+    "acceptedLimitations",
+    "scope",
+    "evidence",
+    "review",
+    "gates"
+  ],
+  "type": "object"
+}
