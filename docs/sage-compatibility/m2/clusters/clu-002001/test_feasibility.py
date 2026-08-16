@@ -75,6 +75,14 @@ class InformationSetDecoderFeasibilityTest(unittest.TestCase):
         self.assertFalse(audit["laneRegistryOwnsSageCoding"])
         self.assertFalse(any(audit["requiredFoundationSymbols"].values()))
 
+    def test_independent_review_accepts_exact_evidence(self):
+        review = load("review-receipt.json")
+        self.assertEqual(review["decision"], "accepted")
+        self.assertEqual(review["disposition"], "bounded-feasibility")
+        self.assertEqual(review["reviewedEvidenceCommit"], "178f56c0dcaadded72c9afe7954edafa286adf5e")
+        self.assertEqual(review["blockingFindings"], [])
+        self.assertEqual(len(review["acceptedLimitations"]), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

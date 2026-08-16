@@ -4,7 +4,7 @@
   "id": "information-set-decoder-feasibility",
   "title": "Information-set decoder M2 feasibility",
   "lane": "documentation-compat",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve all 15 frozen clu-002001 InformationSetAlgorithm, LeeBrickellISDAlgorithm, and LinearCodeInformationSetDecoder operations with a Sage 10.9-authoritative finite bounded-feasibility package, establishing whether a complete portable implementation is possible and failing closed unless integration assigns the currently unowned src/lib/sage/coding boundary",
   "base_commit": "1aa389fe1d46ee2b9ac050b8bd97045eb52cb38f",
@@ -31,13 +31,25 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-002001/test_feasibility.py",
     "pnpm docs:check",
-    "pnpm test:tutorial"
+    "pnpm test:tutorial",
+    "pnpm test:baselib:strict"
   ],
   "runs": [],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "All 15 frozen clu-002001 operations are resolved as an independently accepted bounded-feasibility result. Pinned Sage 10.9 signatures, calibration, errors, seeded decoding, independent code-membership/generator/Hamming invariants, qualified provider observation, and bounded benchmarks show the algorithm is ordinary-Python portable but not a sound leaf without Sage.js linear-code and decoder foundations.",
+    "risks": [
+      "In-process provider calls are unmeasured; only imports and child processes were observed, so provider independence is explicitly unresolved.",
+      "The benchmark covers seeded binary one-error search-size-1 cases and makes no q-ary, multiple-error, worst-case, or cross-platform performance claim.",
+      "Probabilistic nontermination when no acceptable codeword exists is intentional Sage semantics and must remain documented in a later implementation.",
+      "No source implementation or platform receipt is claimed by this bounded-feasibility lane."
+    ],
+    "next_steps": [
+      "Integration assigns one package-graph and lane owner for src/lib/sage/coding/.",
+      "Implement the finite linear-code-foundation package before the three selected-surface packages.",
+      "Implement protocol, Lee-Brickell, and decoder-wrapper packages in dependency order with Sage differentials and independent invariants.",
+      "Add q-ary/multiple-error resource ladders and native Windows x64, Linux x64/arm64, and macOS arm64 receipts before declaring implementation acceptance."
+    ]
   }
 }
