@@ -13,6 +13,10 @@ import jsonschema
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
+REVIEWED_TIP = "fb0103035a191f5435736d35ad2d0286d374438f"
+REVIEWED_SEMANTIC_TIP = "a211674cff1b7e03728663e2c2365cdd92ae7494"
+INTEGRATED_SEMANTIC_COMMIT = "bffedcce5e3dee5078609f346180814db79db429"
+INTEGRATED_EVIDENCE_COMMIT = "d840fcbcd333bc095cb76d52b64f8349802f1f02"
 
 
 def git(*args: str, binary: bool = False) -> bytes | str:
@@ -57,6 +61,14 @@ def main() -> int:
             raise RuntimeError(f"Git blob differs: {item['path']}")
 
     review = receipt["review"]
+    expected_review_commits = {
+        "reviewedTip": REVIEWED_TIP,
+        "reviewedSemanticTip": REVIEWED_SEMANTIC_TIP,
+        "integratedSemanticCommit": INTEGRATED_SEMANTIC_COMMIT,
+        "integratedEvidenceCommit": INTEGRATED_EVIDENCE_COMMIT,
+    }
+    if any(review[key] != value for key, value in expected_review_commits.items()):
+        raise RuntimeError("pinned independent review commits differ")
     for ancestor, descendant in (
         (review["integratedSemanticCommit"], head),
         (review["integratedEvidenceCommit"], head),
@@ -166,9 +178,9 @@ def main() -> int:
             "non-string linestyle AttributeError instead of string coercion",
             "deterministic exact 4-operation/4-occurrence authority scope and complete receipts",
         ],
-        "correctedSemanticTip": review["reviewedSemanticTip"],
+        "correctedSemanticTip": REVIEWED_SEMANTIC_TIP,
         "reviewer": review["reviewer"],
-        "reviewCommit": review["reviewedTip"],
+        "reviewCommit": REVIEWED_TIP,
         "reviewDisposition": review["decision"],
     }
     if evidence["review"] != expected_review:
