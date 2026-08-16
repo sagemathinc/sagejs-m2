@@ -1,0 +1,231 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "assessmentFactSha256": "d931f449a7cffb0aebd4af306fc56b4c0bf533871d79811a077d6b1b586942ba",
+  "clusterId": "clu-000291",
+  "compatibilityGap": {
+    "occurrenceCount": 15,
+    "operationCount": 15,
+    "status": "preserved",
+    "unimplementedOperationIds": [
+      "op-07d2023d399f09eb032a8e02",
+      "op-0c5df30dd2ae8c88994160f2",
+      "op-1ac3aeec9274f7f3f46110af",
+      "op-369d01eec759efbc04f78bd8",
+      "op-381af6aef68b5871ba2daf50",
+      "op-50a58db5c86c32786b6e0961",
+      "op-79a2daa0709aa505c7dc1a80",
+      "op-8e96551d382fe5229691349d",
+      "op-bb7da8d59949200b0bf7232c",
+      "op-ca3716da09e7f9c9e680226a",
+      "op-cd3b40a9674875f0dcc6d4b7",
+      "op-d0fc987f164adc27b9869074",
+      "op-e2381a9035a0cd6a2f9fdb89",
+      "op-e665403afd8a1133464394b4",
+      "op-fc2744c21c32ebd23324fb82"
+    ]
+  },
+  "dispositionCandidate": "bounded-feasibility",
+  "dispositionRationale": "The exact selected behavior is not yet implemented. A partial implementation would silently diverge from Sage's global GMP seeded stream and would bypass shared module, plotting, and safe-serialization ownership. Five finite packages preserve the gap and define exact oracle, certificate, benchmark, resource, effort, and native-platform exit criteria.",
+  "gates": {
+    "allOccurrencesAccounted": true,
+    "allOperationsAccounted": true,
+    "compatibilityGapPreserved": true,
+    "concreteMeasuredBlockers": true,
+    "deterministicEvidenceValidated": true,
+    "exactClusterBound": true,
+    "finiteClosedWorkPackages": true,
+    "focusedProviderCluesDispositioned": true,
+    "historicalProviderCluesDispositioned": true,
+    "independentReviewApproved": false
+  },
+  "inputReceipts": [
+    {
+      "bytes": 1140,
+      "path": "docs/sage-compatibility/m2/implementations/clu-000291/assessment.source.json",
+      "sha256": "905a778efa169843ea33e68780a9f2985df5450ca1a9c0cc955dd4dae34f0d23"
+    },
+    {
+      "bytes": 40025,
+      "path": "docs/sage-compatibility/m2/implementations/clu-000291/scope.json",
+      "sha256": "b33249cbd18d721ad7a3340da35f51e3498413483327758eb70e90649c3f336d"
+    },
+    {
+      "bytes": 18557,
+      "path": "docs/sage-compatibility/m2/implementations/clu-000291/receipt.json",
+      "sha256": "a25cf7d317e1cce2c4dbef058f057823885b20dfe5b46bfe263afdd40eb62d9c"
+    },
+    {
+      "bytes": 808,
+      "path": "docs/sage-compatibility/m2/implementations/clu-000291/review.json",
+      "sha256": "e7457ffc636e8955e8b38fa6ae2de996865ac72144299fe80e404df67d480beb"
+    },
+    {
+      "bytes": 122579,
+      "path": "docs/sage-compatibility/m2/pilot-selection.json",
+      "sha256": "c20ce7785e2c9b58e23d9172a32f965e96dfff7600fd99fac1532d36954d8e65"
+    }
+  ],
+  "measuredBlockerIds": [
+    "blk-module-ownership",
+    "blk-platform-receipts",
+    "blk-rng-authority",
+    "blk-safe-serialization"
+  ],
+  "portfolioId": "numerical-scientific",
+  "providerClueDispositions": [
+    {
+      "canonicalSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "clueCount": 0,
+      "disposition": "none-selected-no-provider-follow-up-required",
+      "kind": "historical",
+      "providerCounts": {},
+      "selectionField": "historicalProviderClues"
+    },
+    {
+      "canonicalSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "clueCount": 0,
+      "disposition": "none-selected-no-provider-follow-up-required",
+      "kind": "focused",
+      "providerCounts": {},
+      "selectionField": "focusedProviderClues"
+    }
+  ],
+  "reviewPolicy": "The disposition is only a candidate until an independent reviewer approves the exact semantic/evidence commit and review.json records that immutable commit.",
+  "reviewReceipt": {
+    "approvedSemanticCore": true,
+    "path": "docs/sage-compatibility/m2/implementations/clu-000291/review.json",
+    "reviewedSemanticCommit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
+    "reviewedTaskCommit": "d477cb2207a5d4d429564ec08b231259e7b28777",
+    "reviewer": "/root/review_gaussian_mixture",
+    "sha256": "e7457ffc636e8955e8b38fa6ae2de996865ac72144299fe80e404df67d480beb",
+    "verdict": "blocked"
+  },
+  "reviewState": "candidate-awaiting-independent-review",
+  "schemaVersion": 1,
+  "scopeReceipt": {
+    "canonicalScopeSha256": "b01a568da54c9401925fd79d6f00700be0a0544b2b247b23ab0f43f0eac764c8",
+    "occurrenceCount": 15,
+    "occurrenceIdsSha256": "86f76a416d05252e354c1676631f0926bce1b0e71e90aa9026e7127617fe4eeb",
+    "operationCount": 15,
+    "operationIdsSha256": "5b8ee0a071c5c0b2686f61e3b8ea7495811435a852ac82b59603845f648d9b97"
+  },
+  "workPackages": [
+    {
+      "acceptanceReceipt": "required-not-produced",
+      "dependencies": [],
+      "id": "clu-000291-core",
+      "occurrenceIds": [
+        "occ-symbol-1f6d0509a85609a7208a9a90",
+        "occ-symbol-3eb5f7e3e0aab4f46addddbb",
+        "occ-symbol-4c901b90b99be3f91d25483e",
+        "occ-symbol-85c2e19aaf9f907126244754",
+        "occ-symbol-8d235b9887ad83c495005cd5",
+        "occ-symbol-af6bba50a3595da1e1014fef",
+        "occ-symbol-cd0c76bd664c34331f97aba7",
+        "occ-symbol-d228c3e5279b949da74cd378",
+        "occ-symbol-de8959087dd63fbbe876c6e9",
+        "occ-symbol-e13a1f521092bcedeaa7c951",
+        "occ-symbol-f9792e8a042844b297edc656",
+        "occ-symbol-ff59d6fa5e860694825e3be6"
+      ],
+      "operationIds": [
+        "op-07d2023d399f09eb032a8e02",
+        "op-0c5df30dd2ae8c88994160f2",
+        "op-1ac3aeec9274f7f3f46110af",
+        "op-369d01eec759efbc04f78bd8",
+        "op-381af6aef68b5871ba2daf50",
+        "op-50a58db5c86c32786b6e0961",
+        "op-79a2daa0709aa505c7dc1a80",
+        "op-8e96551d382fe5229691349d",
+        "op-ca3716da09e7f9c9e680226a",
+        "op-cd3b40a9674875f0dcc6d4b7",
+        "op-d0fc987f164adc27b9869074",
+        "op-e2381a9035a0cd6a2f9fdb89"
+      ]
+    },
+    {
+      "acceptanceReceipt": "required-not-produced",
+      "dependencies": [
+        "clu-000291-core"
+      ],
+      "id": "clu-000291-rng",
+      "occurrenceIds": [
+        "occ-symbol-f44c080a6e9ca934c9cd8ec6"
+      ],
+      "operationIds": [
+        "op-e665403afd8a1133464394b4"
+      ]
+    },
+    {
+      "acceptanceReceipt": "required-not-produced",
+      "dependencies": [
+        "clu-000291-core"
+      ],
+      "id": "clu-000291-plot",
+      "occurrenceIds": [
+        "occ-symbol-4c6e231a67b84b17d059974d"
+      ],
+      "operationIds": [
+        "op-bb7da8d59949200b0bf7232c"
+      ]
+    },
+    {
+      "acceptanceReceipt": "required-not-produced",
+      "dependencies": [
+        "clu-000291-core"
+      ],
+      "id": "clu-000291-safe-serialization",
+      "occurrenceIds": [
+        "occ-symbol-b56c69182df77673c6623429"
+      ],
+      "operationIds": [
+        "op-fc2744c21c32ebd23324fb82"
+      ]
+    },
+    {
+      "acceptanceReceipt": "required-not-produced",
+      "dependencies": [
+        "clu-000291-core",
+        "clu-000291-plot",
+        "clu-000291-rng",
+        "clu-000291-safe-serialization"
+      ],
+      "id": "clu-000291-platform-receipts",
+      "occurrenceIds": [
+        "occ-symbol-1f6d0509a85609a7208a9a90",
+        "occ-symbol-3eb5f7e3e0aab4f46addddbb",
+        "occ-symbol-4c6e231a67b84b17d059974d",
+        "occ-symbol-4c901b90b99be3f91d25483e",
+        "occ-symbol-85c2e19aaf9f907126244754",
+        "occ-symbol-8d235b9887ad83c495005cd5",
+        "occ-symbol-af6bba50a3595da1e1014fef",
+        "occ-symbol-b56c69182df77673c6623429",
+        "occ-symbol-cd0c76bd664c34331f97aba7",
+        "occ-symbol-d228c3e5279b949da74cd378",
+        "occ-symbol-de8959087dd63fbbe876c6e9",
+        "occ-symbol-e13a1f521092bcedeaa7c951",
+        "occ-symbol-f44c080a6e9ca934c9cd8ec6",
+        "occ-symbol-f9792e8a042844b297edc656",
+        "occ-symbol-ff59d6fa5e860694825e3be6"
+      ],
+      "operationIds": [
+        "op-07d2023d399f09eb032a8e02",
+        "op-0c5df30dd2ae8c88994160f2",
+        "op-1ac3aeec9274f7f3f46110af",
+        "op-369d01eec759efbc04f78bd8",
+        "op-381af6aef68b5871ba2daf50",
+        "op-50a58db5c86c32786b6e0961",
+        "op-79a2daa0709aa505c7dc1a80",
+        "op-8e96551d382fe5229691349d",
+        "op-bb7da8d59949200b0bf7232c",
+        "op-ca3716da09e7f9c9e680226a",
+        "op-cd3b40a9674875f0dcc6d4b7",
+        "op-d0fc987f164adc27b9869074",
+        "op-e2381a9035a0cd6a2f9fdb89",
+        "op-e665403afd8a1133464394b4",
+        "op-fc2744c21c32ebd23324fb82"
+      ]
+    }
+  ]
+}

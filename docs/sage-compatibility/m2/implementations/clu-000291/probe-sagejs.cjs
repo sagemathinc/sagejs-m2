@@ -42,10 +42,8 @@ function sha256(relative) {
   return crypto.createHash("sha256").update(fs.readFileSync(path.join(root, relative))).digest("hex");
 }
 
-console.log(
-  JSON.stringify({
+const observed = {
     schemaVersion: 1,
-    commit: spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).stdout.trim(),
     sourceHashes: {
       builtins: sha256("src/baselib/builtins.py"),
       graphics: sha256("src/baselib/graphics.py"),
@@ -56,5 +54,16 @@ console.log(
     timeSeriesCapabilities: { sum: false, list: false, mutableIndexing: true },
     conclusion:
       "Sage.js has reusable mutable TimeSeries and plotting primitives, but no selected HMM symbols and a non-GMP seeded stream",
-  }),
-);
+};
+
+if (process.argv[2] === "--check") {
+  assert.ok(process.argv.length <= 4, "usage: probe-sagejs.cjs --check [fixture]");
+  const fixture = path.resolve(
+    root,
+    process.argv[3] || "docs/sage-compatibility/m2/implementations/clu-000291/sagejs-baseline.json",
+  );
+  assert.deepEqual(observed, JSON.parse(fs.readFileSync(fixture, "utf8")));
+} else {
+  assert.equal(process.argv.length, 2, "usage: probe-sagejs.cjs [--check [fixture]]");
+  console.log(JSON.stringify(observed));
+}
