@@ -54,6 +54,16 @@ def main() -> None:
     g = (x + y).function(x, y)
     h = (-y).function(y)
 
+    class DuckCallable:
+        def is_callable(self) -> bool:
+            return True
+
+        def arguments(self) -> tuple[object, ...]:
+            return (x,)
+
+        def variables(self) -> tuple[object, ...]:
+            return (x, y)
+
     style_inputs = [
         (":", "short"),
         (":", "long"),
@@ -84,6 +94,7 @@ def main() -> None:
         ("callable-plus-symbol", (f, z)),
         ("plain-expressions", (x + y, x - y)),
         ("single-expression", x + y),
+        ("duck-lookalike", DuckCallable()),
         ("constant", 5),
     ]:
         variables, free_variables = unify_arguments(functions)
@@ -127,6 +138,9 @@ def main() -> None:
         "styles": styles,
         "invalidStyle": error_fact(
             lambda: get_matplotlib_linestyle("isthissage", "long")
+        ),
+        "nonStringStyle": error_fact(
+            lambda: get_matplotlib_linestyle(3, "short")
         ),
         "unifyArguments": unify_cases,
         "grid": {

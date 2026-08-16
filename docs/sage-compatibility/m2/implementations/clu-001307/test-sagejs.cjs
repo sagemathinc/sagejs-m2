@@ -93,6 +93,10 @@ test("Sage-compatible plot misc utilities", async () => {
       session.evaluate("get_matplotlib_linestyle('isthissage', 'long')"),
       new RegExp(oracle.facts.invalidStyle.message.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
     );
+    await assert.rejects(
+      session.evaluate("get_matplotlib_linestyle(3, 'short')"),
+      new RegExp(oracle.facts.nonStringStyle.message.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+    );
 
     await session.evaluate(
       [
@@ -100,6 +104,10 @@ test("Sage-compatible plot misc utilities", async () => {
         "f(x,y)=x+y-z",
         "g(x,y)=x+y",
         "h(y)=-y",
+        "class DuckCallable:",
+        "    def is_callable(self): return True",
+        "    def arguments(self): return (x,)",
+        "    def variables(self): return (x,y)",
       ].join("\n"),
     );
     const unifySources = {
@@ -108,6 +116,7 @@ test("Sage-compatible plot misc utilities", async () => {
       "callable-plus-symbol": "(f,z)",
       "plain-expressions": "(x+y,x-y)",
       "single-expression": "x+y",
+      "duck-lookalike": "DuckCallable()",
       constant: "5",
     };
     for (const fact of oracle.facts.unifyArguments) {

@@ -175,7 +175,10 @@ def get_matplotlib_linestyle(linestyle: Any, return_type: str) -> Any:
     if linestyle is None:
         return None
 
-    style = str(linestyle)
+    if not hasattr(linestyle, "startswith"):
+        type_name = str(type(linestyle))[8:-2].split(".")[-1]
+        raise AttributeError("'" + type_name + "' object has no attribute 'startswith'")
+    style = linestyle
     if style.startswith("default"):
         return get_matplotlib_linestyle(style[len("default") :], "short")
     if style.startswith("steps"):
@@ -235,31 +238,32 @@ def unify_arguments(
     funcs: Any,
 ) -> "tuple[tuple[Any, ...], tuple[Any, ...]]":
     r"""Return all variables and the subset free in the supplied functions."""
+    ce = runtime.reflect.get(
+        runtime.global_object,
+        "CallableExpression",
+    )
+
     function_values = list(funcs) if isinstance(funcs, (list, tuple)) else [funcs]
     variables = []
     free_variables = []
 
     for function_value in function_values:
         function_arguments = ()
-        value_kind = runtime.jstype(function_value)
-        arguments_method = None
-        variables_method = None
-        if value_kind in ("object", "function"):
-            arguments_method = getattr(function_value, "arguments", None)
-            variables_method = getattr(function_value, "variables", None)
-        if callable(arguments_method):
-            function_arguments = tuple(
-                runtime.reflect.apply(arguments_method, function_value, [])
-            )
+        if isinstance(function_value, ce):
+            function_arguments = tuple(function_value._arguments_tuple())
             variables += list(function_arguments)
-        if callable(variables_method):
+
+        try:
             argument_names = {
                 _variable_key(argument) for argument in function_arguments
             }
-            for variable in runtime.reflect.apply(variables_method, function_value, []):
+            vm = getattr(function_value, "variables")  # noqa: B009
+            for variable in vm():
                 if _variable_key(variable) not in argument_names:
                     variables.append(variable)
                     free_variables.append(variable)
+        except AttributeError:
+            pass
 
     return (
         _distinct_sorted_variables(variables),
@@ -330,12 +334,11 @@ def _grid_fast_callable(
             return FastCallablePlotWrapper(compiled, imaginary_tolerance)
 
     if value_kind == "function":
+        sm = __import__("sagejs._baselib.symbolic", fromlist=["cos"])
         for symbolic_name in (
             "sin cos tan arcsin arccos arctan sinh cosh tanh exp log ln sqrt"
-        ).split():
-            symbolic_function = runtime.reflect.get(
-                runtime.global_object, symbolic_name
-            )
+        ).split(" "):
+            symbolic_function = getattr(sm, symbolic_name, None)
             if function_value is symbolic_function:
                 expression = runtime.reflect.apply(
                     function_value,

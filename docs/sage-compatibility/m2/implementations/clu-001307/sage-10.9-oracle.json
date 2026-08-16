@@ -95,6 +95,10 @@
       "message": "WARNING: Unrecognized linestyle 'isthissage'. Possible linestyle options are:\n{'solid', 'dashed', 'dotted', dashdot', 'None'}, respectively {'-', '--', ':', '-.', ''}",
       "type": "ValueError"
     },
+    "nonStringStyle": {
+      "message": "'int' object has no attribute 'startswith'",
+      "type": "AttributeError"
+    },
     "styles": [
       {
         "linestyle": ":",
@@ -211,6 +215,17 @@
         ]
       },
       {
+        "freeVariables": [
+          "x",
+          "y"
+        ],
+        "name": "duck-lookalike",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
         "freeVariables": [],
         "name": "constant",
         "variables": []
@@ -223,7 +238,7 @@
       "smallImaginary": 0.0
     }
   },
-  "factsSha256": "cd66c7004e61fb9e94ddfeef1039fe30523528dfd7f9e55f7057bd8552a0cc23",
+  "factsSha256": "2ad3b6f9bc474d3f741fc8064473b862aae82b71fd78b92ee4d2ccfa0658b5e9",
   "sageVersion": "10.9",
   "schemaVersion": 1,
   "source": "src/sage/plot/misc.py",
