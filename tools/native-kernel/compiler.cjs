@@ -385,9 +385,11 @@ function unixPrefixMapFlags(pathMappings) {
 function windowsPathMapFlags(pathMappings) {
   return [
     "/Brepro",
-    ...pathMappings.map(([physical, logical]) =>
-      `/pathmap:${physical}=${logical}`
-    ),
+    ...pathMappings.flatMap(([physical, logical]) => [
+      `/clang:-ffile-prefix-map=${physical}=${logical}`,
+      `/clang:-fdebug-prefix-map=${physical}=${logical}`,
+      `/clang:-fmacro-prefix-map=${physical}=${logical}`,
+    ]),
   ];
 }
 

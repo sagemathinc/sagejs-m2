@@ -130,7 +130,9 @@ jobs:
           pnpm --dir packages/flint build:addon
 
       - name: Build current source
-        run: pnpm build
+        run: >-
+          pnpm build &&
+          pnpm --dir packages/flint build:ffi
 
       - name: Validate strict mathematical source
         run: pnpm test:baselib:strict
