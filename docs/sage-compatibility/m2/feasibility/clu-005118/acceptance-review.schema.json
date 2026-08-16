@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-pq-tree-acceptance-review-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "decision", "finalDisposition", "reviewerTask", "reviewedTip", "platformRunId", "platformRunHead", "platforms", "mutationTests", "testedFileReceiptsCanonicalSha256", "semanticReviewPreserved", "checks", "artifactReceipts", "findings"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-pq-tree-independent-acceptance-review"},
+    "clusterId": {"const": "clu-005118"},
+    "decision": {"const": "APPROVE"},
+    "finalDisposition": {"const": "accepted-implementation"},
+    "reviewerTask": {"const": "/root/resume_cremona/review_pq_platform_ci"},
+    "reviewedTip": {"const": "21df7f1b07263a9c0f62c22a2cad6dd5f15447b8"},
+    "platformRunId": {"const": 31964566198},
+    "platformRunHead": {"const": "4185547191f93270dce5af552f113efd4ec91826"},
+    "platforms": {"const": ["linux-x64", "linux-arm64", "windows-x64-native", "macos-arm64"]},
+    "mutationTests": {"const": 53},
+    "testedFileReceiptsCanonicalSha256": {"const": "af26be1674f687fdcc96c6681901c11ee33357a63ce965395a26b498e6727eac"},
+    "semanticReviewPreserved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer", "decision", "reviewedTip"],
+      "properties": {
+        "reviewer": {"const": "/root/review_pq_trees"},
+        "decision": {"const": "APPROVE"},
+        "reviewedTip": {"const": "e27454db246e6222f628f7afba3f4a782aff0936"}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["liveGithubRunAndJobs", "exactPerJobStepsAndTimestamps", "testedFileReceipts", "semanticToRunToIntegrationAncestry", "reviewedToIntegratedDelta", "closedSchemaAndChecker", "adversarialMutationMatrix"],
+      "properties": {
+        "liveGithubRunAndJobs": {"const": "passed-4-of-4-exact"},
+        "exactPerJobStepsAndTimestamps": {"const": "passed-20-of-20-exact"},
+        "testedFileReceipts": {"const": "passed-14-of-14-exact"},
+        "semanticToRunToIntegrationAncestry": {"const": "passed"},
+        "reviewedToIntegratedDelta": {"const": "passed-three-strict-zip-invariants-and-evidence-hash-refresh-only"},
+        "closedSchemaAndChecker": {"const": "passed"},
+        "adversarialMutationMatrix": {"const": "passed-53-of-53-rejected"}
+      }
+    },
+    "artifactReceipts": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/file"}},
+    "findings": {"type": "array", "minItems": 0, "maxItems": 0, "items": false}
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gitBlob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  }
+}
