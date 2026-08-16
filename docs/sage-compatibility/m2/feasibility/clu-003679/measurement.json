@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-measurement",
+  "clusterId": "clu-003679",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageSourcePath": "src/sage/quadratic_forms/ternary.pyx",
+    "sageSourceSha256": "31827088a588a05d4c67e2667d53172fc25c4ea6b241c7476f2d2badf787e564",
+    "sagejsCommit": "ec605b8bb13f123e11eb7d7e0368e56aaebea07e"
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "machine": "x86_64",
+    "logicalCpus": 60,
+    "python": "3.12.13"
+  },
+  "execution": {
+    "processIsolation": "one-sage-process-per-semantic-group",
+    "externalHardCaps": true,
+    "pythonHashSeed": 0,
+    "fixedRandomSeed": 20260816
+  },
+  "inputs": {
+    "runnerSha256": "9293c3821ed8684c6b13511c7badf43cd5e3a4d6c1edc536934b7cd99f552f00",
+    "probeSha256": "e8f4a70c1db9fa0d85f40a34ae4bc6017e06f392b878ee9cb50d8ce52fc38166",
+    "scopeSha256": "8493fa5e7f395f4887f6e55c7c7d0b64029e577117643db5ffccf6d1a9ea8ffe"
+  },
+  "results": [
+    {
+      "caseId": "primitive-arithmetic",
+      "capSeconds": 30,
+      "status": "passed",
+      "isolatedWallNanoseconds": 1077027552,
+      "stdoutSha256": "2e859a16494ba065f5cec34833d0164c032d4bcbc1f0e1f854a1525e4530b7b1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "primitive-arithmetic",
+        "maxRssKilobytes": 222752,
+        "observations": {
+          "basicLemma": 2,
+          "basicLemmaVector": [
+            0,
+            1,
+            0
+          ],
+          "evaluate": 1105,
+          "extend": [
+            {
+              "determinant": 2,
+              "expectedDeterminant": 2,
+              "firstColumn": [
+                6,
+                4,
+                12
+              ],
+              "matrix": [
+                6,
+                1,
+                0,
+                4,
+                1,
+                0,
+                12,
+                0,
+                1
+              ],
+              "vector": [
+                6,
+                4,
+                12
+              ]
+            },
+            {
+              "determinant": 2,
+              "expectedDeterminant": 2,
+              "firstColumn": [
+                -12,
+                20,
+                30
+              ],
+              "matrix": [
+                -12,
+                1,
+                0,
+                20,
+                -2,
+                1,
+                30,
+                0,
+                -7
+              ],
+              "vector": [
+                -12,
+                20,
+                30
+              ]
+            },
+            {
+              "determinant": 1,
+              "expectedDeterminant": 1,
+              "firstColumn": [
+                0,
+                0,
+                1
+              ],
+              "matrix": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "vector": [
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "determinant": 2,
+              "expectedDeterminant": 2,
+              "firstColumn": [
+                0,
+                0,
+                -2
+              ],
+              "matrix": [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                -2,
+                0,
+                0
+              ],
+              "vector": [
+                0,
+                0,
+                -2
+              ]
+            }
+          ],
+          "primitivize": [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              6,
+              2,
+              1
+            ]
+          ],
+          "redMfact": [
+            0,
+            9,
+            10,
+            -1
+          ]
+        },
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 644690,
+          "cpuNanoseconds": 7169559965,
+          "importNanoseconds": 871284743,
+          "wallNanoseconds": 871942734
+        }
+      }
+    },
+    {
+      "caseId": "reduction",
+      "capSeconds": 30,
+      "status": "passed",
+      "isolatedWallNanoseconds": 1100318112,
+      "stdoutSha256": "4a9a764ee261d7b09f346fbe4a4f4bd63694617c853e0b737f2ae9fc6f51f0c2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "reduction",
+        "maxRssKilobytes": 223364,
+        "observations": {
+          "cases": [
+            {
+              "determinant": 1,
+              "discriminantPreserved": true,
+              "eisensteinReduced": true,
+              "equivalent": true,
+              "input": [
+                293,
+                315,
+                756,
+                908,
+                929,
+                522
+              ],
+              "reduced": [
+                1,
+                2,
+                2,
+                -1,
+                0,
+                -1
+              ],
+              "transform": [
+                -54,
+                137,
+                -38,
+                -23,
+                58,
+                -16,
+                47,
+                -119,
+                33
+              ],
+              "withoutMatrix": [
+                1,
+                2,
+                2,
+                -1,
+                0,
+                -1
+              ]
+            },
+            {
+              "determinant": 1,
+              "discriminantPreserved": true,
+              "eisensteinReduced": true,
+              "equivalent": true,
+              "input": [
+                1,
+                2,
+                2,
+                -1,
+                0,
+                -1
+              ],
+              "reduced": [
+                1,
+                2,
+                2,
+                -1,
+                0,
+                -1
+              ],
+              "transform": [
+                1,
+                -1,
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                -1
+              ],
+              "withoutMatrix": [
+                1,
+                2,
+                2,
+                -1,
+                0,
+                -1
+              ]
+            },
+            {
+              "determinant": 1,
+              "discriminantPreserved": true,
+              "eisensteinReduced": true,
+              "equivalent": true,
+              "input": [
+                17,
+                23,
+                41,
+                -19,
+                11,
+                -7
+              ],
+              "reduced": [
+                17,
+                23,
+                41,
+                19,
+                11,
+                7
+              ],
+              "transform": [
+                -1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                -1
+              ],
+              "withoutMatrix": [
+                17,
+                23,
+                41,
+                19,
+                11,
+                7
+              ]
+            },
+            {
+              "determinant": 1,
+              "discriminantPreserved": true,
+              "eisensteinReduced": true,
+              "equivalent": true,
+              "input": [
+                293000003,
+                315000005,
+                756000011,
+                908000013,
+                929000017,
+                522000019
+              ],
+              "reduced": [
+                1002091,
+                2000961,
+                2004659,
+                -1004232,
+                -993755,
+                -2837
+              ],
+              "transform": [
+                54,
+                -38,
+                83,
+                23,
+                -16,
+                35,
+                -47,
+                33,
+                -72
+              ],
+              "withoutMatrix": [
+                1002091,
+                2000961,
+                2004659,
+                -1004232,
+                -993755,
+                -2837
+              ]
+            }
+          ]
+        },
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 605700,
+          "cpuNanoseconds": 7129144542,
+          "importNanoseconds": 880114013,
+          "wallNanoseconds": 880733184
+        }
+      }
+    },
+    {
+      "caseId": "zero-enumeration",
+      "capSeconds": 30,
+      "status": "passed",
+      "isolatedWallNanoseconds": 1140082821,
+      "stdoutSha256": "d12581a5a699fd6499861a43f18b38a78f54c7f6183839faded063a4a797ac54",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "zero-enumeration",
+        "maxRssKilobytes": 224484,
+        "observations": {
+          "cases": [
+            {
+              "allPrimitive": true,
+              "allZeros": true,
+              "count": 3,
+              "first": [
+                0,
+                0,
+                1
+              ],
+              "prime": 2,
+              "uniqueCount": 3
+            },
+            {
+              "allPrimitive": true,
+              "allZeros": true,
+              "count": 12,
+              "first": [
+                3,
+                0,
+                1
+              ],
+              "prime": 11,
+              "uniqueCount": 12
+            },
+            {
+              "allPrimitive": true,
+              "allZeros": true,
+              "count": 102,
+              "first": [
+                1,
+                -12,
+                1
+              ],
+              "prime": 101,
+              "uniqueCount": 102
+            },
+            {
+              "allPrimitive": true,
+              "allZeros": true,
+              "count": 1010,
+              "first": [
+                0,
+                32,
+                1
+              ],
+              "prime": 1009,
+              "uniqueCount": 1010
+            }
+          ],
+          "expandedCount": 1010,
+          "mod2Exact": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "oddSeed": [
+            1000,
+            777,
+            1
+          ],
+          "oddSeedIsZero": true
+        },
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 16321230,
+          "cpuNanoseconds": 7163072153,
+          "importNanoseconds": 884533643,
+          "wallNanoseconds": 900873284
+        }
+      }
+    },
+    {
+      "caseId": "form-enumeration",
+      "capSeconds": 30,
+      "status": "passed",
+      "isolatedWallNanoseconds": 1008627423,
+      "stdoutSha256": "8d9bc999b767c63e3558d61733eb0e388296de876bd4c28bf0c3c30efac7fc5e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "form-enumeration",
+        "maxRssKilobytes": 223092,
+        "observations": {
+          "fixtures": [
+            {
+              "all": [
+                [
+                  1,
+                  1,
+                  3,
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  4,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "certificates": [
+                {
+                  "discriminant": 11,
+                  "level": 44,
+                  "reduced": true
+                },
+                {
+                  "discriminant": 11,
+                  "level": 44,
+                  "reduced": true
+                }
+              ],
+              "discriminant": 11,
+              "level": 44,
+              "one": [
+                1,
+                1,
+                3,
+                0,
+                -1,
+                0
+              ]
+            },
+            {
+              "all": [
+                [
+                  3,
+                  15,
+                  15,
+                  -14,
+                  -2,
+                  -2
+                ],
+                [
+                  4,
+                  11,
+                  12,
+                  0,
+                  -4,
+                  0
+                ]
+              ],
+              "certificates": [
+                {
+                  "discriminant": 1936,
+                  "level": 44,
+                  "reduced": true
+                },
+                {
+                  "discriminant": 1936,
+                  "level": 44,
+                  "reduced": true
+                }
+              ],
+              "discriminant": 1936,
+              "level": 44,
+              "one": [
+                3,
+                15,
+                15,
+                -14,
+                -2,
+                -2
+              ]
+            },
+            {
+              "all": [],
+              "certificates": [],
+              "discriminant": 22,
+              "level": 44,
+              "one": null
+            }
+          ],
+          "invalidInputErrors": [
+            {
+              "message": "There are no ternary forms of this level and discriminant",
+              "type": "ValueError"
+            },
+            {
+              "message": "There are no ternary forms of this level and discriminant",
+              "type": "ValueError"
+            }
+          ]
+        },
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 1611280,
+          "cpuNanoseconds": 7062958026,
+          "importNanoseconds": 824767644,
+          "wallNanoseconds": 826397404
+        }
+      }
+    },
+    {
+      "caseId": "p-neighbor",
+      "capSeconds": 30,
+      "status": "passed",
+      "isolatedWallNanoseconds": 1114902662,
+      "stdoutSha256": "ac14bb1c18a52cd6a3b79737abee87b5bc8e2c5e95cf84d793b91c6d9adc29f9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "p-neighbor",
+        "maxRssKilobytes": 224344,
+        "observations": {
+          "matrixCertificate": {
+            "coefficients": [
+              1,
+              2,
+              4,
+              -1,
+              -1,
+              0
+            ],
+            "discriminantPreserved": true,
+            "equivalent": true,
+            "matrix": [
+              "-1",
+              "-5/11",
+              "7/11",
+              "0",
+              "-10/11",
+              "3/11",
+              "0",
+              "-3/11",
+              "13/11"
+            ],
+            "reduced": true
+          },
+          "neighbors": [
+            {
+              "coefficients": [
+                1,
+                3,
+                3,
+                -2,
+                0,
+                -1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                0,
+                -5,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                3,
+                3,
+                -2,
+                0,
+                -1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                0,
+                2,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                2,
+                4,
+                -1,
+                -1,
+                0
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                1,
+                3,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                1,
+                10,
+                1,
+                1,
+                1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                1,
+                9,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                3,
+                3,
+                -2,
+                0,
+                -1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                2,
+                2,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                2,
+                4,
+                -1,
+                -1,
+                0
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                2,
+                3,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                3,
+                3,
+                -2,
+                0,
+                -1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                6,
+                1,
+                0
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                2,
+                4,
+                -1,
+                -1,
+                0
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                6,
+                4,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                3,
+                3,
+                -2,
+                0,
+                -1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                6,
+                6,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                1,
+                10,
+                1,
+                1,
+                1
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                8,
+                9,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                2,
+                4,
+                -1,
+                -1,
+                0
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                9,
+                4,
+                1
+              ]
+            },
+            {
+              "coefficients": [
+                1,
+                2,
+                4,
+                -1,
+                -1,
+                0
+              ],
+              "discriminant": 29,
+              "reduced": true,
+              "vector": [
+                9,
+                7,
+                1
+              ]
+            }
+          ],
+          "prime": 11,
+          "zeroCount": 12
+        },
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 7517680,
+          "cpuNanoseconds": 7035862869,
+          "importNanoseconds": 888410323,
+          "wallNanoseconds": 895943384
+        }
+      }
+    },
+    {
+      "caseId": "benchmark",
+      "capSeconds": 120,
+      "status": "passed",
+      "isolatedWallNanoseconds": 8380101369,
+      "stdoutSha256": "e4671255571ead41141f3753e73b0d5d3dbcfe61f0c5a7355f8666d8dce01ec2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "benchmark",
+        "maxRssKilobytes": 224308,
+        "observations": {
+          "evaluateLadder": [
+            {
+              "iterations": 10000,
+              "maximumNanoseconds": 22194140,
+              "medianNanoseconds": 22177040,
+              "minimumNanoseconds": 21638730,
+              "repetitions": 3,
+              "resultSummary": 109558457
+            },
+            {
+              "iterations": 100000,
+              "maximumNanoseconds": 220888708,
+              "medianNanoseconds": 215978099,
+              "minimumNanoseconds": 215697758,
+              "repetitions": 3,
+              "resultSummary": 1098269623
+            },
+            {
+              "iterations": 1000000,
+              "maximumNanoseconds": 2208235863,
+              "medianNanoseconds": 2165938254,
+              "minimumNanoseconds": 2162979434,
+              "repetitions": 3,
+              "resultSummary": 10985778107
+            }
+          ],
+          "formEnumerationLadder": [
+            {
+              "discriminant": 11,
+              "level": 44,
+              "maximumNanoseconds": 262050,
+              "medianNanoseconds": 35710,
+              "minimumNanoseconds": 31500,
+              "repetitions": 5,
+              "resultSummary": 2
+            },
+            {
+              "discriminant": 1936,
+              "level": 44,
+              "maximumNanoseconds": 209270,
+              "medianNanoseconds": 152960,
+              "minimumNanoseconds": 149040,
+              "repetitions": 5,
+              "resultSummary": 2
+            },
+            {
+              "discriminant": 43,
+              "level": 172,
+              "maximumNanoseconds": 81410,
+              "medianNanoseconds": 62610,
+              "minimumNanoseconds": 61910,
+              "repetitions": 5,
+              "resultSummary": 3
+            }
+          ],
+          "reductionLadder": [
+            {
+              "coefficientScale": 1,
+              "maximumNanoseconds": 36590,
+              "medianNanoseconds": 3900,
+              "minimumNanoseconds": 3740,
+              "repetitions": 9,
+              "resultSummary": [
+                1,
+                2,
+                2,
+                -1,
+                0,
+                -1
+              ]
+            },
+            {
+              "coefficientScale": 1000000,
+              "maximumNanoseconds": 20620,
+              "medianNanoseconds": 5660,
+              "minimumNanoseconds": 5450,
+              "repetitions": 9,
+              "resultSummary": [
+                1000000,
+                2000000,
+                2000000,
+                -1000000,
+                0,
+                -1000000
+              ]
+            },
+            {
+              "coefficientScale": 1000000000000,
+              "maximumNanoseconds": 15720,
+              "medianNanoseconds": 8980,
+              "minimumNanoseconds": 8170,
+              "repetitions": 9,
+              "resultSummary": [
+                1000000000000,
+                2000000000000,
+                2000000000000,
+                -1000000000000,
+                0,
+                -1000000000000
+              ]
+            }
+          ],
+          "zeroEnumerationLadder": [
+            {
+              "maximumNanoseconds": 3780750,
+              "medianNanoseconds": 684269,
+              "minimumNanoseconds": 683671,
+              "prime": 101,
+              "repetitions": 3,
+              "resultSummary": 102
+            },
+            {
+              "maximumNanoseconds": 4003371,
+              "medianNanoseconds": 3689640,
+              "minimumNanoseconds": 3459600,
+              "prime": 1009,
+              "repetitions": 3,
+              "resultSummary": 1010
+            },
+            {
+              "maximumNanoseconds": 17820630,
+              "medianNanoseconds": 17405100,
+              "minimumNanoseconds": 17254990,
+              "prime": 5003,
+              "repetitions": 3,
+              "resultSummary": 5004
+            }
+          ]
+        },
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 7326520176,
+          "cpuNanoseconds": 14304144569,
+          "importNanoseconds": 837558354,
+          "wallNanoseconds": 8164091820
+        }
+      }
+    }
+  ],
+  "doctest": {
+    "status": "passed",
+    "tests": 111,
+    "reportedWallSeconds": 0.07,
+    "isolatedWallNanoseconds": 2547287111,
+    "stdoutSha256": "667fed8a0a513b14bf6d3e7058e0eff6061badffb58ffe1b57844f7e9068ef8d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "randomSeed": 20260816,
+    "command": "python -m sage.doctest --long --warn-long 5 --random-seed 20260816 <pinned-source>"
+  }
+}

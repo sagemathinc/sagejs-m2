@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-provider-measurement",
+  "clusterId": "clu-003679",
+  "evidenceKind": "linux-x86-64-elf-symbol-interposition-boundary-count",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagejsCommit": "ec605b8bb13f123e11eb7d7e0368e56aaebea07e"
+  },
+  "inputs": {
+    "runnerSha256": "9cc43c3b41ff3d9b222dad52a66f4b5d3c44ad3df003cab3b6aac670fc69d644",
+    "probeSha256": "e8f4a70c1db9fa0d85f40a34ae4bc6017e06f392b878ee9cb50d8ce52fc38166",
+    "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
+    "scopeSha256": "8493fa5e7f395f4887f6e55c7c7d0b64029e577117643db5ffccf6d1a9ea8ffe"
+  },
+  "interposer": {
+    "architecture": "x86_64-sysv-elf",
+    "symbolCount": 1287,
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    },
+    "symbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7"
+  },
+  "collectorCoverage": {
+    "coveredProviders": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "uncoveredForbiddenProviders": [
+      "maxima"
+    ],
+    "zeroSemantics": "An omitted covered provider has zero interposed calls in that phase; an uncovered provider has no numeric zero claim."
+  },
+  "execution": {
+    "pythonBoundaryProfilerEnabled": false,
+    "processIsolation": "one-sage-process-per-semantic-group",
+    "externalHardCaps": true
+  },
+  "results": [
+    {
+      "caseId": "primitive-arithmetic",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1082456852,
+      "stdoutSha256": "770adad2ee6acff3a6eaac80b01a31655482199a970a359d23332888b57457e1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "reduction",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1151761281,
+      "stdoutSha256": "8662f63d441129cb6c570f6960856ded94ea3e0e4c782a4ff83b884bc5f1810d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "provider-zero-two",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1168603611,
+      "stdoutSha256": "6627eda129c40683bcf717bfdfcec341275347cc132fef9777e545ab52f92dbd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "provider-pseudorandom",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1152194521,
+      "stdoutSha256": "41c043bcfb4e63d814e50bb1184c1c29753ecf30ab46f38190c95ce12b3012da",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {
+        "pari": 7
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12c157",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa67ad",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 2
+        }
+      ],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "provider-zero-expansion",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1223456762,
+      "stdoutSha256": "9250d3821030e244103f0660d465e17f5eaf8f05638e503703343a8ef68ef11c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "provider-zero-wrapper",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1115338732,
+      "stdoutSha256": "35228cf77102b7cc6784bc5d1513a40bef87b201e249fcc6b3e7a2e30fcd07ba",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {
+        "pari": 7
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "Zn_issquare",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12c157",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcloneref",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa67ad",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 2
+        }
+      ],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "form-enumeration",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1077200472,
+      "stdoutSha256": "f13c507e3f254fa7c803af3b50800bd2224e50e9c46880e3b669593c2e8f2532",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "rawFiles": 3
+    },
+    {
+      "caseId": "p-neighbor",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1044810882,
+      "stdoutSha256": "dc8af4056d6c6cc83598927f33e778c5ea1372bd522c80fd2aa96fdde4065914",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": [],
+      "rawFiles": 3
+    }
+  ]
+}
