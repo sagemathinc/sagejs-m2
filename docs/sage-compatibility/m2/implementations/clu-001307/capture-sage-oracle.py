@@ -17,8 +17,22 @@ from sage.plot.misc import (
 )
 
 
+def normalized(value: object) -> object:
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, list):
+        return [normalized(item) for item in value]
+    if isinstance(value, tuple):
+        return [normalized(item) for item in value]
+    if isinstance(value, dict):
+        return {key: normalized(item) for key, item in value.items()}
+    return value
+
+
 def canonical(value: object) -> bytes:
-    return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    return (
+        json.dumps(normalized(value), sort_keys=True, separators=(",", ":")) + "\n"
+    ).encode()
 
 
 def error_fact(callback: object) -> dict[str, str]:

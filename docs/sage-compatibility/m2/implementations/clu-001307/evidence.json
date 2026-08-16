@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-cluster-implementation-evidence",
+  "cluster": {
+    "clusterId": "clu-001307",
+    "portfolioId": "plotting",
+    "title": "2D Primitives: Misc",
+    "module": "sage.plot.misc",
+    "operationCount": 4,
+    "occurrenceCount": 4,
+    "workflowId": "workflow-6d937c971a3cb90b7d86f7cb"
+  },
+  "progressDisposition": "implementation-complete-platform-validation-pending",
+  "finalDisposition": "pending",
+  "compatibilityAccepted": false,
+  "implementation": {
+    "commit": "d2e969da84230ece1c83107619db49c7dd702f82",
+    "source": {
+      "path": "src/baselib/graphics.py",
+      "bytes": 202073,
+      "sha256": "e58346fd388ee33091cbbc00262ac127709b20c3e78f435355e759b95ff18ffa",
+      "gitBlob": "98176a58db08cd9e1479abfc0b7ec5a23d3818e6"
+    },
+    "test": {
+      "path": "test/graphics-plot-misc.cjs",
+      "bytes": 5306,
+      "sha256": "422085600beddda111a3a4bc1eb0fffcd6aa41baf2f5e2696ff1ca1dbbd6225e",
+      "gitBlob": "a4fbd0d7777c82f04e52cad3b68d4d4215a0a41f"
+    }
+  },
+  "operationCoverage": [
+    {
+      "operationId": "op-41c1352dbe32965335d7f0c9",
+      "owner": "FastCallablePlotWrapper",
+      "occurrenceCount": 1,
+      "evidence": [
+        "type identity",
+        "real conversion",
+        "imaginary tolerance",
+        "NaN and ValueError behavior"
+      ]
+    },
+    {
+      "operationId": "op-5f85feabb78c823f63816ed2",
+      "owner": "get_matplotlib_linestyle",
+      "occurrenceCount": 1,
+      "evidence": [
+        "short and long forms",
+        "empty and None forms",
+        "drawing-style prefixes",
+        "exact invalid-style error"
+      ]
+    },
+    {
+      "operationId": "op-de9dbbf6791c4b253017f93f",
+      "owner": "setup_for_eval_on_grid",
+      "occurrenceCount": 1,
+      "evidence": [
+        "explicit and inferred variables",
+        "range reversal and step calculation",
+        "callable, symbolic, and constant inputs",
+        "five exact error cases"
+      ]
+    },
+    {
+      "operationId": "op-c10459efe90df3aaecaf5f50",
+      "owner": "unify_arguments",
+      "occurrenceCount": 1,
+      "evidence": [
+        "callable arguments",
+        "free variables",
+        "sorting and deduplication",
+        "constant input"
+      ]
+    }
+  ],
+  "oracle": {
+    "runtime": "/home/user/opt/sage-10.9/bin/python",
+    "source": "src/sage/plot/misc.py",
+    "sourceSha256": "b3612ffbb1eb4ac8841e2c5b93ff4e19350a68e070dcea7920700c6c52665b41",
+    "fixture": "sage-10.9-oracle.json",
+    "fixtureBytes": 5030,
+    "fixtureSha256": "b1f35d7e5b90b9ab7ca840b1999725cdf71637d74a5d4fe1b6621ad4023ca751",
+    "factsSha256": "cd66c7004e61fb9e94ddfeef1039fe30523528dfd7f9e55f7057bd8552a0cc23",
+    "captureCheck": "passed"
+  },
+  "authority": {
+    "workflowStatus": "passed",
+    "workflowCoverageKind": "import-only",
+    "workflowWallNanoseconds": 21834060,
+    "nativeProviderCalls": 0,
+    "recommendedDisposition": "implementation-candidate"
+  },
+  "benchmarks": {
+    "comparisonPolicy": "non-comparable timing boundaries; no ratio",
+    "sizes": [10, 100, 1000, 10000],
+    "repetitions": 7,
+    "sage": {
+      "artifact": "benchmark-sage.json",
+      "sha256": "1f2d3c2dab7d0bbcb1d25cab44d54786599dc3a3e92ee9b4a3300e7cda4c047a",
+      "medianNanoseconds": [320270, 377870, 1436141, 12243580],
+      "peakRssKilobytes": 224168
+    },
+    "sagejs": {
+      "artifact": "benchmark-sagejs.json",
+      "sha256": "88ef0bc40c6f7489bf81760222dbc305480083aa5d74ea304f708a231c28cbb5",
+      "medianNanoseconds": [27753340, 26018170, 27556260, 54407009],
+      "peakRssKilobytes": 262952
+    },
+    "checksumAgreement": "all sizes agree within binary64 rounding"
+  },
+  "resources": {
+    "host": "compute-vm",
+    "cpu": "AMD EPYC 7B13",
+    "logicalCpuCount": 60,
+    "memoryBytes": 253325811712,
+    "newNativeCode": false,
+    "newDependencies": false,
+    "persistentRuntimeStorageBytes": 0
+  },
+  "validation": {
+    "linuxX64": [
+      "pnpm build",
+      "pnpm test:baselib:strict",
+      "node --test test/graphics-plot-misc.cjs test/graphics.cjs",
+      "exact Sage 10.9 oracle capture --check"
+    ],
+    "windowsX64": "pending CI",
+    "linuxArm64": "portable Python path; pending CI",
+    "macosArm64": "portable Python path; pending CI"
+  },
+  "scope": {
+    "arrowOverlap": false,
+    "rendererChanges": false,
+    "knownSemanticDifferences": []
+  }
+}

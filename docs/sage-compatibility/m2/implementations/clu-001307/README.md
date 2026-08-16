@@ -38,3 +38,11 @@ large runtime allocations. Its storage cost is the source, focused tests, and
 small JSON evidence in this directory. Linux x64 is measured on `compute-vm`;
 the code uses only existing portable baselib/runtime primitives and requires
 normal Windows CI validation before final acceptance.
+
+On the dedicated AMD EPYC VM, median Sage timings at 10, 100, 1,000, and
+10,000 samples were 0.320, 0.378, 1.436, and 12.244 ms. Sage.js medians at the
+same sizes were 27.753, 26.018, 27.556, and 54.407 ms, including the persistent
+kernel round trip. Checksums agree at every size within binary64 rounding.
+Peak resident sets for the complete benchmark processes were 224,168 KiB for
+Sage and 262,952 KiB for Sage.js. These measurements demonstrate bounded,
+approximately linear large-input scaling; they do not support a speed ratio.
