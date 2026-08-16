@@ -371,7 +371,7 @@
         "low": 64
       }
     },
-    "integrationTimeStatus": "not-started; this is a bounded-feasibility candidate",
+    "integrationTimeStatus": "not-started; independently reviewed bounded-feasibility result",
     "measuredComputeSeconds": {
       "providerProbes": 6.819182306,
       "sageBenchmark": 0.959877523,
@@ -382,13 +382,13 @@
     "model": "Codex agent; exact deployment model identifier is not exposed to this lane",
     "reasoningClass": "agentic implementation planning plus adversarial algebraic boundary review",
     "reasoningLevel": "high",
-    "reviewCyclesAtCandidate": 0
+    "reviewCyclesAtCandidate": 1
   },
   "evidenceReceipts": {
     "assessmentSource": {
-      "bytes": 16534,
+      "bytes": 16550,
       "path": "docs/sage-compatibility/m2/clusters/clu-005565/assessment-source.json",
-      "sha256": "ccd61170d2d79d1be9481c0869c2bb527ad4d0b328e46a9d92c34d9160df3a19"
+      "sha256": "bf902e7b2a41b7c3d281f30535de02e32d10a26484485bf42e8c0df17fd0f614"
     },
     "benchmark-sage-10.9.json": {
       "bytes": 4670,
@@ -396,9 +396,9 @@
       "sha256": "908b7016b53b8c3c7ded40567b37506b969d552c28760d171adbca249bda9802"
     },
     "generator": {
-      "bytes": 15450,
+      "bytes": 21281,
       "path": "docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py",
-      "sha256": "5050f29cba8736b0c3b9d792e12c61653a69af7cbae877baf5e82e1f0ed43f88"
+      "sha256": "99fdf673bfbc957362eee70570f7d664e985c9e898c552e2bb05d0b2da94ada9"
     },
     "host-resources.json": {
       "bytes": 1208,
@@ -414,6 +414,11 @@
       "bytes": 43747,
       "path": "docs/sage-compatibility/m2/clusters/clu-005565/provider-measurement.json",
       "sha256": "8e549f04feec6b1cb331d510227da52fd67afe742c3b412e7b861445ee1b82cd"
+    },
+    "review-receipt.json": {
+      "bytes": 6236,
+      "path": "docs/sage-compatibility/m2/clusters/clu-005565/review-receipt.json",
+      "sha256": "087f993f95764d3e3ca691ab42433a2ecd13adbf7b7808372c2d570c73b259d0"
     },
     "sage-10.9-oracle.json": {
       "bytes": 25458,
@@ -440,8 +445,8 @@
     "exactAuthorityClosed": true,
     "finitePackageDag": true,
     "fourPlatformFallbackPlanned": true,
+    "independentReviewAccepted": true,
     "measuredPrerequisiteBlockerPresent": true,
-    "reviewPendingIsExplicit": true,
     "sageDifferentialsAndIndependentInvariantsPass": true,
     "sageJsGapFailsClosed": true,
     "wholeCasRuntimeForbidden": true
@@ -2268,6 +2273,154 @@
       "Singular algorithms mres, sres/std/minres, nres/std/minres, and res/std/minres as invoked by the pinned Sage source"
     ]
   },
+  "independentReview": {
+    "acceptedLimitations": [
+      {
+        "id": "bounded-feasibility-not-implementation",
+        "statement": "This receipt approves a bounded-feasibility result, not a Sage.js implementation.",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "frozen-workflow-import-only",
+        "statement": "The frozen production workflow is import-only; semantic and provider authority comes from the separately receipt-bound focused probes.",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "linux-x64-provider-evidence",
+        "statement": "ELF provider evidence is Linux x86-64; four-platform execution remains future implementation acceptance work.",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "maxima-unmeasured",
+        "statement": "Maxima is unmeasured, but the pinned selected source has no Maxima clue.",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "general-exactness-certificates-pending",
+        "statement": "Zero composition is proven on the frozen fixtures; broader image/kernel exactness certificates remain an explicit implementation requirement.",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "forecast-not-measured-time",
+        "statement": "The 64--123 person-day interval is a planning forecast, not measured implementation time.",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "mutable-multigraded-key-error-frozen",
+        "statement": "Sage 10.9's mutable multigraded-key TypeError remains intentionally frozen.",
+        "status": "accepted-qualified-limitation"
+      }
+    ],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-005565",
+    "currentDecision": "accepted",
+    "disposition": "bounded-feasibility",
+    "evidenceBindings": [
+      {
+        "bytes": 5084,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/README.md",
+        "sha256": "8dff9225121f95bdc58056f919f45298ed8bc0162150be4ba15c5b768028c2c3"
+      },
+      {
+        "bytes": 16534,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/assessment-source.json",
+        "sha256": "ccd61170d2d79d1be9481c0869c2bb527ad4d0b328e46a9d92c34d9160df3a19"
+      },
+      {
+        "bytes": 53937,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/assessment-source.schema.json",
+        "sha256": "839570ca31b4d36789f46bbbc418321acf83ab41e51c3bddfd300d4894276a00"
+      },
+      {
+        "bytes": 150271,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/assessment.json",
+        "sha256": "2bc30687ebc5de5f0922678d93668c98c61bcade061b9fab4b584e7d32443330"
+      },
+      {
+        "bytes": 778027,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/assessment.schema.json",
+        "sha256": "4d130c21853f12dbd8893317ed3ccae2a534a66c8aa57744cf259c29c2bbb24a"
+      },
+      {
+        "bytes": 15450,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py",
+        "sha256": "5050f29cba8736b0c3b9d792e12c61653a69af7cbae877baf5e82e1f0ed43f88"
+      },
+      {
+        "bytes": 56277,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/scope.json",
+        "sha256": "b342f643f71c3539121557b76ec3afa4d7216b3cc3fe2a218b472436e3d098ec"
+      },
+      {
+        "bytes": 25458,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/sage-10.9-oracle.json",
+        "sha256": "3d83d3158cdafab53a43d19d2c0dfe347e3e56c4f2067ef71a61b5dc11176949"
+      },
+      {
+        "bytes": 4670,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/benchmark-sage-10.9.json",
+        "sha256": "908b7016b53b8c3c7ded40567b37506b969d552c28760d171adbca249bda9802"
+      },
+      {
+        "bytes": 43747,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/provider-measurement.json",
+        "sha256": "8e549f04feec6b1cb331d510227da52fd67afe742c3b412e7b861445ee1b82cd"
+      },
+      {
+        "bytes": 6742,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/sagejs-measurement.json",
+        "sha256": "1bc0e57da2ae5266e855d45b883bebcaf46109b08f066d4544ef7314d482ce62"
+      },
+      {
+        "bytes": 10852,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/prerequisite-audit.json",
+        "sha256": "2aee00897d51f8285163f91193189a29123b6717439029f47f733f542c255593"
+      },
+      {
+        "bytes": 1208,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/host-resources.json",
+        "sha256": "62d7336f85b3efb3a4dec547998f4b84428d457405e6a671b20fbf33747ed25c"
+      },
+      {
+        "bytes": 9905,
+        "path": "docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+        "sha256": "4917964042268f8c863d4c855e77278cd2de0f29602db814c043227dea02ffb7"
+      }
+    ],
+    "findings": [],
+    "reviewRounds": [
+      {
+        "decision": "accepted",
+        "findings": [],
+        "reviewedTip": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+        "round": 1,
+        "validation": [
+          "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_scope.py --check",
+          "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py --check",
+          "python3 -m unittest -q docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+          "pnpm parallel:check -- --task m2-graded-resolution",
+          "pnpm build",
+          "pnpm architecture:check",
+          "pnpm test:baselib:strict",
+          "independent Sage 10.9 oracle and provider reruns on compute-vm"
+        ]
+      }
+    ],
+    "reviewedBranch": "agent/m2-graded-resolution",
+    "reviewedCommit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+    "reviewedEvidenceCommit": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+    "reviewerRole": "independent-non-owner",
+    "reviewerTask": "/root/m2_graded_resolution/review_graded_resolution",
+    "schemaVersion": 1,
+    "validation": [
+      "exact four-operation/four-occurrence authority and pinned source",
+      "exact seven-case Sage 10.9 semantic rerun with byte-for-byte payload equality",
+      "exact six-case source-line and Linux ELF provider rerun",
+      "closed-schema mutation and evidence-receipt hash rejection",
+      "measured Sage.js prerequisite gap and bounded-feasibility justification",
+      "finite six-package DAG, exact operation/occurrence partition, four-platform plans, and resource envelopes"
+    ]
+  },
   "resourceObservations": {
     "computeHost": {
       "artifactKind": "sagejs-m2-compute-host-resource-receipt",
@@ -2306,7 +2459,7 @@
     "peakPinnedSageProcessRssKilobytes": 233912,
     "sageBenchmarkLargestMedianNanoseconds": 8066540
   },
-  "reviewState": "awaiting-independent-review",
+  "reviewState": "independently-reviewed-awaiting-integration",
   "risks": [
     "The frozen M2 workflow is import-only; semantic/provider coverage comes from the separately bound focused probes.",
     "The ELF collector covers GAP, PARI, and Singular but not Maxima; Maxima is unmeasured rather than assigned zero. The selected source has no Maxima clue.",

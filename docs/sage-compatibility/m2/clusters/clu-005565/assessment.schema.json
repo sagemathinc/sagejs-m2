@@ -1739,7 +1739,7 @@
           "type": "object"
         },
         "integrationTimeStatus": {
-          "const": "not-started; this is a bounded-feasibility candidate",
+          "const": "not-started; independently reviewed bounded-feasibility result",
           "type": "string"
         },
         "measuredComputeSeconds": {
@@ -1788,7 +1788,7 @@
           "type": "string"
         },
         "reviewCyclesAtCandidate": {
-          "const": 0,
+          "const": 1,
           "type": "integer"
         }
       },
@@ -1812,7 +1812,7 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 16534,
+              "const": 16550,
               "type": "integer"
             },
             "path": {
@@ -1820,7 +1820,7 @@
               "type": "string"
             },
             "sha256": {
-              "const": "ccd61170d2d79d1be9481c0869c2bb527ad4d0b328e46a9d92c34d9160df3a19",
+              "const": "bf902e7b2a41b7c3d281f30535de02e32d10a26484485bf42e8c0df17fd0f614",
               "type": "string"
             }
           },
@@ -1858,7 +1858,7 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 15450,
+              "const": 21281,
               "type": "integer"
             },
             "path": {
@@ -1866,7 +1866,7 @@
               "type": "string"
             },
             "sha256": {
-              "const": "5050f29cba8736b0c3b9d792e12c61653a69af7cbae877baf5e82e1f0ed43f88",
+              "const": "99fdf673bfbc957362eee70570f7d664e985c9e898c552e2bb05d0b2da94ada9",
               "type": "string"
             }
           },
@@ -1936,6 +1936,29 @@
             },
             "sha256": {
               "const": "8e549f04feec6b1cb331d510227da52fd67afe742c3b412e7b861445ee1b82cd",
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "review-receipt.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 6236,
+              "type": "integer"
+            },
+            "path": {
+              "const": "docs/sage-compatibility/m2/clusters/clu-005565/review-receipt.json",
+              "type": "string"
+            },
+            "sha256": {
+              "const": "087f993f95764d3e3ca691ab42433a2ecd13adbf7b7808372c2d570c73b259d0",
               "type": "string"
             }
           },
@@ -2023,6 +2046,7 @@
         "host-resources.json",
         "prerequisite-audit.json",
         "provider-measurement.json",
+        "review-receipt.json",
         "sage-10.9-oracle.json",
         "sagejs-measurement.json",
         "scope.json"
@@ -2064,11 +2088,11 @@
           "const": true,
           "type": "boolean"
         },
-        "measuredPrerequisiteBlockerPresent": {
+        "independentReviewAccepted": {
           "const": true,
           "type": "boolean"
         },
-        "reviewPendingIsExplicit": {
+        "measuredPrerequisiteBlockerPresent": {
           "const": true,
           "type": "boolean"
         },
@@ -2094,8 +2118,8 @@
         "exactAuthorityClosed",
         "finitePackageDag",
         "fourPlatformFallbackPlanned",
+        "independentReviewAccepted",
         "measuredPrerequisiteBlockerPresent",
-        "reviewPendingIsExplicit",
         "sageDifferentialsAndIndependentInvariantsPass",
         "sageJsGapFailsClosed",
         "wholeCasRuntimeForbidden"
@@ -10781,6 +10805,685 @@
       ],
       "type": "object"
     },
+    "independentReview": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptedLimitations": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "bounded-feasibility-not-implementation",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "This receipt approves a bounded-feasibility result, not a Sage.js implementation.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "frozen-workflow-import-only",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "The frozen production workflow is import-only; semantic and provider authority comes from the separately receipt-bound focused probes.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "linux-x64-provider-evidence",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "ELF provider evidence is Linux x86-64; four-platform execution remains future implementation acceptance work.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "maxima-unmeasured",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "Maxima is unmeasured, but the pinned selected source has no Maxima clue.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "general-exactness-certificates-pending",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "Zero composition is proven on the frozen fixtures; broader image/kernel exactness certificates remain an explicit implementation requirement.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "forecast-not-measured-time",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "The 64--123 person-day interval is a planning forecast, not measured implementation time.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "mutable-multigraded-key-error-frozen",
+                  "type": "string"
+                },
+                "statement": {
+                  "const": "Sage 10.9's mutable multigraded-key TypeError remains intentionally frozen.",
+                  "type": "string"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "statement",
+                "status"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "artifactKind": {
+          "const": "sagejs-m2-independent-review-receipt",
+          "type": "string"
+        },
+        "clusterId": {
+          "const": "clu-005565",
+          "type": "string"
+        },
+        "currentDecision": {
+          "const": "accepted",
+          "type": "string"
+        },
+        "disposition": {
+          "const": "bounded-feasibility",
+          "type": "string"
+        },
+        "evidenceBindings": {
+          "items": false,
+          "maxItems": 14,
+          "minItems": 14,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 5084,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/README.md",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "8dff9225121f95bdc58056f919f45298ed8bc0162150be4ba15c5b768028c2c3",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 16534,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/assessment-source.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "ccd61170d2d79d1be9481c0869c2bb527ad4d0b328e46a9d92c34d9160df3a19",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 53937,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/assessment-source.schema.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "839570ca31b4d36789f46bbbc418321acf83ab41e51c3bddfd300d4894276a00",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 150271,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/assessment.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "2bc30687ebc5de5f0922678d93668c98c61bcade061b9fab4b584e7d32443330",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 778027,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/assessment.schema.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "4d130c21853f12dbd8893317ed3ccae2a534a66c8aa57744cf259c29c2bbb24a",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 15450,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "5050f29cba8736b0c3b9d792e12c61653a69af7cbae877baf5e82e1f0ed43f88",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 56277,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/scope.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "b342f643f71c3539121557b76ec3afa4d7216b3cc3fe2a218b472436e3d098ec",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 25458,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/sage-10.9-oracle.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "3d83d3158cdafab53a43d19d2c0dfe347e3e56c4f2067ef71a61b5dc11176949",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 4670,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/benchmark-sage-10.9.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "908b7016b53b8c3c7ded40567b37506b969d552c28760d171adbca249bda9802",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 43747,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/provider-measurement.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "8e549f04feec6b1cb331d510227da52fd67afe742c3b412e7b861445ee1b82cd",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 6742,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/sagejs-measurement.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "1bc0e57da2ae5266e855d45b883bebcaf46109b08f066d4544ef7314d482ce62",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 10852,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/prerequisite-audit.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "2aee00897d51f8285163f91193189a29123b6717439029f47f733f542c255593",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 1208,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/host-resources.json",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "62d7336f85b3efb3a4dec547998f4b84428d457405e6a671b20fbf33747ed25c",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 9905,
+                  "type": "integer"
+                },
+                "path": {
+                  "const": "docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+                  "type": "string"
+                },
+                "sha256": {
+                  "const": "4917964042268f8c863d4c855e77278cd2de0f29602db814c043227dea02ffb7",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "findings": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "reviewRounds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "decision": {
+                  "const": "accepted",
+                  "type": "string"
+                },
+                "findings": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "reviewedTip": {
+                  "const": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+                  "type": "string"
+                },
+                "round": {
+                  "const": 1,
+                  "type": "integer"
+                },
+                "validation": {
+                  "items": false,
+                  "maxItems": 8,
+                  "minItems": 8,
+                  "prefixItems": [
+                    {
+                      "const": "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_scope.py --check",
+                      "type": "string"
+                    },
+                    {
+                      "const": "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py --check",
+                      "type": "string"
+                    },
+                    {
+                      "const": "python3 -m unittest -q docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+                      "type": "string"
+                    },
+                    {
+                      "const": "pnpm parallel:check -- --task m2-graded-resolution",
+                      "type": "string"
+                    },
+                    {
+                      "const": "pnpm build",
+                      "type": "string"
+                    },
+                    {
+                      "const": "pnpm architecture:check",
+                      "type": "string"
+                    },
+                    {
+                      "const": "pnpm test:baselib:strict",
+                      "type": "string"
+                    },
+                    {
+                      "const": "independent Sage 10.9 oracle and provider reruns on compute-vm",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "decision",
+                "findings",
+                "reviewedTip",
+                "round",
+                "validation"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "reviewedBranch": {
+          "const": "agent/m2-graded-resolution",
+          "type": "string"
+        },
+        "reviewedCommit": {
+          "const": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+          "type": "string"
+        },
+        "reviewedEvidenceCommit": {
+          "const": "54483a3f3b28c1995b3f06a666b6213eb2c8983e",
+          "type": "string"
+        },
+        "reviewerRole": {
+          "const": "independent-non-owner",
+          "type": "string"
+        },
+        "reviewerTask": {
+          "const": "/root/m2_graded_resolution/review_graded_resolution",
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1,
+          "type": "integer"
+        },
+        "validation": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "exact four-operation/four-occurrence authority and pinned source",
+              "type": "string"
+            },
+            {
+              "const": "exact seven-case Sage 10.9 semantic rerun with byte-for-byte payload equality",
+              "type": "string"
+            },
+            {
+              "const": "exact six-case source-line and Linux ELF provider rerun",
+              "type": "string"
+            },
+            {
+              "const": "closed-schema mutation and evidence-receipt hash rejection",
+              "type": "string"
+            },
+            {
+              "const": "measured Sage.js prerequisite gap and bounded-feasibility justification",
+              "type": "string"
+            },
+            {
+              "const": "finite six-package DAG, exact operation/occurrence partition, four-platform plans, and resource envelopes",
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "acceptedLimitations",
+        "artifactKind",
+        "clusterId",
+        "currentDecision",
+        "disposition",
+        "evidenceBindings",
+        "findings",
+        "reviewRounds",
+        "reviewedBranch",
+        "reviewedCommit",
+        "reviewedEvidenceCommit",
+        "reviewerRole",
+        "reviewerTask",
+        "schemaVersion",
+        "validation"
+      ],
+      "type": "object"
+    },
     "resourceObservations": {
       "additionalProperties": false,
       "properties": {
@@ -10965,7 +11668,7 @@
       "type": "object"
     },
     "reviewState": {
-      "const": "awaiting-independent-review",
+      "const": "independently-reviewed-awaiting-integration",
       "type": "string"
     },
     "risks": {
@@ -22281,6 +22984,7 @@
     "evidenceReceipts",
     "gates",
     "historicalProviderReplacement",
+    "independentReview",
     "resourceObservations",
     "reviewState",
     "risks",

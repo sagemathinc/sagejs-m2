@@ -22,7 +22,70 @@ EVIDENCE_FILES = (
     "sagejs-measurement.json",
     "prerequisite-audit.json",
     "host-resources.json",
+    "review-receipt.json",
 )
+REVIEWED_COMMIT = "54483a3f3b28c1995b3f06a666b6213eb2c8983e"
+REVIEW_RECEIPT_SHA256 = (
+    "087f993f95764d3e3ca691ab42433a2ecd13adbf7b7808372c2d570c73b259d0"
+)
+REVIEWED_EVIDENCE_BINDINGS = {
+    "README.md": (
+        5084,
+        "8dff9225121f95bdc58056f919f45298ed8bc0162150be4ba15c5b768028c2c3",
+    ),
+    "assessment-source.json": (
+        16534,
+        "ccd61170d2d79d1be9481c0869c2bb527ad4d0b328e46a9d92c34d9160df3a19",
+    ),
+    "assessment-source.schema.json": (
+        53937,
+        "839570ca31b4d36789f46bbbc418321acf83ab41e51c3bddfd300d4894276a00",
+    ),
+    "assessment.json": (
+        150271,
+        "2bc30687ebc5de5f0922678d93668c98c61bcade061b9fab4b584e7d32443330",
+    ),
+    "assessment.schema.json": (
+        778027,
+        "4d130c21853f12dbd8893317ed3ccae2a534a66c8aa57744cf259c29c2bbb24a",
+    ),
+    "generate_assessment.py": (
+        15450,
+        "5050f29cba8736b0c3b9d792e12c61653a69af7cbae877baf5e82e1f0ed43f88",
+    ),
+    "scope.json": (
+        56277,
+        "b342f643f71c3539121557b76ec3afa4d7216b3cc3fe2a218b472436e3d098ec",
+    ),
+    "sage-10.9-oracle.json": (
+        25458,
+        "3d83d3158cdafab53a43d19d2c0dfe347e3e56c4f2067ef71a61b5dc11176949",
+    ),
+    "benchmark-sage-10.9.json": (
+        4670,
+        "908b7016b53b8c3c7ded40567b37506b969d552c28760d171adbca249bda9802",
+    ),
+    "provider-measurement.json": (
+        43747,
+        "8e549f04feec6b1cb331d510227da52fd67afe742c3b412e7b861445ee1b82cd",
+    ),
+    "sagejs-measurement.json": (
+        6742,
+        "1bc0e57da2ae5266e855d45b883bebcaf46109b08f066d4544ef7314d482ce62",
+    ),
+    "prerequisite-audit.json": (
+        10852,
+        "2aee00897d51f8285163f91193189a29123b6717439029f47f733f542c255593",
+    ),
+    "host-resources.json": (
+        1208,
+        "62d7336f85b3efb3a4dec547998f4b84428d457405e6a671b20fbf33747ed25c",
+    ),
+    "test_feasibility.py": (
+        9905,
+        "4917964042268f8c863d4c855e77278cd2de0f29602db814c043227dea02ffb7",
+    ),
+}
 
 
 def load(name: str) -> Any:
@@ -35,7 +98,11 @@ def sha256(path: Path) -> str:
 
 def receipt(name: str) -> dict[str, Any]:
     path = HERE / name
-    return {"path": path.relative_to(REPOSITORY).as_posix(), "bytes": path.stat().st_size, "sha256": sha256(path)}
+    return {
+        "path": path.relative_to(REPOSITORY).as_posix(),
+        "bytes": path.stat().st_size,
+        "sha256": sha256(path),
+    }
 
 
 def const_schema(value: Any) -> dict[str, Any]:
@@ -44,7 +111,9 @@ def const_schema(value: Any) -> dict[str, Any]:
             "type": "object",
             "additionalProperties": False,
             "required": sorted(value),
-            "properties": {key: const_schema(item) for key, item in sorted(value.items())},
+            "properties": {
+                key: const_schema(item) for key, item in sorted(value.items())
+            },
         }
     if isinstance(value, list):
         schema: dict[str, Any] = {
@@ -69,7 +138,11 @@ def const_schema(value: Any) -> dict[str, Any]:
 
 def closed_schema(value: dict[str, Any], title: str) -> dict[str, Any]:
     schema = const_schema(value)
-    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": title, **schema}
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": title,
+        **schema,
+    }
 
 
 def validate_source(source: dict[str, Any]) -> None:
@@ -90,8 +163,13 @@ def validate_source(source: dict[str, Any]) -> None:
     }
     if set(source) != expected:
         raise RuntimeError(f"assessment source key drift: {set(source) ^ expected}")
-    if source["clusterId"] != "clu-005565" or source["dispositionCandidate"] != "bounded-feasibility":
+    if (
+        source["clusterId"] != "clu-005565"
+        or source["dispositionCandidate"] != "bounded-feasibility"
+    ):
         raise RuntimeError("assessment source identity drift")
+    if source["reviewState"] != "independently-reviewed-awaiting-integration":
+        raise RuntimeError("assessment source is not independently reviewed")
     package_keys = {
         "id",
         "kind",
@@ -109,10 +187,88 @@ def validate_source(source: dict[str, Any]) -> None:
     for package in source["workPackages"]:
         if set(package) != package_keys:
             raise RuntimeError(f"work package key drift: {package['id']}")
-        if package["estimatedPersonDays"]["low"] > package["estimatedPersonDays"]["high"]:
+        if (
+            package["estimatedPersonDays"]["low"]
+            > package["estimatedPersonDays"]["high"]
+        ):
             raise RuntimeError(f"inverted effort interval: {package['id']}")
         if not package["benchmarkSizes"] or not package["independentInvariants"]:
             raise RuntimeError(f"unbounded package oracle: {package['id']}")
+
+
+def validate_review(review: dict[str, Any]) -> None:
+    if sha256(HERE / "review-receipt.json") != REVIEW_RECEIPT_SHA256:
+        raise RuntimeError("independent review receipt byte drift")
+    expected_keys = {
+        "schemaVersion",
+        "artifactKind",
+        "clusterId",
+        "currentDecision",
+        "disposition",
+        "reviewerTask",
+        "reviewerRole",
+        "reviewedBranch",
+        "reviewedCommit",
+        "reviewedEvidenceCommit",
+        "findings",
+        "acceptedLimitations",
+        "evidenceBindings",
+        "validation",
+        "reviewRounds",
+    }
+    if set(review) != expected_keys:
+        raise RuntimeError(f"review receipt key drift: {set(review) ^ expected_keys}")
+    expected_identity = {
+        "schemaVersion": 1,
+        "artifactKind": "sagejs-m2-independent-review-receipt",
+        "clusterId": "clu-005565",
+        "currentDecision": "accepted",
+        "disposition": "bounded-feasibility",
+        "reviewerTask": "/root/m2_graded_resolution/review_graded_resolution",
+        "reviewerRole": "independent-non-owner",
+        "reviewedBranch": "agent/m2-graded-resolution",
+        "reviewedCommit": REVIEWED_COMMIT,
+        "reviewedEvidenceCommit": REVIEWED_COMMIT,
+        "findings": [],
+    }
+    if any(review[key] != value for key, value in expected_identity.items()):
+        raise RuntimeError("independent review identity or decision drift")
+    prefix = "docs/sage-compatibility/m2/clusters/clu-005565/"
+    actual_bindings = {
+        row["path"].removeprefix(prefix): (row["bytes"], row["sha256"])
+        for row in review["evidenceBindings"]
+        if set(row) == {"path", "bytes", "sha256"} and row["path"].startswith(prefix)
+    }
+    if actual_bindings != REVIEWED_EVIDENCE_BINDINGS or len(actual_bindings) != len(
+        review["evidenceBindings"]
+    ):
+        raise RuntimeError("reviewed evidence binding drift")
+    expected_limitations = {
+        "bounded-feasibility-not-implementation",
+        "frozen-workflow-import-only",
+        "linux-x64-provider-evidence",
+        "maxima-unmeasured",
+        "general-exactness-certificates-pending",
+        "forecast-not-measured-time",
+        "mutable-multigraded-key-error-frozen",
+    }
+    if {row.get("id") for row in review["acceptedLimitations"]} != expected_limitations:
+        raise RuntimeError("accepted review limitation drift")
+    if any(
+        row.get("status") != "accepted-qualified-limitation"
+        for row in review["acceptedLimitations"]
+    ):
+        raise RuntimeError("unaccepted review limitation")
+    if review["reviewRounds"] != [
+        {
+            **review["reviewRounds"][0],
+            "round": 1,
+            "decision": "accepted",
+            "reviewedTip": REVIEWED_COMMIT,
+            "findings": [],
+        }
+    ]:
+        raise RuntimeError("review round identity drift")
 
 
 def forecast(packages: list[dict[str, Any]]) -> dict[str, Any]:
@@ -152,7 +308,9 @@ def forecast(packages: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def clue_dispositions(scope: dict[str, Any], providers: dict[str, Any]) -> list[dict[str, Any]]:
+def clue_dispositions(
+    scope: dict[str, Any], providers: dict[str, Any]
+) -> list[dict[str, Any]]:
     results = providers["results"]
     rows = []
     for clue in scope["historicalProviderClues"]:
@@ -196,6 +354,8 @@ def generate() -> dict[str, Any]:
     sagejs = load("sagejs-measurement.json")
     prerequisites = load("prerequisite-audit.json")
     host = load("host-resources.json")
+    review = load("review-receipt.json")
+    validate_review(review)
 
     if not all(scope["gates"].values()):
         raise RuntimeError("scope gate is not closed")
@@ -214,7 +374,10 @@ def generate() -> dict[str, Any]:
             raise RuntimeError(f"oracle invariant failed: {case['caseId']}")
     for row in benchmark["case"]["result"]["rows"]:
         summary = row["resultSummary"]
-        if not summary["expectedKoszulShifts"] or not summary["consecutiveProductsZero"]:
+        if (
+            not summary["expectedKoszulShifts"]
+            or not summary["consecutiveProductsZero"]
+        ):
             raise RuntimeError("benchmark result equivalence failed")
 
     packages = source["workPackages"]
@@ -222,10 +385,16 @@ def generate() -> dict[str, Any]:
     occurrence_ids = [item for row in packages for item in row["occurrenceIds"]]
     expected_operations = sorted(row["id"] for row in scope["operations"])
     expected_occurrences = sorted(row["id"] for row in scope["occurrences"])
-    exact_operation_partition = sorted(operation_ids) == expected_operations and len(operation_ids) == len(set(operation_ids))
-    exact_occurrence_partition = sorted(occurrence_ids) == expected_occurrences and len(occurrence_ids) == len(set(occurrence_ids))
+    exact_operation_partition = sorted(operation_ids) == expected_operations and len(
+        operation_ids
+    ) == len(set(operation_ids))
+    exact_occurrence_partition = sorted(occurrence_ids) == expected_occurrences and len(
+        occurrence_ids
+    ) == len(set(occurrence_ids))
     if not exact_operation_partition or not exact_occurrence_partition:
-        raise RuntimeError("work packages do not exactly partition operations and occurrences")
+        raise RuntimeError(
+            "work packages do not exactly partition operations and occurrences"
+        )
 
     dispositions = clue_dispositions(scope, providers)
     evidence_receipts = {name: receipt(name) for name in EVIDENCE_FILES}
@@ -249,7 +418,8 @@ def generate() -> dict[str, Any]:
     ]
     derived_forecast = forecast(packages)
     gates = {
-        "exactAuthorityClosed": scope["counts"] == {
+        "exactAuthorityClosed": scope["counts"]
+        == {
             "focusedProviderClues": 0,
             "historicalProviderClues": 13,
             "occurrences": 4,
@@ -260,11 +430,20 @@ def generate() -> dict[str, Any]:
         "allStaticCluesDispositioned": len(dispositions) == 13
         and all(not row["unresolved"] for row in dispositions),
         "allFourProviderAlgorithmsMeasured": {
-            row["caseId"] for row in providers["results"] if row["caseId"].startswith("twisted-")
+            row["caseId"]
+            for row in providers["results"]
+            if row["caseId"].startswith("twisted-")
         }
-        == {"twisted-minimal", "twisted-shreyer", "twisted-standard", "twisted-heuristic"},
+        == {
+            "twisted-minimal",
+            "twisted-shreyer",
+            "twisted-standard",
+            "twisted-heuristic",
+        },
         "sageDifferentialsAndIndependentInvariantsPass": all(
-            all(case["result"].get("independentInvariants", {"boundary": True}).values())
+            all(
+                case["result"].get("independentInvariants", {"boundary": True}).values()
+            )
             for case in oracle["cases"]
         ),
         "benchmarkEquivalencePasses": all(
@@ -273,13 +452,25 @@ def generate() -> dict[str, Any]:
             for row in benchmark["case"]["result"]["rows"]
         ),
         "sageJsGapFailsClosed": sagejs["gates"]["selectedWorkflowFailsClosed"],
-        "measuredPrerequisiteBlockerPresent": not prerequisites["decision"]["leafImplementationSound"],
-        "wholeCasRuntimeForbidden": source["historicalProviderReplacement"]["provider"] == "singular"
+        "measuredPrerequisiteBlockerPresent": not prerequisites["decision"][
+            "leafImplementationSound"
+        ],
+        "wholeCasRuntimeForbidden": source["historicalProviderReplacement"]["provider"]
+        == "singular"
         and sagejs["gates"]["forbiddenWholeCasDependencyAbsent"],
         "finitePackageDag": derived_forecast["packageCount"] == 6,
         "fourPlatformFallbackPlanned": set(source["platformContract"])
-        == {"linuxX64", "linuxArm64", "windowsX64Native", "macosArm64", "fallback", "unsupportedPaths"},
-        "reviewPendingIsExplicit": source["reviewState"] == "awaiting-independent-review",
+        == {
+            "linuxX64",
+            "linuxArm64",
+            "windowsX64Native",
+            "macosArm64",
+            "fallback",
+            "unsupportedPaths",
+        },
+        "independentReviewAccepted": review["currentDecision"] == "accepted"
+        and review["reviewedCommit"] == REVIEWED_COMMIT
+        and review["reviewerRole"] == "independent-non-owner",
     }
     if not all(gates.values()):
         raise RuntimeError(f"assessment gate failed: {gates}")
@@ -291,6 +482,7 @@ def generate() -> dict[str, Any]:
         "clusterId": "clu-005565",
         "dispositionCandidate": source["dispositionCandidate"],
         "reviewState": source["reviewState"],
+        "independentReview": review,
         "semanticBoundary": source["semanticBoundary"],
         "compatibilityGap": {
             **source["compatibilityGap"],
@@ -330,13 +522,18 @@ def generate() -> dict[str, Any]:
                 "sageBenchmark": benchmark_seconds,
                 "providerProbes": provider_seconds,
                 "sagejsProbes": sagejs_seconds,
-                "total": oracle_seconds + benchmark_seconds + provider_seconds + sagejs_seconds,
+                "total": oracle_seconds
+                + benchmark_seconds
+                + provider_seconds
+                + sagejs_seconds,
             },
-            "integrationTimeStatus": "not-started; this is a bounded-feasibility candidate",
+            "integrationTimeStatus": "not-started; independently reviewed bounded-feasibility result",
         },
         "resourceObservations": {
             "peakPinnedSageProcessRssKilobytes": peak_sage_rss,
-            "sageBenchmarkLargestMedianNanoseconds": benchmark["case"]["result"]["rows"][-1]["medianNanoseconds"],
+            "sageBenchmarkLargestMedianNanoseconds": benchmark["case"]["result"][
+                "rows"
+            ][-1]["medianNanoseconds"],
             "computeHost": host,
             "implementationBenchmarkRequired": True,
         },
@@ -353,7 +550,9 @@ def main() -> int:
     source = load("assessment-source.json")
     source_schema = closed_schema(source, "Closed clu-005565 assessment source")
     assessment = generate()
-    schema = closed_schema(assessment, "Closed clu-005565 bounded-feasibility assessment")
+    schema = closed_schema(
+        assessment, "Closed clu-005565 bounded-feasibility assessment"
+    )
     Draft202012Validator.check_schema(source_schema)
     Draft202012Validator(source_schema).validate(source)
     Draft202012Validator.check_schema(schema)

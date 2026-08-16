@@ -1,6 +1,6 @@
 # M2 cluster `clu-005565`: graded resolutions
 
-Disposition candidate: **`bounded-feasibility`**, awaiting independent review.
+Disposition: **independently reviewed `bounded-feasibility`**, awaiting integration.
 This is not a Sage.js implementation receipt.
 
 ## Result
@@ -84,6 +84,9 @@ required.
   contract. [`generate_assessment.py`](generate_assessment.py) receipt-binds
   all evidence, derives clue dispositions/forecast/gates, and emits the closed
   source and assessment schemas.
+- [`review-receipt.json`](review-receipt.json) binds the independent approval
+  to exact commit `54483a3f3b28c1995b3f06a666b6213eb2c8983e`, its reviewed evidence hashes,
+  accepted limitations, and validation record.
 
 Validate locally:
 
