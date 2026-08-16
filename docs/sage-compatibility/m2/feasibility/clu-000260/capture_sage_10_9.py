@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
 import json
+import os
 import platform
 import resource
 import sys
@@ -96,7 +98,17 @@ def type_name(value: object) -> str:
     return f"{kind.__module__}.{kind.__qualname__}"
 
 
+def trace_token() -> None:
+    token = os.environ.get("M2_FEASIBILITY_TRACE_TOKEN")
+    if token:
+        setter = ctypes.CDLL(None).m2_trace_set_token
+        setter.argtypes = [ctypes.c_char_p]
+        setter.restype = None
+        setter(token.encode("ascii"))
+
+
 def capture() -> dict[str, object]:
+    trace_token()
     x, y = var("x y")
     namespace = dict(globals()) | {"x": x, "y": y}
     cases = []
@@ -138,6 +150,9 @@ def capture() -> dict[str, object]:
             "executable": sys.executable,
             "platform": platform.platform(),
             "machine": platform.machine(),
+        },
+        "inputs": {
+            "captureScriptSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         },
         "caseContract": {
             "caseCount": len(CASES),

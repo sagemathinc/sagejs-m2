@@ -1,0 +1,51 @@
+{
+  "artifactKind": "sagejs-m2-focused-provider-receipt",
+  "clusterId": "clu-000260",
+  "collector": {
+    "architecture": "x86_64-sysv-elf",
+    "coveredNativeProviders": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "processExecCollector": "strace -f -e trace=execve",
+    "symbolCount": 1287,
+    "symbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7",
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    },
+    "uncoveredNativeProviders": [
+      "pynac-ginac",
+      "scipy"
+    ],
+    "zeroSemantics": "Omitted covered native providers have zero interposed selected-case calls. Pynac/GiNaC and Python-level providers are outside the native symbol frame; execve events are reported separately."
+  },
+  "initializationProviderCalls": {
+    "pari": 11,
+    "singular": 4
+  },
+  "inputs": {
+    "expectedOracleSha256": "9ea516ca4e97769f4fca763911e2e9ebbaefee540394f921529881759476fd6a",
+    "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
+    "probeSha256": "ac534d89abd1d06a19873ef31b5ea7831342ae09b0844b35e93ae2672d447166",
+    "runnerSha256": "5f68e78c82e0dee5b04c571247c76e7a9de35d58ecbd0c297e9254a5387ce839",
+    "semanticOracleSha256": "194a03295df81391109dad655600fb45e4c00aed6ff13e72615653ada8b0464b"
+  },
+  "processExecutions": {
+    "$EXTERNAL/sh": 1,
+    "$EXTERNAL/uname": 4,
+    "$SAGE_PREFIX/bin/python3.12": 1
+  },
+  "schemaVersion": 1,
+  "selectedNativeCallsites": [],
+  "selectedNativeFunctions": [],
+  "selectedProviderCalls": {},
+  "semanticOracleMatched": true,
+  "status": "passed",
+  "target": {
+    "machine": "x86_64-sysv-elf",
+    "sageVersion": "10.9"
+  }
+}
