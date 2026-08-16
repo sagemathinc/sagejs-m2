@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-arrow-closure-000876",
+  "title": "M2 Arrow renderer-gap closure",
+  "lane": "integration",
+  "status": "active",
+  "owner": "user",
+  "objective": "Close Arrow cluster clu-000876 with deterministic fail-closed bounded-feasibility evidence and independent review",
+  "base_commit": "0113cd88d8c68e93ccbecb0604e38757731e5bb2",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000876/",
+    ".agents/tasks/m2-arrow-closure-000876.json"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/m2/generated/implementations/clu-000876/receipt.json",
+    "docs/sage-compatibility/m2/generated/implementations/clu-000876/platform-ci.json"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "existing Sage 10.9 Arrow oracle plus deterministic Plotly figure receipt"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "not-applicable",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm architecture:check",
+    "pnpm test:portable",
+    "pnpm test:baselib:strict"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
