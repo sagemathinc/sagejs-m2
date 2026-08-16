@@ -1,0 +1,133 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-001790",
+  "decision": {
+    "completeSurfaceImplementableInClaimedPaths": false,
+    "disposition": "bounded-feasibility",
+    "leafPortSound": false,
+    "reason": "This docs-only lane cannot publish runtime code, and the current base lacks all four canonical modules plus their toric geometry and finitely-generated quotient foundations. The existing QQ polynomial ideal and matrix methods are partial prerequisites only. The selected surface also requires a portable replacement for Sage's toric-ideal algorithms, integer lattice semantics, divisor/chow parents, and toric fiber/polynomial-map behavior."
+  },
+  "gates": {
+    "allCanonicalModulesAbsent": true,
+    "canonicalPublicationAbsent": true,
+    "matrixSameNamePrerequisitesMeasured": true,
+    "polynomialPrerequisiteMeasured": true,
+    "quotientModuleFoundationAbsent": true,
+    "scopeFrameAccepted": true,
+    "toricGeometryFoundationAbsent": true
+  },
+  "sagejs": {
+    "canonicalPaths": [
+      "src/lib/sage/schemes/toric/chow_group.py",
+      "src/lib/sage/schemes/toric/divisor.py",
+      "src/lib/sage/schemes/toric/ideal.py",
+      "src/lib/sage/schemes/toric/morphism.py"
+    ],
+    "canonicalPathsPresent": [],
+    "canonicalPublicationPresent": false,
+    "capabilities": {
+      "finitelyGeneratedModuleQuotient": false,
+      "flintWorkspaceDependency": true,
+      "generalPolyhedronConeFan": false,
+      "integerAndRationalMatrices": true,
+      "matrixRightKernelSameName": true,
+      "matrixSmithFormSameName": true,
+      "multivariatePolynomialRing": true,
+      "polynomialIdeal": true,
+      "polynomialIdealGroebnerBasis": true,
+      "polynomialIdealRestrictedToQQ": true,
+      "toricVarietyFoundation": false
+    },
+    "files": {
+      "matrix": {
+        "path": "src/baselib/matrix.py",
+        "sha256": "f7d70c69dd3950a848af54dc837b63e2cd9e9557dadd3220066c569f46e54957"
+      },
+      "package": {
+        "path": "package.json",
+        "sha256": "084fe4d8cdb2a38c5f9a09aa0ab5b91e0ff4c68485d0b50cb981b2244ff8813f"
+      },
+      "polynomial": {
+        "path": "src/baselib/polynomial.py",
+        "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+      },
+      "publisher": {
+        "path": "tools/self.js",
+        "sha256": "acda0449206b977f307b373d9bc0c8ecb82e2e937b7c5db6402f020a326cfd3f"
+      }
+    },
+    "sameNameIsNotSemanticCompatibility": "Matrix right_kernel/smith_form and PolynomialIdeal.groebner_basis are useful foundations, but do not supply an integer kernel lattice, toric-ideal saturation algorithms, toric schemes/fans, divisor/chow quotient modules, or toric morphisms."
+  },
+  "schemaVersion": 1,
+  "selectedOperations": [
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal",
+      "operationId": "op-000156c5096e98da748511e4"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal._init_ring",
+      "operationId": "op-05fff739a863d380dd39b486"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal",
+      "operationId": "op-0c337b41d5a9678f3f5907f8"
+    },
+    {
+      "doctestName": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._latex_",
+      "operationId": "op-15f5d2c5837acd42749babdc"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal.nvariables",
+      "operationId": "op-3e888ae4d0ac61e26cd19875"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal.?",
+      "operationId": "op-61790888db6bae558870635b"
+    },
+    {
+      "doctestName": "sage.schemes.toric.chow_group.ChowGroup_degree_class.module",
+      "operationId": "op-6647e5b71abc9445c22fc51e"
+    },
+    {
+      "doctestName": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._repr_",
+      "operationId": "op-698128e3404c2a06b893bbb3"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal._naive_ideal",
+      "operationId": "op-75b18554eff3fd5d93cb0575"
+    },
+    {
+      "doctestName": "sage.schemes.toric.morphism.SchemeMorphism_fan_fiber_component_toric_variety.as_polynomial_map",
+      "operationId": "op-7c3eba1829a1aa81b049bca7"
+    },
+    {
+      "doctestName": "sage.schemes.toric.morphism.SchemeMorphism_fan_toric_variety_dominant.fiber_dimension",
+      "operationId": "op-7c4f53d1fbd7031932178a16"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal._ideal_HostenSturmfels",
+      "operationId": "op-945958994f3c47d45960d104"
+    },
+    {
+      "doctestName": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice",
+      "operationId": "op-985dea64c5a15cab5ec4e194"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal.A",
+      "operationId": "op-b0f1f471ccf8fc64d450107a"
+    },
+    {
+      "doctestName": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice.__init__",
+      "operationId": "op-b91bd0d42cb6336a342148b7"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal._ideal_quotient_by_variable",
+      "operationId": "op-dae060b0612f34c8a97d1e0e"
+    },
+    {
+      "doctestName": "sage.schemes.toric.ideal.ToricIdeal.ker",
+      "operationId": "op-f29ea5ff0c274f9bddf04f75"
+    }
+  ],
+  "targetBaseCommit": "9612e32268f0a462113ba91cf3f9d02a6cac0287"
+}

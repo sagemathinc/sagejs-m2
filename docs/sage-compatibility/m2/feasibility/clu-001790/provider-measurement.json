@@ -1,0 +1,48 @@
+{
+  "artifactKind": "sagejs-m2-focused-provider-receipt",
+  "clusterId": "clu-001790",
+  "collector": {
+    "architecture": "x86_64-sysv-elf",
+    "coveredNativeProviders": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "processExecCollector": "strace -f -e trace=execve",
+    "symbolCount": 1287,
+    "symbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7",
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    },
+    "zeroSemantics": "Omitted covered native providers have zero interposed selected-group calls. Python and libraries outside the generated native-symbol frame are not claimed."
+  },
+  "exactSelectedSemanticsMatched": true,
+  "initializationProviderCalls": {
+    "pari": 5534,
+    "singular": 17883
+  },
+  "inputs": {
+    "expectedExecutionSha256": "e7d5027027a854ae378df39272d842f7bec10b793da933753935fe128eee854d",
+    "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
+    "oracleSha256": "5f4ffca0b62b3fd16c1d42249f566e29b801b42ccbc2513267c4f23db4de6f2c",
+    "probeSha256": "e0233adc9c669aa18e3adb37bff4c1fea48dc0f3131c45256d84084a87611c72",
+    "runnerSha256": "373d62cb2a49db68501a0a8743a77a79e2dc35cd1dc505399c5f7a6e0c42a26b"
+  },
+  "processExecutions": {
+    "$EXTERNAL/sh": 3,
+    "$EXTERNAL/uname": 4,
+    "$SAGE_PREFIX/bin/poly-6d.x": 2,
+    "$SAGE_PREFIX/bin/python3.12": 1
+  },
+  "schemaVersion": 1,
+  "selectedNativeCallsites": [],
+  "selectedNativeFunctions": [],
+  "selectedProviderCalls": {},
+  "status": "passed",
+  "target": {
+    "machine": "x86_64-sysv-elf",
+    "sageVersion": "10.9"
+  }
+}
