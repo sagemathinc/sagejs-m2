@@ -20,8 +20,19 @@ The actual implementation blocker is the absent representation stack: Sage.js
 has none of the six selected owner families, and the four directly selected
 Sage modules alone contain 5,371 physical lines before manifold, chart, frame,
 tensor, coercion, category, metric, and symbolic-coordinate prerequisites.
-This is dependency breadth, not a VM memory or disk limit; peak sampled RSS was
-about 254 MiB.
+This is dependency breadth, not exhaustion of the measured host; peak sampled
+RSS was about 254 MiB. Reproduction is not disk-free: the measured Sage 10.9
+environment is 5.41 GB, its source checkout is 292 MB, and the Sage.js worktree
+is 1.09 GB. The plan reserves 2--8 GB scratch and up to 100 MiB persistent
+evidence in addition to those separately measured inputs.
+
+The finite follow-up is estimated at 280--620 implementer hours plus 80--180
+integration hours, 18--48 CI CPU-hours, and 4--12 GiB peak RAM, with planning
+uncertainty of roughly 50%. Every package carries a deterministic four-step
+dimension/chart/form-degree benchmark ladder, Sage 10.9 output-equivalence
+oracles, independent calculus invariants, and native Linux/Windows/macOS
+policy. No new native dependency is selected; ordinary source-transparent
+dynamic Python is the required fallback.
 
 The reviewed boundary should remain separate from `clu-003290`. This cluster
 owns differentiable scalar fields, maps, and forms. `clu-003290` owns
@@ -45,11 +56,16 @@ HERE=docs/sage-compatibility/m2/feasibility/clu-001090
 timeout --signal=TERM --kill-after=2s 20s \
   "$SAGE_PREFIX/bin/python" -u "$HERE/probe.py" --mode current
 python "$HERE/generate_scope.py" --check
+python "$HERE/collect_measurement.py" --check
+python "$HERE/generate_assessment.py" --check
 python "$HERE/test_feasibility.py"
 ```
 
 `measurement.json` contains three fresh-process repetitions for the first
 three modes, the capped current-profiler run, per-statement output hashes,
 source metrics, peak-RSS samples, host details, and the negative Sage.js owner
-surface scan. No PARI, Singular, GAP, or Maxima clue, import term, or dynamic
-call was found; all remain forbidden as Sage.js runtimes.
+surface scan. `evidenceReceipts` binds the exact pilot selection, workflow,
+trace, static-clue, disposition, and native-provider artifacts by path, byte
+count, SHA-256, selected-row count, and selected-row hash. No PARI, Singular,
+GAP, or Maxima clue, import term, or dynamic call was found; all remain
+forbidden as Sage.js runtimes.
