@@ -1,0 +1,56 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "padic-generic-000409-feasibility",
+  "title": "P-adic generic M2 feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve exact frozen clu-000409 p-adic generic surface with provider-qualified Sage 10.9 evidence and implement only if complete portable semantics form an honest sound leaf",
+  "base_commit": "c896e01afe225270d8d14d1df32c46e44a446b6e",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-000409/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.rings.padics.padic_generic and padic_generic_element"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact p-adic generic operations and precision behavior",
+      "Independent valuation, unit, norm, root, and polynomial invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-000409/test_feasibility.py",
+    "pnpm parallel:check",
+    "pnpm docs:check",
+    "pnpm test:baselib:strict",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "Fail-closed bounded-feasibility evidence for exact frozen clu-000409: 30 operations/336 occurrences, all four focused GMP clues and provider decision, Sage 10.9 source/runtime hashes and all-operation representative coverage, ten independent invariants, enforced compute-vm benchmark and Linux-x64 platform receipt, derived all-30 canonical prerequisite audit, and five exact closed provider-free work packages. Partial implementation is rejected.",
+    "risks": [
+      "The representative oracle is not exhaustive over 336 occurrences and explicitly false-gates complete semantics.",
+      "Only Linux x64 is measured; Linux arm64, Windows x64, and macOS arm64 remain implementation gates.",
+      "The installed Cython extension is a compiled binary and cannot be byte-compared directly with frozen padic_generic_element.pyx source.",
+      "Static GMP clues do not prove selected in-process calls; selected-phase instrumentation observes no child/import and cannot instrument native calls.",
+      "Benchmarks cover base-field initialized-process operations only through precision 200, not extension fields or worst cases."
+    ],
+    "next_steps": [
+      "Obtain independent review of the exact pushed evidence tip before integration.",
+      "Assign all five packages and their shared precision/coercion prerequisites together; do not implement a partial analytic or root surface.",
+      "Require provider-free four-platform receipts or deterministic capability failure before any implementation package closes."
+    ]
+  }
+}

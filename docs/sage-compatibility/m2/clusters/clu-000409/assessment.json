@@ -1,0 +1,309 @@
+{
+  "clusterId": "clu-000409",
+  "decision": "not-a-sound-leaf",
+  "disposition": "bounded-feasibility",
+  "gates": {
+    "allProviderRowsBound": true,
+    "benchmarkBounded": true,
+    "completeSemanticOracle": false,
+    "fourPlatformReceiptsComplete": false,
+    "frozenScopeExact": true,
+    "independentInvariantsPass": true,
+    "leafImplementationSound": false,
+    "packagesAcyclic": true,
+    "packagesPartitionExact": true,
+    "platformCoverageHonest": true,
+    "prerequisiteAuditDerived": true,
+    "providerPolicyFailClosed": true,
+    "resourcesAndEffortBounded": true,
+    "sageOracleBound": true
+  },
+  "platformConclusion": "Only Linux x64 Sage authority evidence is measured; all five packages require identical provider-free behavior or deterministic capability failure on Linux x64/arm64, Windows x64, and macOS arm64.",
+  "providerConclusion": "Four GMP clues are static-only. Future p-adic code may use existing public Sage.js Integer/QQ boundaries but no raw GMP API, external runtime, or provider fallback.",
+  "resourceConclusion": "The 12-row compute-vm benchmark covers already-constructed base fields at primes 3/5/7 and precision through 200 under a 120-second/16-GiB envelope; no extension-field or worst-case extrapolation is made.",
+  "schemaVersion": 1,
+  "summary": "The frozen 30-operation/336-occurrence surface spans parent/coercion/printing, arithmetic protocols, valuations, reconstruction, roots, orders, extension trace/norm/minimal-polynomial behavior, and analytic functions. Sage.js has only elementary exact-rational capped-relative Qp/Zp support, so implementing a subset would be unsound.",
+  "workPackages": [
+    {
+      "benchmarkLadder": [
+        "primes 2/3/5/7/large, precision 1/20/50/100/200",
+        "base and ramified/unramified extension degrees 1/2/4/8 with valid and invalid inputs"
+      ],
+      "deliverables": [
+        "canonical p-adic parent/element modules over the existing public Integer/QQ substrate",
+        "precision-model parent identity, comparisons, fraction-field keys, homomorphism checks, and scoped print modes"
+      ],
+      "dependsOn": [],
+      "effortBounds": {
+        "implementerHoursHigh": 100,
+        "implementerHoursLow": 40,
+        "integrationHoursHigh": 30,
+        "integrationHoursLow": 12
+      },
+      "exitCriteria": [
+        "Every assigned operation has Sage 10.9 positive/boundary/error fixtures and independent algebraic invariants.",
+        "All platform jobs use identical provider-free behavior or the same deterministic capability error."
+      ],
+      "id": "parent-print-coercion",
+      "kind": "implementation",
+      "operationIds": [
+        "op-08cbffc49bb3d4254a2f2460",
+        "op-0d7b3362beee8bd3291d9b0f",
+        "op-1d934785a5f5e4c9c1ebdd2b",
+        "op-2fdfd98ccce0fd17eee0928d",
+        "op-44e695aab94e996dfd5dca74",
+        "op-4665bf6f4eeafc3d06d3803c",
+        "op-552bd5aba60bcc428b0107f9",
+        "op-e61c9aec1f24d685d0292486"
+      ],
+      "platformPlan": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required"
+      },
+      "providerPolicy": {
+        "externalProviderFallbacks": [],
+        "externalRuntimeDependencies": [],
+        "implementation": "ordinary CPython-parseable Sage.js-owned algorithms over public Integer/QQ APIs",
+        "rawGmpApis": [],
+        "unimplemented": "deterministic Sage.js capability error without probing, process launch, download, or fallback"
+      },
+      "resourceBounds": {
+        "ciCpuHoursHigh": 8,
+        "ciCpuHoursLow": 1,
+        "peakRamGiBHigh": 6,
+        "peakRamGiBLow": 1,
+        "peakScratchGiBHigh": 4,
+        "peakScratchGiBLow": 1,
+        "timeoutSecondsPerCase": 120
+      },
+      "uncertainty": "precision models and coercion identity are the main uncertainty"
+    },
+    {
+      "benchmarkLadder": [
+        "primes 2/3/5/7/large, precision 1/20/50/100/200",
+        "base and ramified/unramified extension degrees 1/2/4/8 with valid and invalid inputs"
+      ],
+      "deliverables": [
+        "selected Sage TestSuite arithmetic/equality/conversion protocols",
+        "positive, boundary, precision-loss, and invalid-input differential fixtures"
+      ],
+      "dependsOn": [
+        "parent-print-coercion"
+      ],
+      "effortBounds": {
+        "implementerHoursHigh": 50,
+        "implementerHoursLow": 20,
+        "integrationHoursHigh": 20,
+        "integrationHoursLow": 8
+      },
+      "exitCriteria": [
+        "Every assigned operation has Sage 10.9 positive/boundary/error fixtures and independent algebraic invariants.",
+        "All platform jobs use identical provider-free behavior or the same deterministic capability error."
+      ],
+      "id": "arithmetic-test-protocols",
+      "kind": "implementation",
+      "operationIds": [
+        "op-04dd69002e11e3618f850695",
+        "op-0a887680e072b2db1c37bdb5",
+        "op-520f0ec22e576739a092e966",
+        "op-97b7c8a673326d55157c479f",
+        "op-cb37ebeea5ad407e931de1cf",
+        "op-d07cdd50aff282f75f2a51c5",
+        "op-e58dc81270f3a776f3289796"
+      ],
+      "platformPlan": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required"
+      },
+      "providerPolicy": {
+        "externalProviderFallbacks": [],
+        "externalRuntimeDependencies": [],
+        "implementation": "ordinary CPython-parseable Sage.js-owned algorithms over public Integer/QQ APIs",
+        "rawGmpApis": [],
+        "unimplemented": "deterministic Sage.js capability error without probing, process launch, download, or fallback"
+      },
+      "resourceBounds": {
+        "ciCpuHoursHigh": 8,
+        "ciCpuHoursLow": 1,
+        "peakRamGiBHigh": 6,
+        "peakRamGiBLow": 1,
+        "peakScratchGiBHigh": 4,
+        "peakScratchGiBLow": 1,
+        "timeoutSecondsPerCase": 120
+      },
+      "uncertainty": "the selected test methods expose prerequisites outside their apparent wrappers"
+    },
+    {
+      "benchmarkLadder": [
+        "primes 2/3/5/7/large, precision 1/20/50/100/200",
+        "base and ramified/unramified extension degrees 1/2/4/8 with valid and invalid inputs"
+      ],
+      "deliverables": [
+        "valuation/ordp/val_unit with infinity and ramification semantics",
+        "rational reconstruction and xgcd with exact precision/error contracts"
+      ],
+      "dependsOn": [
+        "parent-print-coercion"
+      ],
+      "effortBounds": {
+        "implementerHoursHigh": 80,
+        "implementerHoursLow": 30,
+        "integrationHoursHigh": 30,
+        "integrationHoursLow": 10
+      },
+      "exitCriteria": [
+        "Every assigned operation has Sage 10.9 positive/boundary/error fixtures and independent algebraic invariants.",
+        "All platform jobs use identical provider-free behavior or the same deterministic capability error."
+      ],
+      "id": "valuation-reconstruction",
+      "kind": "implementation",
+      "operationIds": [
+        "op-37e828b901a7e7958414a5b5",
+        "op-3f0895780f567d234740a36c",
+        "op-5a6e7276cbc0f9d3e4b3329f",
+        "op-a61734cc21162ca72a24822a",
+        "op-e2abc955585b9918ec9a3150"
+      ],
+      "platformPlan": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required"
+      },
+      "providerPolicy": {
+        "externalProviderFallbacks": [],
+        "externalRuntimeDependencies": [],
+        "implementation": "ordinary CPython-parseable Sage.js-owned algorithms over public Integer/QQ APIs",
+        "rawGmpApis": [],
+        "unimplemented": "deterministic Sage.js capability error without probing, process launch, download, or fallback"
+      },
+      "resourceBounds": {
+        "ciCpuHoursHigh": 8,
+        "ciCpuHoursLow": 1,
+        "peakRamGiBHigh": 8,
+        "peakRamGiBLow": 1,
+        "peakScratchGiBHigh": 4,
+        "peakScratchGiBLow": 1,
+        "timeoutSecondsPerCase": 120
+      },
+      "uncertainty": "extension ramification and precision-loss semantics dominate"
+    },
+    {
+      "benchmarkLadder": [
+        "primes 2/3/5/7/large, precision 1/20/50/100/200",
+        "base and ramified/unramified extension degrees 1/2/4/8 with valid and invalid inputs"
+      ],
+      "deliverables": [
+        "square/nth roots, roots of unity, multiplicative order, and univariate root dispatch",
+        "trace, norm, and minimal-polynomial behavior for base and extension elements"
+      ],
+      "dependsOn": [
+        "parent-print-coercion",
+        "valuation-reconstruction"
+      ],
+      "effortBounds": {
+        "implementerHoursHigh": 220,
+        "implementerHoursLow": 80,
+        "integrationHoursHigh": 70,
+        "integrationHoursLow": 25
+      },
+      "exitCriteria": [
+        "Every assigned operation has Sage 10.9 positive/boundary/error fixtures and independent algebraic invariants.",
+        "All platform jobs use identical provider-free behavior or the same deterministic capability error."
+      ],
+      "id": "roots-orders-polynomials",
+      "kind": "implementation",
+      "operationIds": [
+        "op-16f0f2320e26bc2d397211d2",
+        "op-3c8b4901fc69a5fb30ebbdf2",
+        "op-477d863cb87f35eac25e578a",
+        "op-485e4fd38a8f4d71efdf780f",
+        "op-4dda336c08365ed5116a24f7",
+        "op-80d06f652bf0aea7c67b07f7",
+        "op-86d17429e947283e84bed677",
+        "op-caa84ef26150312fb0cb50a6"
+      ],
+      "platformPlan": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required"
+      },
+      "providerPolicy": {
+        "externalProviderFallbacks": [],
+        "externalRuntimeDependencies": [],
+        "implementation": "ordinary CPython-parseable Sage.js-owned algorithms over public Integer/QQ APIs",
+        "rawGmpApis": [],
+        "unimplemented": "deterministic Sage.js capability error without probing, process launch, download, or fallback"
+      },
+      "resourceBounds": {
+        "ciCpuHoursHigh": 8,
+        "ciCpuHoursLow": 1,
+        "peakRamGiBHigh": 12,
+        "peakRamGiBLow": 2,
+        "peakScratchGiBHigh": 4,
+        "peakScratchGiBLow": 1,
+        "timeoutSecondsPerCase": 120
+      },
+      "uncertainty": "extension-field polynomial and root algorithms dominate"
+    },
+    {
+      "benchmarkLadder": [
+        "primes 2/3/5/7/large, precision 1/20/50/100/200",
+        "base and ramified/unramified extension degrees 1/2/4/8 with valid and invalid inputs"
+      ],
+      "deliverables": [
+        "unit logarithm and polylogarithm with convergence domains",
+        "precision propagation, exceptional inputs, and deterministic unsupported-capability errors"
+      ],
+      "dependsOn": [
+        "parent-print-coercion",
+        "valuation-reconstruction",
+        "roots-orders-polynomials"
+      ],
+      "effortBounds": {
+        "implementerHoursHigh": 140,
+        "implementerHoursLow": 50,
+        "integrationHoursHigh": 45,
+        "integrationHoursLow": 15
+      },
+      "exitCriteria": [
+        "Every assigned operation has Sage 10.9 positive/boundary/error fixtures and independent algebraic invariants.",
+        "All platform jobs use identical provider-free behavior or the same deterministic capability error."
+      ],
+      "id": "analytic-functions",
+      "kind": "implementation",
+      "operationIds": [
+        "op-22e5ce0187cdae534e306697",
+        "op-d2bb88411e16dab1454a7047"
+      ],
+      "platformPlan": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required"
+      },
+      "providerPolicy": {
+        "externalProviderFallbacks": [],
+        "externalRuntimeDependencies": [],
+        "implementation": "ordinary CPython-parseable Sage.js-owned algorithms over public Integer/QQ APIs",
+        "rawGmpApis": [],
+        "unimplemented": "deterministic Sage.js capability error without probing, process launch, download, or fallback"
+      },
+      "resourceBounds": {
+        "ciCpuHoursHigh": 8,
+        "ciCpuHoursLow": 1,
+        "peakRamGiBHigh": 10,
+        "peakRamGiBLow": 2,
+        "peakScratchGiBHigh": 4,
+        "peakScratchGiBLow": 1,
+        "timeoutSecondsPerCase": 120
+      },
+      "uncertainty": "convergence domains and rigorous precision propagation dominate"
+    }
+  ]
+}
