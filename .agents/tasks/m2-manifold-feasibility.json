@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-manifold-feasibility",
+  "title": "M2 manifold bounded feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Measure and explain the finite-resource blockers in manifold clusters clu-001090 and clu-003290, decide their boundary, and publish deterministic feasibility receipts with concrete follow-up packages",
+  "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001090",
+    "docs/sage-compatibility/m2/feasibility/clu-003290"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 exact oracle on compute-vm",
+    "docs/sage-compatibility/m2/generated/traces"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Sage 10.9 bounded subprocess measurements"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "not-applicable",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
