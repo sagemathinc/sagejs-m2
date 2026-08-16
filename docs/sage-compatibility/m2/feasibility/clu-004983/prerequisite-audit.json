@@ -1,0 +1,291 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-004983",
+  "requirements": [
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/builtins.py",
+          "sha256": "15030f3bb1484f970be1a5272102070d0887705e651a2ff95acf95b90af636ab"
+        },
+        {
+          "path": "src/baselib/polynomial.py",
+          "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+        },
+        {
+          "path": "src/baselib/series.py",
+          "sha256": "1944d34ba76c9770181191c237913bacc48cb259aac69746ec0cb666d2f9acbb"
+        }
+      ],
+      "id": "exact-arithmetic-polynomial-series",
+      "note": "exact rings, polynomials, and power-series foundations exist",
+      "paths": [
+        "src/baselib/builtins.py",
+        "src/baselib/polynomial.py",
+        "src/baselib/series.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/matrix.py",
+          "sha256": "f7d70c69dd3950a848af54dc837b63e2cd9e9557dadd3220066c569f46e54957"
+        }
+      ],
+      "id": "exact-matrix-linear-algebra",
+      "note": "exact matrix normal forms and kernels exist",
+      "paths": [
+        "src/baselib/matrix.py"
+      ],
+      "requiredText": [
+        "def hermite_form(",
+        "def smith_form(",
+        "def right_kernel("
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/dirichlet.py",
+          "sha256": "de55aa4676c07540356948cbe98a72e1dcba4ee738640bac7edb6c5a1e000447"
+        }
+      ],
+      "id": "dirichlet-and-cyclotomic-fields",
+      "note": "Dirichlet characters, cyclotomic fields, and character L-functions exist",
+      "paths": [
+        "src/baselib/dirichlet.py"
+      ],
+      "requiredText": [
+        "class CyclotomicFieldParent(",
+        "class DirichletCharacter(",
+        "class DirichletGroup_class("
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "congruence-subgroups-and-cusps",
+      "note": "ordinary-Python congruence subgroup and modular cusp foundations exist",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "class CongruenceSubgroup:",
+        "def Gamma0(",
+        "def Gamma1(",
+        "class ModularCusp:"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "eisenstein-form-foundations",
+      "note": "an Eisenstein forms parent, elements, and exact q-expansion kernel already exist, but not the full selected canonical surface",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "def eisenstein_series_qexp(",
+        "class EisensteinSeriesElement(",
+        "class EisensteinSubspace(",
+        "def EisensteinForms("
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "modular-symbol-foundations",
+      "note": "modular-symbol spaces, cuspidal submodules, and decomposition exist",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "class ModularSymbolsSpace(",
+        "def ModularSymbols(",
+        "def cuspidal_submodule(",
+        "def decomposition("
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/lib/sage/modular/dims.py",
+          "sha256": "54f3659c9206548875bdd34e4d84dbb98bd912adcf29de6fc51a02c881c653ab"
+        }
+      ],
+      "id": "modular-dimension-helpers",
+      "note": "canonical modular dimension helpers exist",
+      "paths": [
+        "src/lib/sage/modular/dims.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "packages/flint/vcpkg.json",
+          "sha256": "974a67e15218583ee899f46006e47ca2f29680328d09bf8ea83d277db26645e8"
+        },
+        {
+          "path": "packages/flint/scripts/triplets/x64-windows-static-md-release.cmake",
+          "sha256": "cc97c51dac20353d38b865905d7bde88c8395fbb8dc98de74ea50b7dc8a822a7"
+        },
+        {
+          "path": "packages/flint/README.md",
+          "sha256": "cde237f717b27b2d65cb1dff31e3dc4a38f4fb08d63600482ac221b92a57612b"
+        }
+      ],
+      "id": "portable-flint-gmp-provider-foundation",
+      "note": "FLINT/GMP packaging, native Windows policy, and ordinary-Python fallback architecture exist",
+      "paths": [
+        "packages/flint/vcpkg.json",
+        "packages/flint/scripts/triplets/x64-windows-static-md-release.cmake",
+        "packages/flint/README.md"
+      ],
+      "requiredText": [
+        "Windows uses a pinned vcpkg baseline",
+        "ordinary Python implementation remains the readable correctness fallback"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "canonical-modform-publication",
+      "note": "the canonical nine-module modform package and publication surface are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/__init__.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "cuspidal-modular-form-parent",
+      "note": "the selected CuspForms/cuspidal modular-form parent and its identity/coercion semantics are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/cuspidal_submodule.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "selected-eisenstein-series-elements",
+      "note": "the selected EisensteinSeries parameter, level, character, and L-series API is absent",
+      "paths": [
+        "src/lib/sage/modular/modform/element.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "eisenstein-submodule-variants",
+      "note": "Gamma0/Gamma1/GammaH/character submodule variants, parameter caches, and change-ring semantics are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/eisenstein_submodule.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "cyclotomic-restriction-maps",
+      "note": "cyclotomic fields exist, but the selected compositum restriction maps are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/cyclotomic_restriction.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "modular-form-l-series",
+      "note": "portable Eisenstein and Delta L-series implementations replacing measured PARI calls are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/l_series.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "eisenstein-parameter-enumeration",
+      "note": "the selected character-parameter enumeration and canonical q-expansion module are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/eis_series.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "victor-miller-delta-basis",
+      "note": "the selected Delta q-expansion and Victor Miller publication surface are absent",
+      "paths": [
+        "src/lib/sage/modular/modform/vm_basis.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "binary-quadratic-theta-series",
+      "note": "the selected positive-definite binary quadratic theta-series algorithm is absent",
+      "paths": [
+        "src/lib/sage/modular/modform/l_series_gross_zagier_coeffs.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "cuspidal-modform-symbol-bridge",
+      "note": "modular symbols exist, but the selected cuspidal modular-form parent bridge is absent",
+      "paths": [
+        "src/lib/sage/modular/modform/modular_symbols_bridge.py"
+      ],
+      "requiredText": []
+    }
+  ],
+  "schemaVersion": 1,
+  "summary": {
+    "available": 8,
+    "canonicalModulePublished": false,
+    "completeSelectedSurfaceImplementableInClaim": false,
+    "missing": 10,
+    "missingIds": [
+      "canonical-modform-publication",
+      "cuspidal-modular-form-parent",
+      "selected-eisenstein-series-elements",
+      "eisenstein-submodule-variants",
+      "cyclotomic-restriction-maps",
+      "modular-form-l-series",
+      "eisenstein-parameter-enumeration",
+      "victor-miller-delta-basis",
+      "binary-quadratic-theta-series",
+      "cuspidal-modform-symbol-bridge"
+    ]
+  }
+}
