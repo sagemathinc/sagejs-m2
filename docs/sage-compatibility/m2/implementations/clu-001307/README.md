@@ -46,3 +46,6 @@ kernel round trip. Checksums agree at every size within binary64 rounding.
 Peak resident sets for the complete benchmark processes were 224,168 KiB for
 Sage and 262,952 KiB for Sage.js. These measurements demonstrate bounded,
 approximately linear large-input scaling; they do not support a speed ratio.
+
+Run the focused Sage.js differential with
+`node docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs`.
