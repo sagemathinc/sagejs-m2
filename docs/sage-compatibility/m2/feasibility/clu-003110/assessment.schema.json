@@ -198,6 +198,26 @@
           ],
           "type": "object"
         },
+        "independentReview": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3935
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "4cebd88540b0c3db06dd2951b28db3fb0272570c6282800e625b113ca896dd5d"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
         "probe": {
           "additionalProperties": false,
           "properties": {
@@ -494,7 +514,8 @@
         "sageBenchmarkRunner",
         "sagejsBenchmark",
         "sagejsBenchmarkRunner",
-        "assessmentSource"
+        "assessmentSource",
+        "independentReview"
       ],
       "type": "object"
     },
