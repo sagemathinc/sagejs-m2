@@ -157,14 +157,44 @@ class DesignTheoryContractTest(unittest.TestCase):
             all(row["samples"] == 5 and row["stableOutputSha256"] for row in benchmark)
         )
 
-    def test_provider_trace_is_exact_and_distinct_from_static_clues(self) -> None:
-        self.assertEqual(len(self.providers["results"]), 29)
-        totals = Counter()
-        for row in self.providers["results"]:
-            totals.update(row["providerCalls"])
+    def test_provider_trace_is_complete_and_variability_safe(self) -> None:
+        self.assertEqual(len(self.providers["results"]), 145)
         self.assertEqual(
-            dict(sorted(totals.items())),
-            {"gap": 133, "gmp": 165484, "ntl": 370, "pari": 3741, "singular": 348},
+            self.providers["measurementSemantics"]["repetitionsPerPublicName"], 5
+        )
+        expected = set(self.scope["selectedPublicNames"])
+        for repetition in range(5):
+            self.assertEqual(
+                {
+                    row["publicName"]
+                    for row in self.providers["results"]
+                    if row["repetition"] == repetition
+                },
+                expected,
+            )
+        summary = self.providers["boundarySummary"]
+        self.assertEqual({row["publicName"] for row in summary}, expected)
+        self.assertTrue(all(row["providerPresenceStable"] for row in summary))
+        self.assertTrue(all(row["nativeFunctionPresenceStable"] for row in summary))
+        self.assertTrue(all(len(row["semanticResultSha256"]) == 1 for row in summary))
+        operations_by_provider = Counter(
+            provider for row in summary for provider in row["observedProviders"]
+        )
+        self.assertEqual(
+            dict(sorted(operations_by_provider.items())),
+            {"gap": 1, "gmp": 17, "ntl": 1, "pari": 4, "singular": 2},
+        )
+        variable = [
+            row
+            for row in summary
+            if any(
+                bounds["minimum"] != bounds["maximum"]
+                for bounds in row["providerCountRanges"].values()
+            )
+        ]
+        self.assertEqual(
+            [row["publicName"] for row in variable],
+            ["sage.combinat.designs.orthogonal_arrays.largest_available_k"],
         )
         self.assertEqual(self.providers["interposer"]["symbolCount"], 2089)
         self.assertEqual(

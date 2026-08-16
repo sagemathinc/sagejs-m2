@@ -15,8 +15,10 @@ selected Sage APIs are implemented in Sage.js.
   call and two four-size benchmark ladders. The installed authority cannot
   construct `HigmanSimsDesign`: its optional GAP `design` package is absent, so
   the exact failure is retained and a future positive authority is mandatory.
-- Exact selected-call Linux tracing observed GMP, GAP, NTL, PARI, and Singular.
-  Those are measurements of Sage internals, not approved Sage.js dependencies.
+- Five repetitions per selected call under Linux tracing observed stable semantic
+  hashes and stable GMP, GAP, NTL, PARI, and Singular provider/function presence.
+  Exact allocator-sensitive call counts are retained as diagnostic ranges: they
+  are not reproducibility gates or approved Sage.js dependencies.
 - Five fresh Sage.js processes show finite-field and matrix prerequisites work,
   while all 12 selected modules and all 29 selected symbols are absent.
 - Estimated implementation effort is 86–150 implementer-days, with a derived

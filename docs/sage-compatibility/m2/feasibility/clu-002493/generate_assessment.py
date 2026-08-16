@@ -163,13 +163,28 @@ def generate() -> dict[str, Any]:
         for name in selected
     }
     benchmark = benchmark_summary(sage_runs)
-    provider_totals: Counter[str] = Counter()
-    provider_operations: dict[str, list[str]] = {}
+    provider_operations: dict[str, set[str]] = {}
     for row in providers["results"]:
-        provider_totals.update(row["providerCalls"])
         for provider, calls in row["providerCalls"].items():
             if calls:
-                provider_operations.setdefault(provider, []).append(row["publicName"])
+                provider_operations.setdefault(provider, set()).add(row["publicName"])
+    provider_totals_by_repetition = []
+    for repetition in range(
+        providers["measurementSemantics"]["repetitionsPerPublicName"]
+    ):
+        totals: Counter[str] = Counter()
+        for row in providers["results"]:
+            if row["repetition"] == repetition:
+                totals.update(row["providerCalls"])
+        provider_totals_by_repetition.append(dict(sorted(totals.items())))
+    variable_count_operations = [
+        row["publicName"]
+        for row in providers["boundarySummary"]
+        if any(
+            bounds["minimum"] != bounds["maximum"]
+            for bounds in row["providerCountRanges"].values()
+        )
+    ]
     sagejs_runs = sagejs["runs"]
     baseline = sagejs_runs[0]["result"]
     low_path = critical_path(packages, "low")
@@ -239,12 +254,19 @@ def generate() -> dict[str, Any]:
             "coveredSymbols": providers["interposer"]["symbolCount"],
             "coveredSymbolsByProvider": providers["interposer"]["symbolsByProvider"],
             "symbolFrameSha256": providers["interposer"]["symbolFrameSha256"],
-            "selectedCallTotals": dict(sorted(provider_totals.items())),
+            "totalsByRepetition": provider_totals_by_repetition,
             "selectedOperationsByProvider": {
                 provider: sorted(names)
                 for provider, names in sorted(provider_operations.items())
             },
-            "qualification": "Linux x86_64 ELF interposition measures selected Sage calls only; it is not a four-platform Sage.js provider acceptance receipt.",
+            "perOperationCountRanges": {
+                row["publicName"]: row["providerCountRanges"]
+                for row in providers["boundarySummary"]
+            },
+            "variableCountOperations": variable_count_operations,
+            "acceptanceSignal": providers["measurementSemantics"]["acceptanceSignal"],
+            "countQualification": providers["measurementSemantics"]["diagnosticOnly"],
+            "qualification": "Linux x86_64 ELF interposition measures selected Sage calls only; stable semantic hashes and provider/native-function presence are accepted, while exact allocator-sensitive counts are diagnostic ranges and are not a four-platform Sage.js provider receipt.",
         },
         "sagejsBaseline": {
             "freshProcessRuns": len(sagejs_runs),
@@ -307,10 +329,30 @@ def generate() -> dict[str, Any]:
         ),
         "benchmarkLaddersStable": len(benchmark) == 8
         and all(row["samples"] == 5 and row["stableOutputSha256"] for row in benchmark),
-        "providerTraceComplete": len(providers["results"]) == 29
+        "providerTraceCompleteAndVariabilitySafe": providers["schemaVersion"] == 2
+        and providers["measurementSemantics"]["repetitionsPerPublicName"] == 5
+        and len(providers["results"]) == 145
+        and all(
+            len(
+                {
+                    row["publicName"]
+                    for row in providers["results"]
+                    if row["repetition"] == repetition
+                }
+            )
+            == 29
+            for repetition in range(5)
+        )
+        and len(providers["boundarySummary"]) == 29
+        and all(
+            row["providerPresenceStable"]
+            and row["nativeFunctionPresenceStable"]
+            and len(row["semanticResultSha256"]) == 1
+            for row in providers["boundarySummary"]
+        )
         and providers["inputs"]["probe"] == receipt("probe_case.py")
-        and dict(sorted(provider_totals.items()))
-        == {"gap": 133, "gmp": 165484, "ntl": 370, "pari": 3741, "singular": 348},
+        and {provider: len(names) for provider, names in provider_operations.items()}
+        == {"gap": 1, "gmp": 17, "ntl": 1, "pari": 4, "singular": 2},
         "sagejsBaselineStable": len(sagejs_runs) == 5
         and len(result["measuredFacts"]["sagejsBaseline"]["stableResultSha256"]) == 1
         and sagejs["probe"] == receipt("probe_sagejs.py"),

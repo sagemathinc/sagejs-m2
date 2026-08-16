@@ -52,14 +52,14 @@
       "sha256": "500e5fcb5cb431c9b344cdded0804384b7b0af60ba8ecc353962fefb4c3a720b"
     },
     "providerRunner": {
-      "bytes": 5248,
+      "bytes": 8370,
       "path": "run_provider_probes.py",
-      "sha256": "3c5dfdee5a5a21abf2927a11adf4bd422af1dbf611f33929e4eb65f35ea306d4"
+      "sha256": "ec11cf90ec274eecd03f35ceeb868d702c7f31f887a6d8446662871572ac293a"
     },
     "providers": {
-      "bytes": 45460,
+      "bytes": 236662,
       "path": "provider-measurement.json",
-      "sha256": "56845e1a6fd13ca874f198fe96314c0a2187bea42e1bbf903e3f06b0121000c1"
+      "sha256": "7cf4cdf6d720f693ad1deff480a75da6bdcac61bcfd9f236abc4a3be12fdc00a"
     },
     "sageOracle": {
       "bytes": 89721,
@@ -123,7 +123,7 @@
     "higmanSimsAuthorityFailsClosed": true,
     "operationsAccountedExactlyOnce": true,
     "pilotNeighborNotMisreported": true,
-    "providerTraceComplete": true,
+    "providerTraceCompleteAndVariabilitySafe": true,
     "sageOracleCompleteAndStable": true,
     "sagejsBaselineStable": true,
     "sagejsGapReproduced": true
@@ -139,6 +139,8 @@
       "selectedSurfaceExercised": false
     },
     "providers": {
+      "acceptanceSignal": "stable provider and native-function presence plus stable semantic result hashes",
+      "countQualification": "exact native call counts are allocator- and cache-sensitive intensity observations, not reproducibility gates",
       "coveredSymbols": 2089,
       "coveredSymbolsByProvider": {
         "gap": 51,
@@ -150,14 +152,155 @@
       },
       "evidenceKind": "linux-elf-symbol-interposition-boundary-count",
       "linuxArchitecture": "x86_64-sysv-elf",
-      "qualification": "Linux x86_64 ELF interposition measures selected Sage calls only; it is not a four-platform Sage.js provider acceptance receipt.",
-      "selectedCallTotals": {
-        "gap": 133,
-        "gmp": 165484,
-        "ntl": 370,
-        "pari": 3741,
-        "singular": 348
+      "perOperationCountRanges": {
+        "sage.combinat.designs.MOLS_handbook_data.lower_bound": {},
+        "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+          "gmp": {
+            "maximum": 2,
+            "minimum": 2
+          }
+        },
+        "sage.combinat.designs.database.HigmanSimsDesign": {
+          "gap": {
+            "maximum": 133,
+            "minimum": 133
+          },
+          "gmp": {
+            "maximum": 8,
+            "minimum": 8
+          }
+        },
+        "sage.combinat.designs.database.MOLS_10_2": {},
+        "sage.combinat.designs.database.MOLS_12_5": {},
+        "sage.combinat.designs.designs_pyx.is_covering_array": {},
+        "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+          "gmp": {
+            "maximum": 10,
+            "minimum": 10
+          }
+        },
+        "sage.combinat.designs.designs_pyx.is_group_divisible_design": {},
+        "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+          "gmp": {
+            "maximum": 5,
+            "minimum": 5
+          }
+        },
+        "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {},
+        "sage.combinat.designs.designs_pyx.is_projective_plane": {},
+        "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+          "gmp": {
+            "maximum": 6,
+            "minimum": 6
+          }
+        },
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+          "gmp": {
+            "maximum": 194,
+            "minimum": 194
+          }
+        },
+        "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+          "gmp": {
+            "maximum": 1173,
+            "minimum": 1173
+          },
+          "ntl": {
+            "maximum": 370,
+            "minimum": 370
+          },
+          "pari": {
+            "maximum": 4,
+            "minimum": 4
+          }
+        },
+        "sage.combinat.designs.difference_family.is_difference_family": {
+          "gmp": {
+            "maximum": 12,
+            "minimum": 12
+          }
+        },
+        "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+          "gmp": {
+            "maximum": 1534,
+            "minimum": 1534
+          }
+        },
+        "sage.combinat.designs.difference_family.is_relative_difference_set": {
+          "gmp": {
+            "maximum": 2394,
+            "minimum": 2394
+          },
+          "pari": {
+            "maximum": 2,
+            "minimum": 2
+          }
+        },
+        "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+          "gmp": {
+            "maximum": 4,
+            "minimum": 4
+          }
+        },
+        "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+          "gmp": {
+            "maximum": 664,
+            "minimum": 664
+          }
+        },
+        "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+          "gmp": {
+            "maximum": 9140,
+            "minimum": 9140
+          }
+        },
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {},
+        "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {},
+        "sage.combinat.designs.latin_squares.latin_square_product": {
+          "gmp": {
+            "maximum": 201,
+            "minimum": 201
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+          "gmp": {
+            "maximum": 2916,
+            "minimum": 2916
+          },
+          "pari": {
+            "maximum": 102,
+            "minimum": 102
+          },
+          "singular": {
+            "maximum": 17,
+            "minimum": 17
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+          "gmp": {
+            "maximum": 3,
+            "minimum": 3
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+          "gmp": {
+            "maximum": 147219,
+            "minimum": 147145
+          },
+          "pari": {
+            "maximum": 3633,
+            "minimum": 3633
+          },
+          "singular": {
+            "maximum": 331,
+            "minimum": 331
+          }
+        },
+        "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {},
+        "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {},
+        "sage.combinat.designs.twographs.is_twograph": {}
       },
+      "qualification": "Linux x86_64 ELF interposition measures selected Sage calls only; stable semantic hashes and provider/native-function presence are accepted, while exact allocator-sensitive counts are diagnostic ranges and are not a four-platform Sage.js provider receipt.",
       "selectedOperationsByProvider": {
         "gap": [
           "sage.combinat.designs.database.HigmanSimsDesign"
@@ -195,7 +338,47 @@
           "sage.combinat.designs.orthogonal_arrays.largest_available_k"
         ]
       },
-      "symbolFrameSha256": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab"
+      "symbolFrameSha256": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab",
+      "totalsByRepetition": [
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165411,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        },
+        {
+          "gap": 133,
+          "gmp": 165485,
+          "ntl": 370,
+          "pari": 3741,
+          "singular": 348
+        }
+      ],
+      "variableCountOperations": [
+        "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+      ]
     },
     "sageOracle": {
       "benchmark": [

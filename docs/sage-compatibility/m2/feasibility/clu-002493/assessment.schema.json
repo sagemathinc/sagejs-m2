@@ -203,13 +203,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 5248
+              "const": 8370
             },
             "path": {
               "const": "run_provider_probes.py"
             },
             "sha256": {
-              "const": "3c5dfdee5a5a21abf2927a11adf4bd422af1dbf611f33929e4eb65f35ea306d4"
+              "const": "ec11cf90ec274eecd03f35ceeb868d702c7f31f887a6d8446662871572ac293a"
             }
           },
           "required": [
@@ -223,13 +223,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 45460
+              "const": 236662
             },
             "path": {
               "const": "provider-measurement.json"
             },
             "sha256": {
-              "const": "56845e1a6fd13ca874f198fe96314c0a2187bea42e1bbf903e3f06b0121000c1"
+              "const": "7cf4cdf6d720f693ad1deff480a75da6bdcac61bcfd9f236abc4a3be12fdc00a"
             }
           },
           "required": [
@@ -491,7 +491,7 @@
         "pilotNeighborNotMisreported": {
           "const": true
         },
-        "providerTraceComplete": {
+        "providerTraceCompleteAndVariabilitySafe": {
           "const": true
         },
         "sageOracleCompleteAndStable": {
@@ -512,7 +512,7 @@
         "sageOracleCompleteAndStable",
         "higmanSimsAuthorityFailsClosed",
         "benchmarkLaddersStable",
-        "providerTraceComplete",
+        "providerTraceCompleteAndVariabilitySafe",
         "sagejsBaselineStable",
         "sagejsGapReproduced",
         "operationsAccountedExactlyOnce",
@@ -561,6 +561,12 @@
         "providers": {
           "additionalProperties": false,
           "properties": {
+            "acceptanceSignal": {
+              "const": "stable provider and native-function presence plus stable semantic result hashes"
+            },
+            "countQualification": {
+              "const": "exact native call counts are allocator- and cache-sensitive intensity observations, not reproducibility gates"
+            },
             "coveredSymbols": {
               "const": 2089
             },
@@ -602,36 +608,678 @@
             "linuxArchitecture": {
               "const": "x86_64-sysv-elf"
             },
-            "qualification": {
-              "const": "Linux x86_64 ELF interposition measures selected Sage calls only; it is not a four-platform Sage.js provider acceptance receipt."
-            },
-            "selectedCallTotals": {
+            "perOperationCountRanges": {
               "additionalProperties": false,
               "properties": {
-                "gap": {
-                  "const": 133
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
                 },
-                "gmp": {
-                  "const": 165484
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2
+                        },
+                        "minimum": {
+                          "const": 2
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
                 },
-                "ntl": {
-                  "const": 370
+                "sage.combinat.designs.database.HigmanSimsDesign": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 133
+                        },
+                        "minimum": {
+                          "const": 133
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 8
+                        },
+                        "minimum": {
+                          "const": 8
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp"
+                  ],
+                  "type": "object"
                 },
-                "pari": {
-                  "const": 3741
+                "sage.combinat.designs.database.MOLS_10_2": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
                 },
-                "singular": {
-                  "const": 348
+                "sage.combinat.designs.database.MOLS_12_5": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_covering_array": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_difference_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 10
+                        },
+                        "minimum": {
+                          "const": 10
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 5
+                        },
+                        "minimum": {
+                          "const": 5
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_projective_plane": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 6
+                        },
+                        "minimum": {
+                          "const": 6
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 194
+                        },
+                        "minimum": {
+                          "const": 194
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 1173
+                        },
+                        "minimum": {
+                          "const": 1173
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "ntl": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 370
+                        },
+                        "minimum": {
+                          "const": 370
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 4
+                        },
+                        "minimum": {
+                          "const": 4
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "ntl",
+                    "pari"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_difference_family": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 12
+                        },
+                        "minimum": {
+                          "const": 12
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 1534
+                        },
+                        "minimum": {
+                          "const": 1534
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_relative_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2394
+                        },
+                        "minimum": {
+                          "const": 2394
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2
+                        },
+                        "minimum": {
+                          "const": 2
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "pari"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 4
+                        },
+                        "minimum": {
+                          "const": 4
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 664
+                        },
+                        "minimum": {
+                          "const": 664
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 9140
+                        },
+                        "minimum": {
+                          "const": 9140
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.latin_squares.latin_square_product": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 201
+                        },
+                        "minimum": {
+                          "const": 201
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 2916
+                        },
+                        "minimum": {
+                          "const": 2916
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 102
+                        },
+                        "minimum": {
+                          "const": 102
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "singular": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 17
+                        },
+                        "minimum": {
+                          "const": 17
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 3
+                        },
+                        "minimum": {
+                          "const": 3
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gmp": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 147219
+                        },
+                        "minimum": {
+                          "const": 147145
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "pari": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 3633
+                        },
+                        "minimum": {
+                          "const": 3633
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    },
+                    "singular": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "maximum": {
+                          "const": 331
+                        },
+                        "minimum": {
+                          "const": 331
+                        }
+                      },
+                      "required": [
+                        "maximum",
+                        "minimum"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "gmp",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "sage.combinat.designs.twographs.is_twograph": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
                 }
               },
               "required": [
-                "gap",
-                "gmp",
-                "ntl",
-                "pari",
-                "singular"
+                "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+                "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+                "sage.combinat.designs.database.HigmanSimsDesign",
+                "sage.combinat.designs.database.MOLS_10_2",
+                "sage.combinat.designs.database.MOLS_12_5",
+                "sage.combinat.designs.designs_pyx.is_covering_array",
+                "sage.combinat.designs.designs_pyx.is_difference_matrix",
+                "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+                "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+                "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+                "sage.combinat.designs.designs_pyx.is_projective_plane",
+                "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+                "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+                "sage.combinat.designs.difference_family.is_difference_family",
+                "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_relative_difference_set",
+                "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+                "sage.combinat.designs.difference_family.mcfarland_1973_construction",
+                "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+                "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+                "sage.combinat.designs.latin_squares.latin_square_product",
+                "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+                "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+                "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+                "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+                "sage.combinat.designs.resolvable_bibd.kirkman_triple_system",
+                "sage.combinat.designs.twographs.is_twograph"
               ],
               "type": "object"
+            },
+            "qualification": {
+              "const": "Linux x86_64 ELF interposition measures selected Sage calls only; stable semantic hashes and provider/native-function presence are accepted, while exact allocator-sensitive counts are diagnostic ranges and are not a four-platform Sage.js provider receipt."
             },
             "selectedOperationsByProvider": {
               "additionalProperties": false,
@@ -758,6 +1406,163 @@
             },
             "symbolFrameSha256": {
               "const": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab"
+            },
+            "totalsByRepetition": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165411
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "const": 133
+                    },
+                    "gmp": {
+                      "const": 165485
+                    },
+                    "ntl": {
+                      "const": 370
+                    },
+                    "pari": {
+                      "const": 3741
+                    },
+                    "singular": {
+                      "const": 348
+                    }
+                  },
+                  "required": [
+                    "gap",
+                    "gmp",
+                    "ntl",
+                    "pari",
+                    "singular"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "variableCountOperations": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "sage.combinat.designs.orthogonal_arrays.largest_available_k"
+                }
+              ],
+              "type": "array"
             }
           },
           "required": [
@@ -766,8 +1571,12 @@
             "coveredSymbols",
             "coveredSymbolsByProvider",
             "symbolFrameSha256",
-            "selectedCallTotals",
+            "totalsByRepetition",
             "selectedOperationsByProvider",
+            "perOperationCountRanges",
+            "variableCountOperations",
+            "acceptanceSignal",
+            "countQualification",
             "qualification"
           ],
           "type": "object"
