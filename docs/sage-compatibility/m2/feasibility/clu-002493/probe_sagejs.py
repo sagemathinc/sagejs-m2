@@ -67,7 +67,7 @@ result = {
 }
 
 try:
-    field = globals()["GF"](7)
+    field = GF(7)  # noqa: F821 - Sage.js injects Sage-mode constructors.
     result["prerequisites"]["finiteField"] = {
         "status": "present",
         "value": str(field),
@@ -80,7 +80,7 @@ except Exception as caught:
     }
 
 try:
-    value = globals()["matrix"]([[1, 2], [3, 4]])
+    value = matrix([[1, 2], [3, 4]])  # noqa: F821 - Sage.js injects Sage mode.
     result["prerequisites"]["matrix"] = {
         "status": "present",
         "value": str(value),
