@@ -53,6 +53,15 @@ async function evaluate(session, id, source) {
   }
 }
 
+async function evaluateFresh(createSage, id, source) {
+  const session = await createSage();
+  try {
+    return await evaluate(session, id, source);
+  } finally {
+    await session.close();
+  }
+}
+
 function implementationFiles() {
   const files = [];
   function visit(relative) {
@@ -72,17 +81,15 @@ function implementationFiles() {
 
 async function main() {
   const { createSage } = require(path.join(REPO, "dist/tools/kernel.js"));
-  const session = await createSage();
-  try {
-    const probes = [];
-    probes.push(await evaluate(session, "exact-module-import", "from sage.rings.lazy_species import LazyCombinatorialSpecies\nTrue"));
-    probes.push(await evaluate(session, "public-constructor", "LazyCombinatorialSpecies"));
-    probes.push(await evaluate(session, "selected-workflow", "L = LazyCombinatorialSpecies(QQ, names=('X',))\n(X,) = L._first_ngens(1)\nE = L.Sets()\nEp = E.restrict(1)\nEp.arithmetic_product(Ep)"));
-    probes.push(await evaluate(session, "integer-divisors", "divisors(6)"));
-    probes.push(await evaluate(session, "permutation-group", "G = PermutationGroup(['(1,2,3)'])\n(G.order(), G.degree())"));
-    probes.push(await evaluate(session, "rational-field", "(QQ(1)/QQ(3), QQ)"));
+  const probes = [];
+  probes.push(await evaluateFresh(createSage, "integer-divisors", "divisors(6)"));
+  probes.push(await evaluateFresh(createSage, "permutation-group", "G = PermutationGroup(['(1,2,3)'])\n(G.order(), G.degree())"));
+  probes.push(await evaluateFresh(createSage, "rational-field", "(QQ(1)/QQ(3), QQ)"));
+  probes.push(await evaluateFresh(createSage, "exact-module-import", "from sage.rings.lazy_species import LazyCombinatorialSpecies\nTrue"));
+  probes.push(await evaluateFresh(createSage, "public-constructor", "LazyCombinatorialSpecies"));
+  probes.push(await evaluateFresh(createSage, "selected-workflow", "L = LazyCombinatorialSpecies(QQ, names=('X',))\n(X,) = L._first_ngens(1)\nE = L.Sets()\nEp = E.restrict(1)\nEp.arithmetic_product(Ep)"));
 
-    const files = implementationFiles();
+  const files = implementationFiles();
     const terms = [
       "class LazyCombinatorialSpecies",
       "class LazyCombinatorialSpeciesElement",
@@ -151,13 +158,10 @@ async function main() {
         forbiddenGapDependencyAbsent: !dependencyNames.some((name) => /(?:^|[-_.])(gap|libgap|sage)(?:$|[-_.])/i.test(name)),
       },
     };
-    const encoded = `${JSON.stringify(result, null, 2)}\n`;
-    fs.writeFileSync(OUTPUT, encoded);
-    console.log(JSON.stringify({ output: OUTPUT, sha256: sha256(encoded), gates: result.gates }));
-    if (!Object.values(result.gates).every(Boolean)) process.exitCode = 2;
-  } finally {
-    await session.close();
-  }
+  const encoded = `${JSON.stringify(result, null, 2)}\n`;
+  fs.writeFileSync(OUTPUT, encoded);
+  console.log(JSON.stringify({ output: OUTPUT, sha256: sha256(encoded), gates: result.gates }));
+  if (!Object.values(result.gates).every(Boolean)) process.exitCode = 2;
 }
 
 main().catch((error) => {
