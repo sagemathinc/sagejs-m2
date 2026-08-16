@@ -1,0 +1,3810 @@
+{
+  "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-oracle",
+  "clusterId": "clu-000777",
+  "execution": {
+    "controllerPython": "3.12.3",
+    "host": {
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "processIsolation": "fresh Sage process per repetition",
+    "repetitions": 5,
+    "timeoutSeconds": 120
+  },
+  "probe": {
+    "bytes": 16120,
+    "path": "probe_case.py",
+    "sha256": "327dd9c97b26c60c5a340fa3081e2e8d247dee0b25ab65ec5ee980766dedefd3"
+  },
+  "runs": [
+    {
+      "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 662010,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 176950,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 807720,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1365860,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2647530,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 360590,
+          "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
+          "workload": "weak-popov-form"
+        },
+        {
+          "elapsedNanoseconds": 581720,
+          "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
+          "workload": "minimal-interpolant-basis"
+        },
+        {
+          "elapsedNanoseconds": 1144520,
+          "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
+          "workload": "minimal-relation-basis"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "class",
+          "elapsedNanoseconds": 108090,
+          "operation": "Matrix_polynomial_dense",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+            "dense": true,
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+          },
+          "resultSha256": "a60206708194cb3a659ab1dc9a75a570a2e09e5e8a62392a58c6abbbc995d48c",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "coefficient-matrix",
+          "elapsedNanoseconds": 6024039,
+          "operation": "coefficient_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badRowLength": {
+              "message": "length of input degree list should be the row dimension of the input matrix",
+              "type": "ValueError"
+            },
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "6",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "constantAgrees": true,
+            "negative": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "rowWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "5",
+                  "5",
+                  "5"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "scalar": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0",
+                  "2",
+                  "1"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "6908c24a0e00255b6431addaeafdb73e0753c40edf8aff948770edaa8614e0db",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "constant-matrix",
+          "elapsedNanoseconds": 103630,
+          "operation": "constant_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Finite Field of size 7",
+            "kind": "matrix",
+            "rows": [
+              [
+                "1",
+                "5",
+                "4",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "2",
+                "0"
+              ],
+              [
+                "4",
+                "1",
+                "5",
+                "6"
+              ]
+            ],
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+          },
+          "resultSha256": "ac2f8f9e42465a74d2427ff49da81c4d76786c4b1337089cac527f437d6d2724",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree",
+          "elapsedNanoseconds": 1413690,
+          "operation": "degree",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "empty": -1,
+            "nonzero": 3,
+            "zero": -1
+          },
+          "resultSha256": "472adb212ca5efa694083807f41ef4af7ff8af88c90b98ff74ed9f60763e2898",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree-matrix",
+          "elapsedNanoseconds": 2560150,
+          "operation": "degree_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badShift": {
+              "message": "shifts length should be the row dimension",
+              "type": "ValueError"
+            },
+            "default": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "1"
+                ],
+                [
+                  "2",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedColumns": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "-1",
+                  "0"
+                ],
+                [
+                  "4",
+                  "2",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedRows": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "3"
+                ],
+                [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            }
+          },
+          "resultSha256": "88b7340363d2c3c35c28085e2426fa8c684724de313e2cd808d20b0104956a68",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "row-degrees",
+          "elapsedNanoseconds": 1085510,
+          "operation": "row_degrees",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnEmpty": [
+              -1,
+              -1,
+              -1
+            ],
+            "default": [
+              1,
+              3,
+              -1
+            ],
+            "rowEmpty": [],
+            "shifted": [
+              2,
+              1,
+              -3
+            ]
+          },
+          "resultSha256": "00690bbe2d03c18bb8a36c4f32a5885dd9d447878b30d2ca5edf3b1f99f5b99b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-matrix",
+          "elapsedNanoseconds": 634550,
+          "operation": "leading_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "default": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "shifted": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "21acaa14dcd833ce2d33a42252afc7f1de900a100535b479f7f7b351365921bd",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-positions",
+          "elapsedNanoseconds": 70040,
+          "operation": "leading_positions",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                4,
+                3
+              ]
+            ],
+            "default": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "shifted": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "resultSha256": "c727f54e7439d1a00c25b737ab16b77a90455b48fad1887b9e259f373d9db11b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-weak-popov",
+          "elapsedNanoseconds": 3323651,
+          "operation": "is_weak_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "input": false,
+            "output": true,
+            "withShift": true
+          },
+          "resultSha256": "6fc6f40ca34d88911b185eb35a0da3afa91dc72c0ea9cc11d5e7d6dd437c2ebf",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-popov",
+          "elapsedNanoseconds": 3195709,
+          "operation": "is_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "canonical": true,
+            "input": false,
+            "permutationAllowed": true
+          },
+          "resultSha256": "081218bb758c6b1159114a01db1799d896218f9f358264babd6bbbd2c68b0801",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "weak-popov-form",
+          "elapsedNanoseconds": 1386031,
+          "operation": "weak_popov_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ],
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "columnTransposeAgrees": true,
+            "ordered": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4*x",
+                  "1"
+                ],
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            }
+          },
+          "resultSha256": "3c6cea013089c2d70ee6177cb7d2a112ab46e8e340fa23cf84a5783db9faf7b3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "reduced-form",
+          "elapsedNanoseconds": 8693729,
+          "operation": "reduced_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ],
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "reduced": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ],
+                [
+                  "4*x",
+                  "1"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "weakPopov": true
+          },
+          "resultSha256": "be5d028e193856bd1081083fe16c0f16d71a661d95a758b66bf7d348969fdbf3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-interpolant-basis",
+          "elapsedNanoseconds": 13110200,
+          "operation": "minimal_interpolant_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badPoints": {
+              "message": "points length should be the column dimension",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^3 + 2*x + 5",
+                  "2*x + 6",
+                  "2*x + 5"
+                ],
+                [
+                  "x^2 + 2*x + 2",
+                  "x^2 + 2*x + 4",
+                  "4*x + 6"
+                ],
+                [
+                  "5*x + 4",
+                  "2*x + 3",
+                  "x^2 + 4*x + 3"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "determinantCertificate": true,
+            "firstModulusCertificate": true,
+            "popov": true,
+            "secondModulusCertificate": true
+          },
+          "resultSha256": "e7dd3f44a01f9db7f8d2fe4c809f9e4cc62d39e8ee531722c903f8680f102b1b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-minimal-kernel-basis",
+          "elapsedNanoseconds": 14353450,
+          "operation": "is_minimal_kernel_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": true,
+            "incomplete": false,
+            "valid": true
+          },
+          "resultSha256": "88db7538e5197ae8d5c9ffc7329b1f3a2ef2cb531920b46e259ed90c46f48f05",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-relation-basis",
+          "elapsedNanoseconds": 10804190,
+          "operation": "minimal_relation_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "approximantAgrees": true,
+            "badModulus": {
+              "message": "modulus matrix dimensions must be the column dimension of self",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^4",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4*x^3 + 4*x^2 + 5*x + 1",
+                  "x + 3",
+                  "6"
+                ],
+                [
+                  "2*x^3 + 6*x^2 + 5",
+                  "1",
+                  "x^2 + 4*x + 2"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "popov": true,
+            "zeroRemainder": true
+          },
+          "resultSha256": "69dca5d91d7f7dd8d9ca60252013c6094262da1f70ffe61903fa9e90b768a47f",
+          "sourceCalls": {}
+        }
+      ],
+      "clusterId": "clu-000777",
+      "maxRssKilobytes": 238356,
+      "providerSummary": {
+        "calls": {},
+        "modulesLoaded": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.interfaces.singular",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr",
+          "sage.libs.singular",
+          "sage.libs.singular.function",
+          "sage.libs.singular.option",
+          "sage.libs.singular.polynomial",
+          "sage.libs.singular.ring",
+          "sage.libs.singular.singular",
+          "sage.libs.singular.standard_options"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 0,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 616740,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 206891,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 786729,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1308489,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2573069,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 334140,
+          "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
+          "workload": "weak-popov-form"
+        },
+        {
+          "elapsedNanoseconds": 539191,
+          "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
+          "workload": "minimal-interpolant-basis"
+        },
+        {
+          "elapsedNanoseconds": 1130409,
+          "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
+          "workload": "minimal-relation-basis"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "class",
+          "elapsedNanoseconds": 77690,
+          "operation": "Matrix_polynomial_dense",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+            "dense": true,
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+          },
+          "resultSha256": "a60206708194cb3a659ab1dc9a75a570a2e09e5e8a62392a58c6abbbc995d48c",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "coefficient-matrix",
+          "elapsedNanoseconds": 4656340,
+          "operation": "coefficient_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badRowLength": {
+              "message": "length of input degree list should be the row dimension of the input matrix",
+              "type": "ValueError"
+            },
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "6",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "constantAgrees": true,
+            "negative": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "rowWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "5",
+                  "5",
+                  "5"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "scalar": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0",
+                  "2",
+                  "1"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "6908c24a0e00255b6431addaeafdb73e0753c40edf8aff948770edaa8614e0db",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "constant-matrix",
+          "elapsedNanoseconds": 96060,
+          "operation": "constant_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Finite Field of size 7",
+            "kind": "matrix",
+            "rows": [
+              [
+                "1",
+                "5",
+                "4",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "2",
+                "0"
+              ],
+              [
+                "4",
+                "1",
+                "5",
+                "6"
+              ]
+            ],
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+          },
+          "resultSha256": "ac2f8f9e42465a74d2427ff49da81c4d76786c4b1337089cac527f437d6d2724",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree",
+          "elapsedNanoseconds": 1271100,
+          "operation": "degree",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "empty": -1,
+            "nonzero": 3,
+            "zero": -1
+          },
+          "resultSha256": "472adb212ca5efa694083807f41ef4af7ff8af88c90b98ff74ed9f60763e2898",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree-matrix",
+          "elapsedNanoseconds": 2425240,
+          "operation": "degree_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badShift": {
+              "message": "shifts length should be the row dimension",
+              "type": "ValueError"
+            },
+            "default": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "1"
+                ],
+                [
+                  "2",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedColumns": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "-1",
+                  "0"
+                ],
+                [
+                  "4",
+                  "2",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedRows": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "3"
+                ],
+                [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            }
+          },
+          "resultSha256": "88b7340363d2c3c35c28085e2426fa8c684724de313e2cd808d20b0104956a68",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "row-degrees",
+          "elapsedNanoseconds": 996730,
+          "operation": "row_degrees",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnEmpty": [
+              -1,
+              -1,
+              -1
+            ],
+            "default": [
+              1,
+              3,
+              -1
+            ],
+            "rowEmpty": [],
+            "shifted": [
+              2,
+              1,
+              -3
+            ]
+          },
+          "resultSha256": "00690bbe2d03c18bb8a36c4f32a5885dd9d447878b30d2ca5edf3b1f99f5b99b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-matrix",
+          "elapsedNanoseconds": 615710,
+          "operation": "leading_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "default": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "shifted": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "21acaa14dcd833ce2d33a42252afc7f1de900a100535b479f7f7b351365921bd",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-positions",
+          "elapsedNanoseconds": 61940,
+          "operation": "leading_positions",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                4,
+                3
+              ]
+            ],
+            "default": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "shifted": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "resultSha256": "c727f54e7439d1a00c25b737ab16b77a90455b48fad1887b9e259f373d9db11b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-weak-popov",
+          "elapsedNanoseconds": 2984030,
+          "operation": "is_weak_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "input": false,
+            "output": true,
+            "withShift": true
+          },
+          "resultSha256": "6fc6f40ca34d88911b185eb35a0da3afa91dc72c0ea9cc11d5e7d6dd437c2ebf",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-popov",
+          "elapsedNanoseconds": 2902320,
+          "operation": "is_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "canonical": true,
+            "input": false,
+            "permutationAllowed": true
+          },
+          "resultSha256": "081218bb758c6b1159114a01db1799d896218f9f358264babd6bbbd2c68b0801",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "weak-popov-form",
+          "elapsedNanoseconds": 1311690,
+          "operation": "weak_popov_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ],
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "columnTransposeAgrees": true,
+            "ordered": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4*x",
+                  "1"
+                ],
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            }
+          },
+          "resultSha256": "3c6cea013089c2d70ee6177cb7d2a112ab46e8e340fa23cf84a5783db9faf7b3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "reduced-form",
+          "elapsedNanoseconds": 8479270,
+          "operation": "reduced_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ],
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "reduced": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ],
+                [
+                  "4*x",
+                  "1"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "weakPopov": true
+          },
+          "resultSha256": "be5d028e193856bd1081083fe16c0f16d71a661d95a758b66bf7d348969fdbf3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-interpolant-basis",
+          "elapsedNanoseconds": 11302140,
+          "operation": "minimal_interpolant_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badPoints": {
+              "message": "points length should be the column dimension",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^3 + 2*x + 5",
+                  "2*x + 6",
+                  "2*x + 5"
+                ],
+                [
+                  "x^2 + 2*x + 2",
+                  "x^2 + 2*x + 4",
+                  "4*x + 6"
+                ],
+                [
+                  "5*x + 4",
+                  "2*x + 3",
+                  "x^2 + 4*x + 3"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "determinantCertificate": true,
+            "firstModulusCertificate": true,
+            "popov": true,
+            "secondModulusCertificate": true
+          },
+          "resultSha256": "e7dd3f44a01f9db7f8d2fe4c809f9e4cc62d39e8ee531722c903f8680f102b1b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-minimal-kernel-basis",
+          "elapsedNanoseconds": 12537510,
+          "operation": "is_minimal_kernel_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": true,
+            "incomplete": false,
+            "valid": true
+          },
+          "resultSha256": "88db7538e5197ae8d5c9ffc7329b1f3a2ef2cb531920b46e259ed90c46f48f05",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-relation-basis",
+          "elapsedNanoseconds": 10380060,
+          "operation": "minimal_relation_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "approximantAgrees": true,
+            "badModulus": {
+              "message": "modulus matrix dimensions must be the column dimension of self",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^4",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4*x^3 + 4*x^2 + 5*x + 1",
+                  "x + 3",
+                  "6"
+                ],
+                [
+                  "2*x^3 + 6*x^2 + 5",
+                  "1",
+                  "x^2 + 4*x + 2"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "popov": true,
+            "zeroRemainder": true
+          },
+          "resultSha256": "69dca5d91d7f7dd8d9ca60252013c6094262da1f70ffe61903fa9e90b768a47f",
+          "sourceCalls": {}
+        }
+      ],
+      "clusterId": "clu-000777",
+      "maxRssKilobytes": 238660,
+      "providerSummary": {
+        "calls": {},
+        "modulesLoaded": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.interfaces.singular",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr",
+          "sage.libs.singular",
+          "sage.libs.singular.function",
+          "sage.libs.singular.option",
+          "sage.libs.singular.polynomial",
+          "sage.libs.singular.ring",
+          "sage.libs.singular.singular",
+          "sage.libs.singular.standard_options"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 1,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 638800,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 200791,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 813780,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1313740,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2567649,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 364260,
+          "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
+          "workload": "weak-popov-form"
+        },
+        {
+          "elapsedNanoseconds": 564680,
+          "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
+          "workload": "minimal-interpolant-basis"
+        },
+        {
+          "elapsedNanoseconds": 1185840,
+          "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
+          "workload": "minimal-relation-basis"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "class",
+          "elapsedNanoseconds": 75100,
+          "operation": "Matrix_polynomial_dense",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+            "dense": true,
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+          },
+          "resultSha256": "a60206708194cb3a659ab1dc9a75a570a2e09e5e8a62392a58c6abbbc995d48c",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "coefficient-matrix",
+          "elapsedNanoseconds": 4541980,
+          "operation": "coefficient_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badRowLength": {
+              "message": "length of input degree list should be the row dimension of the input matrix",
+              "type": "ValueError"
+            },
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "6",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "constantAgrees": true,
+            "negative": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "rowWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "5",
+                  "5",
+                  "5"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "scalar": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0",
+                  "2",
+                  "1"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "6908c24a0e00255b6431addaeafdb73e0753c40edf8aff948770edaa8614e0db",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "constant-matrix",
+          "elapsedNanoseconds": 93530,
+          "operation": "constant_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Finite Field of size 7",
+            "kind": "matrix",
+            "rows": [
+              [
+                "1",
+                "5",
+                "4",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "2",
+                "0"
+              ],
+              [
+                "4",
+                "1",
+                "5",
+                "6"
+              ]
+            ],
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+          },
+          "resultSha256": "ac2f8f9e42465a74d2427ff49da81c4d76786c4b1337089cac527f437d6d2724",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree",
+          "elapsedNanoseconds": 1281130,
+          "operation": "degree",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "empty": -1,
+            "nonzero": 3,
+            "zero": -1
+          },
+          "resultSha256": "472adb212ca5efa694083807f41ef4af7ff8af88c90b98ff74ed9f60763e2898",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree-matrix",
+          "elapsedNanoseconds": 2358540,
+          "operation": "degree_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badShift": {
+              "message": "shifts length should be the row dimension",
+              "type": "ValueError"
+            },
+            "default": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "1"
+                ],
+                [
+                  "2",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedColumns": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "-1",
+                  "0"
+                ],
+                [
+                  "4",
+                  "2",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedRows": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "3"
+                ],
+                [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            }
+          },
+          "resultSha256": "88b7340363d2c3c35c28085e2426fa8c684724de313e2cd808d20b0104956a68",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "row-degrees",
+          "elapsedNanoseconds": 1000170,
+          "operation": "row_degrees",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnEmpty": [
+              -1,
+              -1,
+              -1
+            ],
+            "default": [
+              1,
+              3,
+              -1
+            ],
+            "rowEmpty": [],
+            "shifted": [
+              2,
+              1,
+              -3
+            ]
+          },
+          "resultSha256": "00690bbe2d03c18bb8a36c4f32a5885dd9d447878b30d2ca5edf3b1f99f5b99b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-matrix",
+          "elapsedNanoseconds": 616970,
+          "operation": "leading_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "default": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "shifted": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "21acaa14dcd833ce2d33a42252afc7f1de900a100535b479f7f7b351365921bd",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-positions",
+          "elapsedNanoseconds": 63320,
+          "operation": "leading_positions",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                4,
+                3
+              ]
+            ],
+            "default": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "shifted": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "resultSha256": "c727f54e7439d1a00c25b737ab16b77a90455b48fad1887b9e259f373d9db11b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-weak-popov",
+          "elapsedNanoseconds": 3046160,
+          "operation": "is_weak_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "input": false,
+            "output": true,
+            "withShift": true
+          },
+          "resultSha256": "6fc6f40ca34d88911b185eb35a0da3afa91dc72c0ea9cc11d5e7d6dd437c2ebf",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-popov",
+          "elapsedNanoseconds": 3056080,
+          "operation": "is_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "canonical": true,
+            "input": false,
+            "permutationAllowed": true
+          },
+          "resultSha256": "081218bb758c6b1159114a01db1799d896218f9f358264babd6bbbd2c68b0801",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "weak-popov-form",
+          "elapsedNanoseconds": 1358160,
+          "operation": "weak_popov_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ],
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "columnTransposeAgrees": true,
+            "ordered": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4*x",
+                  "1"
+                ],
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            }
+          },
+          "resultSha256": "3c6cea013089c2d70ee6177cb7d2a112ab46e8e340fa23cf84a5783db9faf7b3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "reduced-form",
+          "elapsedNanoseconds": 8321730,
+          "operation": "reduced_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ],
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "reduced": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ],
+                [
+                  "4*x",
+                  "1"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "weakPopov": true
+          },
+          "resultSha256": "be5d028e193856bd1081083fe16c0f16d71a661d95a758b66bf7d348969fdbf3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-interpolant-basis",
+          "elapsedNanoseconds": 11284820,
+          "operation": "minimal_interpolant_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badPoints": {
+              "message": "points length should be the column dimension",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^3 + 2*x + 5",
+                  "2*x + 6",
+                  "2*x + 5"
+                ],
+                [
+                  "x^2 + 2*x + 2",
+                  "x^2 + 2*x + 4",
+                  "4*x + 6"
+                ],
+                [
+                  "5*x + 4",
+                  "2*x + 3",
+                  "x^2 + 4*x + 3"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "determinantCertificate": true,
+            "firstModulusCertificate": true,
+            "popov": true,
+            "secondModulusCertificate": true
+          },
+          "resultSha256": "e7dd3f44a01f9db7f8d2fe4c809f9e4cc62d39e8ee531722c903f8680f102b1b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-minimal-kernel-basis",
+          "elapsedNanoseconds": 12659080,
+          "operation": "is_minimal_kernel_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": true,
+            "incomplete": false,
+            "valid": true
+          },
+          "resultSha256": "88db7538e5197ae8d5c9ffc7329b1f3a2ef2cb531920b46e259ed90c46f48f05",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-relation-basis",
+          "elapsedNanoseconds": 10606799,
+          "operation": "minimal_relation_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "approximantAgrees": true,
+            "badModulus": {
+              "message": "modulus matrix dimensions must be the column dimension of self",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^4",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4*x^3 + 4*x^2 + 5*x + 1",
+                  "x + 3",
+                  "6"
+                ],
+                [
+                  "2*x^3 + 6*x^2 + 5",
+                  "1",
+                  "x^2 + 4*x + 2"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "popov": true,
+            "zeroRemainder": true
+          },
+          "resultSha256": "69dca5d91d7f7dd8d9ca60252013c6094262da1f70ffe61903fa9e90b768a47f",
+          "sourceCalls": {}
+        }
+      ],
+      "clusterId": "clu-000777",
+      "maxRssKilobytes": 237464,
+      "providerSummary": {
+        "calls": {},
+        "modulesLoaded": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.interfaces.singular",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr",
+          "sage.libs.singular",
+          "sage.libs.singular.function",
+          "sage.libs.singular.option",
+          "sage.libs.singular.polynomial",
+          "sage.libs.singular.ring",
+          "sage.libs.singular.singular",
+          "sage.libs.singular.standard_options"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 2,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 640740,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 184200,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 818970,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1340001,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2585969,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 295660,
+          "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
+          "workload": "weak-popov-form"
+        },
+        {
+          "elapsedNanoseconds": 547900,
+          "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
+          "workload": "minimal-interpolant-basis"
+        },
+        {
+          "elapsedNanoseconds": 1134030,
+          "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
+          "workload": "minimal-relation-basis"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "class",
+          "elapsedNanoseconds": 87120,
+          "operation": "Matrix_polynomial_dense",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+            "dense": true,
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+          },
+          "resultSha256": "a60206708194cb3a659ab1dc9a75a570a2e09e5e8a62392a58c6abbbc995d48c",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "coefficient-matrix",
+          "elapsedNanoseconds": 4603040,
+          "operation": "coefficient_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badRowLength": {
+              "message": "length of input degree list should be the row dimension of the input matrix",
+              "type": "ValueError"
+            },
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "6",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "constantAgrees": true,
+            "negative": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "rowWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "5",
+                  "5",
+                  "5"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "scalar": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0",
+                  "2",
+                  "1"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "6908c24a0e00255b6431addaeafdb73e0753c40edf8aff948770edaa8614e0db",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "constant-matrix",
+          "elapsedNanoseconds": 104380,
+          "operation": "constant_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Finite Field of size 7",
+            "kind": "matrix",
+            "rows": [
+              [
+                "1",
+                "5",
+                "4",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "2",
+                "0"
+              ],
+              [
+                "4",
+                "1",
+                "5",
+                "6"
+              ]
+            ],
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+          },
+          "resultSha256": "ac2f8f9e42465a74d2427ff49da81c4d76786c4b1337089cac527f437d6d2724",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree",
+          "elapsedNanoseconds": 1276600,
+          "operation": "degree",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "empty": -1,
+            "nonzero": 3,
+            "zero": -1
+          },
+          "resultSha256": "472adb212ca5efa694083807f41ef4af7ff8af88c90b98ff74ed9f60763e2898",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree-matrix",
+          "elapsedNanoseconds": 2405580,
+          "operation": "degree_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badShift": {
+              "message": "shifts length should be the row dimension",
+              "type": "ValueError"
+            },
+            "default": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "1"
+                ],
+                [
+                  "2",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedColumns": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "-1",
+                  "0"
+                ],
+                [
+                  "4",
+                  "2",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedRows": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "3"
+                ],
+                [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            }
+          },
+          "resultSha256": "88b7340363d2c3c35c28085e2426fa8c684724de313e2cd808d20b0104956a68",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "row-degrees",
+          "elapsedNanoseconds": 1014280,
+          "operation": "row_degrees",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnEmpty": [
+              -1,
+              -1,
+              -1
+            ],
+            "default": [
+              1,
+              3,
+              -1
+            ],
+            "rowEmpty": [],
+            "shifted": [
+              2,
+              1,
+              -3
+            ]
+          },
+          "resultSha256": "00690bbe2d03c18bb8a36c4f32a5885dd9d447878b30d2ca5edf3b1f99f5b99b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-matrix",
+          "elapsedNanoseconds": 638690,
+          "operation": "leading_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "default": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "shifted": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "21acaa14dcd833ce2d33a42252afc7f1de900a100535b479f7f7b351365921bd",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-positions",
+          "elapsedNanoseconds": 63670,
+          "operation": "leading_positions",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                4,
+                3
+              ]
+            ],
+            "default": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "shifted": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "resultSha256": "c727f54e7439d1a00c25b737ab16b77a90455b48fad1887b9e259f373d9db11b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-weak-popov",
+          "elapsedNanoseconds": 2990710,
+          "operation": "is_weak_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "input": false,
+            "output": true,
+            "withShift": true
+          },
+          "resultSha256": "6fc6f40ca34d88911b185eb35a0da3afa91dc72c0ea9cc11d5e7d6dd437c2ebf",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-popov",
+          "elapsedNanoseconds": 2955930,
+          "operation": "is_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "canonical": true,
+            "input": false,
+            "permutationAllowed": true
+          },
+          "resultSha256": "081218bb758c6b1159114a01db1799d896218f9f358264babd6bbbd2c68b0801",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "weak-popov-form",
+          "elapsedNanoseconds": 1344700,
+          "operation": "weak_popov_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ],
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "columnTransposeAgrees": true,
+            "ordered": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4*x",
+                  "1"
+                ],
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            }
+          },
+          "resultSha256": "3c6cea013089c2d70ee6177cb7d2a112ab46e8e340fa23cf84a5783db9faf7b3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "reduced-form",
+          "elapsedNanoseconds": 8285990,
+          "operation": "reduced_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ],
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "reduced": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ],
+                [
+                  "4*x",
+                  "1"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "weakPopov": true
+          },
+          "resultSha256": "be5d028e193856bd1081083fe16c0f16d71a661d95a758b66bf7d348969fdbf3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-interpolant-basis",
+          "elapsedNanoseconds": 10893180,
+          "operation": "minimal_interpolant_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badPoints": {
+              "message": "points length should be the column dimension",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^3 + 2*x + 5",
+                  "2*x + 6",
+                  "2*x + 5"
+                ],
+                [
+                  "x^2 + 2*x + 2",
+                  "x^2 + 2*x + 4",
+                  "4*x + 6"
+                ],
+                [
+                  "5*x + 4",
+                  "2*x + 3",
+                  "x^2 + 4*x + 3"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "determinantCertificate": true,
+            "firstModulusCertificate": true,
+            "popov": true,
+            "secondModulusCertificate": true
+          },
+          "resultSha256": "e7dd3f44a01f9db7f8d2fe4c809f9e4cc62d39e8ee531722c903f8680f102b1b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-minimal-kernel-basis",
+          "elapsedNanoseconds": 12033620,
+          "operation": "is_minimal_kernel_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": true,
+            "incomplete": false,
+            "valid": true
+          },
+          "resultSha256": "88db7538e5197ae8d5c9ffc7329b1f3a2ef2cb531920b46e259ed90c46f48f05",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-relation-basis",
+          "elapsedNanoseconds": 10128300,
+          "operation": "minimal_relation_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "approximantAgrees": true,
+            "badModulus": {
+              "message": "modulus matrix dimensions must be the column dimension of self",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^4",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4*x^3 + 4*x^2 + 5*x + 1",
+                  "x + 3",
+                  "6"
+                ],
+                [
+                  "2*x^3 + 6*x^2 + 5",
+                  "1",
+                  "x^2 + 4*x + 2"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "popov": true,
+            "zeroRemainder": true
+          },
+          "resultSha256": "69dca5d91d7f7dd8d9ca60252013c6094262da1f70ffe61903fa9e90b768a47f",
+          "sourceCalls": {}
+        }
+      ],
+      "clusterId": "clu-000777",
+      "maxRssKilobytes": 238704,
+      "providerSummary": {
+        "calls": {},
+        "modulesLoaded": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.interfaces.singular",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr",
+          "sage.libs.singular",
+          "sage.libs.singular.function",
+          "sage.libs.singular.option",
+          "sage.libs.singular.polynomial",
+          "sage.libs.singular.ring",
+          "sage.libs.singular.singular",
+          "sage.libs.singular.standard_options"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 3,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 737620,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 194960,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 880300,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1413030,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2700490,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 459110,
+          "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
+          "workload": "weak-popov-form"
+        },
+        {
+          "elapsedNanoseconds": 626790,
+          "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
+          "workload": "minimal-interpolant-basis"
+        },
+        {
+          "elapsedNanoseconds": 1235790,
+          "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
+          "workload": "minimal-relation-basis"
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "class",
+          "elapsedNanoseconds": 68870,
+          "operation": "Matrix_polynomial_dense",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+            "dense": true,
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+          },
+          "resultSha256": "a60206708194cb3a659ab1dc9a75a570a2e09e5e8a62392a58c6abbbc995d48c",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "coefficient-matrix",
+          "elapsedNanoseconds": 4681490,
+          "operation": "coefficient_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badRowLength": {
+              "message": "length of input degree list should be the row dimension of the input matrix",
+              "type": "ValueError"
+            },
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "6",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "constantAgrees": true,
+            "negative": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "5",
+                  "6",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1",
+                  "5",
+                  "0"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "rowWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "5",
+                  "5",
+                  "5"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "scalar": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "5",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "6",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0",
+                  "2",
+                  "1"
+                ]
+              ],
+              "shape": [
+                3,
+                4
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "6908c24a0e00255b6431addaeafdb73e0753c40edf8aff948770edaa8614e0db",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "constant-matrix",
+          "elapsedNanoseconds": 97360,
+          "operation": "constant_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "baseRing": "Finite Field of size 7",
+            "kind": "matrix",
+            "rows": [
+              [
+                "1",
+                "5",
+                "4",
+                "0"
+              ],
+              [
+                "1",
+                "1",
+                "2",
+                "0"
+              ],
+              [
+                "4",
+                "1",
+                "5",
+                "6"
+              ]
+            ],
+            "shape": [
+              3,
+              4
+            ],
+            "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+          },
+          "resultSha256": "ac2f8f9e42465a74d2427ff49da81c4d76786c4b1337089cac527f437d6d2724",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree",
+          "elapsedNanoseconds": 1314730,
+          "operation": "degree",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "empty": -1,
+            "nonzero": 3,
+            "zero": -1
+          },
+          "resultSha256": "472adb212ca5efa694083807f41ef4af7ff8af88c90b98ff74ed9f60763e2898",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "degree-matrix",
+          "elapsedNanoseconds": 2426420,
+          "operation": "degree_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badShift": {
+              "message": "shifts length should be the row dimension",
+              "type": "ValueError"
+            },
+            "default": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "1"
+                ],
+                [
+                  "2",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedColumns": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "-1",
+                  "0"
+                ],
+                [
+                  "4",
+                  "2",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            },
+            "shiftedRows": {
+              "baseRing": "Integer Ring",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "1",
+                  "1",
+                  "3"
+                ],
+                [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_integer_dense.Matrix_integer_dense"
+            }
+          },
+          "resultSha256": "88b7340363d2c3c35c28085e2426fa8c684724de313e2cd808d20b0104956a68",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "row-degrees",
+          "elapsedNanoseconds": 1105350,
+          "operation": "row_degrees",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnEmpty": [
+              -1,
+              -1,
+              -1
+            ],
+            "default": [
+              1,
+              3,
+              -1
+            ],
+            "rowEmpty": [],
+            "shifted": [
+              2,
+              1,
+              -3
+            ]
+          },
+          "resultSha256": "00690bbe2d03c18bb8a36c4f32a5885dd9d447878b30d2ca5edf3b1f99f5b99b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-matrix",
+          "elapsedNanoseconds": 658930,
+          "operation": "leading_matrix",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "default": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "3",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            },
+            "shifted": {
+              "baseRing": "Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_modn_dense_float.Matrix_modn_dense_float"
+            }
+          },
+          "resultSha256": "21acaa14dcd833ce2d33a42252afc7f1de900a100535b479f7f7b351365921bd",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "leading-positions",
+          "elapsedNanoseconds": 68530,
+          "operation": "leading_positions",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                4,
+                3
+              ]
+            ],
+            "default": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "shifted": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "resultSha256": "c727f54e7439d1a00c25b737ab16b77a90455b48fad1887b9e259f373d9db11b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-weak-popov",
+          "elapsedNanoseconds": 3192660,
+          "operation": "is_weak_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "input": false,
+            "output": true,
+            "withShift": true
+          },
+          "resultSha256": "6fc6f40ca34d88911b185eb35a0da3afa91dc72c0ea9cc11d5e7d6dd437c2ebf",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-popov",
+          "elapsedNanoseconds": 3133710,
+          "operation": "is_popov",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "canonical": true,
+            "input": false,
+            "permutationAllowed": true
+          },
+          "resultSha256": "081218bb758c6b1159114a01db1799d896218f9f358264babd6bbbd2c68b0801",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "weak-popov-form",
+          "elapsedNanoseconds": 1374200,
+          "operation": "weak_popov_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ],
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "columnTransposeAgrees": true,
+            "ordered": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4*x",
+                  "1"
+                ],
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            }
+          },
+          "resultSha256": "3c6cea013089c2d70ee6177cb7d2a112ab46e8e340fa23cf84a5783db9faf7b3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "reduced-form",
+          "elapsedNanoseconds": 8592319,
+          "operation": "reduced_form",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "4",
+                  "x^2",
+                  "6*x^2 + x + 2"
+                ],
+                [
+                  "2",
+                  "4*x^2 + 2*x + 4",
+                  "5"
+                ]
+              ],
+              "shape": [
+                2,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "certificate": true,
+            "reduced": true,
+            "transform": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "2*x^2 + 1",
+                  "4*x"
+                ],
+                [
+                  "4*x",
+                  "1"
+                ]
+              ],
+              "shape": [
+                2,
+                2
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "weakPopov": true
+          },
+          "resultSha256": "be5d028e193856bd1081083fe16c0f16d71a661d95a758b66bf7d348969fdbf3",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-interpolant-basis",
+          "elapsedNanoseconds": 12744669,
+          "operation": "minimal_interpolant_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "badPoints": {
+              "message": "points length should be the column dimension",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^3 + 2*x + 5",
+                  "2*x + 6",
+                  "2*x + 5"
+                ],
+                [
+                  "x^2 + 2*x + 2",
+                  "x^2 + 2*x + 4",
+                  "4*x + 6"
+                ],
+                [
+                  "5*x + 4",
+                  "2*x + 3",
+                  "x^2 + 4*x + 3"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "determinantCertificate": true,
+            "firstModulusCertificate": true,
+            "popov": true,
+            "secondModulusCertificate": true
+          },
+          "resultSha256": "e7dd3f44a01f9db7f8d2fe4c809f9e4cc62d39e8ee531722c903f8680f102b1b",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "is-minimal-kernel-basis",
+          "elapsedNanoseconds": 13728539,
+          "operation": "is_minimal_kernel_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "columnWise": true,
+            "incomplete": false,
+            "valid": true
+          },
+          "resultSha256": "88db7538e5197ae8d5c9ffc7329b1f3a2ef2cb531920b46e259ed90c46f48f05",
+          "sourceCalls": {}
+        },
+        {
+          "caseId": "minimal-relation-basis",
+          "elapsedNanoseconds": 11544430,
+          "operation": "minimal_relation_basis",
+          "providerCalls": {},
+          "providerModulesImported": [],
+          "result": {
+            "approximantAgrees": true,
+            "badModulus": {
+              "message": "modulus matrix dimensions must be the column dimension of self",
+              "type": "ValueError"
+            },
+            "basis": {
+              "baseRing": "Univariate Polynomial Ring in x over Finite Field of size 7",
+              "kind": "matrix",
+              "rows": [
+                [
+                  "x^4",
+                  "0",
+                  "0"
+                ],
+                [
+                  "4*x^3 + 4*x^2 + 5*x + 1",
+                  "x + 3",
+                  "6"
+                ],
+                [
+                  "2*x^3 + 6*x^2 + 5",
+                  "1",
+                  "x^2 + 4*x + 2"
+                ]
+              ],
+              "shape": [
+                3,
+                3
+              ],
+              "type": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense"
+            },
+            "popov": true,
+            "zeroRemainder": true
+          },
+          "resultSha256": "69dca5d91d7f7dd8d9ca60252013c6094262da1f70ffe61903fa9e90b768a47f",
+          "sourceCalls": {}
+        }
+      ],
+      "clusterId": "clu-000777",
+      "maxRssKilobytes": 239220,
+      "providerSummary": {
+        "calls": {},
+        "modulesLoaded": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.interfaces.singular",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr",
+          "sage.libs.singular",
+          "sage.libs.singular.function",
+          "sage.libs.singular.option",
+          "sage.libs.singular.polynomial",
+          "sage.libs.singular.ring",
+          "sage.libs.singular.singular",
+          "sage.libs.singular.standard_options"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 4,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAuthority": {
+    "bytes": 7646,
+    "path": "source-authority.json",
+    "sha256": "636aeba76e8cce278e113040dbeb3635e28b1592f6f922dea8d8d1c5ca577c30"
+  }
+}

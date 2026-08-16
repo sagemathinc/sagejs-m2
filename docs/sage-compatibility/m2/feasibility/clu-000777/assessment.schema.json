@@ -1,0 +1,4416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "architectureDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "duplicationDecision": {
+          "const": "Extend the unified public Matrix representation to polynomial parents; do not create an isolated second matrix representation. Implement mathematics in ordinary Python first and use source-transparent native lowering only after representative measurements justify it."
+        },
+        "existingReusableCapabilities": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "finite-field and univariate-polynomial parents and arithmetic"
+            },
+            {
+              "const": "ordinary CPython-parseable matrix and polynomial source"
+            },
+            {
+              "const": "source-transparent native compilation with a same-source dynamic fallback"
+            },
+            {
+              "const": "existing cross-platform CI and native Windows x64 policy"
+            }
+          ],
+          "type": "array"
+        },
+        "missingFoundation": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "matrix construction, storage, coercion, equality, slicing, multiplication, determinant, transpose, quotient, and remainder over polynomial parents"
+            },
+            {
+              "const": "dense polynomial-matrix public module and parent/type routing"
+            },
+            {
+              "const": "shifted degree, leading-position, weak-Popov, Popov, reduced, kernel-basis, interpolation-basis, and relation-basis algorithms"
+            }
+          ],
+          "type": "array"
+        },
+        "result": {
+          "const": "ordinary-python-polynomial-matrix-layer-before-optional-native-acceleration"
+        }
+      },
+      "required": [
+        "result",
+        "existingReusableCapabilities",
+        "missingFoundation",
+        "duplicationDecision"
+      ],
+      "type": "object"
+    },
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "clusterId": {
+      "const": "clu-000777"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "const": "The frozen surface is a coupled polynomial-matrix type and algorithm family. Sage.js has finite fields and univariate polynomials, but its matrix constructor rejects polynomial-ring entries, the selected module is absent, and all fourteen methods are therefore unreachable. Adding a convenient subset would not complete the selected cluster."
+        },
+        "status": {
+          "const": "preserved-not-implemented"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "criticalPathPackageIds": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp1-representation"
+                },
+                {
+                  "const": "clu-000777-wp2-structural"
+                },
+                {
+                  "const": "clu-000777-wp4-reduction"
+                },
+                {
+                  "const": "clu-000777-wp5-bases"
+                },
+                {
+                  "const": "clu-000777-wp6-acceptance"
+                }
+              ],
+              "type": "array"
+            },
+            "low": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp1-representation"
+                },
+                {
+                  "const": "clu-000777-wp2-structural"
+                },
+                {
+                  "const": "clu-000777-wp4-reduction"
+                },
+                {
+                  "const": "clu-000777-wp5-bases"
+                },
+                {
+                  "const": "clu-000777-wp6-acceptance"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "derivedTotalImplementerDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "const": 59
+            },
+            "low": {
+              "const": 33
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        },
+        "estimationQualifier": {
+          "const": "Implementer-days are package-planning bounds, not elapsed-time promises; independent review and platform queue time are excluded."
+        },
+        "forecastCriticalPathImplementerDays": {
+          "additionalProperties": false,
+          "properties": {
+            "high": {
+              "const": 50
+            },
+            "low": {
+              "const": 28
+            }
+          },
+          "required": [
+            "low",
+            "high"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "derivedTotalImplementerDays",
+        "forecastCriticalPathImplementerDays",
+        "criticalPathPackageIds",
+        "estimationQualifier"
+      ],
+      "type": "object"
+    },
+    "evidenceReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "assessmentSource": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 8644
+            },
+            "path": {
+              "const": "assessment-source.json"
+            },
+            "sha256": {
+              "const": "e86677b482e58b02bba0b69634fdd1e3e0bb365c1eb744ba78ac63bf191f88a5"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "independentReview": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1330
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "ce9b3c96cd89d0c3d9e9dd67ceea1ecee6a2fced46b6937abcb29cf042148bb6"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageOracle": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 109979
+            },
+            "path": {
+              "const": "sage-10.9.json"
+            },
+            "sha256": {
+              "const": "d8b69c48293c7d33b10731e0e5aaf09f2c124f492380584da00444e1323d3557"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageProbe": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 16120
+            },
+            "path": {
+              "const": "probe_case.py"
+            },
+            "sha256": {
+              "const": "327dd9c97b26c60c5a340fa3081e2e8d247dee0b25ab65ec5ee980766dedefd3"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2378
+            },
+            "path": {
+              "const": "run_sage_probes.py"
+            },
+            "sha256": {
+              "const": "0f69aefab371546792005da6255c976780f5fafde818b27bc9c3cd112e487c99"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsBaseline": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 17251
+            },
+            "path": {
+              "const": "sagejs-baseline.json"
+            },
+            "sha256": {
+              "const": "4fc8cdf0c7ec3067d87a2d3628050d737369337b0dbb5e969a1ea9439132f4be"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsProbe": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3654
+            },
+            "path": {
+              "const": "probe_sagejs.py"
+            },
+            "sha256": {
+              "const": "75fd35b12b349270098e3f3d0b8656bdc45dbd6ea14ea9b93b38aa8a8f3a6c4a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sagejsRunner": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3514
+            },
+            "path": {
+              "const": "run_sagejs_probe.py"
+            },
+            "sha256": {
+              "const": "d49b1901554746c1f6c6bfd66722fbb976539bfe14a8d71c85fea10d81984612"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 47693
+            },
+            "path": {
+              "const": "scope.json"
+            },
+            "sha256": {
+              "const": "c47598c44b6379a3eed1ae8d9fa10dbd4787531fffdc9dd8dcc7c8d12184f643"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scopeGenerator": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 7403
+            },
+            "path": {
+              "const": "generate_scope.py"
+            },
+            "sha256": {
+              "const": "83c2e5a57f628e2853259006b23477a47f53a3ec3e2400ed2f0c05601026895c"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sourceAuthority": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 7646
+            },
+            "path": {
+              "const": "source-authority.json"
+            },
+            "sha256": {
+              "const": "636aeba76e8cce278e113040dbeb3635e28b1592f6f922dea8d8d1c5ca577c30"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sourceCollector": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 4209
+            },
+            "path": {
+              "const": "collect_source_authority.py"
+            },
+            "sha256": {
+              "const": "e9ad4e0e6b8d4d4aaadde90afda9f9157ba589e9ed7ea0122010215b2fd25ea7"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope",
+        "scopeGenerator",
+        "sourceAuthority",
+        "sourceCollector",
+        "sageOracle",
+        "sageProbe",
+        "sageRunner",
+        "sagejsBaseline",
+        "sagejsProbe",
+        "sagejsRunner",
+        "assessmentSource",
+        "independentReview"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "allOperationsAccountedExactlyOnce": {
+          "const": true
+        },
+        "allOperationsAndOccurrencesBound": {
+          "const": true
+        },
+        "benchmarkSizeLadderCaptured": {
+          "const": true
+        },
+        "compatibilityGapPreserved": {
+          "const": true
+        },
+        "exactClusterBound": {
+          "const": true
+        },
+        "exactSageSourceBound": {
+          "const": true
+        },
+        "finitePackagesClosed": {
+          "const": true
+        },
+        "forbiddenWholeCasRejected": {
+          "const": true
+        },
+        "independentlyReviewed": {
+          "const": true
+        },
+        "pilotNeighborNotMisreported": {
+          "const": true
+        },
+        "representationBlockerReproduced": {
+          "const": true
+        },
+        "sageOracleCompleteAndStable": {
+          "const": true
+        },
+        "sageOracleReceiptsExact": {
+          "const": true
+        },
+        "sagejsBaselineCompleteAndStable": {
+          "const": true
+        },
+        "selectedProviderEvidenceFailClosed": {
+          "const": true
+        },
+        "wholeCasLexicalMentionsDisposed": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactClusterBound",
+        "allOperationsAndOccurrencesBound",
+        "pilotNeighborNotMisreported",
+        "exactSageSourceBound",
+        "sageOracleCompleteAndStable",
+        "sageOracleReceiptsExact",
+        "selectedProviderEvidenceFailClosed",
+        "wholeCasLexicalMentionsDisposed",
+        "benchmarkSizeLadderCaptured",
+        "sagejsBaselineCompleteAndStable",
+        "representationBlockerReproduced",
+        "allOperationsAccountedExactlyOnce",
+        "finitePackagesClosed",
+        "forbiddenWholeCasRejected",
+        "compatibilityGapPreserved",
+        "independentlyReviewed"
+      ],
+      "type": "object"
+    },
+    "measuredBlockers": {
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "polynomial-matrix-construction"
+            },
+            "summary": {
+              "const": "Across five fresh Sage.js processes, explicit polynomial-ring matrix construction fails with an int coercion error, inferred polynomial entries fail exact-integer coercion, and the selected representative cannot be constructed."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "selected-module-absent"
+            },
+            "summary": {
+              "const": "Importing sage.matrix.matrix_polynomial_dense fails because sage.matrix is absent; the selected class and all fourteen selected methods have no reachable runtime surface."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "coupled-algorithm-dag"
+            },
+            "summary": {
+              "const": "Exact Sage source boundaries show the advanced operations depend on shifted degree/leading primitives, weak-Popov and Popov normalization, Hermite/kernel machinery, approximant bases, and polynomial-matrix quotient/remainder."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "const": "pilot-neighbor-only"
+            },
+            "summary": {
+              "const": "The frozen pilot workflow passed only a neighboring is_constant doctest and exercised none of the fifteen selected operations."
+            }
+          },
+          "required": [
+            "id",
+            "summary"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "measuredFacts": {
+      "additionalProperties": false,
+      "properties": {
+        "allClassMethodCount": {
+          "const": 42
+        },
+        "measurementQualifier": {
+          "const": "Sage 10.9 timings and the Sage.js baseline were captured on the same compute-vm but exercise different work because Sage.js cannot construct a polynomial matrix; no cross-runtime speed ratio is inferred."
+        },
+        "occurrenceCount": {
+          "const": 15
+        },
+        "operationCount": {
+          "const": 15
+        },
+        "pilotSelectedOperationCount": {
+          "const": 0
+        },
+        "sageOracle": {
+          "additionalProperties": false,
+          "properties": {
+            "benchmark": {
+              "maxItems": 8,
+              "minItems": 8,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 737620
+                    },
+                    "medianNanoseconds": {
+                      "const": 640740
+                    },
+                    "minimumNanoseconds": {
+                      "const": 616740
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 1
+                    },
+                    "stableOutputSha256": {
+                      "const": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c"
+                    },
+                    "workload": {
+                      "const": "structural-suite"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 206891
+                    },
+                    "medianNanoseconds": {
+                      "const": 194960
+                    },
+                    "minimumNanoseconds": {
+                      "const": 176950
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 2
+                    },
+                    "stableOutputSha256": {
+                      "const": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4"
+                    },
+                    "workload": {
+                      "const": "structural-suite"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 880300
+                    },
+                    "medianNanoseconds": {
+                      "const": 813780
+                    },
+                    "minimumNanoseconds": {
+                      "const": 786729
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 4
+                    },
+                    "stableOutputSha256": {
+                      "const": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452"
+                    },
+                    "workload": {
+                      "const": "structural-suite"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 1413030
+                    },
+                    "medianNanoseconds": {
+                      "const": 1340001
+                    },
+                    "minimumNanoseconds": {
+                      "const": 1308489
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 8
+                    },
+                    "stableOutputSha256": {
+                      "const": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587"
+                    },
+                    "workload": {
+                      "const": "structural-suite"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 2700490
+                    },
+                    "medianNanoseconds": {
+                      "const": 2585969
+                    },
+                    "minimumNanoseconds": {
+                      "const": 2567649
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 16
+                    },
+                    "stableOutputSha256": {
+                      "const": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77"
+                    },
+                    "workload": {
+                      "const": "structural-suite"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 459110
+                    },
+                    "medianNanoseconds": {
+                      "const": 360590
+                    },
+                    "minimumNanoseconds": {
+                      "const": 295660
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 2
+                    },
+                    "stableOutputSha256": {
+                      "const": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b"
+                    },
+                    "workload": {
+                      "const": "weak-popov-form"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 626790
+                    },
+                    "medianNanoseconds": {
+                      "const": 564680
+                    },
+                    "minimumNanoseconds": {
+                      "const": 539191
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 3
+                    },
+                    "stableOutputSha256": {
+                      "const": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83"
+                    },
+                    "workload": {
+                      "const": "minimal-interpolant-basis"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "maximumNanoseconds": {
+                      "const": 1235790
+                    },
+                    "medianNanoseconds": {
+                      "const": 1144520
+                    },
+                    "minimumNanoseconds": {
+                      "const": 1130409
+                    },
+                    "samples": {
+                      "const": 5
+                    },
+                    "size": {
+                      "const": 3
+                    },
+                    "stableOutputSha256": {
+                      "const": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6"
+                    },
+                    "workload": {
+                      "const": "minimal-relation-basis"
+                    }
+                  },
+                  "required": [
+                    "workload",
+                    "size",
+                    "samples",
+                    "minimumNanoseconds",
+                    "medianNanoseconds",
+                    "maximumNanoseconds",
+                    "stableOutputSha256"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "casesPerRun": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": 15
+                },
+                {
+                  "const": 15
+                },
+                {
+                  "const": 15
+                },
+                {
+                  "const": 15
+                },
+                {
+                  "const": 15
+                }
+              ],
+              "type": "array"
+            },
+            "freshProcessRuns": {
+              "const": 5
+            },
+            "peakRssKilobytes": {
+              "const": 239220
+            },
+            "profilingQualifier": {
+              "const": "Python profiling does not expose internal frames of the Cython implementation; direct case dispatch, exact source boundaries, frozen provider clues, imports, and visible calls are combined."
+            },
+            "providerCalls": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "providerImportDeltas": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "stableOperationResultSha256": {
+              "additionalProperties": false,
+              "properties": {
+                "Matrix_polynomial_dense": {
+                  "const": "a60206708194cb3a659ab1dc9a75a570a2e09e5e8a62392a58c6abbbc995d48c"
+                },
+                "coefficient_matrix": {
+                  "const": "6908c24a0e00255b6431addaeafdb73e0753c40edf8aff948770edaa8614e0db"
+                },
+                "constant_matrix": {
+                  "const": "ac2f8f9e42465a74d2427ff49da81c4d76786c4b1337089cac527f437d6d2724"
+                },
+                "degree": {
+                  "const": "472adb212ca5efa694083807f41ef4af7ff8af88c90b98ff74ed9f60763e2898"
+                },
+                "degree_matrix": {
+                  "const": "88b7340363d2c3c35c28085e2426fa8c684724de313e2cd808d20b0104956a68"
+                },
+                "is_minimal_kernel_basis": {
+                  "const": "88db7538e5197ae8d5c9ffc7329b1f3a2ef2cb531920b46e259ed90c46f48f05"
+                },
+                "is_popov": {
+                  "const": "081218bb758c6b1159114a01db1799d896218f9f358264babd6bbbd2c68b0801"
+                },
+                "is_weak_popov": {
+                  "const": "6fc6f40ca34d88911b185eb35a0da3afa91dc72c0ea9cc11d5e7d6dd437c2ebf"
+                },
+                "leading_matrix": {
+                  "const": "21acaa14dcd833ce2d33a42252afc7f1de900a100535b479f7f7b351365921bd"
+                },
+                "leading_positions": {
+                  "const": "c727f54e7439d1a00c25b737ab16b77a90455b48fad1887b9e259f373d9db11b"
+                },
+                "minimal_interpolant_basis": {
+                  "const": "e7dd3f44a01f9db7f8d2fe4c809f9e4cc62d39e8ee531722c903f8680f102b1b"
+                },
+                "minimal_relation_basis": {
+                  "const": "69dca5d91d7f7dd8d9ca60252013c6094262da1f70ffe61903fa9e90b768a47f"
+                },
+                "reduced_form": {
+                  "const": "be5d028e193856bd1081083fe16c0f16d71a661d95a758b66bf7d348969fdbf3"
+                },
+                "row_degrees": {
+                  "const": "00690bbe2d03c18bb8a36c4f32a5885dd9d447878b30d2ca5edf3b1f99f5b99b"
+                },
+                "weak_popov_form": {
+                  "const": "3c6cea013089c2d70ee6177cb7d2a112ab46e8e340fa23cf84a5783db9faf7b3"
+                }
+              },
+              "required": [
+                "Matrix_polynomial_dense",
+                "coefficient_matrix",
+                "constant_matrix",
+                "degree",
+                "degree_matrix",
+                "is_minimal_kernel_basis",
+                "is_popov",
+                "is_weak_popov",
+                "leading_matrix",
+                "leading_positions",
+                "minimal_interpolant_basis",
+                "minimal_relation_basis",
+                "reduced_form",
+                "row_degrees",
+                "weak_popov_form"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "freshProcessRuns",
+            "casesPerRun",
+            "stableOperationResultSha256",
+            "peakRssKilobytes",
+            "providerCalls",
+            "providerImportDeltas",
+            "profilingQualifier",
+            "benchmark"
+          ],
+          "type": "object"
+        },
+        "sagejsBaseline": {
+          "additionalProperties": false,
+          "properties": {
+            "constructionAttempts": {
+              "additionalProperties": false,
+              "properties": {
+                "explicitRingConstants": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "int() argument must be a string, a bytes-like object or a real number"
+                    },
+                    "status": {
+                      "const": "failed"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "inferredPolynomialEntries": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "expected an exact integer"
+                    },
+                    "status": {
+                      "const": "failed"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "selectedRepresentative": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "const": "int() argument must be a string, a bytes-like object or a real number"
+                    },
+                    "status": {
+                      "const": "failed"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "explicitRingConstants",
+                "inferredPolynomialEntries",
+                "selectedRepresentative"
+              ],
+              "type": "object"
+            },
+            "constructionStatus": {
+              "const": "failed"
+            },
+            "freshProcessRuns": {
+              "const": 5
+            },
+            "medianProcessElapsedNanoseconds": {
+              "const": 737398264
+            },
+            "methodStatuses": {
+              "additionalProperties": false,
+              "properties": {
+                "coefficient_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "constant_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "degree": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "degree_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "is_minimal_kernel_basis": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "is_popov": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "is_weak_popov": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "leading_matrix": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "leading_positions": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "minimal_interpolant_basis": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "minimal_relation_basis": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "reduced_form": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "row_degrees": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                },
+                "weak_popov_form": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "unreachable-without-construction"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "coefficient_matrix",
+                "constant_matrix",
+                "degree",
+                "degree_matrix",
+                "is_minimal_kernel_basis",
+                "is_popov",
+                "is_weak_popov",
+                "leading_matrix",
+                "leading_positions",
+                "minimal_interpolant_basis",
+                "minimal_relation_basis",
+                "reduced_form",
+                "row_degrees",
+                "weak_popov_form"
+              ],
+              "type": "object"
+            },
+            "moduleImportStatus": {
+              "const": "missing"
+            },
+            "peakChildRssKilobytes": {
+              "const": 250188
+            },
+            "stableResultSha256": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "56bfd91941edfe4efc5c1606a213fb2aa4515348225ee6bed1d47b7ce3c888da"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "freshProcessRuns",
+            "stableResultSha256",
+            "medianProcessElapsedNanoseconds",
+            "peakChildRssKilobytes",
+            "moduleImportStatus",
+            "constructionStatus",
+            "constructionAttempts",
+            "methodStatuses"
+          ],
+          "type": "object"
+        },
+        "selectedDefinitionCount": {
+          "const": 15
+        },
+        "selectedSourceDependencies": {
+          "additionalProperties": false,
+          "properties": {
+            "Matrix_polynomial_dense": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "coefficient_matrix": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "coefficient_matrix"
+                },
+                {
+                  "const": "constant_matrix"
+                }
+              ],
+              "type": "array"
+            },
+            "constant_matrix": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "constant_matrix"
+                }
+              ],
+              "type": "array"
+            },
+            "degree": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "degree"
+                }
+              ],
+              "type": "array"
+            },
+            "degree_matrix": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "_check_shift_dimension"
+                },
+                {
+                  "const": "degree"
+                },
+                {
+                  "const": "degree_matrix"
+                }
+              ],
+              "type": "array"
+            },
+            "is_minimal_kernel_basis": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "hermite_form"
+                },
+                {
+                  "const": "is_minimal_kernel_basis"
+                },
+                {
+                  "const": "is_popov"
+                },
+                {
+                  "const": "is_weak_popov"
+                }
+              ],
+              "type": "array"
+            },
+            "is_popov": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "_is_empty_popov"
+                },
+                {
+                  "const": "degree"
+                },
+                {
+                  "const": "is_popov"
+                },
+                {
+                  "const": "is_weak_popov"
+                },
+                {
+                  "const": "leading_positions"
+                }
+              ],
+              "type": "array"
+            },
+            "is_weak_popov": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "_check_shift_dimension"
+                },
+                {
+                  "const": "_is_empty_popov"
+                },
+                {
+                  "const": "is_weak_popov"
+                },
+                {
+                  "const": "leading_positions"
+                }
+              ],
+              "type": "array"
+            },
+            "leading_matrix": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "_check_shift_dimension"
+                },
+                {
+                  "const": "column_degrees"
+                },
+                {
+                  "const": "degree"
+                },
+                {
+                  "const": "leading_matrix"
+                },
+                {
+                  "const": "row_degrees"
+                }
+              ],
+              "type": "array"
+            },
+            "leading_positions": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "_check_shift_dimension"
+                },
+                {
+                  "const": "column_degrees"
+                },
+                {
+                  "const": "degree"
+                },
+                {
+                  "const": "leading_positions"
+                },
+                {
+                  "const": "row_degrees"
+                }
+              ],
+              "type": "array"
+            },
+            "minimal_interpolant_basis": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "_interpolant_basis_iterative"
+                },
+                {
+                  "const": "is_weak_popov"
+                },
+                {
+                  "const": "leading_matrix"
+                },
+                {
+                  "const": "minimal_interpolant_basis"
+                }
+              ],
+              "type": "array"
+            },
+            "minimal_relation_basis": {
+              "maxItems": 9,
+              "minItems": 9,
+              "prefixItems": [
+                {
+                  "const": "_right_quo_rem_reduced"
+                },
+                {
+                  "const": "is_popov"
+                },
+                {
+                  "const": "is_reduced"
+                },
+                {
+                  "const": "is_weak_popov"
+                },
+                {
+                  "const": "left_quo_rem"
+                },
+                {
+                  "const": "minimal_approximant_basis"
+                },
+                {
+                  "const": "minimal_kernel_basis"
+                },
+                {
+                  "const": "minimal_relation_basis"
+                },
+                {
+                  "const": "popov_form"
+                }
+              ],
+              "type": "array"
+            },
+            "reduced_form": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "is_reduced"
+                },
+                {
+                  "const": "is_weak_popov"
+                },
+                {
+                  "const": "reduced_form"
+                },
+                {
+                  "const": "weak_popov_form"
+                }
+              ],
+              "type": "array"
+            },
+            "row_degrees": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "_check_shift_dimension"
+                },
+                {
+                  "const": "degree"
+                },
+                {
+                  "const": "row_degrees"
+                }
+              ],
+              "type": "array"
+            },
+            "weak_popov_form": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "_check_shift_dimension"
+                },
+                {
+                  "const": "_weak_popov_form"
+                },
+                {
+                  "const": "is_weak_popov"
+                },
+                {
+                  "const": "leading_positions"
+                },
+                {
+                  "const": "weak_popov_form"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "Matrix_polynomial_dense",
+            "coefficient_matrix",
+            "constant_matrix",
+            "degree",
+            "degree_matrix",
+            "is_minimal_kernel_basis",
+            "is_popov",
+            "is_weak_popov",
+            "leading_matrix",
+            "leading_positions",
+            "minimal_interpolant_basis",
+            "minimal_relation_basis",
+            "reduced_form",
+            "row_degrees",
+            "weak_popov_form"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 222949
+            },
+            "lineCount": {
+              "const": 5354
+            },
+            "path": {
+              "const": "src/sage/matrix/matrix_polynomial_dense.pyx"
+            },
+            "sha256": {
+              "const": "b52dd76b9557f2fb822dfa1fb86e648edf60aad4171d87ff1d4ab54efc5a5412"
+            }
+          },
+          "required": [
+            "bytes",
+            "lineCount",
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "wholeCasLexicalMentions": {
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "const": 2937
+                },
+                "provider": {
+                  "const": "singular"
+                },
+                "text": {
+                  "const": "sage: D = copy(B); D[2,:] = B[0,:]+B[1,:]  # square, singular"
+                }
+              },
+              "required": [
+                "line",
+                "provider",
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "const": 3180
+                },
+                "provider": {
+                  "const": "singular"
+                },
+                "text": {
+                  "const": "sage: D = copy(B); D[2,:] = B[0,:]+B[1,:]  # square, singular"
+                }
+              },
+              "required": [
+                "line",
+                "provider",
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "const": 3452
+                },
+                "provider": {
+                  "const": "pari"
+                },
+                "text": {
+                  "const": "sage: appbas.is_minimal_approximant_basis(                                  # needs sage.libs.pari"
+                }
+              },
+              "required": [
+                "line",
+                "provider",
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "const": 3462
+                },
+                "provider": {
+                  "const": "pari"
+                },
+                "text": {
+                  "const": "sage: M.is_minimal_approximant_basis(pmat, 8)                               # needs sage.libs.pari"
+                }
+              },
+              "required": [
+                "line",
+                "provider",
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "const": 4601
+                },
+                "provider": {
+                  "const": "singular"
+                },
+                "text": {
+                  "const": "default ``False``, an error is raised if `M` is singular."
+                }
+              },
+              "required": [
+                "line",
+                "provider",
+                "text"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "line": {
+                  "const": 4705
+                },
+                "provider": {
+                  "const": "singular"
+                },
+                "text": {
+                  "const": "sage: M2 = M.with_row_set_to_multiple_of_row(0, 1, x)  # M2 is singular"
+                }
+              },
+              "required": [
+                "line",
+                "provider",
+                "text"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "operationCount",
+        "occurrenceCount",
+        "pilotSelectedOperationCount",
+        "source",
+        "selectedDefinitionCount",
+        "allClassMethodCount",
+        "selectedSourceDependencies",
+        "wholeCasLexicalMentions",
+        "sageOracle",
+        "sagejsBaseline",
+        "measurementQualifier"
+      ],
+      "type": "object"
+    },
+    "packagePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkLadder": {
+          "additionalProperties": false,
+          "properties": {
+            "baseRings": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "GF(7)"
+                },
+                {
+                  "const": "GF(2^8)"
+                },
+                {
+                  "const": "QQ"
+                }
+              ],
+              "type": "array"
+            },
+            "coefficientDegrees": {
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": 0
+                },
+                {
+                  "const": 1
+                },
+                {
+                  "const": 2
+                },
+                {
+                  "const": 4
+                },
+                {
+                  "const": 8
+                },
+                {
+                  "const": 16
+                }
+              ],
+              "type": "array"
+            },
+            "dimensions": {
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": 1
+                },
+                {
+                  "const": 2
+                },
+                {
+                  "const": 4
+                },
+                {
+                  "const": 8
+                },
+                {
+                  "const": 16
+                },
+                {
+                  "const": 32
+                },
+                {
+                  "const": 64
+                }
+              ],
+              "type": "array"
+            },
+            "fixedSeed": {
+              "const": 777
+            },
+            "measuredRuns": {
+              "const": 7
+            },
+            "metrics": {
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "wallNanoseconds"
+                },
+                {
+                  "const": "cpuNanoseconds"
+                },
+                {
+                  "const": "peakRssBytes"
+                },
+                {
+                  "const": "outputSha256"
+                },
+                {
+                  "const": "certificateSha256"
+                }
+              ],
+              "type": "array"
+            },
+            "warmupRuns": {
+              "const": 2
+            }
+          },
+          "required": [
+            "dimensions",
+            "coefficientDegrees",
+            "baseRings",
+            "fixedSeed",
+            "warmupRuns",
+            "measuredRuns",
+            "metrics"
+          ],
+          "type": "object"
+        },
+        "platformPolicy": {
+          "additionalProperties": false,
+          "properties": {
+            "dynamicFallback": {
+              "const": "required and forced in tests"
+            },
+            "forbiddenFallbacks": {
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "PARI"
+                },
+                {
+                  "const": "Singular"
+                },
+                {
+                  "const": "whole Sage"
+                },
+                {
+                  "const": "subprocess CAS"
+                },
+                {
+                  "const": "WSL"
+                },
+                {
+                  "const": "MSYS2"
+                },
+                {
+                  "const": "MinGW"
+                }
+              ],
+              "type": "array"
+            },
+            "linuxArm64": {
+              "const": "required"
+            },
+            "linuxX64": {
+              "const": "required"
+            },
+            "macosArm64": {
+              "const": "required"
+            },
+            "nativeWindowsX64": {
+              "const": "required"
+            }
+          },
+          "required": [
+            "linuxX64",
+            "linuxArm64",
+            "nativeWindowsX64",
+            "macosArm64",
+            "dynamicFallback",
+            "forbiddenFallbacks"
+          ],
+          "type": "object"
+        },
+        "resourceEnvelopePerLargestCase": {
+          "additionalProperties": false,
+          "properties": {
+            "cpuCores": {
+              "const": 8
+            },
+            "diskMiB": {
+              "const": 4096
+            },
+            "elapsedSeconds": {
+              "const": 600
+            },
+            "rssMiB": {
+              "const": 8192
+            }
+          },
+          "required": [
+            "elapsedSeconds",
+            "cpuCores",
+            "rssMiB",
+            "diskMiB"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "benchmarkLadder",
+        "resourceEnvelopePerLargestCase",
+        "platformPolicy"
+      ],
+      "type": "object"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "forbiddenWholeCas": {
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "pari"
+            },
+            {
+              "const": "singular"
+            },
+            {
+              "const": "gap"
+            },
+            {
+              "const": "maxima"
+            },
+            {
+              "const": "whole Sage"
+            },
+            {
+              "const": "subprocess CAS"
+            }
+          ],
+          "type": "array"
+        },
+        "lexicalMentionDisposition": {
+          "const": "The six whole-CAS-name source mentions are two PARI doctest requirement tags in the unselected minimal-approximant predicate and four ordinary mathematical uses of the word singular; none is a selected runtime provider edge."
+        },
+        "observedSelectedProviderEvidence": {
+          "const": "Five selected-surface Sage runs produced zero Python-profile-visible provider calls and zero provider import deltas. Because the selected implementation is Cython and Python profiling cannot observe its internal C frames, this is combined with exact selected source boundaries and the frozen inventory's zero provider clues; it is not represented as C-level line tracing."
+        },
+        "offlineOraclePolicy": {
+          "const": "Pinned Sage 10.9 may generate normalized fixtures and certificates only."
+        },
+        "runtimeDecision": {
+          "const": "reject-forbidden-whole-cas-runtime-and-fallback"
+        }
+      },
+      "required": [
+        "forbiddenWholeCas",
+        "runtimeDecision",
+        "offlineOraclePolicy",
+        "observedSelectedProviderEvidence",
+        "lexicalMentionDisposition"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "workPackages": {
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-000777-wp1-representation"
+                },
+                "operations": {
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "const": "Matrix_polynomial_dense"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "forbidden-provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "baseRings": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "GF(7)"
+                    },
+                    {
+                      "const": "GF(2^8)"
+                    },
+                    {
+                      "const": "QQ"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "coefficientDegrees": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 777
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientDegrees",
+                "baseRings",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "unified Matrix construction and coercion over supported polynomial parents"
+                },
+                {
+                  "const": "dense polynomial-matrix type/module routing without a duplicate representation"
+                },
+                {
+                  "const": "slicing, equality, transpose, multiplication, determinant, quotient/remainder, and zero/empty shape semantics"
+                },
+                {
+                  "const": "finite-field and characteristic-zero differential fixtures"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 10
+                },
+                "low": {
+                  "const": 6
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-000777-wp1-representation"
+            },
+            "operations": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "Matrix_polynomial_dense"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Polynomial-matrix representation and public constructor routing"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 normalized fixtures are offline inputs and are never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "unified Matrix construction and coercion over supported polynomial parents"
+                    },
+                    {
+                      "const": "dense polynomial-matrix type/module routing without a duplicate representation"
+                    },
+                    {
+                      "const": "slicing, equality, transpose, multiplication, determinant, quotient/remainder, and zero/empty shape semantics"
+                    },
+                    {
+                      "const": "finite-field and characteristic-zero differential fixtures"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "parents, shapes, entries, degrees, shifts, booleans, and public errors normalize equally"
+                    },
+                    {
+                      "const": "transformations, annihilation, determinant, remainder, and normal-form certificates verify independently"
+                    },
+                    {
+                      "const": "dynamic fallback and any source-transparent native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-000777-wp2-structural"
+                },
+                "operations": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "coefficient_matrix"
+                    },
+                    {
+                      "const": "constant_matrix"
+                    },
+                    {
+                      "const": "degree"
+                    },
+                    {
+                      "const": "degree_matrix"
+                    },
+                    {
+                      "const": "leading_matrix"
+                    },
+                    {
+                      "const": "leading_positions"
+                    },
+                    {
+                      "const": "row_degrees"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "forbidden-provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "baseRings": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "GF(7)"
+                    },
+                    {
+                      "const": "GF(2^8)"
+                    },
+                    {
+                      "const": "QQ"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "coefficientDegrees": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 777
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientDegrees",
+                "baseRings",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "scalar and row/column vector coefficient extraction"
+                },
+                {
+                  "const": "zero and empty matrix degree conventions"
+                },
+                {
+                  "const": "row-wise and column-wise shifted degree, leading matrix, and leading-position semantics"
+                },
+                {
+                  "const": "exact dimension and invalid-shift errors"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp1-representation"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 7
+                },
+                "low": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-000777-wp2-structural"
+            },
+            "operations": {
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "coefficient_matrix"
+                },
+                {
+                  "const": "constant_matrix"
+                },
+                {
+                  "const": "degree"
+                },
+                {
+                  "const": "degree_matrix"
+                },
+                {
+                  "const": "leading_matrix"
+                },
+                {
+                  "const": "leading_positions"
+                },
+                {
+                  "const": "row_degrees"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Shifted degree and leading-coefficient primitives"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 normalized fixtures are offline inputs and are never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "scalar and row/column vector coefficient extraction"
+                    },
+                    {
+                      "const": "zero and empty matrix degree conventions"
+                    },
+                    {
+                      "const": "row-wise and column-wise shifted degree, leading matrix, and leading-position semantics"
+                    },
+                    {
+                      "const": "exact dimension and invalid-shift errors"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "parents, shapes, entries, degrees, shifts, booleans, and public errors normalize equally"
+                    },
+                    {
+                      "const": "transformations, annihilation, determinant, remainder, and normal-form certificates verify independently"
+                    },
+                    {
+                      "const": "dynamic fallback and any source-transparent native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-000777-wp3-predicates"
+                },
+                "operations": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "is_minimal_kernel_basis"
+                    },
+                    {
+                      "const": "is_popov"
+                    },
+                    {
+                      "const": "is_weak_popov"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "forbidden-provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "baseRings": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "GF(7)"
+                    },
+                    {
+                      "const": "GF(2^8)"
+                    },
+                    {
+                      "const": "QQ"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "coefficientDegrees": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 777
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientDegrees",
+                "baseRings",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "ordered, shifted, row-wise, and column-wise weak-Popov predicates"
+                },
+                {
+                  "const": "canonical and up-to-permutation Popov predicates"
+                },
+                {
+                  "const": "kernel annihilation, full-rank/minimality, and saturation certificates"
+                },
+                {
+                  "const": "rectangular, zero-row, zero-column, and incomplete-basis negative fixtures"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp2-structural"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 9
+                },
+                "low": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-000777-wp3-predicates"
+            },
+            "operations": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "is_minimal_kernel_basis"
+                },
+                {
+                  "const": "is_popov"
+                },
+                {
+                  "const": "is_weak_popov"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Popov and minimal-kernel predicates with independent certificates"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 normalized fixtures are offline inputs and are never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "ordered, shifted, row-wise, and column-wise weak-Popov predicates"
+                    },
+                    {
+                      "const": "canonical and up-to-permutation Popov predicates"
+                    },
+                    {
+                      "const": "kernel annihilation, full-rank/minimality, and saturation certificates"
+                    },
+                    {
+                      "const": "rectangular, zero-row, zero-column, and incomplete-basis negative fixtures"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "parents, shapes, entries, degrees, shifts, booleans, and public errors normalize equally"
+                    },
+                    {
+                      "const": "transformations, annihilation, determinant, remainder, and normal-form certificates verify independently"
+                    },
+                    {
+                      "const": "dynamic fallback and any source-transparent native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-000777-wp4-reduction"
+                },
+                "operations": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "reduced_form"
+                    },
+                    {
+                      "const": "weak_popov_form"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "forbidden-provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "baseRings": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "GF(7)"
+                    },
+                    {
+                      "const": "GF(2^8)"
+                    },
+                    {
+                      "const": "QQ"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "coefficientDegrees": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 777
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientDegrees",
+                "baseRings",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "provider-free row reduction over polynomial parents"
+                },
+                {
+                  "const": "row-wise, column-wise, ordered, and shifted forms"
+                },
+                {
+                  "const": "unimodular transformation matrices and multiplication certificates"
+                },
+                {
+                  "const": "termination and degree-reduction invariants"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp2-structural"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 9
+                },
+                "low": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-000777-wp4-reduction"
+            },
+            "operations": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "reduced_form"
+                },
+                {
+                  "const": "weak_popov_form"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Weak-Popov and reduced-form transformations"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 normalized fixtures are offline inputs and are never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "provider-free row reduction over polynomial parents"
+                    },
+                    {
+                      "const": "row-wise, column-wise, ordered, and shifted forms"
+                    },
+                    {
+                      "const": "unimodular transformation matrices and multiplication certificates"
+                    },
+                    {
+                      "const": "termination and degree-reduction invariants"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "parents, shapes, entries, degrees, shifts, booleans, and public errors normalize equally"
+                    },
+                    {
+                      "const": "transformations, annihilation, determinant, remainder, and normal-form certificates verify independently"
+                    },
+                    {
+                      "const": "dynamic fallback and any source-transparent native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-000777-wp5-bases"
+                },
+                "operations": {
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "const": "minimal_interpolant_basis"
+                    },
+                    {
+                      "const": "minimal_relation_basis"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "forbidden-provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "baseRings": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "GF(7)"
+                    },
+                    {
+                      "const": "GF(2^8)"
+                    },
+                    {
+                      "const": "QQ"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "coefficientDegrees": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 777
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientDegrees",
+                "baseRings",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "iterative interpolant bases with point-multiplicity and determinant certificates"
+                },
+                {
+                  "const": "relation bases through provider-free kernel/approximant machinery"
+                },
+                {
+                  "const": "normal-form and shifted Popov normalization"
+                },
+                {
+                  "const": "polynomial-matrix remainder, annihilation, dimension, and invalid-modulus fixtures"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp1-representation"
+                },
+                {
+                  "const": "clu-000777-wp2-structural"
+                },
+                {
+                  "const": "clu-000777-wp4-reduction"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 15
+                },
+                "low": {
+                  "const": 8
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-000777-wp5-bases"
+            },
+            "operations": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "minimal_interpolant_basis"
+                },
+                {
+                  "const": "minimal_relation_basis"
+                }
+              ],
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Minimal interpolant and relation bases"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 normalized fixtures are offline inputs and are never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "iterative interpolant bases with point-multiplicity and determinant certificates"
+                    },
+                    {
+                      "const": "relation bases through provider-free kernel/approximant machinery"
+                    },
+                    {
+                      "const": "normal-form and shifted Popov normalization"
+                    },
+                    {
+                      "const": "polynomial-matrix remainder, annihilation, dimension, and invalid-modulus fixtures"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "parents, shapes, entries, degrees, shifts, booleans, and public errors normalize equally"
+                    },
+                    {
+                      "const": "transformations, annihilation, determinant, remainder, and normal-form certificates verify independently"
+                    },
+                    {
+                      "const": "dynamic fallback and any source-transparent native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "acceptanceReceipt": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "receipt:clu-000777-wp6-acceptance"
+                },
+                "operations": {
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "requiredEvidence": {
+                  "maxItems": 9,
+                  "minItems": 9,
+                  "prefixItems": [
+                    {
+                      "const": "sage-10.9-differential"
+                    },
+                    {
+                      "const": "certificate-validation"
+                    },
+                    {
+                      "const": "benchmark-resource-ladder"
+                    },
+                    {
+                      "const": "linux-x64"
+                    },
+                    {
+                      "const": "linux-arm64"
+                    },
+                    {
+                      "const": "native-windows-x64"
+                    },
+                    {
+                      "const": "macos-arm64"
+                    },
+                    {
+                      "const": "forced-dynamic-fallback"
+                    },
+                    {
+                      "const": "forbidden-provider-audit"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "operations",
+                "requiredEvidence"
+              ],
+              "type": "object"
+            },
+            "benchmarkLadder": {
+              "additionalProperties": false,
+              "properties": {
+                "baseRings": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "GF(7)"
+                    },
+                    {
+                      "const": "GF(2^8)"
+                    },
+                    {
+                      "const": "QQ"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "coefficientDegrees": {
+                  "maxItems": 6,
+                  "minItems": 6,
+                  "prefixItems": [
+                    {
+                      "const": 0
+                    },
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    }
+                  ],
+                  "type": "array"
+                },
+                "dimensions": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": 1
+                    },
+                    {
+                      "const": 2
+                    },
+                    {
+                      "const": 4
+                    },
+                    {
+                      "const": 8
+                    },
+                    {
+                      "const": 16
+                    },
+                    {
+                      "const": 32
+                    },
+                    {
+                      "const": 64
+                    }
+                  ],
+                  "type": "array"
+                },
+                "fixedSeed": {
+                  "const": 777
+                },
+                "measuredRuns": {
+                  "const": 7
+                },
+                "metrics": {
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "const": "wallNanoseconds"
+                    },
+                    {
+                      "const": "cpuNanoseconds"
+                    },
+                    {
+                      "const": "peakRssBytes"
+                    },
+                    {
+                      "const": "outputSha256"
+                    },
+                    {
+                      "const": "certificateSha256"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "warmupRuns": {
+                  "const": 2
+                }
+              },
+              "required": [
+                "dimensions",
+                "coefficientDegrees",
+                "baseRings",
+                "fixedSeed",
+                "warmupRuns",
+                "measuredRuns",
+                "metrics"
+              ],
+              "type": "object"
+            },
+            "deliverables": {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "all fifteen operation and occurrence differential receipts"
+                },
+                {
+                  "const": "representative positive, negative, error, empty, rectangular, row-wise, column-wise, and shifted fixtures"
+                },
+                {
+                  "const": "Linux x64/arm64, native Windows x64, and macOS arm64 receipts"
+                },
+                {
+                  "const": "forced dynamic fallback, forbidden-provider audit, benchmark ladder, and sustained resource receipts"
+                }
+              ],
+              "type": "array"
+            },
+            "dependsOn": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "clu-000777-wp3-predicates"
+                },
+                {
+                  "const": "clu-000777-wp4-reduction"
+                },
+                {
+                  "const": "clu-000777-wp5-bases"
+                }
+              ],
+              "type": "array"
+            },
+            "estimateImplementerDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 9
+                },
+                "low": {
+                  "const": 5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "id": {
+              "const": "clu-000777-wp6-acceptance"
+            },
+            "operations": {
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "platformPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "dynamicFallback": {
+                  "const": "required and forced in tests"
+                },
+                "forbiddenFallbacks": {
+                  "maxItems": 7,
+                  "minItems": 7,
+                  "prefixItems": [
+                    {
+                      "const": "PARI"
+                    },
+                    {
+                      "const": "Singular"
+                    },
+                    {
+                      "const": "whole Sage"
+                    },
+                    {
+                      "const": "subprocess CAS"
+                    },
+                    {
+                      "const": "WSL"
+                    },
+                    {
+                      "const": "MSYS2"
+                    },
+                    {
+                      "const": "MinGW"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "linuxArm64": {
+                  "const": "required"
+                },
+                "linuxX64": {
+                  "const": "required"
+                },
+                "macosArm64": {
+                  "const": "required"
+                },
+                "nativeWindowsX64": {
+                  "const": "required"
+                }
+              },
+              "required": [
+                "linuxX64",
+                "linuxArm64",
+                "nativeWindowsX64",
+                "macosArm64",
+                "dynamicFallback",
+                "forbiddenFallbacks"
+              ],
+              "type": "object"
+            },
+            "resourceEnvelope": {
+              "additionalProperties": false,
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "diskMiB": {
+                  "const": 4096
+                },
+                "elapsedSeconds": {
+                  "const": 600
+                },
+                "rssMiB": {
+                  "const": 8192
+                }
+              },
+              "required": [
+                "elapsedSeconds",
+                "cpuCores",
+                "rssMiB",
+                "diskMiB"
+              ],
+              "type": "object"
+            },
+            "title": {
+              "const": "Complete differential, resource, fallback, and platform closure"
+            },
+            "verificationPlan": {
+              "additionalProperties": false,
+              "properties": {
+                "independentOracle": {
+                  "const": "Pinned Sage 10.9 normalized fixtures are offline inputs and are never a Sage.js runtime dependency."
+                },
+                "invariants": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "const": "all fifteen operation and occurrence differential receipts"
+                    },
+                    {
+                      "const": "representative positive, negative, error, empty, rectangular, row-wise, column-wise, and shifted fixtures"
+                    },
+                    {
+                      "const": "Linux x64/arm64, native Windows x64, and macOS arm64 receipts"
+                    },
+                    {
+                      "const": "forced dynamic fallback, forbidden-provider audit, benchmark ladder, and sustained resource receipts"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "outputEquivalence": {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "const": "parents, shapes, entries, degrees, shifts, booleans, and public errors normalize equally"
+                    },
+                    {
+                      "const": "transformations, annihilation, determinant, remainder, and normal-form certificates verify independently"
+                    },
+                    {
+                      "const": "dynamic fallback and any source-transparent native route return equal normalized outputs"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "independentOracle",
+                "invariants",
+                "outputEquivalence"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "operations",
+            "dependsOn",
+            "estimateImplementerDays",
+            "deliverables",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformPolicy",
+            "verificationPlan",
+            "acceptanceReceipt"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "dispositionCandidate",
+    "compatibilityGap",
+    "architectureDecision",
+    "measuredBlockers",
+    "providerPolicy",
+    "workPackages",
+    "packagePolicy",
+    "evidenceReceipts",
+    "measuredFacts",
+    "effort",
+    "gates"
+  ],
+  "type": "object"
+}
