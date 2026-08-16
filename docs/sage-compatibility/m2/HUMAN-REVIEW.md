@@ -31,6 +31,7 @@ Use `/home/user/sagejs-m2-integration` on `compute-vm`.
 | `clu-003998` | Feature, PythonModule, InterfaceFeature, JoinFeature, and named interface features | `from sage.features.interfaces import InterfaceFeature, Regina; InterfaceFeature('json', 'json').is_present(); Regina().is_present()` |
 | `clu-001307` | Plot helpers FastCallablePlotWrapper, get_matplotlib_linestyle, setup_for_eval_on_grid, and unify_arguments | `get_matplotlib_linestyle('--', 'long'); x=var('x'); setup_for_eval_on_grid(sin(x), [(x,-1,1)], plot_points=9)` |
 | `clu-000073` | Complete Conway polynomial database, Sage mapping API, provenance, pickle behavior, and deterministic no-filesystem capability error | `from sage.databases.conway import ConwayPolynomials; c=ConwayPolynomials(); len(c); c.polynomial(3, 21)` |
+| `clu-005118` | Provider-free PQ trees, P/PQ/Q nodes, reductions, ordering, and `reorder_sets` | `from sage.graphs.pq_trees import reorder_sets; reorder_sets([{1,2},{2,3}])` |
 
 ## Implemented candidates still awaiting a gate
 
@@ -39,7 +40,6 @@ These are useful for exploratory review, but their status is not final
 
 | Cluster | Current status | Checkout | Quick probe |
 | --- | --- | --- | --- |
-| `clu-005118` | Semantics independently approved; remaining platform/integration acceptance pending | `/home/user/sagejs-m2-integration` | `from sage.graphs.pq_trees import reorder_sets; reorder_sets([{1,2},{2,3}])` |
 | `clu-000876` | Arrow implementation present; acceptance blocked by documented renderer differences | `/home/user/sagejs-m2-integration` | `arrow((0,0),(1,2), head=1, arrowsize=4, arrowshorten=2).show()` |
 | `clu-000734` | Bounded partial power-series implementation; unsupported cases remain explicit | `/home/user/sagejs-m2-integration` | `R=PowerSeriesRing(QQ,'t'); t=R.gen(); f=2*t+3*t^2+O(t^5); f.reverse()` |
 
