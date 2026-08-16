@@ -218,7 +218,6 @@ def main() -> int:
     }:
         parser.error(f"unknown case: {args.case}")
 
-    native_trace_token()
     started_wall = time.perf_counter_ns()
     started_cpu = time.process_time_ns()
     import_started = time.perf_counter_ns()
@@ -226,6 +225,7 @@ def main() -> int:
     from sage.version import version as sage_version
 
     import_nanoseconds = time.perf_counter_ns() - import_started
+    native_trace_token()
     case_started = time.perf_counter_ns()
     if args.case in ("boundary-profile-sample", "boundary-profile-full"):
         observations = globals()[args.case.replace("-", "_")](
