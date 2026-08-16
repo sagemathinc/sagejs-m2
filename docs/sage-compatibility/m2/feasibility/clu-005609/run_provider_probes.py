@@ -28,6 +28,12 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def git(repo_root: Path, *args: str) -> str:
+    return subprocess.check_output(
+        ["git", *args], cwd=repo_root, text=True, encoding="utf-8"
+    ).strip()
+
+
 def normalize_path(value: str, sage_prefix: Path, repo_root: Path) -> str:
     for root, token in ((sage_prefix, "$SAGE_PREFIX"), (repo_root, "$REPO")):
         try:
@@ -179,6 +185,12 @@ def main() -> int:
         "target": {
             "sageVersion": "10.9",
             "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+            "sagejsCommit": git(repo_root, "rev-parse", "HEAD^{commit}"),
+        },
+        "inputs": {
+            "runnerSha256": sha256(Path(__file__).read_bytes()),
+            "probeSha256": sha256(probe.read_bytes()),
+            "interposerBuilderSha256": sha256(builder.read_bytes()),
         },
         "interposer": {
             "architecture": manifest["architecture"],
