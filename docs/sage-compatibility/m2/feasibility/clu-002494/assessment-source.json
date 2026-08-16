@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-002494",
+  "title": "Group Maps/actions: Groups / Perm Gps",
+  "disposition": "bounded-feasibility",
+  "decision": "not-a-sound-leaf",
+  "decisionReason": "The 15 selected doctest blocks span Cython partition-refinement internals, code and matrix automorphism frontends, parent-aware permutation conversion, subgroup identity, GAP-backed group identification, two provider/database-backed named-group families, and cactus coercion. Sage.js has only a small enumerative permutation core; nine prerequisite families and every canonical selected module are absent. Implementing isolated trivial accessors would not satisfy the frozen parent, identity, algorithm, data, or portability contracts.",
+  "acceptedLimitations": [
+    "one-direct-representative-per-selected-doctest-block-not-all-78-occurrences",
+    "linux-x64-elf-provider-and-resource-evidence-only",
+    "implementation-platform-receipts-pending"
+  ],
+  "providerConclusion": {
+    "historicalClues": "All 107 frozen GAP clues are bound exactly as module-level static lexical evidence; none is promoted to a selected-definition callsite solely by proximity.",
+    "selectedSource": "Four selected definitions contain direct lexical GAP/object-provider use in pinned Sage source. Constructors and prerequisites outside selected method bodies remain behaviorally relevant.",
+    "measuredRuntime": "The focused 15-operation representative oracle records selected GAP crossings after an exact native-token round trip. Initialization PARI/Singular crossings are reported separately.",
+    "runtimePolicy": "GAP, libgap, or any whole-CAS runtime/package is forbidden as a Sage.js runtime, fallback, distribution, or capability-probe dependency. Future implementation requires Sage.js-owned portable algorithms and repository-owned deterministic data, or explicit deterministic capability failure."
+  },
+  "packages": [
+    {
+      "id": "permutation-parent-and-coercion",
+      "dependsOn": [],
+      "operationIds": [
+        "op-09073babd11d5e8c2046a548",
+        "op-429e4868fa803e23151c5c77"
+      ],
+      "deliverables": [
+        "labelled-domain SymmetricGroup and permutation parents",
+        "cross-parent conversion with exact KeyError/ValueError boundaries",
+        "subgroup ambient-parent identity and coercion invariants",
+        "scalable owned stabilizer-chain foundation"
+      ],
+      "personDays": {"minimum": 22, "maximum": 38}
+    },
+    {
+      "id": "partition-refinement-kernel",
+      "dependsOn": ["permutation-parent-and-coercion"],
+      "operationIds": [
+        "op-02e1c77551f3e154ea4ce84d",
+        "op-065c17cdd29b0b9643501f4f",
+        "op-da5c938e9cd5b5f7ccb67e42",
+        "op-ed3a7ce3f7a065a99ddf8724"
+      ],
+      "deliverables": [
+        "ordinary-Python or source-transparent-native partition stacks and stabilizer chains",
+        "canonical-label callback contract and inspectable differential oracle",
+        "coset representatives, alternating intersections, bases, and strong generators",
+        "correct dynamic fallback with bounded resource errors"
+      ],
+      "personDays": {"minimum": 28, "maximum": 50}
+    },
+    {
+      "id": "structure-automorphism-frontends",
+      "dependsOn": ["permutation-parent-and-coercion", "partition-refinement-kernel"],
+      "operationIds": [
+        "op-273f724031af17bcfdd06a28",
+        "op-3a0d26a3a27c1fd253933602",
+        "op-512d8a93675cd77165f7f67f"
+      ],
+      "deliverables": [
+        "linear/nonlinear binary-code structure adapters",
+        "matrix-symbol refinement adapter",
+        "exact generator/order/base results and canonical relabeling prerequisites",
+        "bounded code-length and matrix-shape benchmark ladders"
+      ],
+      "personDays": {"minimum": 20, "maximum": 35}
+    },
+    {
+      "id": "owned-group-identification",
+      "dependsOn": ["permutation-parent-and-coercion"],
+      "operationIds": [
+        "op-ab4844994bf9179e231d0db8",
+        "op-af2b812e160abf521a724fbe",
+        "op-b9abee889f56bfa8f93555a1"
+      ],
+      "deliverables": [
+        "portable small-group identification algorithms",
+        "primitive identification with exact nonprimitive failure",
+        "simple-group type records with Sage-compatible field semantics",
+        "deterministic capability errors outside owned algorithm/data bounds"
+      ],
+      "personDays": {"minimum": 26, "maximum": 45}
+    },
+    {
+      "id": "owned-named-group-catalogs",
+      "dependsOn": ["permutation-parent-and-coercion", "owned-group-identification"],
+      "operationIds": [
+        "op-10b22b202d688ba416a6ed3b",
+        "op-7356dab83324694eaa829478"
+      ],
+      "deliverables": [
+        "repository-owned primitive/small-group catalog facts with provenance and license review",
+        "portable representative construction without GAP objects",
+        "stable catalog identity/order/degree contracts",
+        "deterministic capability errors where catalog data is not owned"
+      ],
+      "personDays": {"minimum": 18, "maximum": 32}
+    },
+    {
+      "id": "cactus-coercion",
+      "dependsOn": ["permutation-parent-and-coercion"],
+      "operationIds": ["op-6c940821284b804a221ac8b2"],
+      "deliverables": [
+        "CactusGroup parent/element prerequisites",
+        "parent-aware conversion map into SymmetricGroup",
+        "degree boundary and coercion identity fixtures"
+      ],
+      "personDays": {"minimum": 8, "maximum": 14}
+    },
+    {
+      "id": "publication-and-portability",
+      "dependsOn": [
+        "structure-automorphism-frontends",
+        "owned-named-group-catalogs",
+        "cactus-coercion"
+      ],
+      "operationIds": [],
+      "deliverables": [
+        "canonical sage.groups.perm_gps publication",
+        "forbidden-provider and deterministic-capability assertions",
+        "Linux x64/arm64, native Windows x64, and macOS arm64 differential/resource receipts"
+      ],
+      "personDays": {"minimum": 8, "maximum": 15}
+    }
+  ],
+  "platformPlan": {
+    "linux-x64": "Run exact direct-operation differentials, provider-forbidden assertions, and size/resource ladders; the current Sage oracle/ELF evidence is reference-only.",
+    "linux-arm64": "Run the same owned algorithms/data with no x64-only provider or binary assumption.",
+    "windows-x64-native": "Run natively with no WSL/MSYS2/MinGW and no GAP process, library, package, or runtime discovery.",
+    "macos-arm64": "Run the same corpus and capture Mach-O/resource receipts independently; do not transfer ELF claims."
+  },
+  "resourcePlan": {
+    "caseTimeoutSeconds": 120,
+    "memoryLimitMiB": 2048,
+    "benchmarkLadders": [
+      "partition degrees 0/4/8/16/32 with cell profiles singleton/uniform/mixed",
+      "linear/nonlinear code lengths 4/8/16/32 and dimensions 1/2/4/8",
+      "matrix shapes 2x3/4x4/8x16/16x16 with 2/3/8 symbols",
+      "permutation groups at orders 1/8/24/120/720 and labelled-domain conversions",
+      "owned identification/catalog boundaries at first/middle/last supported entries"
+    ],
+    "failurePolicy": "Return explicit deterministic Sage.js capability/resource errors outside owned algorithm/data bounds; never probe, load, invoke, install, or suggest GAP/libgap."
+  },
+  "estimate": {
+    "totalPersonDays": {"minimum": 130, "maximum": 229},
+    "criticalPathPersonDays": {"minimum": 78, "maximum": 138}
+  }
+}

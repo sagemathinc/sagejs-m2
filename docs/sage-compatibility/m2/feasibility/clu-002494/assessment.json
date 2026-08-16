@@ -1,0 +1,451 @@
+{
+  "acceptedLimitations": [
+    "one-direct-representative-per-selected-doctest-block-not-all-78-occurrences",
+    "linux-x64-elf-provider-and-resource-evidence-only",
+    "implementation-platform-receipts-pending"
+  ],
+  "artifactKind": "sagejs-m2-bounded-feasibility",
+  "clusterId": "clu-002494",
+  "decision": "not-a-sound-leaf",
+  "decisionReason": "The 15 selected doctest blocks span Cython partition-refinement internals, code and matrix automorphism frontends, parent-aware permutation conversion, subgroup identity, GAP-backed group identification, two provider/database-backed named-group families, and cactus coercion. Sage.js has only a small enumerative permutation core; nine prerequisite families and every canonical selected module are absent. Implementing isolated trivial accessors would not satisfy the frozen parent, identity, algorithm, data, or portability contracts.",
+  "disposition": "bounded-feasibility",
+  "estimate": {
+    "criticalPathPersonDays": {
+      "maximum": 138,
+      "minimum": 78
+    },
+    "totalPersonDays": {
+      "maximum": 229,
+      "minimum": 130
+    }
+  },
+  "evidenceReceipts": {
+    "assessment-source.json": {
+      "bytes": 7377,
+      "path": "assessment-source.json",
+      "sha256": "74a4011abda4a98532884f0196baa1033088a9ff7436ff1681af2941ecb56d31"
+    },
+    "prerequisite-audit.json": {
+      "bytes": 3542,
+      "path": "prerequisite-audit.json",
+      "sha256": "6f83b1b44f29bcd68bb0764b06325e7892f571b696f4572689e19fecd0712c1f"
+    },
+    "provider-measurement.json": {
+      "bytes": 4663,
+      "path": "provider-measurement.json",
+      "sha256": "d4c7e7f2896401a53bdd2994ea678bbfac75b11b66838adc3db79e39f43d1f75"
+    },
+    "sage-10.9-oracle.json": {
+      "bytes": 31814,
+      "path": "sage-10.9-oracle.json",
+      "sha256": "c87b0c256c3e4348c365031c92c2e16a507e2a97fd2fadba502c4812b352eeb7"
+    },
+    "sagejs-baseline.json": {
+      "bytes": 35918,
+      "path": "sagejs-baseline.json",
+      "sha256": "d5ba2243cf227fdc6ecb613982d5d778505b1d43541b1b44f0ab69fd61bd393e"
+    },
+    "scope.json": {
+      "bytes": 190210,
+      "path": "scope.json",
+      "sha256": "57a82384b39a80a665b575523c78cfdac948c81866f58136d4b3aac1f5afa6f7"
+    },
+    "source-authority.json": {
+      "bytes": 10534,
+      "path": "source-authority.json",
+      "sha256": "41a69ff2b4f29072b4a54b750f365b3c5c20851111aa7a79bb279fbf5b01bfc0"
+    }
+  },
+  "gates": {
+    "allHistoricalCluesQualified": true,
+    "estimateArithmetic": true,
+    "exactScope": true,
+    "fourPlatformPlanPresent": true,
+    "independentReviewAccepted": false,
+    "noExternalRuntimePlan": true,
+    "oracleCompleteStable": true,
+    "packageDagClosedAcyclic": true,
+    "packagePartitionClosed": true,
+    "pinnedSourceBound": true,
+    "prerequisitesForceBoundedResult": true,
+    "providerQualified": true,
+    "resourcePlanBounded": true,
+    "sagejsGapMeasured": true
+  },
+  "measuredFacts": {
+    "pinnedSource": {
+      "definitions": 15,
+      "directProviderDefinitions": 4,
+      "sourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+    },
+    "provider": {
+      "initializationCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "selectedCalls": {
+        "gap": 6523
+      },
+      "selectedNativeFunctions": 30,
+      "traceToken": "perm-002494"
+    },
+    "sageOracle": {
+      "directCases": 45,
+      "maximumCaseWallNanoseconds": 148145828,
+      "maximumObservedRssKilobytes": 326440,
+      "resultDigest": "b634bdeb0c2623aa6882f17670dc72e3ad965bee006099986a4c8f19b0153ebf",
+      "runs": 3
+    },
+    "sagejs": {
+      "lightweightPermutationCorePresent": true,
+      "missingCanonicalModules": 6,
+      "missingSelectedOwners": 15,
+      "runs": 5
+    }
+  },
+  "packages": [
+    {
+      "deliverables": [
+        "labelled-domain SymmetricGroup and permutation parents",
+        "cross-parent conversion with exact KeyError/ValueError boundaries",
+        "subgroup ambient-parent identity and coercion invariants",
+        "scalable owned stabilizer-chain foundation"
+      ],
+      "dependsOn": [],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "permutation-parent-and-coercion",
+      "operationIds": [
+        "op-09073babd11d5e8c2046a548",
+        "op-429e4868fa803e23151c5c77"
+      ],
+      "operations": [
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup.PermutationGroup_subgroup.ambient_group",
+          "operationId": "op-09073babd11d5e8c2046a548"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup_element.PermutationGroupElement._set_permutation_group_element",
+          "operationId": "op-429e4868fa803e23151c5c77"
+        }
+      ],
+      "personDays": {
+        "maximum": 38,
+        "minimum": 22
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    },
+    {
+      "deliverables": [
+        "ordinary-Python or source-transparent-native partition stacks and stabilizer chains",
+        "canonical-label callback contract and inspectable differential oracle",
+        "coset representatives, alternating intersections, bases, and strong generators",
+        "correct dynamic fallback with bounded resource errors"
+      ],
+      "dependsOn": [
+        "permutation-parent-and-coercion"
+      ],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "partition-refinement-kernel",
+      "operationIds": [
+        "op-02e1c77551f3e154ea4ce84d",
+        "op-065c17cdd29b0b9643501f4f",
+        "op-da5c938e9cd5b5f7ccb67e42",
+        "op-ed3a7ce3f7a065a99ddf8724"
+      ],
+      "operations": [
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+          "operationId": "op-02e1c77551f3e154ea4ce84d"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.coset_rep",
+          "operationId": "op-065c17cdd29b0b9643501f4f"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.?",
+          "operationId": "op-da5c938e9cd5b5f7ccb67e42"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.test_intersect_parabolic_with_alternating",
+          "operationId": "op-ed3a7ce3f7a065a99ddf8724"
+        }
+      ],
+      "personDays": {
+        "maximum": 50,
+        "minimum": 28
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    },
+    {
+      "deliverables": [
+        "linear/nonlinear binary-code structure adapters",
+        "matrix-symbol refinement adapter",
+        "exact generator/order/base results and canonical relabeling prerequisites",
+        "bounded code-length and matrix-shape benchmark ladders"
+      ],
+      "dependsOn": [
+        "permutation-parent-and-coercion",
+        "partition-refinement-kernel"
+      ],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "structure-automorphism-frontends",
+      "operationIds": [
+        "op-273f724031af17bcfdd06a28",
+        "op-3a0d26a3a27c1fd253933602",
+        "op-512d8a93675cd77165f7f67f"
+      ],
+      "operations": [
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.refinement_binary.LinearBinaryCodeStruct.automorphism_group",
+          "operationId": "op-273f724031af17bcfdd06a28"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.refinement_matrices.MatrixStruct.automorphism_group",
+          "operationId": "op-3a0d26a3a27c1fd253933602"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.partn_ref.refinement_binary.NonlinearBinaryCodeStruct.automorphism_group",
+          "operationId": "op-512d8a93675cd77165f7f67f"
+        }
+      ],
+      "personDays": {
+        "maximum": 35,
+        "minimum": 20
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    },
+    {
+      "deliverables": [
+        "portable small-group identification algorithms",
+        "primitive identification with exact nonprimitive failure",
+        "simple-group type records with Sage-compatible field semantics",
+        "deterministic capability errors outside owned algorithm/data bounds"
+      ],
+      "dependsOn": [
+        "permutation-parent-and-coercion"
+      ],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "owned-group-identification",
+      "operationIds": [
+        "op-ab4844994bf9179e231d0db8",
+        "op-af2b812e160abf521a724fbe",
+        "op-b9abee889f56bfa8f93555a1"
+      ],
+      "operations": [
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup.PermutationGroup_generic.group_id",
+          "operationId": "op-ab4844994bf9179e231d0db8"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup.PermutationGroup_generic.group_primitive_id",
+          "operationId": "op-af2b812e160abf521a724fbe"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup.PermutationGroup_generic.isomorphism_type_info_simple_group",
+          "operationId": "op-b9abee889f56bfa8f93555a1"
+        }
+      ],
+      "personDays": {
+        "maximum": 45,
+        "minimum": 26
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    },
+    {
+      "deliverables": [
+        "repository-owned primitive/small-group catalog facts with provenance and license review",
+        "portable representative construction without GAP objects",
+        "stable catalog identity/order/degree contracts",
+        "deterministic capability errors where catalog data is not owned"
+      ],
+      "dependsOn": [
+        "permutation-parent-and-coercion",
+        "owned-group-identification"
+      ],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "owned-named-group-catalogs",
+      "operationIds": [
+        "op-10b22b202d688ba416a6ed3b",
+        "op-7356dab83324694eaa829478"
+      ],
+      "operations": [
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup_named.SmallPermutationGroup.gap_small_group",
+          "operationId": "op-10b22b202d688ba416a6ed3b"
+        },
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup_named.PrimitiveGroup.group_primitive_id",
+          "operationId": "op-7356dab83324694eaa829478"
+        }
+      ],
+      "personDays": {
+        "maximum": 32,
+        "minimum": 18
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    },
+    {
+      "deliverables": [
+        "CactusGroup parent/element prerequisites",
+        "parent-aware conversion map into SymmetricGroup",
+        "degree boundary and coercion identity fixtures"
+      ],
+      "dependsOn": [
+        "permutation-parent-and-coercion"
+      ],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "cactus-coercion",
+      "operationIds": [
+        "op-6c940821284b804a221ac8b2"
+      ],
+      "operations": [
+        {
+          "doctestName": "sage.groups.perm_gps.permgroup_named.SymmetricGroup._from_cactus_group_element",
+          "operationId": "op-6c940821284b804a221ac8b2"
+        }
+      ],
+      "personDays": {
+        "maximum": 14,
+        "minimum": 8
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    },
+    {
+      "deliverables": [
+        "canonical sage.groups.perm_gps publication",
+        "forbidden-provider and deterministic-capability assertions",
+        "Linux x64/arm64, native Windows x64, and macOS arm64 differential/resource receipts"
+      ],
+      "dependsOn": [
+        "structure-automorphism-frontends",
+        "owned-named-group-catalogs",
+        "cactus-coercion"
+      ],
+      "externalDistributionDependencies": [],
+      "externalProviderFallbacks": [],
+      "externalRuntimeDependencies": [],
+      "id": "publication-and-portability",
+      "operationIds": [],
+      "operations": [],
+      "personDays": {
+        "maximum": 15,
+        "minimum": 8
+      },
+      "platformPolicy": {
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerPolicy": "Sage.js-owned portable algorithms/data or deterministic capability failure; no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    }
+  ],
+  "platformPlan": {
+    "linux-arm64": "Run the same owned algorithms/data with no x64-only provider or binary assumption.",
+    "linux-x64": "Run exact direct-operation differentials, provider-forbidden assertions, and size/resource ladders; the current Sage oracle/ELF evidence is reference-only.",
+    "macos-arm64": "Run the same corpus and capture Mach-O/resource receipts independently; do not transfer ELF claims.",
+    "windows-x64-native": "Run natively with no WSL/MSYS2/MinGW and no GAP process, library, package, or runtime discovery."
+  },
+  "providerConclusion": {
+    "historicalClues": "All 107 frozen GAP clues are bound exactly as module-level static lexical evidence; none is promoted to a selected-definition callsite solely by proximity.",
+    "measuredRuntime": "The focused 15-operation representative oracle records selected GAP crossings after an exact native-token round trip. Initialization PARI/Singular crossings are reported separately.",
+    "runtimePolicy": "GAP, libgap, or any whole-CAS runtime/package is forbidden as a Sage.js runtime, fallback, distribution, or capability-probe dependency. Future implementation requires Sage.js-owned portable algorithms and repository-owned deterministic data, or explicit deterministic capability failure.",
+    "selectedSource": "Four selected definitions contain direct lexical GAP/object-provider use in pinned Sage source. Constructors and prerequisites outside selected method bodies remain behaviorally relevant."
+  },
+  "resourcePlan": {
+    "benchmarkLadders": [
+      "partition degrees 0/4/8/16/32 with cell profiles singleton/uniform/mixed",
+      "linear/nonlinear code lengths 4/8/16/32 and dimensions 1/2/4/8",
+      "matrix shapes 2x3/4x4/8x16/16x16 with 2/3/8 symbols",
+      "permutation groups at orders 1/8/24/120/720 and labelled-domain conversions",
+      "owned identification/catalog boundaries at first/middle/last supported entries"
+    ],
+    "caseTimeoutSeconds": 120,
+    "failurePolicy": "Return explicit deterministic Sage.js capability/resource errors outside owned algorithm/data bounds; never probe, load, invoke, install, or suggest GAP/libgap.",
+    "memoryLimitMiB": 2048
+  },
+  "review": {
+    "acceptedLimitations": [],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-002494",
+    "currentDecision": "pending",
+    "disposition": "bounded-feasibility",
+    "findings": [],
+    "reviewedCommit": null,
+    "reviewedFileSha256": {},
+    "reviewer": null,
+    "schemaVersion": 1
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "historicalGapClues": 107,
+    "occurrences": 78,
+    "operationIds": [
+      "op-02e1c77551f3e154ea4ce84d",
+      "op-065c17cdd29b0b9643501f4f",
+      "op-09073babd11d5e8c2046a548",
+      "op-10b22b202d688ba416a6ed3b",
+      "op-273f724031af17bcfdd06a28",
+      "op-3a0d26a3a27c1fd253933602",
+      "op-429e4868fa803e23151c5c77",
+      "op-512d8a93675cd77165f7f67f",
+      "op-6c940821284b804a221ac8b2",
+      "op-7356dab83324694eaa829478",
+      "op-ab4844994bf9179e231d0db8",
+      "op-af2b812e160abf521a724fbe",
+      "op-b9abee889f56bfa8f93555a1",
+      "op-da5c938e9cd5b5f7ccb67e42",
+      "op-ed3a7ce3f7a065a99ddf8724"
+    ],
+    "operations": 15
+  },
+  "title": "Group Maps/actions: Groups / Perm Gps"
+}

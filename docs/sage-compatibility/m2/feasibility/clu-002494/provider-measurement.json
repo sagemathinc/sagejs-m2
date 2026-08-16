@@ -1,0 +1,204 @@
+{
+  "artifactKind": "sagejs-m2-focused-provider-receipt",
+  "clusterId": "clu-002494",
+  "collector": {
+    "architecture": "x86_64-sysv-elf",
+    "coveredProviders": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "symbolCount": 1287,
+    "symbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7",
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    },
+    "uncoveredProviders": [],
+    "zeroSemantics": "Omitted covered providers have zero interposed calls in the corresponding phase."
+  },
+  "initializationProviderCalls": {
+    "pari": 11,
+    "singular": 4
+  },
+  "inputs": {
+    "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
+    "probeSha256": "73d242b1dbe93aa5fff0972e2497e7819c0734d84df10c54d4c3a55d991355ca",
+    "runnerSha256": "d57f02980f8377673d87b0b97613eace57696a47ebc27859e54f3268ad8d760c",
+    "scopeSha256": "57a82384b39a80a665b575523c78cfdac948c81866f58136d4b3aac1f5afa6f7"
+  },
+  "limitations": [
+    "ELF interposition is Linux x64 evidence only and is not a source-callsite proof.",
+    "The bounded representative corpus is not exhaustive over all 78 selected occurrences or input families.",
+    "Provider observations are offline replacement evidence and do not authorize a Sage.js runtime dependency."
+  ],
+  "observedTraceTokens": [
+    "initialization",
+    "perm-002494"
+  ],
+  "oracleResultDigest": "b634bdeb0c2623aa6882f17670dc72e3ad965bee006099986a4c8f19b0153ebf",
+  "oracleSha256": "73540ed6c77c43e330303ada4596bece067ba6840c5e068beaacb39e56c89b46",
+  "schemaVersion": 1,
+  "selectedNativeFunctions": [
+    {
+      "count": 7,
+      "function": "GAP_AssList",
+      "providerId": "gap"
+    },
+    {
+      "count": 13,
+      "function": "GAP_CSTR_STRING",
+      "providerId": "gap"
+    },
+    {
+      "count": 95,
+      "function": "GAP_CallFunc1Args",
+      "providerId": "gap"
+    },
+    {
+      "count": 17,
+      "function": "GAP_CallFunc2Args",
+      "providerId": "gap"
+    },
+    {
+      "count": 4,
+      "function": "GAP_CallFunc3Args",
+      "providerId": "gap"
+    },
+    {
+      "count": 1,
+      "function": "GAP_EQ",
+      "providerId": "gap"
+    },
+    {
+      "count": 306,
+      "function": "GAP_ElmList",
+      "providerId": "gap"
+    },
+    {
+      "count": 1048,
+      "function": "GAP_EnterStack_",
+      "providerId": "gap"
+    },
+    {
+      "count": 1048,
+      "function": "GAP_Error_Prejmp_",
+      "providerId": "gap"
+    },
+    {
+      "count": 103,
+      "function": "GAP_EvalString",
+      "providerId": "gap"
+    },
+    {
+      "count": 1044,
+      "function": "GAP_GetReadJmpError",
+      "providerId": "gap"
+    },
+    {
+      "count": 4,
+      "function": "GAP_IN",
+      "providerId": "gap"
+    },
+    {
+      "count": 1,
+      "function": "GAP_Initialize",
+      "providerId": "gap"
+    },
+    {
+      "count": 82,
+      "function": "GAP_IsChar",
+      "providerId": "gap"
+    },
+    {
+      "count": 312,
+      "function": "GAP_IsInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 73,
+      "function": "GAP_IsList",
+      "providerId": "gap"
+    },
+    {
+      "count": 82,
+      "function": "GAP_IsMacFloat",
+      "providerId": "gap"
+    },
+    {
+      "count": 46,
+      "function": "GAP_IsRecord",
+      "providerId": "gap"
+    },
+    {
+      "count": 227,
+      "function": "GAP_IsSmallInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 82,
+      "function": "GAP_IsString",
+      "providerId": "gap"
+    },
+    {
+      "count": 1048,
+      "function": "GAP_LeaveStack_",
+      "providerId": "gap"
+    },
+    {
+      "count": 391,
+      "function": "GAP_LenList",
+      "providerId": "gap"
+    },
+    {
+      "count": 9,
+      "function": "GAP_MakeObjInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 214,
+      "function": "GAP_MarkBag",
+      "providerId": "gap"
+    },
+    {
+      "count": 7,
+      "function": "GAP_NewPlist",
+      "providerId": "gap"
+    },
+    {
+      "count": 12,
+      "function": "GAP_ValueGlobalVariable",
+      "providerId": "gap"
+    },
+    {
+      "count": 227,
+      "function": "GAP_ValueInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 4,
+      "function": "NEW_STRING",
+      "providerId": "gap"
+    },
+    {
+      "count": 4,
+      "function": "NewBag",
+      "providerId": "gap"
+    },
+    {
+      "count": 12,
+      "function": "RNamName",
+      "providerId": "gap"
+    }
+  ],
+  "selectedProviderCalls": {
+    "gap": 6523
+  },
+  "status": "passed",
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9"
+  },
+  "traceToken": "perm-002494"
+}
