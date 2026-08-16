@@ -87,6 +87,7 @@ class FeasibilityTests(unittest.TestCase):
         self.assertEqual(len(source_ids), len(resolutions), 24)
         self.assertEqual({x["callsiteId"] for x in resolutions}, source_ids)
         self.assertEqual(sum(x["count"] for x in resolutions if x["tracePhase"] == "workflow"), 66)
+        self.assertEqual(sum(x["count"] for x in resolutions if x["tracePhase"] == "initialization"), 11)
         workflow_functions = {x["nativeFunction"] for x in resolutions if x["tracePhase"] == "workflow"}
         self.assertEqual(workflow_functions, {"bitprecision00", "gclone", "gclone_refc", "gcopy", "glength", "gunclone_deep", "hash_GEN", "lfun0", "lfunqf", "qfgaussred0", "simplify"})
         by_function = {x["nativeFunction"]: x for x in resolutions if x["tracePhase"] == "workflow" and x["nativeFunction"] in {"lfun0", "lfunqf", "qfgaussred0"}}

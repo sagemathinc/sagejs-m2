@@ -212,7 +212,7 @@ def build(root: Path) -> dict[str, Any]:
         ],
         "dispositionRationale": "Bounded feasibility, not rejection: the exact selected behavior is well-defined and has a finite provider-free replacement DAG, but the measured current surface is absent and the wrapper depends on substantial quadratic-form, theta-series, and certified analytic infrastructure. Implementing only the one-line public owner cannot satisfy its four occurrences or selected workflow.",
         "integrationEnvelope": {
-            "docsLanePlatforms": "This evidence-only lane ran Linux x64, so its task contract marks Windows execution not applicable.",
+            "docsLanePlatforms": "The dynamic evidence was collected on Linux x64; the task contract still marks native Windows x64 required so the disposition cannot be promoted without matching the implementation packages.",
             "implementationPlatforms": "Every implementation package requires native Windows x64 plus Linux x64/arm64 and macOS arm64; no WSL/MSYS2/MinGW route.",
             "sharedFiles": "This lane changes only docs/sage-compatibility/m2/feasibility/clu-005784 and its own task receipt; future implementation requires integration-owned registries/CI.",
             "durability": "commits and generated bounded JSON receipts are pushed to GitHub after coherent milestones; compute-vm source trees are reproducible caches, not sole evidence storage.",
@@ -220,6 +220,7 @@ def build(root: Path) -> dict[str, Any]:
         "gates": {
             "exactClusterBound": True, "allOperationsAccounted": True, "allOccurrencesAccounted": True, "everyHistoricalClueResolved": len(static_resolutions) == 41,
             "everyDynamicPariCallsiteResolved": len(dynamic_resolutions) == 24, "workflowPariCallCountPreserved": sum(x["count"] for x in dynamic_resolutions if x["tracePhase"] == "workflow") == 66,
+            "initializationPariCallCountPreserved": sum(x["count"] for x in dynamic_resolutions if x["tracePhase"] == "initialization") == 11,
             "concreteMeasuredBlocker": True, "compatibilityGapPreserved": True, "preciseReplacementSpecified": True, "finiteClosedWorkPackages": True,
             "packageDagAcyclic": True, "selectedScopePartitionExact": True, "forbiddenWholeCasRejected": True, "offlineOracleOnly": True,
             "independentCertificatesValidated": all(measurement["gates"].values()), "sagejsGapDynamicallyMeasured": all(sagejs["gates"].values()),
@@ -253,7 +254,7 @@ def schema_for(value: Any, key: str = "") -> dict[str, Any]:
 
 
 build_gate_names = {
-    "exactClusterBound", "allOperationsAccounted", "allOccurrencesAccounted", "everyHistoricalClueResolved", "everyDynamicPariCallsiteResolved", "workflowPariCallCountPreserved", "concreteMeasuredBlocker", "compatibilityGapPreserved", "preciseReplacementSpecified", "finiteClosedWorkPackages", "packageDagAcyclic", "selectedScopePartitionExact", "forbiddenWholeCasRejected", "offlineOracleOnly", "independentCertificatesValidated", "sagejsGapDynamicallyMeasured", "platformEnvelopeComplete", "resourceEnvelopeComplete"
+    "exactClusterBound", "allOperationsAccounted", "allOccurrencesAccounted", "everyHistoricalClueResolved", "everyDynamicPariCallsiteResolved", "workflowPariCallCountPreserved", "initializationPariCallCountPreserved", "concreteMeasuredBlocker", "compatibilityGapPreserved", "preciseReplacementSpecified", "finiteClosedWorkPackages", "packageDagAcyclic", "selectedScopePartitionExact", "forbiddenWholeCasRejected", "offlineOracleOnly", "independentCertificatesValidated", "sagejsGapDynamicallyMeasured", "platformEnvelopeComplete", "resourceEnvelopeComplete"
 }
 
 
