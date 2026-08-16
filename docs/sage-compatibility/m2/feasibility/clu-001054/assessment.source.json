@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-001054",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The class, its twelve selected methods, and two constructors share one permutation representation, canonical identity, topology, mutation, and homology contract."
+  },
+  "providerPolicy": {
+    "staticFrame": "The exact historical and source-local frames are empty.",
+    "focusedDynamicFrame": "The full 15-operation oracle crosses zero covered GAP, PARI, or Singular symbols after the selected token; shared initialization makes 11 PARI and four Singular calls. Maxima is unmeasured.",
+    "runtimeDecision": "GAP, PARI, Singular, Maxima, Sage subprocesses, network services, and whole-CAS fallback are forbidden; ordinary Python is primary and fallback."
+  },
+  "effort": {
+    "implementationStatus": "blocked on unclaimed permutation protocols, canonical module/publication, and coordinated strict-library work",
+    "estimateBasis": "Pinned complete semantic oracle, source/prerequisite audit, deterministic ladders, and six finite work packages."
+  },
+  "workPackages": [
+    {
+      "id": "wp-001054-permutation-prerequisites",
+      "kind": "shared-prerequisite",
+      "dependsOn": [],
+      "publicNames": [],
+      "effortBandPersonDays": [8, 14],
+      "deliverable": "Sage-compatible permutation construction/coercion, callable action, cycle tuples with singleton policy, parent/domain semantics, unique representation, and cached-method identity needed by RibbonGraph.",
+      "oracleAndInvariants": "Differential permutation composition/action/cycle/coercion fixtures, canonical parent and object identity, hash/equality, and cache invalidation invariants.",
+      "benchmarkLadder": "Permutation degrees [2,20,200,2000], sparse/dense cycles, two warmups and seven repetitions.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; the same dynamic implementation is fallback."
+    },
+    {
+      "id": "wp-001054-core-topology",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001054-permutation-prerequisites"],
+      "publicNames": [
+        "sage.geometry.ribbon_graph.RibbonGraph",
+        "sage.geometry.ribbon_graph.RibbonGraph.boundary",
+        "sage.geometry.ribbon_graph.RibbonGraph.genus",
+        "sage.geometry.ribbon_graph.RibbonGraph.mu",
+        "sage.geometry.ribbon_graph.RibbonGraph.number_boundaries",
+        "sage.geometry.ribbon_graph.RibbonGraph.rho",
+        "sage.geometry.ribbon_graph.RibbonGraph.sigma"
+      ],
+      "effortBandPersonDays": [7, 12],
+      "deliverable": "Canonical RibbonGraph construction and identity, sigma/rho access, clean oriented boundary cycles, Betti number, genus, and cached boundary count.",
+      "oracleAndInvariants": "Exact permutation/boundary fixtures, unique construction, Euler relation mu=2g+b-1, orientation, singleton-loop, and cache invariants.",
+      "benchmarkLadder": "Dart counts [2,20,200,2000], boundary profiles, two warmups and seven repetitions.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job.",
+      "platformAndFallback": "Ordinary Python primary/fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; provider routes forbidden."
+    },
+    {
+      "id": "wp-001054-mutations-normalization",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001054-core-topology"],
+      "publicNames": [
+        "sage.geometry.ribbon_graph.RibbonGraph.contract_edge",
+        "sage.geometry.ribbon_graph.RibbonGraph.extrude_edge",
+        "sage.geometry.ribbon_graph.RibbonGraph.make_generic",
+        "sage.geometry.ribbon_graph.RibbonGraph.normalize",
+        "sage.geometry.ribbon_graph.RibbonGraph.reduced"
+      ],
+      "effortBandPersonDays": [8, 13],
+      "deliverable": "Topology-preserving contraction/extrusion, deterministic reduction, trivalent genericization, and canonical dart relabeling with Sage errors.",
+      "oracleAndInvariants": "Exact before/after permutations, genus/boundary preservation, contraction-extrusion inverse witnesses, reduced Betti edge count, trivalence, and idempotent normalization.",
+      "benchmarkLadder": "Reduction genus [1,10,30,60], genericization genus [1,5,10,20], plus adversarial loop/valency cases.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 900 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; dynamic path is fallback."
+    },
+    {
+      "id": "wp-001054-homology",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001054-mutations-normalization"],
+      "publicNames": ["sage.geometry.ribbon_graph.RibbonGraph.homology_basis"],
+      "effortBandPersonDays": [4, 7],
+      "deliverable": "Deterministic oriented first-homology basis over graph edges with exact Sage ordering.",
+      "oracleAndInvariants": "Rank equals mu, every chain is a cycle, independence/spanning over GF(2) and ZZ incidence, and exact pinned orientation/order fixtures.",
+      "benchmarkLadder": "Betti ranks [1,10,100,1000], sparse/dense centers, two warmups and seven repetitions.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 900 seconds per platform job.",
+      "platformAndFallback": "Ordinary Python primary/fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; no native dependency."
+    },
+    {
+      "id": "wp-001054-constructors",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001054-core-topology"],
+      "publicNames": [
+        "sage.geometry.ribbon_graph.bipartite_ribbon_graph",
+        "sage.geometry.ribbon_graph.make_ribbon"
+      ],
+      "effortBandPersonDays": [3, 5],
+      "deliverable": "Genus/boundary and Brieskorn--Pham bipartite constructors with exact labeling, coercion, validation, and classcall routing.",
+      "oracleAndInvariants": "Requested genus/boundary, gcd boundary formula, bipartite genus formula, edge/dart counts, exact label/permutation fixtures, and direct-function coercion behavior.",
+      "benchmarkLadder": "Genus [1,10,50,100] and bipartite sides [2,5,10,20], one warmup and seven repetitions.",
+      "resourceEnvelope": "2 CPUs, 2 GiB RSS, 1 GiB scratch, 300 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; same-source fallback."
+    },
+    {
+      "id": "wp-001054-integration",
+      "kind": "integration-acceptance",
+      "dependsOn": ["wp-001054-homology", "wp-001054-constructors"],
+      "publicNames": [],
+      "effortBandPersonDays": [3, 5],
+      "deliverable": "Canonical sage.geometry.ribbon_graph publication, graphs-independent strict source, exact 15/15 closure, provider audit, docs, and four-platform receipts.",
+      "oracleAndInvariants": "Full frozen Sage differential corpus, public identity, work-package certificates, and fail-closed provider frame.",
+      "benchmarkLadder": "Full corpus batches [1,15,150,1500] plus package maxima, two warmups and seven repetitions.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 4 GiB scratch/evidence, 1200 seconds per platform job.",
+      "platformAndFallback": "Required Linux x64, Linux arm64, native Windows x64, and macOS arm64 acceptance; ordinary Python only, excluding WSL, MSYS2, MinGW, providers, and networks."
+    }
+  ]
+}

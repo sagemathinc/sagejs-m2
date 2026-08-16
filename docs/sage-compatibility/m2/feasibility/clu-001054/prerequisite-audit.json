@@ -1,0 +1,50 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-001054",
+  "decision": {
+    "completeSurfaceImplementableInClaimedPaths": false,
+    "leafPortSound": false,
+    "reason": "This docs-only lane cannot publish runtime code. Sage.js has a basic permutation element and a cached_method alias, but lacks the callable action, cycle decomposition, parent/domain coercion, general constructor, unique representation, canonical ribbon_graph module, and publication required for Sage-compatible identity and algorithms."
+  },
+  "gates": {
+    "allCapabilitiesMeasured": true,
+    "canonicalModuleAbsent": true,
+    "canonicalPublicationAbsent": true,
+    "permutationSurfaceMeasured": true
+  },
+  "sagejs": {
+    "canonicalPath": "src/lib/sage/geometry/ribbon_graph.py",
+    "canonicalPathPresent": false,
+    "capabilities": {
+      "cachedMethodDescriptor": true,
+      "cycleTuples": false,
+      "flattenAndDeepcopy": true,
+      "permutationAction": false,
+      "permutationConstructor": false,
+      "permutationElement": true,
+      "permutationParentDomain": false,
+      "uniqueRepresentation": false
+    },
+    "groupsPath": "src/baselib/groups.py",
+    "groupsSha256": "b29f7d75320e30dd309adb7b2dead5611cf506b7306b849768e5372e67cc7e3e",
+    "permutationMethods": [
+      "__eq__",
+      "__init__",
+      "__mul__",
+      "__repr__",
+      "_eq_",
+      "_mul_",
+      "inverse"
+    ],
+    "publicationPresent": false,
+    "publisherPath": "tools/self.js",
+    "publisherSha256": "acda0449206b977f307b373d9bc0c8ecb82e2e937b7c5db6402f020a326cfd3f",
+    "requiredPermutationMethods": [
+      "__call__",
+      "cycle_tuples",
+      "parent"
+    ]
+  },
+  "schemaVersion": 1,
+  "targetCommit": "77089a2187e9f36b807d51acc33e0451849894d3"
+}
