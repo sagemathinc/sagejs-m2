@@ -4,7 +4,7 @@
   "id": "m2-matrix-polynomial-dense-000777",
   "title": "M2 matrix polynomial dense cluster",
   "lane": "arithmetic-algebra",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-000777, implementing the complete selected surface only when portable correctness is feasible, otherwise closing a measured fail-closed bounded-feasibility plan",
   "base_commit": "f954cb6ab6265cc41a06725aaa5e9ec6360e465d",
@@ -34,7 +34,38 @@
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000777/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.45,
+      "started_at": "2026-08-16T18:04:32.950Z",
+      "commit": "b6f3f3d76b708f8c8f5f98f6888266a9135f3c51",
+      "workspace_fingerprint": "53e2af10557a2e69764e587ad39c51c218699dca94fc232028860a03adc044a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 15.276,
+      "started_at": "2026-08-16T18:04:43.182Z",
+      "commit": "b6f3f3d76b708f8c8f5f98f6888266a9135f3c51",
+      "workspace_fingerprint": "53e2af10557a2e69764e587ad39c51c218699dca94fc232028860a03adc044a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 709.299,
+      "started_at": "2026-08-16T18:05:04.861Z",
+      "commit": "b6f3f3d76b708f8c8f5f98f6888266a9135f3c51",
+      "workspace_fingerprint": "53e2af10557a2e69764e587ad39c51c218699dca94fc232028860a03adc044a5",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "Independently approved fail-closed bounded-feasibility result for all 15 frozen operations and 15 occurrences. Five fresh Sage 10.9 runs bind complete stable semantics and a size ladder; five fresh Sage.js runs reproduce the missing polynomial-matrix representation. Six finite packages partition the complete surface, with derived 33-59 implementer-days total and a 28-50 day critical path.",
     "risks": [
