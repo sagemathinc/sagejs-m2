@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-001090",
+  "portfolioId": "manifolds-tensors",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "ready-for-integration-review",
+  "evidenceAuthority": {
+    "sageOracle": "Sage 10.9, commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "workflow": "frozen M2 representative workflow workflow-79bfada27d27d45f02d56d8c",
+    "measurements": "fresh Sage process per mode and repetition on compute-vm with an external process-group timeout",
+    "sageJsSurface": "owner-symbol scan of src/ at Sage.js commit 91fb6599eed80705df180f38897d975411cf6004",
+    "boundary": "reviewed M1 operation and occurrence frame"
+  },
+  "scopeReceipt": {
+    "path": "scope.json",
+    "bytes": 23552,
+    "sha256": "76ba2ca692eda0ef08fa905c2419e8c43bd3baf31c6021f1b11bdd9c10ede96a"
+  },
+  "measurementReceipt": {
+    "path": "measurement.json",
+    "bytes": 54040,
+    "sha256": "11de97c52b78e155515d3c2ea81b7ca26ec50ccaf9a90d006a6146f2c9243f11"
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster-boundary",
+    "comparisonClusterId": "clu-003290",
+    "operationOverlap": [],
+    "occurrenceOverlap": [],
+    "representation": "Differentiable scalar fields, maps, and alternating forms over a shared manifold/domain, chart, vector-frame, tensor-component, and coercion stack.",
+    "rationale": "The four modules form a coherent differentiable-calculus tranche. They share differentiable tensor and coordinate-map representations, while clu-003290 owns topological vector-bundle local frames. Splitting the implementation into finite work packages does not require reassigning any reviewed M1 operation or occurrence."
+  },
+  "compatibilityGap": {
+    "status": "selected-api-absent",
+    "operationCount": 30,
+    "occurrenceCount": 30,
+    "preservedBy": "scope.json",
+    "sageJsOwnerSymbolMatches": [],
+    "requiredBehavior": "Construct differential-form parents/elements, differentiable maps, scalar-field calculus, and form calculus with Sage-compatible identity, coercion, restriction, coordinate, and tensor semantics."
+  },
+  "measuredBlockers": [
+    {
+      "id": "clu-001090-blocker-representation-stack",
+      "category": "missing-sagejs-representation-and-dependency-stack",
+      "measurement": "All six selected owner families are absent from Sage.js. The four directly selected Sage modules contain 5371 physical lines before their manifold, chart, frame, tensor, symbolic-coordinate, coercion, and category prerequisites.",
+      "selectedSourceModules": [
+        "sage.manifolds.differentiable.diff_form",
+        "sage.manifolds.differentiable.diff_form_module",
+        "sage.manifolds.differentiable.diff_map",
+        "sage.manifolds.differentiable.scalarfield"
+      ],
+      "selectedSourcePhysicalLines": 5371,
+      "whyBounded": "A faithful implementation cannot be delivered as a local API patch; it first needs the finite prerequisite contracts and work packages below."
+    },
+    {
+      "id": "clu-001090-blocker-trace-overhead",
+      "category": "instrumentation-induced-timeout",
+      "measurement": {
+        "baselineWorkflowWallNanoseconds": {
+          "minimum": 278101860,
+          "median": 283488180,
+          "maximum": 303443151,
+          "repetitions": 3
+        },
+        "countOnlyMedianPythonCalls": 174229,
+        "countOnlySelectedCalls": 7,
+        "currentProfilerCapSeconds": 20,
+        "currentProfilerLastProgressEvents": 250000,
+        "currentProfilerLastProgressWallNanoseconds": 18183126105,
+        "currentProfilerStatementsCompleted": 0,
+        "prefilteredProfilerWallNanoseconds": {
+          "minimum": 2997825310,
+          "median": 3012268631,
+          "maximum": 3021513901,
+          "repetitions": 3,
+          "selectedCallsRetained": 7
+        }
+      },
+      "diagnosis": "BoundaryProfiler resolves caller and callee paths for every Python call before deciding whether the call is selected or provider-related. Rejecting irrelevant modules before path normalization completes all statements and retains all seven selected-module calls. The original 180-second result is therefore not evidence that the Sage manifold operations themselves are slow.",
+      "timeoutAuthority": "The external OS process-group cap is authoritative. BoundaryProfiler catches Exception, so a StatementTimeout delivered inside its callback can be swallowed as a callback error."
+    }
+  ],
+  "historicalProviderResolution": [
+    { "providerId": "pari", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" },
+    { "providerId": "singular", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" },
+    { "providerId": "gap", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" },
+    { "providerId": "maxima", "staticClueIds": [], "dynamicCalls": 0, "disposition": "not-present-in-selected-frame" }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCasRuntimes": ["pari", "singular", "gap", "maxima"],
+    "selectedSourceProviderTerms": [],
+    "countOnlyDynamicProviderCallsAcrossRuns": 0,
+    "prefilteredDynamicProviderRecordsAcrossRuns": 0,
+    "replacementFactsRequired": [],
+    "sageJsRuntimeEligibility": "forbidden",
+    "conclusion": "No historical-provider boundary is present in this selected frame. Follow-up packages remain Sage.js-owned and may not introduce a whole CAS runtime."
+  },
+  "workPackages": [
+    {
+      "id": "clu-001090-prereq-manifold-coordinate-stack",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "dependsOn": [],
+      "deliverable": "Topological/differentiable manifolds, subsets, charts, points, coordinate functions, and transition composition.",
+      "exitCriteria": "Domain identity, restriction, chart overlap, point membership, and coordinate transition differential tests pass against Sage."
+    },
+    {
+      "id": "clu-001090-prereq-tensor-frame-stack",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "dependsOn": ["clu-000438"],
+      "deliverable": "Finite-rank modules, bases/frames, tensor components, alternating forms, tensor products, changes of basis, and coercions.",
+      "exitCriteria": "The explicit M1 representation dependency on clu-000438 and differentiable frame/component contracts are implemented and differentially tested."
+    },
+    {
+      "id": "clu-001090-wp-form-parents",
+      "kind": "implementation",
+      "operationIds": [
+        "op-06d8498096eeba842330e708",
+        "op-144604a69a37aa621539082a",
+        "op-1f5f993a9890d94992ca8046",
+        "op-2a7333b818f082131e3a2d1b",
+        "op-44e0921b26a7dc9bcdcb4d6a",
+        "op-6c0d701ac24c2cbeda837d23",
+        "op-82a7176564262952801c1a60",
+        "op-cddf5bf1c659dbb30c04221f",
+        "op-dedb48bf8f71bf3690fb8762",
+        "op-fdba725f2cb6e9d6e7aa0f92"
+      ],
+      "dependsOn": ["clu-001090-prereq-tensor-frame-stack"],
+      "deliverable": "Differential-form module parents and metadata.",
+      "exitCriteria": "Parent uniqueness, degree/tensor-type metadata, zero, element construction, base module, and tensor product agree with Sage."
+    },
+    {
+      "id": "clu-001090-wp-differentiable-maps",
+      "kind": "implementation",
+      "operationIds": [
+        "op-0d0d5a6b11df0aa38f467aec",
+        "op-6232313bb8a472ebb51f1ee1",
+        "op-b42e57b687cc3435416e3c30",
+        "op-c11b237cc1a30f095584f701",
+        "op-c225c1446d7dc7920a0cc495",
+        "op-c832b8ef553c77aa6e121fd1"
+      ],
+      "dependsOn": ["clu-001090-prereq-manifold-coordinate-stack", "clu-001090-prereq-tensor-frame-stack"],
+      "deliverable": "Differentiable maps, coordinate differentials/Jacobians, pullback, and pushforward.",
+      "exitCriteria": "Map operations agree with Sage on multiple overlapping charts and preserve tangent/cotangent representation contracts."
+    },
+    {
+      "id": "clu-001090-wp-scalar-calculus",
+      "kind": "implementation",
+      "operationIds": [
+        "op-0a9df86d11dc86a79406f28e",
+        "op-2aabcbc2e629528ebf767041"
+      ],
+      "dependsOn": ["clu-001090-prereq-manifold-coordinate-stack"],
+      "deliverable": "Differentiable scalar-field bracket and directional derivative.",
+      "exitCriteria": "Chart restrictions and coordinate expressions match Sage, including incompatible-domain errors."
+    },
+    {
+      "id": "clu-001090-wp-form-calculus",
+      "kind": "implementation",
+      "operationIds": [
+        "op-0c678be2ed2c9abb0fcb6d94",
+        "op-1adc410162fdffecd53b2eb5",
+        "op-248f490378b03b70777c7811",
+        "op-2a17fc0841d82f50f1f85e1c",
+        "op-38d94933080fb0ce36937798",
+        "op-415007358eb521e82ae4dbff",
+        "op-42630849d10a6a7349b0c31e",
+        "op-4ddec783f3ad5398c5734f7e",
+        "op-4fb2e7c133856850938b85f4",
+        "op-605f2f40bf47c704ff23dd4c",
+        "op-c77c5ff3a224ff4984219d78",
+        "op-f8ca4e603727dc1d09cac817"
+      ],
+      "dependsOn": ["clu-001090-wp-form-parents", "clu-001090-wp-differentiable-maps", "clu-001090-wp-scalar-calculus"],
+      "deliverable": "General and parallelizable differential-form elements and calculus.",
+      "exitCriteria": "Degree, wedge, exterior derivative, interior product, Hodge dual, and derivative pass Sage differentials plus d-squared-zero and graded-commutativity invariants."
+    },
+    {
+      "id": "clu-001090-wp-platform-integration",
+      "kind": "integration",
+      "operationIds": [],
+      "dependsOn": ["clu-001090-wp-form-calculus", "clu-001090-wp-differentiable-maps"],
+      "deliverable": "Frozen oracle fixtures, deterministic size ladders, documentation, and platform receipts.",
+      "exitCriteria": "Dynamic and compiled Sage.js, Sage 10.9, Linux, native Windows, and macOS receipts pass without a whole CAS runtime."
+    }
+  ],
+  "resourceObservations": {
+    "computeNanoseconds": 43621880423,
+    "sampledPeakRssKilobytes": 259588,
+    "measurementBytes": 54040,
+    "computeHost": "x86_64 AMD EPYC, 60 logical CPUs, 247402584 KiB RAM",
+    "diskRequirementConclusion": "The feasibility probe used negligible persistent disk beyond the 54 KiB receipt; the implementation blocker is dependency breadth, not compute-vm memory or disk capacity."
+  },
+  "effort": {
+    "elapsedImplementerSecondsAtAssessment": 1022,
+    "computeSeconds": 43.621880423,
+    "model": "Codex agent; exact runtime model identifier not exposed to this lane",
+    "reasoningClass": "agentic implementation and adversarial boundary review",
+    "reviewCycles": 1,
+    "failedApproaches": [
+      "The original production trace ran for 180 seconds and retained no statement result.",
+      "The controlled current-profiler run hit its 20-second OS cap before completing statement zero."
+    ]
+  },
+  "risks": [
+    "Sage parent/coercion identity is observable and cannot be replaced by structurally similar plain records.",
+    "Chart restriction and change-of-frame caches can produce plausible local results while violating global consistency.",
+    "Hodge dual requires metric and orientation prerequisites outside the selected four modules.",
+    "Breadth-workflow timings do not estimate the implementation cost of the prerequisite manifold/tensor stack."
+  ],
+  "dispositionRationale": "The representative Sage workflow is fast when measured without the pathological profiler, so resource exhaustion is disproved. Sage.js nevertheless has none of the selected owner families and lacks their representation prerequisites. The compatibility gap is exact and preserved, the two-cluster boundary remains valid, and every selected operation is assigned once to a finite follow-up package; bounded-feasibility is therefore the honest M2 disposition candidate.",
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsAccounted": true,
+    "allOccurrencesAccounted": true,
+    "everyHistoricalClueResolved": true,
+    "concreteMeasuredBlocker": true,
+    "compatibilityGapPreserved": true,
+    "finiteWorkPackages": true,
+    "forbiddenWholeCasRejected": true,
+    "deterministicEvidenceValidated": true,
+    "reviewedDispositionCandidate": true
+  }
+}
