@@ -187,7 +187,7 @@ class Feature:
         return []
 
     def is_standard(self) -> bool:
-        """Return whether this feature is part of the standard runtime."""
+        """Return whether this feature is part of the standard environment."""
         return self.name.startswith("sage.") or self._type == "standard"
 
     def is_optional(self) -> bool:
