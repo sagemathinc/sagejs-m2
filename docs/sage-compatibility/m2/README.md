@@ -166,6 +166,23 @@ oracles, benchmark ladders, native-platform/fallback requirements, and bounded
 effort and resource envelopes. Neither candidate is promoted to a final pilot
 disposition by this integration step.
 
+Cluster `clu-005784`, the quadratic-form PARI L-function boundary, has a
+fourth independently reviewed
+[`bounded-feasibility`](feasibility/clu-005784/README.md) candidate. Its one
+selected operation and four occurrences currently delegate through Sage to
+PARI's `lfunqf`: the completed workflow recorded 66 PARI calls at 14 semantic
+and support callsites, separately from 11 initialization calls. The evidence
+binds all 41 static clues and all 24 callsite rows, and independently checks
+theta coefficients through complete lattice enumeration, primitive scaling,
+unimodular basis invariance, and the sum-of-two-squares divisor formula.
+
+Sage.js has no compatible quadratic-form or analytic L-function representation
+at this boundary, so the candidate preserves the gap instead of introducing a
+PARI runtime. Five closed provider-free packages cover integral quadratic
+forms, certified theta enumeration, L-data, certified evaluation, and public
+cross-platform integration. The candidate remains unpromoted until the
+pilot-wide overlay accepts it.
+
 ## First implementation lane
 
 Implementation has started with plotting cluster `clu-000876`, the 15-operation
