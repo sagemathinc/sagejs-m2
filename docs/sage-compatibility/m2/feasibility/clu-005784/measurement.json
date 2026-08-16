@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-pinned-sage-provider-measurement",
+  "clusterId": "clu-005784",
+  "evidenceAuthority": {
+    "sageVersion": "10.9",
+    "sageSourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "pariVersion": "2.17.3",
+    "pariTarballSha256": "8d9c4fcd584c468d27e0f23c36836587284452094c4b1c404c20c4b810462dcb",
+    "host": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.13",
+    "cpuCountVisible": 60
+  },
+  "sourceReceipts": {
+    "sageWrapper": {
+      "path": "/home/user/repos/sage-10.9/src/sage/lfunctions/pari.py",
+      "bytes": 31560,
+      "sha256": "a213aef68dada35038d4693ee1aed8f19ff35956d00508b72c3d6369e1ec8a9d",
+      "lineRange": [
+        501,
+        517
+      ],
+      "lineTextSha256": "51057109e4b4f00499cb67100904c87d2ef2e7673ac69e0d39a11ff764236233"
+    },
+    "pariAlgorithm": {
+      "path": "/home/user/src/pari-2.17.3/src/basemath/lfunutils.c",
+      "bytes": 89856,
+      "sha256": "b3d61207eeb12863ef3b73763af9475a5433a4fd7f7448edfcee7d42dac029d5",
+      "function": "lfunqf",
+      "lineRange": [
+        2669,
+        2711
+      ],
+      "lineTextSha256": "09edf47aee3c456a64f757533ddd0c66ef44c213d59a8463043c595c40971370"
+    }
+  },
+  "wrapperBoundary": {
+    "result": "controlled-marker",
+    "calls": [
+      {
+        "method": "lfunqf",
+        "matrix": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  "selectedCase": {
+    "inputCoefficients": [
+      2,
+      3,
+      4
+    ],
+    "matrix": [
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "determinant": 23,
+    "positiveDefinite": true,
+    "descriptor": "[[Vecsmall([12]), [4, 3; 3, 8]], 0, [0, 1], 1, 23, 1, [[1, 2*x^-1 + O(x^0)], [0, -2*x^-1 + O(x^0)]]~]",
+    "parameters": "[23, 1, [0, 1]]",
+    "coefficients1Through64": [
+      0,
+      2,
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0,
+      4,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      4,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      6,
+      0,
+      2,
+      0,
+      4,
+      0,
+      6,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      4
+    ],
+    "independentEnumeration1Through64": [
+      0,
+      2,
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      2,
+      0,
+      0,
+      4,
+      2,
+      0,
+      0,
+      4,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      2,
+      2,
+      0,
+      2,
+      0,
+      2,
+      4,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      6,
+      0,
+      2,
+      0,
+      4,
+      0,
+      6,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      4
+    ],
+    "values": {
+      "2": "1.08893306326524",
+      "3": "0.377597233183583",
+      "4": "0.160248100572211"
+    },
+    "functionalEquationCheck": "-67"
+  },
+  "independentCertificates": {
+    "selectedEnumerationMatches": true,
+    "unimodularEquivalentCoefficientsMatch": true,
+    "primitiveScalingCoefficientsMatch": true,
+    "sumOfTwoSquaresFormulaMatches128": true,
+    "sumOfTwoSquaresFormula": "r_2(n)=4*(number of divisors congruent to 1 mod 4 minus number congruent to 3 mod 4)"
+  },
+  "invalidCases": [
+    {
+      "caseId": "indefinite",
+      "status": "expected-error",
+      "type": "ValueError",
+      "message": "quadratic form must be positive definite"
+    },
+    {
+      "caseId": "semidefinite",
+      "status": "expected-error",
+      "type": "ValueError",
+      "message": "quadratic form must be positive definite"
+    }
+  ],
+  "benchmarks": {
+    "descriptor": {
+      "repetitions": 9,
+      "wallNanoseconds": [
+        32930,
+        23310,
+        19690,
+        17350,
+        16820,
+        16810,
+        16520,
+        15900,
+        15890
+      ],
+      "medianWallNanoseconds": 16820,
+      "minimumWallNanoseconds": 15890,
+      "maximumWallNanoseconds": 32930,
+      "resultDigest": "74f496d0f2574471303b35a98ac4506f0eba3a05facd8ba31660f88b8a8b6b7c"
+    },
+    "coefficients": [
+      {
+        "coefficientLimit": 16,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          19550,
+          15040,
+          15550,
+          6500,
+          6130
+        ],
+        "medianWallNanoseconds": 15040,
+        "minimumWallNanoseconds": 6130,
+        "maximumWallNanoseconds": 19550,
+        "resultDigest": "f19d8facecf6cb2f4781b057ef23a22e5acf1bbee2c497902f39e8ccf13b8405"
+      },
+      {
+        "coefficientLimit": 64,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          19920,
+          14860,
+          13880,
+          13520,
+          13080
+        ],
+        "medianWallNanoseconds": 13880,
+        "minimumWallNanoseconds": 13080,
+        "maximumWallNanoseconds": 19920,
+        "resultDigest": "41400eba6e045ee0c2cde7e6de56c87a1c9b0ca7e3d3cede7d505eac9923929e"
+      },
+      {
+        "coefficientLimit": 256,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          49670,
+          47490,
+          44230,
+          43270,
+          58190
+        ],
+        "medianWallNanoseconds": 47490,
+        "minimumWallNanoseconds": 43270,
+        "maximumWallNanoseconds": 58190,
+        "resultDigest": "ee0b8b8e25f6a9f9dff9280bba1dd324288101de9d5bd580675573a5ac6c607f"
+      },
+      {
+        "coefficientLimit": 1024,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          169260,
+          170880,
+          165940,
+          161370,
+          156420
+        ],
+        "medianWallNanoseconds": 165940,
+        "minimumWallNanoseconds": 156420,
+        "maximumWallNanoseconds": 170880,
+        "resultDigest": "99e11e102bc90c185b2b9a4a2027187c72a82e4c2cb1fac8c8869b7497f43fe9"
+      }
+    ],
+    "evaluation": [
+      {
+        "argument": 2,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          1218830,
+          205320,
+          162750,
+          153280,
+          160550
+        ],
+        "medianWallNanoseconds": 162750,
+        "minimumWallNanoseconds": 153280,
+        "maximumWallNanoseconds": 1218830,
+        "resultDigest": "8a1b164245050d9b41adb9381afcfde264584e5bc4699ae576aebfe05f2ab25f"
+      },
+      {
+        "argument": 3,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          224630,
+          174840,
+          165870,
+          174940,
+          165480
+        ],
+        "medianWallNanoseconds": 174840,
+        "minimumWallNanoseconds": 165480,
+        "maximumWallNanoseconds": 224630,
+        "resultDigest": "f8cb9c0f561feabe8bb19406b545a749bda4ee479bcdfdea8b571e0d21099a7c"
+      },
+      {
+        "argument": 4,
+        "repetitions": 5,
+        "wallNanoseconds": [
+          239600,
+          206930,
+          194790,
+          199320,
+          189090
+        ],
+        "medianWallNanoseconds": 199320,
+        "minimumWallNanoseconds": 189090,
+        "maximumWallNanoseconds": 239600,
+        "resultDigest": "3de50208564b0110cdb9d65d47b4b979e9b746e5df990f03fc78400e610d539e"
+      }
+    ]
+  },
+  "resources": {
+    "measurementWallSeconds": 0.01644420623779297,
+    "measurementParentMaxRssKiBBefore": 222628,
+    "measurementParentMaxRssKiBAfter": 225092,
+    "sageTreeBytes": 292127569,
+    "pariSourceTreeBytes": 18104309,
+    "freeHomeBytesAfter": 503836651520,
+    "qualifier": "RUSAGE_SELF is the measurement parent only; no child/tree RSS claim is made"
+  },
+  "gates": {
+    "exactWrapperCallObserved": true,
+    "selectedEnumerationCertified": true,
+    "unimodularEquivalenceCertified": true,
+    "primitiveScalingCertified": true,
+    "independentKnownFormulaCertified": true,
+    "invalidInputsRejected": true
+  }
+}
