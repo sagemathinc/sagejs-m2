@@ -136,6 +136,21 @@ The evidence is merged, but the candidate does not become a final pilot
 disposition until the shared integration overlay binds it with the other 49
 clusters and passes the pilot-wide closure checks.
 
+Cluster `clu-001909`, the Singular interface surface, now has a second
+independently reviewed [`bounded-feasibility`](feasibility/clu-001909/README.md)
+candidate. It accounts for all 25 operations, 218 occurrences, and 298 static
+Singular clues. The pinned Sage oracle passed 481 deterministic doctest and
+invariant checks, while binary inspection showed that all four relevant Sage
+extensions directly require `libSingular`. Their direct `DT_NEEDED` set is 11
+libraries / 59,838,152 bytes; the separately labelled transitive `ldd` closure
+is 20 libraries / 136,775,008 bytes.
+
+No Singular runtime or fallback is introduced into Sage.js. The candidate
+keeps the whole compatibility gap open and partitions it into four finite,
+provider-free packages covering options, rings, polynomials, and resource
+semantics. As with the symbolic candidate, integration does not make this a
+final disposition until the pilot-wide overlay and closure review accept it.
+
 ## First implementation lane
 
 Implementation has started with plotting cluster `clu-000876`, the 15-operation
