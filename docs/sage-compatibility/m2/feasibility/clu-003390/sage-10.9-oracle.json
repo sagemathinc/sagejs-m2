@@ -1,0 +1,319 @@
+{
+  "artifactKind": "sagejs-m2-sage-10.9-oracle",
+  "clusterId": "clu-003390",
+  "execution": {
+    "externalHardCaps": true,
+    "probeSha256": "668503da82c354aedb019dfdc9c5c72aff1c54a8ad413693d53f35d687cecdf7",
+    "processIsolation": "one fresh Sage process per semantic group",
+    "pythonHashSeed": 0
+  },
+  "gates": {
+    "allCasesIsolated": true,
+    "allCasesPassed": true,
+    "pinnedCommit": true,
+    "pinnedSource": true
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "logicalCpus": 60,
+    "machine": "x86_64",
+    "python": "3.12.3"
+  },
+  "results": [
+    {
+      "capSeconds": 120,
+      "caseId": "selected-workflow",
+      "isolatedWallNanoseconds": 1689202609,
+      "result": {
+        "caseId": "selected-workflow",
+        "maxRssKilobytes": 336888,
+        "observation": {
+          "assignmentRepresentations": {
+            "cycles": "Cycle species",
+            "generator": "X",
+            "parent": "Lazy completion of Polynomial species in X over Rational Field",
+            "restrictedSets": "X + E_2 + E_3 + E_4 + E_5 + E_6 + E_7 + O^8",
+            "sets": "Set species"
+          },
+          "assignmentTypes": {
+            "cycles": "CycleSpecies",
+            "generator": "LazyCombinatorialSpeciesUnivariate_with_category.element_class",
+            "parent": "LazyCombinatorialSpeciesUnivariate_with_category",
+            "restrictedSets": "RestrictedSpeciesElement",
+            "sets": "SetSpecies"
+          },
+          "coefficientsZeroThroughSix": [
+            [
+              "0",
+              "X",
+              "2*E_2",
+              "2*E_3",
+              "2*E_4 + Pb_4",
+              "2*E_5",
+              "2*E_6 + 2*P_6"
+            ],
+            [
+              "0",
+              "X",
+              "2*E_2",
+              "E_3 + C_3",
+              "E_4 + Pb_4 + C_4",
+              "E_5 + C_5",
+              "E_6 + P_6 + 2*C_6"
+            ],
+            [
+              "0",
+              "X",
+              "2*E_2",
+              "2*C_3",
+              "2*C_4 + Pb_4",
+              "2*C_5",
+              "4*C_6"
+            ]
+          ],
+          "resultParents": [
+            "Lazy completion of Polynomial species in X over Rational Field",
+            "Lazy completion of Polynomial species in X over Rational Field",
+            "Lazy completion of Polynomial species in X over Rational Field"
+          ],
+          "resultTypes": [
+            "ArithmeticProductSpeciesElement",
+            "ArithmeticProductSpeciesElement",
+            "ArithmeticProductSpeciesElement"
+          ],
+          "selectedExpressionOutputs": [
+            "X + 2*E_2 + 2*E_3 + (2*E_4+Pb_4) + 2*E_5 + (2*E_6+2*P_6) + O^7",
+            "X + 2*E_2 + (E_3+C_3) + (E_4+Pb_4+C_4) + (E_5+C_5) + (E_6+P_6+2*C_6) + O^7",
+            "X + 2*E_2 + 2*C_3 + (2*C_4+Pb_4) + 2*C_5 + 4*C_6 + O^7"
+          ]
+        },
+        "schemaVersion": 1,
+        "systemCpuSeconds": 0.276814,
+        "userCpuSeconds": 7.391243,
+        "wallNanoseconds": 1438220802
+      },
+      "status": "passed",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "115f7540bcd21af66af4f19a753a38cf99e7ba41c1df38508a883398a8e4dcb7"
+    },
+    {
+      "capSeconds": 120,
+      "caseId": "algebraic-invariants",
+      "isolatedWallNanoseconds": 1731377709,
+      "result": {
+        "caseId": "algebraic-invariants",
+        "maxRssKilobytes": 337652,
+        "observation": {
+          "baseRing": "Rational Field",
+          "commutedCoefficientsEqual": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "commutedRepresentations": [
+            "X + 2*E_2 + (E_3+C_3) + (E_4+Pb_4+C_4) + (E_5+C_5) + (E_6+P_6+2*C_6) + O^7",
+            "X + 2*E_2 + (E_3+C_3) + (E_4+C_4+Pb_4) + (E_5+C_5) + (E_6+P_6+2*C_6) + O^7"
+          ],
+          "parent": "Lazy completion of Polynomial species in X over Rational Field",
+          "resultArity": 1,
+          "squareCoefficientsZeroThroughSix": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "X^4",
+            "0",
+            "0"
+          ],
+          "squareProduct": "X^4 + O^7"
+        },
+        "schemaVersion": 1,
+        "systemCpuSeconds": 0.269086,
+        "userCpuSeconds": 7.498648,
+        "wallNanoseconds": 1485466501
+      },
+      "status": "passed",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "19cc49535c3b54fa9ee246d7f1ccca6f03561ad83f35ae96eccab36f5195d954"
+    },
+    {
+      "capSeconds": 60,
+      "caseId": "error-contract",
+      "isolatedWallNanoseconds": 1344292192,
+      "result": {
+        "caseId": "error-contract",
+        "maxRssKilobytes": 328496,
+        "observation": {
+          "cases": [
+            {
+              "id": "multisort",
+              "message": "multisort arithmetic product is not yet implemented",
+              "status": "raised",
+              "type": "NotImplementedError"
+            },
+            {
+              "id": "wrong-other",
+              "message": "'RationalField_with_category' object has no attribute '_arity'",
+              "status": "raised",
+              "type": "AttributeError"
+            }
+          ]
+        },
+        "schemaVersion": 1,
+        "systemCpuSeconds": 0.284919,
+        "userCpuSeconds": 7.100999,
+        "wallNanoseconds": 1113482173
+      },
+      "status": "passed",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "68c07605ebb730cc85a2b3328c9474ef34c1546f6aabce3b254b638e1e8c79bc"
+    },
+    {
+      "capSeconds": 60,
+      "caseId": "source-analysis",
+      "isolatedWallNanoseconds": 1325875512,
+      "result": {
+        "caseId": "source-analysis",
+        "maxRssKilobytes": 324880,
+        "observation": {
+          "directImportCount": 27,
+          "directImports": [
+            "collections",
+            "itertools",
+            "sage.arith.misc",
+            "sage.categories.tensor",
+            "sage.combinat.integer_vector",
+            "sage.combinat.partition",
+            "sage.combinat.permutation",
+            "sage.combinat.set_partition",
+            "sage.combinat.sf.sf",
+            "sage.combinat.subset",
+            "sage.data_structures.stream",
+            "sage.functions.other",
+            "sage.graphs.graph_generators",
+            "sage.groups.perm_gps.permgroup",
+            "sage.groups.perm_gps.permgroup_named",
+            "sage.libs.gap.libgap",
+            "sage.misc.inherit_comparison",
+            "sage.misc.lazy_list",
+            "sage.misc.misc_c",
+            "sage.modules.free_module_element",
+            "sage.rings.integer_ring",
+            "sage.rings.lazy_series",
+            "sage.rings.lazy_series_ring",
+            "sage.rings.rational_field",
+            "sage.rings.species",
+            "sage.structure.element",
+            "sage.structure.unique_representation"
+          ],
+          "implementationClassSha256": "95af38ebc0cda0f088d842de6eaf3acdbcd79b4a0765a36194dec4fd9481d9b6",
+          "implementationTokens": {
+            "D1.gap().DirectProduct(D2)": true,
+            "PermutationGroup(gap_group=libgap.Image(hom))": true,
+            "Stream_function": true,
+            "divisors(n)": true,
+            "libgap.ActionHomomorphism": true,
+            "libgap.Cartesian": true,
+            "libgap.Image": true,
+            "permutation_group()": true
+          },
+          "moduleBytes": 103968,
+          "modulePathSuffix": "src/sage/rings/lazy_species.py",
+          "moduleSha256": "b3e3df2a75a127df98f322b3bb8d4e5b209ec48316c6566cdb75007f91ebabdd",
+          "selectedMethodSha256": "6c1e3726698bf508d02cfad8bcb4e984ac1fd187abd0cc0048341b827407cb7a"
+        },
+        "schemaVersion": 1,
+        "systemCpuSeconds": 0.27821999999999997,
+        "userCpuSeconds": 6.904484,
+        "wallNanoseconds": 1074265193
+      },
+      "status": "passed",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "bab2b0ccaec4de47f458b72331d45c9d8983d5b5701035ad3b1bf17d362e7b08"
+    },
+    {
+      "capSeconds": 300,
+      "caseId": "benchmark",
+      "isolatedWallNanoseconds": 3438020809,
+      "result": {
+        "caseId": "benchmark",
+        "maxRssKilobytes": 338100,
+        "observation": {
+          "cases": {
+            "C-arithmetic-C": {
+              "madNanoseconds": 305060,
+              "medianNanoseconds": 66960509,
+              "output": "X + 2*E_2 + 2*C_3 + (2*C_4+Pb_4) + 2*C_5 + 4*C_6 + O^7",
+              "samplesNanoseconds": [
+                67354310,
+                67265569,
+                67133100,
+                66439300,
+                66358519,
+                66698700,
+                66960509
+              ]
+            },
+            "C-arithmetic-Ep": {
+              "madNanoseconds": 985161,
+              "medianNanoseconds": 87178659,
+              "output": "X + 2*E_2 + (E_3+C_3) + (E_4+Pb_4+C_4) + (E_5+C_5) + (E_6+P_6+2*C_6) + O^7",
+              "samplesNanoseconds": [
+                88039350,
+                87178659,
+                128417759,
+                85195740,
+                85741809,
+                88163820,
+                87014659
+              ]
+            },
+            "Ep-arithmetic-Ep": {
+              "madNanoseconds": 519710,
+              "medianNanoseconds": 56778500,
+              "output": "X + 2*E_2 + 2*E_3 + (2*E_4+Pb_4) + 2*E_5 + (2*E_6+2*P_6) + O^7",
+              "samplesNanoseconds": [
+                56258790,
+                54668100,
+                56908030,
+                56674769,
+                57466420,
+                56778500,
+                58454969
+              ]
+            }
+          },
+          "protocol": {
+            "clock": "time.perf_counter_ns",
+            "measuredRepetitions": 7,
+            "qualifier": "Sage telemetry for resource forecasting, not a Sage.js performance claim",
+            "warmups": 2
+          }
+        },
+        "schemaVersion": 1,
+        "systemCpuSeconds": 0.29901,
+        "userCpuSeconds": 9.052779,
+        "wallNanoseconds": 3181945730
+      },
+      "status": "passed",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "b68e7212f6460ef8834edd66d1eaa8cedce6892d6cd8336ceaa7c460c6327f5b"
+    }
+  ],
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sourcePath": "src/sage/rings/lazy_species.py",
+    "sourceSha256": "b3e3df2a75a127df98f322b3bb8d4e5b209ec48316c6566cdb75007f91ebabdd"
+  }
+}

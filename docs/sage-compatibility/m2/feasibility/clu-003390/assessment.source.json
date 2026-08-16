@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-003390",
+  "portfolioId": "exact-arithmetic",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "independently-reviewed",
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "operationId": "op-ae864bd3c24fb9e95ad6cd22",
+    "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.arithmetic_product",
+    "rationale": "The seven occurrences are one exact doctest group that constructs univariate lazy species, set and cycle species, a restriction, and three arithmetic products whose coefficients through degree six are rendered canonically."
+  },
+  "compatibilityGap": {
+    "status": "fail-closed-no-implementation",
+    "requiredBehavior": [
+      "construct the public univariate LazyCombinatorialSpecies parent over QQ with preparser-compatible generators",
+      "construct SetSpecies, CycleSpecies, and RestrictedSpeciesElement values with lazy coefficient streams",
+      "compute arithmetic-product coefficients by the divisor decomposition and the induced cartesian action of direct-product stabilizers",
+      "preserve parent/coercion behavior, the multisort NotImplementedError boundary, commutativity of coefficients, and canonical molecular-species rendering",
+      "produce all three selected outputs and their coefficients zero through six exactly"
+    ],
+    "sageJsMissingRepresentations": [
+      "LazyCombinatorialSpecies and LazyCombinatorialSpeciesElement",
+      "PolynomialSpecies molecular monomials and canonical species renderer",
+      "lazy coefficient streams equivalent to Stream_function and completion elements",
+      "SetSpecies, CycleSpecies, RestrictedSpeciesElement, and ArithmeticProductSpeciesElement"
+    ],
+    "sageJsMissingAlgorithms": [
+      "permutation-group stabilizer to molecular-species conversion",
+      "direct-product action on a cartesian label set and canonical image-group construction",
+      "arithmetic-product lazy coefficient stream and its coercion boundary"
+    ],
+    "existingBoundedPrerequisites": [
+      "exact integer and rational arithmetic",
+      "integer divisor enumeration",
+      "a portable finite PermutationGroup implementation"
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "blk-species-representation-absent",
+      "kind": "missing-public-representation-stack",
+      "measurement": "The exact module import, public constructor, and selected workflow all fail closed; source scanning finds none of six defining species/stream classes or method bodies.",
+      "conclusion": "The selected method cannot be published as a correct leaf helper because its inputs, result parent, coefficient stream, and rendered values do not exist."
+    },
+    {
+      "id": "blk-gap-action-replacement",
+      "kind": "forbidden-provider-semantic-replacement",
+      "measurement": "The exact selected workflow records 148832 GAP boundary calls. Four historical clues are inside the selected coefficient path at lines 1745-1747 and cover DirectProduct, Cartesian, ActionHomomorphism, and Image.",
+      "conclusion": "A portable implementation needs an ordinary-Python finite permutation-action replacement; bundling or invoking GAP is forbidden."
+    },
+    {
+      "id": "blk-molecular-canonicalization",
+      "kind": "missing-canonical-data-model",
+      "measurement": "The selected coefficients distinguish E_n, C_n, Pb_4, and P_6 molecular species and require stable sum ordering; Sage's pinned module imports 27 direct support modules and is 103968 bytes.",
+      "conclusion": "Hard-coded degree-six strings would not implement arithmetic_product semantics or its lazy result and are rejected."
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "runtimeDecision": "No forbidden provider may become a Sage.js runtime, optional dependency, build dependency, test oracle dependency, or fallback for this implementation.",
+    "replacementDecision": {
+      "gap": "replace the selected finite direct-product/cartesian-action/image-group path with portable finite permutation algorithms",
+      "pari": "use the existing bounded Sage.js integer divisor enumeration instead of PARI divisorsu",
+      "singular": "treat the single trace call as collateral; selected source has no Singular path"
+    }
+  },
+  "rejectedImplementation": {
+    "status": "not-attempted-after-prerequisite-proof",
+    "reason": "All six defining representations and algorithms are absent. A special-case output table would silently violate the lazy, parented, general arithmetic_product contract and ordinary Sage semantics.",
+    "sourceChangesMade": false
+  },
+  "implementationReceipts": {
+    "benchmark": {
+      "status": "sage-telemetry-only-no-sagejs-implementation",
+      "performanceMotivated": false,
+      "claim": "No Sage.js speed claim is made; seven-repeat Sage medians are resource-forecast telemetry and future regression ceilings only."
+    },
+    "fallback": {
+      "status": "not-run-no-implementation",
+      "requiredRoute": "source-identical ordinary CPython-parseable Python",
+      "nativeCapability": "not-applicable",
+      "providerFallback": "forbidden",
+      "acceptance": "The same dynamic implementation and exact differential oracle must run on all four platforms; unsupported inputs must fail explicitly, never invoke a whole CAS, and never return reduced semantics."
+    },
+    "platforms": {
+      "linux-x64": "feasibility evidence only; implementation receipt pending",
+      "linux-arm64": "not run; implementation receipt pending",
+      "windows-x64": "not run; native Windows implementation receipt pending",
+      "macos-arm64": "not run; implementation receipt pending"
+    }
+  },
+  "workPackages": [
+    {
+      "id": "wp-003390-lazy-completion",
+      "kind": "prerequisite",
+      "title": "Implement the lazy species completion and coefficient-stream substrate",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [],
+      "effortBandPersonDays": [6, 10],
+      "deliverable": "Ordinary CPython-parseable lazy completion elements and memoized coefficient streams with valuation, indexing, truncation, and parent identity.",
+      "exitCriteria": "Differential fixtures cover finite and infinite streams, cache behavior, coefficient exceptions, valuation, truncation order, and parent preservation without native or provider dependencies.",
+      "oraclePlan": "Pinned Sage 10.9 stream/completion fixtures plus CPython generator, caching, exception, and memory invariants.",
+      "benchmarkPlan": "Degree ladders [6, 16, 64, 256], two warmups and seven measurements, with exact coefficients verified before recording median/MAD and peak RSS.",
+      "platformPlan": "Source-identical dynamic Python on Linux x64/arm64, native Windows x64, and macOS arm64; no alternate fallback.",
+      "resourceEnvelope": "4 CPUs, 8 GiB RSS, 10 GiB persistent scratch during development; 2 CPUs, 4 GiB RSS, 2 GiB scratch, and 10 minutes per platform validation job."
+    },
+    {
+      "id": "wp-003390-polynomial-species",
+      "kind": "prerequisite",
+      "title": "Implement molecular PolynomialSpecies values and canonical rendering",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [],
+      "effortBandPersonDays": [8, 14],
+      "deliverable": "Canonical molecular species monomials, sums, coefficients, group-labelled basis values, and stable Sage-compatible rendering over exact base rings.",
+      "exitCriteria": "Pinned E_n, C_n, Pb_4, P_6, products, sums, equality, hashing, coercion, and ordering fixtures agree with Sage and remain deterministic across hash seeds.",
+      "oraclePlan": "Sage 10.9 molecular-basis fixtures, independent permutation-isomorphism invariants, and serialization round trips.",
+      "benchmarkPlan": "Term-count ladders [1, 8, 64, 512] and degrees [6, 16, 32], with exact canonical order checked before seven-repeat timing.",
+      "platformPlan": "Ordinary Python on all four targets with deterministic ordering independent of architecture and hash seed.",
+      "resourceEnvelope": "4 CPUs, 12 GiB RSS, 12 GiB persistent scratch; 2 CPUs, 6 GiB RSS, 2 GiB scratch, and 15 minutes per platform job."
+    },
+    {
+      "id": "wp-003390-basic-species",
+      "kind": "prerequisite",
+      "title": "Publish LazyCombinatorialSpecies, Sets, Cycles, and restriction",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [
+        "wp-003390-lazy-completion",
+        "wp-003390-polynomial-species"
+      ],
+      "effortBandPersonDays": [4, 7],
+      "deliverable": "The public univariate parent, preparser generator boundary, SetSpecies, CycleSpecies, and RestrictedSpeciesElement used by the selected occurrences.",
+      "exitCriteria": "The first five selected statements have exact types, parents, representations, identity/coercion behavior, and degree ladders; multisort behavior remains explicit.",
+      "oraclePlan": "Pinned selected assignments plus constructor identity, base-ring coercion, restriction-bound, and fresh-session fixtures.",
+      "benchmarkPlan": "Construction/restriction degree ladders [6, 16, 64, 256] with one cold sample, two warmups, seven measured runs, and peak RSS.",
+      "platformPlan": "Same ordinary Python source on all targets; Sage-only APIs remain isolated from Python mode.",
+      "resourceEnvelope": "4 CPUs, 8 GiB RSS, 10 GiB persistent scratch; 2 CPUs, 4 GiB RSS, 2 GiB scratch, and 10 minutes per platform job."
+    },
+    {
+      "id": "wp-003390-permutation-actions",
+      "kind": "prerequisite",
+      "title": "Replace GAP stabilizer action and image-group operations",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [
+        "wp-003390-polynomial-species"
+      ],
+      "effortBandPersonDays": [8, 14],
+      "deliverable": "Portable finite permutation direct products, cartesian actions, action homomorphisms, image groups, triviality, and canonical stabilizer-to-molecular conversion sufficient for arithmetic products.",
+      "exitCriteria": "Exhaustive small-degree and randomized differential cases match Sage/GAP offline fixtures while runtime dependency scans prove GAP absent; canonical molecular results are generator-order invariant.",
+      "oraclePlan": "Versioned offline Sage 10.9 fixtures for degrees 0-8 plus independent closure, orbit, homomorphism, order, and relabeling invariants.",
+      "benchmarkPlan": "Degree pairs [(1,1),(2,3),(4,4),(6,6),(8,8)] and generator counts [1,2,4], with operation-count caps, seven-repeat median/MAD, and peak RSS.",
+      "platformPlan": "Portable ordinary Python required on all four targets; native acceleration may only be added later behind a tested identical dynamic fallback.",
+      "resourceEnvelope": "8 CPUs, 16 GiB RSS, 20 GiB persistent scratch for oracle generation; 2 CPUs, 8 GiB RSS, 4 GiB scratch, and 20 minutes per platform job."
+    },
+    {
+      "id": "wp-003390-arithmetic-product",
+      "kind": "selected-operation",
+      "title": "Implement LazyCombinatorialSpeciesElement.arithmetic_product",
+      "operationIds": [
+        "op-ae864bd3c24fb9e95ad6cd22"
+      ],
+      "occurrenceIds": [
+        "198154689d948e30a367e500a6b2e1277af548cbc01e7f288dedecab44003768",
+        "78921d21ea0be6f5c327565bf00eb851f758ba5211d16fd2bac984c694b517e5",
+        "7e74b6730e5256dbfd8e8c0c558ae7ec76b95b25035e40cb5a9144df5bf9ef09",
+        "9626b46224f55cc799b6c989a8c307812d9f3d5c04a557c128c41c5914ad5eca",
+        "9c59534bafab895a0eec302403b6435c9019e2afef9502b29ddcd897190ae830",
+        "a726368ed95d5c3e8202136738adde0160224db37091e3bdaade5bedeeb5ba39",
+        "cd0ec077af71b6e92d165618172ae4cdc0233b3e1ec84b6c87956bf6c4970c8a"
+      ],
+      "dependsOn": [
+        "wp-003390-basic-species",
+        "wp-003390-permutation-actions"
+      ],
+      "effortBandPersonDays": [4, 7],
+      "deliverable": "A lazy arithmetic-product coefficient stream using portable divisor enumeration and permutation actions, with exact Sage parent/coercion/error semantics.",
+      "exitCriteria": "All seven occurrences, three full outputs, 21 coefficients, commutativity invariants, X^2 arithmetic X^2, multisort error, and provider-absence gates pass.",
+      "oraclePlan": "Pinned oracle in sage-10.9-oracle.json plus degree 0-12 randomized species fixtures and independent combinatorial action invariants.",
+      "benchmarkPlan": "The three selected products at precisions [6,12,24] with two warmups, seven measurements, median/MAD and peak RSS; exact outputs are checked before timing.",
+      "platformPlan": "Dynamic ordinary Python on Linux x64/arm64, native Windows x64, and macOS arm64; the source-identical path is mandatory fallback.",
+      "resourceEnvelope": "8 CPUs, 16 GiB RSS, 20 GiB persistent scratch; 2 CPUs, 8 GiB RSS, 4 GiB scratch, and 20 minutes per platform job."
+    },
+    {
+      "id": "wp-003390-acceptance",
+      "kind": "acceptance",
+      "title": "Close differential, fallback, resource, and four-platform receipts",
+      "operationIds": [
+        "op-ae864bd3c24fb9e95ad6cd22"
+      ],
+      "occurrenceIds": [
+        "198154689d948e30a367e500a6b2e1277af548cbc01e7f288dedecab44003768",
+        "78921d21ea0be6f5c327565bf00eb851f758ba5211d16fd2bac984c694b517e5",
+        "7e74b6730e5256dbfd8e8c0c558ae7ec76b95b25035e40cb5a9144df5bf9ef09",
+        "9626b46224f55cc799b6c989a8c307812d9f3d5c04a557c128c41c5914ad5eca",
+        "9c59534bafab895a0eec302403b6435c9019e2afef9502b29ddcd897190ae830",
+        "a726368ed95d5c3e8202136738adde0160224db37091e3bdaade5bedeeb5ba39",
+        "cd0ec077af71b6e92d165618172ae4cdc0233b3e1ec84b6c87956bf6c4970c8a"
+      ],
+      "dependsOn": [
+        "wp-003390-arithmetic-product"
+      ],
+      "effortBandPersonDays": [3, 5],
+      "deliverable": "Accepted exact-scope, dynamic fallback, provider-absence, benchmark, and Linux x64/arm64, Windows x64, and macOS arm64 receipts.",
+      "exitCriteria": "Independent review accepts exact 1/1 operation and 7/7 occurrence coverage; all four platform jobs pass from clean checkouts with no whole-CAS dependency.",
+      "oraclePlan": "Re-run the pinned oracle differential fixture and adversarial invariants on each target; compare canonical JSON receipts and source hashes.",
+      "benchmarkPlan": "Record cross-platform telemetry without asserting equal timings; enforce only platform-specific regression ceilings derived after correct implementations exist.",
+      "platformPlan": "One required clean native job for each of Linux x64, Linux arm64, Windows x64, and macOS arm64; no WSL/MSYS/MinGW substitution.",
+      "resourceEnvelope": "Four independent jobs, each 2 CPUs, 8 GiB RSS, 4 GiB scratch, and 30 minutes; retain under 1 GiB compressed oracle/receipt artifacts."
+    }
+  ],
+  "effort": {
+    "model": "Codex agent; exact deployment identifier is not exposed to this lane",
+    "modelFamily": "GPT-5 Codex",
+    "reasoningLevel": "high",
+    "implementerElapsedMinutesApproximate": 100,
+    "computeElapsedMinutesApproximate": 45,
+    "reviewCycles": 1,
+    "failedApproaches": [
+      "A first Sage.js gap measurement used a build without the host FLINT addon; the resulting divisor-probe failure was identified as environment provisioning rather than an arithmetic gap and was not accepted as final evidence.",
+      "A shared-object compute checkout could not fetch a recent remote branch because its alternates lacked required deltas; a clean shallow clone with initialized submodules replaced it."
+    ],
+    "integrationStatus": "pending coordinator integration"
+  },
+  "risks": [
+    "Canonical molecular-species identity is a mathematical representation problem, not only a renderer problem; equality must not depend on display strings.",
+    "The selected coefficients exercise nontrivial stabilizer actions even at degree six, so a trivial/cyclic output table would be unsound.",
+    "Permutation action canonicalization may dominate runtime and memory before degree 12; explicit caps and regression telemetry are required.",
+    "The current Sage.js permutation group surface is useful but does not establish the image-group and molecular conversion contracts.",
+    "No implementation or platform acceptance may be inferred from this Linux-only feasibility evidence."
+  ],
+  "dispositionRationale": "The selected method has a finite portable replacement plan, but its complete public input/result representation stack is absent and its intrinsic GAP action path cannot be retained. The exact gap is therefore bounded rather than implemented in this lane.",
+  "gatesExpectedBeforeReview": [
+    "exactClusterScope",
+    "pinnedOracleBound",
+    "traceReceiptBound",
+    "providerEvidenceQualified",
+    "allStaticCluesResolved",
+    "sageJsGapFailsClosed",
+    "finiteWorkPackageDag",
+    "selectedCoverageExact",
+    "fourPlatformPlansPresent",
+    "sourceModeUnchanged"
+  ]
+}

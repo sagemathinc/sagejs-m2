@@ -1,0 +1,82 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-lazy-species-minimal",
+  "title": "M2 Lazy Species Minimal",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-003390 exactly with Sage 10.9 oracle and provider evidence, delivering a portable implementation only if all 1 operation and 7 occurrences are supportable, otherwise a reviewed bounded-feasibility result",
+  "base_commit": "7d1e7c7348c0697e290e2c4692bdc3421b7982a7",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-003390/"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 src/sage/rings/lazy_species.py",
+    "docs/sage-compatibility/m2/pilot-selection.json clu-003390"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned SageMath 10.9 arithmetic_product doctests and explicit semantic probes"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 36.919,
+      "started_at": "2026-08-16T16:24:16.334Z",
+      "commit": "84e28c9c88a8fb7ccae9e217d4f955f8590adb8c",
+      "workspace_fingerprint": "b01dcadf3af5973969f36f23c5dfd9eaa66658455880f8b561bfe2315881ce82",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 34.268,
+      "started_at": "2026-08-16T16:25:03.264Z",
+      "commit": "84e28c9c88a8fb7ccae9e217d4f955f8590adb8c",
+      "workspace_fingerprint": "b01dcadf3af5973969f36f23c5dfd9eaa66658455880f8b561bfe2315881ce82",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 718.374,
+      "started_at": "2026-08-16T16:25:47.462Z",
+      "commit": "84e28c9c88a8fb7ccae9e217d4f955f8590adb8c",
+      "workspace_fingerprint": "b01dcadf3af5973969f36f23c5dfd9eaa66658455880f8b561bfe2315881ce82",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently reviewed bounded-feasibility result for frozen clu-003390. Exact Sage 10.9 oracle and provider traces cover 1 operation and 7 occurrences; Sage.js gap probes prove six defining lazy/molecular species representations absent. The closed six-package prerequisite DAG forecasts 33-57 person-days (23-40 critical path) with source-identical ordinary-Python plans for Linux x64/arm64, native Windows x64, and macOS arm64. All eleven assessment gates pass; no runtime implementation was attempted because a narrow special case would be unsound.",
+    "risks": [
+      "The recorded source-scan file count varies with generated build state, although exact selected-term scans and tracked-source git grep independently confirm the semantic absence.",
+      "Canonical molecular-species identity and portable permutation actions are prerequisite mathematical representation work, not display-only or provider-substitution tasks.",
+      "No implementation or non-Linux platform acceptance may be inferred from this feasibility evidence."
+    ],
+    "next_steps": [
+      "Coordinator reviews and integrates branch agent/m2-lazy-species-minimal without self-merging this lane.",
+      "If implementation is authorized, execute the six work packages in dependency order and require all four clean native platform receipts before claiming the selected operation.",
+      "Do not introduce GAP, PARI, Singular, WSL, MSYS2, MinGW, or a whole-CAS fallback; preserve the dynamic ordinary-Python path."
+    ]
+  }
+}
