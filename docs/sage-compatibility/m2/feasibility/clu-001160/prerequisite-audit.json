@@ -1,0 +1,203 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-001160",
+  "decision": {
+    "leafImplementationSound": false,
+    "reason": "The selected public classes are category-extension declarations whose object identity and behavior are synthesized by absent shared category, descriptor, injection, and canonical-publication protocols. Implementing only the named coalgebra symbols would create incompatible look-alikes and duplicate prerequisite semantics."
+  },
+  "missingProtocolFamilies": [
+    "Category_over_base_ring identity, base-ring propagation, and unique construction",
+    "category-with-axiom refinement, joins, and subcategory canonicalization",
+    "dynamic ParentMethods, ElementMethods, and SubcategoryMethods injection",
+    "dual, tensor-product, filtered, graded, super, realization, and with-realizations category protocols",
+    "abstract-method, cached-method, and lazy-import descriptors",
+    "canonical sage.categories.coalgebras module publication"
+  ],
+  "sagejsSource": {
+    "canonicalPaths": [
+      {
+        "path": "src/lib/sage/categories/category_types.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/category_with_axiom.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/coalgebras.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/dual.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/filtered_modules.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/modules.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/realizations.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/super_modules.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/tensor.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/with_realizations.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/misc/abstract_method.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/misc/cachefunc.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/misc/lazy_import.py",
+        "present": false
+      }
+    ],
+    "canonicalPublisherPath": "tools/self.js",
+    "canonicalPublisherSha256": "acda0449206b977f307b373d9bc0c8ecb82e2e937b7c5db6402f020a326cfd3f",
+    "coalgebraModuleRegistrations": 0,
+    "lightweightCategoryBytes": 38476,
+    "lightweightCategoryMethods": [
+      "__contains__",
+      "__init__",
+      "__repr__",
+      "is_subcategory"
+    ],
+    "lightweightCategoryPath": "src/baselib/algebra.py",
+    "lightweightCategorySha256": "8e47c89738988bd859ca302dcfc3aaf3d22c88c5186d757d2880cb61c3aad629",
+    "presentCanonicalPaths": 0,
+    "requiredProtocolMethods": {
+      "Realizations": false,
+      "TensorProducts": false,
+      "WithRealizations": false,
+      "_with_axiom": false,
+      "base_ring": false,
+      "dual": false,
+      "super_categories": false
+    }
+  },
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sagejsCommit": "98f2561ae84da3686fef64ca808fede30598cb08"
+  },
+  "upstreamSource": {
+    "bytes": 14850,
+    "classes": [
+      {
+        "bases": [
+          "Category_over_base_ring"
+        ],
+        "methods": [
+          "super_categories"
+        ],
+        "name": "Coalgebras",
+        "nestedClasses": [
+          "ParentMethods",
+          "ElementMethods",
+          "SubcategoryMethods",
+          "Cocommutative",
+          "TensorProducts",
+          "DualObjects",
+          "Super",
+          "Filtered",
+          "WithRealizations",
+          "Realizations"
+        ]
+      }
+    ],
+    "imports": [
+      {
+        "module": "sage.categories.category_types",
+        "symbols": [
+          "Category_over_base_ring"
+        ]
+      },
+      {
+        "module": "sage.categories.category_with_axiom",
+        "symbols": [
+          "CategoryWithAxiom_over_base_ring"
+        ]
+      },
+      {
+        "module": "sage.categories.dual",
+        "symbols": [
+          "DualObjectsCategory"
+        ]
+      },
+      {
+        "module": "sage.categories.filtered_modules",
+        "symbols": [
+          "FilteredModulesCategory"
+        ]
+      },
+      {
+        "module": "sage.categories.modules",
+        "symbols": [
+          "Modules"
+        ]
+      },
+      {
+        "module": "sage.categories.realizations",
+        "symbols": [
+          "RealizationsCategory"
+        ]
+      },
+      {
+        "module": "sage.categories.super_modules",
+        "symbols": [
+          "SuperModulesCategory"
+        ]
+      },
+      {
+        "module": "sage.categories.tensor",
+        "symbols": [
+          "TensorProductsCategory"
+        ]
+      },
+      {
+        "module": "sage.categories.with_realizations",
+        "symbols": [
+          "WithRealizationsCategory"
+        ]
+      },
+      {
+        "module": "sage.misc.abstract_method",
+        "symbols": [
+          "abstract_method"
+        ]
+      },
+      {
+        "module": "sage.misc.cachefunc",
+        "symbols": [
+          "cached_method"
+        ]
+      },
+      {
+        "module": "sage.misc.lazy_import",
+        "symbols": [
+          "LazyImport"
+        ]
+      }
+    ],
+    "lines": 404,
+    "path": "src/sage/categories/coalgebras.py",
+    "sha256": "b4aac7a8d2ca148b82a2844416552a87570770743de782c40a07b608ce71248d"
+  }
+}

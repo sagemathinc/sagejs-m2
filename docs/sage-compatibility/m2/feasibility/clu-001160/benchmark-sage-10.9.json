@@ -1,0 +1,235 @@
+{
+  "artifactKind": "sagejs-m2-benchmark-receipt",
+  "clusterId": "clu-001160",
+  "host": {
+    "logicalCpus": 60,
+    "machine": "x86_64",
+    "python": "3.12.13"
+  },
+  "policy": {
+    "claim": "feasibility resource ladder; no Sage.js performance claim",
+    "repetitions": 7,
+    "sizes": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "timing": "perf_counter_ns around operation batch after invariant setup",
+    "warmups": 2
+  },
+  "resources": {
+    "maxRssKilobytes": 245632
+  },
+  "rows": [
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 430,
+      "medianNanoseconds": 52130,
+      "resultSha256": "c2ec2aae075903292f46e22ea0dded19fb8af2bc8dbf27087a32752b86c33c35",
+      "samplesNanoseconds": [
+        52830,
+        52130,
+        51530,
+        51700,
+        59400,
+        52200,
+        51850
+      ],
+      "size": 100,
+      "workload": "canonical-root-construction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 140,
+      "medianNanoseconds": 4800,
+      "resultSha256": "e6cf8385222cb1a6822eff94b74e86571495fae265abdd0a66e3283b58d5b44a",
+      "samplesNanoseconds": [
+        4990,
+        4990,
+        4970,
+        4800,
+        4660,
+        4690,
+        4710
+      ],
+      "size": 100,
+      "workload": "cached-axiom-refinement"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 6930,
+      "medianNanoseconds": 221920,
+      "resultSha256": "58a3579c0394baaa52a5b7399bb70b10a31a5987821588b1a35d19d6cb3d81ca",
+      "samplesNanoseconds": [
+        240910,
+        228850,
+        221920,
+        216810,
+        233430,
+        216480,
+        214860
+      ],
+      "size": 100,
+      "workload": "super-category-resolution"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 3410,
+      "medianNanoseconds": 534740,
+      "resultSha256": "68f2a966de8c3f841bbca9e88092c78e80418f1cd8d7abc091d8f47c297514c1",
+      "samplesNanoseconds": [
+        534740,
+        542790,
+        533610,
+        542420,
+        531330,
+        543490,
+        533830
+      ],
+      "size": 1000,
+      "workload": "canonical-root-construction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 1240,
+      "medianNanoseconds": 47260,
+      "resultSha256": "74d3900dedc1a333519f60828d5266e6c5f7ad63adf1062affaf40675c8324d9",
+      "samplesNanoseconds": [
+        44670,
+        48870,
+        46020,
+        48440,
+        47200,
+        48610,
+        47260
+      ],
+      "size": 1000,
+      "workload": "cached-axiom-refinement"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 16410,
+      "medianNanoseconds": 2291830,
+      "resultSha256": "67761805337d089a59744ad85f7bfedca47c179dd24f7ddff6dca8ccbe50417b",
+      "samplesNanoseconds": [
+        2291830,
+        2342710,
+        2279830,
+        2275420,
+        2259310,
+        2576490,
+        2295180
+      ],
+      "size": 1000,
+      "workload": "super-category-resolution"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 19360,
+      "medianNanoseconds": 5432100,
+      "resultSha256": "e42fd5f58a6c0eac3c8e9327fcbe237f3aa4373ee8065c6f42330b81e3ea0c7e",
+      "samplesNanoseconds": [
+        5412740,
+        5475580,
+        5362760,
+        5449040,
+        5359220,
+        5432100,
+        5447610
+      ],
+      "size": 10000,
+      "workload": "canonical-root-construction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 7820,
+      "medianNanoseconds": 453500,
+      "resultSha256": "9d0c18947049669ba1c0a1844c1aedb06120220c3fce6624259c86c03be38d69",
+      "samplesNanoseconds": [
+        445680,
+        483770,
+        451030,
+        469520,
+        450360,
+        468160,
+        453500
+      ],
+      "size": 10000,
+      "workload": "cached-axiom-refinement"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 133760,
+      "medianNanoseconds": 22158510,
+      "resultSha256": "85fcdc77e5d532259b88f2e2cb825f1ca4d37b8182e8f5359cf142b8ef48e137",
+      "samplesNanoseconds": [
+        21714900,
+        22846430,
+        22074110,
+        58470700,
+        22261460,
+        22024750,
+        22158510
+      ],
+      "size": 10000,
+      "workload": "super-category-resolution"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 143899,
+      "medianNanoseconds": 53005289,
+      "resultSha256": "b476c3dc5bac177bfec29a52e860748c245d1841d5b9629b9f105528ffc2f96c",
+      "samplesNanoseconds": [
+        52341770,
+        53281529,
+        53005289,
+        52996150,
+        53609299,
+        52861390,
+        53098840
+      ],
+      "size": 100000,
+      "workload": "canonical-root-construction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 43680,
+      "medianNanoseconds": 4656910,
+      "resultSha256": "b43ca315f3240faad3ffb9498e3c761f36b238e40cbe8a214d6f3d61d3339d22",
+      "samplesNanoseconds": [
+        4613230,
+        4931930,
+        4556100,
+        4725660,
+        4656910,
+        4694540,
+        4643210
+      ],
+      "size": 100000,
+      "workload": "cached-axiom-refinement"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 5153020,
+      "medianNanoseconds": 265511758,
+      "resultSha256": "73fbfcbf46d85a5546a82f2813d9e3e84f51b0375b6fac66e87b17912f8c7f7f",
+      "samplesNanoseconds": [
+        271432428,
+        278096618,
+        270664778,
+        262307629,
+        263799018,
+        265511758,
+        258396949
+      ],
+      "size": 100000,
+      "workload": "super-category-resolution"
+    }
+  ],
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9"
+  }
+}
