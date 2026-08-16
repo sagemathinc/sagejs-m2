@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-toric-ideal-protocol",
+  "title": "M2 toric ideal protocol calibrated pilot",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 17 operations and 108 occurrences in frozen cluster clu-001790 with exact Sage 10.9 semantic/provider/resource evidence and either a complete portable implementation or independently reviewed bounded feasibility",
+  "base_commit": "9612e32268f0a462113ba91cf3f9d02a6cac0287",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001790/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.schemes.toric ideal/divisor/morphism/chow_group",
+    "docs/sage-compatibility/m2/pilot-selection.json#clu-001790"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 isolated toric doctest semantics",
+      "Immutable reviewed operation and occurrence authority"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
