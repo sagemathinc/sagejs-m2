@@ -77,16 +77,13 @@ class PilotProgressTests(unittest.TestCase):
                 ).strip()
                 self.assertEqual(row["gitBlob"], blob, row["path"])
 
-    def test_reviewed_candidate_suffix_is_not_lost(self) -> None:
+    def test_reviewed_bounded_feasibility_ledger_is_final(self) -> None:
         by_cluster = {row["clusterId"]: row for row in self.progress["clusters"]}
-        self.assertEqual(
-            by_cluster["clu-000577"]["stage"],
-            "independently-reviewed-candidate",
-        )
-        self.assertEqual(
-            by_cluster["clu-003774"]["stage"],
-            "independently-reviewed-candidate",
-        )
+        ledger = json.loads((HERE / "final-dispositions.json").read_text())
+        for record in ledger["records"]:
+            row = by_cluster[record["clusterId"]]
+            self.assertEqual(row["stage"], "final-disposition-recorded")
+            self.assertEqual(row["finalDispositionSignals"], ["bounded-feasibility"])
 
 
 if __name__ == "__main__":

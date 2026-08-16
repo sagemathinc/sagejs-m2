@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 SELECTION = HERE / "pilot-selection.json"
 OUTPUT = HERE / "generated" / "pilot-progress.json"
+FINAL_DISPOSITIONS_LEDGER = HERE / "final-dispositions.json"
 CLUSTER_RE = re.compile(r"^clu-\d{6}$")
 FINAL_DISPOSITIONS = {
     "accepted-implementation",
@@ -154,6 +155,18 @@ def build() -> dict[str, Any]:
         key = cluster_id(path.relative_to(HERE), value)
         if key in artifacts:
             artifacts[key].append((path, value))
+
+    if FINAL_DISPOSITIONS_LEDGER.is_file():
+        ledger = json.loads(FINAL_DISPOSITIONS_LEDGER.read_text())
+        ledger_ids: set[str] = set()
+        for record in ledger["records"]:
+            key = record["clusterId"]
+            if key not in artifacts:
+                raise ValueError(f"final disposition is outside the pilot: {key}")
+            if key in ledger_ids:
+                raise ValueError(f"duplicate final disposition: {key}")
+            ledger_ids.add(key)
+            artifacts[key].append((FINAL_DISPOSITIONS_LEDGER, record))
 
     records = []
     for selected_row in selected:
