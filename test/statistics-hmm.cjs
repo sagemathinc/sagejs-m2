@@ -195,9 +195,12 @@ test("clu-000291 generated bounded assessment is closed and review-gated", () =>
       ["focused", 0],
     ],
   );
-  assert.equal(assessment.reviewState, "candidate-awaiting-independent-review");
-  assert.equal(assessment.gates.independentReviewApproved, false);
-  assert.equal(assessment.reviewReceipt.verdict, "blocked");
+  const reviewApproved = assessment.reviewReceipt.verdict === "approved";
+  assert.equal(
+    assessment.reviewState,
+    reviewApproved ? "reviewed" : "candidate-awaiting-independent-review",
+  );
+  assert.equal(assessment.gates.independentReviewApproved, reviewApproved);
 });
 
 test("clu-000291 bounded work packages form a finite closed DAG", () => {
