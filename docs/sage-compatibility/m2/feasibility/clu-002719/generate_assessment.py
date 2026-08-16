@@ -27,6 +27,8 @@ REVIEWED_FILES = tuple(
     for name in (
         "README.md",
         "assessment.source.json",
+        "assessment.json",
+        "assessment.schema.json",
         "capture_sage.py",
         "capture_source_authority.py",
         "generate_assessment.py",
