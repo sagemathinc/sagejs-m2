@@ -81,6 +81,7 @@ def generate() -> dict[str, Any]:
     sagejs = load("sagejs-measurement.json")
     sage_benchmark = load("sage-benchmark.json")
     sagejs_benchmark = load("sagejs-benchmark.json")
+    review = load("review-receipt.json")
     packages = source["workPackages"]
     for package in packages:
         package["benchmarkLadder"] = source["packagePolicy"]["benchmarkLadder"]
@@ -143,6 +144,7 @@ def generate() -> dict[str, Any]:
             "sagejsBenchmark": "sagejs-benchmark.json",
             "sagejsBenchmarkRunner": "benchmark_sagejs.cjs",
             "assessmentSource": "assessment-source.json",
+            "independentReview": "review-receipt.json",
         }.items()
     }
     result["measuredFacts"] = {
@@ -237,7 +239,8 @@ def generate() -> dict[str, Any]:
         ),
         "forbiddenWholeCasRejected": source["providerPolicy"]["runtimeDecision"]
         == "reject-forbidden-whole-cas-runtime-and-fallback",
-        "reviewedDispositionCandidate": False,
+        "reviewedDispositionCandidate": review["currentDecision"] == "accepted"
+        and review["receiptReview"]["status"] == "accepted",
     }
     return result
 
