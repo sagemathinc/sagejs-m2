@@ -227,6 +227,21 @@ print("@@SAGEJS_AUDIT_RUNTIME_JSON@@" + json.dumps(payload, sort_keys=True, sepa
     return json.loads(result.stdout[position + len(marker) :])
 
 
+def binding_has_conditional_route(binding: dict[str, Any]) -> bool:
+    """Return whether an origin or any star-import edge is conditional."""
+    origin = binding["origin"]
+    if not isinstance(origin.get("conditional"), bool) or not isinstance(
+        origin.get("conditions"), list
+    ):
+        raise RuntimeError(
+            "resolved export origin lacks conditional provenance: "
+            + canonical_ascii(origin)
+        )
+    return origin["conditional"] or any(
+        edge.get("conditional") for edge in binding["starImportPath"]
+    )
+
+
 def verify_nested_artifacts(root: Path, manifest: dict[str, Any]) -> None:
     for entry in manifest["artifacts"]:
         path = root / entry["name"]
@@ -1271,11 +1286,7 @@ def build(sage_source: Path, snapshot: Path, output: Path) -> dict[str, Any]:
                     "runtimeUnavailability": runtime["error"],
                     "runtimeProfile": "linux-cpython-release",
                     "risk": {
-                        "conditionalRoute": bool(binding["origin"].get("conditional"))
-                        or any(
-                            edge.get("conditional")
-                            for edge in binding["starImportPath"]
-                        ),
+                        "conditionalRoute": binding_has_conditional_route(binding),
                         "originKind": binding["origin"]["kind"],
                         "lazy": binding["origin"]["kind"] == "lazy-import",
                         "runtimeStatus": (
@@ -1299,6 +1310,20 @@ def build(sage_source: Path, snapshot: Path, output: Path) -> dict[str, Any]:
     }:
         raise RuntimeError(
             "namespace static fallback is not confined to sage.libs.eclib.all"
+        )
+    conditional_namespace_exports = {
+        (row["module"], row["name"])
+        for row in namespace_exports
+        if row["risk"]["conditionalRoute"]
+    }
+    if conditional_namespace_exports != {
+        ("sage.all", "alarm"),
+        ("sage.all", "cancel_alarm"),
+        ("sage.all", "deprecationWarning"),
+    }:
+        raise RuntimeError(
+            "namespace conditional-route evidence differs: "
+            f"{sorted(conditional_namespace_exports)}"
         )
 
     example_artifacts = sorted(
@@ -1901,6 +1926,11 @@ def build(sage_source: Path, snapshot: Path, output: Path) -> dict[str, Any]:
         },
         "runtimeEnvironment": runtime_environment,
         "namespaceRuntimeEvidence": namespace_runtime_counts,
+        "namespaceConditionalRouteEvidence": {
+            "conditional": len(conditional_namespace_exports),
+            "unconditional": len(namespace_exports)
+            - len(conditional_namespace_exports),
+        },
         "independentPromptScan": {
             "source": "pinned-git-regular-blobs",
             "eligibleTrackedFiles": len(eligible_tree),

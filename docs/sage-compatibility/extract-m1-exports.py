@@ -517,6 +517,8 @@ def extract(source: Path) -> dict[str, Any]:
                         "line": binding["line"],
                         "sourceModule": binding["sourceModule"],
                         "sourceName": binding["sourceName"],
+                        "conditional": binding["conditional"],
+                        "conditions": binding["conditions"],
                     },
                     "starImportPath": [],
                 }

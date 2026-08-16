@@ -17,7 +17,7 @@ SCHEMA_VERSION = 1
 REVIEWER_ID = "codex-independent-public-symbol-gap-review"
 REVIEW_REVISION = "m1-public-symbol-gap-review-v1"
 SOURCE_MANIFEST_SHA256 = (
-    "6524c33d5aed2759021cc2ef140bce0f883c2310d4ca280b028ecafe9e434de9"
+    "ac2c10fa7fce359e292e29c2a0c55d796960846c2dcede1dd8ccd120d0fea390"
 )
 EXPECTED_GAP_COUNTS = {
     "autodoc-import-target-unresolved": 264,

@@ -275,6 +275,52 @@ class IndependentFrameTests(unittest.TestCase):
         )
         self.assertEqual(actual, expected)
 
+    def test_direct_and_star_route_conditionality_are_recovered(self):
+        direct = {
+            "origin": {
+                "conditional": True,
+                "conditions": ["sys.platform != 'win32'"],
+                "kind": "from-import",
+                "line": 7,
+                "module": "sage.direct.all",
+                "name": "alarm",
+                "sourceModule": "cysignals.alarm",
+                "sourceName": "alarm",
+            },
+            "starImportPath": [],
+        }
+        routed = {
+            "origin": {
+                **direct["origin"],
+                "module": "external.module",
+                "conditional": False,
+                "conditions": [],
+            },
+            "starImportPath": [{"conditional": True}],
+        }
+        self.assertTrue(GENERATOR.binding_has_conditional_route(direct))
+        self.assertTrue(GENERATOR.binding_has_conditional_route(routed))
+
+    def test_namespace_conditional_route_population_is_exact(self):
+        rows = list(records("namespace-export-facts-pinned-source"))
+        conditional = {
+            (row["module"], row["name"])
+            for row in rows
+            if row["risk"]["conditionalRoute"]
+        }
+        self.assertEqual(
+            conditional,
+            {
+                ("sage.all", "alarm"),
+                ("sage.all", "cancel_alarm"),
+                ("sage.all", "deprecationWarning"),
+            },
+        )
+        self.assertEqual(
+            self.manifest["namespaceConditionalRouteEvidence"],
+            {"conditional": 3, "unconditional": 4_999},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

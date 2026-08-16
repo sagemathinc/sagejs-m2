@@ -61,7 +61,9 @@ def self_test() -> dict:
         root = Path(temporary)
         write(
             root / "src/sage/all.py",
-            "from sage.first.all import *\nfrom sage.explicit import *\n",
+            "from sage.first.all import *\nfrom sage.explicit import *\n"
+            "if sys.platform != 'win32':\n"
+            "    from sage.conditional import conditional_name\n",
         )
         write(
             root / "src/sage/first/all.py",
@@ -81,10 +83,18 @@ del lazy_import
             root / "src/sage/explicit.py",
             "selected = 1\nignored = 2\n__all__ = ['selected']\n",
         )
+        write(root / "src/sage/conditional.py", "conditional_name = 1\n")
         result = extractor.extract(root)
     by_module = {record["module"]: record for record in result["records"]}
     root_names = by_module["sage.all"]["resolvedPublicNames"]
-    expected = ["alias_a", "alias_b", "ordinary", "restored", "selected"]
+    expected = [
+        "alias_a",
+        "alias_b",
+        "conditional_name",
+        "ordinary",
+        "restored",
+        "selected",
+    ]
     if root_names != expected:
         fail(f"export resolver self-test failed: {root_names} != {expected}")
     provenance = {
@@ -98,8 +108,14 @@ del lazy_import
         "sage.all",
     ]:
         fail(f"star provenance path is wrong: {restored}")
+    conditional = provenance["conditional_name"]["origin"]
+    if conditional["conditional"] is not True or conditional["conditions"] != [
+        "sys.platform != 'win32'"
+    ]:
+        fail(f"direct conditional provenance is wrong: {conditional}")
     return {
         "resolvedRootNames": len(root_names),
+        "directConditionalProvenance": True,
         "orderedDeleteThenStarReintroduction": True,
         "deleteAfterBinding": True,
         "explicitAll": True,
