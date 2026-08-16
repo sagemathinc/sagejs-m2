@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import platform
+import resource
 import subprocess
 import time
 from pathlib import Path
@@ -63,6 +64,9 @@ def main() -> int:
                 ).hexdigest(),
                 "stderrBytes": len(process.stderr.encode()),
                 "stderrSha256": hashlib.sha256(process.stderr.encode()).hexdigest(),
+                "maxChildRssKilobytes": resource.getrusage(
+                    resource.RUSAGE_CHILDREN
+                ).ru_maxrss,
             }
         )
     source_paths = [

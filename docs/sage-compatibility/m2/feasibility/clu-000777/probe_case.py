@@ -14,7 +14,12 @@ from typing import Any, Callable
 
 CLUSTER_ID = "clu-000777"
 SELECTED_MODULE = "sage.matrix.matrix_polynomial_dense"
-PROVIDERS = ("sage.libs.pari", "cypari2", "sage.interfaces.singular", "sage.libs.singular")
+PROVIDERS = (
+    "sage.libs.pari",
+    "cypari2",
+    "sage.interfaces.singular",
+    "sage.libs.singular",
+)
 
 
 def normalize(value: Any) -> Any:
@@ -44,7 +49,9 @@ def normalize(value: Any) -> Any:
 
 
 def canonical_hash(value: Any) -> str:
-    encoded = json.dumps(normalize(value), sort_keys=True, separators=(",", ":")).encode()
+    encoded = json.dumps(
+        normalize(value), sort_keys=True, separators=(",", ":")
+    ).encode()
     return hashlib.sha256(encoded).hexdigest()
 
 
@@ -69,14 +76,23 @@ def main() -> None:
         [
             [x**3 + 5 * x**2 + 5 * x + 1, 5, 6 * x + 4, 0],
             [6 * x**2 + 3 * x + 1, 1, 2, 0],
-            [2 * x**3 + 4 * x**2 + 6 * x + 4, 5 * x + 1, 2 * x**2 + 5 * x + 5, x**2 + 5 * x + 6],
+            [
+                2 * x**3 + 4 * x**2 + 6 * x + 4,
+                5 * x + 1,
+                2 * x**2 + 5 * x + 5,
+                x**2 + 5 * x + 6,
+            ],
         ],
     )
     popov_input = matrix(
         ring,
         [
             [6 * x + 4, 5 * x**3 + 5 * x, 6 * x**2 + 2 * x + 2],
-            [4 * x**2 + 5 * x + 2, x**4 + 5 * x**2 + 2 * x + 4, 4 * x**3 + 6 * x**2 + 6 * x + 5],
+            [
+                4 * x**2 + 5 * x + 2,
+                x**4 + 5 * x**2 + 2 * x + 4,
+                4 * x**3 + 6 * x**2 + 6 * x + 5,
+            ],
         ],
     )
     interpolant_input = matrix(
@@ -159,8 +175,12 @@ def main() -> None:
     def case_leading_positions() -> Any:
         return {
             "default": popov_input.leading_positions(return_degree=True),
-            "shifted": popov_input.leading_positions(shifts=[0, 2, 4], return_degree=True),
-            "columnWise": popov_input.leading_positions(row_wise=False, return_degree=True),
+            "shifted": popov_input.leading_positions(
+                shifts=[0, 2, 4], return_degree=True
+            ),
+            "columnWise": popov_input.leading_positions(
+                row_wise=False, return_degree=True
+            ),
         }
 
     def case_is_weak_popov() -> Any:
@@ -205,7 +225,9 @@ def main() -> None:
         }
 
     def case_minimal_interpolant_basis() -> Any:
-        basis = interpolant_input.minimal_interpolant_basis(points, shifts=[0, 0, 0], normal_form=True)
+        basis = interpolant_input.minimal_interpolant_basis(
+            points, shifts=[0, 0, 0], normal_form=True
+        )
         product = basis * interpolant_input
         return {
             "basis": basis,
@@ -213,7 +235,9 @@ def main() -> None:
             "firstModulusCertificate": product[:, 0] % mod1 == 0,
             "secondModulusCertificate": product[:, 1] % mod2 == 0,
             "determinantCertificate": basis.det() == mod1 * mod2,
-            "badPoints": error(lambda: interpolant_input.minimal_interpolant_basis([points[0]])),
+            "badPoints": error(
+                lambda: interpolant_input.minimal_interpolant_basis([points[0]])
+            ),
         }
 
     def case_is_minimal_kernel_basis() -> Any:
@@ -221,8 +245,13 @@ def main() -> None:
         return {
             "valid": kernel_basis.is_minimal_kernel_basis(kernel_target),
             "incomplete": incomplete.is_minimal_kernel_basis(kernel_target),
-            "columnWise": matrix(ring, [[-x, -(x**2)], [1, 0], [0, 1]]).is_minimal_kernel_basis(
-                kernel_target.transpose(), row_wise=False, normal_form=True, shifts=[0, 1, 2]
+            "columnWise": matrix(
+                ring, [[-x, -(x**2)], [1, 0], [0, 1]]
+            ).is_minimal_kernel_basis(
+                kernel_target.transpose(),
+                row_wise=False,
+                normal_form=True,
+                shifts=[0, 1, 2],
             ),
         }
 
@@ -258,9 +287,21 @@ def main() -> None:
         ("is-popov", "is_popov", case_is_popov),
         ("weak-popov-form", "weak_popov_form", case_weak_popov_form),
         ("reduced-form", "reduced_form", case_reduced_form),
-        ("minimal-interpolant-basis", "minimal_interpolant_basis", case_minimal_interpolant_basis),
-        ("is-minimal-kernel-basis", "is_minimal_kernel_basis", case_is_minimal_kernel_basis),
-        ("minimal-relation-basis", "minimal_relation_basis", case_minimal_relation_basis),
+        (
+            "minimal-interpolant-basis",
+            "minimal_interpolant_basis",
+            case_minimal_interpolant_basis,
+        ),
+        (
+            "is-minimal-kernel-basis",
+            "is_minimal_kernel_basis",
+            case_is_minimal_kernel_basis,
+        ),
+        (
+            "minimal-relation-basis",
+            "minimal_relation_basis",
+            case_minimal_relation_basis,
+        ),
     ]
 
     results = []
@@ -292,7 +333,8 @@ def main() -> None:
                 if module == provider or module.startswith(provider + "."):
                     provider_calls[provider] += 1
                 if event == "c_call" and (
-                    callee_module == provider or callee_module.startswith(provider + ".")
+                    callee_module == provider
+                    or callee_module.startswith(provider + ".")
                 ):
                     provider_calls[provider] += 1
 
@@ -315,23 +357,68 @@ def main() -> None:
                 "providerModulesImported": sorted(
                     module
                     for module in modules_after - modules_before
-                    if any(module == item or module.startswith(item + ".") for item in PROVIDERS)
+                    if any(
+                        module == item or module.startswith(item + ".")
+                        for item in PROVIDERS
+                    )
                 ),
             }
         )
 
     benchmark = []
-    for name, callback in (
-        ("structural-suite", lambda: (basic.degree_matrix(), basic.row_degrees(), basic.leading_matrix())),
-        ("weak-popov-form", lambda: popov_input.weak_popov_form(ordered=True)),
-        ("minimal-interpolant-basis", lambda: interpolant_input.minimal_interpolant_basis(points, normal_form=True)),
-        ("minimal-relation-basis", lambda: relation_input.minimal_relation_basis(relation_modulus, normal_form=True)),
-    ):
+    benchmark_workloads: list[tuple[str, int | None, Callable[[], Any]]] = [
+        (
+            "structural-suite",
+            size,
+            lambda size=size: (
+                matrix(
+                    ring,
+                    size,
+                    size,
+                    lambda i, j: (i + j + 1) + x ** (1 + ((3 * i + j) % 4)),
+                ).degree_matrix(),
+                matrix(
+                    ring,
+                    size,
+                    size,
+                    lambda i, j: (i + j + 1) + x ** (1 + ((3 * i + j) % 4)),
+                ).row_degrees(),
+                matrix(
+                    ring,
+                    size,
+                    size,
+                    lambda i, j: (i + j + 1) + x ** (1 + ((3 * i + j) % 4)),
+                ).leading_matrix(),
+            ),
+        )
+        for size in (1, 2, 4, 8, 16)
+    ]
+    benchmark_workloads.extend(
+        [
+            ("weak-popov-form", 2, lambda: popov_input.weak_popov_form(ordered=True)),
+            (
+                "minimal-interpolant-basis",
+                3,
+                lambda: interpolant_input.minimal_interpolant_basis(
+                    points, normal_form=True
+                ),
+            ),
+            (
+                "minimal-relation-basis",
+                3,
+                lambda: relation_input.minimal_relation_basis(
+                    relation_modulus, normal_form=True
+                ),
+            ),
+        ]
+    )
+    for name, size, callback in benchmark_workloads:
         started = time.perf_counter_ns()
         value = callback()
         benchmark.append(
             {
                 "workload": name,
+                "size": size,
                 "elapsedNanoseconds": time.perf_counter_ns() - started,
                 "outputSha256": canonical_hash(value),
             }
@@ -349,7 +436,10 @@ def main() -> None:
             "modulesLoaded": sorted(
                 module
                 for module in sys.modules
-                if any(module == item or module.startswith(item + ".") for item in PROVIDERS)
+                if any(
+                    module == item or module.startswith(item + ".")
+                    for item in PROVIDERS
+                )
             ),
         },
         "benchmark": benchmark,

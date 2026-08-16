@@ -54,12 +54,21 @@ def collect(source: Path) -> dict[str, object]:
     for position, (name, start) in enumerate(definitions):
         if name not in SELECTED:
             continue
-        end = definitions[position + 1][1] if position + 1 < len(definitions) else len(lines)
+        end = (
+            definitions[position + 1][1]
+            if position + 1 < len(definitions)
+            else len(lines)
+        )
         body = "".join(lines[start:end]).encode()
         direct_calls = sorted(
             called
             for called in method_names
             if re.search(rf"(?:self|mod|pmat)\.{re.escape(called)}\s*\(", body.decode())
+        )
+        lexical_references = sorted(
+            called
+            for called in method_names
+            if re.search(rf"\.{re.escape(called)}\s*\(", body.decode())
         )
         boundaries[name] = {
             "lineStart": start + 1,
@@ -67,6 +76,7 @@ def collect(source: Path) -> dict[str, object]:
             "bytes": len(body),
             "sha256": digest(body),
             "directMatrixMethodCalls": direct_calls,
+            "lexicalClassMethodReferences": lexical_references,
         }
     boundaries["Matrix_polynomial_dense"] = {
         "lineStart": class_line + 1,
@@ -74,6 +84,7 @@ def collect(source: Path) -> dict[str, object]:
         "bytes": len("".join(lines[class_line:]).encode()),
         "sha256": digest("".join(lines[class_line:]).encode()),
         "directMatrixMethodCalls": [],
+        "lexicalClassMethodReferences": [],
     }
     if set(boundaries) != set(SELECTED):
         raise RuntimeError(
@@ -93,10 +104,16 @@ def collect(source: Path) -> dict[str, object]:
         },
         "selectedDefinitions": boundaries,
         "allClassMethodCount": len(definitions),
-        "staticWholeCasNames": {
-            provider: len(re.findall(rf"\b{provider}\b", text, re.IGNORECASE))
+        "staticWholeCasMentions": [
+            {
+                "provider": provider,
+                "line": index + 1,
+                "text": line.strip(),
+            }
+            for index, line in enumerate(lines)
             for provider in ("pari", "singular", "gap", "maxima")
-        },
+            if re.search(rf"\b{provider}\b", line, re.IGNORECASE)
+        ],
     }
 
 

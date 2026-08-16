@@ -9,6 +9,7 @@
     "Matrix_polynomial_dense": {
       "bytes": 220903,
       "directMatrixMethodCalls": [],
+      "lexicalClassMethodReferences": [],
       "lineEnd": 5354,
       "lineStart": 52,
       "sha256": "10f3288dd02d739c791c1850ee130edd0dce449638fdb5df0dcb44be70ef28d1"
@@ -16,6 +17,10 @@
     "coefficient_matrix": {
       "bytes": 3408,
       "directMatrixMethodCalls": [],
+      "lexicalClassMethodReferences": [
+        "coefficient_matrix",
+        "constant_matrix"
+      ],
       "lineEnd": 383,
       "lineStart": 291,
       "sha256": "e9406b4a959cdd8a00cdfb4c75200e4f0d8740bc9240187c2189788ea1eaea20"
@@ -23,6 +28,9 @@
     "constant_matrix": {
       "bytes": 909,
       "directMatrixMethodCalls": [],
+      "lexicalClassMethodReferences": [
+        "constant_matrix"
+      ],
       "lineEnd": 261,
       "lineStart": 237,
       "sha256": "3147eea16cd4f1a346773f3c0f37a5168d0510531664c196182efeeefc18e955"
@@ -30,6 +38,9 @@
     "degree": {
       "bytes": 923,
       "directMatrixMethodCalls": [],
+      "lexicalClassMethodReferences": [
+        "degree"
+      ],
       "lineEnd": 167,
       "lineStart": 137,
       "sha256": "5ed665cebc1ad595f5849514e50c2d5f718f5d05fac89fa154cb4500d296e015"
@@ -39,6 +50,11 @@
       "directMatrixMethodCalls": [
         "_check_shift_dimension"
       ],
+      "lexicalClassMethodReferences": [
+        "_check_shift_dimension",
+        "degree",
+        "degree_matrix"
+      ],
       "lineEnd": 236,
       "lineStart": 168,
       "sha256": "e7ff5610faef3ca92876788203fe3ceeaba2bb83b50101f5f345d3faa6181cbf"
@@ -47,6 +63,12 @@
       "bytes": 4878,
       "directMatrixMethodCalls": [
         "hermite_form",
+        "is_popov",
+        "is_weak_popov"
+      ],
+      "lexicalClassMethodReferences": [
+        "hermite_form",
+        "is_minimal_kernel_basis",
         "is_popov",
         "is_weak_popov"
       ],
@@ -61,6 +83,13 @@
         "is_weak_popov",
         "leading_positions"
       ],
+      "lexicalClassMethodReferences": [
+        "_is_empty_popov",
+        "degree",
+        "is_popov",
+        "is_weak_popov",
+        "leading_positions"
+      ],
       "lineEnd": 1892,
       "lineStart": 1754,
       "sha256": "8d943f864ca7b3cd0fd1b845b9fdc2396ed3082d0c0dc8fd72e8c24e0b334403"
@@ -70,6 +99,12 @@
       "directMatrixMethodCalls": [
         "_check_shift_dimension",
         "_is_empty_popov",
+        "leading_positions"
+      ],
+      "lexicalClassMethodReferences": [
+        "_check_shift_dimension",
+        "_is_empty_popov",
+        "is_weak_popov",
         "leading_positions"
       ],
       "lineEnd": 1753,
@@ -83,6 +118,13 @@
         "column_degrees",
         "row_degrees"
       ],
+      "lexicalClassMethodReferences": [
+        "_check_shift_dimension",
+        "column_degrees",
+        "degree",
+        "leading_matrix",
+        "row_degrees"
+      ],
       "lineEnd": 1363,
       "lineStart": 1268,
       "sha256": "f0ebad7879db0170b976c2d31a514fe51c181ba4155fc468e1c7fa290d5ec802"
@@ -94,6 +136,13 @@
         "column_degrees",
         "row_degrees"
       ],
+      "lexicalClassMethodReferences": [
+        "_check_shift_dimension",
+        "column_degrees",
+        "degree",
+        "leading_positions",
+        "row_degrees"
+      ],
       "lineEnd": 1622,
       "lineStart": 1497,
       "sha256": "8aef9d4099a5ab620b394dee325a9af281a79816959ed1f3fc081bb23d9bcc0b"
@@ -102,6 +151,12 @@
       "bytes": 9042,
       "directMatrixMethodCalls": [
         "_interpolant_basis_iterative"
+      ],
+      "lexicalClassMethodReferences": [
+        "_interpolant_basis_iterative",
+        "is_weak_popov",
+        "leading_matrix",
+        "minimal_interpolant_basis"
       ],
       "lineEnd": 4111,
       "lineStart": 3915,
@@ -114,6 +169,17 @@
         "is_reduced",
         "popov_form"
       ],
+      "lexicalClassMethodReferences": [
+        "_right_quo_rem_reduced",
+        "is_popov",
+        "is_reduced",
+        "is_weak_popov",
+        "left_quo_rem",
+        "minimal_approximant_basis",
+        "minimal_kernel_basis",
+        "minimal_relation_basis",
+        "popov_form"
+      ],
       "lineEnd": 4795,
       "lineStart": 4570,
       "sha256": "5cee94247322e97bc679348f84aed9301883a2da54078b3ff6f6c3ba08cb6d86"
@@ -121,6 +187,12 @@
     "reduced_form": {
       "bytes": 4575,
       "directMatrixMethodCalls": [
+        "weak_popov_form"
+      ],
+      "lexicalClassMethodReferences": [
+        "is_reduced",
+        "is_weak_popov",
+        "reduced_form",
         "weak_popov_form"
       ],
       "lineEnd": 2664,
@@ -132,6 +204,11 @@
       "directMatrixMethodCalls": [
         "_check_shift_dimension"
       ],
+      "lexicalClassMethodReferences": [
+        "_check_shift_dimension",
+        "degree",
+        "row_degrees"
+      ],
       "lineEnd": 1197,
       "lineStart": 1120,
       "sha256": "0e4824fdb02677c7045d6ef0408508840a4ad6ad177f07d0ef6869ca0d9977f0"
@@ -140,6 +217,13 @@
       "bytes": 9160,
       "directMatrixMethodCalls": [
         "_check_shift_dimension"
+      ],
+      "lexicalClassMethodReferences": [
+        "_check_shift_dimension",
+        "_weak_popov_form",
+        "is_weak_popov",
+        "leading_positions",
+        "weak_popov_form"
       ],
       "lineEnd": 2227,
       "lineStart": 2010,
@@ -152,10 +236,36 @@
     "path": "src/sage/matrix/matrix_polynomial_dense.pyx",
     "sha256": "b52dd76b9557f2fb822dfa1fb86e648edf60aad4171d87ff1d4ab54efc5a5412"
   },
-  "staticWholeCasNames": {
-    "gap": 0,
-    "maxima": 0,
-    "pari": 2,
-    "singular": 4
-  }
+  "staticWholeCasMentions": [
+    {
+      "line": 2937,
+      "provider": "singular",
+      "text": "sage: D = copy(B); D[2,:] = B[0,:]+B[1,:]  # square, singular"
+    },
+    {
+      "line": 3180,
+      "provider": "singular",
+      "text": "sage: D = copy(B); D[2,:] = B[0,:]+B[1,:]  # square, singular"
+    },
+    {
+      "line": 3452,
+      "provider": "pari",
+      "text": "sage: appbas.is_minimal_approximant_basis(                                  # needs sage.libs.pari"
+    },
+    {
+      "line": 3462,
+      "provider": "pari",
+      "text": "sage: M.is_minimal_approximant_basis(pmat, 8)                               # needs sage.libs.pari"
+    },
+    {
+      "line": 4601,
+      "provider": "singular",
+      "text": "default ``False``, an error is raised if `M` is singular."
+    },
+    {
+      "line": 4705,
+      "provider": "singular",
+      "text": "sage: M2 = M.with_row_set_to_multiple_of_row(0, 1, x)  # M2 is singular"
+    }
+  ]
 }

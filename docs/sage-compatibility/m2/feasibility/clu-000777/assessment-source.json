@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-000777",
+  "dispositionCandidate": "bounded-feasibility",
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "reason": "The frozen surface is a coupled polynomial-matrix type and algorithm family. Sage.js has finite fields and univariate polynomials, but its matrix constructor rejects polynomial-ring entries, the selected module is absent, and all fourteen methods are therefore unreachable. Adding a convenient subset would not complete the selected cluster."
+  },
+  "architectureDecision": {
+    "result": "ordinary-python-polynomial-matrix-layer-before-optional-native-acceleration",
+    "existingReusableCapabilities": [
+      "finite-field and univariate-polynomial parents and arithmetic",
+      "ordinary CPython-parseable matrix and polynomial source",
+      "source-transparent native compilation with a same-source dynamic fallback",
+      "existing cross-platform CI and native Windows x64 policy"
+    ],
+    "missingFoundation": [
+      "matrix construction, storage, coercion, equality, slicing, multiplication, determinant, transpose, quotient, and remainder over polynomial parents",
+      "dense polynomial-matrix public module and parent/type routing",
+      "shifted degree, leading-position, weak-Popov, Popov, reduced, kernel-basis, interpolation-basis, and relation-basis algorithms"
+    ],
+    "duplicationDecision": "Extend the unified public Matrix representation to polynomial parents; do not create an isolated second matrix representation. Implement mathematics in ordinary Python first and use source-transparent native lowering only after representative measurements justify it."
+  },
+  "measuredBlockers": [
+    {
+      "id": "polynomial-matrix-construction",
+      "summary": "Across five fresh Sage.js processes, explicit polynomial-ring matrix construction fails with an int coercion error, inferred polynomial entries fail exact-integer coercion, and the selected representative cannot be constructed."
+    },
+    {
+      "id": "selected-module-absent",
+      "summary": "Importing sage.matrix.matrix_polynomial_dense fails because sage.matrix is absent; the selected class and all fourteen selected methods have no reachable runtime surface."
+    },
+    {
+      "id": "coupled-algorithm-dag",
+      "summary": "Exact Sage source boundaries show the advanced operations depend on shifted degree/leading primitives, weak-Popov and Popov normalization, Hermite/kernel machinery, approximant bases, and polynomial-matrix quotient/remainder."
+    },
+    {
+      "id": "pilot-neighbor-only",
+      "summary": "The frozen pilot workflow passed only a neighboring is_constant doctest and exercised none of the fifteen selected operations."
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": ["pari", "singular", "gap", "maxima", "whole Sage", "subprocess CAS"],
+    "runtimeDecision": "reject-forbidden-whole-cas-runtime-and-fallback",
+    "offlineOraclePolicy": "Pinned Sage 10.9 may generate normalized fixtures and certificates only.",
+    "observedSelectedProviderEvidence": "Five selected-surface Sage runs produced zero Python-profile-visible provider calls and zero provider import deltas. Because the selected implementation is Cython and Python profiling cannot observe its internal C frames, this is combined with exact selected source boundaries and the frozen inventory's zero provider clues; it is not represented as C-level line tracing.",
+    "lexicalMentionDisposition": "The six whole-CAS-name source mentions are two PARI doctest requirement tags in the unselected minimal-approximant predicate and four ordinary mathematical uses of the word singular; none is a selected runtime provider edge."
+  },
+  "workPackages": [
+    {
+      "id": "clu-000777-wp1-representation",
+      "title": "Polynomial-matrix representation and public constructor routing",
+      "operations": ["Matrix_polynomial_dense"],
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 6, "high": 10},
+      "deliverables": [
+        "unified Matrix construction and coercion over supported polynomial parents",
+        "dense polynomial-matrix type/module routing without a duplicate representation",
+        "slicing, equality, transpose, multiplication, determinant, quotient/remainder, and zero/empty shape semantics",
+        "finite-field and characteristic-zero differential fixtures"
+      ]
+    },
+    {
+      "id": "clu-000777-wp2-structural",
+      "title": "Shifted degree and leading-coefficient primitives",
+      "operations": ["coefficient_matrix", "constant_matrix", "degree", "degree_matrix", "leading_matrix", "leading_positions", "row_degrees"],
+      "dependsOn": ["clu-000777-wp1-representation"],
+      "estimateImplementerDays": {"low": 4, "high": 7},
+      "deliverables": [
+        "scalar and row/column vector coefficient extraction",
+        "zero and empty matrix degree conventions",
+        "row-wise and column-wise shifted degree, leading matrix, and leading-position semantics",
+        "exact dimension and invalid-shift errors"
+      ]
+    },
+    {
+      "id": "clu-000777-wp3-predicates",
+      "title": "Popov and minimal-kernel predicates with independent certificates",
+      "operations": ["is_minimal_kernel_basis", "is_popov", "is_weak_popov"],
+      "dependsOn": ["clu-000777-wp2-structural"],
+      "estimateImplementerDays": {"low": 5, "high": 9},
+      "deliverables": [
+        "ordered, shifted, row-wise, and column-wise weak-Popov predicates",
+        "canonical and up-to-permutation Popov predicates",
+        "kernel annihilation, full-rank/minimality, and saturation certificates",
+        "rectangular, zero-row, zero-column, and incomplete-basis negative fixtures"
+      ]
+    },
+    {
+      "id": "clu-000777-wp4-reduction",
+      "title": "Weak-Popov and reduced-form transformations",
+      "operations": ["reduced_form", "weak_popov_form"],
+      "dependsOn": ["clu-000777-wp2-structural"],
+      "estimateImplementerDays": {"low": 5, "high": 9},
+      "deliverables": [
+        "provider-free row reduction over polynomial parents",
+        "row-wise, column-wise, ordered, and shifted forms",
+        "unimodular transformation matrices and multiplication certificates",
+        "termination and degree-reduction invariants"
+      ]
+    },
+    {
+      "id": "clu-000777-wp5-bases",
+      "title": "Minimal interpolant and relation bases",
+      "operations": ["minimal_interpolant_basis", "minimal_relation_basis"],
+      "dependsOn": ["clu-000777-wp1-representation", "clu-000777-wp2-structural", "clu-000777-wp4-reduction"],
+      "estimateImplementerDays": {"low": 8, "high": 15},
+      "deliverables": [
+        "iterative interpolant bases with point-multiplicity and determinant certificates",
+        "relation bases through provider-free kernel/approximant machinery",
+        "normal-form and shifted Popov normalization",
+        "polynomial-matrix remainder, annihilation, dimension, and invalid-modulus fixtures"
+      ]
+    },
+    {
+      "id": "clu-000777-wp6-acceptance",
+      "title": "Complete differential, resource, fallback, and platform closure",
+      "operations": [],
+      "dependsOn": ["clu-000777-wp3-predicates", "clu-000777-wp4-reduction", "clu-000777-wp5-bases"],
+      "estimateImplementerDays": {"low": 5, "high": 9},
+      "deliverables": [
+        "all fifteen operation and occurrence differential receipts",
+        "representative positive, negative, error, empty, rectangular, row-wise, column-wise, and shifted fixtures",
+        "Linux x64/arm64, native Windows x64, and macOS arm64 receipts",
+        "forced dynamic fallback, forbidden-provider audit, benchmark ladder, and sustained resource receipts"
+      ]
+    }
+  ],
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "dimensions": [1, 2, 4, 8, 16, 32, 64],
+      "coefficientDegrees": [0, 1, 2, 4, 8, 16],
+      "baseRings": ["GF(7)", "GF(2^8)", "QQ"],
+      "fixedSeed": 777,
+      "warmupRuns": 2,
+      "measuredRuns": 7,
+      "metrics": ["wallNanoseconds", "cpuNanoseconds", "peakRssBytes", "outputSha256", "certificateSha256"]
+    },
+    "resourceEnvelopePerLargestCase": {
+      "elapsedSeconds": 600,
+      "cpuCores": 8,
+      "rssMiB": 8192,
+      "diskMiB": 4096
+    },
+    "platformPolicy": {
+      "linuxX64": "required",
+      "linuxArm64": "required",
+      "nativeWindowsX64": "required",
+      "macosArm64": "required",
+      "dynamicFallback": "required and forced in tests",
+      "forbiddenFallbacks": ["PARI", "Singular", "whole Sage", "subprocess CAS", "WSL", "MSYS2", "MinGW"]
+    }
+  }
+}

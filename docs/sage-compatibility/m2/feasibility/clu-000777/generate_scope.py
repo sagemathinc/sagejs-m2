@@ -55,11 +55,19 @@ def build(repo_root: Path) -> dict[str, Any]:
 
     selection_document = json.loads(selection_path.read_text(encoding="utf-8"))
     selection = unique(
-        (row for row in selection_document["clusters"] if row["clusterId"] == CLUSTER_ID),
+        (
+            row
+            for row in selection_document["clusters"]
+            if row["clusterId"] == CLUSTER_ID
+        ),
         "pilot selection",
     )
     workflow = unique(
-        (row for row in load_jsonl_gzip(workflows_path) if row["clusterId"] == CLUSTER_ID),
+        (
+            row
+            for row in load_jsonl_gzip(workflows_path)
+            if row["clusterId"] == CLUSTER_ID
+        ),
         "pilot workflow",
     )
     trace = unique(
@@ -67,15 +75,15 @@ def build(repo_root: Path) -> dict[str, Any]:
         "pilot trace",
     )
     initial_assessment = unique(
-        (row for row in load_jsonl_gzip(assessments_path) if row["clusterId"] == CLUSTER_ID),
+        (
+            row
+            for row in load_jsonl_gzip(assessments_path)
+            if row["clusterId"] == CLUSTER_ID
+        ),
         "pilot assessment",
     )
     static_clues = sorted(
-        (
-            row
-            for row in load_jsonl_gzip(clues_path)
-            if CLUSTER_ID in row["clusterIds"]
-        ),
+        (row for row in load_jsonl_gzip(clues_path) if CLUSTER_ID in row["clusterIds"]),
         key=lambda row: row["clueId"],
     )
 
@@ -180,7 +188,8 @@ def build(repo_root: Path) -> dict[str, Any]:
                 and workflow["source"]["doctestName"].endswith(".is_constant")
             ),
             "pilotTracePassed": trace["status"] == "passed",
-            "pilotDispositionPending": initial_assessment["finalDisposition"] == "pending",
+            "pilotDispositionPending": initial_assessment["finalDisposition"]
+            == "pending",
         },
     }
 

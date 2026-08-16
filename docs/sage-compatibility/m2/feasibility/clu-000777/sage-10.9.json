@@ -2,7 +2,7 @@
   "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-oracle",
   "clusterId": "clu-000777",
   "execution": {
-    "controllerPython": "3.12.13",
+    "controllerPython": "3.12.3",
     "host": {
       "logicalCpus": 60,
       "machine": "x86_64",
@@ -15,39 +15,67 @@
     "timeoutSeconds": 120
   },
   "probe": {
-    "bytes": 14366,
+    "bytes": 16120,
     "path": "probe_case.py",
-    "sha256": "68558a8e42d7b2946fea52aa2d2ebc37ba9bf0c20182a010bc0f1128cfd94dbb"
+    "sha256": "327dd9c97b26c60c5a340fa3081e2e8d247dee0b25ab65ec5ee980766dedefd3"
   },
   "runs": [
     {
       "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
       "benchmark": [
         {
-          "elapsedNanoseconds": 365410,
-          "outputSha256": "593dd46e3ac9e46e428fd1f165c923b2542b6fee409525390b142edac2fa9ca3",
+          "elapsedNanoseconds": 662010,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
           "workload": "structural-suite"
         },
         {
-          "elapsedNanoseconds": 441540,
+          "elapsedNanoseconds": 176950,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 807720,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1365860,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2647530,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 360590,
           "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
           "workload": "weak-popov-form"
         },
         {
-          "elapsedNanoseconds": 662140,
+          "elapsedNanoseconds": 581720,
           "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
           "workload": "minimal-interpolant-basis"
         },
         {
-          "elapsedNanoseconds": 1210880,
+          "elapsedNanoseconds": 1144520,
           "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
           "workload": "minimal-relation-basis"
         }
       ],
       "cases": [
         {
           "caseId": "class",
-          "elapsedNanoseconds": 82170,
+          "elapsedNanoseconds": 108090,
           "operation": "Matrix_polynomial_dense",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -65,7 +93,7 @@
         },
         {
           "caseId": "coefficient-matrix",
-          "elapsedNanoseconds": 4965210,
+          "elapsedNanoseconds": 6024039,
           "operation": "coefficient_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -197,7 +225,7 @@
         },
         {
           "caseId": "constant-matrix",
-          "elapsedNanoseconds": 95080,
+          "elapsedNanoseconds": 103630,
           "operation": "constant_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -235,7 +263,7 @@
         },
         {
           "caseId": "degree",
-          "elapsedNanoseconds": 1332260,
+          "elapsedNanoseconds": 1413690,
           "operation": "degree",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -249,7 +277,7 @@
         },
         {
           "caseId": "degree-matrix",
-          "elapsedNanoseconds": 2550710,
+          "elapsedNanoseconds": 2560150,
           "operation": "degree_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -327,7 +355,7 @@
         },
         {
           "caseId": "row-degrees",
-          "elapsedNanoseconds": 1057300,
+          "elapsedNanoseconds": 1085510,
           "operation": "row_degrees",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -354,7 +382,7 @@
         },
         {
           "caseId": "leading-matrix",
-          "elapsedNanoseconds": 691471,
+          "elapsedNanoseconds": 634550,
           "operation": "leading_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -428,7 +456,7 @@
         },
         {
           "caseId": "leading-positions",
-          "elapsedNanoseconds": 65600,
+          "elapsedNanoseconds": 70040,
           "operation": "leading_positions",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -471,7 +499,7 @@
         },
         {
           "caseId": "is-weak-popov",
-          "elapsedNanoseconds": 3417780,
+          "elapsedNanoseconds": 3323651,
           "operation": "is_weak_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -485,7 +513,7 @@
         },
         {
           "caseId": "is-popov",
-          "elapsedNanoseconds": 3628840,
+          "elapsedNanoseconds": 3195709,
           "operation": "is_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -499,7 +527,7 @@
         },
         {
           "caseId": "weak-popov-form",
-          "elapsedNanoseconds": 3149300,
+          "elapsedNanoseconds": 1386031,
           "operation": "weak_popov_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -553,7 +581,7 @@
         },
         {
           "caseId": "reduced-form",
-          "elapsedNanoseconds": 11246490,
+          "elapsedNanoseconds": 8693729,
           "operation": "reduced_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -607,7 +635,7 @@
         },
         {
           "caseId": "minimal-interpolant-basis",
-          "elapsedNanoseconds": 16977330,
+          "elapsedNanoseconds": 13110200,
           "operation": "minimal_interpolant_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -652,7 +680,7 @@
         },
         {
           "caseId": "is-minimal-kernel-basis",
-          "elapsedNanoseconds": 19571590,
+          "elapsedNanoseconds": 14353450,
           "operation": "is_minimal_kernel_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -666,7 +694,7 @@
         },
         {
           "caseId": "minimal-relation-basis",
-          "elapsedNanoseconds": 15449780,
+          "elapsedNanoseconds": 10804190,
           "operation": "minimal_relation_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -710,7 +738,7 @@
         }
       ],
       "clusterId": "clu-000777",
-      "maxRssKilobytes": 237620,
+      "maxRssKilobytes": 238356,
       "providerSummary": {
         "calls": {},
         "modulesLoaded": [
@@ -752,30 +780,58 @@
       "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
       "benchmark": [
         {
-          "elapsedNanoseconds": 296380,
-          "outputSha256": "593dd46e3ac9e46e428fd1f165c923b2542b6fee409525390b142edac2fa9ca3",
+          "elapsedNanoseconds": 616740,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
           "workload": "structural-suite"
         },
         {
-          "elapsedNanoseconds": 362120,
+          "elapsedNanoseconds": 206891,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 786729,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1308489,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2573069,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 334140,
           "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
           "workload": "weak-popov-form"
         },
         {
-          "elapsedNanoseconds": 543830,
+          "elapsedNanoseconds": 539191,
           "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
           "workload": "minimal-interpolant-basis"
         },
         {
-          "elapsedNanoseconds": 1173400,
+          "elapsedNanoseconds": 1130409,
           "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
           "workload": "minimal-relation-basis"
         }
       ],
       "cases": [
         {
           "caseId": "class",
-          "elapsedNanoseconds": 75100,
+          "elapsedNanoseconds": 77690,
           "operation": "Matrix_polynomial_dense",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -793,7 +849,7 @@
         },
         {
           "caseId": "coefficient-matrix",
-          "elapsedNanoseconds": 4702050,
+          "elapsedNanoseconds": 4656340,
           "operation": "coefficient_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -925,7 +981,7 @@
         },
         {
           "caseId": "constant-matrix",
-          "elapsedNanoseconds": 98050,
+          "elapsedNanoseconds": 96060,
           "operation": "constant_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -963,7 +1019,7 @@
         },
         {
           "caseId": "degree",
-          "elapsedNanoseconds": 1369760,
+          "elapsedNanoseconds": 1271100,
           "operation": "degree",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -977,7 +1033,7 @@
         },
         {
           "caseId": "degree-matrix",
-          "elapsedNanoseconds": 2494740,
+          "elapsedNanoseconds": 2425240,
           "operation": "degree_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1055,7 +1111,7 @@
         },
         {
           "caseId": "row-degrees",
-          "elapsedNanoseconds": 1031350,
+          "elapsedNanoseconds": 996730,
           "operation": "row_degrees",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1082,7 +1138,7 @@
         },
         {
           "caseId": "leading-matrix",
-          "elapsedNanoseconds": 636130,
+          "elapsedNanoseconds": 615710,
           "operation": "leading_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1156,7 +1212,7 @@
         },
         {
           "caseId": "leading-positions",
-          "elapsedNanoseconds": 60960,
+          "elapsedNanoseconds": 61940,
           "operation": "leading_positions",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1199,7 +1255,7 @@
         },
         {
           "caseId": "is-weak-popov",
-          "elapsedNanoseconds": 3162700,
+          "elapsedNanoseconds": 2984030,
           "operation": "is_weak_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1213,7 +1269,7 @@
         },
         {
           "caseId": "is-popov",
-          "elapsedNanoseconds": 3036730,
+          "elapsedNanoseconds": 2902320,
           "operation": "is_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1227,7 +1283,7 @@
         },
         {
           "caseId": "weak-popov-form",
-          "elapsedNanoseconds": 1419250,
+          "elapsedNanoseconds": 1311690,
           "operation": "weak_popov_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1281,7 +1337,7 @@
         },
         {
           "caseId": "reduced-form",
-          "elapsedNanoseconds": 8734570,
+          "elapsedNanoseconds": 8479270,
           "operation": "reduced_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1335,7 +1391,7 @@
         },
         {
           "caseId": "minimal-interpolant-basis",
-          "elapsedNanoseconds": 11623151,
+          "elapsedNanoseconds": 11302140,
           "operation": "minimal_interpolant_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1380,7 +1436,7 @@
         },
         {
           "caseId": "is-minimal-kernel-basis",
-          "elapsedNanoseconds": 12883820,
+          "elapsedNanoseconds": 12537510,
           "operation": "is_minimal_kernel_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1394,7 +1450,7 @@
         },
         {
           "caseId": "minimal-relation-basis",
-          "elapsedNanoseconds": 10810490,
+          "elapsedNanoseconds": 10380060,
           "operation": "minimal_relation_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1438,7 +1494,7 @@
         }
       ],
       "clusterId": "clu-000777",
-      "maxRssKilobytes": 237552,
+      "maxRssKilobytes": 238660,
       "providerSummary": {
         "calls": {},
         "modulesLoaded": [
@@ -1480,30 +1536,58 @@
       "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
       "benchmark": [
         {
-          "elapsedNanoseconds": 295510,
-          "outputSha256": "593dd46e3ac9e46e428fd1f165c923b2542b6fee409525390b142edac2fa9ca3",
+          "elapsedNanoseconds": 638800,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
           "workload": "structural-suite"
         },
         {
-          "elapsedNanoseconds": 327780,
+          "elapsedNanoseconds": 200791,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 813780,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1313740,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2567649,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 364260,
           "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
           "workload": "weak-popov-form"
         },
         {
-          "elapsedNanoseconds": 539870,
+          "elapsedNanoseconds": 564680,
           "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
           "workload": "minimal-interpolant-basis"
         },
         {
-          "elapsedNanoseconds": 1205830,
+          "elapsedNanoseconds": 1185840,
           "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
           "workload": "minimal-relation-basis"
         }
       ],
       "cases": [
         {
           "caseId": "class",
-          "elapsedNanoseconds": 98240,
+          "elapsedNanoseconds": 75100,
           "operation": "Matrix_polynomial_dense",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1521,7 +1605,7 @@
         },
         {
           "caseId": "coefficient-matrix",
-          "elapsedNanoseconds": 4753380,
+          "elapsedNanoseconds": 4541980,
           "operation": "coefficient_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1653,7 +1737,7 @@
         },
         {
           "caseId": "constant-matrix",
-          "elapsedNanoseconds": 96729,
+          "elapsedNanoseconds": 93530,
           "operation": "constant_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1691,7 +1775,7 @@
         },
         {
           "caseId": "degree",
-          "elapsedNanoseconds": 1286379,
+          "elapsedNanoseconds": 1281130,
           "operation": "degree",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1705,7 +1789,7 @@
         },
         {
           "caseId": "degree-matrix",
-          "elapsedNanoseconds": 2453140,
+          "elapsedNanoseconds": 2358540,
           "operation": "degree_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1783,7 +1867,7 @@
         },
         {
           "caseId": "row-degrees",
-          "elapsedNanoseconds": 1016300,
+          "elapsedNanoseconds": 1000170,
           "operation": "row_degrees",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1810,7 +1894,7 @@
         },
         {
           "caseId": "leading-matrix",
-          "elapsedNanoseconds": 629020,
+          "elapsedNanoseconds": 616970,
           "operation": "leading_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1884,7 +1968,7 @@
         },
         {
           "caseId": "leading-positions",
-          "elapsedNanoseconds": 65410,
+          "elapsedNanoseconds": 63320,
           "operation": "leading_positions",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1927,7 +2011,7 @@
         },
         {
           "caseId": "is-weak-popov",
-          "elapsedNanoseconds": 3050560,
+          "elapsedNanoseconds": 3046160,
           "operation": "is_weak_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1941,7 +2025,7 @@
         },
         {
           "caseId": "is-popov",
-          "elapsedNanoseconds": 2955570,
+          "elapsedNanoseconds": 3056080,
           "operation": "is_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -1955,7 +2039,7 @@
         },
         {
           "caseId": "weak-popov-form",
-          "elapsedNanoseconds": 1386260,
+          "elapsedNanoseconds": 1358160,
           "operation": "weak_popov_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2009,7 +2093,7 @@
         },
         {
           "caseId": "reduced-form",
-          "elapsedNanoseconds": 8502920,
+          "elapsedNanoseconds": 8321730,
           "operation": "reduced_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2063,7 +2147,7 @@
         },
         {
           "caseId": "minimal-interpolant-basis",
-          "elapsedNanoseconds": 11259490,
+          "elapsedNanoseconds": 11284820,
           "operation": "minimal_interpolant_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2108,7 +2192,7 @@
         },
         {
           "caseId": "is-minimal-kernel-basis",
-          "elapsedNanoseconds": 12451000,
+          "elapsedNanoseconds": 12659080,
           "operation": "is_minimal_kernel_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2122,7 +2206,7 @@
         },
         {
           "caseId": "minimal-relation-basis",
-          "elapsedNanoseconds": 10515600,
+          "elapsedNanoseconds": 10606799,
           "operation": "minimal_relation_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2166,7 +2250,7 @@
         }
       ],
       "clusterId": "clu-000777",
-      "maxRssKilobytes": 237908,
+      "maxRssKilobytes": 237464,
       "providerSummary": {
         "calls": {},
         "modulesLoaded": [
@@ -2208,30 +2292,58 @@
       "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
       "benchmark": [
         {
-          "elapsedNanoseconds": 269270,
-          "outputSha256": "593dd46e3ac9e46e428fd1f165c923b2542b6fee409525390b142edac2fa9ca3",
+          "elapsedNanoseconds": 640740,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
           "workload": "structural-suite"
         },
         {
-          "elapsedNanoseconds": 286120,
+          "elapsedNanoseconds": 184200,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 818970,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1340001,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2585969,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 295660,
           "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
           "workload": "weak-popov-form"
         },
         {
-          "elapsedNanoseconds": 520120,
+          "elapsedNanoseconds": 547900,
           "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
           "workload": "minimal-interpolant-basis"
         },
         {
-          "elapsedNanoseconds": 1138850,
+          "elapsedNanoseconds": 1134030,
           "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
           "workload": "minimal-relation-basis"
         }
       ],
       "cases": [
         {
           "caseId": "class",
-          "elapsedNanoseconds": 67540,
+          "elapsedNanoseconds": 87120,
           "operation": "Matrix_polynomial_dense",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2249,7 +2361,7 @@
         },
         {
           "caseId": "coefficient-matrix",
-          "elapsedNanoseconds": 4581710,
+          "elapsedNanoseconds": 4603040,
           "operation": "coefficient_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2381,7 +2493,7 @@
         },
         {
           "caseId": "constant-matrix",
-          "elapsedNanoseconds": 92160,
+          "elapsedNanoseconds": 104380,
           "operation": "constant_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2419,7 +2531,7 @@
         },
         {
           "caseId": "degree",
-          "elapsedNanoseconds": 1295350,
+          "elapsedNanoseconds": 1276600,
           "operation": "degree",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2433,7 +2545,7 @@
         },
         {
           "caseId": "degree-matrix",
-          "elapsedNanoseconds": 2382730,
+          "elapsedNanoseconds": 2405580,
           "operation": "degree_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2511,7 +2623,7 @@
         },
         {
           "caseId": "row-degrees",
-          "elapsedNanoseconds": 985570,
+          "elapsedNanoseconds": 1014280,
           "operation": "row_degrees",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2538,7 +2650,7 @@
         },
         {
           "caseId": "leading-matrix",
-          "elapsedNanoseconds": 634670,
+          "elapsedNanoseconds": 638690,
           "operation": "leading_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2612,7 +2724,7 @@
         },
         {
           "caseId": "leading-positions",
-          "elapsedNanoseconds": 61020,
+          "elapsedNanoseconds": 63670,
           "operation": "leading_positions",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2655,7 +2767,7 @@
         },
         {
           "caseId": "is-weak-popov",
-          "elapsedNanoseconds": 2950830,
+          "elapsedNanoseconds": 2990710,
           "operation": "is_weak_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2669,7 +2781,7 @@
         },
         {
           "caseId": "is-popov",
-          "elapsedNanoseconds": 2800830,
+          "elapsedNanoseconds": 2955930,
           "operation": "is_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2683,7 +2795,7 @@
         },
         {
           "caseId": "weak-popov-form",
-          "elapsedNanoseconds": 1345830,
+          "elapsedNanoseconds": 1344700,
           "operation": "weak_popov_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2737,7 +2849,7 @@
         },
         {
           "caseId": "reduced-form",
-          "elapsedNanoseconds": 8486060,
+          "elapsedNanoseconds": 8285990,
           "operation": "reduced_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2791,7 +2903,7 @@
         },
         {
           "caseId": "minimal-interpolant-basis",
-          "elapsedNanoseconds": 11004890,
+          "elapsedNanoseconds": 10893180,
           "operation": "minimal_interpolant_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2836,7 +2948,7 @@
         },
         {
           "caseId": "is-minimal-kernel-basis",
-          "elapsedNanoseconds": 11878410,
+          "elapsedNanoseconds": 12033620,
           "operation": "is_minimal_kernel_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2850,7 +2962,7 @@
         },
         {
           "caseId": "minimal-relation-basis",
-          "elapsedNanoseconds": 10067950,
+          "elapsedNanoseconds": 10128300,
           "operation": "minimal_relation_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2894,7 +3006,7 @@
         }
       ],
       "clusterId": "clu-000777",
-      "maxRssKilobytes": 238636,
+      "maxRssKilobytes": 238704,
       "providerSummary": {
         "calls": {},
         "modulesLoaded": [
@@ -2936,30 +3048,58 @@
       "artifactKind": "sagejs-m2-matrix-polynomial-dense-sage-run",
       "benchmark": [
         {
-          "elapsedNanoseconds": 282190,
-          "outputSha256": "593dd46e3ac9e46e428fd1f165c923b2542b6fee409525390b142edac2fa9ca3",
+          "elapsedNanoseconds": 737620,
+          "outputSha256": "fbf9f8f75ac516bc289c6c3afb6e01dec3a9f1013d98dac039c3a5b23435546c",
+          "size": 1,
           "workload": "structural-suite"
         },
         {
-          "elapsedNanoseconds": 327050,
+          "elapsedNanoseconds": 194960,
+          "outputSha256": "38f639c457e5fcd5b5a8c761be2c97123098a01734d64b0a9b4167075c6ff2f4",
+          "size": 2,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 880300,
+          "outputSha256": "5ebb5680385bdaf88ac3160ad84ec907640ec94f5a9bd0fafa01481c1a3ea452",
+          "size": 4,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 1413030,
+          "outputSha256": "10bc8ca8ab55c94fa73f5a45e66960bb8cab51475e8e29ca41758ac06ae34587",
+          "size": 8,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 2700490,
+          "outputSha256": "95b058cbfeb50330cdc2d1855a3f820c7584eac0a9fc3e0d2f76d216f4f08f77",
+          "size": 16,
+          "workload": "structural-suite"
+        },
+        {
+          "elapsedNanoseconds": 459110,
           "outputSha256": "95b8e3261b4d8e710197e79b57b7f2676574dc869680dd8b9e7e84c04ce0c41b",
+          "size": 2,
           "workload": "weak-popov-form"
         },
         {
-          "elapsedNanoseconds": 569030,
+          "elapsedNanoseconds": 626790,
           "outputSha256": "fdeac8287680bde7b40680790cd81cbfd687bb4f840b52a15ad076df09aa2a83",
+          "size": 3,
           "workload": "minimal-interpolant-basis"
         },
         {
-          "elapsedNanoseconds": 1146550,
+          "elapsedNanoseconds": 1235790,
           "outputSha256": "7bfa9c2b045ce3afb46f86b74b6c8914bdbe74e187e4fd7dd1cd53487a4192f6",
+          "size": 3,
           "workload": "minimal-relation-basis"
         }
       ],
       "cases": [
         {
           "caseId": "class",
-          "elapsedNanoseconds": 74310,
+          "elapsedNanoseconds": 68870,
           "operation": "Matrix_polynomial_dense",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -2977,7 +3117,7 @@
         },
         {
           "caseId": "coefficient-matrix",
-          "elapsedNanoseconds": 4616220,
+          "elapsedNanoseconds": 4681490,
           "operation": "coefficient_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3109,7 +3249,7 @@
         },
         {
           "caseId": "constant-matrix",
-          "elapsedNanoseconds": 93320,
+          "elapsedNanoseconds": 97360,
           "operation": "constant_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3147,7 +3287,7 @@
         },
         {
           "caseId": "degree",
-          "elapsedNanoseconds": 1270740,
+          "elapsedNanoseconds": 1314730,
           "operation": "degree",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3161,7 +3301,7 @@
         },
         {
           "caseId": "degree-matrix",
-          "elapsedNanoseconds": 2425030,
+          "elapsedNanoseconds": 2426420,
           "operation": "degree_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3239,7 +3379,7 @@
         },
         {
           "caseId": "row-degrees",
-          "elapsedNanoseconds": 1037910,
+          "elapsedNanoseconds": 1105350,
           "operation": "row_degrees",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3266,7 +3406,7 @@
         },
         {
           "caseId": "leading-matrix",
-          "elapsedNanoseconds": 774280,
+          "elapsedNanoseconds": 658930,
           "operation": "leading_matrix",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3340,7 +3480,7 @@
         },
         {
           "caseId": "leading-positions",
-          "elapsedNanoseconds": 64070,
+          "elapsedNanoseconds": 68530,
           "operation": "leading_positions",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3383,7 +3523,7 @@
         },
         {
           "caseId": "is-weak-popov",
-          "elapsedNanoseconds": 3037620,
+          "elapsedNanoseconds": 3192660,
           "operation": "is_weak_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3397,7 +3537,7 @@
         },
         {
           "caseId": "is-popov",
-          "elapsedNanoseconds": 2981300,
+          "elapsedNanoseconds": 3133710,
           "operation": "is_popov",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3411,7 +3551,7 @@
         },
         {
           "caseId": "weak-popov-form",
-          "elapsedNanoseconds": 1380260,
+          "elapsedNanoseconds": 1374200,
           "operation": "weak_popov_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3465,7 +3605,7 @@
         },
         {
           "caseId": "reduced-form",
-          "elapsedNanoseconds": 8437050,
+          "elapsedNanoseconds": 8592319,
           "operation": "reduced_form",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3519,7 +3659,7 @@
         },
         {
           "caseId": "minimal-interpolant-basis",
-          "elapsedNanoseconds": 11177300,
+          "elapsedNanoseconds": 12744669,
           "operation": "minimal_interpolant_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3564,7 +3704,7 @@
         },
         {
           "caseId": "is-minimal-kernel-basis",
-          "elapsedNanoseconds": 12594220,
+          "elapsedNanoseconds": 13728539,
           "operation": "is_minimal_kernel_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3578,7 +3718,7 @@
         },
         {
           "caseId": "minimal-relation-basis",
-          "elapsedNanoseconds": 10411470,
+          "elapsedNanoseconds": 11544430,
           "operation": "minimal_relation_basis",
           "providerCalls": {},
           "providerModulesImported": [],
@@ -3622,7 +3762,7 @@
         }
       ],
       "clusterId": "clu-000777",
-      "maxRssKilobytes": 238124,
+      "maxRssKilobytes": 239220,
       "providerSummary": {
         "calls": {},
         "modulesLoaded": [
@@ -3663,8 +3803,8 @@
   ],
   "schemaVersion": 1,
   "sourceAuthority": {
-    "bytes": 4608,
+    "bytes": 7646,
     "path": "source-authority.json",
-    "sha256": "caf0297b842ccf42b1ff4daf81abfaa9485aa33db7d10775d642a38191510d8f"
+    "sha256": "636aeba76e8cce278e113040dbeb3635e28b1592f6f922dea8d8d1c5ca577c30"
   }
 }
