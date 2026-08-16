@@ -4,7 +4,7 @@
   "id": "m2-gaussian-mixture",
   "title": "M2 Gaussian mixture distribution cluster",
   "lane": "graphics",
-  "status": "review",
+  "status": "active",
   "owner": "user",
   "objective": "Resolve all 15 operations and 15 occurrences in selected M2 cluster clu-000291 with deterministic Sage 10.9 workflow evidence and either a complete certified implementation or a finite bounded-feasibility disposition",
   "base_commit": "6603f78887902d4260c50e5dd552942733a68c45",
@@ -34,7 +34,7 @@
   },
   "validation": [
     "node --test test/statistics-hmm.cjs",
-    "node docs/sage-compatibility/m2/implementations/clu-000291/probe-sagejs.cjs",
+    "node docs/sage-compatibility/m2/implementations/clu-000291/probe-sagejs.cjs --check",
     "pnpm test:baselib:strict",
     "pnpm test:integration"
   ],
@@ -87,6 +87,36 @@
       "started_at": "2026-08-16T14:30:50.601Z",
       "commit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
       "workspace_fingerprint": "963d781e75e6875cc214a4ed15650d09cc191eb3d21f497a02e3993eaab89239",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/statistics-hmm.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.859,
+      "started_at": "2026-08-16T15:08:01.496Z",
+      "commit": "2af2ff50b8545addbb34a12817865349df239791",
+      "workspace_fingerprint": "829130ae581676b590276a8b89d39de8fafcbf5752719fb6d31b22c2d0b4896a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/m2/implementations/clu-000291/probe-sagejs.cjs --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.595,
+      "started_at": "2026-08-16T15:08:12.095Z",
+      "commit": "2af2ff50b8545addbb34a12817865349df239791",
+      "workspace_fingerprint": "829130ae581676b590276a8b89d39de8fafcbf5752719fb6d31b22c2d0b4896a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.679,
+      "started_at": "2026-08-16T15:08:13.422Z",
+      "commit": "2af2ff50b8545addbb34a12817865349df239791",
+      "workspace_fingerprint": "829130ae581676b590276a8b89d39de8fafcbf5752719fb6d31b22c2d0b4896a",
       "platform": "linux-x64"
     }
   ],
