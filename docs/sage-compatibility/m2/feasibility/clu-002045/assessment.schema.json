@@ -1,0 +1,1812 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2/clu-002045-assessment.schema.json",
+  "title": "Exact clu-002045 bounded-feasibility assessment",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "semanticBoundary",
+    "compatibilityGap",
+    "operationAssignments",
+    "semanticCaseCoverage",
+    "providerPolicy",
+    "workPackages",
+    "effort",
+    "pilotResourceEnvelope",
+    "platformValidationPlans",
+    "risks",
+    "nonClaims",
+    "assessmentContract",
+    "reviewState",
+    "evidenceAuthority",
+    "scopeReceipt",
+    "measurementReceipt",
+    "boundaryReceipt",
+    "differentialReceipt",
+    "reviewReceipt",
+    "gates"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "clusterId": {
+      "const": "clu-002045"
+    },
+    "portfolioId": {
+      "const": "exact-arithmetic"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "semanticBoundary": {
+      "type": "object",
+      "required": [
+        "decision",
+        "rationale",
+        "representation",
+        "providerBoundary"
+      ],
+      "properties": {
+        "decision": {
+          "const": "retain-reviewed-cluster"
+        },
+        "rationale": {
+          "const": "The 16 selected names are one parent surface, but Element, gen, pi, zeta, random_element, construction, and scientific_notation are semantically inseparable from Sage's outward-rounded RealIntervalField and rectangular ComplexIntervalFieldElement representations. Implementing only the constant-returning wrappers would create an API-shaped placeholder rather than compatible behavior."
+        },
+        "representation": {
+          "const": "A complex interval is an axis-aligned Cartesian product of two independently outward-rounded real endpoint intervals at a declared bit precision. It is not a point-valued MPC number and is not automatically equivalent to an Arb/ACB midpoint-radius ball."
+        },
+        "providerBoundary": {
+          "const": "Pinned Sage implements the element in Cython over MPFI/MPFR/GMP and directly links MPFI. Sage.js has MPFR/MPC point storage and no Sage-compatible interval API, but it also ships source-owned mpmath.iv 1.3.0 with directed endpoint rounding and rectangular complex intervals that execute in Sage.js. That portable layer is the primary fallback/adaptation route; MPFI and Arb/ACB remain optional acceleration candidates requiring reviewed conversion contracts."
+        }
+      },
+      "additionalProperties": false
+    },
+    "compatibilityGap": {
+      "type": "object",
+      "required": [
+        "status",
+        "reason",
+        "measuredSageBehavior",
+        "missingSageJsRepresentation",
+        "missingSageJsAlgorithms"
+      ],
+      "properties": {
+        "status": {
+          "const": "preserved-not-implemented"
+        },
+        "reason": {
+          "const": "The compatibility surface is not implemented, but a portable foundation exists: bundled mpmath.iv provides directed endpoint arithmetic, rectangular complex boxes, pi/sin/cos enclosures, and zero-containing division in Sage.js. Missing work is a Sage-compatible parent/element/coercion/printing adapter, validation of semantic edge cases, and performance engineering; the measured 10,000-step 53-bit chain takes about 10 seconds."
+        },
+        "measuredSageBehavior": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            {
+              "const": "ComplexIntervalField caches live parents by precision; the optional names argument does not alter identity."
+            },
+            {
+              "const": "The Element attribute names sage.rings.complex_interval.ComplexIntervalFieldElement, whose real and imaginary components are independently initialized MPFI intervals."
+            },
+            {
+              "const": "Precision conversion, construction, middle_field, generator, constants, random sampling, and scientific notation preserve or delegate to matching real-interval precision semantics."
+            },
+            {
+              "const": "At 10, 53, 100, and 256 bits, conversion of the exact rational 1/3 produces an outward enclosure containing 1/3 with decreasing absolute diameter."
+            },
+            {
+              "const": "Division by a rectangular interval containing zero produces unbounded/NaN interval components rather than a point-valued exception."
+            },
+            {
+              "const": "zeta(0) and negative n currently raise UnboundLocalError in pinned Sage 10.9; compatibility work must decide whether to preserve that observable bug or document an intentional incompatibility."
+            }
+          ]
+        },
+        "missingSageJsRepresentation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "const": "Sage-compatible outward-rounded real interval parent/element APIs over the existing mpmath.iv endpoint representation, including signed infinities, NaN/empty-state policy, endpoints, diameter, overlap, containment, and scientific printing"
+            },
+            {
+              "const": "Sage-compatible rectangular complex interval parent/element APIs over iv.mpc, including construction/coercion, endpoints, and zero containment"
+            },
+            {
+              "const": "precision-aware parent caching and coercion between interval fields, exact parents, and existing point fields"
+            }
+          ]
+        },
+        "missingSageJsAlgorithms": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "const": "differential qualification and, where needed, correction of the existing mpmath.iv endpoint kernels"
+            },
+            {
+              "const": "Sage-compatible wrappers for the existing certified pi, sine, and cosine enclosures needed by pi() and zeta(n)"
+            },
+            {
+              "const": "Sage-compatible interval formatting, including question-mark uncertainty and per-real-field scientific-notation state"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "operationAssignments": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "packageId",
+            "operationIds"
+          ],
+          "properties": {
+            "packageId": {
+              "const": "wp-parent-representation"
+            },
+            "operationIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "op-78584260c2ef64b29b9de586"
+                },
+                {
+                  "const": "op-8b1b5b909b5c842bfc350066"
+                },
+                {
+                  "const": "op-944101ba57730f9b6086bb2e"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "packageId",
+            "operationIds"
+          ],
+          "properties": {
+            "packageId": {
+              "const": "wp-parent-protocol"
+            },
+            "operationIds": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "prefixItems": [
+                {
+                  "const": "op-1954d3d376fdbee6db566c60"
+                },
+                {
+                  "const": "op-1ca98d76d93f0e2125a72558"
+                },
+                {
+                  "const": "op-2a17d695813c16de1bcb66ca"
+                },
+                {
+                  "const": "op-4a9c42b2d2ce199f7581ba32"
+                },
+                {
+                  "const": "op-5454738808d410192a47a54a"
+                },
+                {
+                  "const": "op-823504c644127eeca571ad75"
+                },
+                {
+                  "const": "op-b399e39ccb32f54cc1d7acaa"
+                },
+                {
+                  "const": "op-bb4df8c62ac79c07a07eaed5"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "packageId",
+            "operationIds"
+          ],
+          "properties": {
+            "packageId": {
+              "const": "wp-certified-constants"
+            },
+            "operationIds": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "op-22e47553c2c30fba8b44a95f"
+                },
+                {
+                  "const": "op-326fa86876d8a507973ae092"
+                },
+                {
+                  "const": "op-d8f956071e7e7d984ae235fb"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "packageId",
+            "operationIds"
+          ],
+          "properties": {
+            "packageId": {
+              "const": "wp-random-formatting"
+            },
+            "operationIds": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "prefixItems": [
+                {
+                  "const": "op-a5d586c29c4d00e47366298b"
+                },
+                {
+                  "const": "op-e8067b571dd9c6118c019ace"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "semanticCaseCoverage": {
+      "type": "object",
+      "required": [
+        "op-1954d3d376fdbee6db566c60",
+        "op-1ca98d76d93f0e2125a72558",
+        "op-22e47553c2c30fba8b44a95f",
+        "op-2a17d695813c16de1bcb66ca",
+        "op-326fa86876d8a507973ae092",
+        "op-4a9c42b2d2ce199f7581ba32",
+        "op-5454738808d410192a47a54a",
+        "op-78584260c2ef64b29b9de586",
+        "op-823504c644127eeca571ad75",
+        "op-8b1b5b909b5c842bfc350066",
+        "op-944101ba57730f9b6086bb2e",
+        "op-a5d586c29c4d00e47366298b",
+        "op-b399e39ccb32f54cc1d7acaa",
+        "op-bb4df8c62ac79c07a07eaed5",
+        "op-d8f956071e7e7d984ae235fb",
+        "op-e8067b571dd9c6118c019ace"
+      ],
+      "properties": {
+        "op-1954d3d376fdbee6db566c60": {
+          "const": "field-properties"
+        },
+        "op-1ca98d76d93f0e2125a72558": {
+          "const": "construction-and-middle"
+        },
+        "op-22e47553c2c30fba8b44a95f": {
+          "const": "constants"
+        },
+        "op-2a17d695813c16de1bcb66ca": {
+          "const": "field-properties"
+        },
+        "op-326fa86876d8a507973ae092": {
+          "const": "generator-and-element"
+        },
+        "op-4a9c42b2d2ce199f7581ba32": {
+          "const": "field-properties"
+        },
+        "op-5454738808d410192a47a54a": {
+          "const": "field-properties"
+        },
+        "op-78584260c2ef64b29b9de586": {
+          "const": "factory-and-class"
+        },
+        "op-823504c644127eeca571ad75": {
+          "const": "field-properties"
+        },
+        "op-8b1b5b909b5c842bfc350066": {
+          "const": "rectangular-semantics"
+        },
+        "op-944101ba57730f9b6086bb2e": {
+          "const": "factory-and-class"
+        },
+        "op-a5d586c29c4d00e47366298b": {
+          "const": "random-elements"
+        },
+        "op-b399e39ccb32f54cc1d7acaa": {
+          "const": "field-properties"
+        },
+        "op-bb4df8c62ac79c07a07eaed5": {
+          "const": "construction-and-middle"
+        },
+        "op-d8f956071e7e7d984ae235fb": {
+          "const": "constants"
+        },
+        "op-e8067b571dd9c6118c019ace": {
+          "const": "scientific-notation"
+        }
+      },
+      "additionalProperties": false
+    },
+    "providerPolicy": {
+      "type": "object",
+      "required": [
+        "forbiddenWholeCas",
+        "historicalClues",
+        "focusedClues",
+        "representativeWorkflowForbiddenProviderCalls",
+        "semanticProbeProviderInstrumentation",
+        "forbiddenRuntimeEligible",
+        "focusedLibraryCandidates"
+      ],
+      "properties": {
+        "forbiddenWholeCas": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {
+              "const": "pari"
+            },
+            {
+              "const": "singular"
+            },
+            {
+              "const": "gap"
+            },
+            {
+              "const": "maxima"
+            }
+          ]
+        },
+        "historicalClues": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "focusedClues": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "representativeWorkflowForbiddenProviderCalls": {
+          "type": "object",
+          "required": [],
+          "properties": {},
+          "additionalProperties": false
+        },
+        "semanticProbeProviderInstrumentation": {
+          "const": "not collected; the nine semantic probes make no numeric zero-call claim"
+        },
+        "forbiddenRuntimeEligible": {
+          "const": false
+        },
+        "focusedLibraryCandidates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "object",
+              "required": [
+                "library",
+                "status",
+                "constraint"
+              ],
+              "properties": {
+                "library": {
+                  "const": "MPFI 1.5.4 over MPFR/GMP"
+                },
+                "status": {
+                  "const": "offline Sage implementation fact and possible mature-library route"
+                },
+                "constraint": {
+                  "const": "No runtime dependency is accepted until native Windows x64 packaging and deterministic fallback/availability behavior pass CI."
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "library",
+                "status",
+                "constraint"
+              ],
+              "properties": {
+                "library": {
+                  "const": "FLINT 3.3.1 Arb/ACB"
+                },
+                "status": {
+                  "const": "already bundled focused primitive candidate"
+                },
+                "constraint": {
+                  "const": "A reviewed, differential box-versus-ball conversion and precision contract is required; midpoint extraction is not an interval implementation."
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "workPackages": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-real-interval-core"
+            },
+            "title": {
+              "const": "Qualify mpmath.iv and adapt the real interval representation"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 0
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "ordinary Python RealIntervalField parent and element API backed by bundled source-owned mpmath.iv"
+                },
+                {
+                  "const": "endpoint, empty/NaN/infinity, containment, overlap, diameter, arithmetic, coercion, and precision contracts"
+                },
+                {
+                  "const": "inspectable endpoint certificates and an exact-rational slow oracle"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "Sage 10.9 RealIntervalField/MPFI differential vectors plus exact dyadic/rational containment invariants"
+            },
+            "benchmark": {
+              "const": "precisions 10/53/100/256/1024; scalar construction and 10^2/10^3/10^4 mixed arithmetic operations; five warm repetitions after one warmup"
+            },
+            "windowsPolicy": {
+              "const": "The same ordinary Python API must use a native Windows x64 directed-rounding capability; an exact dyadic fallback must be tested if that capability is unavailable."
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 3
+                },
+                "maximum": {
+                  "const": 5
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 16
+                },
+                "ramGiB": {
+                  "const": 32
+                },
+                "diskGiB": {
+                  "const": 20
+                },
+                "wallHours": {
+                  "const": 12
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-parent-representation"
+            },
+            "title": {
+              "const": "Rectangular complex interval elements and parent identity"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-real-interval-core"
+                }
+              ]
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "axis-aligned complex box storage with independent real/imaginary intervals"
+                },
+                {
+                  "const": "ComplexIntervalField factory cache, class, Element binding, construction/coercion, endpoints, arithmetic, overlap, and zero-containment behavior"
+                },
+                {
+                  "const": "explicit non-equivalence and conversion rules for ComplexField and ComplexBallField values"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "Sage 10.9 rectangular box cases, exact corner containment, and independently computed interval arithmetic bounds"
+            },
+            "benchmark": {
+              "const": "box construction and arithmetic at 53/256/1024 bits over 10^2/10^3/10^4 element ladders"
+            },
+            "windowsPolicy": {
+              "const": "identical public behavior on Linux x64 and native Windows x64; exact dyadic fallback exercises every correctness vector"
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 5
+                },
+                "maximum": {
+                  "const": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 16
+                },
+                "ramGiB": {
+                  "const": 32
+                },
+                "diskGiB": {
+                  "const": 20
+                },
+                "wallHours": {
+                  "const": 12
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-parent-protocol"
+            },
+            "title": {
+              "const": "Selected field and construction protocol"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-parent-representation"
+                }
+              ]
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "prec/precision, to_prec, characteristic, is_exact, is_field, and ngens semantics"
+                },
+                {
+                  "const": "matching RealIntervalField construction functor and precision-matched ComplexField middle field"
+                },
+                {
+                  "const": "precision-aware coercion and equality/hash behavior"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "the field-properties and construction-and-middle Sage receipts plus parent/coercion invariants"
+            },
+            "benchmark": {
+              "const": "10^3/10^4/10^5 cached and uncached parent lookups at 53 and 256 bits"
+            },
+            "windowsPolicy": {
+              "const": "ordinary Python behavior with no platform branch must pass identical native Windows x64 tests"
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 4
+                },
+                "maximum": {
+                  "const": 6
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "ramGiB": {
+                  "const": 16
+                },
+                "diskGiB": {
+                  "const": 10
+                },
+                "wallHours": {
+                  "const": 8
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-certified-constants"
+            },
+            "title": {
+              "const": "Generator, pi, and roots of unity"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-parent-representation"
+                }
+              ]
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "gen(n) with Sage-compatible validation and exact rectangular output"
+                },
+                {
+                  "const": "certified outward pi enclosures"
+                },
+                {
+                  "const": "zeta(n) through certified sin/cos enclosures and a documented zeta(n<=0) compatibility decision"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "Sage 10.9 endpoints, MPFI, Arb containment, and exact roots-of-unity identities"
+            },
+            "benchmark": {
+              "const": "n in 1/2/3/5/17/257 and precisions 53/256/1024/4096 with five warm repetitions"
+            },
+            "windowsPolicy": {
+              "const": "native Windows x64 must use the same certified enclosure algorithm or a capability-selected implementation whose outputs pass identical containment gates"
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 5
+                },
+                "maximum": {
+                  "const": 8
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 16
+                },
+                "ramGiB": {
+                  "const": 32
+                },
+                "diskGiB": {
+                  "const": 20
+                },
+                "wallHours": {
+                  "const": 12
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-random-formatting"
+            },
+            "title": {
+              "const": "Random pass-through and interval formatting"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-parent-representation"
+                }
+              ]
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "random_element positional/keyword pass-through to the matching real interval field"
+                },
+                {
+                  "const": "question-mark uncertainty printing and scientific-notation state shared with the real interval parent"
+                },
+                {
+                  "const": "fixed-seed range and formatting differential fixtures"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "Sage 10.9 fixed-seed receipts and exact endpoint/range invariants"
+            },
+            "benchmark": {
+              "const": "10^3/10^4 random elements and formatted outputs at 53/256 bits"
+            },
+            "windowsPolicy": {
+              "const": "native Windows x64 uses the same platform-independent seed protocol and golden semantic facts with no locale-dependent formatting"
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 3
+                },
+                "maximum": {
+                  "const": 5
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 8
+                },
+                "ramGiB": {
+                  "const": 16
+                },
+                "diskGiB": {
+                  "const": 10
+                },
+                "wallHours": {
+                  "const": 8
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-differential-validation"
+            },
+            "title": {
+              "const": "Adversarial differential and certificate suite"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "wp-parent-protocol"
+                },
+                {
+                  "const": "wp-certified-constants"
+                },
+                {
+                  "const": "wp-random-formatting"
+                }
+              ]
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "focused tests covering all 16 selected operations and every retained oracle case"
+                },
+                {
+                  "const": "randomized endpoint differential tests with exact containment certificates"
+                },
+                {
+                  "const": "benchmarks that report construction, arithmetic, transcendental, and formatting ladders separately"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "pinned Sage 10.9, exact rational arithmetic, and Arb/MPFI cross-containment without using Sage at runtime"
+            },
+            "benchmark": {
+              "const": "at least 1,000 deterministic randomized cases per precision tier and 20 measured repetitions for microbenchmarks"
+            },
+            "windowsPolicy": {
+              "const": "required Linux x64 and native Windows x64 correctness jobs, with fallback mode forced in a separate job"
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 4
+                },
+                "maximum": {
+                  "const": 7
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 32
+                },
+                "ramGiB": {
+                  "const": 64
+                },
+                "diskGiB": {
+                  "const": 30
+                },
+                "wallHours": {
+                  "const": 24
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "dependsOn",
+            "deliverables",
+            "oracle",
+            "benchmark",
+            "windowsPolicy",
+            "effortImplementerDays",
+            "resources"
+          ],
+          "properties": {
+            "id": {
+              "const": "wp-cross-platform-integration"
+            },
+            "title": {
+              "const": "Distribution, architecture, and public integration"
+            },
+            "dependsOn": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-differential-validation"
+                }
+              ]
+            },
+            "deliverables": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {
+                  "const": "strict-module registration, exports, documentation, and architecture classification"
+                },
+                {
+                  "const": "Linux x64 and native Windows x64 build/test receipts plus explicit fallback receipt"
+                },
+                {
+                  "const": "final implementation receipt binding source, oracle, benchmarks, and platform jobs"
+                }
+              ]
+            },
+            "oracle": {
+              "const": "repository strict, architecture, focused compatibility, Linux, and native Windows gates"
+            },
+            "benchmark": {
+              "const": "regression thresholds derived from the validation package without cross-runtime ratios unless measurement boundaries match"
+            },
+            "windowsPolicy": {
+              "const": "native Windows x64 is a mandatory acceptance gate, not a post-pilot task"
+            },
+            "effortImplementerDays": {
+              "type": "object",
+              "required": [
+                "minimum",
+                "maximum"
+              ],
+              "properties": {
+                "minimum": {
+                  "const": 3
+                },
+                "maximum": {
+                  "const": 5
+                }
+              },
+              "additionalProperties": false
+            },
+            "resources": {
+              "type": "object",
+              "required": [
+                "cpuCores",
+                "ramGiB",
+                "diskGiB",
+                "wallHours"
+              ],
+              "properties": {
+                "cpuCores": {
+                  "const": 16
+                },
+                "ramGiB": {
+                  "const": 32
+                },
+                "diskGiB": {
+                  "const": 30
+                },
+                "wallHours": {
+                  "const": 16
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "effort": {
+      "type": "object",
+      "required": [
+        "method",
+        "totalImplementerDays",
+        "criticalPathImplementerDays",
+        "criticalPath"
+      ],
+      "properties": {
+        "method": {
+          "const": "implementer-day ranges are package-level engineering estimates based on the measured missing representation and required validation; total is the sum and critical path follows declared dependencies"
+        },
+        "totalImplementerDays": {
+          "type": "object",
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "properties": {
+            "minimum": {
+              "const": 27
+            },
+            "maximum": {
+              "const": 44
+            }
+          },
+          "additionalProperties": false
+        },
+        "criticalPathImplementerDays": {
+          "type": "object",
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "properties": {
+            "minimum": {
+              "const": 20
+            },
+            "maximum": {
+              "const": 33
+            }
+          },
+          "additionalProperties": false
+        },
+        "criticalPath": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "prefixItems": [
+            {
+              "const": "wp-real-interval-core"
+            },
+            {
+              "const": "wp-parent-representation"
+            },
+            {
+              "const": "wp-certified-constants"
+            },
+            {
+              "const": "wp-differential-validation"
+            },
+            {
+              "const": "wp-cross-platform-integration"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "pilotResourceEnvelope": {
+      "type": "object",
+      "required": [
+        "developmentWorker",
+        "linuxCi",
+        "windowsCi",
+        "oracleStorageGiB",
+        "largeArtifactsPolicy"
+      ],
+      "properties": {
+        "developmentWorker": {
+          "type": "object",
+          "required": [
+            "cpuCores",
+            "ramGiB",
+            "persistentDiskGiB"
+          ],
+          "properties": {
+            "cpuCores": {
+              "const": 32
+            },
+            "ramGiB": {
+              "const": 64
+            },
+            "persistentDiskGiB": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "linuxCi": {
+          "type": "object",
+          "required": [
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 45
+            }
+          },
+          "additionalProperties": false
+        },
+        "windowsCi": {
+          "type": "object",
+          "required": [
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 30
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "oracleStorageGiB": {
+          "const": 10
+        },
+        "largeArtifactsPolicy": {
+          "const": "reproducible caches may remain on compute-vm; measurements, fixtures, receipts, and source must be committed and pushed"
+        }
+      },
+      "additionalProperties": false
+    },
+    "platformValidationPlans": {
+      "type": "object",
+      "required": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "properties": {
+        "linux-x64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "native plus forced mpmath.iv fallback"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 45
+            }
+          },
+          "additionalProperties": false
+        },
+        "linux-arm64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "source-owned mpmath.iv fallback mandatory; native acceleration optional"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "windows-x64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "native Windows build plus forced mpmath.iv fallback"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 30
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "macos-arm64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "source-owned mpmath.iv fallback mandatory; native acceleration optional"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "severity",
+            "mitigation"
+          ],
+          "properties": {
+            "id": {
+              "const": "risk-ball-box-semantics"
+            },
+            "severity": {
+              "const": "high"
+            },
+            "mitigation": {
+              "const": "Do not expose an Arb ball as a Sage complex interval. Require endpoint/corner containment differential tests and an explicit conversion contract."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "severity",
+            "mitigation"
+          ],
+          "properties": {
+            "id": {
+              "const": "risk-directed-rounding-platform"
+            },
+            "severity": {
+              "const": "high"
+            },
+            "mitigation": {
+              "const": "Exercise the exact native Windows capability and a forced fallback in CI before accepting the representation."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "severity",
+            "mitigation"
+          ],
+          "properties": {
+            "id": {
+              "const": "risk-printing-as-semantics"
+            },
+            "severity": {
+              "const": "medium"
+            },
+            "mitigation": {
+              "const": "Retain numeric endpoint facts separately from repr facts and test both scientific modes without locale dependence."
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "severity",
+            "mitigation"
+          ],
+          "properties": {
+            "id": {
+              "const": "risk-observable-sage-bug"
+            },
+            "severity": {
+              "const": "medium"
+            },
+            "mitigation": {
+              "const": "Record an explicit compatibility decision for zeta(n<=0); do not accidentally diverge while implementing validation."
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "nonClaims": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "const": "This result does not implement ComplexIntervalField or RealIntervalField in Sage.js."
+        },
+        {
+          "const": "Passing the existing five-statement representative workflow does not establish the 16-operation compatibility surface."
+        },
+        {
+          "const": "The absence of static provider clues does not mean the element implementation is pure Python; the measured Sage DSO directly uses MPFI/MPFR/GMP."
+        },
+        {
+          "const": "The presence of Arb/ACB in bundled FLINT does not establish rectangular complex-interval semantics."
+        },
+        {
+          "const": "No Sage, MPFI, PARI, Singular, GAP, or Maxima runtime fallback is authorized."
+        }
+      ]
+    },
+    "assessmentContract": {
+      "const": "sagejs-m2-bounded-feasibility-v1"
+    },
+    "reviewState": {
+      "const": "independently-reviewed-awaiting-integration"
+    },
+    "evidenceAuthority": {
+      "type": "object",
+      "required": [
+        "sageSemantics",
+        "scope",
+        "representation",
+        "providerClues",
+        "limitations"
+      ],
+      "properties": {
+        "sageSemantics": {
+          "const": "pinned Sage 10.9 offline oracle on compute-vm"
+        },
+        "scope": {
+          "const": "frozen M1 reviewed cluster, canonical operations, and authoritative public-symbol occurrences"
+        },
+        "representation": {
+          "const": "installed Sage Cython source, ELF direct dependencies/undefined symbols, and current Sage.js source receipts"
+        },
+        "providerClues": {
+          "const": "exact selected-module static frame; zero historical and zero focused clues"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "const": "ELF undefined symbols establish a native library boundary, not which selected Python method caused each call."
+            },
+            {
+              "const": "The source scan establishes absent Sage-compatible public interval parent/element APIs; it does not deny the bundled mpmath.iv interval representation."
+            },
+            {
+              "const": "FLINT Arb/ACB use midpoint-radius balls, while Sage ComplexIntervalField elements are axis-aligned products of MPFI endpoint intervals; equivalence requires an explicit conversion and rounding contract."
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "scopeReceipt": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "counts"
+      ],
+      "properties": {
+        "path": {
+          "const": "scope.json"
+        },
+        "bytes": {
+          "const": 27963
+        },
+        "sha256": {
+          "const": "c030b86cb631b772b52c0be520184232fb68586087d80d5aca277da452812973"
+        },
+        "counts": {
+          "type": "object",
+          "required": [
+            "operations",
+            "occurrences",
+            "historicalProviderClues",
+            "focusedProviderClues"
+          ],
+          "properties": {
+            "operations": {
+              "const": 16
+            },
+            "occurrences": {
+              "const": 16
+            },
+            "historicalProviderClues": {
+              "const": 0
+            },
+            "focusedProviderClues": {
+              "const": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "measurementReceipt": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "cases",
+        "passed",
+        "totalWallNanoseconds",
+        "peakRssKilobytes"
+      ],
+      "properties": {
+        "path": {
+          "const": "measurement.json"
+        },
+        "bytes": {
+          "const": 15084
+        },
+        "sha256": {
+          "const": "7ee49913e9f5c4ce50fdfdb4c1a403a4e20178ddae8b703c531d42449a3cfc6b"
+        },
+        "cases": {
+          "const": 9
+        },
+        "passed": {
+          "const": 9
+        },
+        "totalWallNanoseconds": {
+          "const": 3185226720
+        },
+        "peakRssKilobytes": {
+          "const": 113408
+        }
+      },
+      "additionalProperties": false
+    },
+    "boundaryReceipt": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "measuredCommit",
+        "undefinedArithmeticSymbols"
+      ],
+      "properties": {
+        "path": {
+          "const": "boundary.json"
+        },
+        "bytes": {
+          "const": 7529
+        },
+        "sha256": {
+          "const": "56151329739463310a49c11f9b99f672149f524474382eb2a657419d0a5ba7e7"
+        },
+        "measuredCommit": {
+          "const": "48eb3955c86956bd05d2d0e553ff009916d9a446"
+        },
+        "undefinedArithmeticSymbols": {
+          "const": 54
+        }
+      },
+      "additionalProperties": false
+    },
+    "differentialReceipt": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "rows",
+        "allOverlap"
+      ],
+      "properties": {
+        "path": {
+          "const": "differential.json"
+        },
+        "bytes": {
+          "const": 1791
+        },
+        "sha256": {
+          "const": "22104cbf628ed224feb68989b031b44c1fb33ee063643a4382b80d25a086e287"
+        },
+        "rows": {
+          "const": 7
+        },
+        "allOverlap": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "reviewReceipt": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "decision",
+        "reviewer",
+        "reviewedCommit",
+        "reviewedEvidenceCommit"
+      ],
+      "properties": {
+        "path": {
+          "const": "review-receipt.json"
+        },
+        "bytes": {
+          "const": 1279
+        },
+        "sha256": {
+          "const": "22f6b1b38c78f121cc8dab594a9dd3c7f4344927224b68792d62cd2ec826d294"
+        },
+        "decision": {
+          "const": "accepted"
+        },
+        "reviewer": {
+          "const": "/root/review_complex_interval"
+        },
+        "reviewedCommit": {
+          "const": "16f7a7dfed4936d7881635ace5ef38585e47f010"
+        },
+        "reviewedEvidenceCommit": {
+          "const": "16f7a7dfed4936d7881635ace5ef38585e47f010"
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "exactScopeBound",
+        "sageOracleComplete",
+        "everyOperationHasSemanticCase",
+        "representationBoundaryMeasured",
+        "portableFallbackDifferential",
+        "providerFrameClosed",
+        "workPackagesClosed",
+        "resourceAndPlatformPlansComplete",
+        "evidenceScriptsReceiptBound",
+        "reviewedDispositionCandidate"
+      ],
+      "properties": {
+        "exactScopeBound": {
+          "const": true
+        },
+        "sageOracleComplete": {
+          "const": true
+        },
+        "everyOperationHasSemanticCase": {
+          "const": true
+        },
+        "representationBoundaryMeasured": {
+          "const": true
+        },
+        "portableFallbackDifferential": {
+          "const": true
+        },
+        "providerFrameClosed": {
+          "const": true
+        },
+        "workPackagesClosed": {
+          "const": true
+        },
+        "resourceAndPlatformPlansComplete": {
+          "const": true
+        },
+        "evidenceScriptsReceiptBound": {
+          "const": true
+        },
+        "reviewedDispositionCandidate": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

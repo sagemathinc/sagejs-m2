@@ -1,0 +1,72 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-complex-interval",
+  "title": "M2 ComplexIntervalField feasibility",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Bind clu-002045 exact authority and deliver either a complete portable ComplexIntervalField implementation or a reviewed bounded-feasibility result with closed work packages",
+  "base_commit": "13c5a85b97e7d0242266487690a9eab1b8970f72",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-002045/"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "docs/sage-compatibility/cluster-m1.review.json",
+    "Sage 10.9 complex_interval_field.py"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 ComplexIntervalField semantics on compute-vm",
+      "Independent mpmath/decimal interval invariants where applicable"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 31.74,
+      "started_at": "2026-08-16T15:25:31.412Z",
+      "commit": "c6a325caddd8718296ecdadcbcb41d2959ab16ef",
+      "workspace_fingerprint": "2bdc457011e44c5c1e16ddcce07477f66833f80069aab8d71dcc3dc0e8c28a24",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1300.678,
+      "started_at": "2026-08-16T15:26:06.249Z",
+      "commit": "c6a325caddd8718296ecdadcbcb41d2959ab16ef",
+      "workspace_fingerprint": "2bdc457011e44c5c1e16ddcce07477f66833f80069aab8d71dcc3dc0e8c28a24",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently approved bounded-feasibility result for clu-002045. It binds all 16 operations/occurrences, nine Sage 10.9 semantic cases, the MPFI native boundary, the bundled mpmath.iv portable fallback with exact probe/commit/command hashes, seven differential endpoint comparisons, four platform plans, and seven closed work packages. Every generated assessment gate is true.",
+    "risks": [
+      "The source-owned mpmath.iv fallback is semantically promising but the measured 10,000-step 53-bit chain takes about 10 seconds; performance work remains explicit.",
+      "Sage-compatible parent, coercion, edge-case, and question-mark printing semantics remain unimplemented and must not be confused with the existing mpmath.iv representation."
+    ],
+    "next_steps": [
+      "Integration lane should merge the reviewed evidence and bind it into the pilot-wide disposition overlay without promoting it to an implementation.",
+      "Future implementation should execute the seven dependency-ordered packages and require Linux x64/arm64, Windows x64, and macOS arm64 fallback validation."
+    ]
+  }
+}
