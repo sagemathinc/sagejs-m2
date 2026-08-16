@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-005850",
+  "dispositionCandidate": "bounded-feasibility",
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "reason": "The frozen cluster is a 29-operation cross-representation polynomial contract, not one coefficient method. Sage.js can construct unified QQ multivariate polynomials, but 13 of 14 common multivariate element/ring methods are absent, all eight selected module paths and all 29 exact symbols are absent, and the remaining surface spans noncommutative Singular polynomials, p-adic serialization, generic dense polynomials, NTL modular polynomials, and MPFR real polynomials."
+  },
+  "architectureDecision": {
+    "result": "unified-ordinary-python-polynomial-contract-with-focused-provider-boundaries",
+    "existingReusableCapabilities": [
+      "unified univariate and commutative multivariate polynomial parents over QQ, ZZ, finite fields, modular rings, and approximate real fields",
+      "FLINT-backed polynomial storage with ordinary Python public contracts",
+      "existing GMP, MPFR, and cross-platform native-package infrastructure",
+      "source-transparent native compilation with same-source dynamic fallbacks"
+    ],
+    "missingFoundation": [
+      "13 common coefficient, monomial, predicate, and ring operations on the unified multivariate type",
+      "noncommutative plural/g-algebra representation and semantics",
+      "p-adic dense polynomial representation and precision-preserving pickle constructor",
+      "generic, NTL modular, and MPFR-real constructor compatibility routes",
+      "provider-free replacements for selected libSingular element and ring behavior"
+    ],
+    "duplicationDecision": "Implement common commutative operations once on the unified multivariate representation. Do not reproduce Sage's representation-specific public classes or retain Singular as a runtime fallback. Preserve focused NTL/MPFR semantics only through declared cross-platform boundaries with correct ordinary fallbacks."
+  },
+  "measuredBlockers": [
+    {
+      "id": "scope-is-cross-representation",
+      "summary": "Exact frozen authority binds 29 operations and 29 occurrences across eight modules; the named coefficient method is only one representative."
+    },
+    {
+      "id": "exact-public-surface-absent",
+      "summary": "Five fresh Sage.js processes find all eight selected module paths and all 29 selected exact symbols absent."
+    },
+    {
+      "id": "unified-contract-mostly-absent",
+      "summary": "A fully built Sage.js runtime constructs QQ multivariate polynomials, but only univariate_polynomial is present among fourteen common element/ring methods; the other thirteen raise AttributeError."
+    },
+    {
+      "id": "provider-boundaries-are-real",
+      "summary": "Exact ELF interposition observes 13 selected Singular ring changes, 130 NTL calls in make_element, 16 MPFR calls in the real constructor, and base-ring GMP/MPFR calls in symbolic generic cases."
+    },
+    {
+      "id": "pilot-is-neighbor-only",
+      "summary": "The passing pilot executes MPolynomial_libsingular.__deepcopy__ and none of the 29 selected operations."
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": ["singular", "pari", "gap", "whole Sage", "subprocess CAS"],
+    "runtimeDecision": "reject-forbidden-whole-cas-runtime-and-fallback",
+    "offlineOraclePolicy": "Pinned Sage 10.9 and its providers may generate normalized fixtures and certificates only.",
+    "focusedProviders": {
+      "gmp": "reuse only as the existing arithmetic primitive or through declared generated wrappers",
+      "mpfr": "reuse through the existing real-field boundary with native Windows and dynamic fallback receipts",
+      "ntl": "eligible only after an explicit cross-platform dependency decision and a correct capability-off fallback"
+    },
+    "clueDispositionPolicy": "Every one of the 579 static clues is retained. Clues inside exact selected definition ranges are direct-source clues; all others remain module-neighbor clues and are not promoted to selected-call proof."
+  },
+  "workPackages": [
+    {
+      "id": "clu-005850-wp1-common-multivariate",
+      "title": "Unified commutative and noncommutative multivariate element contract",
+      "operationPrefixes": [
+        "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.",
+        "sage.rings.polynomial.plural.NCPolynomial_plural."
+      ],
+      "operationNames": [],
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 10, "high": 18},
+      "deliverables": [
+        "single ordinary-Python commutative coefficient/monomial/predicate implementation over the unified representation",
+        "exact dictionary, list, monomial, absent, zero, constant, deprecated-alias, and error semantics",
+        "noncommutative plural representation decision and equivalent coefficient/monomial semantics",
+        "representation-independent normalized fixtures for all eighteen selected element operations"
+      ]
+    },
+    {
+      "id": "clu-005850-wp2-monomial-ring",
+      "title": "Provider-free monomial ring operations",
+      "operationPrefixes": ["sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular."],
+      "operationNames": [],
+      "dependsOn": ["clu-005850-wp1-common-multivariate"],
+      "estimateImplementerDays": {"low": 6, "high": 10},
+      "deliverables": [
+        "ordinary exponent-vector divisors, divides, LCM, coprimality, quotient, and reduction algorithms",
+        "coefficient-preserving quotient and reduction certificates",
+        "zero, unit, incompatible-parent, nonmonomial, and ordering fixtures",
+        "zero Singular runtime-call receipt"
+      ]
+    },
+    {
+      "id": "clu-005850-wp3-constructors",
+      "title": "P-adic, generic, NTL modular, and MPFR-real constructors",
+      "operationPrefixes": [],
+      "operationNames": [
+        "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+        "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+        "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+        "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense"
+      ],
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 8, "high": 14},
+      "deliverables": [
+        "precision-preserving p-adic dense polynomial state and versioned constructor",
+        "generic coefficient-list constructor routed to the unified polynomial parent",
+        "composite-modulus dense polynomial semantics with reviewed NTL capability and fallback",
+        "MPFR-real construction, precision, rounding, serialization, and native Windows receipts"
+      ]
+    },
+    {
+      "id": "clu-005850-wp4-polydict-primitive",
+      "title": "Monomial exponent primitive",
+      "operationPrefixes": [],
+      "operationNames": ["sage.rings.polynomial.polydict.monomial_exponent"],
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 1, "high": 2},
+      "deliverables": [
+        "ordinary Python single-term coefficient-one validation",
+        "exact exponent tuple return and nonmonomial errors",
+        "differential fixtures for dimensions, coefficient parents, and zero dictionaries"
+      ]
+    },
+    {
+      "id": "clu-005850-wp5-provider-closure",
+      "title": "Provider architecture and capability closure",
+      "operationPrefixes": [],
+      "operationNames": [],
+      "dependsOn": ["clu-005850-wp1-common-multivariate", "clu-005850-wp2-monomial-ring", "clu-005850-wp3-constructors"],
+      "estimateImplementerDays": {"low": 8, "high": 14},
+      "deliverables": [
+        "zero Singular/PARI/GAP runtime and fallback audit",
+        "declared NTL/MPFR/GMP provider decisions with native Windows support",
+        "forced capability-off dynamic fallback receipts",
+        "all 579 static-clue dispositions and selected-call interposition receipts"
+      ]
+    },
+    {
+      "id": "clu-005850-wp6-acceptance",
+      "title": "Complete differential, benchmark, resource, and platform closure",
+      "operationPrefixes": [],
+      "operationNames": [],
+      "dependsOn": ["clu-005850-wp2-monomial-ring", "clu-005850-wp3-constructors", "clu-005850-wp4-polydict-primitive", "clu-005850-wp5-provider-closure"],
+      "estimateImplementerDays": {"low": 5, "high": 9},
+      "deliverables": [
+        "all 29 operation and occurrence differential receipts",
+        "Sage-compatible parents, representations, warnings, errors, and serialization certificates",
+        "Linux x64/arm64, native Windows x64, and macOS arm64 receipts",
+        "benchmark ladder, sustained memory, disk, timeout, and output-equivalence receipts"
+      ]
+    }
+  ],
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "termCounts": [8, 32, 128, 512, 2048],
+      "variableCounts": [1, 2, 4, 8],
+      "coefficientDomains": ["ZZ", "QQ", "GF(7)", "Zmod(16)", "RR", "p-adic"],
+      "fixedSeed": 5850,
+      "warmupRuns": 2,
+      "measuredRuns": 7,
+      "metrics": ["wallNanoseconds", "cpuNanoseconds", "peakRssBytes", "outputSha256", "certificateSha256"]
+    },
+    "resourceEnvelopePerLargestCase": {
+      "elapsedSeconds": 600,
+      "cpuCores": 8,
+      "rssMiB": 8192,
+      "diskMiB": 4096
+    },
+    "platformPolicy": {
+      "linuxX64": "required",
+      "linuxArm64": "required",
+      "nativeWindowsX64": "required",
+      "macosArm64": "required",
+      "dynamicFallback": "required and forced in tests",
+      "forbiddenFallbacks": ["Singular", "PARI", "GAP", "whole Sage", "subprocess CAS", "WSL", "MSYS2", "MinGW"]
+    }
+  }
+}

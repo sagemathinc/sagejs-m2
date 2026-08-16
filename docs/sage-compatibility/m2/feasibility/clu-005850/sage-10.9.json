@@ -1,0 +1,3625 @@
+{
+  "artifactKind": "sagejs-m2-generic-polynomial-contract-sage-oracle",
+  "clusterId": "clu-005850",
+  "execution": {
+    "controllerPython": "3.12.3",
+    "host": {
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "processIsolation": "fresh Sage process per repetition",
+    "repetitions": 5,
+    "timeoutSeconds": 180
+  },
+  "probe": {
+    "bytes": 11834,
+    "path": "probe_case.py",
+    "sha256": "d5347cf72d8a10957a2d120855861de0573257695aefd74e77da980e47bbf03b"
+  },
+  "runs": [
+    {
+      "artifactKind": "sagejs-m2-generic-polynomial-contract-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 77430,
+          "implementation": "polydict",
+          "outputSha256": "9364eefb091416f6dba77d8134d886e5fada41339ae348a2899a882ac574aedf",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 243640,
+          "implementation": "polydict",
+          "outputSha256": "e53e4eb07d9d098acd3c688dc6bc0c712f7d64b7218767f84f13874914aa4970",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 875680,
+          "implementation": "polydict",
+          "outputSha256": "dc59ec09640c854c3c941670d070edb1bdf71b6a4494ca038f22ee44f370be20",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 3043490,
+          "implementation": "polydict",
+          "outputSha256": "e1c59f0aa0d668d503eb2a6fbe5acc9d4b07ee6b16bb0a2fafc478b273736b9e",
+          "terms": 512,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 33770,
+          "implementation": "libsingular",
+          "outputSha256": "9e1c6399775dcdb0016334ce2449bd167942dd07435cd9f99fe2a5f731747058",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 7850,
+          "implementation": "libsingular",
+          "outputSha256": "45688a06d02bce5164896acd57c2f13891242afb23e36d8f56932396c13758b0",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 7600,
+          "implementation": "libsingular",
+          "outputSha256": "1bb5a656f2be78c0f0641135e239b41ae40c1e27a79c94cf27f67b1e24d8fd91",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 24000,
+          "implementation": "libsingular",
+          "outputSha256": "f35bb4dcaff6faadaa0b64e203208c09ea236a4c1611f08ac504eee5850eb465",
+          "terms": 512,
+          "workload": "coefficient"
+        }
+      ],
+      "cases": [
+        {
+          "elapsedNanoseconds": 1238451,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ]
+          ],
+          "resultSha256": "25a07de1682c95b531ceaa34bd3e23eabb3c0c38a458d3ffbf6857fbe86a72ed"
+        },
+        {
+          "elapsedNanoseconds": 495989,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "7",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "c833d1092368ea49078ae7bfc8a661113c15d7b36f92406f64789b01a5906eea"
+        },
+        {
+          "elapsedNanoseconds": 177879359,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+          "result": [
+            [
+              "values",
+              [
+                {
+                  "parent": "Symbolic Ring",
+                  "repr": "1 == 1",
+                  "type": "sage.symbolic.expression.Expression"
+                },
+                false
+              ]
+            ],
+            [
+              "warnings",
+              [
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ],
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ]
+              ]
+            ]
+          ],
+          "resultSha256": "18690d00cf866ca4e8f2428f7e900b634cc6ec00b17a8c276b4799dee11e36da"
+        },
+        {
+          "elapsedNanoseconds": 463760,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "2 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "6f4e2325630a7b3f6ce2e53c4f5b67830aa27dbaa4f15f768e1280a4375924be"
+        },
+        {
+          "elapsedNanoseconds": 559250,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 441340,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "3",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "e91b7f3699634f50495381ce93018c8b1d23bed8cca07c56309c64b816c8e5fd"
+        },
+        {
+          "elapsedNanoseconds": 2330,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "7",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "5",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "2",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "3",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ]
+          ],
+          "resultSha256": "2daf72725fd2bb65e5f852ce97268b204445598f7a3ac994c099559beab1e234"
+        },
+        {
+          "elapsedNanoseconds": 1348280,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Symbolic Ring",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "fa4020911c008a5993d330504ccc227b2df4dd5b1ec816e4459ab229a10374e8"
+        },
+        {
+          "elapsedNanoseconds": 26580,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "934b815b40bea046075035db1fba790b27cecc70b4fb7cc05505415746051951"
+        },
+        {
+          "elapsedNanoseconds": 7640,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 5040,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm",
+          "result": {
+            "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+            "repr": "x^2*y^3",
+            "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+          },
+          "resultSha256": "3e81badaf95bd0be9114e333f542cd9b4a41af16dee43c59cf92ffa7b8adb091"
+        },
+        {
+          "elapsedNanoseconds": 5010,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 19030,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "3*x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "e5a0b7f1e5d1b3fce1c18099a3bf4a39aa847c8286a656eac3e24ef4071af833"
+        },
+        {
+          "elapsedNanoseconds": 7710,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce",
+          "result": [
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x^2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "97e71ca9e6a0cfc96762ed86c950f432bae5fc7b89eba77c1cc9fd41534d9bff"
+        },
+        {
+          "elapsedNanoseconds": 22490,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "3eb20fbe3d3e62c719e4d4b840f5c73a6fedd64ef3452a9792ce41eeb3dc1d39"
+        },
+        {
+          "elapsedNanoseconds": 50860,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 17130,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 16740,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 6980,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "3",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "90f991980c865ea7e229211ed5b265d5869981589752edd37553068471f032f3"
+        },
+        {
+          "elapsedNanoseconds": 10060,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "2",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "28835422d81e1b3b42f747834ed3dbd6d9a6793a4c800d8106927ff71a8ad0c6"
+        },
+        {
+          "elapsedNanoseconds": 82670,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Rational Field",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_rational_flint.Polynomial_rational_flint"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "9f4b77a89f85435c34ee77404453f585064d9eededea2cb8988b19b68cfaa0f3"
+        },
+        {
+          "elapsedNanoseconds": 42370,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 16690,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 8950,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "6738707d3f69fbe9d5efa5cb50b7799ed0e552d9885f9451f869f15e64277f44"
+        },
+        {
+          "elapsedNanoseconds": 106340,
+          "publicName": "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in t over 5-adic Ring with capped relative precision 20",
+              "repr": "(5^2 + O(5^22))*t^2 + (5 + O(5^21))*t + 1 + O(5^20)",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_dense_padic_ring_capped_relative_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "unknown pickling version"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "ae297497ccba9b6d5fda9665b865f3c5ea00e5266af5d02db4c2d81a2842bd9f"
+        },
+        {
+          "elapsedNanoseconds": 13490,
+          "publicName": "sage.rings.polynomial.polydict.monomial_exponent",
+          "result": [
+            {
+              "parent": null,
+              "repr": "(2, 1)",
+              "type": "sage.rings.polynomial.polydict.ETuple"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "d8604a81ce26eed0e6896796573f7c5a79eecb7d9f4fc052a4fe9f726bce63e7"
+        },
+        {
+          "elapsedNanoseconds": 156170,
+          "publicName": "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+          "result": {
+            "parent": "Univariate Polynomial Ring in u over Symbolic Ring",
+            "repr": "3*u^2 + 2*u + 1",
+            "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+          },
+          "resultSha256": "798b29145926afbc14352bd1f1573a6f8e07a2ae8179a8e20224e701a458a627"
+        },
+        {
+          "elapsedNanoseconds": 83690,
+          "publicName": "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+          "result": {
+            "parent": "Univariate Polynomial Ring in n over Ring of integers modulo 16 (using NTL)",
+            "repr": "3*n^2 + 2*n + 1",
+            "type": "sage.rings.polynomial.polynomial_modn_dense_ntl.Polynomial_dense_modn_ntl_zz"
+          },
+          "resultSha256": "7d9fd14bb2b2b7a18361b1fa55cd177bbcbbc5dcbb8446c320332ee9f2b3fb48"
+        },
+        {
+          "elapsedNanoseconds": 104940,
+          "publicName": "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense",
+          "result": {
+            "parent": "Univariate Polynomial Ring in r over Real Field with 53 bits of precision",
+            "repr": "3.25000000000000*r^2 + 2.00000000000000*r + 1.00000000000000",
+            "type": "sage.rings.polynomial.polynomial_real_mpfr_dense.PolynomialRealDense"
+          },
+          "resultSha256": "7d2feff16dab6cf7bc6461dc5efb7d7861fe4a71f316b83ae56c4629153ec993"
+        }
+      ],
+      "maxRssKilobytes": 230576,
+      "pythonVersion": "3.12.13",
+      "repetition": 0,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-generic-polynomial-contract-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 82020,
+          "implementation": "polydict",
+          "outputSha256": "9364eefb091416f6dba77d8134d886e5fada41339ae348a2899a882ac574aedf",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 245569,
+          "implementation": "polydict",
+          "outputSha256": "e53e4eb07d9d098acd3c688dc6bc0c712f7d64b7218767f84f13874914aa4970",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 853470,
+          "implementation": "polydict",
+          "outputSha256": "dc59ec09640c854c3c941670d070edb1bdf71b6a4494ca038f22ee44f370be20",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 3107460,
+          "implementation": "polydict",
+          "outputSha256": "e1c59f0aa0d668d503eb2a6fbe5acc9d4b07ee6b16bb0a2fafc478b273736b9e",
+          "terms": 512,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 39950,
+          "implementation": "libsingular",
+          "outputSha256": "9e1c6399775dcdb0016334ce2449bd167942dd07435cd9f99fe2a5f731747058",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 8680,
+          "implementation": "libsingular",
+          "outputSha256": "45688a06d02bce5164896acd57c2f13891242afb23e36d8f56932396c13758b0",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 11400,
+          "implementation": "libsingular",
+          "outputSha256": "1bb5a656f2be78c0f0641135e239b41ae40c1e27a79c94cf27f67b1e24d8fd91",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 20300,
+          "implementation": "libsingular",
+          "outputSha256": "f35bb4dcaff6faadaa0b64e203208c09ea236a4c1611f08ac504eee5850eb465",
+          "terms": 512,
+          "workload": "coefficient"
+        }
+      ],
+      "cases": [
+        {
+          "elapsedNanoseconds": 1263000,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ]
+          ],
+          "resultSha256": "25a07de1682c95b531ceaa34bd3e23eabb3c0c38a458d3ffbf6857fbe86a72ed"
+        },
+        {
+          "elapsedNanoseconds": 424750,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "7",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "c833d1092368ea49078ae7bfc8a661113c15d7b36f92406f64789b01a5906eea"
+        },
+        {
+          "elapsedNanoseconds": 186923999,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+          "result": [
+            [
+              "values",
+              [
+                {
+                  "parent": "Symbolic Ring",
+                  "repr": "1 == 1",
+                  "type": "sage.symbolic.expression.Expression"
+                },
+                false
+              ]
+            ],
+            [
+              "warnings",
+              [
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ],
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ]
+              ]
+            ]
+          ],
+          "resultSha256": "18690d00cf866ca4e8f2428f7e900b634cc6ec00b17a8c276b4799dee11e36da"
+        },
+        {
+          "elapsedNanoseconds": 454320,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "2 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "6f4e2325630a7b3f6ce2e53c4f5b67830aa27dbaa4f15f768e1280a4375924be"
+        },
+        {
+          "elapsedNanoseconds": 510330,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 448650,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "3",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "e91b7f3699634f50495381ce93018c8b1d23bed8cca07c56309c64b816c8e5fd"
+        },
+        {
+          "elapsedNanoseconds": 2360,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "7",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "5",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "2",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "3",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ]
+          ],
+          "resultSha256": "2daf72725fd2bb65e5f852ce97268b204445598f7a3ac994c099559beab1e234"
+        },
+        {
+          "elapsedNanoseconds": 1393240,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Symbolic Ring",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "fa4020911c008a5993d330504ccc227b2df4dd5b1ec816e4459ab229a10374e8"
+        },
+        {
+          "elapsedNanoseconds": 27790,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "934b815b40bea046075035db1fba790b27cecc70b4fb7cc05505415746051951"
+        },
+        {
+          "elapsedNanoseconds": 10500,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 4990,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm",
+          "result": {
+            "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+            "repr": "x^2*y^3",
+            "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+          },
+          "resultSha256": "3e81badaf95bd0be9114e333f542cd9b4a41af16dee43c59cf92ffa7b8adb091"
+        },
+        {
+          "elapsedNanoseconds": 5610,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 21160,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "3*x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "e5a0b7f1e5d1b3fce1c18099a3bf4a39aa847c8286a656eac3e24ef4071af833"
+        },
+        {
+          "elapsedNanoseconds": 9510,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce",
+          "result": [
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x^2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "97e71ca9e6a0cfc96762ed86c950f432bae5fc7b89eba77c1cc9fd41534d9bff"
+        },
+        {
+          "elapsedNanoseconds": 23710,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "3eb20fbe3d3e62c719e4d4b840f5c73a6fedd64ef3452a9792ce41eeb3dc1d39"
+        },
+        {
+          "elapsedNanoseconds": 51510,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 18290,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 13130,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 6350,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "3",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "90f991980c865ea7e229211ed5b265d5869981589752edd37553068471f032f3"
+        },
+        {
+          "elapsedNanoseconds": 13990,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "2",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "28835422d81e1b3b42f747834ed3dbd6d9a6793a4c800d8106927ff71a8ad0c6"
+        },
+        {
+          "elapsedNanoseconds": 104230,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Rational Field",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_rational_flint.Polynomial_rational_flint"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "9f4b77a89f85435c34ee77404453f585064d9eededea2cb8988b19b68cfaa0f3"
+        },
+        {
+          "elapsedNanoseconds": 45520,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 16420,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 9550,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "6738707d3f69fbe9d5efa5cb50b7799ed0e552d9885f9451f869f15e64277f44"
+        },
+        {
+          "elapsedNanoseconds": 137270,
+          "publicName": "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in t over 5-adic Ring with capped relative precision 20",
+              "repr": "(5^2 + O(5^22))*t^2 + (5 + O(5^21))*t + 1 + O(5^20)",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_dense_padic_ring_capped_relative_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "unknown pickling version"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "ae297497ccba9b6d5fda9665b865f3c5ea00e5266af5d02db4c2d81a2842bd9f"
+        },
+        {
+          "elapsedNanoseconds": 14530,
+          "publicName": "sage.rings.polynomial.polydict.monomial_exponent",
+          "result": [
+            {
+              "parent": null,
+              "repr": "(2, 1)",
+              "type": "sage.rings.polynomial.polydict.ETuple"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "d8604a81ce26eed0e6896796573f7c5a79eecb7d9f4fc052a4fe9f726bce63e7"
+        },
+        {
+          "elapsedNanoseconds": 161940,
+          "publicName": "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+          "result": {
+            "parent": "Univariate Polynomial Ring in u over Symbolic Ring",
+            "repr": "3*u^2 + 2*u + 1",
+            "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+          },
+          "resultSha256": "798b29145926afbc14352bd1f1573a6f8e07a2ae8179a8e20224e701a458a627"
+        },
+        {
+          "elapsedNanoseconds": 85640,
+          "publicName": "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+          "result": {
+            "parent": "Univariate Polynomial Ring in n over Ring of integers modulo 16 (using NTL)",
+            "repr": "3*n^2 + 2*n + 1",
+            "type": "sage.rings.polynomial.polynomial_modn_dense_ntl.Polynomial_dense_modn_ntl_zz"
+          },
+          "resultSha256": "7d9fd14bb2b2b7a18361b1fa55cd177bbcbbc5dcbb8446c320332ee9f2b3fb48"
+        },
+        {
+          "elapsedNanoseconds": 123750,
+          "publicName": "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense",
+          "result": {
+            "parent": "Univariate Polynomial Ring in r over Real Field with 53 bits of precision",
+            "repr": "3.25000000000000*r^2 + 2.00000000000000*r + 1.00000000000000",
+            "type": "sage.rings.polynomial.polynomial_real_mpfr_dense.PolynomialRealDense"
+          },
+          "resultSha256": "7d2feff16dab6cf7bc6461dc5efb7d7861fe4a71f316b83ae56c4629153ec993"
+        }
+      ],
+      "maxRssKilobytes": 230740,
+      "pythonVersion": "3.12.13",
+      "repetition": 1,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-generic-polynomial-contract-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 80670,
+          "implementation": "polydict",
+          "outputSha256": "9364eefb091416f6dba77d8134d886e5fada41339ae348a2899a882ac574aedf",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 263370,
+          "implementation": "polydict",
+          "outputSha256": "e53e4eb07d9d098acd3c688dc6bc0c712f7d64b7218767f84f13874914aa4970",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 821820,
+          "implementation": "polydict",
+          "outputSha256": "dc59ec09640c854c3c941670d070edb1bdf71b6a4494ca038f22ee44f370be20",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 4113130,
+          "implementation": "polydict",
+          "outputSha256": "e1c59f0aa0d668d503eb2a6fbe5acc9d4b07ee6b16bb0a2fafc478b273736b9e",
+          "terms": 512,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 37160,
+          "implementation": "libsingular",
+          "outputSha256": "9e1c6399775dcdb0016334ce2449bd167942dd07435cd9f99fe2a5f731747058",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 9710,
+          "implementation": "libsingular",
+          "outputSha256": "45688a06d02bce5164896acd57c2f13891242afb23e36d8f56932396c13758b0",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 8260,
+          "implementation": "libsingular",
+          "outputSha256": "1bb5a656f2be78c0f0641135e239b41ae40c1e27a79c94cf27f67b1e24d8fd91",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 17960,
+          "implementation": "libsingular",
+          "outputSha256": "f35bb4dcaff6faadaa0b64e203208c09ea236a4c1611f08ac504eee5850eb465",
+          "terms": 512,
+          "workload": "coefficient"
+        }
+      ],
+      "cases": [
+        {
+          "elapsedNanoseconds": 1283190,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ]
+          ],
+          "resultSha256": "25a07de1682c95b531ceaa34bd3e23eabb3c0c38a458d3ffbf6857fbe86a72ed"
+        },
+        {
+          "elapsedNanoseconds": 405010,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "7",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "c833d1092368ea49078ae7bfc8a661113c15d7b36f92406f64789b01a5906eea"
+        },
+        {
+          "elapsedNanoseconds": 197397548,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+          "result": [
+            [
+              "values",
+              [
+                {
+                  "parent": "Symbolic Ring",
+                  "repr": "1 == 1",
+                  "type": "sage.symbolic.expression.Expression"
+                },
+                false
+              ]
+            ],
+            [
+              "warnings",
+              [
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ],
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ]
+              ]
+            ]
+          ],
+          "resultSha256": "18690d00cf866ca4e8f2428f7e900b634cc6ec00b17a8c276b4799dee11e36da"
+        },
+        {
+          "elapsedNanoseconds": 474740,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "2 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "6f4e2325630a7b3f6ce2e53c4f5b67830aa27dbaa4f15f768e1280a4375924be"
+        },
+        {
+          "elapsedNanoseconds": 496250,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 1993320,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "3",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "e91b7f3699634f50495381ce93018c8b1d23bed8cca07c56309c64b816c8e5fd"
+        },
+        {
+          "elapsedNanoseconds": 4080,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "7",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "5",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "2",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "3",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ]
+          ],
+          "resultSha256": "2daf72725fd2bb65e5f852ce97268b204445598f7a3ac994c099559beab1e234"
+        },
+        {
+          "elapsedNanoseconds": 1929460,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Symbolic Ring",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "fa4020911c008a5993d330504ccc227b2df4dd5b1ec816e4459ab229a10374e8"
+        },
+        {
+          "elapsedNanoseconds": 31370,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "934b815b40bea046075035db1fba790b27cecc70b4fb7cc05505415746051951"
+        },
+        {
+          "elapsedNanoseconds": 8320,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 5220,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm",
+          "result": {
+            "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+            "repr": "x^2*y^3",
+            "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+          },
+          "resultSha256": "3e81badaf95bd0be9114e333f542cd9b4a41af16dee43c59cf92ffa7b8adb091"
+        },
+        {
+          "elapsedNanoseconds": 6610,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 24490,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "3*x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "e5a0b7f1e5d1b3fce1c18099a3bf4a39aa847c8286a656eac3e24ef4071af833"
+        },
+        {
+          "elapsedNanoseconds": 8880,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce",
+          "result": [
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x^2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "97e71ca9e6a0cfc96762ed86c950f432bae5fc7b89eba77c1cc9fd41534d9bff"
+        },
+        {
+          "elapsedNanoseconds": 26380,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "3eb20fbe3d3e62c719e4d4b840f5c73a6fedd64ef3452a9792ce41eeb3dc1d39"
+        },
+        {
+          "elapsedNanoseconds": 73500,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 22980,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 13880,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 6540,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "3",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "90f991980c865ea7e229211ed5b265d5869981589752edd37553068471f032f3"
+        },
+        {
+          "elapsedNanoseconds": 19290,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "2",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "28835422d81e1b3b42f747834ed3dbd6d9a6793a4c800d8106927ff71a8ad0c6"
+        },
+        {
+          "elapsedNanoseconds": 122630,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Rational Field",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_rational_flint.Polynomial_rational_flint"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "9f4b77a89f85435c34ee77404453f585064d9eededea2cb8988b19b68cfaa0f3"
+        },
+        {
+          "elapsedNanoseconds": 53050,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 17790,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 9690,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "6738707d3f69fbe9d5efa5cb50b7799ed0e552d9885f9451f869f15e64277f44"
+        },
+        {
+          "elapsedNanoseconds": 177870,
+          "publicName": "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in t over 5-adic Ring with capped relative precision 20",
+              "repr": "(5^2 + O(5^22))*t^2 + (5 + O(5^21))*t + 1 + O(5^20)",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_dense_padic_ring_capped_relative_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "unknown pickling version"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "ae297497ccba9b6d5fda9665b865f3c5ea00e5266af5d02db4c2d81a2842bd9f"
+        },
+        {
+          "elapsedNanoseconds": 17100,
+          "publicName": "sage.rings.polynomial.polydict.monomial_exponent",
+          "result": [
+            {
+              "parent": null,
+              "repr": "(2, 1)",
+              "type": "sage.rings.polynomial.polydict.ETuple"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "d8604a81ce26eed0e6896796573f7c5a79eecb7d9f4fc052a4fe9f726bce63e7"
+        },
+        {
+          "elapsedNanoseconds": 215640,
+          "publicName": "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+          "result": {
+            "parent": "Univariate Polynomial Ring in u over Symbolic Ring",
+            "repr": "3*u^2 + 2*u + 1",
+            "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+          },
+          "resultSha256": "798b29145926afbc14352bd1f1573a6f8e07a2ae8179a8e20224e701a458a627"
+        },
+        {
+          "elapsedNanoseconds": 103630,
+          "publicName": "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+          "result": {
+            "parent": "Univariate Polynomial Ring in n over Ring of integers modulo 16 (using NTL)",
+            "repr": "3*n^2 + 2*n + 1",
+            "type": "sage.rings.polynomial.polynomial_modn_dense_ntl.Polynomial_dense_modn_ntl_zz"
+          },
+          "resultSha256": "7d9fd14bb2b2b7a18361b1fa55cd177bbcbbc5dcbb8446c320332ee9f2b3fb48"
+        },
+        {
+          "elapsedNanoseconds": 121190,
+          "publicName": "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense",
+          "result": {
+            "parent": "Univariate Polynomial Ring in r over Real Field with 53 bits of precision",
+            "repr": "3.25000000000000*r^2 + 2.00000000000000*r + 1.00000000000000",
+            "type": "sage.rings.polynomial.polynomial_real_mpfr_dense.PolynomialRealDense"
+          },
+          "resultSha256": "7d2feff16dab6cf7bc6461dc5efb7d7861fe4a71f316b83ae56c4629153ec993"
+        }
+      ],
+      "maxRssKilobytes": 230544,
+      "pythonVersion": "3.12.13",
+      "repetition": 2,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-generic-polynomial-contract-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 94731,
+          "implementation": "polydict",
+          "outputSha256": "9364eefb091416f6dba77d8134d886e5fada41339ae348a2899a882ac574aedf",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 297580,
+          "implementation": "polydict",
+          "outputSha256": "e53e4eb07d9d098acd3c688dc6bc0c712f7d64b7218767f84f13874914aa4970",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 839811,
+          "implementation": "polydict",
+          "outputSha256": "dc59ec09640c854c3c941670d070edb1bdf71b6a4494ca038f22ee44f370be20",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 3178070,
+          "implementation": "polydict",
+          "outputSha256": "e1c59f0aa0d668d503eb2a6fbe5acc9d4b07ee6b16bb0a2fafc478b273736b9e",
+          "terms": 512,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 37600,
+          "implementation": "libsingular",
+          "outputSha256": "9e1c6399775dcdb0016334ce2449bd167942dd07435cd9f99fe2a5f731747058",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 7470,
+          "implementation": "libsingular",
+          "outputSha256": "45688a06d02bce5164896acd57c2f13891242afb23e36d8f56932396c13758b0",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 7700,
+          "implementation": "libsingular",
+          "outputSha256": "1bb5a656f2be78c0f0641135e239b41ae40c1e27a79c94cf27f67b1e24d8fd91",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 20900,
+          "implementation": "libsingular",
+          "outputSha256": "f35bb4dcaff6faadaa0b64e203208c09ea236a4c1611f08ac504eee5850eb465",
+          "terms": 512,
+          "workload": "coefficient"
+        }
+      ],
+      "cases": [
+        {
+          "elapsedNanoseconds": 1190900,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ]
+          ],
+          "resultSha256": "25a07de1682c95b531ceaa34bd3e23eabb3c0c38a458d3ffbf6857fbe86a72ed"
+        },
+        {
+          "elapsedNanoseconds": 358160,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "7",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "c833d1092368ea49078ae7bfc8a661113c15d7b36f92406f64789b01a5906eea"
+        },
+        {
+          "elapsedNanoseconds": 228465928,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+          "result": [
+            [
+              "values",
+              [
+                {
+                  "parent": "Symbolic Ring",
+                  "repr": "1 == 1",
+                  "type": "sage.symbolic.expression.Expression"
+                },
+                false
+              ]
+            ],
+            [
+              "warnings",
+              [
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ],
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ]
+              ]
+            ]
+          ],
+          "resultSha256": "18690d00cf866ca4e8f2428f7e900b634cc6ec00b17a8c276b4799dee11e36da"
+        },
+        {
+          "elapsedNanoseconds": 503800,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "2 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "6f4e2325630a7b3f6ce2e53c4f5b67830aa27dbaa4f15f768e1280a4375924be"
+        },
+        {
+          "elapsedNanoseconds": 459280,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 434409,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "3",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "e91b7f3699634f50495381ce93018c8b1d23bed8cca07c56309c64b816c8e5fd"
+        },
+        {
+          "elapsedNanoseconds": 2240,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "7",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "5",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "2",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "3",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ]
+          ],
+          "resultSha256": "2daf72725fd2bb65e5f852ce97268b204445598f7a3ac994c099559beab1e234"
+        },
+        {
+          "elapsedNanoseconds": 1442000,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Symbolic Ring",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "fa4020911c008a5993d330504ccc227b2df4dd5b1ec816e4459ab229a10374e8"
+        },
+        {
+          "elapsedNanoseconds": 27949,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "934b815b40bea046075035db1fba790b27cecc70b4fb7cc05505415746051951"
+        },
+        {
+          "elapsedNanoseconds": 7960,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 4609,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm",
+          "result": {
+            "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+            "repr": "x^2*y^3",
+            "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+          },
+          "resultSha256": "3e81badaf95bd0be9114e333f542cd9b4a41af16dee43c59cf92ffa7b8adb091"
+        },
+        {
+          "elapsedNanoseconds": 6311,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 23131,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "3*x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "e5a0b7f1e5d1b3fce1c18099a3bf4a39aa847c8286a656eac3e24ef4071af833"
+        },
+        {
+          "elapsedNanoseconds": 7420,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce",
+          "result": [
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x^2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "97e71ca9e6a0cfc96762ed86c950f432bae5fc7b89eba77c1cc9fd41534d9bff"
+        },
+        {
+          "elapsedNanoseconds": 24469,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "3eb20fbe3d3e62c719e4d4b840f5c73a6fedd64ef3452a9792ce41eeb3dc1d39"
+        },
+        {
+          "elapsedNanoseconds": 53660,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 19120,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 12869,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 6691,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "3",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "90f991980c865ea7e229211ed5b265d5869981589752edd37553068471f032f3"
+        },
+        {
+          "elapsedNanoseconds": 14409,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "2",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "28835422d81e1b3b42f747834ed3dbd6d9a6793a4c800d8106927ff71a8ad0c6"
+        },
+        {
+          "elapsedNanoseconds": 103220,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Rational Field",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_rational_flint.Polynomial_rational_flint"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "9f4b77a89f85435c34ee77404453f585064d9eededea2cb8988b19b68cfaa0f3"
+        },
+        {
+          "elapsedNanoseconds": 63900,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 34731,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 9920,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "6738707d3f69fbe9d5efa5cb50b7799ed0e552d9885f9451f869f15e64277f44"
+        },
+        {
+          "elapsedNanoseconds": 131589,
+          "publicName": "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in t over 5-adic Ring with capped relative precision 20",
+              "repr": "(5^2 + O(5^22))*t^2 + (5 + O(5^21))*t + 1 + O(5^20)",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_dense_padic_ring_capped_relative_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "unknown pickling version"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "ae297497ccba9b6d5fda9665b865f3c5ea00e5266af5d02db4c2d81a2842bd9f"
+        },
+        {
+          "elapsedNanoseconds": 15511,
+          "publicName": "sage.rings.polynomial.polydict.monomial_exponent",
+          "result": [
+            {
+              "parent": null,
+              "repr": "(2, 1)",
+              "type": "sage.rings.polynomial.polydict.ETuple"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "d8604a81ce26eed0e6896796573f7c5a79eecb7d9f4fc052a4fe9f726bce63e7"
+        },
+        {
+          "elapsedNanoseconds": 172989,
+          "publicName": "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+          "result": {
+            "parent": "Univariate Polynomial Ring in u over Symbolic Ring",
+            "repr": "3*u^2 + 2*u + 1",
+            "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+          },
+          "resultSha256": "798b29145926afbc14352bd1f1573a6f8e07a2ae8179a8e20224e701a458a627"
+        },
+        {
+          "elapsedNanoseconds": 102591,
+          "publicName": "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+          "result": {
+            "parent": "Univariate Polynomial Ring in n over Ring of integers modulo 16 (using NTL)",
+            "repr": "3*n^2 + 2*n + 1",
+            "type": "sage.rings.polynomial.polynomial_modn_dense_ntl.Polynomial_dense_modn_ntl_zz"
+          },
+          "resultSha256": "7d9fd14bb2b2b7a18361b1fa55cd177bbcbbc5dcbb8446c320332ee9f2b3fb48"
+        },
+        {
+          "elapsedNanoseconds": 167029,
+          "publicName": "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense",
+          "result": {
+            "parent": "Univariate Polynomial Ring in r over Real Field with 53 bits of precision",
+            "repr": "3.25000000000000*r^2 + 2.00000000000000*r + 1.00000000000000",
+            "type": "sage.rings.polynomial.polynomial_real_mpfr_dense.PolynomialRealDense"
+          },
+          "resultSha256": "7d2feff16dab6cf7bc6461dc5efb7d7861fe4a71f316b83ae56c4629153ec993"
+        }
+      ],
+      "maxRssKilobytes": 230180,
+      "pythonVersion": "3.12.13",
+      "repetition": 3,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-generic-polynomial-contract-sage-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 76060,
+          "implementation": "polydict",
+          "outputSha256": "9364eefb091416f6dba77d8134d886e5fada41339ae348a2899a882ac574aedf",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 212929,
+          "implementation": "polydict",
+          "outputSha256": "e53e4eb07d9d098acd3c688dc6bc0c712f7d64b7218767f84f13874914aa4970",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 804260,
+          "implementation": "polydict",
+          "outputSha256": "dc59ec09640c854c3c941670d070edb1bdf71b6a4494ca038f22ee44f370be20",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 2941830,
+          "implementation": "polydict",
+          "outputSha256": "e1c59f0aa0d668d503eb2a6fbe5acc9d4b07ee6b16bb0a2fafc478b273736b9e",
+          "terms": 512,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 22440,
+          "implementation": "libsingular",
+          "outputSha256": "9e1c6399775dcdb0016334ce2449bd167942dd07435cd9f99fe2a5f731747058",
+          "terms": 8,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 7890,
+          "implementation": "libsingular",
+          "outputSha256": "45688a06d02bce5164896acd57c2f13891242afb23e36d8f56932396c13758b0",
+          "terms": 32,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 7760,
+          "implementation": "libsingular",
+          "outputSha256": "1bb5a656f2be78c0f0641135e239b41ae40c1e27a79c94cf27f67b1e24d8fd91",
+          "terms": 128,
+          "workload": "coefficient"
+        },
+        {
+          "elapsedNanoseconds": 18030,
+          "implementation": "libsingular",
+          "outputSha256": "f35bb4dcaff6faadaa0b64e203208c09ea236a4c1611f08ac504eee5850eb465",
+          "terms": 512,
+          "workload": "coefficient"
+        }
+      ],
+      "cases": [
+        {
+          "elapsedNanoseconds": 1706730,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Symbolic Ring",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict"
+              }
+            ]
+          ],
+          "resultSha256": "25a07de1682c95b531ceaa34bd3e23eabb3c0c38a458d3ffbf6857fbe86a72ed"
+        },
+        {
+          "elapsedNanoseconds": 445740,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "7",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "c833d1092368ea49078ae7bfc8a661113c15d7b36f92406f64789b01a5906eea"
+        },
+        {
+          "elapsedNanoseconds": 185142149,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+          "result": [
+            [
+              "values",
+              [
+                {
+                  "parent": "Symbolic Ring",
+                  "repr": "1 == 1",
+                  "type": "sage.symbolic.expression.Expression"
+                },
+                false
+              ]
+            ],
+            [
+              "warnings",
+              [
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ],
+                [
+                  "DeprecationWarning",
+                  "is_generator is deprecated. Please use is_gen instead.\nSee https://github.com/sagemath/sage/issues/38942 for details."
+                ]
+              ]
+            ]
+          ],
+          "resultSha256": "18690d00cf866ca4e8f2428f7e900b634cc6ec00b17a8c276b4799dee11e36da"
+        },
+        {
+          "elapsedNanoseconds": 442060,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "2 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "1 == 1",
+              "type": "sage.symbolic.expression.Expression"
+            }
+          ],
+          "resultSha256": "6f4e2325630a7b3f6ce2e53c4f5b67830aa27dbaa4f15f768e1280a4375924be"
+        },
+        {
+          "elapsedNanoseconds": 462720,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 454700,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Symbolic Ring",
+              "repr": "3",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            {
+              "parent": "Symbolic Ring",
+              "repr": "0",
+              "type": "sage.symbolic.expression.Expression"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "e91b7f3699634f50495381ce93018c8b1d23bed8cca07c56309c64b816c8e5fd"
+        },
+        {
+          "elapsedNanoseconds": 2290,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "7",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "5",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "2",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Symbolic Ring",
+                "repr": "3",
+                "type": "sage.symbolic.expression.Expression"
+              }
+            ]
+          ],
+          "resultSha256": "2daf72725fd2bb65e5f852ce97268b204445598f7a3ac994c099559beab1e234"
+        },
+        {
+          "elapsedNanoseconds": 1310420,
+          "publicName": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Symbolic Ring",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "fa4020911c008a5993d330504ccc227b2df4dd5b1ec816e4459ab229a10374e8"
+        },
+        {
+          "elapsedNanoseconds": 23570,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_all_divisors",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x^2*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "934b815b40bea046075035db1fba790b27cecc70b4fb7cc05505415746051951"
+        },
+        {
+          "elapsedNanoseconds": 8060,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_divides",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 4580,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_lcm",
+          "result": {
+            "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+            "repr": "x^2*y^3",
+            "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+          },
+          "resultSha256": "3e81badaf95bd0be9114e333f542cd9b4a41af16dee43c59cf92ffa7b8adb091"
+        },
+        {
+          "elapsedNanoseconds": 5330,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_pairwise_prime",
+          "result": [
+            true,
+            false
+          ],
+          "resultSha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+        },
+        {
+          "elapsedNanoseconds": 20160,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_quotient",
+          "result": [
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "3*x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            },
+            {
+              "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+              "repr": "x*y",
+              "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+            }
+          ],
+          "resultSha256": "e5a0b7f1e5d1b3fce1c18099a3bf4a39aa847c8286a656eac3e24ef4071af833"
+        },
+        {
+          "elapsedNanoseconds": 13440,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomialRing_libsingular.monomial_reduce",
+          "result": [
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x^2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "x*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              },
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "97e71ca9e6a0cfc96762ed86c950f432bae5fc7b89eba77c1cc9fd41534d9bff"
+        },
+        {
+          "elapsedNanoseconds": 31080,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.coefficient",
+          "result": [
+            [
+              "absent",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "0",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "dict",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "list",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "3*y",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ],
+            [
+              "monomial",
+              {
+                "parent": "Multivariate Polynomial Ring in x, y over Rational Field",
+                "repr": "2",
+                "type": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular"
+              }
+            ]
+          ],
+          "resultSha256": "3eb20fbe3d3e62c719e4d4b840f5c73a6fedd64ef3452a9792ce41eeb3dc1d39"
+        },
+        {
+          "elapsedNanoseconds": 48090,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 17190,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 12610,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.is_univariate",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 6260,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "3",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "90f991980c865ea7e229211ed5b265d5869981589752edd37553068471f032f3"
+        },
+        {
+          "elapsedNanoseconds": 12160,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "2",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(3, 1)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "28835422d81e1b3b42f747834ed3dbd6d9a6793a4c800d8106927ff71a8ad0c6"
+        },
+        {
+          "elapsedNanoseconds": 82870,
+          "publicName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.univariate_polynomial",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in x over Rational Field",
+              "repr": "3*x^3 + 2*x + 7",
+              "type": "sage.rings.polynomial.polynomial_rational_flint.Polynomial_rational_flint"
+            },
+            [
+              [
+                "message",
+                "polynomial must involve at most one variable"
+              ],
+              [
+                "type",
+                "TypeError"
+              ]
+            ]
+          ],
+          "resultSha256": "9f4b77a89f85435c34ee77404453f585064d9eededea2cb8988b19b68cfaa0f3"
+        },
+        {
+          "elapsedNanoseconds": 43700,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.constant_coefficient",
+          "result": [
+            {
+              "parent": "Rational Field",
+              "repr": "7",
+              "type": "sage.rings.rational.Rational"
+            },
+            {
+              "parent": "Rational Field",
+              "repr": "0",
+              "type": "sage.rings.rational.Rational"
+            }
+          ],
+          "resultSha256": "7eedc49b7cca64979f7078eafb3cf769ea1d1fd42d09fb2a01305e283028dfe5"
+        },
+        {
+          "elapsedNanoseconds": 15070,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.is_monomial",
+          "result": [
+            true,
+            false,
+            true
+          ],
+          "resultSha256": "e5b9a37d4601777b92e68e2f556d3ca1cb67f8085802a7022b1c179541a33658"
+        },
+        {
+          "elapsedNanoseconds": 9050,
+          "publicName": "sage.rings.polynomial.plural.NCPolynomial_plural.monomial_coefficients",
+          "result": [
+            [
+              {
+                "parent": null,
+                "repr": "(0, 0, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "7",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(0, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "5",
+                "type": "sage.rings.rational.Rational"
+              }
+            ],
+            [
+              {
+                "parent": null,
+                "repr": "(1, 1, 0)",
+                "type": "sage.rings.polynomial.polydict.ETuple"
+              },
+              {
+                "parent": "Rational Field",
+                "repr": "3",
+                "type": "sage.rings.rational.Rational"
+              }
+            ]
+          ],
+          "resultSha256": "6738707d3f69fbe9d5efa5cb50b7799ed0e552d9885f9451f869f15e64277f44"
+        },
+        {
+          "elapsedNanoseconds": 109580,
+          "publicName": "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense.make_padic_poly",
+          "result": [
+            {
+              "parent": "Univariate Polynomial Ring in t over 5-adic Ring with capped relative precision 20",
+              "repr": "(5^2 + O(5^22))*t^2 + (5 + O(5^21))*t + 1 + O(5^20)",
+              "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_dense_padic_ring_capped_relative_with_category.element_class"
+            },
+            [
+              [
+                "message",
+                "unknown pickling version"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "ae297497ccba9b6d5fda9665b865f3c5ea00e5266af5d02db4c2d81a2842bd9f"
+        },
+        {
+          "elapsedNanoseconds": 14000,
+          "publicName": "sage.rings.polynomial.polydict.monomial_exponent",
+          "result": [
+            {
+              "parent": null,
+              "repr": "(2, 1)",
+              "type": "sage.rings.polynomial.polydict.ETuple"
+            },
+            [
+              [
+                "message",
+                "not a monomial"
+              ],
+              [
+                "type",
+                "ValueError"
+              ]
+            ]
+          ],
+          "resultSha256": "d8604a81ce26eed0e6896796573f7c5a79eecb7d9f4fc052a4fe9f726bce63e7"
+        },
+        {
+          "elapsedNanoseconds": 162010,
+          "publicName": "sage.rings.polynomial.polynomial_element.make_generic_polynomial",
+          "result": {
+            "parent": "Univariate Polynomial Ring in u over Symbolic Ring",
+            "repr": "3*u^2 + 2*u + 1",
+            "type": "sage.rings.polynomial.polynomial_ring.PolynomialRing_field_with_category.element_class"
+          },
+          "resultSha256": "798b29145926afbc14352bd1f1573a6f8e07a2ae8179a8e20224e701a458a627"
+        },
+        {
+          "elapsedNanoseconds": 88760,
+          "publicName": "sage.rings.polynomial.polynomial_modn_dense_ntl.make_element",
+          "result": {
+            "parent": "Univariate Polynomial Ring in n over Ring of integers modulo 16 (using NTL)",
+            "repr": "3*n^2 + 2*n + 1",
+            "type": "sage.rings.polynomial.polynomial_modn_dense_ntl.Polynomial_dense_modn_ntl_zz"
+          },
+          "resultSha256": "7d9fd14bb2b2b7a18361b1fa55cd177bbcbbc5dcbb8446c320332ee9f2b3fb48"
+        },
+        {
+          "elapsedNanoseconds": 126020,
+          "publicName": "sage.rings.polynomial.polynomial_real_mpfr_dense.make_PolynomialRealDense",
+          "result": {
+            "parent": "Univariate Polynomial Ring in r over Real Field with 53 bits of precision",
+            "repr": "3.25000000000000*r^2 + 2.00000000000000*r + 1.00000000000000",
+            "type": "sage.rings.polynomial.polynomial_real_mpfr_dense.PolynomialRealDense"
+          },
+          "resultSha256": "7d2feff16dab6cf7bc6461dc5efb7d7861fe4a71f316b83ae56c4629153ec993"
+        }
+      ],
+      "maxRssKilobytes": 230696,
+      "pythonVersion": "3.12.13",
+      "repetition": 4,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schemaVersion": 1
+}
