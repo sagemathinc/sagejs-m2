@@ -60,6 +60,9 @@ jobs:
       - name: Install the pinned dependency graph
         run: pnpm install --frozen-lockfile
 
+      - name: Install the evidence schema validator
+        run: python -m pip install jsonschema==4.26.0
+
       - name: Build current source
         run: pnpm build
 
