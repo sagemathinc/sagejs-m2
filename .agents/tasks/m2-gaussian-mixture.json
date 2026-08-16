@@ -4,7 +4,7 @@
   "id": "m2-gaussian-mixture",
   "title": "M2 Gaussian mixture distribution cluster",
   "lane": "graphics",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve all 15 operations and 15 occurrences in selected M2 cluster clu-000291 with deterministic Sage 10.9 workflow evidence and either a complete certified implementation or a finite bounded-feasibility disposition",
   "base_commit": "6603f78887902d4260c50e5dd552942733a68c45",
@@ -38,10 +38,72 @@
     "pnpm test:baselib:strict",
     "pnpm test:integration"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "node --test test/statistics-hmm.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.819,
+      "started_at": "2026-08-16T14:16:35.958Z",
+      "commit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
+      "workspace_fingerprint": "963d781e75e6875cc214a4ed15650d09cc191eb3d21f497a02e3993eaab89239",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/m2/implementations/clu-000291/probe-sagejs.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.59,
+      "started_at": "2026-08-16T14:16:44.592Z",
+      "commit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
+      "workspace_fingerprint": "963d781e75e6875cc214a4ed15650d09cc191eb3d21f497a02e3993eaab89239",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.315,
+      "started_at": "2026-08-16T14:16:45.912Z",
+      "commit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
+      "workspace_fingerprint": "963d781e75e6875cc214a4ed15650d09cc191eb3d21f497a02e3993eaab89239",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 485.956,
+      "started_at": "2026-08-16T14:17:09.191Z",
+      "commit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
+      "workspace_fingerprint": "963d781e75e6875cc214a4ed15650d09cc191eb3d21f497a02e3993eaab89239",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 417.347,
+      "started_at": "2026-08-16T14:30:50.601Z",
+      "commit": "b932f5e73d19895736c857f4f5f6b7cab39741fe",
+      "workspace_fingerprint": "963d781e75e6875cc214a4ed15650d09cc191eb3d21f497a02e3993eaab89239",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Bounded-feasibility disposition for all 15 operations and 15 occurrences in clu-000291. The lane binds the frozen scope and Sage 10.9 source/provider authority, captures a byte-stable seeded differential oracle plus independent normalization, density, moment, and statistical certificates, benchmarks a four-size workload ladder on compute-vm, and measures the current Sage.js prerequisites. No partial runtime implementation was added because the selected sample semantics require a project-wide GMP-compatible RNG-authority decision, the statistics module and public exposure need integration ownership, safe serialization needs a shared codec registration, and native non-Linux receipts do not yet exist. receipt.json closes the work as five finite packages with exact operation/occurrence bindings, dependencies, acceptance evidence, resource envelopes, effort estimates, and native Windows fallbacks.",
+    "risks": [
+      "Sage 10.9 sampling consumes the global GMP randstate and a polar Box-Muller stream, while Sage.js currently uses a different seeded LCG; implementing only statistical similarity would silently violate exact seeded Sage semantics.",
+      "The selected module has no current Sage.js owner or public sage.stats.hmm exposure, and those shared integration decisions are outside this lane's narrow claims.",
+      "The Sage reducer restores unchecked native TimeSeries and IntList caches, whereas Sage.js requires a registered safe canonical codec; executable legacy pickle must not be accepted accidentally.",
+      "Sage 10.9 suppresses two exceptions across noexcept Cython boundaries for invalid prob_m indices and invalid cumulative sampling; a future package must explicitly certify reproduction or the documented intentional correction.",
+      "Linux x64 evidence is complete, but Linux arm64, macOS arm64, and native Windows x64 receipts remain deliberately unproduced and are a terminal bounded package rather than an overclaim."
+    ],
+    "next_steps": [
+      "Assign gm-core to the future numerical-statistics owner and implement the 12 non-random, non-plot, non-serialization operations against the exact oracle and invariants in receipt.json.",
+      "Resolve the shared RNG authority, then complete gm-rng with exact seeded draws plus the independent 100,000-sample moment and separated-component Hoeffding certificates.",
+      "Complete gm-plot through the existing Graphics provider and gm-safe-serialization through an integration-owned canonical SagePack codec.",
+      "Run the closed gm-platform-receipts package on Linux x64/arm64, macOS arm64, and native Windows x64 before changing the cluster disposition from bounded feasibility."
+    ]
   }
 }
