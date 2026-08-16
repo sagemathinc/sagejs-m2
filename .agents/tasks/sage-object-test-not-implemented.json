@@ -1,0 +1,457 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "sage-object-test-not-implemented",
+  "title": "Sage Object Test Not Implemented",
+  "lane": "integration",
+  "status": "review",
+  "owner": "user",
+  "objective": "Produce a deterministic bounded-feasibility candidate for SageObject._test_not_implemented_methods in M2 cluster clu-003838 and submit it for independent review",
+  "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-003838/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.structure.sage_object.SageObject._test_not_implemented_methods"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Exact Sage 10.9 differential fixture for representative and adversarial classes",
+      "Independent invariants for method discovery, exclusions, tester reporting, and failure propagation"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm architecture:check",
+    "pnpm test:portable",
+    "pnpm test:baselib:strict",
+    "python3 docs/sage-compatibility/m2/clusters/clu-003838/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003838/test_feasibility.py",
+    "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+    "git diff --exit-code 47a645e7 -- src/baselib/builtins.py"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.67,
+      "started_at": "2026-08-16T12:48:54.830Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/sage-object-not-implemented.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.986,
+      "started_at": "2026-08-16T12:49:17.406Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.091,
+      "started_at": "2026-08-16T12:49:21.921Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm build",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 395.538,
+      "started_at": "2026-08-16T12:49:34.115Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 56.536,
+      "started_at": "2026-08-16T12:56:14.275Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 507.293,
+      "started_at": "2026-08-16T12:57:15.357Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 260.782,
+      "started_at": "2026-08-16T13:06:37.554Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 28.333,
+      "started_at": "2026-08-16T13:11:36.975Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "61d4007d70cf1bbd01acceeb9c32ef43a8b7991e4fc9bb8d29b0dbaf21902d28",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 24.428,
+      "started_at": "2026-08-16T13:17:37.064Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "55f91982bec2146b79d3eaf355babc29aa4b7803f0d0178784d9b200155e0280",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 6.346,
+      "started_at": "2026-08-16T13:18:05.600Z",
+      "commit": "1bc458722d43349362f0085a68cba37e74279419",
+      "workspace_fingerprint": "55f91982bec2146b79d3eaf355babc29aa4b7803f0d0178784d9b200155e0280",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.351,
+      "started_at": "2026-08-16T13:18:30.630Z",
+      "commit": "07215c6bc195435449f59612d4339925769aa6ec",
+      "workspace_fingerprint": "91a25047cdb600d68506e0a0130a136c0dc1cd49de70de3c37c3514bb630f8ad",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 23.623,
+      "started_at": "2026-08-16T13:18:40.774Z",
+      "commit": "07215c6bc195435449f59612d4339925769aa6ec",
+      "workspace_fingerprint": "91a25047cdb600d68506e0a0130a136c0dc1cd49de70de3c37c3514bb630f8ad",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.377,
+      "started_at": "2026-08-16T13:19:08.555Z",
+      "commit": "07215c6bc195435449f59612d4339925769aa6ec",
+      "workspace_fingerprint": "91a25047cdb600d68506e0a0130a136c0dc1cd49de70de3c37c3514bb630f8ad",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 0.119,
+      "started_at": "2026-08-16T13:19:30.045Z",
+      "commit": "07215c6bc195435449f59612d4339925769aa6ec",
+      "workspace_fingerprint": "91a25047cdb600d68506e0a0130a136c0dc1cd49de70de3c37c3514bb630f8ad",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.649,
+      "started_at": "2026-08-16T13:19:54.370Z",
+      "commit": "ec17dbc516661f7fdfb3d34577c265a6523968a2",
+      "workspace_fingerprint": "2cfb29b135959dcc6d229a235965a11588de22fbfe9e95e6417ddce68d81ddbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.089,
+      "started_at": "2026-08-16T13:19:59.184Z",
+      "commit": "ec17dbc516661f7fdfb3d34577c265a6523968a2",
+      "workspace_fingerprint": "2cfb29b135959dcc6d229a235965a11588de22fbfe9e95e6417ddce68d81ddbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 23.5,
+      "started_at": "2026-08-16T13:20:09.445Z",
+      "commit": "ec17dbc516661f7fdfb3d34577c265a6523968a2",
+      "workspace_fingerprint": "2cfb29b135959dcc6d229a235965a11588de22fbfe9e95e6417ddce68d81ddbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.96,
+      "started_at": "2026-08-16T13:20:36.742Z",
+      "commit": "ec17dbc516661f7fdfb3d34577c265a6523968a2",
+      "workspace_fingerprint": "2cfb29b135959dcc6d229a235965a11588de22fbfe9e95e6417ddce68d81ddbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "git diff --exit-code 47a645e7 -- src/baselib/builtins.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.01,
+      "started_at": "2026-08-16T13:20:59.167Z",
+      "commit": "ec17dbc516661f7fdfb3d34577c265a6523968a2",
+      "workspace_fingerprint": "2cfb29b135959dcc6d229a235965a11588de22fbfe9e95e6417ddce68d81ddbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-003838/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.152,
+      "started_at": "2026-08-16T13:35:23.479Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003838/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.455,
+      "started_at": "2026-08-16T13:35:29.370Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.924,
+      "started_at": "2026-08-16T13:35:35.566Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.155,
+      "started_at": "2026-08-16T13:35:40.887Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 26.516,
+      "started_at": "2026-08-16T13:35:52.150Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.935,
+      "started_at": "2026-08-16T13:36:25.543Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "git diff --exit-code 47a645e7 -- src/baselib/builtins.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.012,
+      "started_at": "2026-08-16T13:36:49.423Z",
+      "commit": "ff7f4371b4080298c0e82697c41622486968633b",
+      "workspace_fingerprint": "29adcaff70fdb76f8e894de2cb0aa70f634ac8e1dbb063cef3777df1795b5cb5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-003838/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.121,
+      "started_at": "2026-08-16T13:39:13.254Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003838/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.64,
+      "started_at": "2026-08-16T13:39:17.937Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.813,
+      "started_at": "2026-08-16T13:39:25.532Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.822,
+      "started_at": "2026-08-16T13:39:31.554Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 29.637,
+      "started_at": "2026-08-16T13:39:42.431Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.03,
+      "started_at": "2026-08-16T13:40:23.040Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "git diff --exit-code 47a645e7 -- src/baselib/builtins.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.012,
+      "started_at": "2026-08-16T13:40:45.055Z",
+      "commit": "9f2740e8a00d566f36044e56feb7e0289788bfa6",
+      "workspace_fingerprint": "ea72050fb1b75885bcf3ebd197f51f042325ee6086d024244902da4330b55063",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-003838/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.146,
+      "started_at": "2026-08-16T13:53:13.922Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003838/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.571,
+      "started_at": "2026-08-16T13:53:18.325Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.764,
+      "started_at": "2026-08-16T13:53:24.242Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.181,
+      "started_at": "2026-08-16T13:53:29.622Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 25.566,
+      "started_at": "2026-08-16T13:53:42.524Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.951,
+      "started_at": "2026-08-16T13:54:12.189Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "git diff --exit-code 47a645e7 -- src/baselib/builtins.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.011,
+      "started_at": "2026-08-16T13:54:34.307Z",
+      "commit": "c79c357c19e75b0fdec6331c0ba16e1d7fe49d5b",
+      "workspace_fingerprint": "0a9b474ecc812be530b1f505e6535537949e115480ad69e130e717aadf62b3a5",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Bounded-feasibility candidate awaiting independent re-review for the exact clu-003838 operation. Deterministic generated evidence binds all 7 authoritative occurrences, all 17 static clues, the Sage 10.9 source and adversarial oracle, qualified selected-workflow versus initialization provider traces, a closed five-package DAG, and actual effort/resource receipts. The implementation prototype was removed because this runtime aliases SageObject to Python's global object; adding the Sage-only method there changes Python mode. src/baselib/builtins.py remains byte-identical to the base.",
+    "risks": [
+      "A compatible implementation first needs integration-owned publication of a distinct sage.structure.sage_object.SageObject after builtin bootstrap; the current bootstrap cannot safely construct that type and must not decorate builtins.object.",
+      "Full options semantics depend on Sage's InstanceTester/_tester boundary; distinct SageObject, InstanceTester, abstract_method, lazy_attribute, and the selected method are finite prerequisite packages rather than completed APIs.",
+      "Exact-tip Linux x64 integration executed 437 tests with 434 passing, 2 skipped, and one inherited dense-prime-host-boundary performance threshold failure (GF(2) scalar write about 40 microseconds); the same isolated test reproduces it. The final lane has no runtime source delta, and an earlier compute-vm run passed the full integration tier. No Linux arm64, Windows x64, or macOS arm64 implementation receipt is inferred."
+    ],
+    "next_steps": [
+      "Integration should establish the distinct SageObject module/type and Sage-only publication boundary before implementing this method.",
+      "Implement or explicitly provide the InstanceTester/_tester dependency, then replay the pinned Sage oracle and the adversarial warning/BaseException/order tests.",
+      "Run native platform CI on Linux arm64, Windows x64, and macOS arm64 once an implementation exists."
+    ]
+  }
+}

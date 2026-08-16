@@ -1,0 +1,2655 @@
+{
+  "$id": "https://sagejs.org/schemas/m2/clu-003838-bounded-feasibility-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "assessmentContract": {
+      "const": "sagejs-m2-bounded-feasibility-v1"
+    },
+    "clusterId": {
+      "const": "clu-003838"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "requiredBehavior": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "scan attribute names alphabetically"
+            },
+            {
+              "const": "suppress attribute-access warnings and restore warnings.filters on every exit"
+            },
+            {
+              "const": "report only case-sensitive NotImplementedError messages containing abstract method"
+            },
+            {
+              "const": "preserve the complete _tester(**options) boundary and propagate BaseException"
+            }
+          ],
+          "type": "array"
+        },
+        "sageJsMissingDependencies": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "distinct post-bootstrap sage.structure.sage_object.SageObject type"
+            },
+            {
+              "const": "Sage InstanceTester/_tester options boundary"
+            },
+            {
+              "const": "abstract_method descriptor"
+            },
+            {
+              "const": "lazy_attribute descriptor"
+            }
+          ],
+          "type": "array"
+        },
+        "sageJsMissingRepresentation": {
+          "const": "The bootstrap symbol SageObject is identical to Python builtins.object; a Sage-only method cannot be published there without changing Python mode."
+        },
+        "status": {
+          "const": "preserved-not-implemented"
+        }
+      },
+      "required": [
+        "status",
+        "requiredBehavior",
+        "sageJsMissingRepresentation",
+        "sageJsMissingDependencies"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "dispositionRationale": {
+      "const": "The selected method is small and provider-free, but it cannot be added compatibly until a distinct SageObject type and three public support contracts exist. The finite package DAG makes that work bounded while preserving the current compatibility gap."
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "computeElapsedMinutesApproximate": {
+          "const": 25
+        },
+        "failedApproaches": {
+          "items": false,
+          "maxItems": 5,
+          "minItems": 5,
+          "prefixItems": [
+            {
+              "const": "Added the method to the bootstrap SageObject and rejected it after proving that SageObject is builtins.object and the API leaked into Python mode."
+            },
+            {
+              "const": "Tried a distinct class declaration and dynamic type allocation during builtins bootstrap; both run before required class/type intrinsics exist."
+            },
+            {
+              "const": "Initially placed the evidence validator under test/ without shared registry ownership; moved it beside the cluster evidence after the portable manifest gate failed."
+            },
+            {
+              "const": "The exact-tip integration tier exposed an unrelated dense-prime 40-microsecond timing ceiling; the failure was retained rather than attributed to this source-free lane."
+            },
+            {
+              "const": "The documentation lane was rejected after docs:check exposed pre-existing generated-reference drift; the final evidence lane uses integration gates."
+            }
+          ],
+          "type": "array"
+        },
+        "implementationForecast": {
+          "additionalProperties": false,
+          "properties": {
+            "acyclic": {
+              "const": true
+            },
+            "criticalPathPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 5
+                },
+                "low": {
+                  "const": 2.5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "dependencyIdsClosed": {
+              "const": true
+            },
+            "packageCount": {
+              "const": 5
+            },
+            "totalPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 7
+                },
+                "low": {
+                  "const": 3.5
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "packageCount",
+            "dependencyIdsClosed",
+            "acyclic",
+            "totalPersonDays",
+            "criticalPathPersonDays"
+          ],
+          "type": "object"
+        },
+        "implementerElapsedMinutesApproximate": {
+          "const": 210
+        },
+        "integrationStatus": {
+          "const": "pending coordinator integration review"
+        },
+        "model": {
+          "const": "Codex agent; exact deployment model identifier not exposed to this lane"
+        },
+        "modelFamily": {
+          "const": "GPT-5 Codex"
+        },
+        "reasoningLevel": {
+          "const": "high"
+        },
+        "reviewCycles": {
+          "const": 3
+        }
+      },
+      "required": [
+        "model",
+        "modelFamily",
+        "reasoningLevel",
+        "implementerElapsedMinutesApproximate",
+        "computeElapsedMinutesApproximate",
+        "reviewCycles",
+        "failedApproaches",
+        "integrationStatus",
+        "implementationForecast"
+      ],
+      "type": "object"
+    },
+    "evidenceAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "clusterScope": {
+          "const": "frozen M1 reviewed workflow and authoritative seven-statement operation corpus"
+        },
+        "limitations": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "The ELF interposer covers GAP, PARI, and Singular; Maxima is outside its symbol frame and therefore has no numeric dynamic zero claim."
+            },
+            {
+              "const": "The retained provider trace separates Sage initialization from selected-workflow calls; initialization calls are not attributed to the operation."
+            },
+            {
+              "const": "No Sage.js implementation or non-Linux implementation receipt exists because the rejected prototype changed Python mode."
+            },
+            {
+              "const": "The deployment identifier of the Codex model is not exposed to this lane; only the model family and reasoning class can be recorded."
+            }
+          ],
+          "type": "array"
+        },
+        "runtimeTrace": {
+          "const": "pinned M2 Linux x86-64 workflow result, process trace, and ELF provider-symbol frame"
+        },
+        "sageJsGap": {
+          "const": "source and runtime inspection at base commit 47a645e78ae58c934b1c49d7d30d116f81923eac"
+        },
+        "sageSemantics": {
+          "const": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 and a deterministic adversarial oracle"
+        }
+      },
+      "required": [
+        "sageSemantics",
+        "clusterScope",
+        "runtimeTrace",
+        "sageJsGap",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "compatibilityGapPreserved": {
+          "const": true
+        },
+        "exactClusterScope": {
+          "const": true
+        },
+        "finiteWorkPackageDag": {
+          "const": true
+        },
+        "oracleReceiptBound": {
+          "const": true
+        },
+        "providerEvidenceQualified": {
+          "const": true
+        },
+        "reviewedDispositionCandidate": {
+          "const": false
+        },
+        "sourceModeUnchanged": {
+          "const": true
+        },
+        "staticCluesExplicitlyResolved": {
+          "const": true
+        },
+        "traceReceiptBound": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactClusterScope",
+        "oracleReceiptBound",
+        "traceReceiptBound",
+        "providerEvidenceQualified",
+        "compatibilityGapPreserved",
+        "finiteWorkPackageDag",
+        "staticCluesExplicitlyResolved",
+        "sourceModeUnchanged",
+        "reviewedDispositionCandidate"
+      ],
+      "type": "object"
+    },
+    "historicalProviderResolution": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "collectorCoverage": {
+              "const": "covered-by-ELF-symbol-frame"
+            },
+            "disposition": {
+              "const": "unobserved-in-selected-workflow"
+            },
+            "initializationOnlyCalls": {
+              "const": 0
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "selectedWorkflowCalls": {
+              "const": 0
+            }
+          },
+          "required": [
+            "providerId",
+            "collectorCoverage",
+            "selectedWorkflowCalls",
+            "initializationOnlyCalls",
+            "disposition"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "collectorCoverage": {
+              "const": "covered-by-ELF-symbol-frame"
+            },
+            "disposition": {
+              "const": "unobserved-in-selected-workflow"
+            },
+            "initializationOnlyCalls": {
+              "const": 11
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "selectedWorkflowCalls": {
+              "const": 0
+            }
+          },
+          "required": [
+            "providerId",
+            "collectorCoverage",
+            "selectedWorkflowCalls",
+            "initializationOnlyCalls",
+            "disposition"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "collectorCoverage": {
+              "const": "covered-by-ELF-symbol-frame"
+            },
+            "disposition": {
+              "const": "unobserved-in-selected-workflow"
+            },
+            "initializationOnlyCalls": {
+              "const": 4
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "selectedWorkflowCalls": {
+              "const": 0
+            }
+          },
+          "required": [
+            "providerId",
+            "collectorCoverage",
+            "selectedWorkflowCalls",
+            "initializationOnlyCalls",
+            "disposition"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "collectorCoverage": {
+              "const": "not-covered-by-ELF-symbol-frame"
+            },
+            "disposition": {
+              "const": "no-numeric-dynamic-claim; static clues only"
+            },
+            "initializationOnlyCalls": {
+              "const": null
+            },
+            "providerId": {
+              "const": "maxima"
+            },
+            "selectedWorkflowCalls": {
+              "const": null
+            }
+          },
+          "required": [
+            "providerId",
+            "collectorCoverage",
+            "selectedWorkflowCalls",
+            "initializationOnlyCalls",
+            "disposition"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "implementationReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "claim": {
+              "const": "No Sage.js performance claim is made. The pinned traced Sage workflow timing is evidence-collection telemetry, not a comparative benchmark."
+            },
+            "futureAcceptance": {
+              "const": "Run the declared attribute-count ladder only as a regression ceiling after exact semantic equivalence passes."
+            },
+            "performanceMotivated": {
+              "const": false
+            },
+            "status": {
+              "const": "not-run-no-implementation"
+            }
+          },
+          "required": [
+            "status",
+            "performanceMotivated",
+            "claim",
+            "futureAcceptance"
+          ],
+          "type": "object"
+        },
+        "fallback": {
+          "additionalProperties": false,
+          "properties": {
+            "acceptance": {
+              "const": "The same dynamic implementation and oracle must run on every target; no WSL, provider, native, or silent reduced-semantics fallback is permitted."
+            },
+            "nativeCapability": {
+              "const": "not-applicable"
+            },
+            "providerFallback": {
+              "const": "forbidden"
+            },
+            "requiredRoute": {
+              "const": "ordinary source-transparent dynamic Python"
+            },
+            "status": {
+              "const": "not-run-no-implementation"
+            }
+          },
+          "required": [
+            "status",
+            "requiredRoute",
+            "nativeCapability",
+            "providerFallback",
+            "acceptance"
+          ],
+          "type": "object"
+        },
+        "platforms": {
+          "additionalProperties": false,
+          "properties": {
+            "linux-arm64": {
+              "const": "not run; implementation receipt pending"
+            },
+            "linux-x64": {
+              "const": "feasibility evidence only; implementation receipt pending"
+            },
+            "macos-arm64": {
+              "const": "not run; implementation receipt pending"
+            },
+            "windows-x64": {
+              "const": "not run; native Windows implementation receipt pending"
+            }
+          },
+          "required": [
+            "linux-x64",
+            "linux-arm64",
+            "windows-x64",
+            "macos-arm64"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "benchmark",
+        "fallback",
+        "platforms"
+      ],
+      "type": "object"
+    },
+    "measuredBlockers": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "Installing the method on the existing bootstrap class leaks a Sage-only API to every Python object."
+            },
+            "id": {
+              "const": "blk-global-object-alias"
+            },
+            "kind": {
+              "const": "representation-and-mode-isolation"
+            },
+            "measurement": {
+              "const": "The focused Sage.js probe observes SageObject is object, while object() correctly lacks _test_not_implemented_methods."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "The distinct SageObject must be created and published after builtin bootstrap by an integration-owned module boundary."
+            },
+            "id": {
+              "const": "blk-bootstrap-class-construction"
+            },
+            "kind": {
+              "const": "bootstrap-ordering"
+            },
+            "measurement": {
+              "const": "Two rejected prototypes attempted a distinct class and dynamic type allocation inside builtins bootstrap; both execute before required class/type intrinsics are initialized."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "A leaf method implementation cannot honestly claim the selected semantics until all four prerequisite packages have acceptance receipts."
+            },
+            "id": {
+              "const": "blk-tester-and-descriptors"
+            },
+            "kind": {
+              "const": "missing-public-contracts"
+            },
+            "measurement": {
+              "const": "Sage's method delegates options through _tester(**options), and the selected seven-statement group constructs abstract_method and lazy_attribute descriptors; those surfaces are absent from this lane."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "measurementReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "generator": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 17112
+            },
+            "path": {
+              "const": "generate_assessment.py"
+            },
+            "sha256": {
+              "const": "c0d0b7cf8010e4827f7083d7600109841e0c413943420c79c20711857ed90a67"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "processes": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2852
+            },
+            "eventsForWorkflow": {
+              "const": 6
+            },
+            "path": {
+              "const": "docs/sage-compatibility/m2/generated/traces/process-events.jsonl.gz"
+            },
+            "sha256": {
+              "const": "8f1175e867336b2c5a96becd526776e02662e9f07008486c85c6533cf3ca86aa"
+            },
+            "successfulEvents": {
+              "const": 3
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "eventsForWorkflow",
+            "successfulEvents"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 9616
+            },
+            "initializationOnlyCalls": {
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "const": 0
+                },
+                "pari": {
+                  "const": 11
+                },
+                "singular": {
+                  "const": 4
+                }
+              },
+              "required": [
+                "gap",
+                "pari",
+                "singular"
+              ],
+              "type": "object"
+            },
+            "path": {
+              "const": "docs/sage-compatibility/m2/generated/traces/native-provider-calls.jsonl.gz"
+            },
+            "rowsForWorkflow": {
+              "const": 13
+            },
+            "selectedWorkflowCalls": {
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "const": 0
+                },
+                "pari": {
+                  "const": 0
+                },
+                "singular": {
+                  "const": 0
+                }
+              },
+              "required": [
+                "gap",
+                "pari",
+                "singular"
+              ],
+              "type": "object"
+            },
+            "sha256": {
+              "const": "0d839a9e93e1c52cd505f33454e7037d5596a374b08856bd59bb08e1111d41bc"
+            },
+            "symbolFrameProviders": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "gap"
+                },
+                {
+                  "const": "pari"
+                },
+                {
+                  "const": "singular"
+                }
+              ],
+              "type": "array"
+            },
+            "uncoveredProviders": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "maxima"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "symbolFrameProviders",
+            "selectedWorkflowCalls",
+            "initializationOnlyCalls",
+            "uncoveredProviders",
+            "rowsForWorkflow"
+          ],
+          "type": "object"
+        },
+        "review": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1310
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "eaff50dff6943cff456f2b93a98a07abe0835e621136464f6b1892ea6bedcaa9"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sageOracle": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1663
+            },
+            "cases": {
+              "const": 12
+            },
+            "path": {
+              "const": "sage-10.9-oracle.json"
+            },
+            "sageCommit": {
+              "const": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+            },
+            "sageVersion": {
+              "const": "10.9"
+            },
+            "sha256": {
+              "const": "d122ef463b286a0a06032c6ce9351848b1575d68ee404329a900448c7477ee25"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "sageVersion",
+            "sageCommit",
+            "cases"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 15249
+            },
+            "path": {
+              "const": "assessment.source.json"
+            },
+            "sha256": {
+              "const": "6f0ad1d7e77ce3dd4ec5897ad3155dcd65e191dc6c5c1636c02228bc40923ca0"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "traceManifest": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 6089
+            },
+            "host": {
+              "additionalProperties": false,
+              "properties": {
+                "compiler": {
+                  "const": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+                },
+                "cpuModel": {
+                  "const": "AMD EPYC 7B13"
+                },
+                "hostname": {
+                  "const": "cocalc-vm-e7046d2875ae42a0a6d5cfa5"
+                },
+                "kernel": {
+                  "const": "6.17.0-1022-gcp"
+                },
+                "logicalCpus": {
+                  "const": 60
+                },
+                "machine": {
+                  "const": "x86_64"
+                },
+                "python": {
+                  "const": "3.12.13"
+                },
+                "strace": {
+                  "const": "strace -- version 6.8"
+                }
+              },
+              "required": [
+                "hostname",
+                "machine",
+                "cpuModel",
+                "logicalCpus",
+                "kernel",
+                "python",
+                "compiler",
+                "strace"
+              ],
+              "type": "object"
+            },
+            "path": {
+              "const": "docs/sage-compatibility/m2/generated/traces/manifest.json"
+            },
+            "sageCommit": {
+              "const": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+            },
+            "sha256": {
+              "const": "96e3a98c5e3ef490aae94dd614f6391321b1ac92d681693ea46f9f6b276246b2"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "sageCommit",
+            "host"
+          ],
+          "type": "object"
+        },
+        "workflow": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 28922
+            },
+            "cpuNanoseconds": {
+              "const": 357227458
+            },
+            "path": {
+              "const": "docs/sage-compatibility/m2/generated/traces/workflow-results.jsonl.gz"
+            },
+            "peakRssKilobytes": {
+              "const": 221060
+            },
+            "pythonBoundaryCalls": {
+              "const": 0
+            },
+            "sha256": {
+              "const": "65ee0b7aee68a4d902101cd289c18f22383d63cff91e7e11994900afe50837df"
+            },
+            "statementResults": {
+              "const": 7
+            },
+            "status": {
+              "const": "passed"
+            },
+            "wallNanoseconds": {
+              "const": 685007050
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "status",
+            "statementResults",
+            "wallNanoseconds",
+            "cpuNanoseconds",
+            "peakRssKilobytes",
+            "pythonBoundaryCalls"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "sageOracle",
+        "workflow",
+        "providers",
+        "processes",
+        "traceManifest",
+        "review",
+        "generator",
+        "source"
+      ],
+      "type": "object"
+    },
+    "portfolioId": {
+      "const": "object-model"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "collectorCoveredProviders": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "gap"
+            },
+            {
+              "const": "pari"
+            },
+            {
+              "const": "singular"
+            }
+          ],
+          "type": "array"
+        },
+        "collectorUncoveredProviders": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "maxima"
+            }
+          ],
+          "type": "array"
+        },
+        "fallbackDecision": {
+          "const": "Ordinary dynamic Python is the required fallback and primary implementation; no native acceleration or benchmark is justified for this introspection helper."
+        },
+        "forbiddenWholeCas": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "gap"
+            },
+            {
+              "const": "maxima"
+            },
+            {
+              "const": "pari"
+            },
+            {
+              "const": "singular"
+            }
+          ],
+          "type": "array"
+        },
+        "runtimeDecision": {
+          "const": "No forbidden provider may become a Sage.js runtime, fallback, optional, build, or test dependency for this operation."
+        }
+      },
+      "required": [
+        "forbiddenWholeCas",
+        "collectorCoveredProviders",
+        "collectorUncoveredProviders",
+        "runtimeDecision",
+        "fallbackDecision"
+      ],
+      "type": "object"
+    },
+    "resourceObservations": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkReason": {
+          "const": "The operation is a correctness introspection helper; future size-ladder measurements are regression ceilings, not an acceleration claim."
+        },
+        "computeVmHomeAvailableBytesAtReceipt": {
+          "const": 502387539968
+        },
+        "computeVmHomeCapacityBytes": {
+          "const": 527295578112
+        },
+        "computeVmHost": {
+          "const": "AMD EPYC x86_64, 32 real CPUs, 253325811712 bytes RAM"
+        },
+        "computeWorktreeBytesAfterBuild": {
+          "const": 2527555685
+        },
+        "implementationBenchmarkRequired": {
+          "const": false
+        },
+        "largeBuildArtifactsCommitted": {
+          "const": false
+        },
+        "oracleTraceHost": {
+          "const": "AMD EPYC 7B13 x86_64, 60 logical CPUs"
+        },
+        "persistentInputEvidenceBytes": {
+          "const": 60742
+        },
+        "processExecEvents": {
+          "const": 6
+        },
+        "sageEnvironmentBytes": {
+          "const": 5412063225
+        },
+        "workflowCpuNanoseconds": {
+          "const": 357227458
+        },
+        "workflowPeakRssKilobytes": {
+          "const": 221060
+        },
+        "workflowWallNanoseconds": {
+          "const": 685007050
+        }
+      },
+      "required": [
+        "oracleTraceHost",
+        "computeVmHost",
+        "computeVmHomeCapacityBytes",
+        "computeVmHomeAvailableBytesAtReceipt",
+        "sageEnvironmentBytes",
+        "computeWorktreeBytesAfterBuild",
+        "largeBuildArtifactsCommitted",
+        "implementationBenchmarkRequired",
+        "benchmarkReason",
+        "workflowWallNanoseconds",
+        "workflowCpuNanoseconds",
+        "workflowPeakRssKilobytes",
+        "persistentInputEvidenceBytes",
+        "processExecEvents"
+      ],
+      "type": "object"
+    },
+    "reviewState": {
+      "const": "lane-remediated-awaiting-independent-re-review"
+    },
+    "risks": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "const": "The distinct SageObject publication boundary is shared integration architecture and may affect many future Sage classes."
+        },
+        {
+          "const": "InstanceTester option coverage can expand beyond the selected method; its supported surface must be explicit and differential."
+        },
+        {
+          "const": "Descriptor error strings are observable because the upstream method performs a case-sensitive substring match."
+        },
+        {
+          "const": "No implementation-platform receipt may be inferred from this Linux-only feasibility study."
+        }
+      ],
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scopeReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 55395
+        },
+        "historicalProviderClueIds": {
+          "items": false,
+          "maxItems": 17,
+          "minItems": 17,
+          "prefixItems": [
+            {
+              "const": "backend-clue:0693994889e305b63399410f"
+            },
+            {
+              "const": "backend-clue:0766eeb363d5b3b2c6b1cf0b"
+            },
+            {
+              "const": "backend-clue:33bdc958ef53ab07007f57cb"
+            },
+            {
+              "const": "backend-clue:59f8109f49db92dc791e2d81"
+            },
+            {
+              "const": "backend-clue:63a114f755aa9656abe43e20"
+            },
+            {
+              "const": "backend-clue:65c80cad017b45fc22bc9a7b"
+            },
+            {
+              "const": "backend-clue:6cdc911ef28447bfb568df25"
+            },
+            {
+              "const": "backend-clue:70157c9ca3304faf77eb49bc"
+            },
+            {
+              "const": "backend-clue:83220d05cbf74a39af0b11b5"
+            },
+            {
+              "const": "backend-clue:9ab5a116add6236774d4ab15"
+            },
+            {
+              "const": "backend-clue:a11129361e3d9bf80d3cfbf7"
+            },
+            {
+              "const": "backend-clue:b67ada6e8d1372c835302af8"
+            },
+            {
+              "const": "backend-clue:c1bbbe0f118d840136c03dd8"
+            },
+            {
+              "const": "backend-clue:dd7f98083c9e5e472f7582fb"
+            },
+            {
+              "const": "backend-clue:e5561fd64593518962cfdf07"
+            },
+            {
+              "const": "backend-clue:eb0bdad15550d8ac92f13628"
+            },
+            {
+              "const": "backend-clue:f99e310253d1d2c08952cc95"
+            }
+          ],
+          "type": "array"
+        },
+        "historicalProviderClues": {
+          "const": 17
+        },
+        "occurrenceIds": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "const": "37b543a11ccf972199eaf250ec10842535bd2b64bcf94b4897e4fc198bb7c90e"
+            },
+            {
+              "const": "f91cb5bdf998eadb00fcb7f88a0108b448d1d4957d63769940f7a40920d89ffc"
+            },
+            {
+              "const": "ee57c39310cd6ad812877b63cae6354b284d557eb4a170f90102ded63340b70f"
+            },
+            {
+              "const": "b5367d0700a5ee21680ac6739cfca0a7e8748878dc30f91126db2131f2d9fc89"
+            },
+            {
+              "const": "1be7898a2c73c7d43dc8b7061b05a85a2df9bd2a2133fcd8246481d7d7581651"
+            },
+            {
+              "const": "be60553ca60196a060b7a1fb31e08770bff4df939613db213c47ac1bc8416e67"
+            },
+            {
+              "const": "8f5d82a973cdf8ec0b8fd6ddd3bb40b7e1a742930819d10709414fb4cdbc1dd0"
+            }
+          ],
+          "type": "array"
+        },
+        "occurrences": {
+          "const": 7
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "const": "op-8b25f215999fe2fe6ceeac12"
+            }
+          ],
+          "type": "array"
+        },
+        "operations": {
+          "const": 1
+        },
+        "path": {
+          "const": "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz"
+        },
+        "sageSourceSha256": {
+          "const": "e8a2d5c5ed328f777a1c9985936381e16fc07cfee88d6db8b069e72c258e897f"
+        },
+        "sha256": {
+          "const": "e7c7fbef2d28c8cf21212bd0ac7870635ef64e09510a3029904b6aea62829f5a"
+        },
+        "workflowId": {
+          "const": "workflow-97942b211c9e5bb5e89f25d3"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "workflowId",
+        "operations",
+        "operationIds",
+        "occurrences",
+        "occurrenceIds",
+        "historicalProviderClues",
+        "historicalProviderClueIds",
+        "sageSourceSha256"
+      ],
+      "type": "object"
+    },
+    "semanticBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "retain-reviewed-cluster"
+        },
+        "operationId": {
+          "const": "op-8b25f215999fe2fe6ceeac12"
+        },
+        "owner": {
+          "const": "sage.structure.sage_object.SageObject._test_not_implemented_methods"
+        },
+        "rationale": {
+          "const": "The seven occurrences are one doctest group specifying a single introspection method and its descriptor-dependent positive and negative cases."
+        }
+      },
+      "required": [
+        "decision",
+        "operationId",
+        "owner",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "sourceModeReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "baseCommit": {
+          "const": "47a645e78ae58c934b1c49d7d30d116f81923eac"
+        },
+        "baseSha256": {
+          "const": "254ae42062f27d92d525d3be19ae485b49f3f5d80f2b2599ab8a1c3b14fe23ba"
+        },
+        "byteIdentical": {
+          "const": true
+        },
+        "currentSha256": {
+          "const": "254ae42062f27d92d525d3be19ae485b49f3f5d80f2b2599ab8a1c3b14fe23ba"
+        },
+        "path": {
+          "const": "src/baselib/builtins.py"
+        },
+        "pythonObjectMethodAbsent": {
+          "const": true
+        }
+      },
+      "required": [
+        "path",
+        "baseCommit",
+        "baseSha256",
+        "currentSha256",
+        "byteIdentical",
+        "pythonObjectMethodAbsent"
+      ],
+      "type": "object"
+    },
+    "staticClueResolutions": {
+      "items": false,
+      "maxItems": 17,
+      "minItems": 17,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:0693994889e305b63399410f"
+            },
+            "column": {
+              "const": 15
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 789
+            },
+            "owner": {
+              "const": "SageObject._gap_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "gp"
+            },
+            "clueId": {
+              "const": "backend-clue:0766eeb363d5b3b2c6b1cf0b"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1051
+            },
+            "owner": {
+              "const": "SageObject._pari_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:33bdc958ef53ab07007f57cb"
+            },
+            "column": {
+              "const": 12
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 1030
+            },
+            "owner": {
+              "const": "SageObject._singular_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "libgap"
+            },
+            "clueId": {
+              "const": "backend-clue:59f8109f49db92dc791e2d81"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 822
+            },
+            "owner": {
+              "const": "SageObject._libgap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:63a114f755aa9656abe43e20"
+            },
+            "column": {
+              "const": 19
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 827
+            },
+            "owner": {
+              "const": "SageObject._gp_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:65c80cad017b45fc22bc9a7b"
+            },
+            "column": {
+              "const": 16
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 1025
+            },
+            "owner": {
+              "const": "SageObject._singular_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "pari"
+            },
+            "clueId": {
+              "const": "backend-clue:6cdc911ef28447bfb568df25"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1040
+            },
+            "owner": {
+              "const": "SageObject.__pari__"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:70157c9ca3304faf77eb49bc"
+            },
+            "column": {
+              "const": 16
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 828
+            },
+            "owner": {
+              "const": "SageObject._gp_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "pari"
+            },
+            "clueId": {
+              "const": "backend-clue:83220d05cbf74a39af0b11b5"
+            },
+            "column": {
+              "const": 12
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "call"
+            },
+            "line": {
+              "const": 1041
+            },
+            "owner": {
+              "const": "SageObject.__pari__"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "maxima"
+            },
+            "clueId": {
+              "const": "backend-clue:9ab5a116add6236774d4ab15"
+            },
+            "column": {
+              "const": 17
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 880
+            },
+            "owner": {
+              "const": "SageObject._maxima_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "maxima"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:a11129361e3d9bf80d3cfbf7"
+            },
+            "column": {
+              "const": 19
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 768
+            },
+            "owner": {
+              "const": "SageObject._gap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:b67ada6e8d1372c835302af8"
+            },
+            "column": {
+              "const": 19
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1024
+            },
+            "owner": {
+              "const": "SageObject._singular_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:c1bbbe0f118d840136c03dd8"
+            },
+            "column": {
+              "const": 15
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1029
+            },
+            "owner": {
+              "const": "SageObject._singular_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:dd7f98083c9e5e472f7582fb"
+            },
+            "column": {
+              "const": 12
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 790
+            },
+            "owner": {
+              "const": "SageObject._gap_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "maxima"
+            },
+            "clueId": {
+              "const": "backend-clue:e5561fd64593518962cfdf07"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 885
+            },
+            "owner": {
+              "const": "SageObject._maxima_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "maxima"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:eb0bdad15550d8ac92f13628"
+            },
+            "column": {
+              "const": 16
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 769
+            },
+            "owner": {
+              "const": "SageObject._gap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "libgap"
+            },
+            "clueId": {
+              "const": "backend-clue:f99e310253d1d2c08952cc95"
+            },
+            "column": {
+              "const": 15
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "attribute-access"
+            },
+            "line": {
+              "const": 823
+            },
+            "owner": {
+              "const": "SageObject._libgap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkPlan": {
+              "const": "Construction ladder [1, 100, 10000] with one cold sample, two warmups, seven warm repetitions, median/MAD, and exact type/API checks before timing."
+            },
+            "deliverable": {
+              "const": "A sage.structure.sage_object.SageObject type distinct from builtins.object and published only in Sage mode."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1
+                },
+                {
+                  "const": 2
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Identity tests prove SageObject is not object, object() lacks Sage-only APIs, existing Python object semantics are unchanged, and Sage subclasses inherit the new base."
+            },
+            "id": {
+              "const": "wp-003838-distinct-sage-object"
+            },
+            "kind": {
+              "const": "prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oraclePlan": {
+              "const": "CPython identity/API invariants plus Sage 10.9 subclass construction and repr/import fixtures."
+            },
+            "platformPlan": {
+              "const": "Ordinary Python path required on Linux x64/arm64, native Windows x64, and macOS arm64; no provider or native fallback."
+            },
+            "resourceEnvelope": {
+              "const": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+            },
+            "title": {
+              "const": "Publish a distinct post-bootstrap SageObject type"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oraclePlan",
+            "benchmarkPlan",
+            "platformPlan",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkPlan": {
+              "const": "Option-count ladder [0, 1, 4, 16], seven warm repetitions after two warmups, with exact failure-call traces compared before timing."
+            },
+            "deliverable": {
+              "const": "Sage-compatible _tester(**options) behavior including supplied testers and supported option forwarding."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-003838-distinct-sage-object"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1
+                },
+                {
+                  "const": 2
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Pinned default and custom tester cases preserve failure arguments, collection behavior, and supported options without silently discarding keys."
+            },
+            "id": {
+              "const": "wp-003838-instance-tester"
+            },
+            "kind": {
+              "const": "prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oraclePlan": {
+              "const": "Sage 10.9 differential fixtures for default, supplied, collecting, and invalid tester/options cases plus fail-call argument invariants."
+            },
+            "platformPlan": {
+              "const": "Source-identical ordinary Python on all four target platforms; unsupported options fail explicitly and identically."
+            },
+            "resourceEnvelope": {
+              "const": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+            },
+            "title": {
+              "const": "Implement the InstanceTester and _tester options boundary"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oraclePlan",
+            "benchmarkPlan",
+            "platformPlan",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkPlan": {
+              "const": "Inheritance-depth ladder [1, 4, 16, 64], seven warm repetitions with exact descriptor/error outcomes checked first."
+            },
+            "deliverable": {
+              "const": "Required and optional abstract descriptors with Sage-compatible access errors and metadata."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-003838-distinct-sage-object"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 0.5
+                },
+                {
+                  "const": 1
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Required descriptors raise the exact marker-bearing error, optional descriptors remain ignorable, and concrete overrides bind normally."
+            },
+            "id": {
+              "const": "wp-003838-abstract-method"
+            },
+            "kind": {
+              "const": "prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oraclePlan": {
+              "const": "Pinned required/optional/override Sage cases plus descriptor binding and inheritance invariants."
+            },
+            "platformPlan": {
+              "const": "Ordinary Python on all four target platforms; no native dependency or alternate fallback."
+            },
+            "resourceEnvelope": {
+              "const": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+            },
+            "title": {
+              "const": "Implement the abstract_method descriptor contract"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oraclePlan",
+            "benchmarkPlan",
+            "platformPlan",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkPlan": {
+              "const": "Access-count ladder [1, 10, 1000, 100000], seven warm repetitions after cache-state verification."
+            },
+            "deliverable": {
+              "const": "A Sage-compatible cached lazy descriptor with correct exception and cache behavior."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-003838-distinct-sage-object"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 0.5
+                },
+                {
+                  "const": 1
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Successful values cache once, exceptions do not corrupt the cache, and the selected ordinary NotImplementedError fixture remains non-abstract."
+            },
+            "id": {
+              "const": "wp-003838-lazy-attribute"
+            },
+            "kind": {
+              "const": "prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oraclePlan": {
+              "const": "Pinned Sage value/error/cache fixtures plus single-evaluation and cache-invalidation invariants."
+            },
+            "platformPlan": {
+              "const": "Ordinary Python on all four target platforms; no native dependency or alternate fallback."
+            },
+            "resourceEnvelope": {
+              "const": "1 CPU, 512 MiB RSS, 128 MiB scratch, 60 seconds per platform validation job."
+            },
+            "title": {
+              "const": "Implement the lazy_attribute descriptor contract"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oraclePlan",
+            "benchmarkPlan",
+            "platformPlan",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkPlan": {
+              "const": "Attribute-count ladder [8, 32, 128, 512], one cold sample, two warmups, seven warm samples, median/MAD; exact visited-name and failure traces must match before timing. This is a regression ceiling only, not a performance-motivated implementation."
+            },
+            "deliverable": {
+              "const": "The selected method with warning suppression/restoration, alphabetical discovery, exact marker matching, and complete tester forwarding."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "wp-003838-distinct-sage-object"
+                },
+                {
+                  "const": "wp-003838-instance-tester"
+                },
+                {
+                  "const": "wp-003838-abstract-method"
+                },
+                {
+                  "const": "wp-003838-lazy-attribute"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 0.5
+                },
+                {
+                  "const": 1
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All seven occurrences and adversarial oracle cases pass, warnings.filters is restored after KeyboardInterrupt, object() lacks the method, and no forbidden provider is loaded."
+            },
+            "id": {
+              "const": "wp-003838-test-not-implemented"
+            },
+            "kind": {
+              "const": "selected-operation"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "37b543a11ccf972199eaf250ec10842535bd2b64bcf94b4897e4fc198bb7c90e"
+                },
+                {
+                  "const": "f91cb5bdf998eadb00fcb7f88a0108b448d1d4957d63769940f7a40920d89ffc"
+                },
+                {
+                  "const": "ee57c39310cd6ad812877b63cae6354b284d557eb4a170f90102ded63340b70f"
+                },
+                {
+                  "const": "b5367d0700a5ee21680ac6739cfca0a7e8748878dc30f91126db2131f2d9fc89"
+                },
+                {
+                  "const": "1be7898a2c73c7d43dc8b7061b05a85a2df9bd2a2133fcd8246481d7d7581651"
+                },
+                {
+                  "const": "be60553ca60196a060b7a1fb31e08770bff4df939613db213c47ac1bc8416e67"
+                },
+                {
+                  "const": "8f5d82a973cdf8ec0b8fd6ddd3bb40b7e1a742930819d10709414fb4cdbc1dd0"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "op-8b25f215999fe2fe6ceeac12"
+                }
+              ],
+              "type": "array"
+            },
+            "oraclePlan": {
+              "const": "Pinned Sage 10.9 oracle plus independent alphabetical, warning restoration, BaseException, false-positive marker, custom tester, and Python-mode non-leak invariants."
+            },
+            "platformPlan": {
+              "const": "Dynamic ordinary Python required on Linux x64/arm64, native Windows x64, and macOS arm64; native capability must remain off and the same dynamic oracle is the only fallback."
+            },
+            "resourceEnvelope": {
+              "const": "1 CPU, 1 GiB RSS, 256 MiB scratch/evidence, 120 seconds per platform job."
+            },
+            "title": {
+              "const": "Implement _test_not_implemented_methods"
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "title",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oraclePlan",
+            "benchmarkPlan",
+            "platformPlan",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "assessmentContract",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "reviewState",
+    "evidenceAuthority",
+    "scopeReceipt",
+    "measurementReceipt",
+    "sourceModeReceipt",
+    "semanticBoundary",
+    "compatibilityGap",
+    "measuredBlockers",
+    "historicalProviderResolution",
+    "staticClueResolutions",
+    "providerPolicy",
+    "implementationReceipts",
+    "workPackages",
+    "resourceObservations",
+    "effort",
+    "risks",
+    "dispositionRationale",
+    "gates"
+  ],
+  "title": "Sage.js M2 bounded feasibility assessment for clu-003838",
+  "type": "object"
+}
