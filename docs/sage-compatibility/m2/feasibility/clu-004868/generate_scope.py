@@ -96,7 +96,9 @@ def generate(repo_root: Path) -> dict[str, Any]:
         raise RuntimeError("unexpected owner in operation frame")
     for operation in operations.values():
         if len(operation["occurrenceIds"]) != 1:
-            raise RuntimeError(f"operation does not have one occurrence: {operation['id']}")
+            raise RuntimeError(
+                f"operation does not have one occurrence: {operation['id']}"
+            )
         occurrence = occurrences[operation["occurrenceIds"][0]]
         if occurrence["name"] != operation["publicName"]:
             raise RuntimeError(f"operation/occurrence name mismatch: {operation['id']}")
@@ -104,7 +106,9 @@ def generate(repo_root: Path) -> dict[str, Any]:
     workflow_path = m2 / "generated/workflows/pilot-workflows.jsonl.gz"
     trace_path = m2 / "generated/traces/workflow-results.jsonl.gz"
     assessment_path = m2 / "generated/assessments/pilot-cluster-assessments.jsonl.gz"
-    workflow = only(jsonl(workflow_path), lambda row: row["clusterId"] == CLUSTER_ID, "workflow")
+    workflow = only(
+        jsonl(workflow_path), lambda row: row["clusterId"] == CLUSTER_ID, "workflow"
+    )
     trace = only(jsonl(trace_path), lambda row: row["clusterId"] == CLUSTER_ID, "trace")
     initial = only(
         jsonl(assessment_path),
@@ -130,7 +134,9 @@ def generate(repo_root: Path) -> dict[str, Any]:
     }:
         raise RuntimeError("pinned source hash changed")
 
-    relative = lambda path: str(path.relative_to(repo_root))
+    # Receipts are repository paths, not host filesystem spellings.  Keep the
+    # generated authority byte-identical on POSIX and Windows runners.
+    relative = lambda path: path.relative_to(repo_root).as_posix()
     inputs = [
         selection_path,
         reviewed_shard,
