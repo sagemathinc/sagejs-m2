@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "decision", "finalDisposition", "reviewerTask", "reviewedIntegrationTip", "reviewedSemanticTip", "platformRunId", "platformRunHead", "platforms", "checks", "receipts", "nonBlockingFollowUps", "findings"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-conway-acceptance-review"},
+    "clusterId": {"const": "clu-000073"},
+    "decision": {"const": "accepted"},
+    "finalDisposition": {"const": "accepted-implementation"},
+    "reviewerTask": {"const": "/root/resume_lazy_species"},
+    "reviewedIntegrationTip": {"const": "0d8c243c34158cc808a25029aec88a99409cb551"},
+    "reviewedSemanticTip": {"const": "f2c7d626f1c08bb6c4d787c4e8ac727df2da68b6"},
+    "platformRunId": {"const": 31962587444},
+    "platformRunHead": {"const": "13e81354b73fc8d911f67d7859e91bf06dd141eb"},
+    "platforms": {"const": ["linux-x64", "linux-arm64", "windows-x64-native", "macos-arm64"]},
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["liveGithubRunAndJobs", "exactPerJobStepsAndTimestamps", "runHeadFileReceipts", "semanticToRunToIntegrationAncestry", "closedSchemaAndChecker", "adversarialMutationMatrix"],
+      "properties": {
+        "liveGithubRunAndJobs": {"const": "passed"},
+        "exactPerJobStepsAndTimestamps": {"const": "passed"},
+        "runHeadFileReceipts": {"const": "passed"},
+        "semanticToRunToIntegrationAncestry": {"const": "passed"},
+        "closedSchemaAndChecker": {"const": "passed"},
+        "adversarialMutationMatrix": {"const": "passed"}
+      }
+    },
+    "receipts": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/file"}},
+    "nonBlockingFollowUps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "policy"],
+        "properties": {
+          "id": {"const": "cold-construction-latency"},
+          "status": {"const": "open-non-blocking"},
+          "policy": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "findings": {"type": "array", "maxItems": 0}
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gitBlob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  }
+}

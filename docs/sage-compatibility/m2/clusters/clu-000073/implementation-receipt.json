@@ -2,7 +2,7 @@
   "artifactKind": "sagejs-m2-conway-implementation-receipt",
   "schemaVersion": 1,
   "clusterId": "clu-000073",
-  "status": "independently-reviewed-awaiting-integration",
+  "status": "accepted",
   "scope": {
     "source": "src/sage/databases/conway.py",
     "operationCount": 15,
@@ -42,7 +42,7 @@
       "directPyright": "passed-zero-errors",
       "baselibStrict": "passed-102-modules-zero-errors",
       "focusedRuntime": "passed-3-tests-on-compute-vm",
-      "architectureCheck": "blocked-only-by-shared-package-graph-owner",
+      "architectureCheck": "passed-integrated-package-owner-on-four-platform-ci",
       "nativeSuite": "passed-full-compute-vm-suite; implementation-adds-no-native-dependency"
     }
   },
@@ -119,8 +119,8 @@
       "detail": "Linux 6.17.0-1022-gcp x86_64, Node v26.5.1, focused tests and benchmark gates passed on compute-vm."
     },
     "nativeWindowsX64": {
-      "status": "ci-receipt-pending",
-      "detail": "The same os.path/open parser has no native dependency; native Windows CI remains an integration receipt."
+      "status": "passed",
+      "detail": "The same ordinary-Python parser passed the exact focused, strict, evidence, and architecture workflow on native Windows x64 in GitHub Actions run 31962587444."
     },
     "browserAndSea": {
       "status": "fallback-passed",
@@ -133,9 +133,5 @@
     "reviewReceipt": "review-receipt.json",
     "reviewReceiptSha256": "231a591773ac5ec7e4351cc3654104ef11a2bbb1c9ccaba9309e821d3f192254"
   },
-  "remainingIntegration": [
-    "Assign src/lib/conway_polynomials/ and src/lib/sage/databases/ to one shared architecture package owner.",
-    "Record native Windows x64, Linux arm64, and macOS arm64 CI receipts.",
-    "Merge the reviewed implementation through the integration lane."
-  ]
+  "remainingIntegration": []
 }

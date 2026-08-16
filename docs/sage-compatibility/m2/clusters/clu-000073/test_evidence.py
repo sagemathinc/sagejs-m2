@@ -28,6 +28,7 @@ ARTIFACTS = (
     ("review-receipt.json", "review-receipt.schema.json"),
     ("implementation-receipt.json", "implementation-receipt.schema.json"),
     ("platform-ci.json", "platform-ci.schema.json"),
+    ("acceptance-review.json", "acceptance-review.schema.json"),
 )
 
 
@@ -165,8 +166,8 @@ def main() -> int:
         if receipt["correctness"][name] != expected:
             raise RuntimeError(f"stale implementation receipt field {name}")
     review = load("review-receipt.json")
-    if receipt["status"] != "independently-reviewed-awaiting-integration":
-        raise RuntimeError("implementation receipt is not review-gated")
+    if receipt["status"] != "accepted" or receipt["remainingIntegration"]:
+        raise RuntimeError("implementation receipt is not accepted and closed")
     if receipt["review"]["reviewReceiptSha256"] != digest(HERE / "review-receipt.json"):
         raise RuntimeError("stale independent review receipt digest")
     if review["verdict"] != "APPROVE" or review["accepted"]:
@@ -181,6 +182,29 @@ def main() -> int:
         entry["gate"] for entry in review["remainingIntegration"]
     } != expected_integration_gates:
         raise RuntimeError("independent review integration gates changed")
+
+    acceptance = load("acceptance-review.json")
+    if acceptance["finalDisposition"] != "accepted-implementation":
+        raise RuntimeError("final acceptance disposition changed")
+    acceptance_files = {row["path"]: row for row in acceptance["receipts"]}
+    expected_acceptance_files = {
+        "implementation-receipt.json",
+        "platform-ci.json",
+        "platform-ci.schema.json",
+        "check_platform_ci.py",
+        "test_platform_ci.py",
+    }
+    if set(acceptance_files) != expected_acceptance_files:
+        raise RuntimeError("acceptance receipt file set changed")
+    for relative, row in acceptance_files.items():
+        path = HERE / relative
+        if row["bytes"] != path.stat().st_size or row["sha256"] != digest(path):
+            raise RuntimeError(f"acceptance file receipt drifted: {relative}")
+        blob = subprocess.check_output(
+            ["git", "hash-object", str(path)], cwd=REPO, text=True
+        ).strip()
+        if row["gitBlob"] != blob:
+            raise RuntimeError(f"acceptance git blob drifted: {relative}")
 
     imports: set[str] = set()
     for relative in (
