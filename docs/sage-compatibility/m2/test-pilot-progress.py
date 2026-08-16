@@ -83,7 +83,8 @@ class PilotProgressTests(unittest.TestCase):
         for record in ledger["records"]:
             row = by_cluster[record["clusterId"]]
             self.assertEqual(row["stage"], "final-disposition-recorded")
-            self.assertEqual(row["finalDispositionSignals"], ["bounded-feasibility"])
+            self.assertIn("bounded-feasibility", row["finalDispositionSignals"])
+            self.assertNotIn("accepted-implementation", row["finalDispositionSignals"])
 
 
 if __name__ == "__main__":

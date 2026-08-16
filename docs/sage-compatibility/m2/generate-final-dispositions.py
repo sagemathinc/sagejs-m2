@@ -47,6 +47,7 @@ FINALIZED_BOUNDED_FEASIBILITY = (
     "clu-000734",
     "clu-000756",
     "clu-000777",
+    "clu-000876",
     "clu-000906",
     "clu-001011",
     "clu-001054",
