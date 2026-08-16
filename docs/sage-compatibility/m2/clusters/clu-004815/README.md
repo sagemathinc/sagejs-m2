@@ -1,6 +1,6 @@
 # M2 cluster `clu-004815`: doctest forker runner
 
-Disposition: **unreviewed `bounded-feasibility` candidate**. This is not an implementation receipt.
+Disposition: **independently reviewed `bounded-feasibility`**. This is not an implementation receipt.
 
 The frozen authority is exactly 15 operations and 15 occurrences in
 `sage.doctest.forker`, bound to the 112,357-byte Sage 10.9 source with SHA-256

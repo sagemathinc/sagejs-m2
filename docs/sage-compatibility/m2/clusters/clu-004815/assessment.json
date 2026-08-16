@@ -1190,7 +1190,12 @@
     "schemaVersion": 1
   },
   "rationale": "The selected surface is a stateful doctest execution subsystem rather than a portable leaf. It combines Sage preprocessing and output checking with descriptor-level C-output capture, signals, process groups, terminal control, fork-worker coordination, mutable digest/result state, and doctest reporting. Native Windows lacks fork and tcsetpgrp, so the complete observable surface cannot be claimed safe and portable without a designed cross-platform runtime layer.",
-  "reviewState": "unreviewed-candidate",
+  "reviewReceipt": {
+    "bytes": 1193,
+    "path": "review-receipt.json",
+    "sha256": "0e6bbd74d2f027901aa00487571a27e252e83d4cfbaefde246d7352d4455ed3a"
+  },
+  "reviewState": "independently-reviewed",
   "schemaVersion": 1,
   "semanticOracle": {
     "artifactKind": "sagejs-m2-doctest-forker-sage-10.9-oracle",

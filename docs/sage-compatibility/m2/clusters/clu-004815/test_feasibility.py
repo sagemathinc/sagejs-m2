@@ -19,7 +19,7 @@ class TestFeasibility(unittest.TestCase):
   win=next(x for x in self.platform["observations"] if x["os"].startswith("Windows"));self.assertFalse(win["capabilities"]["hasFork"]);self.assertFalse(win["capabilities"]["hasTcsetpgrp"]);self.assertLess(self.bench["maxRssKiB"],256*1024);self.assertEqual(len(self.bench["samplesNanoseconds"]),9)
  def test_partition_and_dag(self):
   selected={x["id"] for x in self.scope["operations"]};covered=[x for p in self.assessment["workPackages"] for x in p["selectedOperationIds"]];self.assertEqual(set(covered),selected);self.assertEqual(len(covered),len(set(covered)));self.assertTrue(GEN.dag(self.assessment["workPackages"]));cyclic=json.loads(json.dumps(self.assessment["workPackages"]));cyclic[0]["dependsOn"]=[cyclic[-1]["id"]];self.assertFalse(GEN.dag(cyclic))
- def test_prerequisite_and_disposition(self):self.assertTrue(all(self.audit["gates"].values()));self.assertFalse(self.audit["conclusion"]["soundLeafImplementationPossible"]);self.assertEqual(self.assessment["disposition"],"bounded-feasibility");self.assertTrue(all(self.assessment["gates"].values()))
+ def test_prerequisite_and_disposition(self):self.assertTrue(all(self.audit["gates"].values()));self.assertFalse(self.audit["conclusion"]["soundLeafImplementationPossible"]);self.assertEqual(self.assessment["disposition"],"bounded-feasibility");self.assertEqual(self.assessment["reviewState"],"independently-reviewed");self.assertEqual(load("review-receipt.json")["decision"],"approved");self.assertTrue(all(self.assessment["gates"].values()))
  def test_receipts(self):
   for n,r in self.assessment["evidenceReceipts"].items():
    p=HERE/n;self.assertEqual(p.stat().st_size,r["bytes"]);self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),r["sha256"])
