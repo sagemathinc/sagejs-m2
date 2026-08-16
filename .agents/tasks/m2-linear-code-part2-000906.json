@@ -1,0 +1,71 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-linear-code-part2-000906",
+  "title": "M2 Linear Code Part 2 000906",
+  "lane": "combinatorics-groups",
+  "status": "review",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-000906 exactly with pinned Sage 10.9 scope, semantic oracle, provider, prerequisite, benchmark, resource, and four-platform evidence; implement only if the complete selected linear-code surface is correct and portable, otherwise deliver an independently reviewed closed bounded-feasibility result",
+  "base_commit": "8f421e7722a12df1d2209bc8f1f16739cbb62cac",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000906/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 runtime"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:compiler"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.539,
+      "started_at": "2026-08-16T19:49:42.051Z",
+      "commit": "f0532d5ce9dc1bf538a5c43c00f2e17b12ff8662",
+      "workspace_fingerprint": "4f921081d8946a5f776e6b0fb87a4880f1a42eaf5a2d45e6d6749a5355d89997",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 51.958,
+      "started_at": "2026-08-16T19:50:04.805Z",
+      "commit": "f0532d5ce9dc1bf538a5c43c00f2e17b12ff8662",
+      "workspace_fingerprint": "4f921081d8946a5f776e6b0fb87a4880f1a42eaf5a2d45e6d6749a5355d89997",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently approved bounded-feasibility disposition for exact frozen cluster clu-000906: 24 operations, 24 occurrences, and 24 assignments; identical historical/source views of 28 GAP clues; pinned Sage 10.9 direct-method oracle with nine substantive invariants; exact native-token provider receipt; 16 bounded benchmark rows; 12 missing prerequisite families; and a closed six-package 52-85 person-day DAG with 36-59 person-day critical path and four-platform ordinary-Python fallback contracts.",
+    "risks": [
+      "Maxima is unmeasured by the ELF collector.",
+      "Focused provider representatives are bounded and non-exhaustive; the selected oracle measured 9,870 GAP and 90 Singular calls while static authority identifies 28 GAP clues.",
+      "No implementation or non-Linux execution receipts exist yet because twelve prerequisite families are absent and partial implementation would be semantically incompatible."
+    ],
+    "next_steps": [
+      "Integrate the immutable independently approved documentation range without widening the selected cluster.",
+      "Implement the six closed packages in dependency order using ordinary CPython-parseable source and no runtime CAS providers.",
+      "Collect Linux arm64, native Windows x64, and macOS arm64 semantic/resource receipts before changing the disposition to accepted implementation."
+    ]
+  }
+}
