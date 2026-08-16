@@ -49,14 +49,76 @@
     },
     "reverseBenchmarkPolicy": {
       "script": "benchmark-reverse.cjs",
-      "sha256": "e69cd415e22579de6931faa2313b8421f1daee70305db0832fbc533d36382718",
+      "sha256": "4ec8c8d5cc9894f8e3de1951e19e3cae6ded18c7902c620a98e60769dd7580b4",
       "sizes": [40, 50, 60],
       "warmupsPerSize": 1,
       "repetitionsPerSize": 3,
       "statistic": "median",
+      "dispersion": "minimum and maximum of the three warm samples",
       "maximumWarmMedianMilliseconds": 250,
-      "correctnessInvariant": "f(reverse(f)) == x + O(x^precision)"
+      "correctnessInvariant": "f(reverse(f)) == x + O(x^precision)",
+      "linuxX64MeasurementsMilliseconds": [
+        {"precision": 40, "minimum": 27.833, "median": 37.028, "maximum": 38.573},
+        {"precision": 50, "minimum": 23.163, "median": 25.897, "maximum": 26.5},
+        {"precision": 60, "minimum": 21.979, "median": 22.807, "maximum": 26.931}
+      ]
+    },
+    "boundedSurfaceMeasurements": {
+      "script": "measure-bounds.cjs",
+      "sha256": "2743d2e453b49ea029e2c09fd00b5f5ffabab3f590bf815afcd3ac4019b91fb7",
+      "trials": 100,
+      "linuxX64Milliseconds": {
+        "immutableMutationRejections": 106.69,
+        "finiteSymbolicOrderRejections": 7.427,
+        "exactSymbolicConversions": 291.864
+      },
+      "observedResults": "100/100 mutation attempts raised AttributeError without changing the value; 100/100 finite symbolic conversions raised the documented NotImplementedError; 100/100 exact conversions preserved equality"
+    },
+    "padeAlgebraicInvariant": {
+      "coverage": "all 183 candidate-produced values in the checked-in 243-case cube",
+      "invariant": "truncate(denominator * series.polynomial() - numerator, 5) == 0",
+      "independence": "checked algebraically in addition to exact Sage output strings"
     }
+  },
+  "executionEvidence": {
+    "implementer": "/root/impl_power_series",
+    "modelFamily": "GPT-5 Codex",
+    "reasoningLevel": "not exposed to the task runtime; the work used a high-complexity implementation and adversarial-review workflow",
+    "observedImplementerWindow": {
+      "firstBranchCommit": "2026-08-16T11:53:31Z",
+      "evidenceSnapshot": "2026-08-16T13:18:33Z",
+      "lowerBoundElapsedSeconds": 5102,
+      "recordedValidationSecondsBeforeThisSnapshot": 1801.314
+    },
+    "independentReview": {
+      "reviewer": "/root/feasibility_symbolics",
+      "reviewedTips": ["732a83b8", "ead4aa10", "31b1cd99"],
+      "cycles": 3,
+      "statusAtSnapshot": "block pending evidence completion and integration-owned package budget"
+    },
+    "failedOrReplacedApproaches": [
+      "bespoke Infinity sentinel replaced by the canonical runtime singleton",
+      "unconditional ZZ-to-QQ integration replaced by exact-divisibility semantics",
+      "dense coefficient reversion replaced by Newton iteration",
+      "handwritten Gauss-Jordan elimination replaced by existing exact matrix.solve_right",
+      "receipt-only Padé sampling replaced by a checked-in exhaustive fixture and algebraic invariant"
+    ],
+    "hosts": {
+      "lane": {
+        "toolchain": "Node v26.7.0; pnpm 11.9.0; Linux 6.17.0-1022-gcp x86_64",
+        "totalMemoryBytes": 67418693632,
+        "observedCheckoutBytes": 1892200184
+      },
+      "computeVm": {
+        "toolchain": "Node v26.5.1; pnpm 11.9.0; Sage 10.9 source 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50; Linux 6.17.0-1022-gcp x86_64",
+        "processor": "32 physical AMD EPYC CPUs",
+        "totalMemoryBytes": 253325811712,
+        "observedCheckoutBytes": 1421262120,
+        "focusedTestPeakResidentBytes": 324071424,
+        "focusedTestWallSeconds": 5.78
+      }
+    },
+    "resourceQualification": "Disk and resident-memory values are observed maxima for the validation runs, not synthetic capacity claims; the VM has persistent /home/user storage and no backup, so all durable evidence is committed and pushed."
   },
   "operationDispositions": [
     {"id": "op-0077ec6d608de83f96f102ce", "owner": "monomial_coefficients", "occurrences": 4, "status": "implemented"},
@@ -86,28 +148,142 @@
   "followUpPackages": [
     {
       "id": "clu-000734-symbolic-order",
+      "dependsOn": [],
       "scope": "Represent symbolic Order terms and enable finite-precision _symbolic_ conversion",
+      "occurrenceBinding": {
+        "fixture": "scope.json",
+        "operationIds": ["op-07d0a3f370efde2253cbd073"],
+        "occurrenceCount": 10,
+        "selectionSha256": "e7dd66fcf17806943b7be92b65349d203e9303937a84141ed7dcf2010e0d9a03",
+        "derivation": "SHA-256 of jq -cS selected [{id,occurrenceIds}] from operationOccurrences"
+      },
+      "oracle": "Extend sage-10.9-oracle.json with exact symbolic expressions and independent substitution/Order absorption identities for all 10 bound occurrences",
+      "benchmark": "Run 100 exact and 100 finite-precision conversions after one warm-up; require semantic checks and each 100-case median of three runs <= 2000 ms",
+      "platforms": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+      "windowsFallback": "ordinary dynamic Python symbolic construction; if symbolic Order remains unavailable, retain the tested NotImplementedError without dropping the term",
+      "resourceEnvelope": {"cpuCores": 8, "memoryBytes": 4294967296, "incrementalDiskBytes": 2147483648},
+      "effortEnvelope": "2-4 agent-days including oracle capture and four-platform receipts",
       "exitCriterion": "Exact Sage 10.9 symbolicFinite oracle output and algebraic Order invariants pass"
     },
     {
       "id": "clu-000734-mutable-series-resource",
+      "dependsOn": [],
       "scope": "Design an explicitly mutable series resource for _unsafe_mutate without weakening immutable public values",
+      "occurrenceBinding": {
+        "fixture": "scope.json",
+        "operationIds": ["op-402fba9df9bea280c3fc95bb"],
+        "occurrenceCount": 11,
+        "selectionSha256": "1bfac7633013fad1a786e35f405ae272e0dc44e65af4e005fc097a35433da44c"
+      },
+      "oracle": "Capture coefficient, precision, aliasing, and parent state before and after each of the 11 exact Sage mutation traces",
+      "benchmark": "Repeat every mutation trace 100 times after one warm-up; require lifecycle/aliasing equality and median of three complete runs <= 2000 ms",
+      "platforms": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+      "windowsFallback": "keep immutable public values and the current AttributeError capability boundary unless a portable mutable resource is available",
+      "resourceEnvelope": {"cpuCores": 8, "memoryBytes": 4294967296, "incrementalDiskBytes": 2147483648},
+      "effortEnvelope": "3-5 agent-days including resource lifecycle review and four-platform receipts",
       "exitCriterion": "All 11 mutation occurrences pass exact Sage traces with lifecycle and aliasing tests"
     },
     {
       "id": "clu-000734-nested-coefficients",
+      "dependsOn": [],
       "scope": "Add a generic series representation for nested coefficient rings outside FLINT scalar rings",
+      "occurrenceBinding": {
+        "fixture": "scope.json",
+        "operationIds": [
+          "op-0077ec6d608de83f96f102ce",
+          "op-07d0a3f370efde2253cbd073",
+          "op-1599685a313fae346f841725",
+          "op-20ee19003d4cf79f5a8d3af6",
+          "op-262beab444316e38a9cbc038",
+          "op-402fba9df9bea280c3fc95bb",
+          "op-5c3dc5275132fd9e9e6481cc",
+          "op-71d285b6aff9f971cc27a124",
+          "op-729bd5f400f3ec5291b109d9",
+          "op-7fd13fc5935a28b9071e7ac5",
+          "op-80a348594a38a4517ad6bdd2",
+          "op-8fabb27c7119b73fd8479eaa",
+          "op-9ff5bd16dd13b72aad69b432",
+          "op-a35c75f5646cfe2a39c59cff",
+          "op-cb65f6886fad068d83f8b63f"
+        ],
+        "occurrenceCount": 136,
+        "selectionSha256": "29a6ce1e55c2c7b21d839f0bbfcc756dd607acd348a5de9dd3c46ff1fede2a24"
+      },
+      "oracle": "Capture the 136 bound traces over representative ZZ[y], QQ[y], and GF(7)[y] parents and verify parent/coefficient preservation",
+      "benchmark": "Run precision 8/16/32 nested-ring structural, integral, reverse, and Padé cases after one warm-up; require identities and median of three matrix runs <= 10000 ms",
+      "platforms": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+      "windowsFallback": "use an ordinary-Python generic polynomial/series representation; until present, retain the explicit unsupported-parent boundary while ZZ/QQ/GF(p) remain available",
+      "resourceEnvelope": {"cpuCores": 8, "memoryBytes": 8589934592, "incrementalDiskBytes": 2147483648},
+      "effortEnvelope": "5-8 agent-days including generic-parent design and four-platform receipts",
       "exitCriterion": "Reverse, integral, and structural methods pass nested-ring Sage differential fixtures"
     },
     {
       "id": "clu-000734-degenerate-pade",
+      "dependsOn": [],
       "scope": "Implement Sage-compatible rational reconstruction for the 60 currently bounded singular degree-(2,2) cube cases",
+      "occurrenceBinding": {
+        "fixture": "scope.json",
+        "operationIds": ["op-262beab444316e38a9cbc038"],
+        "occurrenceCount": 16,
+        "selectionSha256": "74014b4a3b3a73690667e6086d8f27a84d5f8b6e948ed69905bf0b462efc98a1"
+      },
+      "oracle": "pade-cube-sage-10.9.json plus exact string and denominator*series-numerator truncation invariants for every case",
+      "benchmark": "Run all 243 degree-(2,2) cases after one warm-up; require zero bounded cases, exact oracle equality, algebraic invariants, and median of three runs <= 20000 ms",
+      "platforms": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+      "windowsFallback": "retain the portable exact solve for nonsingular systems and explicit ValueError for singular systems until portable reconstruction is implemented",
+      "resourceEnvelope": {"cpuCores": 8, "memoryBytes": 4294967296, "incrementalDiskBytes": 1073741824},
+      "effortEnvelope": "2-4 agent-days including reconstruction semantics and four-platform receipts",
       "exitCriterion": "All 243 checked-in Padé cube cases match byte-for-byte"
     },
     {
       "id": "clu-000734-platform-matrix",
+      "dependsOn": [
+        "clu-000734-symbolic-order",
+        "clu-000734-mutable-series-resource",
+        "clu-000734-nested-coefficients",
+        "clu-000734-degenerate-pade"
+      ],
       "scope": "Run the exact focused, strict, benchmark, and native commands on Linux arm64, Windows x64, and macOS arm64",
+      "occurrenceBinding": {
+        "fixture": "scope.json",
+        "operationIds": [
+          "op-0077ec6d608de83f96f102ce",
+          "op-07d0a3f370efde2253cbd073",
+          "op-1599685a313fae346f841725",
+          "op-20ee19003d4cf79f5a8d3af6",
+          "op-262beab444316e38a9cbc038",
+          "op-402fba9df9bea280c3fc95bb",
+          "op-5c3dc5275132fd9e9e6481cc",
+          "op-71d285b6aff9f971cc27a124",
+          "op-729bd5f400f3ec5291b109d9",
+          "op-7fd13fc5935a28b9071e7ac5",
+          "op-80a348594a38a4517ad6bdd2",
+          "op-8fabb27c7119b73fd8479eaa",
+          "op-9ff5bd16dd13b72aad69b432",
+          "op-a35c75f5646cfe2a39c59cff",
+          "op-cb65f6886fad068d83f8b63f"
+        ],
+        "occurrenceCount": 136,
+        "selectionSha256": "29a6ce1e55c2c7b21d839f0bbfcc756dd607acd348a5de9dd3c46ff1fede2a24"
+      },
+      "oracle": "byte-identical checked-in Sage fixtures on the pinned Linux Sage host; algebraic invariants and fixture comparison on every target",
+      "benchmark": "Apply the checked-in reverse, bounded-surface, and exhaustive Padé policies without target-specific relaxation",
+      "platforms": ["linux-arm64", "windows-x64", "macos-arm64"],
+      "windowsFallback": "none: Windows x64 is a required receipt; dynamic Python and existing native capability fallbacks must remain correct",
+      "resourceEnvelope": {"cpuCores": 8, "memoryBytes": 17179869184, "incrementalDiskBytes": 4294967296},
+      "effortEnvelope": "1-2 agent-days after its four dependencies close",
       "exitCriterion": "Fresh passing task receipts exist for every required platform"
     }
-  ]
+  ],
+  "followUpDag": {
+    "roots": [
+      "clu-000734-symbolic-order",
+      "clu-000734-mutable-series-resource",
+      "clu-000734-nested-coefficients",
+      "clu-000734-degenerate-pade"
+    ],
+    "terminal": "clu-000734-platform-matrix",
+    "closed": true,
+    "externalDependencies": []
+  }
 }
