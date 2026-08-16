@@ -213,8 +213,18 @@ class PuiseuxSeriesElement(sage.Element):
             )
         if not self.is_monomial():
             raise ValueError("can only exponentiate single term by rational")
+        if numerator < 0 and self._laurent._precision is not None:
+            raise ValueError("For finite precision only positive arguments allowed")
+        if numerator > 0:
+            # Sage substitutes V(numerator) before changing ramification.  In
+            # particular, this scales finite absolute precision together with
+            # the support instead of applying Laurent multiplication power
+            # precision.
+            powered = self._laurent._inflate(numerator)
+        else:
+            powered = self._laurent**numerator
         return self._parent._from_laurent(
-            self._laurent**numerator,
+            powered,
             self._ramification * denominator,
         )
 
@@ -280,7 +290,12 @@ class PuiseuxSeriesElement(sage.Element):
         leading = _coefficients(self._laurent)[0]
         if self._parent.base_ring() is sage.ZZ:
             return leading == 1 or leading == -1
-        return True
+        if self._parent.is_field():
+            return True
+        method = getattr(leading, "is_unit", None)
+        if method is None:
+            return False
+        return bool(method())
 
     def coefficients(self) -> list[Any]:
         zero = self._parent.base_ring()(0)
@@ -317,7 +332,7 @@ class PuiseuxSeriesElement(sage.Element):
         scaled = sage.QQ(exponent) * self._ramification
         if scaled.denominator() != 1:
             return self._parent.base_ring()(0)
-        return self._laurent[int(scaled)]
+        return self._laurent[int(scaled.numerator())]
 
     def shift(self, exponent: Any) -> PuiseuxSeriesElement:
         # Sage shifts on the element's existing ramification lattice.  A
@@ -334,7 +349,9 @@ class PuiseuxSeriesElement(sage.Element):
         return self.shift(-sage.QQ(exponent))
 
     def _eq_(self, other: PuiseuxSeriesElement) -> bool:
-        return self._sub_(other).is_zero()
+        if self._ramification != other._ramification:
+            return False
+        return self._laurent == other._laurent
 
     def __eq__(self, other: object) -> bool:
         return runtime.coercion_model.equals(self, other)
@@ -505,8 +522,6 @@ class PuiseuxSeriesRingParent(sage.Parent):
     def __call__(
         self, value: Any = 0, e: int = 1, prec: Any = None
     ) -> PuiseuxSeriesElement:
-        if int(e) == 0:
-            raise ZeroDivisionError("rational division by zero")
         if isinstance(value, PuiseuxSeriesElement):
             if value._parent is self:
                 answer = value
@@ -515,12 +530,21 @@ class PuiseuxSeriesRingParent(sage.Parent):
                     _convert_laurent(self._laurent_series_ring, value._laurent),
                     value._ramification,
                 )
+        elif getattr(value, "_parent", None) is self._base or runtime.is_exact_integer(
+            value
+        ):
+            # Sage ignores an explicit ramification for coefficient elements.
+            answer = self._from_laurent(self._laurent_series_ring(value))
         elif _is_series_element(value):
+            if int(e) == 0:
+                raise ZeroDivisionError("rational division by zero")
             answer = self._from_laurent(
                 _convert_laurent(self._laurent_series_ring, value),
                 e,
             )
         else:
+            if int(e) == 0:
+                raise ZeroDivisionError("rational division by zero")
             answer = self._from_laurent(self._laurent_series_ring(value), e)
         if prec is not None:
             return answer.add_bigoh(prec)

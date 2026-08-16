@@ -3,17 +3,29 @@
 
 from __future__ import annotations
 
-import argparse
 import json
+import os
 
-from sage.all import GF, QQ, ZZ, LaurentSeriesRing, PuiseuxSeriesRing, Zmod
+try:
+    from sage.all import GF, QQ, ZZ, LaurentSeriesRing, PuiseuxSeriesRing, Zmod
+except ImportError:
+    # Sage.js script mode supplies the same public constructors as builtins.
+    pass
 
 
 def error(callable_):
     try:
         callable_()
-    except Exception as exc:  # exact public error fixture
-        return {"type": type(exc).__name__, "message": str(exc)}
+    except IndexError as exc:
+        return {"type": "IndexError", "message": str(exc)}
+    except ZeroDivisionError as exc:
+        return {"type": "ZeroDivisionError", "message": str(exc)}
+    except TypeError as exc:
+        return {"type": "TypeError", "message": str(exc)}
+    except ValueError as exc:
+        return {"type": "ValueError", "message": str(exc)}
+    except Exception as exc:  # fail closed on an unclassified public error
+        return {"type": "unexpected", "message": str(exc)}
     raise AssertionError("expected operation to fail")
 
 
@@ -43,6 +55,7 @@ def parent_surface():
 def coefficient_changes():
     ring = PuiseuxSeriesRing(ZZ, "t", 30)
     fraction = ring.fraction_field()
+    rational = PuiseuxSeriesRing(QQ, "q")
     return {
         "baseExtend": repr(ring.base_extend(QQ)),
         "changeRing": repr(ring.change_ring(QQ)),
@@ -54,6 +67,11 @@ def coefficient_changes():
         "nonDomainFractionError": error(
             PuiseuxSeriesRing(Zmod(4), "t").fraction_field
         ),
+        "invalidBaseExtendZZ": error(lambda: rational.base_extend(ZZ)),
+        "invalidBaseExtendGF": error(lambda: rational.base_extend(GF(5))),
+        "invalidBaseExtendZmod": error(lambda: rational.base_extend(Zmod(4))),
+        "changeRingZZ": repr(rational.change_ring(ZZ)),
+        "integerToFiniteBaseExtend": repr(ring.base_extend(GF(5))),
     }
 
 
@@ -98,19 +116,61 @@ def rational_exponents():
     }
 
 
+def element_lattice_and_construction():
+    ring = PuiseuxSeriesRing(QQ, "y")
+    y = ring.gen()
+    value = 1 + y ** (QQ(1) / 2)
+    third = value.shift(QQ(1) / 3)
+    half = value.shift(QQ(1) / 2)
+    finite_monomial = y.add_bigoh(2)
+    powered = finite_monomial ** (QQ(2) / 3)
+    indexed = (y ** (QQ(1) / 2) + 2 * y ** (QQ(2) / 3)).add_bigoh(QQ(5) / 4)
+    comparison = y ** (QQ(1) / 2) + y ** (QQ(1) / 3)
+    approximation = comparison.add_bigoh(QQ(1) / 2)
+    return {
+        "original": repr(value),
+        "thirdShift": repr(third),
+        "thirdShiftIdentity": third == value,
+        "thirdShiftRamification": int(third.ramification_index()),
+        "halfShift": repr(half),
+        "halfShiftRamification": int(half.ramification_index()),
+        "positiveRationalPower": repr(powered),
+        "positiveRationalPowerPrecision": str(powered.prec()),
+        "negativeFiniteRationalPower": error(
+            lambda: finite_monomial ** (-QQ(2) / 3)
+        ),
+        "rationalIndexHalf": repr(indexed[QQ(1) / 2]),
+        "rationalIndexTwoThirds": repr(indexed[QQ(2) / 3]),
+        "approximationEqualsSource": bool(approximation == comparison),
+        "approximationEqualsReducedRamification": bool(
+            approximation == y ** (QQ(1) / 3)
+        ),
+        "approximationDifferenceIsZero": bool(
+            (approximation - y ** (QQ(1) / 3)).is_zero()
+        ),
+        "zeroRamification": error(lambda: ring([0, 1], e=0)),
+        "existingPuiseuxZeroRamification": repr(ring(y, e=0)),
+        "rationalZeroRamification": repr(ring(QQ(1) / 2, e=0)),
+        "oneZeroRamification": repr(ring(1, e=0)),
+        "zeroZeroRamification": repr(ring(0, e=0)),
+        "negativeRamification": repr(ring([0, 1], e=-1)),
+    }
+
+
 CASES = {
     "parent-surface": parent_surface,
     "coefficient-changes": coefficient_changes,
     "finite-field-and-sparse": finite_field_and_sparse,
     "rational-exponents": rational_exponents,
+    "element-lattice-and-construction": element_lattice_and_construction,
 }
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("case", choices=sorted(CASES))
-    args = parser.parse_args()
-    print(json.dumps(CASES[args.case](), sort_keys=True, separators=(",", ":")))
+    case = os.environ.get("SAGEJS_PUISEUX_CASE", "")
+    if case not in CASES:
+        raise SystemExit("SAGEJS_PUISEUX_CASE must select a declared case")
+    print(json.dumps(CASES[case](), sort_keys=True, separators=(",", ":")))
 
 
 if __name__ == "__main__":
