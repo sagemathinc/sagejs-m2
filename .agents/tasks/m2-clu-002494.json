@@ -4,10 +4,10 @@
   "id": "m2-clu-002494",
   "title": "M2 perm-groups maps and actions feasibility",
   "lane": "integration",
-  "status": "active",
+  "status": "review",
   "owner": "m2_clu_002494",
   "objective": "Deliver an independently reviewed, fail-closed M2 disposition for frozen cluster clu-002494 with exact operation, occurrence, provider-clue, prerequisite, oracle, and four-platform feasibility evidence",
-  "base_commit": "d6141ffc3fac9ad0181e721b1c81f541f71891a3",
+  "base_commit": "81064817f2d38f805c9c3a2b34661aa533d46722",
   "claims": [
     "docs/sage-compatibility/m2/feasibility/clu-002494/"
   ],
@@ -34,10 +34,127 @@
     "pnpm test:portable",
     "pnpm test:baselib:strict"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-002494/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.186,
+      "started_at": "2026-08-16T20:17:34.211Z",
+      "commit": "af13e3e4cc202204689f5337d50248bd799d8a47",
+      "workspace_fingerprint": "c610eac51611678eeaf01a27c6407c6ef08f712ce55137ff30c84c2d9b2ca48e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-002494/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.944,
+      "started_at": "2026-08-16T20:17:35.146Z",
+      "commit": "af13e3e4cc202204689f5337d50248bd799d8a47",
+      "workspace_fingerprint": "c610eac51611678eeaf01a27c6407c6ef08f712ce55137ff30c84c2d9b2ca48e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.851,
+      "started_at": "2026-08-16T20:18:04.679Z",
+      "commit": "af13e3e4cc202204689f5337d50248bd799d8a47",
+      "workspace_fingerprint": "c610eac51611678eeaf01a27c6407c6ef08f712ce55137ff30c84c2d9b2ca48e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.516,
+      "started_at": "2026-08-16T20:18:34.180Z",
+      "commit": "af13e3e4cc202204689f5337d50248bd799d8a47",
+      "workspace_fingerprint": "c610eac51611678eeaf01a27c6407c6ef08f712ce55137ff30c84c2d9b2ca48e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 27.364,
+      "started_at": "2026-08-16T20:18:56.930Z",
+      "commit": "af13e3e4cc202204689f5337d50248bd799d8a47",
+      "workspace_fingerprint": "c610eac51611678eeaf01a27c6407c6ef08f712ce55137ff30c84c2d9b2ca48e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.239,
+      "started_at": "2026-08-16T21:13:02.358Z",
+      "commit": "f0f8dddb57846f097adb3ef0c46c118d4a05c68b",
+      "workspace_fingerprint": "ac116e166edb672bead92a52954526a1f6920c6cc15b5fc98a8f621295815416",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.9,
+      "started_at": "2026-08-16T21:13:10.371Z",
+      "commit": "f0f8dddb57846f097adb3ef0c46c118d4a05c68b",
+      "workspace_fingerprint": "ac116e166edb672bead92a52954526a1f6920c6cc15b5fc98a8f621295815416",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 27.02,
+      "started_at": "2026-08-16T21:13:28.997Z",
+      "commit": "f0f8dddb57846f097adb3ef0c46c118d4a05c68b",
+      "workspace_fingerprint": "ac116e166edb672bead92a52954526a1f6920c6cc15b5fc98a8f621295815416",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.764,
+      "started_at": "2026-08-16T21:19:22.825Z",
+      "commit": "e9221f8122d40319ea5df08056d7244d17addbd7",
+      "workspace_fingerprint": "4b22a1b80e9a3c0d8112a880cdd88303c3e36743c2704e0d55b21ac742546cd1",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.077,
+      "started_at": "2026-08-16T21:19:30.334Z",
+      "commit": "e9221f8122d40319ea5df08056d7244d17addbd7",
+      "workspace_fingerprint": "4b22a1b80e9a3c0d8112a880cdd88303c3e36743c2704e0d55b21ac742546cd1",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 30.568,
+      "started_at": "2026-08-16T21:19:49.191Z",
+      "commit": "e9221f8122d40319ea5df08056d7244d17addbd7",
+      "workspace_fingerprint": "4b22a1b80e9a3c0d8112a880cdd88303c3e36743c2704e0d55b21ac742546cd1",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently approved bounded-feasibility disposition for clu-002494: exact 15-operation/78-occurrence/107-GAP-clue authority, pinned Sage source, three stable direct-operation oracle runs, focused provider attribution, five stable Sage.js gap probes, nine missing prerequisite families, and a disjoint closed seven-package portable implementation DAG.",
+    "risks": [
+      "The direct Sage oracle uses one representative per selected doctest block rather than replaying all 78 occurrences.",
+      "ELF provider and resource measurements are Linux x64 evidence only; all implementation platform receipts remain future work."
+    ],
+    "next_steps": [
+      "Merge the immutable reviewed branch into the M2 integration lane and record clu-002494 as bounded-feasibility in the final disposition ledger.",
+      "If implementation is scheduled, complete the seven-package DAG with Sage.js-owned algorithms/data or deterministic capability failures and no GAP/libgap runtime, fallback, distribution dependency, or probe."
+    ]
   }
 }
