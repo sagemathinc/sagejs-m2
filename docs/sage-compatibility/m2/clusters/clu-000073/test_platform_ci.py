@@ -29,12 +29,29 @@ class ConwayPlatformCiTests(unittest.TestCase):
         self.rejects(lambda x: x["jobs"].__setitem__(3, x["jobs"][0]))
         self.rejects(lambda x: x["jobs"][0].__setitem__("runner", "macos-14"))
         self.rejects(lambda x: x["jobs"][0].__setitem__("id", 95202738118))
+        self.rejects(lambda x: x["jobs"][0].__setitem__("name", "forged"))
+        self.rejects(
+            lambda x: x["jobs"][0].__setitem__("startedAt", "2026-08-16T17:46:12Z")
+        )
+        self.rejects(
+            lambda x: x["jobs"][0].__setitem__("completedAt", "2026-08-16T17:50:36Z")
+        )
         self.rejects(lambda x: x["jobs"][0].__setitem__("status", "pending"))
         self.rejects(lambda x: x["jobs"][0].__setitem__("url", x["jobs"][1]["url"]))
 
     def test_steps_and_files_are_fail_closed(self) -> None:
         self.rejects(lambda x: x["requiredSteps"].pop())
         self.rejects(lambda x: x["requiredSteps"][0].__setitem__("number", 9))
+        self.rejects(
+            lambda x: x["jobs"][0]["requiredSteps"][0].__setitem__(
+                "conclusion", "failure"
+            )
+        )
+        self.rejects(
+            lambda x: x["jobs"][0]["requiredSteps"][0].__setitem__(
+                "startedAt", "2026-08-16T17:46:44Z"
+            )
+        )
         self.rejects(lambda x: x["runHeadReceipts"].pop())
         self.rejects(
             lambda x: x["runHeadReceipts"][0].__setitem__(
@@ -47,6 +64,15 @@ class ConwayPlatformCiTests(unittest.TestCase):
         self.rejects(lambda x: x["run"].__setitem__("headSha", "0" * 40))
         self.rejects(lambda x: x["run"].__setitem__("conclusion", "failure"))
         self.rejects(lambda x: x["run"].__setitem__("createdAt", "not-a-date"))
+        self.rejects(
+            lambda x: x["run"].__setitem__("createdAt", "2026-08-16T17:46:08Z")
+        )
+        self.rejects(
+            lambda x: x["run"].__setitem__("startedAt", "2026-08-16T17:46:08Z")
+        )
+        self.rejects(
+            lambda x: x["run"].__setitem__("updatedAt", "2026-08-16T17:52:59Z")
+        )
 
 
 if __name__ == "__main__":

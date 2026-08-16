@@ -23,12 +23,69 @@ PLATFORMS = {
     "windows-x64-native": ("windows-2025", 95202738118),
     "macos-arm64": ("macos-14", 95202738129),
 }
+RUN_TIMES = {
+    "createdAt": "2026-08-16T17:46:07Z",
+    "startedAt": "2026-08-16T17:46:07Z",
+    "updatedAt": "2026-08-16T17:52:58Z",
+}
+JOB_DETAILS = {
+    "linux-arm64": (
+        "Conway polynomials (linux-arm64)",
+        "2026-08-16T17:46:11Z",
+        "2026-08-16T17:50:35Z",
+    ),
+    "windows-x64-native": (
+        "Conway polynomials (windows-x64-native)",
+        "2026-08-16T17:46:09Z",
+        "2026-08-16T17:52:57Z",
+    ),
+    "macos-arm64": (
+        "Conway polynomials (macos-arm64)",
+        "2026-08-16T17:46:09Z",
+        "2026-08-16T17:50:19Z",
+    ),
+    "linux-x64": (
+        "Conway polynomials (linux-x64)",
+        "2026-08-16T17:46:09Z",
+        "2026-08-16T17:51:14Z",
+    ),
+}
 STEPS = {
     8: "Build current source",
     9: "Validate strict mathematical source",
     10: "Run Conway polynomial differential tests",
     11: "Verify exact Conway evidence and packaged data",
     12: "Verify package ownership and architecture budgets",
+}
+STEP_TIMES = {
+    "linux-arm64": [
+        ("2026-08-16T17:46:43Z", "2026-08-16T17:49:57Z"),
+        ("2026-08-16T17:49:57Z", "2026-08-16T17:50:13Z"),
+        ("2026-08-16T17:50:13Z", "2026-08-16T17:50:22Z"),
+        ("2026-08-16T17:50:22Z", "2026-08-16T17:50:28Z"),
+        ("2026-08-16T17:50:28Z", "2026-08-16T17:50:33Z"),
+    ],
+    "windows-x64-native": [
+        ("2026-08-16T17:47:28Z", "2026-08-16T17:51:54Z"),
+        ("2026-08-16T17:51:54Z", "2026-08-16T17:52:15Z"),
+        ("2026-08-16T17:52:15Z", "2026-08-16T17:52:30Z"),
+        ("2026-08-16T17:52:30Z", "2026-08-16T17:52:41Z"),
+        ("2026-08-16T17:52:41Z", "2026-08-16T17:52:49Z"),
+    ],
+    "macos-arm64": [
+        ("2026-08-16T17:47:09Z", "2026-08-16T17:49:50Z"),
+        ("2026-08-16T17:49:50Z", "2026-08-16T17:49:59Z"),
+        ("2026-08-16T17:49:59Z", "2026-08-16T17:50:08Z"),
+        ("2026-08-16T17:50:08Z", "2026-08-16T17:50:12Z"),
+        ("2026-08-16T17:50:12Z", "2026-08-16T17:50:15Z"),
+    ],
+    "linux-x64": [
+        ("2026-08-16T17:46:52Z", "2026-08-16T17:50:29Z"),
+        ("2026-08-16T17:50:29Z", "2026-08-16T17:50:44Z"),
+        ("2026-08-16T17:50:44Z", "2026-08-16T17:50:56Z"),
+        ("2026-08-16T17:50:56Z", "2026-08-16T17:51:04Z"),
+        ("2026-08-16T17:51:04Z", "2026-08-16T17:51:09Z"),
+    ],
 }
 PATHS = {
     ".github/workflows/m2-conway-polynomials.yml",
@@ -51,6 +108,9 @@ def validate(receipt: dict[str, object]) -> None:
         schema, format_checker=jsonschema.FormatChecker()
     ).validate(receipt)
 
+    if {key: receipt["run"][key] for key in RUN_TIMES} != RUN_TIMES:
+        raise RuntimeError("run timestamps drifted")
+
     jobs = {row["platform"]: row for row in receipt["jobs"]}
     if set(jobs) != set(PLATFORMS) or len(jobs) != len(receipt["jobs"]):
         raise RuntimeError("platform job set is not exact")
@@ -64,6 +124,29 @@ def validate(receipt: dict[str, object]) -> None:
         )
         if row["url"] != expected_url:
             raise RuntimeError(f"platform job URL drifted: {platform}")
+        name, started_at, completed_at = JOB_DETAILS[platform]
+        if (row["name"], row["startedAt"], row["completedAt"]) != (
+            name,
+            started_at,
+            completed_at,
+        ):
+            raise RuntimeError(f"platform job metadata drifted: {platform}")
+        job_steps = {step["number"]: step for step in row["requiredSteps"]}
+        if set(job_steps) != set(STEPS) or len(job_steps) != len(row["requiredSteps"]):
+            raise RuntimeError(f"platform step set drifted: {platform}")
+        for index, number in enumerate(STEPS):
+            step = job_steps[number]
+            expected_times = STEP_TIMES[platform][index]
+            actual = (
+                step["name"],
+                step["status"],
+                step["conclusion"],
+                step["startedAt"],
+                step["completedAt"],
+            )
+            expected = (STEPS[number], "completed", "success", *expected_times)
+            if actual != expected:
+                raise RuntimeError(f"platform step metadata drifted: {platform}/{number}")
 
     steps = {row["number"]: row["name"] for row in receipt["requiredSteps"]}
     if steps != STEPS or len(steps) != len(receipt["requiredSteps"]):

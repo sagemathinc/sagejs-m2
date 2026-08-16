@@ -37,7 +37,7 @@
     "job": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["platform", "runner", "id", "name", "status", "conclusion", "url", "startedAt", "completedAt"],
+      "required": ["platform", "runner", "id", "name", "status", "conclusion", "url", "startedAt", "completedAt", "requiredSteps"],
       "properties": {
         "platform": {"enum": ["linux-x64", "linux-arm64", "windows-x64-native", "macos-arm64"]},
         "runner": {"enum": ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-14"]},
@@ -47,7 +47,8 @@
         "conclusion": {"const": "success"},
         "url": {"type": "string", "pattern": "^https://github\\.com/sagemathinc/sagejs/actions/runs/31962587444/job/[0-9]+$"},
         "startedAt": {"type": "string", "format": "date-time"},
-        "completedAt": {"type": "string", "format": "date-time"}
+        "completedAt": {"type": "string", "format": "date-time"},
+        "requiredSteps": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/jobStep"}}
       }
     },
     "step": {
@@ -55,6 +56,19 @@
       "additionalProperties": false,
       "required": ["number", "name"],
       "properties": {"number": {"enum": [8, 9, 10, 11, 12]}, "name": {"type": "string"}}
+    },
+    "jobStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name", "status", "conclusion", "startedAt", "completedAt"],
+      "properties": {
+        "number": {"enum": [8, 9, 10, 11, 12]},
+        "name": {"type": "string"},
+        "status": {"const": "completed"},
+        "conclusion": {"const": "success"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "completedAt": {"type": "string", "format": "date-time"}
+      }
     },
     "file": {
       "type": "object",
