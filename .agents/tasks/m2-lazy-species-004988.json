@@ -1,0 +1,71 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-lazy-species-004988",
+  "title": "M2 Lazy Species 004988",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-004988 exactly with pinned Sage 10.9 scope, semantic oracle, provider, prerequisite, benchmark, resource, and four-platform evidence; implement only if the complete lazy-species surface is correct and portable, otherwise deliver an independently reviewed closed bounded-feasibility result",
+  "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-004988/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 runtime"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 21.498,
+      "started_at": "2026-08-16T18:40:43.280Z",
+      "commit": "781b2368daca153b7103a9ec163aae2c77114ef7",
+      "workspace_fingerprint": "38ae36da50a01d744ee8b54e9392d54b85ee45e7900798c778536d7c1f290cb6",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 913.033,
+      "started_at": "2026-08-16T18:41:05.580Z",
+      "commit": "781b2368daca153b7103a9ec163aae2c77114ef7",
+      "workspace_fingerprint": "38ae36da50a01d744ee8b54e9392d54b85ee45e7900798c778536d7c1f290cb6",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Closed bounded-feasibility assessment for the exact frozen 23-operation/93-occurrence lazy-species surface. Pinned Sage 10.9 semantic and benchmark oracles, exact clue/provider authority, focused provider measurement, prerequisite audit, four-platform fallback/resource plans, and a closed six-package 56–91 person-day DAG are complete. Independent review approved exact candidate 29720aa29990bfd3304891d6dbfd33697df68279 and its fail-closed receipt is bound.",
+    "risks": [
+      "Maxima is outside the ELF collector and remains explicitly unmeasured.",
+      "Focused representative cases observed no post-import provider crossings but are not exhaustive; the canonical Sage source directly depends on libgap and the broad workflow records GAP/PARI/Singular activity.",
+      "No implementation or non-Linux platform execution receipt exists; twelve prerequisite families and canonical module publication remain missing."
+    ],
+    "next_steps": [
+      "Integrate the immutable docs-only lane range without widening its claim.",
+      "If implementation is authorized, execute the six packages in dependency order and preserve the ordinary-Python no-CAS fallback and resource envelopes.",
+      "Collect Linux arm64, native Windows x64, and macOS arm64 receipts before claiming implementation portability."
+    ]
+  }
+}
