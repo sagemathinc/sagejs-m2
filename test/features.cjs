@@ -1,7 +1,10 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const test = require("node:test");
+const zlib = require("node:zlib");
 
 const oracle = require("../docs/sage-compatibility/m2/interface-feature/sage-10.9.json");
 const { createSage } = require("../dist/tools/kernel.js");
@@ -108,11 +111,16 @@ test("Feature and PythonModule match the Sage 10.9 cache and mask protocol", asy
         "    m2_required.require()",
         "except FeatureNotPresentError as m2_error:",
         "    m2_error_text = str(m2_error)",
+        "    m2_error_args = repr(m2_error.args)",
       ].join("\n"),
     );
     assert.equal(
       await repr(session, "m2_error_text"),
       reprString(oracle.facts.requireError),
+    );
+    assert.equal(
+      await repr(session, "m2_error_args"),
+      reprString(oracle.facts.requireErrorArgs),
     );
   } finally {
     await session.close();
@@ -145,6 +153,15 @@ test("InterfaceFeature probes synthetic modules and caches the callable", async 
         session,
         "InterfaceFeature('probe', 'm2_feature_oracle') is " +
           "InterfaceFeature('probe', PythonModule('m2_feature_oracle'))",
+      ),
+      "True",
+    );
+    assert.equal(
+      await repr(
+        session,
+        "InterfaceFeature.__classcall__(InterfaceFeature, 'probe', " +
+          "'m2_feature_oracle') is InterfaceFeature('probe', " +
+          "'m2_feature_oracle')",
       ),
       "True",
     );
@@ -265,6 +282,42 @@ test("oracle binds exactly all selected operations and occurrences", () => {
   assert.equal(new Set(oracle.coverage.operationIds).size, 15);
   assert.equal(oracle.coverage.occurrenceIds.length, 43);
   assert.equal(new Set(oracle.coverage.occurrenceIds).size, 43);
+
+  const canonicalDirectory = path.join(
+    __dirname,
+    "../docs/sage-compatibility/generated/sage-10.9/clusters",
+  );
+  const selectedOperationIds = new Set(oracle.coverage.operationIds);
+  const authoritativeOperations = [];
+  for (const filename of fs
+    .readdirSync(canonicalDirectory)
+    .filter(
+      (candidate) =>
+        candidate.startsWith("canonical-operations-") &&
+        candidate.endsWith(".jsonl.gz"),
+    )) {
+    const rows = zlib
+      .gunzipSync(fs.readFileSync(path.join(canonicalDirectory, filename)))
+      .toString("utf8")
+      .trim()
+      .split("\n");
+    for (const row of rows) {
+      const operation = JSON.parse(row);
+      if (selectedOperationIds.has(operation.id)) {
+        authoritativeOperations.push(operation);
+      }
+    }
+  }
+  assert.deepEqual(
+    authoritativeOperations.map(({ id }) => id).sort(),
+    [...oracle.coverage.operationIds].sort(),
+  );
+  assert.deepEqual(
+    authoritativeOperations
+      .flatMap(({ occurrenceIds }) => occurrenceIds)
+      .sort(),
+    [...oracle.coverage.occurrenceIds].sort(),
+  );
 });
 
 function reprString(value) {

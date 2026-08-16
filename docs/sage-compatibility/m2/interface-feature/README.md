@@ -12,7 +12,10 @@ commit `686dc1a8d420c2e0aabadd4f602d9a0aa4690c50`. The checked fixture records b
 upstream source hashes and the complete M2 operation/occurrence inventory.
 It covers constructor normalization, unique identities, presence caching,
 hide/unhide masking, diagnostic ownership, functional and broken synthetic
-interfaces, Regina's joined modules, and the canonical factory order.
+interfaces, exception arguments, Regina's joined modules, and the canonical
+factory order. The focused test also resolves the selected operation IDs from
+the checked canonical-operation shards and requires their exact 43 occurrence
+IDs, preventing a self-consistent but incomplete fixture from passing.
 
 `test/features.cjs` consumes that fixture and independently exercises the
 Sage.js implementation through a fresh runtime worker. Its synthetic module
@@ -59,4 +62,3 @@ The baselib build automatically registers the implementation as
 current Sage facade. Creating a literal `sage.features.interfaces` package
 alias is a shared module-registry integration task and is intentionally not
 part of this narrow lane.
-

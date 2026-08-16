@@ -213,6 +213,7 @@ class FeatureNotPresentError(RuntimeError):
         reason: str | None = None,
         resolution: str | None = None,
     ) -> None:
+        RuntimeError.__init__(self, feature, reason, resolution)
         self.feature = feature
         self.reason = reason
         self._resolution = resolution
