@@ -360,6 +360,26 @@ test("oracle binds exactly all selected operations and occurrences", () => {
   );
 });
 
+test("canonical sage.features interfaces imports preserve module identity", async () => {
+  const session = await createSage({ mode: "python" });
+  try {
+    const result = await session.evaluate(
+      [
+        "from sage.features.interfaces import InterfaceFeature as ImportedInterfaceFeature, Regina as ImportedRegina",
+        "import sage.features as imported_features",
+        "import sage.features.interfaces as imported_interfaces",
+        "print(ImportedInterfaceFeature is InterfaceFeature)",
+        "print(ImportedRegina is Regina)",
+        "print(imported_features is imported_interfaces)",
+        "print(imported_features.interfaces is imported_features)",
+      ].join("\n"),
+    );
+    assert.equal(result.stdout.trim(), "True\nTrue\nTrue\nTrue");
+  } finally {
+    await session.close();
+  }
+});
+
 function reprString(value) {
   if (value.includes("'") && !value.includes('"')) return JSON.stringify(value);
   return `'${value.replaceAll("\\", "\\\\").replaceAll("'", "\\'").replaceAll("\n", "\\n")}'`;

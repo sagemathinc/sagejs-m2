@@ -278,6 +278,23 @@ async function compile_baselib(PyLang, src_path) {
     ans.pretty +=
       'ρσ_baselib_modules["sagejs"].runtime = ' +
       'ρσ_baselib_modules["sagejs.runtime"];\n';
+    // Publish the canonical Sage feature-module path without duplicating its
+    // implementation namespace.  Both public paths intentionally reference
+    // the same lexical module, preserving class and singleton identity.
+    ans.pretty += [
+      "(function() {",
+      'var sagejs_features_module = ρσ_baselib_modules["sagejs._baselib.features"];',
+      "var sagejs_sage_package = Object.create(null);",
+      'sagejs_sage_package.__name__ = "sage";',
+      'sagejs_sage_package.__package__ = "";',
+      "sagejs_sage_package.__path__ = [];",
+      "sagejs_sage_package.features = sagejs_features_module;",
+      "sagejs_features_module.interfaces = sagejs_features_module;",
+      'ρσ_baselib_modules["sage"] = sagejs_sage_package;',
+      'ρσ_baselib_modules["sage.features"] = sagejs_features_module;',
+      'ρσ_baselib_modules["sage.features.interfaces"] = sagejs_features_module;',
+      "})();\n",
+    ].join("\n");
     ans.pretty += "ρσ_baselib_facade = null;\n";
   } finally {
     frontend?.close();
