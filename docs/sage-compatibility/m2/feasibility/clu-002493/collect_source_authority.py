@@ -82,7 +82,11 @@ def collect(
 ) -> dict[str, Any]:
     scope = json.loads(scope_path.read_text())
     selected = scope["selectedPublicNames"]
-    modules = {name.rsplit(".", 1)[0] for name in selected}
+    operation_modules = {
+        row["operation"]["publicName"]: row["operation"]["module"]
+        for row in scope["operationBindings"]
+    }
+    modules = set(operation_modules.values())
     candidates = {}
     for line in candidates_path.read_text().splitlines():
         row = json.loads(line)
@@ -109,7 +113,7 @@ def collect(
 
     definitions = {}
     for name in selected:
-        module = name.rsplit(".", 1)[0]
+        module = operation_modules[name]
         row = candidates[module]
         lines = texts[row["path"]]
         start, end, kind, mentions = boundary(lines, name)
