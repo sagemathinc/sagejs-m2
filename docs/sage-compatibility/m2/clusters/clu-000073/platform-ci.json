@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-conway-platform-ci-receipt",
+  "clusterId": "clu-000073",
+  "provider": "github-actions",
+  "repository": "sagemathinc/sagejs",
+  "workflowPath": ".github/workflows/m2-conway-polynomials.yml",
+  "run": {
+    "id": 31962587444,
+    "number": 2,
+    "event": "push",
+    "headBranch": "agent/sage-compatibility-m2-pilot",
+    "headSha": "13e81354b73fc8d911f67d7859e91bf06dd141eb",
+    "name": "M2 Conway polynomial platform validation",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/sagemathinc/sagejs/actions/runs/31962587444",
+    "createdAt": "2026-08-16T17:46:07Z",
+    "startedAt": "2026-08-16T17:46:07Z",
+    "updatedAt": "2026-08-16T17:52:58Z"
+  },
+  "jobs": [
+    {
+      "platform": "linux-arm64",
+      "runner": "ubuntu-24.04-arm",
+      "id": 95202738104,
+      "name": "Conway polynomials (linux-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31962587444/job/95202738104",
+      "startedAt": "2026-08-16T17:46:11Z",
+      "completedAt": "2026-08-16T17:50:35Z"
+    },
+    {
+      "platform": "windows-x64-native",
+      "runner": "windows-2025",
+      "id": 95202738118,
+      "name": "Conway polynomials (windows-x64-native)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31962587444/job/95202738118",
+      "startedAt": "2026-08-16T17:46:09Z",
+      "completedAt": "2026-08-16T17:52:57Z"
+    },
+    {
+      "platform": "macos-arm64",
+      "runner": "macos-14",
+      "id": 95202738129,
+      "name": "Conway polynomials (macos-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31962587444/job/95202738129",
+      "startedAt": "2026-08-16T17:46:09Z",
+      "completedAt": "2026-08-16T17:50:19Z"
+    },
+    {
+      "platform": "linux-x64",
+      "runner": "ubuntu-24.04",
+      "id": 95202738162,
+      "name": "Conway polynomials (linux-x64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31962587444/job/95202738162",
+      "startedAt": "2026-08-16T17:46:09Z",
+      "completedAt": "2026-08-16T17:51:14Z"
+    }
+  ],
+  "requiredSteps": [
+    {"number": 8, "name": "Build current source"},
+    {"number": 9, "name": "Validate strict mathematical source"},
+    {"number": 10, "name": "Run Conway polynomial differential tests"},
+    {"number": 11, "name": "Verify exact Conway evidence and packaged data"},
+    {"number": 12, "name": "Verify package ownership and architecture budgets"}
+  ],
+  "runHeadReceipts": [
+    {"path": ".github/workflows/m2-conway-polynomials.yml", "bytes": 2416, "sha256": "c676a32a0177dc7ee332f81a818559e04364ee639ec814e3890cb98b923baa1e", "gitBlob": "8096e8153ad3890d26b755216084ba34d5b18d38"},
+    {"path": "src/lib/conway_polynomials/__init__.py", "bytes": 2247, "sha256": "4338a344151300d3955e1022454acc3fd816725b6f607c4d26953ba1e57d1dce", "gitBlob": "a2f7d7f54fadab04866bcc693953918a7d975dfb"},
+    {"path": "src/lib/conway_polynomials/CPimport.txt", "bytes": 1328858, "sha256": "fb8938b43c1a988c70ed1638a31bb86f571a7af363852513e839b4f172b2f108", "gitBlob": "b0a6b9769275896aeba5a66788299c2be5ddb3b8"},
+    {"path": "src/lib/sage/databases/conway.py", "bytes": 7037, "sha256": "518da8557ada5a8d70260e2a4204e6e22b182191198b371b6182fd9ca8978814", "gitBlob": "6bcb4a9b36199e7cd362d6ab445f163e2ea1419e"},
+    {"path": "test/conway-polynomials.cjs", "bytes": 7319, "sha256": "907d1b1173e891e5b440b4da6856845584009488f8387dcb96d141891e9ad1a7", "gitBlob": "26526358f2475d94f6f2cfcd631310d8c1d2b833"},
+    {"path": "docs/sage-compatibility/m2/clusters/clu-000073/generate_scope.py", "bytes": 7966, "sha256": "4872eed832903360ef5bd9834b5430de9b0a7eb8f8380a3789572919a05cbbdf", "gitBlob": "e21984b8e42288fb5a4965e2bce257cb1c998081"},
+    {"path": "docs/sage-compatibility/m2/clusters/clu-000073/scope.json", "bytes": 20805, "sha256": "7f2bfd564f0a46786385bae00573907993064de715df43134c6da472da6a6492", "gitBlob": "b2738059058b0de0fee5d4f7b6787353e93c9b2a"}
+  ]
+}

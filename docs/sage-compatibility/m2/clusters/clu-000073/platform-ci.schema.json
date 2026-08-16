@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "provider", "repository", "workflowPath", "run", "jobs", "requiredSteps", "runHeadReceipts"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-conway-platform-ci-receipt"},
+    "clusterId": {"const": "clu-000073"},
+    "provider": {"const": "github-actions"},
+    "repository": {"const": "sagemathinc/sagejs"},
+    "workflowPath": {"const": ".github/workflows/m2-conway-polynomials.yml"},
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "event", "headBranch", "headSha", "name", "status", "conclusion", "url", "createdAt", "startedAt", "updatedAt"],
+      "properties": {
+        "id": {"const": 31962587444},
+        "number": {"const": 2},
+        "event": {"const": "push"},
+        "headBranch": {"const": "agent/sage-compatibility-m2-pilot"},
+        "headSha": {"const": "13e81354b73fc8d911f67d7859e91bf06dd141eb"},
+        "name": {"const": "M2 Conway polynomial platform validation"},
+        "status": {"const": "completed"},
+        "conclusion": {"const": "success"},
+        "url": {"const": "https://github.com/sagemathinc/sagejs/actions/runs/31962587444"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "jobs": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/job"}},
+    "requiredSteps": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/step"}},
+    "runHeadReceipts": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/file"}}
+  },
+  "$defs": {
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "runner", "id", "name", "status", "conclusion", "url", "startedAt", "completedAt"],
+      "properties": {
+        "platform": {"enum": ["linux-x64", "linux-arm64", "windows-x64-native", "macos-arm64"]},
+        "runner": {"enum": ["ubuntu-24.04", "ubuntu-24.04-arm", "windows-2025", "macos-14"]},
+        "id": {"enum": [95202738104, 95202738118, 95202738129, 95202738162]},
+        "name": {"type": "string"},
+        "status": {"const": "completed"},
+        "conclusion": {"const": "success"},
+        "url": {"type": "string", "pattern": "^https://github\\.com/sagemathinc/sagejs/actions/runs/31962587444/job/[0-9]+$"},
+        "startedAt": {"type": "string", "format": "date-time"},
+        "completedAt": {"type": "string", "format": "date-time"}
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name"],
+      "properties": {"number": {"enum": [8, 9, 10, 11, 12]}, "name": {"type": "string"}}
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gitBlob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  }
+}

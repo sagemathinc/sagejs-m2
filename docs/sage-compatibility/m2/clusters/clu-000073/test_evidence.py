@@ -27,6 +27,7 @@ ARTIFACTS = (
     ("benchmark.json", "benchmark.schema.json"),
     ("review-receipt.json", "review-receipt.schema.json"),
     ("implementation-receipt.json", "implementation-receipt.schema.json"),
+    ("platform-ci.json", "platform-ci.schema.json"),
 )
 
 
@@ -39,6 +40,11 @@ def digest(path: Path) -> str:
 
 
 def main() -> int:
+    subprocess.run(
+        ["python3", str(HERE / "check_platform_ci.py")],
+        cwd=REPO,
+        check=True,
+    )
     subprocess.run(
         ["python3", str(HERE / "generate_scope.py"), "--check"],
         cwd=REPO,
