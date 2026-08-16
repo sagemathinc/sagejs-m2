@@ -17,6 +17,7 @@ OUTPUT = HERE / "final-dispositions.json"
 PRIMARY_NAMES = {
     "assessment.json",
     "evidence.json",
+    "independent-review.json",
     "implementation-receipt.json",
     "receipt.json",
     "review-receipt.json",
@@ -34,6 +35,7 @@ ROOTS = (
 # Generation fails unless the checked-in artifacts establish both a bounded
 # candidate and an accepted independent review.
 FINALIZED_BOUNDED_FEASIBILITY = (
+    "clu-000001",
     "clu-000075",
     "clu-000260",
     "clu-000291",
@@ -86,22 +88,35 @@ def review_accepted(value: Any) -> bool:
     for key, item in walk(value):
         if key == "currentDecision" and item == "accepted":
             return True
-        if key == "reviewState" and isinstance(item, str) and item.startswith(
-            ("independently-reviewed", "independently-approved")
+        if (
+            key == "reviewState"
+            and isinstance(item, str)
+            and item.startswith(("independently-reviewed", "independently-approved"))
         ):
             return True
-        if key in {
-            "independentReviewApproved",
-            "reviewedDispositionCandidate",
-            "reviewedImplementationCandidate",
-        } and item is True:
+        if (
+            key
+            in {
+                "independentReviewApproved",
+                "reviewedDispositionCandidate",
+                "reviewedImplementationCandidate",
+            }
+            and item is True
+        ):
             return True
         if key in {"status", "decision"} and item in {"approved", "accepted"}:
             return True
-        if key == "verdict" and isinstance(item, str) and item.startswith(
-            ("accept-", "accepted-", "approve-")
-        ):
-            return True
+        if key == "verdict" and isinstance(item, str):
+            normalized = item.lower()
+            if normalized in {
+                "accept",
+                "accepted",
+                "approve",
+                "approved",
+            } or normalized.startswith(
+                ("accept-", "accepted-", "approve-", "approved-")
+            ):
+                return True
     return False
 
 
