@@ -4,8 +4,10 @@ M2 resolves this reviewed cluster as **bounded feasibility**, not as an accepted
 Sage.js implementation. The exact scope is 27 public `Expression` methods and
 27 occurrences. Sage.js at base commit
 `b5629189bf2082d955358fdb7ff551cabad96176` has a useful Cortex-backed symbolic
-core, but only `Expression.simplify` is an exact selected method; 26 selected
-methods and the canonical `sage.symbolic.expression` publication are absent.
+core, but only `Expression.simplify` has the same method name; 26 selected
+method names and the canonical `sage.symbolic.expression` publication are absent.
+Name presence is not counted as compatibility: the pinned selected case returns
+`cos(x)^2 + sin(x)^2` in Sage 10.9 and `1` in Sage.js.
 Same-name global `log`, `solve`, and `tanh` helpers are explicitly not counted
 as method compatibility.
 
@@ -18,6 +20,9 @@ as method compatibility.
 - `sage-10.9-oracle.json` records one exact successful case per selected method,
   including input source, output type and representation, runtime, timing, and
   peak RSS from the dedicated compute VM.
+- `sagejs-prerequisite-observation.json` replays the only same-name selected
+  method and records its semantic mismatch rather than promoting an AST name
+  intersection into a compatibility claim.
 - `source-provenance.json` binds all public names to exact `expression.pyx`
   source spans. It exposes the `rational_simplify`,
   `hypergeometric_simplify`, and `nintegrate` aliases and preserves lexical

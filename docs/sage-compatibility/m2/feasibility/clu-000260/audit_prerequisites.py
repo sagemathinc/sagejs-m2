@@ -18,6 +18,7 @@ def sha256(path: Path) -> str:
 def generate(repo: Path) -> dict[str, Any]:
     here = Path(__file__).resolve().parent
     scope = json.loads((here / "scope.json").read_text())
+    observation = json.loads((here / "sagejs-prerequisite-observation.json").read_text())
     symbolic_path = repo / "src/baselib/symbolic.py"
     publisher_path = repo / "tools/self.js"
     package_path = repo / "package.json"
@@ -32,7 +33,7 @@ def generate(repo: Path) -> dict[str, Any]:
         node.name for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
     }
     selected = {row["publicName"].rsplit(".", 1)[-1] for row in scope["operations"]}
-    exact_methods = selected & methods
+    same_name_methods = selected & methods
     nearby_globals = selected & globals_
     canonical_path = repo / "src/lib/sage/symbolic/expression.py"
     publisher = publisher_path.read_text()
@@ -48,7 +49,11 @@ def generate(repo: Path) -> dict[str, Any]:
         "allSelectedNamesAudited": len(selected) == 27,
         "canonicalPathAbsent": not canonical_path.is_file(),
         "canonicalPublicationAbsent": "sage.symbolic.expression" not in publisher,
-        "exactMethodCoverageBound": exact_methods == {"simplify"},
+        "sameNameMethodPresenceBound": same_name_methods == {"simplify"},
+        "sameNameMethodSemanticMismatchBound": observation["method"] == "simplify"
+        and observation["exactSemanticMatch"] is False
+        and observation["sageOutcome"]["repr"] == "cos(x)^2 + sin(x)^2"
+        and observation["sageJsOutcome"]["repr"] == "1",
         "nearbyGlobalCoverageBound": nearby_globals == {"log", "solve", "tanh"},
         "requiredCapabilitiesMeasured": set(capabilities)
         == {
@@ -72,7 +77,8 @@ def generate(repo: Path) -> dict[str, Any]:
             "canonicalPathPresent": canonical_path.is_file(),
             "publicationPresent": "sage.symbolic.expression" in publisher,
             "expressionMethods": sorted(methods),
-            "exactSelectedMethods": sorted(exact_methods),
+            "sameNameSelectedMethods": sorted(same_name_methods),
+            "sameNameMethodSemanticObservation": observation,
             "missingSelectedMethods": sorted(selected - methods),
             "nearbySameNameGlobals": sorted(nearby_globals),
             "nearbyNamesAreNotMethodCompatibility": True,
@@ -87,7 +93,7 @@ def generate(repo: Path) -> dict[str, Any]:
         "decision": {
             "completeSurfaceImplementableInClaimedPaths": False,
             "leafPortSound": False,
-            "reason": "The docs-only lane cannot publish runtime code. At the base commit, Sage.js has a capable Cortex-backed Expression core but only simplify is an exact selected method. Same-name global log, solve, and tanh entry points are not Sage Expression method compatibility. The canonical module, publication boundary, 26 exact methods, Pynac/GiNaC-compatible normalization semantics, polynomial bridges, solver/integration/plot adapters, and cross-platform provider decisions remain prerequisites.",
+            "reason": "The docs-only lane cannot publish runtime code. At the base commit, Sage.js has a capable Cortex-backed Expression core and simplify is the only same-name selected method, but the pinned selected case produces 1 instead of Sage 10.9's cos(x)^2 + sin(x)^2; exact semantic compatibility is contradicted, not established. Same-name global log, solve, and tanh entry points are not Sage Expression method compatibility. The canonical module, publication boundary, all 27 exact semantic contracts, Pynac/GiNaC-compatible normalization semantics, polynomial bridges, solver/integration/plot adapters, and cross-platform provider decisions remain prerequisites.",
         },
         "gates": gates,
     }

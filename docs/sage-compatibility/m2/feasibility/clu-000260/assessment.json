@@ -5,7 +5,7 @@
   "compatibilityGap": {
     "completeSurfaceImplementableInClaimedPaths": false,
     "leafPortSound": false,
-    "reason": "The docs-only lane cannot publish runtime code. At the base commit, Sage.js has a capable Cortex-backed Expression core but only simplify is an exact selected method. Same-name global log, solve, and tanh entry points are not Sage Expression method compatibility. The canonical module, publication boundary, 26 exact methods, Pynac/GiNaC-compatible normalization semantics, polynomial bridges, solver/integration/plot adapters, and cross-platform provider decisions remain prerequisites."
+    "reason": "The docs-only lane cannot publish runtime code. At the base commit, Sage.js has a capable Cortex-backed Expression core and simplify is the only same-name selected method, but the pinned selected case produces 1 instead of Sage 10.9's cos(x)^2 + sin(x)^2; exact semantic compatibility is contradicted, not established. Same-name global log, solve, and tanh entry points are not Sage Expression method compatibility. The canonical module, publication boundary, all 27 exact semantic contracts, Pynac/GiNaC-compatible normalization semantics, polynomial bridges, solver/integration/plot adapters, and cross-platform provider decisions remain prerequisites."
   },
   "dispositionCandidate": "bounded-feasibility",
   "effort": {
@@ -56,9 +56,9 @@
     },
     "generators": {
       "assessment": {
-        "bytes": 11393,
+        "bytes": 11768,
         "path": "generate_assessment.py",
-        "sha256": "fe32788c55a043f3107999763b52841eb08dd812392ef085f9c7015d571c4fba"
+        "sha256": "15d0f33cf75af1fb4fb1015bd30c27e7a9ba80345677fb482c32b60c834a2039"
       },
       "benchmark": {
         "bytes": 4292,
@@ -71,14 +71,19 @@
         "sha256": "ac534d89abd1d06a19873ef31b5ea7831342ae09b0844b35e93ae2672d447166"
       },
       "prerequisites": {
-        "bytes": 5147,
+        "bytes": 5751,
         "path": "audit_prerequisites.py",
-        "sha256": "810e0f645ece32786acca95132c4c87728f2b3995c2d8090ef4703e76dad96a1"
+        "sha256": "1254971facc2c0e9041daff9754abd522a662c6e837040b7646a78703928f101"
       },
       "providers": {
         "bytes": 7536,
         "path": "measure_providers.py",
         "sha256": "5f68e78c82e0dee5b04c571247c76e7a9de35d58ecbd0c297e9254a5387ce839"
+      },
+      "sagejsPrerequisiteObservation": {
+        "bytes": 3317,
+        "path": "capture_sagejs_prerequisite.py",
+        "sha256": "9e80850903a232cea06bdd62f75e5f2f9076995969fd29fbe845a3f0054b2613"
       },
       "scope": {
         "bytes": 10073,
@@ -97,9 +102,9 @@
       "sha256": "9ea516ca4e97769f4fca763911e2e9ebbaefee540394f921529881759476fd6a"
     },
     "prerequisites": {
-      "bytes": 3849,
+      "bytes": 5348,
       "path": "prerequisite-audit.json",
-      "sha256": "848949acf324ec7233ca20e353fa2c608fe4d824e0f696f106a4474c92f7d9ba"
+      "sha256": "2d95dec19538ede74029dfb4ed2127afbcf63b0dbd25c3f59c0bf4b020a94cb0"
     },
     "providers": {
       "bytes": 1715,
@@ -110,6 +115,11 @@
       "bytes": 305,
       "path": "review-receipt.json",
       "sha256": "48768acbf3e0f8fd6727f2505525f5c8112c9d7bcd9d9837b87d6f3123540caf"
+    },
+    "sagejsPrerequisiteObservation": {
+      "bytes": 1123,
+      "path": "sagejs-prerequisite-observation.json",
+      "sha256": "174af46141200aa31c73ae170c835578826717a2cd8a94709ed089bbede1f9c5"
     },
     "scope": {
       "bytes": 105230,

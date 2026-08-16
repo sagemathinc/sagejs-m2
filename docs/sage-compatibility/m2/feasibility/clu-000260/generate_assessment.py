@@ -24,6 +24,7 @@ REVIEWED_FILES = {
     "benchmark-sage-10.9.json",
     "benchmark_sage_10_9.py",
     "capture_sage_10_9.py",
+    "capture_sagejs_prerequisite.py",
     "capture_source_provenance.py",
     "generate_assessment.py",
     "generate_scope.py",
@@ -31,6 +32,7 @@ REVIEWED_FILES = {
     "prerequisite-audit.json",
     "provider-measurement.json",
     "sage-10.9-oracle.json",
+    "sagejs-prerequisite-observation.json",
     "scope.json",
     "source-provenance.json",
     "test_feasibility.py",
@@ -192,7 +194,8 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
         and sum(providers["processExecutions"].values()) == 6,
         "sourceSpansComplete": len(provenance["methods"]) == 27 and all(provenance["gates"].values()),
         "prerequisiteGapMeasured": prerequisites["decision"]["completeSurfaceImplementableInClaimedPaths"] is False
-        and prerequisites["sagejs"]["exactSelectedMethods"] == ["simplify"]
+        and prerequisites["sagejs"]["sameNameSelectedMethods"] == ["simplify"]
+        and prerequisites["sagejs"]["sameNameMethodSemanticObservation"]["exactSemanticMatch"] is False
         and len(prerequisites["sagejs"]["missingSelectedMethods"]) == 26,
         "packageDagClosed": forecast_value["dependencyIdsClosed"] and forecast_value["acyclic"],
         "operationPartitionExact": len(assigned_operations) == len(set(assigned_operations))
@@ -240,12 +243,14 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
             "benchmark": receipt("benchmark-sage-10.9.json"),
             "providers": receipt("provider-measurement.json"),
             "prerequisites": receipt("prerequisite-audit.json"),
+            "sagejsPrerequisiteObservation": receipt("sagejs-prerequisite-observation.json"),
             "sourceProvenance": receipt("source-provenance.json"),
             "review": receipt("review-receipt.json"),
             "generators": {
                 "scope": receipt("generate_scope.py"),
                 "assessment": receipt("generate_assessment.py"),
                 "oracle": receipt("capture_sage_10_9.py"),
+                "sagejsPrerequisiteObservation": receipt("capture_sagejs_prerequisite.py"),
                 "benchmark": receipt("benchmark_sage_10_9.py"),
                 "providers": receipt("measure_providers.py"),
                 "prerequisites": receipt("audit_prerequisites.py"),

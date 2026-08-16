@@ -36,12 +36,18 @@ class ExpressionFeasibilityTest(unittest.TestCase):
         cls.providers = load("provider-measurement.json")
         cls.provenance = load("source-provenance.json")
         cls.prerequisites = load("prerequisite-audit.json")
+        cls.sagejs_observation = load("sagejs-prerequisite-observation.json")
         cls.assessment = load("assessment.json")
         cls.schema = load("assessment.schema.json")
         cls.review = load("review-receipt.json")
 
     def test_generated_files_and_closed_schema(self) -> None:
-        for script in ("generate_scope.py", "audit_prerequisites.py", "generate_assessment.py"):
+        for script in (
+            "generate_scope.py",
+            "audit_prerequisites.py",
+            "capture_sagejs_prerequisite.py",
+            "generate_assessment.py",
+        ):
             subprocess.run([sys.executable, str(HERE / script), "--check"], cwd=REPO, check=True)
         Draft202012Validator.check_schema(self.schema)
         Draft202012Validator(self.schema).validate(self.assessment)
@@ -109,7 +115,10 @@ class ExpressionFeasibilityTest(unittest.TestCase):
         self.assertIn("does not cover", self.assessment["providerPolicy"]["qualification"])
 
     def test_prerequisites_and_packages_close_the_scope(self) -> None:
-        self.assertEqual(self.prerequisites["sagejs"]["exactSelectedMethods"], ["simplify"])
+        self.assertEqual(self.prerequisites["sagejs"]["sameNameSelectedMethods"], ["simplify"])
+        self.assertFalse(self.sagejs_observation["exactSemanticMatch"])
+        self.assertEqual(self.sagejs_observation["sageOutcome"]["repr"], "cos(x)^2 + sin(x)^2")
+        self.assertEqual(self.sagejs_observation["sageJsOutcome"]["repr"], "1")
         self.assertEqual(self.prerequisites["sagejs"]["nearbySameNameGlobals"], ["log", "solve", "tanh"])
         self.assertEqual(len(self.prerequisites["sagejs"]["missingSelectedMethods"]), 26)
         self.assertFalse(self.prerequisites["decision"]["completeSurfaceImplementableInClaimedPaths"])
