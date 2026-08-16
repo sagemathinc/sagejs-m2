@@ -139,7 +139,9 @@ class SingularInterfaceFeasibilityTest(unittest.TestCase):
         jsonschema.Draft202012Validator(load("assessment.schema.json")).validate(
             self.assessment
         )
-        self.assertEqual(self.assessment["reviewState"], "ready-for-review")
+        self.assertEqual(
+            self.assessment["reviewState"], "lane-reviewed-awaiting-integration"
+        )
         self.assertTrue(all(self.assessment["gates"].values()))
         selected = {row["id"] for row in self.scope["operations"]}
         packages = self.assessment["workPackages"]
@@ -147,6 +149,19 @@ class SingularInterfaceFeasibilityTest(unittest.TestCase):
         self.assertEqual(set(packaged), selected)
         self.assertEqual(len(packaged), len(set(packaged)))
         self.assertEqual(sum(row["occurrenceCount"] for row in packages), 218)
+        selected_occurrences = {
+            occurrence["id"]
+            for operation in self.scope["operations"]
+            for occurrence in operation["occurrences"]
+        }
+        packaged_occurrences = [
+            item for row in packages for item in row["occurrenceIds"]
+        ]
+        self.assertEqual(set(packaged_occurrences), selected_occurrences)
+        self.assertEqual(len(packaged_occurrences), len(set(packaged_occurrences)))
+        self.assertTrue(
+            all(row["occurrenceCount"] == len(row["occurrenceIds"]) for row in packages)
+        )
         package_ids = {row["id"] for row in packages}
         self.assertTrue(
             all(set(row["dependencies"]).issubset(package_ids) for row in packages)

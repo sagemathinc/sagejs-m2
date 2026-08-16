@@ -167,6 +167,7 @@ def build_scope() -> dict[str, Any]:
                 "pilotWorkflowRelation": clue["pilotWorkflowRelation"],
                 "inputDynamicDisposition": disposition,
                 "feasibilityResolution": resolution,
+                "resolutionScope": "completed-selected-workflow-only",
                 "exactStaticClueCallsiteObserved": clue[
                     "exactStaticClueCallsiteObserved"
                 ],
