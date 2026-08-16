@@ -1,0 +1,1632 @@
+{
+  "$id": "https://sagejs.org/schemas/m2/clu-002264-bounded-feasibility.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "assessmentContract": {
+      "const": "sagejs-m2-bounded-feasibility-v1"
+    },
+    "clusterId": {
+      "const": "clu-002264"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "requiredBehavior": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "canonical sage.groups.indexed_free_group class and nested-element identities"
+            },
+            {
+              "const": "finite and lazy generator Families with cached gens/group_generators aliases"
+            },
+            {
+              "const": "finite, empty, and infinite index-set rank/order semantics"
+            },
+            {
+              "const": "unique parent construction and normalized generator membership/coercion"
+            },
+            {
+              "const": "reduced signed free words with boundary cancellation, inversion, length, and to_word_list"
+            },
+            {
+              "const": "sorted free-abelian exponent vectors with negative powers, constructors, inversion, and commutation"
+            }
+          ],
+          "type": "array"
+        },
+        "sageJsAvailablePieces": {
+          "items": false,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "const": "a lightweight Parent/Element and coercion kernel"
+            },
+            {
+              "const": "small finite permutation, matrix, symplectic, and finitely generated abelian-group implementations"
+            },
+            {
+              "const": "a +Infinity representation local to src/baselib/groups.py"
+            }
+          ],
+          "type": "array"
+        },
+        "sageJsMissingDependencies": {
+          "items": false,
+          "maxItems": 6,
+          "minItems": 6,
+          "prefixItems": [
+            {
+              "const": "sage.monoids.indexed_free_monoid and its three parent/element base classes"
+            },
+            {
+              "const": "indexed-generator parsing, printing options, and finite/infinite index-set normalization"
+            },
+            {
+              "const": "Groups/Monoids/Sets category refinement and Groups().free factories"
+            },
+            {
+              "const": "PoorManMap and finite/lazy Family protocols"
+            },
+            {
+              "const": "UniqueRepresentation constructor canonicalization"
+            },
+            {
+              "const": "canonical sage.groups.indexed_free_group module publication"
+            }
+          ],
+          "type": "array"
+        },
+        "status": {
+          "const": "preserved-not-implemented"
+        }
+      },
+      "required": [
+        "status",
+        "requiredBehavior",
+        "sageJsAvailablePieces",
+        "sageJsMissingDependencies"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "implementationForecast": {
+          "additionalProperties": false,
+          "properties": {
+            "acyclic": {
+              "const": true
+            },
+            "criticalPathPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 20
+                },
+                "low": {
+                  "const": 10.0
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "dependencyIdsClosed": {
+              "const": true
+            },
+            "packageCount": {
+              "const": 6
+            },
+            "totalPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 22.5
+                },
+                "low": {
+                  "const": 11.0
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "packageCount",
+            "dependencyIdsClosed",
+            "acyclic",
+            "totalPersonDays",
+            "criticalPathPersonDays"
+          ],
+          "type": "object"
+        },
+        "implementationStatus": {
+          "const": "pending prerequisite packages and coordinator integration"
+        },
+        "modelFamily": {
+          "const": "GPT-5 Codex"
+        },
+        "reasoningLevel": {
+          "const": "high"
+        }
+      },
+      "required": [
+        "modelFamily",
+        "reasoningLevel",
+        "implementationStatus",
+        "implementationForecast"
+      ],
+      "type": "object"
+    },
+    "evidenceAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "clusterScope": {
+          "const": "frozen M1 reviewed cluster, canonical operation corpus, and all authoritative public-symbol occurrences"
+        },
+        "limitations": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "The focused interposer covers GAP, PARI, and Singular; Maxima is outside its symbol frame and therefore has no numeric dynamic-zero claim."
+            },
+            {
+              "const": "The initial workflow is import-only; the separate focused oracle supplies operation semantics and independent invariants."
+            },
+            {
+              "const": "No Sage.js implementation or implementation-platform receipt exists because a leaf implementation would duplicate absent shared indexed-monoid/category protocols and still lack the canonical module path."
+            },
+            {
+              "const": "Benchmark timings characterize the pinned Sage oracle and feasibility resource envelope, not Sage.js performance."
+            }
+          ],
+          "type": "array"
+        },
+        "runtimeTrace": {
+          "const": "initial M2 import workflow plus a focused profiler-free Linux x86-64 ELF provider trace of the semantic cases"
+        },
+        "sageJsGap": {
+          "const": "source-derived prerequisite audit at lane base commit 961e83f233505608a13e801c348acdb92a9d3def"
+        },
+        "sageSemantics": {
+          "const": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 with deterministic differential and algebraic-invariant cases"
+        }
+      },
+      "required": [
+        "sageSemantics",
+        "clusterScope",
+        "runtimeTrace",
+        "sageJsGap",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkLadderComplete": {
+          "const": true
+        },
+        "exactScope": {
+          "const": true
+        },
+        "focusedOracleComplete": {
+          "const": true
+        },
+        "focusedProviderFrameQualified": {
+          "const": true
+        },
+        "initialTraceQualified": {
+          "const": true
+        },
+        "occurrencePartitionExact": {
+          "const": true
+        },
+        "operationPartitionExact": {
+          "const": true
+        },
+        "packageDagClosed": {
+          "const": true
+        },
+        "portableFallbackPlanned": {
+          "const": true
+        },
+        "prerequisiteGapMeasured": {
+          "const": true
+        },
+        "reviewedDispositionCandidate": {
+          "const": false
+        },
+        "staticProviderFrameExhausted": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactScope",
+        "staticProviderFrameExhausted",
+        "initialTraceQualified",
+        "focusedOracleComplete",
+        "benchmarkLadderComplete",
+        "focusedProviderFrameQualified",
+        "prerequisiteGapMeasured",
+        "packageDagClosed",
+        "operationPartitionExact",
+        "occurrencePartitionExact",
+        "portableFallbackPlanned",
+        "reviewedDispositionCandidate"
+      ],
+      "type": "object"
+    },
+    "implementationReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "futureAcceptance": {
+              "const": "Run the same exact-output/invariant-first ladder in Sage.js only as a regression ceiling."
+            },
+            "oracleLadder": {
+              "const": "Sage 10.9 sizes 100, 1000, 10000, and 100000 with two warmups and seven measured repetitions"
+            },
+            "performanceMotivated": {
+              "const": false
+            },
+            "status": {
+              "const": "not-run-no-sagejs-implementation"
+            }
+          },
+          "required": [
+            "status",
+            "performanceMotivated",
+            "oracleLadder",
+            "futureAcceptance"
+          ],
+          "type": "object"
+        },
+        "fallback": {
+          "additionalProperties": false,
+          "properties": {
+            "nativeCapability": {
+              "const": "not-applicable"
+            },
+            "providerFallback": {
+              "const": "forbidden"
+            },
+            "requiredRoute": {
+              "const": "source-identical ordinary CPython-parseable Python"
+            },
+            "status": {
+              "const": "not-run-no-sagejs-implementation"
+            }
+          },
+          "required": [
+            "status",
+            "requiredRoute",
+            "nativeCapability",
+            "providerFallback"
+          ],
+          "type": "object"
+        },
+        "platforms": {
+          "additionalProperties": false,
+          "properties": {
+            "linux-arm64": {
+              "const": "not run; source-identical implementation receipt pending"
+            },
+            "linux-x64": {
+              "const": "feasibility evidence only; implementation receipt pending"
+            },
+            "macos-arm64": {
+              "const": "not run; source-identical implementation receipt pending"
+            },
+            "windows-x64": {
+              "const": "not run; native Windows dynamic implementation receipt pending"
+            }
+          },
+          "required": [
+            "linux-x64",
+            "linux-arm64",
+            "windows-x64",
+            "macos-arm64"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "benchmark",
+        "fallback",
+        "platforms"
+      ],
+      "type": "object"
+    },
+    "measuredBlockers": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "The selected group classes do not own their storage, normalization, printing, comparison, parent, or generic element-constructor semantics; copying only the leaf methods is incomplete."
+            },
+            "id": {
+              "const": "blk-inherited-indexed-monoid-contract"
+            },
+            "kind": {
+              "const": "missing-shared-representation"
+            },
+            "measurement": {
+              "const": "The 487-line pinned group module imports IndexedMonoid, IndexedFreeMonoidElement, and IndexedFreeAbelianMonoidElement. None of sage.monoids.indexed_free_monoid or its indexed-generator/unique-representation prerequisites exists in Sage.js."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "A list-only substitute would fail the selected rank/order/gens behavior and would invent incompatible behavior for ZZ and other Sage index sets."
+            },
+            "id": {
+              "const": "blk-category-family-factory-contract"
+            },
+            "kind": {
+              "const": "missing-public-protocols"
+            },
+            "measurement": {
+              "const": "Sage finite and infinite cases require Groups().free, Groups().Commutative().free, cached finite/lazy Family objects, PoorManMap, cardinality, and index membership/coercion. The prerequisite audit finds zero of nine canonical supporting module paths."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "Adding global classes to groups.py cannot satisfy the selected public names or class __module__/import identity without an integration-owned publisher change."
+            },
+            "id": {
+              "const": "blk-canonical-module-publication"
+            },
+            "kind": {
+              "const": "module-identity-and-integration"
+            },
+            "measurement": {
+              "const": "The current module publisher contains zero registrations for sage.groups.indexed_free_group; the only special canonical Sage publication is the independently integrated feature namespace."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "conclusion": {
+              "const": "No native acceleration or external mathematics provider is justified. The implementation path is ordinary portable Python after the shared protocols exist."
+            },
+            "id": {
+              "const": "blk-not-computational"
+            },
+            "kind": {
+              "const": "feasibility-calibration"
+            },
+            "measurement": {
+              "const": "Every Sage 10.9 semantic and invariant case passes in about 6.5 ms after import. A 100,000-letter to_word_list expansion has an 18.5 ms median, and the complete benchmark process peaks at 251,444 KiB RSS."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "measurement",
+            "conclusion"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "measurementReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 5510
+            },
+            "path": {
+              "const": "benchmark-sage-10.9.json"
+            },
+            "sha256": {
+              "const": "10920c9f55184a996eb9f30f76dc4c824697f3acad1969ae1dc6e40ea2bc664b"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "generators": {
+          "additionalProperties": false,
+          "properties": {
+            "assessment": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 9300
+                },
+                "path": {
+                  "const": "generate_assessment.py"
+                },
+                "sha256": {
+                  "const": "c1173eb94b910029d34ec64b83cc6033744d4a2d73a278d63f2a566f33f7e06b"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "benchmark": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 3892
+                },
+                "path": {
+                  "const": "benchmark_sage_10_9.py"
+                },
+                "sha256": {
+                  "const": "822e7828897635ce5c5bb63f867ca1a0fc9e924d8a528aaadf76070930e7852a"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "oracle": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 6597
+                },
+                "path": {
+                  "const": "capture_sage_10_9.py"
+                },
+                "sha256": {
+                  "const": "42ef1e86ea386f716971d4cf89467c81f42ff28969f953cdc86c4c42618ded89"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "prerequisites": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 4993
+                },
+                "path": {
+                  "const": "audit_prerequisites.py"
+                },
+                "sha256": {
+                  "const": "c65aa0dbe0b8d3f5640de43cfe9b84ce1b5b1b6c9b14ee8f9169e97e4a5b3ff8"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "providers": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 5917
+                },
+                "path": {
+                  "const": "measure_providers.py"
+                },
+                "sha256": {
+                  "const": "4491d09ef92824d9f8e63c1631bbc29fe9edbfe63c1aaa1103c4dc19ba912d39"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "scope": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 10676
+                },
+                "path": {
+                  "const": "generate_scope.py"
+                },
+                "sha256": {
+                  "const": "1f974a8222d74a88a454969052b886867bc0b0b9fb23f7578d05a5526a890a44"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "scope",
+            "assessment",
+            "oracle",
+            "benchmark",
+            "providers",
+            "prerequisites"
+          ],
+          "type": "object"
+        },
+        "oracle": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 3994
+            },
+            "path": {
+              "const": "sage-10.9-oracle.json"
+            },
+            "sha256": {
+              "const": "519e266a40898583507b906d5f1ded0fd95803500532e2e0868c5581b9f93fad"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisites": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 4675
+            },
+            "path": {
+              "const": "prerequisite-audit.json"
+            },
+            "sha256": {
+              "const": "2f9bda515a00181f957abb11ba533018dda20ece0266ed298f5bdbeac424e991"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1527
+            },
+            "path": {
+              "const": "provider-measurement.json"
+            },
+            "sha256": {
+              "const": "9bba82a033ec258f3c46fa02c2814ad185cfb7d9d08e7c40c2bc960d69379690"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "review": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 656
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "24eb7541a41649ccbe6bf8434ed85289a1e78de0717859a9667aa7cc1e0acf2c"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "oracle",
+        "benchmark",
+        "providers",
+        "prerequisites",
+        "review",
+        "generators"
+      ],
+      "type": "object"
+    },
+    "portfolioId": {
+      "const": "groups-representations"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "eligibleFocusedDirection": {
+          "const": "No focused native primitive is required; ordinary portable Python is the primary and fallback implementation."
+        },
+        "focusedDynamicFrame": {
+          "const": "The semantic oracle crosses zero covered GAP/PARI/Singular symbols; shared initialization makes 11 PARI and four Singular calls. Maxima is unmeasured."
+        },
+        "forbiddenWholeCas": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "gap"
+            },
+            {
+              "const": "maxima"
+            },
+            {
+              "const": "pari"
+            },
+            {
+              "const": "singular"
+            }
+          ],
+          "type": "array"
+        },
+        "runtimeDecision": {
+          "const": "No whole CAS may become a runtime, optional provider, test dependency, or fallback for this pure group-word cluster."
+        },
+        "staticFrame": {
+          "const": "The exact historical frame and source-local backend clue frame are both empty."
+        }
+      },
+      "required": [
+        "forbiddenWholeCas",
+        "staticFrame",
+        "focusedDynamicFrame",
+        "runtimeDecision",
+        "eligibleFocusedDirection"
+      ],
+      "type": "object"
+    },
+    "resourceObservations": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkPeakRssKilobytes": {
+          "const": 251444
+        },
+        "computeSagejsCheckoutBytes": {
+          "const": 3242856110
+        },
+        "computeVmHomeAvailableBytesAtReceipt": {
+          "const": 498244083712
+        },
+        "computeVmHomeCapacityBytes": {
+          "const": 527295578112
+        },
+        "computeVmHost": {
+          "const": "AMD EPYC 7B13 x86_64, 60 real cores, 253325811712 bytes RAM"
+        },
+        "implementationBenchmarkRequired": {
+          "const": false
+        },
+        "largeArtifactsCommitted": {
+          "const": false
+        },
+        "largestMeasuredExpansion": {
+          "const": 100000
+        },
+        "oraclePeakRssKilobytes": {
+          "const": 222224
+        },
+        "sageEnvironmentBytes": {
+          "const": 5412056517
+        }
+      },
+      "required": [
+        "computeVmHost",
+        "computeVmHomeCapacityBytes",
+        "computeVmHomeAvailableBytesAtReceipt",
+        "sageEnvironmentBytes",
+        "computeSagejsCheckoutBytes",
+        "oraclePeakRssKilobytes",
+        "benchmarkPeakRssKilobytes",
+        "largestMeasuredExpansion",
+        "largeArtifactsCommitted",
+        "implementationBenchmarkRequired"
+      ],
+      "type": "object"
+    },
+    "reviewState": {
+      "const": "candidate-awaiting-independent-review"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scopeReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 55672
+        },
+        "occurrenceIds": {
+          "items": false,
+          "maxItems": 19,
+          "minItems": 19,
+          "prefixItems": [
+            {
+              "const": "occ-symbol-047b3393d02f025ab7fbf1d9"
+            },
+            {
+              "const": "occ-symbol-113ff77570635a71873180cb"
+            },
+            {
+              "const": "occ-symbol-2b89c223b918dfea12ff1c4f"
+            },
+            {
+              "const": "occ-symbol-332703f78018dd6a6244478c"
+            },
+            {
+              "const": "occ-symbol-33cc9e6e91c52ac72a88558c"
+            },
+            {
+              "const": "occ-symbol-3b90e93ccf9cffe3ab5a23f1"
+            },
+            {
+              "const": "occ-symbol-3bf665c4890efd14d8d089a8"
+            },
+            {
+              "const": "occ-symbol-68b58ee9571f6b14787aa704"
+            },
+            {
+              "const": "occ-symbol-6998b547bd570622150b44e6"
+            },
+            {
+              "const": "occ-symbol-6d6e138a09ddbf5378489e33"
+            },
+            {
+              "const": "occ-symbol-835d83c7434160f6dc1ef1b3"
+            },
+            {
+              "const": "occ-symbol-88058184db02e82ba48222fd"
+            },
+            {
+              "const": "occ-symbol-8e2ea074aaf3281857f5cb19"
+            },
+            {
+              "const": "occ-symbol-a8a8957eb9f43b331f6792e7"
+            },
+            {
+              "const": "occ-symbol-b45e003fa7fad62df3106398"
+            },
+            {
+              "const": "occ-symbol-e06565301ead28ec807b0638"
+            },
+            {
+              "const": "occ-symbol-ee4e80c66077cecb74aade14"
+            },
+            {
+              "const": "occ-symbol-fb22f780331fb2d4a4f63b78"
+            },
+            {
+              "const": "occ-symbol-fbbba5a326595ad1116ab1c9"
+            }
+          ],
+          "type": "array"
+        },
+        "occurrences": {
+          "const": 19
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 15,
+          "minItems": 15,
+          "prefixItems": [
+            {
+              "const": "op-4515419a46a7973a71372512"
+            },
+            {
+              "const": "op-500a818d36ed73ccf5226156"
+            },
+            {
+              "const": "op-6b90b841d921e6a61071b39f"
+            },
+            {
+              "const": "op-6d1796f10c9fcc44c2d378e4"
+            },
+            {
+              "const": "op-6fcfdedebcad144242a7486a"
+            },
+            {
+              "const": "op-73dd1711d92fed96b20a217a"
+            },
+            {
+              "const": "op-9ce58e3a2ccb2dfd354248a0"
+            },
+            {
+              "const": "op-a7fbb709db317cc1c55ae844"
+            },
+            {
+              "const": "op-c487b68cc8519d0006b8fda8"
+            },
+            {
+              "const": "op-cfbc1233776d249658950dfa"
+            },
+            {
+              "const": "op-d37b998d832385feb7d964ae"
+            },
+            {
+              "const": "op-d86a35fe414a89e6ae43bdcb"
+            },
+            {
+              "const": "op-d98dd85549e78f6410853dfd"
+            },
+            {
+              "const": "op-e16c3814aeb5e9213c422811"
+            },
+            {
+              "const": "op-f5c0404f7856335297499ba5"
+            }
+          ],
+          "type": "array"
+        },
+        "operations": {
+          "const": 15
+        },
+        "path": {
+          "const": "scope.json"
+        },
+        "sha256": {
+          "const": "90e770b96e1b74c9233bd5de112c90156afee89047ee589b858e3fe3e9162a86"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "operations",
+        "occurrences",
+        "operationIds",
+        "occurrenceIds"
+      ],
+      "type": "object"
+    },
+    "semanticBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "retain-reviewed-cluster"
+        },
+        "ownerFamilies": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "IndexedGroup"
+            },
+            {
+              "const": "IndexedFreeGroup"
+            },
+            {
+              "const": "IndexedFreeGroup.Element"
+            },
+            {
+              "const": "IndexedFreeAbelianGroup"
+            }
+          ],
+          "type": "array"
+        },
+        "rationale": {
+          "const": "All 15 operations are the group specialization of one shared indexed-monoid representation: IndexedGroup provides family/rank/order behavior, while the free and free-abelian subclasses share generator normalization, printing, caching, and parent/element identity."
+        }
+      },
+      "required": [
+        "decision",
+        "rationale",
+        "ownerFamilies"
+      ],
+      "type": "object"
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "index sizes [0, 3, 100, 10000] and lazy accesses [1, 100, 10000]; fixed seed 226401; two warmups, seven repetitions; exact family keys/values before timing."
+            },
+            "deliverable": {
+              "const": "Finite/infinite index normalization, cached finite/lazy Family, PoorManMap, cardinality, membership/coercion, and deterministic generator order."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 2
+                },
+                {
+                  "const": 4
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Tuple, list, string, empty, ZZ, and one custom infinite set match Sage fixtures for repr, membership, iteration, cardinality, and caching."
+            },
+            "id": {
+              "const": "wp-002264-indexed-sets-family"
+            },
+            "kind": {
+              "const": "prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Sage 10.9 differential fixtures plus bijection, stable-order, cache-identity, finite cardinality, and lazy non-materialization invariants."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on Linux x64/arm64, native Windows x64, and macOS arm64; no native or provider fallback."
+            },
+            "resourceEnvelope": {
+              "const": "2 CPUs, 1 GiB RSS, 256 MiB scratch, 120 seconds per largest platform case."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "platformAndFallback",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "compressed runs and expanded lengths [10, 1000, 100000, 1000000]; fixed seed 226402; two warmups, seven repetitions; output hash/invariants before timing."
+            },
+            "deliverable": {
+              "const": "IndexedMonoid, IndexedFreeMonoidElement, and IndexedFreeAbelianMonoidElement with normalized storage, printing options, comparison, hashing, constructors, multiplication, and powers."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-002264-indexed-sets-family"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 3
+                },
+                {
+                  "const": 6
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Pinned monoid fixtures and randomized words agree on repr, sorted items, constructors, equality/hash, multiplication, powers, support, length, and error behavior."
+            },
+            "id": {
+              "const": "wp-002264-indexed-monoid-core"
+            },
+            "kind": {
+              "const": "prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Sage 10.9 differential corpus plus associativity, identity, length, free-word concatenation, abelian exponent addition, and hash/equality invariants."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python primary/fallback on all four target platforms; no native dependency and no whole-CAS path."
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 2 GiB RSS, 512 MiB scratch, 300 seconds per largest platform case."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "platformAndFallback",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "finite ranks [0, 3, 100, 10000] and repeated factory calls [1, 100, 10000]; fixed seed 226403; exact parent/family identities before timing."
+            },
+            "deliverable": {
+              "const": "IndexedGroup plus the narrow Groups/Commutative free factories, cached group_generators/gens, rank, order, and unique parent construction."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "wp-002264-indexed-sets-family"
+                },
+                {
+                  "const": "wp-002264-indexed-monoid-core"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 2
+                },
+                {
+                  "const": 4
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All five operations and five occurrences match finite, empty, infinite, invalid-index, cache, unique-representation, and repr fixtures."
+            },
+            "id": {
+              "const": "wp-002264-indexed-group-base"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-3bf665c4890efd14d8d089a8"
+                },
+                {
+                  "const": "occ-symbol-3b90e93ccf9cffe3ab5a23f1"
+                },
+                {
+                  "const": "occ-symbol-fb22f780331fb2d4a4f63b78"
+                },
+                {
+                  "const": "occ-symbol-e06565301ead28ec807b0638"
+                },
+                {
+                  "const": "occ-symbol-332703f78018dd6a6244478c"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "op-4515419a46a7973a71372512"
+                },
+                {
+                  "const": "op-6fcfdedebcad144242a7486a"
+                },
+                {
+                  "const": "op-9ce58e3a2ccb2dfd354248a0"
+                },
+                {
+                  "const": "op-a7fbb709db317cc1c55ae844"
+                },
+                {
+                  "const": "op-c487b68cc8519d0006b8fda8"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Pinned class/family oracle plus rank equals generator cardinality, empty order is one, nonempty free order is infinity, and repeated constructors are identical."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python on all four targets; unsupported category refinements fail explicitly rather than silently changing semantics."
+            },
+            "resourceEnvelope": {
+              "const": "2 CPUs, 1 GiB RSS, 256 MiB scratch, 180 seconds per largest platform case."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "platformAndFallback",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "compressed/expanded sizes [100, 1000, 10000, 100000, 1000000]; fixed seed 226404; exact reduced run list and digest before two warmups/seven timings."
+            },
+            "deliverable": {
+              "const": "IndexedFreeGroup and Element with generator/identity caching, signed run storage, complete boundary reduction, inversion, length, and expanded word lists."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-002264-indexed-group-base"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1.5
+                },
+                {
+                  "const": 3
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All six operations and nine occurrences pass the pinned differential, adversarial multi-run cancellation, randomized free reduction, errors, and parent-identity cases."
+            },
+            "id": {
+              "const": "wp-002264-free-group-words"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 9,
+              "minItems": 9,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-88058184db02e82ba48222fd"
+                },
+                {
+                  "const": "occ-symbol-8e2ea074aaf3281857f5cb19"
+                },
+                {
+                  "const": "occ-symbol-fbbba5a326595ad1116ab1c9"
+                },
+                {
+                  "const": "occ-symbol-6d6e138a09ddbf5378489e33"
+                },
+                {
+                  "const": "occ-symbol-2b89c223b918dfea12ff1c4f"
+                },
+                {
+                  "const": "occ-symbol-b45e003fa7fad62df3106398"
+                },
+                {
+                  "const": "occ-symbol-a8a8957eb9f43b331f6792e7"
+                },
+                {
+                  "const": "occ-symbol-6998b547bd570622150b44e6"
+                },
+                {
+                  "const": "occ-symbol-835d83c7434160f6dc1ef1b3"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "op-500a818d36ed73ccf5226156"
+                },
+                {
+                  "const": "op-6b90b841d921e6a61071b39f"
+                },
+                {
+                  "const": "op-6d1796f10c9fcc44c2d378e4"
+                },
+                {
+                  "const": "op-d98dd85549e78f6410853dfd"
+                },
+                {
+                  "const": "op-e16c3814aeb5e9213c422811"
+                },
+                {
+                  "const": "op-f5c0404f7856335297499ba5"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Sage 10.9 fixtures plus associativity, two-sided identity/inverse, normal-form adjacency, length equals expanded word size, and round-trip word reconstruction."
+            },
+            "platformAndFallback": {
+              "const": "Same ordinary Python word algorithm on all four targets; no native capability, CAS, WSL, MSYS2, or MinGW fallback."
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 1 GiB scratch, 300 seconds per largest platform case."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "platformAndFallback",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "support sizes [1, 10, 1000, 100000] and exponent magnitudes [1, 1000, 1000000]; fixed seed 226405; canonical vector hash before timing."
+            },
+            "deliverable": {
+              "const": "IndexedFreeAbelianGroup and Element with normalized sparse integer exponents, list/dict/index constructors, generator/identity caching, inversion, negative powers, and commutative multiplication."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-002264-indexed-group-base"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1
+                },
+                {
+                  "const": 2.5
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All four operations and five occurrences match sorting, zero cancellation, duplicate-key constructors, negative powers, invalid generators, and class/parent identity fixtures."
+            },
+            "id": {
+              "const": "wp-002264-free-abelian-groups"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-047b3393d02f025ab7fbf1d9"
+                },
+                {
+                  "const": "occ-symbol-ee4e80c66077cecb74aade14"
+                },
+                {
+                  "const": "occ-symbol-113ff77570635a71873180cb"
+                },
+                {
+                  "const": "occ-symbol-33cc9e6e91c52ac72a88558c"
+                },
+                {
+                  "const": "occ-symbol-68b58ee9571f6b14787aa704"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "const": "op-73dd1711d92fed96b20a217a"
+                },
+                {
+                  "const": "op-cfbc1233776d249658950dfa"
+                },
+                {
+                  "const": "op-d37b998d832385feb7d964ae"
+                },
+                {
+                  "const": "op-d86a35fe414a89e6ae43bdcb"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Sage 10.9 fixtures plus commutativity, exponent-vector addition/scaling, two-sided inverse, power laws, zero pruning, and constructor equivalence."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on all four target platforms; no native dependency or provider fallback."
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 1 GiB scratch, 300 seconds per largest platform case."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "platformAndFallback",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "full corpus sizes [1, 15, 19, 100] plus largest package cases; fixed seed 226406; outputs and provider zeros checked before timing."
+            },
+            "deliverable": {
+              "const": "Publish one lexical implementation at sage.groups.indexed_free_group, bind Groups factories, strict-source ownership, docs, and exact cluster receipt."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "wp-002264-free-group-words"
+                },
+                {
+                  "const": "wp-002264-free-abelian-groups"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1.5
+                },
+                {
+                  "const": 3
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All 15 operations/19 occurrences, canonical imports and __module__ identities, strict checks, architecture checks, provider audit, Linux x64, and native Windows x64 receipts pass."
+            },
+            "id": {
+              "const": "wp-002264-canonical-integration"
+            },
+            "kind": {
+              "const": "integration-acceptance"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Frozen full oracle plus randomized fixed-seed corpus, package certificates, class/module identity checks, and fail-closed provider frame."
+            },
+            "platformAndFallback": {
+              "const": "Required Linux x64 and native Windows x64 acceptance, plus Linux arm64/macOS arm64 source-identical checks; dynamic ordinary Python is the only path."
+            },
+            "resourceEnvelope": {
+              "const": "8 CPUs, 8 GiB RSS, 2 GiB scratch/evidence, 600 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "operationIds",
+            "occurrenceIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "platformAndFallback",
+            "resourceEnvelope"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "assessmentContract",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "reviewState",
+    "evidenceAuthority",
+    "semanticBoundary",
+    "compatibilityGap",
+    "measuredBlockers",
+    "providerPolicy",
+    "implementationReceipts",
+    "workPackages",
+    "resourceObservations",
+    "effort",
+    "scopeReceipt",
+    "measurementReceipts",
+    "gates"
+  ],
+  "type": "object"
+}

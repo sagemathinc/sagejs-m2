@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-002264",
+  "portfolioId": "groups-representations",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "evidenceAuthority": {
+    "sageSemantics": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 with deterministic differential and algebraic-invariant cases",
+    "clusterScope": "frozen M1 reviewed cluster, canonical operation corpus, and all authoritative public-symbol occurrences",
+    "runtimeTrace": "initial M2 import workflow plus a focused profiler-free Linux x86-64 ELF provider trace of the semantic cases",
+    "sageJsGap": "source-derived prerequisite audit at lane base commit 961e83f233505608a13e801c348acdb92a9d3def",
+    "limitations": [
+      "The focused interposer covers GAP, PARI, and Singular; Maxima is outside its symbol frame and therefore has no numeric dynamic-zero claim.",
+      "The initial workflow is import-only; the separate focused oracle supplies operation semantics and independent invariants.",
+      "No Sage.js implementation or implementation-platform receipt exists because a leaf implementation would duplicate absent shared indexed-monoid/category protocols and still lack the canonical module path.",
+      "Benchmark timings characterize the pinned Sage oracle and feasibility resource envelope, not Sage.js performance."
+    ]
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "All 15 operations are the group specialization of one shared indexed-monoid representation: IndexedGroup provides family/rank/order behavior, while the free and free-abelian subclasses share generator normalization, printing, caching, and parent/element identity.",
+    "ownerFamilies": [
+      "IndexedGroup",
+      "IndexedFreeGroup",
+      "IndexedFreeGroup.Element",
+      "IndexedFreeAbelianGroup"
+    ]
+  },
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "requiredBehavior": [
+      "canonical sage.groups.indexed_free_group class and nested-element identities",
+      "finite and lazy generator Families with cached gens/group_generators aliases",
+      "finite, empty, and infinite index-set rank/order semantics",
+      "unique parent construction and normalized generator membership/coercion",
+      "reduced signed free words with boundary cancellation, inversion, length, and to_word_list",
+      "sorted free-abelian exponent vectors with negative powers, constructors, inversion, and commutation"
+    ],
+    "sageJsAvailablePieces": [
+      "a lightweight Parent/Element and coercion kernel",
+      "small finite permutation, matrix, symplectic, and finitely generated abelian-group implementations",
+      "a +Infinity representation local to src/baselib/groups.py"
+    ],
+    "sageJsMissingDependencies": [
+      "sage.monoids.indexed_free_monoid and its three parent/element base classes",
+      "indexed-generator parsing, printing options, and finite/infinite index-set normalization",
+      "Groups/Monoids/Sets category refinement and Groups().free factories",
+      "PoorManMap and finite/lazy Family protocols",
+      "UniqueRepresentation constructor canonicalization",
+      "canonical sage.groups.indexed_free_group module publication"
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "blk-inherited-indexed-monoid-contract",
+      "kind": "missing-shared-representation",
+      "measurement": "The 487-line pinned group module imports IndexedMonoid, IndexedFreeMonoidElement, and IndexedFreeAbelianMonoidElement. None of sage.monoids.indexed_free_monoid or its indexed-generator/unique-representation prerequisites exists in Sage.js.",
+      "conclusion": "The selected group classes do not own their storage, normalization, printing, comparison, parent, or generic element-constructor semantics; copying only the leaf methods is incomplete."
+    },
+    {
+      "id": "blk-category-family-factory-contract",
+      "kind": "missing-public-protocols",
+      "measurement": "Sage finite and infinite cases require Groups().free, Groups().Commutative().free, cached finite/lazy Family objects, PoorManMap, cardinality, and index membership/coercion. The prerequisite audit finds zero of nine canonical supporting module paths.",
+      "conclusion": "A list-only substitute would fail the selected rank/order/gens behavior and would invent incompatible behavior for ZZ and other Sage index sets."
+    },
+    {
+      "id": "blk-canonical-module-publication",
+      "kind": "module-identity-and-integration",
+      "measurement": "The current module publisher contains zero registrations for sage.groups.indexed_free_group; the only special canonical Sage publication is the independently integrated feature namespace.",
+      "conclusion": "Adding global classes to groups.py cannot satisfy the selected public names or class __module__/import identity without an integration-owned publisher change."
+    },
+    {
+      "id": "blk-not-computational",
+      "kind": "feasibility-calibration",
+      "measurement": "Every Sage 10.9 semantic and invariant case passes in about 6.5 ms after import. A 100,000-letter to_word_list expansion has an 18.5 ms median, and the complete benchmark process peaks at 251,444 KiB RSS.",
+      "conclusion": "No native acceleration or external mathematics provider is justified. The implementation path is ordinary portable Python after the shared protocols exist."
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": ["gap", "maxima", "pari", "singular"],
+    "staticFrame": "The exact historical frame and source-local backend clue frame are both empty.",
+    "focusedDynamicFrame": "The semantic oracle crosses zero covered GAP/PARI/Singular symbols; shared initialization makes 11 PARI and four Singular calls. Maxima is unmeasured.",
+    "runtimeDecision": "No whole CAS may become a runtime, optional provider, test dependency, or fallback for this pure group-word cluster.",
+    "eligibleFocusedDirection": "No focused native primitive is required; ordinary portable Python is the primary and fallback implementation."
+  },
+  "implementationReceipts": {
+    "benchmark": {
+      "status": "not-run-no-sagejs-implementation",
+      "performanceMotivated": false,
+      "oracleLadder": "Sage 10.9 sizes 100, 1000, 10000, and 100000 with two warmups and seven measured repetitions",
+      "futureAcceptance": "Run the same exact-output/invariant-first ladder in Sage.js only as a regression ceiling."
+    },
+    "fallback": {
+      "status": "not-run-no-sagejs-implementation",
+      "requiredRoute": "source-identical ordinary CPython-parseable Python",
+      "nativeCapability": "not-applicable",
+      "providerFallback": "forbidden"
+    },
+    "platforms": {
+      "linux-x64": "feasibility evidence only; implementation receipt pending",
+      "linux-arm64": "not run; source-identical implementation receipt pending",
+      "windows-x64": "not run; native Windows dynamic implementation receipt pending",
+      "macos-arm64": "not run; source-identical implementation receipt pending"
+    }
+  },
+  "workPackages": [
+    {
+      "id": "wp-002264-indexed-sets-family",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": [],
+      "effortBandPersonDays": [2, 4],
+      "deliverable": "Finite/infinite index normalization, cached finite/lazy Family, PoorManMap, cardinality, membership/coercion, and deterministic generator order.",
+      "exitCriteria": "Tuple, list, string, empty, ZZ, and one custom infinite set match Sage fixtures for repr, membership, iteration, cardinality, and caching.",
+      "oracleAndInvariants": "Sage 10.9 differential fixtures plus bijection, stable-order, cache-identity, finite cardinality, and lazy non-materialization invariants.",
+      "benchmarkLadder": "index sizes [0, 3, 100, 10000] and lazy accesses [1, 100, 10000]; fixed seed 226401; two warmups, seven repetitions; exact family keys/values before timing.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64/arm64, native Windows x64, and macOS arm64; no native or provider fallback.",
+      "resourceEnvelope": "2 CPUs, 1 GiB RSS, 256 MiB scratch, 120 seconds per largest platform case."
+    },
+    {
+      "id": "wp-002264-indexed-monoid-core",
+      "kind": "prerequisite",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": ["wp-002264-indexed-sets-family"],
+      "effortBandPersonDays": [3, 6],
+      "deliverable": "IndexedMonoid, IndexedFreeMonoidElement, and IndexedFreeAbelianMonoidElement with normalized storage, printing options, comparison, hashing, constructors, multiplication, and powers.",
+      "exitCriteria": "Pinned monoid fixtures and randomized words agree on repr, sorted items, constructors, equality/hash, multiplication, powers, support, length, and error behavior.",
+      "oracleAndInvariants": "Sage 10.9 differential corpus plus associativity, identity, length, free-word concatenation, abelian exponent addition, and hash/equality invariants.",
+      "benchmarkLadder": "compressed runs and expanded lengths [10, 1000, 100000, 1000000]; fixed seed 226402; two warmups, seven repetitions; output hash/invariants before timing.",
+      "platformAndFallback": "Ordinary Python primary/fallback on all four target platforms; no native dependency and no whole-CAS path.",
+      "resourceEnvelope": "4 CPUs, 2 GiB RSS, 512 MiB scratch, 300 seconds per largest platform case."
+    },
+    {
+      "id": "wp-002264-indexed-group-base",
+      "kind": "selected-operations",
+      "operationIds": [
+        "op-4515419a46a7973a71372512",
+        "op-6fcfdedebcad144242a7486a",
+        "op-9ce58e3a2ccb2dfd354248a0",
+        "op-a7fbb709db317cc1c55ae844",
+        "op-c487b68cc8519d0006b8fda8"
+      ],
+      "occurrenceIds": [
+        "occ-symbol-3bf665c4890efd14d8d089a8",
+        "occ-symbol-3b90e93ccf9cffe3ab5a23f1",
+        "occ-symbol-fb22f780331fb2d4a4f63b78",
+        "occ-symbol-e06565301ead28ec807b0638",
+        "occ-symbol-332703f78018dd6a6244478c"
+      ],
+      "dependsOn": ["wp-002264-indexed-sets-family", "wp-002264-indexed-monoid-core"],
+      "effortBandPersonDays": [2, 4],
+      "deliverable": "IndexedGroup plus the narrow Groups/Commutative free factories, cached group_generators/gens, rank, order, and unique parent construction.",
+      "exitCriteria": "All five operations and five occurrences match finite, empty, infinite, invalid-index, cache, unique-representation, and repr fixtures.",
+      "oracleAndInvariants": "Pinned class/family oracle plus rank equals generator cardinality, empty order is one, nonempty free order is infinity, and repeated constructors are identical.",
+      "benchmarkLadder": "finite ranks [0, 3, 100, 10000] and repeated factory calls [1, 100, 10000]; fixed seed 226403; exact parent/family identities before timing.",
+      "platformAndFallback": "Ordinary Python on all four targets; unsupported category refinements fail explicitly rather than silently changing semantics.",
+      "resourceEnvelope": "2 CPUs, 1 GiB RSS, 256 MiB scratch, 180 seconds per largest platform case."
+    },
+    {
+      "id": "wp-002264-free-group-words",
+      "kind": "selected-operations",
+      "operationIds": [
+        "op-500a818d36ed73ccf5226156",
+        "op-6b90b841d921e6a61071b39f",
+        "op-6d1796f10c9fcc44c2d378e4",
+        "op-d98dd85549e78f6410853dfd",
+        "op-e16c3814aeb5e9213c422811",
+        "op-f5c0404f7856335297499ba5"
+      ],
+      "occurrenceIds": [
+        "occ-symbol-88058184db02e82ba48222fd",
+        "occ-symbol-8e2ea074aaf3281857f5cb19",
+        "occ-symbol-fbbba5a326595ad1116ab1c9",
+        "occ-symbol-6d6e138a09ddbf5378489e33",
+        "occ-symbol-2b89c223b918dfea12ff1c4f",
+        "occ-symbol-b45e003fa7fad62df3106398",
+        "occ-symbol-a8a8957eb9f43b331f6792e7",
+        "occ-symbol-6998b547bd570622150b44e6",
+        "occ-symbol-835d83c7434160f6dc1ef1b3"
+      ],
+      "dependsOn": ["wp-002264-indexed-group-base"],
+      "effortBandPersonDays": [1.5, 3],
+      "deliverable": "IndexedFreeGroup and Element with generator/identity caching, signed run storage, complete boundary reduction, inversion, length, and expanded word lists.",
+      "exitCriteria": "All six operations and nine occurrences pass the pinned differential, adversarial multi-run cancellation, randomized free reduction, errors, and parent-identity cases.",
+      "oracleAndInvariants": "Sage 10.9 fixtures plus associativity, two-sided identity/inverse, normal-form adjacency, length equals expanded word size, and round-trip word reconstruction.",
+      "benchmarkLadder": "compressed/expanded sizes [100, 1000, 10000, 100000, 1000000]; fixed seed 226404; exact reduced run list and digest before two warmups/seven timings.",
+      "platformAndFallback": "Same ordinary Python word algorithm on all four targets; no native capability, CAS, WSL, MSYS2, or MinGW fallback.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 1 GiB scratch, 300 seconds per largest platform case."
+    },
+    {
+      "id": "wp-002264-free-abelian-groups",
+      "kind": "selected-operations",
+      "operationIds": [
+        "op-73dd1711d92fed96b20a217a",
+        "op-cfbc1233776d249658950dfa",
+        "op-d37b998d832385feb7d964ae",
+        "op-d86a35fe414a89e6ae43bdcb"
+      ],
+      "occurrenceIds": [
+        "occ-symbol-047b3393d02f025ab7fbf1d9",
+        "occ-symbol-ee4e80c66077cecb74aade14",
+        "occ-symbol-113ff77570635a71873180cb",
+        "occ-symbol-33cc9e6e91c52ac72a88558c",
+        "occ-symbol-68b58ee9571f6b14787aa704"
+      ],
+      "dependsOn": ["wp-002264-indexed-group-base"],
+      "effortBandPersonDays": [1, 2.5],
+      "deliverable": "IndexedFreeAbelianGroup and Element with normalized sparse integer exponents, list/dict/index constructors, generator/identity caching, inversion, negative powers, and commutative multiplication.",
+      "exitCriteria": "All four operations and five occurrences match sorting, zero cancellation, duplicate-key constructors, negative powers, invalid generators, and class/parent identity fixtures.",
+      "oracleAndInvariants": "Sage 10.9 fixtures plus commutativity, exponent-vector addition/scaling, two-sided inverse, power laws, zero pruning, and constructor equivalence.",
+      "benchmarkLadder": "support sizes [1, 10, 1000, 100000] and exponent magnitudes [1, 1000, 1000000]; fixed seed 226405; canonical vector hash before timing.",
+      "platformAndFallback": "Source-identical ordinary Python on all four target platforms; no native dependency or provider fallback.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 1 GiB scratch, 300 seconds per largest platform case."
+    },
+    {
+      "id": "wp-002264-canonical-integration",
+      "kind": "integration-acceptance",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "dependsOn": ["wp-002264-free-group-words", "wp-002264-free-abelian-groups"],
+      "effortBandPersonDays": [1.5, 3],
+      "deliverable": "Publish one lexical implementation at sage.groups.indexed_free_group, bind Groups factories, strict-source ownership, docs, and exact cluster receipt.",
+      "exitCriteria": "All 15 operations/19 occurrences, canonical imports and __module__ identities, strict checks, architecture checks, provider audit, Linux x64, and native Windows x64 receipts pass.",
+      "oracleAndInvariants": "Frozen full oracle plus randomized fixed-seed corpus, package certificates, class/module identity checks, and fail-closed provider frame.",
+      "benchmarkLadder": "full corpus sizes [1, 15, 19, 100] plus largest package cases; fixed seed 226406; outputs and provider zeros checked before timing.",
+      "platformAndFallback": "Required Linux x64 and native Windows x64 acceptance, plus Linux arm64/macOS arm64 source-identical checks; dynamic ordinary Python is the only path.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 2 GiB scratch/evidence, 600 seconds per platform job."
+    }
+  ],
+  "resourceObservations": {
+    "computeVmHost": "AMD EPYC 7B13 x86_64, 60 real cores, 253325811712 bytes RAM",
+    "computeVmHomeCapacityBytes": 527295578112,
+    "computeVmHomeAvailableBytesAtReceipt": 498244083712,
+    "sageEnvironmentBytes": 5412056517,
+    "computeSagejsCheckoutBytes": 3242856110,
+    "oraclePeakRssKilobytes": 222224,
+    "benchmarkPeakRssKilobytes": 251444,
+    "largestMeasuredExpansion": 100000,
+    "largeArtifactsCommitted": false,
+    "implementationBenchmarkRequired": false
+  },
+  "effort": {
+    "modelFamily": "GPT-5 Codex",
+    "reasoningLevel": "high",
+    "implementationStatus": "pending prerequisite packages and coordinator integration"
+  }
+}
