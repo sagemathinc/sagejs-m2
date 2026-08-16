@@ -12,11 +12,26 @@ import resource
 import sys
 import time
 from itertools import combinations
+from numbers import Integral, Real
 from typing import Any, Callable
 
 
+def jsonable(value: Any) -> Any:
+    if value is None or isinstance(value, (bool, str)):
+        return value
+    if isinstance(value, Integral):
+        return int(value)
+    if isinstance(value, Real):
+        return float(value)
+    if isinstance(value, dict):
+        return {str(key): jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [jsonable(item) for item in value]
+    return repr(value)
+
+
 def canonical(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return json.dumps(jsonable(value), sort_keys=True, separators=(",", ":")).encode()
 
 
 def digest(value: Any) -> str:
@@ -657,7 +672,7 @@ def main() -> int:
         raw = call()
         elapsed = time.perf_counter_ns() - started
         trace_token("M2_NATIVE_TRACE_INITIAL_TOKEN")
-        result = summarize(raw)
+        result = jsonable(summarize(raw))
         results.append(
             {
                 "publicName": public_name,
