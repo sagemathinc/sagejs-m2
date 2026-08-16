@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-representation-boundary-measurement",
+  "clusterId": "clu-002045",
+  "authority": {
+    "sage": "installed pinned Sage 10.9 source and ELF objects",
+    "sageJs": "source inspection at the measured branch commit",
+    "limitations": [
+      "ELF undefined symbols establish a native library boundary, not which selected Python method caused each call.",
+      "The source scan establishes absent public interval representations; it does not prove that future runtime primitives cannot be added.",
+      "FLINT Arb/ACB use midpoint-radius balls, while Sage ComplexIntervalField elements are axis-aligned products of MPFI endpoint intervals; equivalence requires an explicit conversion and rounding contract."
+    ]
+  },
+  "environment": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "sagePrefix": "$SAGE_PREFIX"
+  },
+  "sagePackages": [
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "build": "hfd2156b_3"
+    },
+    {
+      "name": "libflint",
+      "version": "3.3.1",
+      "build": "h9a6c01d_1"
+    },
+    {
+      "name": "mpfi",
+      "version": "1.5.4",
+      "build": "h9f54685_1001"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "build": "he0a73b1_0"
+    }
+  ],
+  "sageFiles": {
+    "fieldSource": {
+      "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/complex_interval_field.py",
+      "bytes": 21899,
+      "sha256": "0cdc17ca64c9db349f99e56dc58dbe5a46e4a8859fa07e38e932431013891152"
+    },
+    "elementSource": {
+      "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/complex_interval.pyx",
+      "bytes": 83205,
+      "sha256": "9fcf0dd9a904897c92ee9bfbee65007e4e00a8e6c6eeca4d6aee49a7a4b2eebe"
+    },
+    "complexDso": {
+      "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/complex_interval.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 339056,
+      "sha256": "4042253249aaa889ca011e02eb3e89ecd3b917d3c4466963fc9f216997fe405f"
+    },
+    "realDso": {
+      "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/real_mpfi.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 602416,
+      "sha256": "2f72b03a45e5139b030e2d5e2053ad7263b3225be68b62d0e13ae4b37b9eda90"
+    }
+  },
+  "complexIntervalDirectNeeded": [
+    {
+      "soname": "libgmp.so.10",
+      "path": "$SAGE_PREFIX/lib/libgmp.so.10.5.0",
+      "bytes": 753048,
+      "sha256": "71a072c91addce36c8abd431c35a0662f942bd373b04305f06d4878066323f87"
+    },
+    {
+      "soname": "libmpfi.so.0",
+      "path": "$SAGE_PREFIX/lib/libmpfi.so.0.0.0",
+      "bytes": 521192,
+      "sha256": "b3c8db694e51ecf2d015ef63ffbd8b609e0be3ce457a99b76f2a732f667ab122"
+    },
+    {
+      "soname": "libflint.so.21",
+      "path": "$SAGE_PREFIX/lib/libflint.so.21.0.0",
+      "bytes": 73055048,
+      "sha256": "ef4ee2d2867c8c560ea4697dfd898b2d35df10486eef997189f24088e917d2ca"
+    },
+    {
+      "soname": "libmpfr.so.6",
+      "path": "$SAGE_PREFIX/lib/libmpfr.so.6.2.2",
+      "bytes": 1566256,
+      "sha256": "9cfaeb2e2139886b0021aca02d592aa175636226aa71184ad4d3e4365bfee11b"
+    },
+    {
+      "soname": "libc.so.6",
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "bytes": 2125328,
+      "sha256": "8db37cf3f2169f59a0f07ef1fea308c35656668c64c8ff294e1860f4121eb161"
+    }
+  ],
+  "complexIntervalUndefinedArithmeticSymbols": {
+    "count": 54,
+    "symbols": [
+      "__gmpz_cmpabs_ui",
+      "mpfi_add",
+      "mpfi_clear",
+      "mpfi_cos",
+      "mpfi_cosh",
+      "mpfi_diam",
+      "mpfi_get_left",
+      "mpfi_get_right",
+      "mpfi_has_zero",
+      "mpfi_init2",
+      "mpfi_intersect",
+      "mpfi_interv_fr",
+      "mpfi_is_neg",
+      "mpfi_is_nonneg",
+      "mpfi_is_nonpos",
+      "mpfi_is_strictly_neg",
+      "mpfi_is_strictly_pos",
+      "mpfi_is_zero",
+      "mpfi_mag",
+      "mpfi_mid",
+      "mpfi_mig",
+      "mpfi_mul",
+      "mpfi_mul_2ui",
+      "mpfi_nan_p",
+      "mpfi_neg",
+      "mpfi_set",
+      "mpfi_set_fr",
+      "mpfi_set_ui",
+      "mpfi_sin",
+      "mpfi_sinh",
+      "mpfi_sqr",
+      "mpfi_sqrt",
+      "mpfi_sub",
+      "mpfi_union",
+      "mpfr_add",
+      "mpfr_clear",
+      "mpfr_cmp3",
+      "mpfr_cmpabs",
+      "mpfr_div",
+      "mpfr_div_2ui",
+      "mpfr_equal_p",
+      "mpfr_greaterequal_p",
+      "mpfr_hypot",
+      "mpfr_init2",
+      "mpfr_less_p",
+      "mpfr_lessequal_p",
+      "mpfr_max",
+      "mpfr_min",
+      "mpfr_neg",
+      "mpfr_set4",
+      "mpfr_set_erangeflag",
+      "mpfr_sqr",
+      "mpfr_swap",
+      "mpfr_ui_div"
+    ],
+    "byPrefix": {
+      "gmp": 1,
+      "mpfi": 33,
+      "mpfr": 20
+    }
+  },
+  "sageJsFiles": {
+    "realComplexPython": {
+      "path": "src/baselib/real_complex.py",
+      "bytes": 29475,
+      "sha256": "e65b9c34b345debefeaf6409c2e6d256666312bc3e554e0e063d51b4c7c96ca3"
+    },
+    "floatingAdapter": {
+      "path": "packages/flint/src/floating.c",
+      "bytes": 26609,
+      "sha256": "f2ea862742ca08f0ca2286b2af610e793cd4e5e00c62a52a1f19beae8053ab83"
+    },
+    "nativeTypes": {
+      "path": "packages/flint/include/sagejs/native.h",
+      "bytes": 12284,
+      "sha256": "df4d6368de024dbce071e46d7cd12608d5ac3f55e040f0f6b856a05814870bbc"
+    }
+  },
+  "sageJsSourceFacts": {
+    "realFieldClassPresent": true,
+    "complexFieldClassPresent": true,
+    "realIntervalFieldAbsent": true,
+    "complexIntervalFieldAbsent": true,
+    "nativeRealIsMpfrPoint": true,
+    "nativeComplexIsMpcPoint": true,
+    "pointConstructionUsesRoundToNearest": true,
+    "adapterIncludesArb": true,
+    "adapterIncludesAcb": true,
+    "publicIntervalBackendMethods": []
+  },
+  "conclusion": {
+    "selectedParentSurfaceIsLeafImplementable": false,
+    "missingPrerequisite": "outward-rounded real interval and rectangular complex interval element representations with coercion, endpoints, containment, transcendental enclosures, and printing",
+    "ordinaryPythonWithinCurrentRuntimeIsSufficient": false,
+    "reason": "The current ordinary Python layer can only reach native MPFR/MPC point operations rounded to nearest. It has no directed-rounding endpoint primitive from which to implement certified interval enclosures.",
+    "candidateRoutes": [
+      "source-transparent same-source interval lowering once directed-rounding primitives exist",
+      "a narrow cross-platform MPFI binding if it passes Windows CI",
+      "an Arb/ACB adapter with a reviewed rectangular-box conversion contract"
+    ]
+  }
+}
