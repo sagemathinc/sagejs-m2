@@ -14,7 +14,8 @@
       "note": "exact integer and rational foundations exist",
       "paths": [
         "src/baselib/builtins.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": true,
@@ -24,10 +25,16 @@
           "sha256": "f7d70c69dd3950a848af54dc837b63e2cd9e9557dadd3220066c569f46e54957"
         }
       ],
-      "id": "dense-exact-matrices",
-      "note": "dense exact matrix foundations exist without lattice parents",
+      "id": "exact-matrix-and-lattice-kernels",
+      "note": "dense exact matrices already supply HNF, SNF, row-space, and kernel algorithms; free-module and finite-subgroup parent protocols remain separate gaps",
       "paths": [
         "src/baselib/matrix.py"
+      ],
+      "requiredText": [
+        "def hermite_form(",
+        "def smith_form(",
+        "def row_space(",
+        "def right_kernel("
       ]
     },
     {
@@ -42,7 +49,8 @@
       "note": "basic polynomial arithmetic exists",
       "paths": [
         "src/baselib/polynomial.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": true,
@@ -53,9 +61,85 @@
         }
       ],
       "id": "modular-dimension-helpers",
-      "note": "dimension helpers exist without modular-symbol or abelian-variety parents",
+      "note": "canonical modular dimension helpers exist",
       "paths": [
         "src/lib/sage/modular/dims.py"
+      ],
+      "requiredText": []
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "congruence-subgroups",
+      "note": "ordinary-Python congruence-subgroup parents and Gamma0/Gamma1 factories exist",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "class CongruenceSubgroup:",
+        "def Gamma0(",
+        "def Gamma1("
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "modular-cusps",
+      "note": "canonical modular cusp arithmetic and coercion foundations exist",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "class ModularCusp:"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "modular-symbols-and-boundary",
+      "note": "ordinary-Python modular-symbol spaces, factory, and exact boundary maps exist",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "class ModularSymbolsSpace(",
+        "class ModularSymbolsBoundaryMap:",
+        "def ModularSymbols(",
+        "def boundary_map("
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/modular.py",
+          "sha256": "31e528b77baf4c7b0b187f42ecf38ff2116c07f32308bcfc32500f5520909bbf"
+        }
+      ],
+      "id": "cuspidal-new-and-decomposition",
+      "note": "ordinary-Python cuspidal/new submodules and Hecke decomposition exist",
+      "paths": [
+        "src/baselib/modular.py"
+      ],
+      "requiredText": [
+        "def cuspidal_submodule(",
+        "def new_submodule(",
+        "def decomposition("
       ]
     },
     {
@@ -65,43 +149,18 @@
       "note": "the canonical modular abelian variety parent and J0/J1 factories are absent",
       "paths": [
         "src/lib/sage/modular/abvar/abvar.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": false,
       "evidence": [],
-      "id": "modular-symbols",
-      "note": "modular-symbol spaces and their integral structures are absent",
-      "paths": [
-        "src/lib/sage/modular/modsym/space.py"
-      ]
-    },
-    {
-      "available": false,
-      "evidence": [],
-      "id": "congruence-subgroups",
-      "note": "congruence-subgroup parents and cusp equivalence are absent",
-      "paths": [
-        "src/lib/sage/modular/arithgroup/congroup_gamma0.py"
-      ]
-    },
-    {
-      "available": false,
-      "evidence": [],
-      "id": "modular-cusps",
-      "note": "canonical modular cusp objects and coercions are absent",
-      "paths": [
-        "src/lib/sage/modular/cusps.py"
-      ]
-    },
-    {
-      "available": false,
-      "evidence": [],
-      "id": "free-modules-and-lattices",
-      "note": "exact free-module, submodule, and lattice quotient protocols are absent",
+      "id": "free-module-lattice-parent-protocol",
+      "note": "matrix normal-form kernels exist, but the exact free-module, submodule, lattice quotient, and parent/coercion protocols required by the selected API are absent",
       "paths": [
         "src/lib/sage/modules/free_module.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": false,
@@ -110,16 +169,18 @@
       "note": "finite subgroup parents, equality, containment, and order protocols are absent",
       "paths": [
         "src/lib/sage/modular/abvar/finite_subgroup.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": false,
       "evidence": [],
-      "id": "eisenstein-cuspidal-decomposition",
-      "note": "ambient modular-symbol decomposition needed for cuspidal lattices is absent",
+      "id": "abelian-variety-homology",
+      "note": "abelian-variety integral/rational homology spaces and their lattice bridge are absent",
       "paths": [
-        "src/lib/sage/modular/modsym/ambient.py"
-      ]
+        "src/lib/sage/modular/abvar/homspace.py"
+      ],
+      "requiredText": []
     },
     {
       "available": false,
@@ -128,7 +189,8 @@
       "note": "abelian-variety morphisms and quotient-map integration are absent",
       "paths": [
         "src/lib/sage/modular/abvar/morphism.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": false,
@@ -137,25 +199,18 @@
       "note": "the selected subgroup algorithms, caches, representations, and lattice invariants are absent",
       "paths": [
         "src/lib/sage/modular/abvar/cuspidal_subgroup.py"
-      ]
+      ],
+      "requiredText": []
     },
     {
       "available": false,
       "evidence": [],
-      "id": "portable-provider-replacements",
-      "note": "portable ordinary-Python replacements for the measured PARI and Singular work are absent",
+      "id": "rational-torsion-integration",
+      "note": "rational torsion subgroup integration needed to distinguish rational cusp and rational cuspidal variants is absent",
       "paths": [
-        "src/lib/sage/libs/pari/convert_sage.py"
-      ]
-    },
-    {
-      "available": false,
-      "evidence": [],
-      "id": "category-parent-integration",
-      "note": "module category, parent, and coercion integration required by exact lattices is absent",
-      "paths": [
-        "src/lib/sage/categories/modules.py"
-      ]
+        "src/lib/sage/modular/abvar/torsion_subgroup.py"
+      ],
+      "requiredText": []
     },
     {
       "available": false,
@@ -164,27 +219,24 @@
       "note": "the canonical modular abvar package and publication surface are absent",
       "paths": [
         "src/lib/sage/modular/abvar/__init__.py"
-      ]
+      ],
+      "requiredText": []
     }
   ],
   "schemaVersion": 1,
   "summary": {
-    "available": 4,
+    "available": 8,
     "canonicalModulePublished": false,
     "completeSelectedSurfaceImplementableInClaim": false,
-    "missing": 12,
+    "missing": 8,
     "missingIds": [
       "modular-abelian-variety-parent",
-      "modular-symbols",
-      "congruence-subgroups",
-      "modular-cusps",
-      "free-modules-and-lattices",
+      "free-module-lattice-parent-protocol",
       "finite-subgroup-protocol",
-      "eisenstein-cuspidal-decomposition",
+      "abelian-variety-homology",
       "abelian-variety-quotient-maps",
       "cuspidal-torsion-invariants",
-      "portable-provider-replacements",
-      "category-parent-integration",
+      "rational-torsion-integration",
       "canonical-publication"
     ]
   }

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib.util
 import json
 import unittest
@@ -90,10 +91,39 @@ class AbvarPartOneFeasibilityTests(unittest.TestCase):
             self.provider["initializationProviderCalls"],
             {"pari": 11, "singular": 4},
         )
+        input_paths = {
+            "runnerSha256": HERE / "measure_providers.py",
+            "probeSha256": HERE / "capture_sage_10_9.py",
+            "scopeSha256": HERE / "scope.json",
+            "interposerBuilderSha256": HERE.parents[4]
+            / "docs/sage-compatibility/m2/build-provider-interposer.py",
+        }
+        for key, path in input_paths.items():
+            self.assertEqual(
+                self.provider["inputs"][key],
+                hashlib.sha256(path.read_bytes()).hexdigest(),
+            )
+        self.assertEqual(
+            self.provider["oracleSha256"],
+            hashlib.sha256((HERE / "sage-10.9-oracle.json").read_bytes()).hexdigest(),
+        )
+        self.assertEqual(self.provider["oracleCaseDigest"], self.oracle["caseDigest"])
 
     def test_prerequisites_force_bounded_result(self) -> None:
-        self.assertEqual(self.prerequisites["summary"]["available"], 4)
-        self.assertEqual(self.prerequisites["summary"]["missing"], 12)
+        self.assertEqual(self.prerequisites["summary"]["available"], 8)
+        self.assertEqual(self.prerequisites["summary"]["missing"], 8)
+        available = {
+            row["id"] for row in self.prerequisites["requirements"] if row["available"]
+        }
+        self.assertTrue(
+            {
+                "exact-matrix-and-lattice-kernels",
+                "congruence-subgroups",
+                "modular-cusps",
+                "modular-symbols-and-boundary",
+                "cuspidal-new-and-decomposition",
+            }.issubset(available)
+        )
         self.assertFalse(
             self.prerequisites["summary"]["completeSelectedSurfaceImplementableInClaim"]
         )
@@ -111,8 +141,8 @@ class AbvarPartOneFeasibilityTests(unittest.TestCase):
         self.assertEqual(
             self.assessment["estimate"],
             {
-                "totalPersonDays": {"minimum": 50, "maximum": 83},
-                "criticalPathPersonDays": {"minimum": 46, "maximum": 76},
+                "totalPersonDays": {"minimum": 39, "maximum": 66},
+                "criticalPathPersonDays": {"minimum": 36, "maximum": 61},
             },
         )
 

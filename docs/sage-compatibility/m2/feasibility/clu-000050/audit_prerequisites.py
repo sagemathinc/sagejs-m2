@@ -14,96 +14,122 @@ REQUIREMENTS = [
         "exact-integer-rational-fields",
         ["src/baselib/builtins.py"],
         True,
+        [],
         "exact integer and rational foundations exist",
     ),
     (
-        "dense-exact-matrices",
+        "exact-matrix-and-lattice-kernels",
         ["src/baselib/matrix.py"],
         True,
-        "dense exact matrix foundations exist without lattice parents",
+        [
+            "def hermite_form(",
+            "def smith_form(",
+            "def row_space(",
+            "def right_kernel(",
+        ],
+        "dense exact matrices already supply HNF, SNF, row-space, and kernel algorithms; free-module and finite-subgroup parent protocols remain separate gaps",
     ),
     (
         "polynomial-core",
         ["src/baselib/polynomial.py"],
         True,
+        [],
         "basic polynomial arithmetic exists",
     ),
     (
         "modular-dimension-helpers",
         ["src/lib/sage/modular/dims.py"],
         True,
-        "dimension helpers exist without modular-symbol or abelian-variety parents",
+        [],
+        "canonical modular dimension helpers exist",
+    ),
+    (
+        "congruence-subgroups",
+        ["src/baselib/modular.py"],
+        True,
+        ["class CongruenceSubgroup:", "def Gamma0(", "def Gamma1("],
+        "ordinary-Python congruence-subgroup parents and Gamma0/Gamma1 factories exist",
+    ),
+    (
+        "modular-cusps",
+        ["src/baselib/modular.py"],
+        True,
+        ["class ModularCusp:"],
+        "canonical modular cusp arithmetic and coercion foundations exist",
+    ),
+    (
+        "modular-symbols-and-boundary",
+        ["src/baselib/modular.py"],
+        True,
+        [
+            "class ModularSymbolsSpace(",
+            "class ModularSymbolsBoundaryMap:",
+            "def ModularSymbols(",
+            "def boundary_map(",
+        ],
+        "ordinary-Python modular-symbol spaces, factory, and exact boundary maps exist",
+    ),
+    (
+        "cuspidal-new-and-decomposition",
+        ["src/baselib/modular.py"],
+        True,
+        ["def cuspidal_submodule(", "def new_submodule(", "def decomposition("],
+        "ordinary-Python cuspidal/new submodules and Hecke decomposition exist",
     ),
     (
         "modular-abelian-variety-parent",
         ["src/lib/sage/modular/abvar/abvar.py"],
         False,
+        [],
         "the canonical modular abelian variety parent and J0/J1 factories are absent",
     ),
     (
-        "modular-symbols",
-        ["src/lib/sage/modular/modsym/space.py"],
-        False,
-        "modular-symbol spaces and their integral structures are absent",
-    ),
-    (
-        "congruence-subgroups",
-        ["src/lib/sage/modular/arithgroup/congroup_gamma0.py"],
-        False,
-        "congruence-subgroup parents and cusp equivalence are absent",
-    ),
-    (
-        "modular-cusps",
-        ["src/lib/sage/modular/cusps.py"],
-        False,
-        "canonical modular cusp objects and coercions are absent",
-    ),
-    (
-        "free-modules-and-lattices",
+        "free-module-lattice-parent-protocol",
         ["src/lib/sage/modules/free_module.py"],
         False,
-        "exact free-module, submodule, and lattice quotient protocols are absent",
+        [],
+        "matrix normal-form kernels exist, but the exact free-module, submodule, lattice quotient, and parent/coercion protocols required by the selected API are absent",
     ),
     (
         "finite-subgroup-protocol",
         ["src/lib/sage/modular/abvar/finite_subgroup.py"],
         False,
+        [],
         "finite subgroup parents, equality, containment, and order protocols are absent",
     ),
     (
-        "eisenstein-cuspidal-decomposition",
-        ["src/lib/sage/modular/modsym/ambient.py"],
+        "abelian-variety-homology",
+        ["src/lib/sage/modular/abvar/homspace.py"],
         False,
-        "ambient modular-symbol decomposition needed for cuspidal lattices is absent",
+        [],
+        "abelian-variety integral/rational homology spaces and their lattice bridge are absent",
     ),
     (
         "abelian-variety-quotient-maps",
         ["src/lib/sage/modular/abvar/morphism.py"],
         False,
+        [],
         "abelian-variety morphisms and quotient-map integration are absent",
     ),
     (
         "cuspidal-torsion-invariants",
         ["src/lib/sage/modular/abvar/cuspidal_subgroup.py"],
         False,
+        [],
         "the selected subgroup algorithms, caches, representations, and lattice invariants are absent",
     ),
     (
-        "portable-provider-replacements",
-        ["src/lib/sage/libs/pari/convert_sage.py"],
+        "rational-torsion-integration",
+        ["src/lib/sage/modular/abvar/torsion_subgroup.py"],
         False,
-        "portable ordinary-Python replacements for the measured PARI and Singular work are absent",
-    ),
-    (
-        "category-parent-integration",
-        ["src/lib/sage/categories/modules.py"],
-        False,
-        "module category, parent, and coercion integration required by exact lattices is absent",
+        [],
+        "rational torsion subgroup integration needed to distinguish rational cusp and rational cuspidal variants is absent",
     ),
     (
         "canonical-publication",
         ["src/lib/sage/modular/abvar/__init__.py"],
         False,
+        [],
         "the canonical modular abvar package and publication surface are absent",
     ),
 ]
@@ -115,16 +141,23 @@ def digest(path: Path) -> str:
 
 def generate(repo: Path) -> dict[str, object]:
     rows = []
-    for identifier, paths, expected, note in REQUIREMENTS:
+    for identifier, paths, expected, required_text, note in REQUIREMENTS:
         existing = [path for path in paths if (repo / path).is_file()]
         available = len(existing) == len(paths)
         if available != expected:
             raise RuntimeError(f"prerequisite drift: {identifier}={available}")
+        combined = "\n".join((repo / path).read_text() for path in existing)
+        missing_text = [text for text in required_text if text not in combined]
+        if missing_text:
+            raise RuntimeError(
+                f"prerequisite capability drift: {identifier} lacks {missing_text!r}"
+            )
         rows.append(
             {
                 "id": identifier,
                 "paths": paths,
                 "available": available,
+                "requiredText": required_text,
                 "evidence": [
                     {"path": path, "sha256": digest(repo / path)} for path in existing
                 ],

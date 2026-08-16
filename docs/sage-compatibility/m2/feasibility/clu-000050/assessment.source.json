@@ -4,7 +4,7 @@
   "clusterId": "clu-000050",
   "title": "Abvar capability (part 1)",
   "disposition": "bounded-feasibility",
-  "decisionReason": "The complete 15-operation cuspidal-subgroup surface is not a leaf port. Twelve prerequisite families are absent, including modular abelian-variety parents, modular symbols, congruence subgroups, cusps, exact free-module lattices, finite subgroup protocols, Eisenstein/cuspidal decomposition, quotient maps, portable provider replacements, category integration, the selected algorithms, and canonical publication. Partial implementation would invent incompatible lattice, subgroup identity, coercion, caching, or representation semantics.",
+  "decisionReason": "The complete 15-operation cuspidal-subgroup surface is not a leaf port. Sage.js already provides congruence subgroups, modular cusps, modular symbols, boundary/cuspidal/new/decomposition operations, and exact matrix HNF/SNF/kernel/row-space machinery. Eight higher-level prerequisite families remain absent: modular abelian-variety parents, free-module/lattice parent protocols, finite subgroup protocols, abelian-variety homology, quotient maps, the selected cuspidal subgroup algorithms, rational torsion integration, and canonical publication. Partial implementation would still invent incompatible lattice-parent, subgroup identity, coercion, caching, or representation semantics.",
   "providerConclusion": {
     "clues": "Both the historical and source-local authority frames contain exactly zero static provider clues. This absence is not provider-freedom evidence: the selected initial workflow and focused oracle both record native provider activity.",
     "traces": "The initial selected workflow records 59 PARI and three Singular calls. The focused 15-case oracle records 460 PARI and three Singular selected calls after an exact native-token round trip, plus 11 PARI and four Singular initialization calls. This bounded trace confirms direct provider activity but is not exhaustive for every level or input family.",
@@ -12,51 +12,51 @@
   },
   "packages": [
     {
-      "id": "modular-parents-symbols-and-cusps",
+      "id": "abvar-parent-and-homology",
       "operationIds": ["op-42e6d75f48ffa19e4e83c95c"],
       "dependsOn": [],
-      "personDays": {"minimum": 13, "maximum": 21},
-      "deliverables": ["modular abelian-variety and modular-symbol parent foundations", "congruence-subgroup and canonical cusp semantics", "exact coercion and cache boundaries"]
+      "personDays": {"minimum": 9, "maximum": 15},
+      "deliverables": ["modular abelian-variety J0/J1 parent and homology bridge", "reuse of existing modular symbols, cusps, and decomposition", "exact coercion and cache boundaries"]
     },
     {
       "id": "lattice-and-finite-subgroup-core",
       "operationIds": ["op-05d42f5b47a592b5d7775b40", "op-0ab9f1860e1645f54cc7e12e", "op-16277740c508b5f3776e6c73", "op-802e597a1da8b57c4e3e89e0"],
-      "dependsOn": ["modular-parents-symbols-and-cusps"],
-      "personDays": {"minimum": 10, "maximum": 17},
-      "deliverables": ["ordinary-Python exact free-module and lattice normal forms", "finite subgroup identity, containment, order, and truthiness", "cuspidal subgroup construction and cached lattice semantics"]
+      "dependsOn": ["abvar-parent-and-homology"],
+      "personDays": {"minimum": 9, "maximum": 15},
+      "deliverables": ["free-module and lattice parent protocols over existing exact matrix kernels", "finite subgroup identity, containment, order, and truthiness", "cuspidal subgroup construction and cached lattice semantics"]
     },
     {
       "id": "rational-subgroup-variants",
       "operationIds": ["op-36d46be9a8b0798104adfd45", "op-42dc74dff8ee579f7dd79639", "op-6d0e408cd3bbd6f53e1ccdc3", "op-b66e044d73d213c7bae264f4"],
       "dependsOn": ["lattice-and-finite-subgroup-core"],
-      "personDays": {"minimum": 9, "maximum": 15},
+      "personDays": {"minimum": 7, "maximum": 12},
       "deliverables": ["rational cusp subgroup construction", "rational cuspidal subgroup construction", "exact rational lattice distinctions and invariants"]
     },
     {
       "id": "abelian-variety-integration",
       "operationIds": ["op-0863dd86de8ae42a4fa7935a", "op-c00e63fa5e12e589fc87848b", "op-f89ba2198fd7a60bfb4f9fdf"],
       "dependsOn": ["lattice-and-finite-subgroup-core", "rational-subgroup-variants"],
-      "personDays": {"minimum": 9, "maximum": 15},
+      "personDays": {"minimum": 7, "maximum": 12},
       "deliverables": ["ambient cuspidal subgroup integration", "public cuspidal and rational cuspidal accessors", "quotient-map and parent/coercion parity"]
     },
     {
       "id": "representations-and-identity",
       "operationIds": ["op-696aa27492adedc06fa0768e", "op-6bf89170e2b1c7ea290949e8", "op-d3c9566d85c1466e24b2fb45"],
       "dependsOn": ["lattice-and-finite-subgroup-core", "rational-subgroup-variants"],
-      "personDays": {"minimum": 4, "maximum": 7},
+      "personDays": {"minimum": 3, "maximum": 5},
       "deliverables": ["Sage-compatible subgroup representations", "canonical class and parent identity", "stable deterministic display receipts"]
     },
     {
       "id": "publication-and-portability",
       "operationIds": [],
-      "dependsOn": ["modular-parents-symbols-and-cusps", "lattice-and-finite-subgroup-core", "rational-subgroup-variants", "abelian-variety-integration", "representations-and-identity"],
-      "personDays": {"minimum": 5, "maximum": 8},
+      "dependsOn": ["abvar-parent-and-homology", "lattice-and-finite-subgroup-core", "rational-subgroup-variants", "abelian-variety-integration", "representations-and-identity"],
+      "personDays": {"minimum": 4, "maximum": 7},
       "deliverables": ["canonical modular.abvar publication", "four-platform differential and resource receipts", "forbidden-provider and deterministic capability assertions"]
     }
   ],
   "estimate": {
-    "totalPersonDays": {"minimum": 50, "maximum": 83},
-    "criticalPathPersonDays": {"minimum": 46, "maximum": 76}
+    "totalPersonDays": {"minimum": 39, "maximum": 66},
+    "criticalPathPersonDays": {"minimum": 36, "maximum": 61}
   },
   "resourcePlan": {
     "deterministicLadders": ["ambient cuspidal subgroup at levels 11/14/15/20", "cuspidal lattice at levels 11/14/15/20", "rational cusp lattice at levels 11/14/15/20", "rational cuspidal lattice at levels 11/14/15/20"],

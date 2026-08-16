@@ -6,16 +6,16 @@
   ],
   "artifactKind": "sagejs-m2-bounded-feasibility-source",
   "clusterId": "clu-000050",
-  "decisionReason": "The complete 15-operation cuspidal-subgroup surface is not a leaf port. Twelve prerequisite families are absent, including modular abelian-variety parents, modular symbols, congruence subgroups, cusps, exact free-module lattices, finite subgroup protocols, Eisenstein/cuspidal decomposition, quotient maps, portable provider replacements, category integration, the selected algorithms, and canonical publication. Partial implementation would invent incompatible lattice, subgroup identity, coercion, caching, or representation semantics.",
+  "decisionReason": "The complete 15-operation cuspidal-subgroup surface is not a leaf port. Sage.js already provides congruence subgroups, modular cusps, modular symbols, boundary/cuspidal/new/decomposition operations, and exact matrix HNF/SNF/kernel/row-space machinery. Eight higher-level prerequisite families remain absent: modular abelian-variety parents, free-module/lattice parent protocols, finite subgroup protocols, abelian-variety homology, quotient maps, the selected cuspidal subgroup algorithms, rational torsion integration, and canonical publication. Partial implementation would still invent incompatible lattice-parent, subgroup identity, coercion, caching, or representation semantics.",
   "disposition": "bounded-feasibility",
   "estimate": {
     "criticalPathPersonDays": {
-      "maximum": 76,
-      "minimum": 46
+      "maximum": 61,
+      "minimum": 36
     },
     "totalPersonDays": {
-      "maximum": 83,
-      "minimum": 50
+      "maximum": 66,
+      "minimum": 39
     }
   },
   "evidence": {
@@ -23,10 +23,10 @@
       "sha256": "181f6ec6822e6c8d7c79dc971ff70507951127585d818225a33f45dcc5ccb526"
     },
     "prerequisite-audit.json": {
-      "sha256": "1deb2b28d6109524ecb022cc3dab776405d0d0d3b627ab0eee26ac7d9863c5c4"
+      "sha256": "aefa0f6a684cd0d8a6ee40d475e55c9cd4ffea14d9ce046a0c430c917616c92f"
     },
     "provider-measurement.json": {
-      "sha256": "aa1f31a11160b3e1225f770f529c7c006459c707cbaefb7b1e70956b21ebd810"
+      "sha256": "a0adc2eb40450610249ffbc6d93f6f7894675adb9ffd7831c56426bc0be8753f"
     },
     "sage-10.9-oracle.json": {
       "sha256": "6b97b40dc3f57486b7342f6c483ebaa92db4730ece087d905e602839fd46e3ea"
@@ -51,28 +51,28 @@
   "packages": [
     {
       "deliverables": [
-        "modular abelian-variety and modular-symbol parent foundations",
-        "congruence-subgroup and canonical cusp semantics",
+        "modular abelian-variety J0/J1 parent and homology bridge",
+        "reuse of existing modular symbols, cusps, and decomposition",
         "exact coercion and cache boundaries"
       ],
       "dependsOn": [],
-      "id": "modular-parents-symbols-and-cusps",
+      "id": "abvar-parent-and-homology",
       "operationIds": [
         "op-42e6d75f48ffa19e4e83c95c"
       ],
       "personDays": {
-        "maximum": 21,
-        "minimum": 13
+        "maximum": 15,
+        "minimum": 9
       }
     },
     {
       "deliverables": [
-        "ordinary-Python exact free-module and lattice normal forms",
+        "free-module and lattice parent protocols over existing exact matrix kernels",
         "finite subgroup identity, containment, order, and truthiness",
         "cuspidal subgroup construction and cached lattice semantics"
       ],
       "dependsOn": [
-        "modular-parents-symbols-and-cusps"
+        "abvar-parent-and-homology"
       ],
       "id": "lattice-and-finite-subgroup-core",
       "operationIds": [
@@ -82,8 +82,8 @@
         "op-802e597a1da8b57c4e3e89e0"
       ],
       "personDays": {
-        "maximum": 17,
-        "minimum": 10
+        "maximum": 15,
+        "minimum": 9
       }
     },
     {
@@ -103,8 +103,8 @@
         "op-b66e044d73d213c7bae264f4"
       ],
       "personDays": {
-        "maximum": 15,
-        "minimum": 9
+        "maximum": 12,
+        "minimum": 7
       }
     },
     {
@@ -124,8 +124,8 @@
         "op-f89ba2198fd7a60bfb4f9fdf"
       ],
       "personDays": {
-        "maximum": 15,
-        "minimum": 9
+        "maximum": 12,
+        "minimum": 7
       }
     },
     {
@@ -145,8 +145,8 @@
         "op-d3c9566d85c1466e24b2fb45"
       ],
       "personDays": {
-        "maximum": 7,
-        "minimum": 4
+        "maximum": 5,
+        "minimum": 3
       }
     },
     {
@@ -156,7 +156,7 @@
         "forbidden-provider and deterministic capability assertions"
       ],
       "dependsOn": [
-        "modular-parents-symbols-and-cusps",
+        "abvar-parent-and-homology",
         "lattice-and-finite-subgroup-core",
         "rational-subgroup-variants",
         "abelian-variety-integration",
@@ -165,8 +165,8 @@
       "id": "publication-and-portability",
       "operationIds": [],
       "personDays": {
-        "maximum": 8,
-        "minimum": 5
+        "maximum": 7,
+        "minimum": 4
       }
     }
   ],

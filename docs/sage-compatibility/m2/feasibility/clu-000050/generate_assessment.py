@@ -168,8 +168,8 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
     ):
         raise RuntimeError("bounded resource evidence drifted")
     if (
-        prerequisites["summary"]["available"] != 4
-        or prerequisites["summary"]["missing"] != 12
+        prerequisites["summary"]["available"] != 8
+        or prerequisites["summary"]["missing"] != 8
         or prerequisites["summary"]["completeSelectedSurfaceImplementableInClaim"]
     ):
         raise RuntimeError("prerequisite decision drifted")
@@ -182,6 +182,21 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
         or provider["initializationProviderCalls"] != {"pari": 11, "singular": 4}
     ):
         raise RuntimeError("provider qualification drifted")
+    provider_inputs = {
+        "runnerSha256": HERE / "measure_providers.py",
+        "probeSha256": HERE / "capture_sage_10_9.py",
+        "scopeSha256": HERE / "scope.json",
+        "interposerBuilderSha256": HERE.parents[4]
+        / "docs/sage-compatibility/m2/build-provider-interposer.py",
+    }
+    for key, path in provider_inputs.items():
+        if provider["inputs"].get(key) != sha256(path):
+            raise RuntimeError(f"provider input receipt drifted: {key}")
+    if (
+        provider["oracleSha256"] != sha256(HERE / "sage-10.9-oracle.json")
+        or provider["oracleCaseDigest"] != oracle["caseDigest"]
+    ):
+        raise RuntimeError("provider oracle receipt drifted")
 
     if review["currentDecision"] == "accepted":
         if (
