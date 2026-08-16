@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schema/m2/clu-001307/scope.schema.json",
+  "title": "Exact M2 authority scope for clu-001307",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "target",
+    "cluster",
+    "operationIds",
+    "occurrenceIds",
+    "operations",
+    "authorityInputs",
+    "scopeSha256",
+    "gates"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-cluster-authority-scope" },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sageVersion",
+        "sageCommit",
+        "sageJsImplementationBase",
+        "m1ClosureSha256"
+      ],
+      "properties": {
+        "sageVersion": { "const": "10.9" },
+        "sageCommit": { "$ref": "#/$defs/gitCommit" },
+        "sageJsImplementationBase": { "$ref": "#/$defs/gitCommit" },
+        "m1ClosureSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clusterId",
+        "portfolioId",
+        "title",
+        "module",
+        "operationCount",
+        "occurrenceCount",
+        "workflowId"
+      ],
+      "properties": {
+        "clusterId": { "const": "clu-001307" },
+        "portfolioId": { "const": "plotting" },
+        "title": { "const": "2D Primitives: Misc" },
+        "module": { "const": "sage.plot.misc" },
+        "operationCount": { "const": 4 },
+        "occurrenceCount": { "const": 4 },
+        "workflowId": { "const": "workflow-6d937c971a3cb90b7d86f7cb" }
+      }
+    },
+    "operationIds": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/operationId" }
+    },
+    "occurrenceIds": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/occurrenceId" }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "occurrenceIds",
+          "kind",
+          "module",
+          "owner",
+          "publicName",
+          "objectType"
+        ],
+        "properties": {
+          "operationId": { "$ref": "#/$defs/operationId" },
+          "occurrenceIds": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": { "$ref": "#/$defs/occurrenceId" }
+          },
+          "kind": { "const": "public-symbol" },
+          "module": { "const": "sage.plot.misc" },
+          "owner": { "type": "string", "minLength": 1 },
+          "publicName": {
+            "type": "string",
+            "pattern": "^sage\\.plot\\.misc\\."
+          },
+          "objectType": { "enum": ["class", "function"] }
+        }
+      }
+    },
+    "authorityInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pilotSelection",
+        "clusterManifest",
+        "canonicalOperationShards",
+        "workflowFrame",
+        "traceFrame",
+        "assessmentFrame"
+      ],
+      "properties": {
+        "pilotSelection": { "$ref": "#/$defs/fileReceipt" },
+        "clusterManifest": { "$ref": "#/$defs/fileReceipt" },
+        "canonicalOperationShards": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/gzipReceipt" }
+        },
+        "workflowFrame": { "$ref": "#/$defs/fileReceipt" },
+        "traceFrame": { "$ref": "#/$defs/fileReceipt" },
+        "assessmentFrame": { "$ref": "#/$defs/fileReceipt" }
+      }
+    },
+    "scopeSha256": { "$ref": "#/$defs/sha256" },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exactOperationCount",
+        "exactOccurrenceCount",
+        "workflowOperationIdsMatchCanonical",
+        "workflowTracePassed"
+      ],
+      "properties": {
+        "exactOperationCount": { "const": true },
+        "exactOccurrenceCount": { "const": true },
+        "workflowOperationIdsMatchCanonical": { "const": true },
+        "workflowTracePassed": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "gitCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "operationId": {
+      "type": "string",
+      "pattern": "^op-[0-9a-f]{24}$"
+    },
+    "occurrenceId": {
+      "type": "string",
+      "pattern": "^occ-[a-z]+-[0-9a-f]{24}$"
+    },
+    "fileReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "gzipReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "rows",
+        "uncompressedBytes",
+        "uncompressedSha256"
+      ],
+      "properties": {
+        "path": { "type": "string", "pattern": "\\.jsonl\\.gz$" },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "rows": { "type": "integer", "minimum": 1 },
+        "uncompressedBytes": { "type": "integer", "minimum": 1 },
+        "uncompressedSha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}
