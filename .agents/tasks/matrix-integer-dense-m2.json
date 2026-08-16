@@ -4,7 +4,7 @@
   "id": "matrix-integer-dense-m2",
   "title": "M2 dense integer matrix risk trace",
   "lane": "arithmetic-algebra",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Bind every clu-003110 operation, occurrence, and clue to reproducible Sage 10.9 provider/native/static evidence and either deliver a complete architecture-compliant implementation tranche or a closed bounded-feasibility disposition with finite packages and Windows plans",
   "base_commit": "d840fcbcd333bc095cb76d52b64f8349802f1f02",
@@ -34,13 +34,73 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-003110/test_feasibility.py",
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.115,
+      "started_at": "2026-08-16T14:55:34.442Z",
+      "commit": "32b7945296b80a0bbf85e61820b4b44ad4df9120",
+      "workspace_fingerprint": "66b5b56b72eb0f1030cc8e168829d25817ad8f1a6205f427104d4ef6eef0085e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 707.024,
+      "started_at": "2026-08-16T14:55:58.483Z",
+      "commit": "04f90a1c66aa5349964bbda2d7fee6ef25bf4499",
+      "workspace_fingerprint": "5084a2187dc78f18e03c0ad7f1a75a5ab01109d5e0b48f24f5577b22eb14aaae",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-003110/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.82,
+      "started_at": "2026-08-16T15:08:43.606Z",
+      "commit": "89cc5c89274c9a5cb9428a724f712b46b43d21c3",
+      "workspace_fingerprint": "822f31e1f56015a34513afb1d1c5c8dfa34f395b093f09eee3964a2381c1acbf",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.929,
+      "started_at": "2026-08-16T15:08:57.351Z",
+      "commit": "89cc5c89274c9a5cb9428a724f712b46b43d21c3",
+      "workspace_fingerprint": "822f31e1f56015a34513afb1d1c5c8dfa34f395b093f09eee3964a2381c1acbf",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1098.146,
+      "started_at": "2026-08-16T15:07:30.831Z",
+      "commit": "89cc5c89274c9a5cb9428a724f712b46b43d21c3",
+      "workspace_fingerprint": "822f31e1f56015a34513afb1d1c5c8dfa34f395b093f09eee3964a2381c1acbf",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently reviewed bounded-feasibility disposition for all 17 clu-003110 operations and occurrences. The lane binds all 58 frozen provider clues, seven pinned Sage 10.9 semantic cases, exact native-provider evidence, the measured 9-present/8-absent Sage.js surface and two semantic gaps, calibration benchmarks, and seven closed architecture-compliant work packages totaling 27–47 implementer-days (16–28 critical path). Reviewer /root/review_matrix_integer_dense approved the final gated evidence at 89cc5c89274c9a5cb9428a724f712b46b43d21c3.",
+    "risks": [
+      "This is a bounded-feasibility result, not an implementation of the selected surface; all seven finite packages remain future work.",
+      "Provider interposition totals for allocator/internal calls vary between reruns; only the 3,288-symbol frame and selected PARI 237, Singular 56, and fplll 206 crossings are acceptance constants.",
+      "Sage and Sage.js calibration benchmarks ran on different hosts and must not be interpreted as comparative speed ratios."
+    ],
+    "next_steps": [
+      "Integrate this reviewed evidence branch without modifying its generated receipts.",
+      "Schedule package 1 core conformance first, then use the recorded dependency DAG for the remaining six packages.",
+      "Require package-level differential certificates, resource ladders, native Windows x64 receipts, and forced capability-off dynamic fallback checks before accepting implementations."
+    ]
   }
 }
