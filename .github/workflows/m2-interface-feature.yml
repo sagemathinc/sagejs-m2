@@ -1,0 +1,76 @@
+name: M2 InterfaceFeature platform validation
+
+on:
+  push:
+    branches:
+      - agent/sage-compatibility-m2-pilot
+    paths:
+      - .github/workflows/m2-interface-feature.yml
+      - architecture/package-graph.json
+      - pyrightconfig.json
+      - src/baselib/features.py
+      - test/features.cjs
+      - tools/self.js
+      - docs/sage-compatibility/m2/interface-feature/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sagejs-m2-interface-feature-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  interface-feature:
+    name: InterfaceFeature semantics (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            runner: ubuntu-24.04
+          - platform: windows-x64-native
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out Sage.js
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          version: 11.9.0
+
+      - name: Install Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26.5.1
+          cache: pnpm
+
+      - name: Install Python for CPython and Pyright validation
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install the pinned dependency graph
+        run: pnpm install --frozen-lockfile
+
+      - name: Build current source
+        run: pnpm build
+
+      - name: Validate strict mathematical source
+        run: pnpm test:baselib:strict
+
+      - name: Run InterfaceFeature differential tests
+        run: node --test test/features.cjs
+
+      - name: Verify exact InterfaceFeature evidence
+        run: python docs/sage-compatibility/m2/interface-feature/check-evidence.py
+
+      - name: Verify package ownership and architecture budgets
+        run: pnpm architecture:check
