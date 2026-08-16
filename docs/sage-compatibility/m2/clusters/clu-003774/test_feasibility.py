@@ -33,6 +33,15 @@ class SuperTableauFeasibilityTest(unittest.TestCase):
         jsonschema.validate(load("assessment-source.json"), load("assessment-source.schema.json"))
         jsonschema.validate(self.assessment, load("assessment.schema.json"))
 
+    def test_independent_review_is_exactly_bound(self):
+        review = load("review-receipt.json")
+        self.assertEqual(review["decision"], "approved")
+        self.assertEqual(review["reviewedCommit"], "68b7bb8b36956068d52f8af99574b794b1e2be93")
+        self.assertEqual(self.assessment["reviewState"], "independently-approved")
+        self.assertTrue(self.assessment["gates"]["independentReviewBound"])
+        for name, expected in review["evidenceSha256"].items():
+            self.assertEqual(hashlib.sha256((HERE / name).read_bytes()).hexdigest(), expected)
+
     def test_exact_authority(self):
         self.assertEqual(len(self.scope["operations"]), 15)
         self.assertEqual(len(self.scope["occurrences"]), 15)

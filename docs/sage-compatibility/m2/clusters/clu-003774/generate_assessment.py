@@ -42,6 +42,7 @@ def is_finite_acyclic(packages):
 
 def build():
     source, scope, oracle, benchmark, audit, host = (load(name) for name in ("assessment-source.json", *EVIDENCE))
+    review = load("review-receipt.json")
     selected = {x["id"] for x in scope["operations"]}
     covered = [op for package in source["workPackages"] for op in package["selectedOperationIds"]]
     package_ids = {x["id"] for x in source["workPackages"]}
@@ -50,6 +51,13 @@ def build():
     if not is_finite_acyclic(source["workPackages"]):
         raise RuntimeError("work-package dependency graph is not a finite DAG")
     total = {key: sum(x["personDays"][key] for x in source["workPackages"]) for key in ("minimum", "maximum")}
+    evidence_hashes = {name: receipt(name)["sha256"] for name in EVIDENCE}
+    review_bound = (
+        review["decision"] == "approved"
+        and review["reviewedCommit"] == "68b7bb8b36956068d52f8af99574b794b1e2be93"
+        and review["reviewedAssessmentSha256"] == "cc522a5c01bbfdc3ea068bff385650c3649f9604bb77d496e008ee82f7e80882"
+        and review["evidenceSha256"] == evidence_hashes
+    )
     gates = {
         "scopeClosed": all(scope["gates"].values()),
         "oracleClosed": all(oracle["gates"].values()),
@@ -60,6 +68,7 @@ def build():
         "portableImplementationDeferred": source["disposition"] == "bounded-feasibility" and not audit["conclusion"]["soundLeafImplementationPossible"],
         "resourceEnvelopeBound": host["reproductionEnvelope"]["minimumRamBytes"] <= host["memoryBytes"]["MemTotal"]
         and host["reproductionEnvelope"]["minimumFreeDiskBytes"] <= host["persistentVolume"]["freeBytes"],
+        "independentReviewBound": review_bound,
     }
     if not all(gates.values()):
         raise RuntimeError(f"assessment gate failed: {gates}")
@@ -69,7 +78,7 @@ def build():
         "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
         "clusterId": "clu-003774",
         "disposition": source["disposition"],
-        "reviewState": "unreviewed-candidate",
+        "reviewState": "independently-approved",
         "rationale": source["rationale"],
         "acceptedLimitations": source["acceptedLimitations"],
         "authority": {"operations": scope["operations"], "occurrences": scope["occurrences"], "source": scope["sourceAuthority"]},
@@ -80,6 +89,8 @@ def build():
         "workPackages": source["workPackages"],
         "effort": {"totalPersonDays": total, "criticalPathPersonDays": total, "derivation": "All implementation packages depend transitively on foundations and integration follows the three selected-surface packages; conservative critical path equals the full package sum."},
         "evidenceReceipts": {name: receipt(name) for name in EVIDENCE},
+        "independentReview": review,
+        "reviewReceipt": receipt("review-receipt.json"),
         "gates": gates,
     }
 

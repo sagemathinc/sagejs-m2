@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-independent-review-receipt",
+  "clusterId": "clu-003774",
+  "decision": "approved",
+  "reviewer": "/root/resume_graded/review_super_tableau_003774",
+  "reviewedCommit": "68b7bb8b36956068d52f8af99574b794b1e2be93",
+  "reviewedAssessmentSha256": "cc522a5c01bbfdc3ea068bff385650c3649f9604bb77d496e008ee82f7e80882",
+  "evidenceSha256": {
+    "scope.json": "0fed10488a69c0d8277876b125490c1642aa7a029909c16bfd36b1884b7d46a4",
+    "sage-10.9-oracle.json": "80c8a78cfb84a3fe6aa1ad20d54beb14a79264e38194c03cabb65bc5fd5fe5ff",
+    "benchmark-sage-10.9.json": "d8ff6aed49b825347028f8ff24c8c17749f8d07a4285a689264fd5fb5a16da45",
+    "prerequisite-audit.json": "e565eb8cc6bff15b2a8cadb7ac51069622617521009de82bb0ed087e73ac02ae",
+    "host-resources.json": "930e77950d6f8815d7464a2fcbb8b019eff513c0e8881cd9febf8e0190feb2c5"
+  },
+  "acceptedLimitations": [
+    "The frozen selected-neighbor trace is narrow; complete selected-surface semantics come from the focused Sage 10.9 oracle.",
+    "The provider module-load delta is supporting source/process evidence and is not presented as ELF-call proof where no native provider boundary exists.",
+    "Linux x64 measurements are bounded-feasibility evidence, not four-platform implementation receipts."
+  ],
+  "findingsResolved": [
+    "The corrected generator proves the five-package dependency graph is acyclic by topological elimination and tests a real cycle negatively.",
+    "The reproduction gate now binds both minimum RAM and minimum free disk.",
+    "The benchmark regression now enforces the documented 320 MiB RSS ceiling."
+  ],
+  "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-003774/generate_scope.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-003774/audit_prerequisites.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-003774/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-003774/test_feasibility.py",
+    "pnpm parallel:check"
+  ]
+}

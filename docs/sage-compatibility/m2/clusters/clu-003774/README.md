@@ -1,6 +1,6 @@
 # M2 cluster `clu-003774`: super tableaux
 
-Disposition: **unreviewed `bounded-feasibility` candidate**. This is not a
+Disposition: **independently reviewed `bounded-feasibility`**, awaiting integration. This is not a
 Sage.js implementation receipt.
 
 ## Result
