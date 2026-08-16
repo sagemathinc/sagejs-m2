@@ -159,6 +159,14 @@ class ComplexIntervalFeasibilityTest(unittest.TestCase):
             differential["inputs"]["sageJsMeasurementSha256"],
             sha256(HERE / "sagejs-measurement.json"),
         )
+        self.assertEqual(
+            self.boundary["sageJsMpmathInterval"]["runtimeMeasurement"]["sha256"],
+            sha256(HERE / "sagejs-measurement.json"),
+        )
+        self.assertEqual(
+            differential["inputs"]["sageMeasurementSha256"],
+            sha256(HERE / "measurement.json"),
+        )
 
     def test_packages_are_finite_acyclic_and_cover_operations_once(self) -> None:
         packages = {row["id"]: row for row in self.source["workPackages"]}

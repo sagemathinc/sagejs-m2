@@ -206,8 +206,12 @@ def derive_gates(
         and valid_commit(sagejs_measurement["inputs"]["measuredCommit"])
         and sagejs_measurement["inputs"]["runtimeCommand"]
         == "bin/sagejs --python docs/sage-compatibility/m2/feasibility/clu-002045/probe_sagejs.py"
+        and boundary["sageJsMpmathInterval"]["runtimeMeasurement"]["sha256"]
+        == sha256(HERE / "sagejs-measurement.json")
         and differential["inputs"]["generatorSha256"]
         == sha256(HERE / "generate_differential.py")
+        and differential["inputs"]["sageMeasurementSha256"]
+        == sha256(HERE / "measurement.json")
         and differential["inputs"]["sageJsMeasurementSha256"]
         == sha256(HERE / "sagejs-measurement.json")
         and valid_commit(boundary["inputs"]["sageJsCommit"]),
