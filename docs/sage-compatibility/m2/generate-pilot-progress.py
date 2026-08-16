@@ -127,8 +127,13 @@ def disposition_signals(value: Any) -> tuple[set[str], set[str]]:
     for key, item in walk(value):
         if not isinstance(item, str):
             continue
-        if key == "finalDisposition" and item in FINAL_DISPOSITIONS | {"pending"}:
-            finals.add(item)
+        if key == "finalDisposition":
+            if item in FINAL_DISPOSITIONS | {"pending"}:
+                finals.add(item)
+            elif item.endswith("-candidate"):
+                candidate = item.removesuffix("-candidate")
+                if candidate in FINAL_DISPOSITIONS:
+                    candidates.add(candidate)
         if key in {"disposition", "dispositionCandidate"} and item in FINAL_DISPOSITIONS:
             candidates.add(item)
     return finals, candidates

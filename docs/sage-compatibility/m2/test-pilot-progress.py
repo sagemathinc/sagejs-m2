@@ -77,6 +77,13 @@ class PilotProgressTests(unittest.TestCase):
                 ).strip()
                 self.assertEqual(row["gitBlob"], blob, row["path"])
 
+    def test_reviewed_candidate_suffix_is_not_lost(self) -> None:
+        by_cluster = {row["clusterId"]: row for row in self.progress["clusters"]}
+        self.assertEqual(
+            by_cluster["clu-000577"]["stage"],
+            "independently-reviewed-candidate",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
