@@ -1,0 +1,40 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-ribbon-graph-001054",
+  "title": "M2 Ribbon Graph 001054",
+  "lane": "combinatorics-groups",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-001054 exactly with pinned Sage 10.9 scope, semantic oracle, provider, prerequisite, benchmark, resource, and four-platform evidence; implement only if the complete ribbon-graph surface is correct and portable, otherwise deliver an independently reviewed closed bounded-feasibility result",
+  "base_commit": "77089a2187e9f36b807d51acc33e0451849894d3",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001054/"
+  ],
+  "dependencies": [],
+  "references": [],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "sage"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:compiler"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
