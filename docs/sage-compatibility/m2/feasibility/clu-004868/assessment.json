@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-selected-implementation-assessment",
+  "assessmentContract": "sagejs-m2-selected-implementation-v1",
+  "clusterId": "clu-004868",
+  "portfolioId": "polynomials-series",
+  "dispositionCandidate": "accepted-implementation",
+  "reviewState": "ready-for-independent-review",
+  "evidenceAuthority": {
+    "scope": "Frozen reviewed M1 cluster, canonical operations, occurrences, and neighboring exact workflow in scope.json.",
+    "behavior": "Pinned Sage 10.9 parent and element sources plus exact isolated semantic and benchmark measurements.",
+    "implementation": "Ordinary CPython-parseable lazy Sage.js source, focused normal and forced-dynamic tests, and VM measurements.",
+    "provider": "The reviewed cluster contains zero focused or historical provider clues and the pinned workflow records zero native-provider calls."
+  },
+  "receipts": {
+    "scope": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/scope.json",
+      "bytes": 32149,
+      "sha256": "cbd64d69632c8272100bea35038179fc74bb0782a98e5720a23ee7ee0c00bdec"
+    },
+    "sageMeasurement": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sage-measurement.json",
+      "bytes": 3395,
+      "sha256": "ba2a1a12e7ed61a7655f481208ddb36b567e6e3c75f75a9afc9aa1100d12c9d9"
+    },
+    "sageBenchmark": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sage-benchmark.json",
+      "bytes": 1066,
+      "sha256": "a0d0d71e967c0d8c321fdda961ea8d5455df5adabf2ecda6812f11ea979fdd35"
+    },
+    "sageJsMeasurement": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sagejs-measurement.json",
+      "bytes": 4356,
+      "sha256": "f545b54d45729e9ee563741a8c4261303de0242603620799a44264d2857f02f0"
+    },
+    "sageJsTime": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sagejs-time.txt",
+      "bytes": 860,
+      "sha256": "4a3ef0aefd38c7632d28fac8c25f6697c29989a2847b110d1c1df488c4b56339"
+    },
+    "implementation": {
+      "path": "src/lib/sage/rings/puiseux_series_ring.py",
+      "bytes": 20148,
+      "sha256": "8c7cea1c331bebf5eace975268d3193bd3d2ec16a691e18bb0ba4aa62c0bf34e"
+    },
+    "bootstrapFactory": {
+      "path": "src/baselib/series.py",
+      "bytes": 35565,
+      "sha256": "1944d34ba76c9770181191c237913bacc48cb259aac69746ec0cb666d2f9acbb"
+    },
+    "focusedTest": {
+      "path": "test/series.cjs",
+      "bytes": 12937,
+      "sha256": "d2e5e7e93fee8faa34b1b4e1150a9fb91423a7063a15819ae422dd53ce946211"
+    }
+  },
+  "semanticBoundary": {
+    "parent": "Unique cached PuiseuxSeriesRing parent over an exact coefficient ring and one Laurent-series backing parent.",
+    "representation": "A Laurent series plus a positive integer ramification index e; hidden exponent n represents public exponent n/e.",
+    "normalization": "After construction and arithmetic, the gcd of ramification, every nonzero support exponent, and finite precision is divided out.",
+    "binaryArithmetic": "Operands inflate to the lcm of ramification indices before Laurent addition, subtraction, multiplication, or division.",
+    "precision": "Finite public absolute precision is the underlying Laurent precision divided by ramification; add_bigoh truncates at the greatest representable exponent below the requested bound, matching Sage 10.9.",
+    "rationalPowers": "Exact rational powers are supported for monomials; nonmonomial rational powers raise Sage's selected ValueError.",
+    "coefficientRings": "ZZ, QQ, finite prime fields, and Zmod parents use existing exact Sage.js coefficient coercions; field, residue, uniformizer, and fraction-field behavior follows the measured Sage contract.",
+    "sparseContract": "Sparse construction and parent metadata are preserved; coefficient storage currently shares the exact dense Laurent fallback.",
+    "nonGoals": [
+      "algebraic closure or arbitrary roots of nonmonomial series",
+      "multivariate Puiseux series",
+      "a distinct sparse coefficient-storage engine",
+      "native acceleration specific to Puiseux arithmetic"
+    ]
+  },
+  "operationCoverage": [
+    {
+      "operationId": "op-02155ad3c2c0751ea20bfeae",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing",
+      "occurrenceIds": [
+        "occ-symbol-121eaea17a9dc5dd4eb024fd"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-21f2528e97d453d9425551d3",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.gen",
+      "occurrenceIds": [
+        "occ-symbol-9822a983bc1c211e9d2f5730"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-262f55e8120e1b06a8a37a22",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.fraction_field",
+      "occurrenceIds": [
+        "occ-symbol-ea91a54653e38c1b5979c00b"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-3cd2e00a1824807ba9f6f0da",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.laurent_series_ring",
+      "occurrenceIds": [
+        "occ-symbol-19868c79a3a15abee24ed0e0"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-62e5675fcacd6fd52143d014",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.ngens",
+      "occurrenceIds": [
+        "occ-symbol-eb945aa5ab3398f63c29cb1c"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-65140c0d34b56396b471a1ba",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.default_prec",
+      "occurrenceIds": [
+        "occ-symbol-dfe8c8fdfa661b533654746e"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-7bdfa6b585f941a8fac13f1c",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.base_extend",
+      "occurrenceIds": [
+        "occ-symbol-47bcd5e5571dd4522ed317bc"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-7e5257cebc5fce031a0559d1",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.uniformizer",
+      "occurrenceIds": [
+        "occ-symbol-d999512a19d8c0bbe090ae31"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-8976c78e013961ac3bcdaa7d",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.is_dense",
+      "occurrenceIds": [
+        "occ-symbol-ba71991aabe11656bb0c3149"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-95ff860ca2b7147ef4bf2e64",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.change_ring",
+      "occurrenceIds": [
+        "occ-symbol-949da3c7f1e925297ce90747"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-b38f09d57d7ab40ebff9643b",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.is_field",
+      "occurrenceIds": [
+        "occ-symbol-cc9812b5b5a7918a3b89597e"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-b7e56f6a49d843e8d6e8a48e",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.residue_field",
+      "occurrenceIds": [
+        "occ-symbol-c8f46bb293036d954b96b003"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-ea6da7ba46d6340ffec0b00d",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.is_sparse",
+      "occurrenceIds": [
+        "occ-symbol-ad4c8f1e60a0503847bd39f1"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    },
+    {
+      "operationId": "op-f2d61343d30ef9d679bc720f",
+      "publicName": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.gens",
+      "occurrenceIds": [
+        "occ-symbol-3fa4078db11a327c155393fb"
+      ],
+      "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
+      "focusedTestPath": "test/series.cjs",
+      "oracleCaseIds": [
+        "parent-surface",
+        "coefficient-changes",
+        "finite-field-and-sparse",
+        "rational-exponents"
+      ],
+      "status": "implemented-and-differentially-tested"
+    }
+  ],
+  "oracleCoverage": {
+    "sageVersion": "SageMath version 10.9, Release Date: 2026-05-04",
+    "caseIds": [
+      "parent-surface",
+      "coefficient-changes",
+      "finite-field-and-sparse",
+      "rational-exponents"
+    ],
+    "caseStatuses": [
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "neighborWorkflowExactHashMatches": 5,
+    "focusedSageJsTests": [
+      "all 14 selected parent operations and exact error contracts",
+      "rational-exponent lcm normalization and adapted precision",
+      "identical forced-dynamic fallback",
+      "all existing power-series regression and exhaustive Pade cases"
+    ],
+    "invariants": [
+      "ramification is positive and normalized",
+      "all public exponents and finite precision are exact rationals",
+      "binary arithmetic uses the exact lcm denominator",
+      "normal and forced-dynamic semantic frames are identical",
+      "cached equal parent construction preserves object identity"
+    ]
+  },
+  "providerEvidence": {
+    "focusedClueCount": 0,
+    "historicalClueCount": 0,
+    "workflowNativeCallCount": 0,
+    "wholeCasRuntimeEligible": false,
+    "optionalProviderEligible": false,
+    "offlineSageOracleEligible": true,
+    "runtimePolicy": "The portable Laurent-series body is normative; Sage, Singular, PARI, subprocess, network, and provider fallbacks are absent."
+  },
+  "benchmarkEnvelope": {
+    "sage": {
+      "artifactKind": "sagejs-m2-pinned-sage-puiseux-benchmark",
+      "clusterId": "clu-004868",
+      "host": {
+        "maxRssKilobytes": 224152,
+        "node": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+        "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39"
+      },
+      "policy": {
+        "arithmeticIterations": 1000,
+        "denominators": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "measuredRuns": 7,
+        "parentIterations": 20000,
+        "warmupRuns": 1
+      },
+      "results": {
+        "denominatorLadder": {
+          "medianWallNanoseconds": 1462570,
+          "outputSha256": "e2dcef23f076fb46df610249154a6c0d8badcd5716e7fe0981717f72070b5fad",
+          "samples": 7,
+          "wallNanoseconds": [
+            1485249,
+            1462570,
+            2081629,
+            1497360,
+            1429611,
+            1427690,
+            1460780
+          ]
+        },
+        "parentSurface": {
+          "medianWallNanoseconds": 38613910,
+          "outputSha256": "96c0e56ef2894e49e04d5ea4912047b1de55497305f9a97a16b229e3b91a8d6b",
+          "samples": 7,
+          "wallNanoseconds": [
+            38918500,
+            38637250,
+            38613910,
+            38371770,
+            38648069,
+            37181920,
+            37437730
+          ]
+        },
+        "rationalArithmetic": {
+          "medianWallNanoseconds": 488557897,
+          "outputSha256": "ea25fad28c43c1f643ed1f528b81e19fbfa185bb820fb35d84f918469cc9878d",
+          "samples": 7,
+          "wallNanoseconds": [
+            488531187,
+            489239397,
+            488557897,
+            487875987,
+            490981517,
+            489381747,
+            488327387
+          ]
+        }
+      },
+      "schemaVersion": 1
+    },
+    "sagejs": {
+      "policy": {
+        "warmupRuns": 1,
+        "measuredRuns": 7,
+        "parentIterations": 20000,
+        "arithmeticIterations": 1000,
+        "denominators": [
+          2,
+          3,
+          5,
+          7,
+          11
+        ],
+        "boundary": "Sage.js time.perf_counter_ns inside one fresh normal-mode process"
+      },
+      "results": {
+        "parentSurface": {
+          "answer": "1",
+          "samples": 7,
+          "wallNanoseconds": [
+            1857626624,
+            1871333632,
+            1848298240,
+            2077938432,
+            2550412288,
+            2563053312,
+            1943590656
+          ],
+          "medianWallNanoseconds": 1943590656
+        },
+        "rationalArithmetic": {
+          "answer": "210",
+          "samples": 7,
+          "wallNanoseconds": [
+            5022919680,
+            5021916672,
+            5077431040,
+            4693033728,
+            4738455040,
+            5035991552,
+            4331947264
+          ],
+          "medianWallNanoseconds": 5021916672
+        },
+        "denominatorLadder": {
+          "answer": "2310",
+          "samples": 7,
+          "wallNanoseconds": [
+            11133952,
+            11043584,
+            10856704,
+            13167104,
+            10876160,
+            10656256,
+            10584832
+          ],
+          "medianWallNanoseconds": 10876160
+        }
+      }
+    },
+    "interpretation": "The deterministic ladder measures parent dispatch, repeated rational-exponent arithmetic, and denominator growth. Correctness, bounded resources, and stable regressions are gates; performance did not motivate a native implementation.",
+    "regressionPolicy": "Retain all seven samples and warmup policy; reject correctness failures or a reviewed greater-than-2x median regression on the same host class."
+  },
+  "platformPolicy": {
+    "linuxX64": "implemented-and-tested on the dedicated pilot VM and primary development host",
+    "linuxArm64": "required-in-integration-CI",
+    "macosArm64": "required-in-integration-CI",
+    "windowsX64": "required-native-Windows-CI; WSL, MSYS2, and MinGW excluded",
+    "fallback": "The ordinary Python body and existing portable Laurent-series fallback are identical on every target; there is no Puiseux-specific native dependency.",
+    "windowsPlan": "Run the focused series test with normal native availability and SAGEJS_NATIVE_DISABLE=1, then compare the deterministic semantic frame with the committed Linux receipt."
+  },
+  "resourceEnvelope": {
+    "observedSageMaxRssKilobytes": 226488,
+    "observedSageJs": {
+      "userCPUTime": 31818,
+      "systemCPUTime": 25852,
+      "maxRSS": 49452,
+      "sharedMemorySize": 0,
+      "unsharedDataSize": 0,
+      "unsharedStackSize": 0,
+      "minorPageFault": 5015,
+      "majorPageFault": 0,
+      "swappedOut": 0,
+      "fsRead": 0,
+      "fsWrite": 0,
+      "ipcSent": 0,
+      "ipcReceived": 0,
+      "signalsCount": 0,
+      "voluntaryContextSwitches": 99,
+      "involuntaryContextSwitches": 4,
+      "qualifier": "collector Node RUSAGE_SELF after child measurements; process-tree peak RSS is recorded by the outer /usr/bin/time receipt"
+    },
+    "observedSageJsProcessTreeMaxRssKilobytes": 460208,
+    "implementationBytes": 20148,
+    "implementationLines": 579,
+    "integrationCaps": {
+      "peakRamGiB": 4,
+      "scratchDiskGiB": 4,
+      "persistentReceiptsMiB": 5,
+      "ciComputeHours": [
+        2,
+        6
+      ],
+      "wallSecondsPerBenchmarkWorkload": 300
+    },
+    "pilotVm": {
+      "ramGiBProvided": 256,
+      "persistentHomeGiBProvided": 400,
+      "realCpuCountProvided": 32,
+      "sufficiency": "Far above the implementation, build, and retained benchmark caps."
+    }
+  },
+  "effort": {
+    "implementationState": "complete selected semantics",
+    "remainingIntegrationPersonDays": [
+      1,
+      3
+    ],
+    "remainingReviewCycles": [
+      1,
+      3
+    ],
+    "remainingComputeHours": [
+      2,
+      6
+    ],
+    "reasoningLevel": "High reasoning is appropriate for exact rational normalization, precision truncation, and coercion review; routine CI can use medium reasoning.",
+    "humanReviewExpertise": [
+      "formal Laurent and Puiseux series",
+      "Sage coercion and precision semantics",
+      "cross-platform Sage.js module loading"
+    ]
+  },
+  "remainingIntegrationWork": [
+    {
+      "id": "iw-01-shared-registries",
+      "prerequisites": [],
+      "owner": "integration",
+      "work": "Add the lazy module to integration-owned pyrightconfig.json and the focused suite to the shared Node test manifest.",
+      "exit": "Strict Pyright remains at zero and manifest-driven focused tests pass."
+    },
+    {
+      "id": "iw-02-platform-ci",
+      "prerequisites": [
+        "iw-01-shared-registries"
+      ],
+      "owner": "integration",
+      "work": "Run the focused test on native Windows x64, Linux arm64, and macOS arm64 in normal and forced-dynamic modes.",
+      "exit": "All platform jobs pass without compatibility layers or semantic-frame differences."
+    },
+    {
+      "id": "iw-03-review-and-merge",
+      "prerequisites": [
+        "iw-01-shared-registries",
+        "iw-02-platform-ci"
+      ],
+      "owner": "integration",
+      "work": "Independently review scope closure, rational normalization, precision behavior, provider policy, and immutable receipts.",
+      "exit": "Review approves the exact tip and integration checks remain green."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Large coprime denominator ladders inflate the hidden Laurent support.",
+      "mitigation": "Canonical gcd reduction and a retained denominator benchmark make growth explicit; future acceleration must preserve the exact representation oracle."
+    },
+    {
+      "risk": "Precision truncation at a rational boundary can lose the wrong terminal coefficient.",
+      "mitigation": "Pinned adapted-precision differential cases cover nonintegral boundaries and assert both representation and exact precision."
+    },
+    {
+      "risk": "Lazy module loading differs on a native Windows host.",
+      "mitigation": "No OS or path branch exists; native Windows CI and forced-dynamic frame comparison are mandatory promotion gates."
+    }
+  ],
+  "dispositionRationale": "All 14 selected operations and 14 reviewed occurrences have a complete provider-free implementation. Exact Sage 10.9 semantic cases, focused normal and forced-dynamic regressions, canonical rational invariants, unchanged power-series regressions, bounded resources, and an ordinary Python fallback support an accepted-implementation candidate; independent review and non-Linux-x64 CI remain promotion gates.",
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsImplemented": true,
+    "allOccurrencesImplemented": true,
+    "everyOperationDifferentiallyTested": true,
+    "allSageCasesPassed": true,
+    "zeroProviderClues": true,
+    "zeroWorkflowProviderCalls": true,
+    "semanticModesIdentical": true,
+    "deterministicBenchmarkComplete": true,
+    "ordinaryPythonFallback": true,
+    "providerFreeRuntime": true,
+    "nativeWindowsRequired": true,
+    "resourceEnvelopeComplete": true,
+    "finiteIntegrationWork": true,
+    "integrationDagAcyclic": true,
+    "reviewedImplementationCandidate": false
+  }
+}

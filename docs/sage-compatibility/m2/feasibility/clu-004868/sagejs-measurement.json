@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-puiseux-implementation-measurement",
+  "clusterId": "clu-004868",
+  "sourceCommit": "446c6dff1776bf21869c79d87d506dc4aca37602",
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "platform": "linux",
+    "architecture": "x64",
+    "kernel": "6.17.0-1022-gcp",
+    "node": "v26.5.1",
+    "logicalCpuCount": 60,
+    "cpuModel": "AMD EPYC 7B13",
+    "totalMemoryBytes": 253325811712
+  },
+  "inputs": {
+    "runner": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/measure_sagejs.cjs",
+      "bytes": 7387,
+      "sha256": "fbfe9d085703f3001568771a5ac6834a5e46cd6aeaf27f61b19fffea434344a6"
+    },
+    "implementation": {
+      "path": "src/lib/sage/rings/puiseux_series_ring.py",
+      "bytes": 20148,
+      "lines": 579,
+      "sha256": "8c7cea1c331bebf5eace975268d3193bd3d2ec16a691e18bb0ba4aa62c0bf34e"
+    }
+  },
+  "modes": [
+    {
+      "mode": "normal",
+      "status": "passed",
+      "samples": 5,
+      "wallNanoseconds": [
+        735686505,
+        741592396,
+        712692516,
+        717141275,
+        737889855
+      ],
+      "medianWallNanoseconds": 735686505,
+      "semanticOutput": [
+        "Puiseux Series Ring in y over Rational Field|Rational Field|y|20|True|(y,)|1|Laurent Series Ring in y over Rational Field|False|True|True|Rational Field|y|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|True|False|True|y^(1/3) + y^(1/2)|6|['1/3', '1/2']|y^(-1/3) + 2*y^(1/5) + O(y^(7/15))|7/15"
+      ]
+    },
+    {
+      "mode": "forced-dynamic",
+      "status": "passed",
+      "samples": 5,
+      "wallNanoseconds": [
+        840471715,
+        812830484,
+        751457745,
+        758225285,
+        744374425
+      ],
+      "medianWallNanoseconds": 758225285,
+      "semanticOutput": [
+        "Puiseux Series Ring in y over Rational Field|Rational Field|y|20|True|(y,)|1|Laurent Series Ring in y over Rational Field|False|True|True|Rational Field|y|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|Puiseux Series Ring in t over Rational Field|True|False|True|y^(1/3) + y^(1/2)|6|['1/3', '1/2']|y^(-1/3) + 2*y^(1/5) + O(y^(7/15))|7/15"
+      ]
+    }
+  ],
+  "benchmark": {
+    "policy": {
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "parentIterations": 20000,
+      "arithmeticIterations": 1000,
+      "denominators": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "boundary": "Sage.js time.perf_counter_ns inside one fresh normal-mode process"
+    },
+    "results": {
+      "parentSurface": {
+        "answer": "1",
+        "samples": 7,
+        "wallNanoseconds": [
+          1857626624,
+          1871333632,
+          1848298240,
+          2077938432,
+          2550412288,
+          2563053312,
+          1943590656
+        ],
+        "medianWallNanoseconds": 1943590656
+      },
+      "rationalArithmetic": {
+        "answer": "210",
+        "samples": 7,
+        "wallNanoseconds": [
+          5022919680,
+          5021916672,
+          5077431040,
+          4693033728,
+          4738455040,
+          5035991552,
+          4331947264
+        ],
+        "medianWallNanoseconds": 5021916672
+      },
+      "denominatorLadder": {
+        "answer": "2310",
+        "samples": 7,
+        "wallNanoseconds": [
+          11133952,
+          11043584,
+          10856704,
+          13167104,
+          10876160,
+          10656256,
+          10584832
+        ],
+        "medianWallNanoseconds": 10876160
+      }
+    }
+  },
+  "resourceObservation": {
+    "userCPUTime": 31818,
+    "systemCPUTime": 25852,
+    "maxRSS": 49452,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 5015,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 0,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 99,
+    "involuntaryContextSwitches": 4,
+    "qualifier": "collector Node RUSAGE_SELF after child measurements; process-tree peak RSS is recorded by the outer /usr/bin/time receipt"
+  },
+  "gates": {
+    "semanticModesIdentical": true,
+    "exactModeSamplesComplete": true,
+    "benchmarkComplete": true,
+    "ordinaryPythonSource": true,
+    "noWholeCasProvider": true
+  }
+}

@@ -33,6 +33,7 @@ def build(root: Path) -> dict[str, Any]:
         "sageMeasurement": here / "sage-measurement.json",
         "sageBenchmark": here / "sage-benchmark.json",
         "sageJsMeasurement": here / "sagejs-measurement.json",
+        "sageJsTime": here / "sagejs-time.txt",
         "implementation": root / "src/lib/sage/rings/puiseux_series_ring.py",
         "bootstrapFactory": root / "src/baselib/series.py",
         "focusedTest": root / "test/series.cjs",
@@ -41,12 +42,20 @@ def build(root: Path) -> dict[str, Any]:
     sage = json.loads(paths["sageMeasurement"].read_text())
     sage_benchmark = json.loads(paths["sageBenchmark"].read_text())
     sagejs = json.loads(paths["sageJsMeasurement"].read_text())
-    occurrences = {item["operationId"]: item["id"] for item in scope["occurrences"]}
+    sagejs_time = paths["sageJsTime"].read_text()
+    sagejs_max_rss = int(
+        next(
+            line.rsplit(":", 1)[1]
+            for line in sagejs_time.splitlines()
+            if "Maximum resident set size" in line
+        )
+    )
+    occurrences = {item["name"]: item["id"] for item in scope["occurrences"]}
     coverage = [
         {
             "operationId": operation["id"],
             "publicName": operation["publicName"],
-            "occurrenceIds": [occurrences[operation["id"]]],
+            "occurrenceIds": [occurrences[operation["publicName"]]],
             "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
             "focusedTestPath": "test/series.cjs",
             "oracleCaseIds": [row["caseId"] for row in sage["results"]],
@@ -135,6 +144,7 @@ def build(root: Path) -> dict[str, Any]:
                 row["maxRssKilobytes"] for row in sage["results"]
             ),
             "observedSageJs": sagejs["resourceObservation"],
+            "observedSageJsProcessTreeMaxRssKilobytes": sagejs_max_rss,
             "implementationBytes": sagejs["inputs"]["implementation"]["bytes"],
             "implementationLines": sagejs["inputs"]["implementation"]["lines"],
             "integrationCaps": {
