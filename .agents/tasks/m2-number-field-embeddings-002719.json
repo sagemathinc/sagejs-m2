@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-number-field-embeddings-002719",
+  "title": "M2 number-field elements and embeddings feasibility",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Close frozen M2 cluster clu-002719 with exact operation, occurrence, clue, Sage-provider, Sage.js prerequisite, package-DAG, platform, and resource evidence",
+  "base_commit": "d6141ffc3fac9ad0181e721b1c81f541f71891a3",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-002719/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 pinned oracle at /home/user/opt/sage-10.9",
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "docs/sage-compatibility/m2/generated/assessments/"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 semantic and provider-boundary probes",
+      "Frozen M1 operation and M2 clue authorities"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

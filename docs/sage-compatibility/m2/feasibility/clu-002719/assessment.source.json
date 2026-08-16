@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-002719",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The eight operations are a coherent number-field construction and embedding boundary. Delivery is partitioned by composita, p-adic reduction, primitive enumeration, and relative enumeration while preserving every frozen operation, occurrence, and provider clue."
+  },
+  "providerPolicy": {
+    "runtimeDecision": "No Sage, PARI, GAP, Singular, shell, whole-CAS, or network runtime/fallback is permitted. Mature project-owned portable libraries may be used only behind an explicit capability contract with an ordinary CPython-parseable dynamic fallback.",
+    "qualification": "The focused x86-64 interposer measures Sage extension references to GAP, PARI, and Singular. Every selected semantic case crosses PARI; no selected case crosses GAP or Singular. The frame does not establish absence of Python, GMP, NTL, Arb, or FLINT work, and the 65 static clues remain lexical evidence rather than dynamic callsite proof."
+  },
+  "platformContract": {
+    "requiredPlatforms": [
+      "linux-x64",
+      "linux-arm64",
+      "windows-x64-native",
+      "macos-arm64"
+    ],
+    "currentStatus": "No complete Sage.js implementation exists; implementation receipts are pending on all four required platforms.",
+    "dynamicFallback": "Source-identical ordinary CPython-parseable Python is required on every platform.",
+    "forbiddenRoutes": [
+      "Sage runtime",
+      "PARI runtime",
+      "GAP runtime",
+      "Singular runtime",
+      "shell adapter",
+      "network service",
+      "WSL",
+      "MSYS2",
+      "MinGW"
+    ]
+  },
+  "resourceContract": {
+    "observedBaseline": "Five fresh Sage 10.9.post1 processes preserve one semantic hash, peak at 254556 KiB RSS, and complete the eight-case corpus in 2.08--3.18 seconds. Focused selected calls range from 24 to 7668 PARI calls by operation.",
+    "derivation": "Package ceilings reserve at least 8 GiB RSS and scratch for exact lattice, embedding, root-isolation, and enumeration growth, with 16 GiB for relative enumeration and integration stress ladders. These are finite planning ceilings, not implementation measurements.",
+    "artifactPolicy": "Commit only compact JSON, Markdown, generators, and tests. Keep native traces, temporary prefixes, source trees, and build products outside Git."
+  },
+  "effort": {
+    "implementationStatus": "blocked on absent relative-number-field, compositum/embedding, integer LLL, p-adic logarithm, totally-real enumeration, and portable provider-replacement prerequisites",
+    "estimateBasis": "Exact 8-operation/8-occurrence/65-clue authority; Sage 10.9.post1 semantic and source receipts; focused provider measurement; five fresh Sage and Sage.js processes; and seven closed packages with explicit platform/resource ladders."
+  },
+  "workPackages": [
+    {
+      "id": "wp-002719-relative-number-field-foundation",
+      "kind": "shared-prerequisite",
+      "dependsOn": [],
+      "publicNames": [],
+      "clueModules": [],
+      "effortBandPersonDays": [28, 48],
+      "deliverable": "Canonical relative number-field towers, base/absolute presentations, embeddings and maps, exact parent/coercion identity, defining polynomials, ideals and places needed by the selected APIs.",
+      "oracleAndInvariants": "Tower degree multiplication, base/absolute round trips, generator relations, map homomorphism and composition, canonical parent identity, exact repr/error fixtures, and CPython/Sage.js differential tests.",
+      "benchmarkLadder": "Absolute degrees [2,4,8,16], tower heights [1,2,3,4], coefficient bits [8,64,512,4096], map batches [1,16,256,4096], two warmups and seven repetitions.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 3600 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is mandatory when optional acceleration is unavailable."
+    },
+    {
+      "id": "wp-002719-provider-free-number-field-algorithms",
+      "kind": "shared-provider-replacement",
+      "dependsOn": ["wp-002719-relative-number-field-foundation"],
+      "publicNames": [],
+      "clueModules": [],
+      "effortBandPersonDays": [32, 58],
+      "deliverable": "Provider-free exact factorization, irreducibility, integral basis/discriminant, field isomorphism, real-root isolation, lattice reduction, local embeddings, and certificate interfaces required by all selected packages.",
+      "oracleAndInvariants": "Factor/certificate multiplication, irreducibility witnesses, trace-discriminant equality, ideal-basis certificates, embedding root intervals, unimodular lattice transforms, and independent low-degree enumeration oracles.",
+      "benchmarkLadder": "Degrees [2,4,8,16,32], coefficient bits [8,64,512,4096], lattice dimensions [2,8,32,128], precision bits [53,106,424,1696].",
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per largest exact-algebra job.",
+      "platformAndFallback": "Ordinary CPython-parseable algorithms on Linux x64, Linux arm64, native Windows x64, and macOS arm64; optional FLINT/native acceleration must retain the same-source dynamic fallback."
+    },
+    {
+      "id": "wp-002719-composita-and-embeddings",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": [
+        "wp-002719-relative-number-field-foundation",
+        "wp-002719-provider-free-number-field-algorithms"
+      ],
+      "publicNames": [
+        "sage.rings.number_field.number_field.NumberField_generic.composite_fields",
+        "sage.rings.number_field.number_field_rel.NumberField_relative.composite_fields"
+      ],
+      "clueModules": [
+        "sage.rings.number_field.number_field",
+        "sage.rings.number_field.number_field_rel"
+      ],
+      "effortBandPersonDays": [22, 40],
+      "deliverable": "Absolute and relative composita with all Sage-compatible fields, compatible embeddings/maps, names, both_maps tuples, generator coefficients, and preserve_embedding behavior.",
+      "oracleAndInvariants": "Both selected normalized fixtures; degree and defining-polynomial identities; both embeddings satisfy source relations; generated target equality; compatible/incompatible ambient embeddings; equal/subfield/disjoint/adversarial towers.",
+      "benchmarkLadder": "Input degree pairs [(2,2),(2,4),(4,4),(4,8),(8,8)], intersection degrees [1,2,4,8], coefficient bits [8,64,512,4096].",
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per largest compositum job.",
+      "platformAndFallback": "Ordinary Python semantics on Linux x64, Linux arm64, native Windows x64, and macOS arm64; PARI/GAP/Sage/process fallback is forbidden."
+    },
+    {
+      "id": "wp-002719-p-adic-lll-reduction",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": [
+        "wp-002719-relative-number-field-foundation",
+        "wp-002719-provider-free-number-field-algorithms"
+      ],
+      "publicNames": [
+        "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound",
+        "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound_one_prime"
+      ],
+      "clueModules": [],
+      "effortBandPersonDays": [26, 48],
+      "deliverable": "Certified p-adic logarithms, integer LLL and finite-place bound reduction with Sage-compatible precision escalation, integer/boolean results, errors, and deterministic extremal-place aggregation.",
+      "oracleAndInvariants": "Selected bounds 89 and (0, True); valuation/log precision congruences; LLL unimodular transform and Lovasz conditions; monotonic bound reduction; forced precision escalation and stable multi-prime maxima.",
+      "benchmarkLadder": "Field degrees [2,3,4,8], S-primes [1,2,4,8], unit ranks [1,2,4,8], precision [50,106,212,424], bound bits [32,64,128,256].",
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per highest-precision job.",
+      "platformAndFallback": "Ordinary Python fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; no PARI/Sage/whole-CAS runtime."
+    },
+    {
+      "id": "wp-002719-primitive-totally-real-enumeration",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": ["wp-002719-provider-free-number-field-algorithms"],
+      "publicNames": [
+        "sage.rings.number_field.totallyreal.enumerate_totallyreal_fields_prim",
+        "sage.rings.number_field.totallyreal.weed_fields"
+      ],
+      "clueModules": ["sage.rings.number_field.totallyreal"],
+      "effortBandPersonDays": [24, 44],
+      "deliverable": "Complete primitive totally-real field enumeration, coefficient-prefix constraints, discriminant ordering, isomorphism weeding, return representation modes, and deterministic output without PARI.",
+      "oracleAndInvariants": "Selected discriminants 5 and 8; weed size/mutation fixture; Sturm/root-isolation total-reality certificates; discriminant bounds; no duplicate isomorphism classes; independent complete quadratic/cubic tables.",
+      "benchmarkLadder": "Degrees [2,3,4,5,6], discriminant bounds [10,100,1000,10000], coefficient prefixes [0,1,2,3], return modes [PARI-compatible-normalized,Sage objects,sequences].",
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 7200 seconds per largest enumeration job.",
+      "platformAndFallback": "Ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; PARI/Sage/process fallback is forbidden."
+    },
+    {
+      "id": "wp-002719-relative-totally-real-enumeration",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": [
+        "wp-002719-composita-and-embeddings",
+        "wp-002719-primitive-totally-real-enumeration"
+      ],
+      "publicNames": [
+        "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_all",
+        "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_rel"
+      ],
+      "clueModules": ["sage.rings.number_field.totallyreal_rel"],
+      "effortBandPersonDays": [26, 48],
+      "deliverable": "Relative and all-field totally-real enumeration with absolute/relative polynomial relations, sequence counters, primitive/imprimitive union, sorting, return modes, and exact bound semantics.",
+      "oracleAndInvariants": "Selected quadratic table and relative degree-two sequence/counter fixture; absolute-relative degree/discriminant identities; embedding total-reality certificates; union completeness and duplicate-free ordering.",
+      "benchmarkLadder": "Base degrees [1,2,4,8], relative degrees [1,2,3,4], discriminant bounds [10,100,2000,10000], return modes and primitive/imprimitive mixtures.",
+      "resourceEnvelope": "16 CPUs, 16 GiB RSS, 16 GiB scratch, 10800 seconds per largest relative enumeration job.",
+      "platformAndFallback": "Ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; PARI/GAP/Sage/process fallback is forbidden."
+    },
+    {
+      "id": "wp-002719-integration",
+      "kind": "integration-acceptance",
+      "dependsOn": [
+        "wp-002719-composita-and-embeddings",
+        "wp-002719-p-adic-lll-reduction",
+        "wp-002719-relative-totally-real-enumeration"
+      ],
+      "publicNames": [],
+      "clueModules": [],
+      "effortBandPersonDays": [14, 24],
+      "deliverable": "Publish all eight APIs and close all eight occurrences and 65 clues with strict source, differential/adversarial tests, provider scans, performance/resource thresholds, documentation, and four-platform receipts.",
+      "oracleAndInvariants": "Full eight-case differential corpus, expanded package certificates, canonical import/identity checks, exact errors and return modes, fail-closed provider/process scans, and forced dynamic fallback.",
+      "benchmarkLadder": "Corpus batches [1,8,80,800], every package maximum, two warmups and seven repetitions, cold/warm timing separated.",
+      "resourceEnvelope": "32 CPUs, 32 GiB RSS, 32 GiB scratch, 14400 seconds per platform integration job; committed artifacts remain below 2 MiB each.",
+      "platformAndFallback": "Required Linux x64, Linux arm64, native Windows x64, and macOS arm64 receipts; ordinary Python is the only fallback and Sage/PARI/GAP/Singular/shell/network/WSL/MSYS2/MinGW routes are forbidden."
+    }
+  ]
+}
