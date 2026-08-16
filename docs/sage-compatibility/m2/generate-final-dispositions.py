@@ -35,6 +35,7 @@ ROOTS = (
 # candidate and an accepted independent review.
 FINALIZED_BOUNDED_FEASIBILITY = (
     "clu-000075",
+    "clu-000260",
     "clu-000291",
     "clu-000577",
     "clu-000691",
