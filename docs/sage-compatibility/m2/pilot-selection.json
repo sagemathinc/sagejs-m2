@@ -1,0 +1,3393 @@
+{
+  "schemaVersion": 1,
+  "selectionPolicyVersion": "m2-pilot-balanced-portfolios-v1",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageJsImplementationBase": "e4018fd70bf2b9549b826e20d825e08bf43dafe5",
+    "m1ClosureSha256": "43c9ba9e8ab54c37598f57444269afb0989e1f3de1876ea8c269d7d619b023f9"
+  },
+  "inputReceipts": {
+    "clusterManifest": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/clusters/manifest.json",
+      "bytes": 29771,
+      "sha256": "de8600a3ee38de288277cb000c930deef487ca79f832c3aaa46f3797af77c950"
+    },
+    "backendAttributionManifest": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/backend-attribution/manifest.json",
+      "bytes": 12143,
+      "sha256": "bf44c62e4e033ce18c219ee4e4cc6aa67c897a2c1b15c49973356d9fa253e78a"
+    },
+    "capabilityLedger": {
+      "path": "docs/sage-compatibility/capability-ledger.seed.json",
+      "bytes": 62735,
+      "sha256": "f6ab0b5350106047f93e00d4c813cb723040740c77a9d13e3c779236f3a9e60a"
+    },
+    "m1Closure": {
+      "path": "docs/sage-compatibility/m1-closure.json",
+      "bytes": 5629,
+      "sha256": "43c9ba9e8ab54c37598f57444269afb0989e1f3de1876ea8c269d7d619b023f9"
+    }
+  },
+  "policy": {
+    "seed": "sagejs-m2-pilot-v1-sage-10.9",
+    "portfolioRule": "two clusters per portfolio",
+    "longPoleRule": "one additional boundary cluster for commutative algebra, fields/valuations, groups/representations, and symbolics/calculus",
+    "riskRule": "prefer historical-backend clues, then reviewed dependency endpoints and focused-provider clues",
+    "breadthRule": "prefer no historical-backend clue, reviewed 5-30-operation boundaries, mixed evidence kinds, and source-local ownership",
+    "noCompatibilityInference": true
+  },
+  "counts": {
+    "selectedClusters": 50,
+    "portfolios": 23,
+    "longPolePortfolios": 4,
+    "portfolioSelections": {
+      "language-runtime": 2,
+      "object-model": 2,
+      "algebraic-structures": 2,
+      "exact-arithmetic": 2,
+      "polynomials-series": 2,
+      "linear-algebra": 2,
+      "commutative-algebra": 3,
+      "fields-valuations": 3,
+      "groups-representations": 3,
+      "combinatorics": 2,
+      "graphs-matroids": 2,
+      "polyhedra-discrete-geometry": 2,
+      "topology-homology-knots": 2,
+      "analytic-number-theory": 2,
+      "arithmetic-geometry": 2,
+      "modular-forms": 2,
+      "symbolics-calculus": 3,
+      "numerical-scientific": 2,
+      "manifolds-tensors": 2,
+      "coding-crypto-games": 2,
+      "plotting": 2,
+      "optional-data": 2,
+      "interfaces-distribution": 2
+    },
+    "selectionStrata": {
+      "breadth": 23,
+      "long-pole-boundary": 4,
+      "risk-trace": 23
+    },
+    "historicalProviderClusterCoverage": {
+      "gap": 12,
+      "maxima": 3,
+      "pari": 10,
+      "singular": 9
+    },
+    "focusedProviderClusterCoverage": {
+      "eclib": 1,
+      "flint": 2,
+      "fplll": 1,
+      "gmp": 8,
+      "linbox": 1,
+      "mpfr": 1,
+      "msolve": 2,
+      "ntl": 4,
+      "scipy": 1
+    }
+  },
+  "clusters": [
+    {
+      "clusterId": "clu-000734",
+      "portfolioId": "algebraic-structures",
+      "title": "Power Series Poly: Power Series Poly operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 136,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.rings.power_series_poly"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-20ee19003d4cf79f5a8d3af6",
+          "kind": "doctest-block",
+          "module": "sage.rings.power_series_poly",
+          "name": "sage.rings.power_series_poly.PowerSeries_poly._mul_",
+          "objectType": null,
+          "owner": "sage.rings.power_series_poly.PowerSeries_poly._mul_"
+        },
+        {
+          "id": "op-80a348594a38a4517ad6bdd2",
+          "kind": "doctest-block",
+          "module": "sage.rings.power_series_poly",
+          "name": "sage.rings.power_series_poly.PowerSeries_poly._rmul_",
+          "objectType": null,
+          "owner": "sage.rings.power_series_poly.PowerSeries_poly._rmul_"
+        },
+        {
+          "id": "op-729bd5f400f3ec5291b109d9",
+          "kind": "doctest-block",
+          "module": "sage.rings.power_series_poly",
+          "name": "sage.rings.power_series_poly.PowerSeries_poly._sub_",
+          "objectType": null,
+          "owner": "sage.rings.power_series_poly.PowerSeries_poly._sub_"
+        },
+        {
+          "id": "op-07d0a3f370efde2253cbd073",
+          "kind": "doctest-block",
+          "module": "sage.rings.power_series_poly",
+          "name": "sage.rings.power_series_poly.PowerSeries_poly._symbolic_",
+          "objectType": null,
+          "owner": "sage.rings.power_series_poly.PowerSeries_poly._symbolic_"
+        },
+        {
+          "id": "op-402fba9df9bea280c3fc95bb",
+          "kind": "doctest-block",
+          "module": "sage.rings.power_series_poly",
+          "name": "sage.rings.power_series_poly.PowerSeries_poly._unsafe_mutate",
+          "objectType": null,
+          "owner": "sage.rings.power_series_poly.PowerSeries_poly._unsafe_mutate"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-004988",
+      "portfolioId": "algebraic-structures",
+      "title": "Semirings And Generic Rings: Lazy Species",
+      "selectionStratum": "risk-trace",
+      "operationCount": 23,
+      "occurrenceCount": 93,
+      "operationKinds": {
+        "doctest-block": 23
+      },
+      "modules": [
+        "sage.rings.lazy_species"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 39
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-d640289b8d13069a4034b462",
+          "kind": "doctest-block",
+          "module": "sage.rings.lazy_species",
+          "name": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement",
+          "objectType": null,
+          "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement"
+        },
+        {
+          "id": "op-6900dc78ab6775d05e10a38d",
+          "kind": "doctest-block",
+          "module": "sage.rings.lazy_species",
+          "name": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.polynomial",
+          "objectType": null,
+          "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.polynomial"
+        },
+        {
+          "id": "op-d2ad6506b16c8f4ba6af6d1c",
+          "kind": "doctest-block",
+          "module": "sage.rings.lazy_species",
+          "name": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.restrict",
+          "objectType": null,
+          "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.restrict"
+        },
+        {
+          "id": "op-a7c39950b78fe2b7aa57e664",
+          "kind": "doctest-block",
+          "module": "sage.rings.lazy_species",
+          "name": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.revert",
+          "objectType": null,
+          "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.revert"
+        },
+        {
+          "id": "op-a59356ecddac1159ddedb15a",
+          "kind": "doctest-block",
+          "module": "sage.rings.lazy_species",
+          "name": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.structures",
+          "objectType": null,
+          "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.structures"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003679",
+      "portfolioId": "analytic-number-theory",
+      "title": "Ternary — Quadratic Forms",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 111,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.quadratic_forms.ternary"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-4e2ae7a1202dbeeeabb1cbeb",
+          "kind": "doctest-block",
+          "module": "sage.quadratic_forms.ternary",
+          "name": "sage.quadratic_forms.ternary._basic_lemma",
+          "objectType": null,
+          "owner": "sage.quadratic_forms.ternary._basic_lemma"
+        },
+        {
+          "id": "op-696ee97a2ffe136969f7a654",
+          "kind": "doctest-block",
+          "module": "sage.quadratic_forms.ternary",
+          "name": "sage.quadratic_forms.ternary._basic_lemma_vec",
+          "objectType": null,
+          "owner": "sage.quadratic_forms.ternary._basic_lemma_vec"
+        },
+        {
+          "id": "op-2e33db50524072b989cfd9b9",
+          "kind": "doctest-block",
+          "module": "sage.quadratic_forms.ternary",
+          "name": "sage.quadratic_forms.ternary._find_a_ternary_qf_by_level_disc",
+          "objectType": null,
+          "owner": "sage.quadratic_forms.ternary._find_a_ternary_qf_by_level_disc"
+        },
+        {
+          "id": "op-91fa1d7bc796b28a8cd1cdb0",
+          "kind": "doctest-block",
+          "module": "sage.quadratic_forms.ternary",
+          "name": "sage.quadratic_forms.ternary._find_all_ternary_qf_by_level_disc",
+          "objectType": null,
+          "owner": "sage.quadratic_forms.ternary._find_all_ternary_qf_by_level_disc"
+        },
+        {
+          "id": "op-e5774f28957b69cb2a1b5ead",
+          "kind": "doctest-block",
+          "module": "sage.quadratic_forms.ternary",
+          "name": "sage.quadratic_forms.ternary._find_p_neighbor_from_vec",
+          "objectType": null,
+          "owner": "sage.quadratic_forms.ternary._find_p_neighbor_from_vec"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-005784",
+      "portfolioId": "analytic-number-theory",
+      "title": "Quadratic Forms: Pari",
+      "selectionStratum": "risk-trace",
+      "operationCount": 1,
+      "occurrenceCount": 4,
+      "operationKinds": {
+        "doctest-block": 1
+      },
+      "modules": [
+        "sage.lfunctions.pari"
+      ],
+      "sizeException": {
+        "reason": "Only 1 canonical operation is present for this exact source-and-owner capability boundary; merging with a neighboring proposal would mix independently implementable APIs or doctest contracts."
+      },
+      "historicalProviderClues": {
+        "pari": 41
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-b9ead101f8e093a92f2e47c2",
+          "kind": "doctest-block",
+          "module": "sage.lfunctions.pari",
+          "name": "sage.lfunctions.pari.lfun_quadratic_form",
+          "objectType": null,
+          "owner": "sage.lfunctions.pari.lfun_quadratic_form"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003985",
+      "portfolioId": "arithmetic-geometry",
+      "title": "Linear-code construction examples",
+      "selectionStratum": "breadth",
+      "operationCount": 16,
+      "occurrenceCount": 108,
+      "operationKinds": {
+        "doctest-block": 16
+      },
+      "modules": [],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-02caac4dd951ebb5f88a1158",
+          "kind": "doctest-block",
+          "module": null,
+          "name": "linear_codes",
+          "objectType": null,
+          "owner": "linear_codes"
+        },
+        {
+          "id": "op-10276db2adc17db63be6208e",
+          "kind": "doctest-block",
+          "module": null,
+          "name": "linear_codes",
+          "objectType": null,
+          "owner": "linear_codes"
+        },
+        {
+          "id": "op-11231819665642da6b59834b",
+          "kind": "doctest-block",
+          "module": null,
+          "name": "linear_codes",
+          "objectType": null,
+          "owner": "linear_codes"
+        },
+        {
+          "id": "op-15a2eade890f1afdeb7be028",
+          "kind": "doctest-block",
+          "module": null,
+          "name": "linear_codes",
+          "objectType": null,
+          "owner": "linear_codes"
+        },
+        {
+          "id": "op-28dab45b95f0bea014fcf22b",
+          "kind": "doctest-block",
+          "module": null,
+          "name": "linear_codes",
+          "objectType": null,
+          "owner": "linear_codes"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001011",
+      "portfolioId": "arithmetic-geometry",
+      "title": "Curves And Points: Elliptic Curves",
+      "selectionStratum": "risk-trace",
+      "operationCount": 19,
+      "occurrenceCount": 187,
+      "operationKinds": {
+        "doctest-block": 19
+      },
+      "modules": [
+        "sage.schemes.elliptic_curves.cm",
+        "sage.schemes.elliptic_curves.constructor",
+        "sage.schemes.elliptic_curves.ell_finite_field",
+        "sage.schemes.elliptic_curves.ell_padic_field",
+        "sage.schemes.elliptic_curves.ell_point",
+        "sage.schemes.elliptic_curves.ell_rational_field",
+        "sage.schemes.elliptic_curves.ell_torsion",
+        "sage.schemes.elliptic_curves.heegner",
+        "sage.schemes.elliptic_curves.height",
+        "sage.schemes.elliptic_curves.hom",
+        "sage.schemes.elliptic_curves.hom_composite",
+        "sage.schemes.elliptic_curves.hom_velusqrt",
+        "sage.schemes.elliptic_curves.mod_sym_num",
+        "sage.schemes.elliptic_curves.period_lattice_region"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "pari": 24
+      },
+      "focusedProviderClues": {
+        "eclib": 4
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-64d3e05381df43a8c21599f2",
+          "kind": "doctest-block",
+          "module": "sage.schemes.elliptic_curves.cm",
+          "name": "sage.schemes.elliptic_curves.cm.cm_j_invariants_and_orders",
+          "objectType": null,
+          "owner": "sage.schemes.elliptic_curves.cm.cm_j_invariants_and_orders"
+        },
+        {
+          "id": "op-bfa8609189bda84708ea0a11",
+          "kind": "doctest-block",
+          "module": "sage.schemes.elliptic_curves.constructor",
+          "name": "sage.schemes.elliptic_curves.constructor.chord_and_tangent",
+          "objectType": null,
+          "owner": "sage.schemes.elliptic_curves.constructor.chord_and_tangent"
+        },
+        {
+          "id": "op-7ac0aa27743b7acdbe135984",
+          "kind": "doctest-block",
+          "module": "sage.schemes.elliptic_curves.ell_finite_field",
+          "name": "sage.schemes.elliptic_curves.ell_finite_field.EllipticCurve_finite_field._points_via_group_structure",
+          "objectType": null,
+          "owner": "sage.schemes.elliptic_curves.ell_finite_field.EllipticCurve_finite_field._points_via_group_structure"
+        },
+        {
+          "id": "op-3878fb76c83617418fe142f6",
+          "kind": "doctest-block",
+          "module": "sage.schemes.elliptic_curves.ell_finite_field",
+          "name": "sage.schemes.elliptic_curves.ell_finite_field.EllipticCurve_finite_field.count_points",
+          "objectType": null,
+          "owner": "sage.schemes.elliptic_curves.ell_finite_field.EllipticCurve_finite_field.count_points"
+        },
+        {
+          "id": "op-49d43065bd571065f4ebc865",
+          "kind": "doctest-block",
+          "module": "sage.schemes.elliptic_curves.ell_finite_field",
+          "name": "sage.schemes.elliptic_curves.ell_finite_field.EllipticCurve_finite_field.points",
+          "objectType": null,
+          "owner": "sage.schemes.elliptic_curves.ell_finite_field.EllipticCurve_finite_field.points"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002001",
+      "portfolioId": "coding-crypto-games",
+      "title": "Code Families/decoders: Coding / Information Set Decoder",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.coding.information_set_decoder"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-4241edaa06b2737be7629bcc",
+          "kind": "public-symbol",
+          "module": "sage.coding.information_set_decoder",
+          "name": "sage.coding.information_set_decoder.InformationSetAlgorithm",
+          "objectType": "class",
+          "owner": "InformationSetAlgorithm"
+        },
+        {
+          "id": "op-9a6562476e10fc8c909749ea",
+          "kind": "public-symbol",
+          "module": "sage.coding.information_set_decoder",
+          "name": "sage.coding.information_set_decoder.InformationSetAlgorithm.calibrate",
+          "objectType": "method",
+          "owner": "InformationSetAlgorithm"
+        },
+        {
+          "id": "op-c2e4f7e2cac9c3609b7457fc",
+          "kind": "public-symbol",
+          "module": "sage.coding.information_set_decoder",
+          "name": "sage.coding.information_set_decoder.InformationSetAlgorithm.decode",
+          "objectType": "method",
+          "owner": "InformationSetAlgorithm"
+        },
+        {
+          "id": "op-afbdfdf9a1f8a9e39608c966",
+          "kind": "public-symbol",
+          "module": "sage.coding.information_set_decoder",
+          "name": "sage.coding.information_set_decoder.InformationSetAlgorithm.decoding_interval",
+          "objectType": "method",
+          "owner": "InformationSetAlgorithm"
+        },
+        {
+          "id": "op-9116cd46240fcc9c0a6ce8e7",
+          "kind": "public-symbol",
+          "module": "sage.coding.information_set_decoder",
+          "name": "sage.coding.information_set_decoder.InformationSetAlgorithm.name",
+          "objectType": "method",
+          "owner": "InformationSetAlgorithm"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000906",
+      "portfolioId": "coding-crypto-games",
+      "title": "Linear Code: Abstract Linear Code operations (part 2)",
+      "selectionStratum": "risk-trace",
+      "operationCount": 24,
+      "occurrenceCount": 24,
+      "operationKinds": {
+        "public-symbol": 24
+      },
+      "modules": [
+        "sage.coding.linear_code"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 28
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-67eafb66a136acb655249624",
+          "kind": "public-symbol",
+          "module": "sage.coding.linear_code",
+          "name": "sage.coding.linear_code.AbstractLinearCode.assmus_mattson_designs",
+          "objectType": "method",
+          "owner": "AbstractLinearCode"
+        },
+        {
+          "id": "op-a0ab03c970281d9b99fd12e1",
+          "kind": "public-symbol",
+          "module": "sage.coding.linear_code",
+          "name": "sage.coding.linear_code.AbstractLinearCode.automorphism_group_gens",
+          "objectType": "method",
+          "owner": "AbstractLinearCode"
+        },
+        {
+          "id": "op-4f403389263698e946ad0975",
+          "kind": "public-symbol",
+          "module": "sage.coding.linear_code",
+          "name": "sage.coding.linear_code.AbstractLinearCode.canonical_representative",
+          "objectType": "method",
+          "owner": "AbstractLinearCode"
+        },
+        {
+          "id": "op-8af95cda1d60cd73bedaa3b3",
+          "kind": "public-symbol",
+          "module": "sage.coding.linear_code",
+          "name": "sage.coding.linear_code.AbstractLinearCode.characteristic",
+          "objectType": "method",
+          "owner": "AbstractLinearCode"
+        },
+        {
+          "id": "op-c06614b712846b8054f35b74",
+          "kind": "public-symbol",
+          "module": "sage.coding.linear_code",
+          "name": "sage.coding.linear_code.AbstractLinearCode.characteristic_polynomial",
+          "objectType": "method",
+          "owner": "AbstractLinearCode"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003774",
+      "portfolioId": "combinatorics",
+      "title": "Super Tableau — Enumerated Sets",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.combinat.super_tableau"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-92b20110f34f351126c0e67b",
+          "kind": "public-symbol",
+          "module": "sage.combinat.super_tableau",
+          "name": "sage.combinat.super_tableau.SemistandardSuperTableau",
+          "objectType": "class",
+          "owner": "SemistandardSuperTableau"
+        },
+        {
+          "id": "op-c2aa526c106917d40d65e613",
+          "kind": "public-symbol",
+          "module": "sage.combinat.super_tableau",
+          "name": "sage.combinat.super_tableau.SemistandardSuperTableau.check",
+          "objectType": "method",
+          "owner": "SemistandardSuperTableau"
+        },
+        {
+          "id": "op-ffd4df6914cdd2ede81303ac",
+          "kind": "public-symbol",
+          "module": "sage.combinat.super_tableau",
+          "name": "sage.combinat.super_tableau.SemistandardSuperTableaux",
+          "objectType": "class",
+          "owner": "SemistandardSuperTableaux"
+        },
+        {
+          "id": "op-432f82dc751be89cd1fe9cd7",
+          "kind": "public-symbol",
+          "module": "sage.combinat.super_tableau",
+          "name": "sage.combinat.super_tableau.SemistandardSuperTableaux_all",
+          "objectType": "class",
+          "owner": "SemistandardSuperTableaux_all"
+        },
+        {
+          "id": "op-19d849b99d86a323cc2913f1",
+          "kind": "public-symbol",
+          "module": "sage.combinat.super_tableau",
+          "name": "sage.combinat.super_tableau.SemistandardSuperTableaux.Element",
+          "objectType": "attribute",
+          "owner": "SemistandardSuperTableaux"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002493",
+      "portfolioId": "combinatorics",
+      "title": "Designs/species: Combinat / Designs",
+      "selectionStratum": "risk-trace",
+      "operationCount": 29,
+      "occurrenceCount": 29,
+      "operationKinds": {
+        "public-symbol": 29
+      },
+      "modules": [
+        "sage.combinat.designs.MOLS_handbook_data",
+        "sage.combinat.designs.covering_array",
+        "sage.combinat.designs.database",
+        "sage.combinat.designs.designs_pyx",
+        "sage.combinat.designs.difference_family",
+        "sage.combinat.designs.gen_quadrangles_with_spread",
+        "sage.combinat.designs.group_divisible_designs",
+        "sage.combinat.designs.latin_squares",
+        "sage.combinat.designs.orthogonal_arrays",
+        "sage.combinat.designs.orthogonal_arrays_find_recursive",
+        "sage.combinat.designs.resolvable_bibd",
+        "sage.combinat.designs.twographs"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 58
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-ed331dc99481bbb7b0f3a7fa",
+          "kind": "public-symbol",
+          "module": "sage.combinat.designs.covering_array",
+          "name": "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+          "objectType": "function",
+          "owner": "Kleitman_Spencer_Katona"
+        },
+        {
+          "id": "op-8b03865b37dc6d948d5e0c4e",
+          "kind": "public-symbol",
+          "module": "sage.combinat.designs.database",
+          "name": "sage.combinat.designs.database.HigmanSimsDesign",
+          "objectType": "function",
+          "owner": "HigmanSimsDesign"
+        },
+        {
+          "id": "op-fe67ef8491564593f610d370",
+          "kind": "public-symbol",
+          "module": "sage.combinat.designs.database",
+          "name": "sage.combinat.designs.database.MOLS_10_2",
+          "objectType": "function",
+          "owner": "MOLS_10_2"
+        },
+        {
+          "id": "op-cc6cd654eaa6d6192d0bd14d",
+          "kind": "public-symbol",
+          "module": "sage.combinat.designs.database",
+          "name": "sage.combinat.designs.database.MOLS_12_5",
+          "objectType": "function",
+          "owner": "MOLS_12_5"
+        },
+        {
+          "id": "op-284ebb92b018b2ae83548597",
+          "kind": "public-symbol",
+          "module": "sage.combinat.designs.designs_pyx",
+          "name": "sage.combinat.designs.designs_pyx.is_covering_array",
+          "objectType": "function",
+          "owner": "is_covering_array"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001790",
+      "portfolioId": "commutative-algebra",
+      "title": "Ideal Protocol: Toric",
+      "selectionStratum": "breadth",
+      "operationCount": 17,
+      "occurrenceCount": 108,
+      "operationKinds": {
+        "doctest-block": 17
+      },
+      "modules": [
+        "sage.schemes.toric.chow_group",
+        "sage.schemes.toric.divisor",
+        "sage.schemes.toric.ideal",
+        "sage.schemes.toric.morphism"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-6647e5b71abc9445c22fc51e",
+          "kind": "doctest-block",
+          "module": "sage.schemes.toric.chow_group",
+          "name": "sage.schemes.toric.chow_group.ChowGroup_degree_class.module",
+          "objectType": null,
+          "owner": "sage.schemes.toric.chow_group.ChowGroup_degree_class.module"
+        },
+        {
+          "id": "op-985dea64c5a15cab5ec4e194",
+          "kind": "doctest-block",
+          "module": "sage.schemes.toric.divisor",
+          "name": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice",
+          "objectType": null,
+          "owner": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice"
+        },
+        {
+          "id": "op-b91bd0d42cb6336a342148b7",
+          "kind": "doctest-block",
+          "module": "sage.schemes.toric.divisor",
+          "name": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice.__init__",
+          "objectType": null,
+          "owner": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice.__init__"
+        },
+        {
+          "id": "op-15f5d2c5837acd42749babdc",
+          "kind": "doctest-block",
+          "module": "sage.schemes.toric.divisor",
+          "name": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._latex_",
+          "objectType": null,
+          "owner": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._latex_"
+        },
+        {
+          "id": "op-698128e3404c2a06b893bbb3",
+          "kind": "doctest-block",
+          "module": "sage.schemes.toric.divisor",
+          "name": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._repr_",
+          "objectType": null,
+          "owner": "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._repr_"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001063",
+      "portfolioId": "commutative-algebra",
+      "title": "Ideal Protocol: Polynomial",
+      "selectionStratum": "long-pole-boundary",
+      "operationCount": 30,
+      "occurrenceCount": 30,
+      "operationKinds": {
+        "public-symbol": 30
+      },
+      "modules": [
+        "sage.rings.polynomial.multi_polynomial_ideal",
+        "sage.rings.polynomial.multi_polynomial_ring_base"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "singular": 71
+      },
+      "focusedProviderClues": {
+        "msolve": 4
+      },
+      "dependencyEdges": {
+        "incoming": [
+          {
+            "from": "clu-000212",
+            "to": "clu-001063",
+            "type": "representation_requires",
+            "contract": "Multivariate ideal contract: ambient polynomial ring and term order, ideal construction, reduction, homogenization, and Groebner-basis access."
+          }
+        ],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-b365ed7bbd350ebd9ec38a45",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal",
+          "objectType": "class",
+          "owner": "MPolynomialIdeal"
+        },
+        {
+          "id": "op-d01c2899a2d25f4682b73397",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal.change_ring",
+          "objectType": "method",
+          "owner": "MPolynomialIdeal"
+        },
+        {
+          "id": "op-8ef1e17982fb963100cf90ad",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal.groebner_basis",
+          "objectType": "method",
+          "owner": "MPolynomialIdeal"
+        },
+        {
+          "id": "op-d6edeeb6b016b670d46c87a2",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal.groebner_cover",
+          "objectType": "method",
+          "owner": "MPolynomialIdeal"
+        },
+        {
+          "id": "op-63caa6007cb6f89b6db631fe",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.MPolynomialIdeal.groebner_fan",
+          "objectType": "method",
+          "owner": "MPolynomialIdeal"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002048",
+      "portfolioId": "commutative-algebra",
+      "title": "Ideal Protocol: Rings / Polynomial",
+      "selectionStratum": "risk-trace",
+      "operationCount": 30,
+      "occurrenceCount": 376,
+      "operationKinds": {
+        "doctest-block": 30
+      },
+      "modules": [
+        "sage.rings.polynomial.multi_polynomial_ideal",
+        "sage.rings.polynomial.multi_polynomial_libsingular"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "singular": 577
+      },
+      "focusedProviderClues": {
+        "msolve": 4
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-9a2c432f3a6bcda04014d279",
+          "kind": "doctest-block",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal",
+          "objectType": null,
+          "owner": "sage.rings.polynomial.multi_polynomial_ideal"
+        },
+        {
+          "id": "op-1336b30c54caa55fb9ee02b6",
+          "kind": "doctest-block",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "objectType": null,
+          "owner": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic"
+        },
+        {
+          "id": "op-696fa62082281db7fc6abd71",
+          "kind": "doctest-block",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "objectType": null,
+          "owner": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std"
+        },
+        {
+          "id": "op-a5554031b698123588dbe014",
+          "kind": "doctest-block",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "objectType": null,
+          "owner": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs"
+        },
+        {
+          "id": "op-84f398023808c0b80d3a4860",
+          "kind": "doctest-block",
+          "module": "sage.rings.polynomial.multi_polynomial_ideal",
+          "name": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "objectType": null,
+          "owner": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002045",
+      "portfolioId": "exact-arithmetic",
+      "title": "Real/complex Precision Semantics: Rings / Complex Interval Field",
+      "selectionStratum": "breadth",
+      "operationCount": 16,
+      "occurrenceCount": 16,
+      "operationKinds": {
+        "public-symbol": 16
+      },
+      "modules": [
+        "sage.rings.complex_interval_field"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-78584260c2ef64b29b9de586",
+          "kind": "public-symbol",
+          "module": "sage.rings.complex_interval_field",
+          "name": "sage.rings.complex_interval_field.ComplexIntervalField",
+          "objectType": "function",
+          "owner": "ComplexIntervalField"
+        },
+        {
+          "id": "op-944101ba57730f9b6086bb2e",
+          "kind": "public-symbol",
+          "module": "sage.rings.complex_interval_field",
+          "name": "sage.rings.complex_interval_field.ComplexIntervalField_class",
+          "objectType": "class",
+          "owner": "ComplexIntervalField_class"
+        },
+        {
+          "id": "op-2a17d695813c16de1bcb66ca",
+          "kind": "public-symbol",
+          "module": "sage.rings.complex_interval_field",
+          "name": "sage.rings.complex_interval_field.ComplexIntervalField_class.characteristic",
+          "objectType": "method",
+          "owner": "ComplexIntervalField_class"
+        },
+        {
+          "id": "op-bb4df8c62ac79c07a07eaed5",
+          "kind": "public-symbol",
+          "module": "sage.rings.complex_interval_field",
+          "name": "sage.rings.complex_interval_field.ComplexIntervalField_class.construction",
+          "objectType": "method",
+          "owner": "ComplexIntervalField_class"
+        },
+        {
+          "id": "op-8b1b5b909b5c842bfc350066",
+          "kind": "public-symbol",
+          "module": "sage.rings.complex_interval_field",
+          "name": "sage.rings.complex_interval_field.ComplexIntervalField_class.Element",
+          "objectType": "attribute",
+          "owner": "ComplexIntervalField_class"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003390",
+      "portfolioId": "exact-arithmetic",
+      "title": "Lazy Species — Finite Rings And Fields",
+      "selectionStratum": "risk-trace",
+      "operationCount": 1,
+      "occurrenceCount": 7,
+      "operationKinds": {
+        "doctest-block": 1
+      },
+      "modules": [
+        "sage.rings.lazy_species"
+      ],
+      "sizeException": {
+        "reason": "This 1-operation capability is complete at the reviewed module/owner boundary; merging it would cross a source-neighborhood, evidence-kind, or portfolio boundary."
+      },
+      "historicalProviderClues": {
+        "gap": 39
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-ae864bd3c24fb9e95ad6cd22",
+          "kind": "doctest-block",
+          "module": "sage.rings.lazy_species",
+          "name": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.arithmetic_product",
+          "objectType": null,
+          "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.arithmetic_product"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-005609",
+      "portfolioId": "fields-valuations",
+      "title": "Number-Field Elements And Embeddings: Padics",
+      "selectionStratum": "breadth",
+      "operationCount": 5,
+      "occurrenceCount": 23,
+      "operationKinds": {
+        "doctest-block": 5
+      },
+      "modules": [
+        "sage.rings.padics.padic_generic_element",
+        "sage.rings.padics.padic_valuation"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {
+        "gmp": 4
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-c0cf6426898432e9a5e7fe25",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_generic_element",
+          "name": "sage.rings.padics.padic_generic_element.pAdicGenericElement._number_field_",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement._number_field_"
+        },
+        {
+          "id": "op-25a01172fbaa25a3cdcd4c7c",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_valuation",
+          "name": "sage.rings.padics.padic_valuation.PadicValuationFactory._normalize_number_field_data",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_valuation.PadicValuationFactory._normalize_number_field_data"
+        },
+        {
+          "id": "op-5e0411bd1667b720121d1336",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_valuation",
+          "name": "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field"
+        },
+        {
+          "id": "op-17f160ac723c5545e6eb193a",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_valuation",
+          "name": "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field_from_ideal",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field_from_ideal"
+        },
+        {
+          "id": "op-62407522afdda7ed77c158e6",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_valuation",
+          "name": "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field_from_valuation",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field_from_valuation"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000409",
+      "portfolioId": "fields-valuations",
+      "title": "Padics: P Adic Generic operations",
+      "selectionStratum": "long-pole-boundary",
+      "operationCount": 30,
+      "occurrenceCount": 336,
+      "operationKinds": {
+        "doctest-block": 30
+      },
+      "modules": [
+        "sage.rings.padics.padic_generic",
+        "sage.rings.padics.padic_generic_element"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {
+        "gmp": 4
+      },
+      "dependencyEdges": {
+        "incoming": [
+          {
+            "from": "clu-001085",
+            "to": "clu-000409",
+            "type": "algorithm_requires",
+            "contract": "Prime-adic local arithmetic contract: prime, valuation/ordp, val_unit decomposition, units, roots, and explicit precision behavior."
+          },
+          {
+            "from": "clu-003723",
+            "to": "clu-000409",
+            "type": "algorithm_requires",
+            "contract": "P-adic coefficient contract: prime, valuation, unit arithmetic, precision cap and propagation, lifting, and change-ring conversion."
+          }
+        ],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-4dda336c08365ed5116a24f7",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_generic_element",
+          "name": "sage.rings.padics.padic_generic_element.pAdicGenericElement.minimal_polynomial",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.minimal_polynomial"
+        },
+        {
+          "id": "op-80d06f652bf0aea7c67b07f7",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_generic_element",
+          "name": "sage.rings.padics.padic_generic_element.pAdicGenericElement.multiplicative_order",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.multiplicative_order"
+        },
+        {
+          "id": "op-4665bf6f4eeafc3d06d3803c",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_generic_element",
+          "name": "sage.rings.padics.padic_generic_element.pAdicGenericElement.noexcept",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.noexcept"
+        },
+        {
+          "id": "op-3c8b4901fc69a5fb30ebbdf2",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_generic_element",
+          "name": "sage.rings.padics.padic_generic_element.pAdicGenericElement.norm",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.norm"
+        },
+        {
+          "id": "op-16f0f2320e26bc2d397211d2",
+          "kind": "doctest-block",
+          "module": "sage.rings.padics.padic_generic_element",
+          "name": "sage.rings.padics.padic_generic_element.pAdicGenericElement.nth_root",
+          "objectType": null,
+          "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.nth_root"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002719",
+      "portfolioId": "fields-valuations",
+      "title": "Number Field Elements And Embeddings: Rings / Number Field",
+      "selectionStratum": "risk-trace",
+      "operationCount": 8,
+      "occurrenceCount": 8,
+      "operationKinds": {
+        "public-symbol": 8
+      },
+      "modules": [
+        "sage.rings.number_field.S_unit_solver",
+        "sage.rings.number_field.number_field",
+        "sage.rings.number_field.number_field_rel",
+        "sage.rings.number_field.totallyreal",
+        "sage.rings.number_field.totallyreal_rel"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 7,
+        "pari": 58
+      },
+      "focusedProviderClues": {
+        "gmp": 1,
+        "ntl": 8
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-861bf00ae4389ec3d5aa03f7",
+          "kind": "public-symbol",
+          "module": "sage.rings.number_field.number_field_rel",
+          "name": "sage.rings.number_field.number_field_rel.NumberField_relative.composite_fields",
+          "objectType": "method",
+          "owner": "NumberField_relative"
+        },
+        {
+          "id": "op-d30b6941974fbfb78c207b1e",
+          "kind": "public-symbol",
+          "module": "sage.rings.number_field.number_field",
+          "name": "sage.rings.number_field.number_field.NumberField_generic.composite_fields",
+          "objectType": "method",
+          "owner": "NumberField_generic"
+        },
+        {
+          "id": "op-61479065df34cb43685a274a",
+          "kind": "public-symbol",
+          "module": "sage.rings.number_field.S_unit_solver",
+          "name": "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound",
+          "objectType": "function",
+          "owner": "p_adic_LLL_bound"
+        },
+        {
+          "id": "op-df9e33cb5c868cc09e31d1ed",
+          "kind": "public-symbol",
+          "module": "sage.rings.number_field.S_unit_solver",
+          "name": "sage.rings.number_field.S_unit_solver.p_adic_LLL_bound_one_prime",
+          "objectType": "function",
+          "owner": "p_adic_LLL_bound_one_prime"
+        },
+        {
+          "id": "op-22dbf15f1e4d92689f66bc17",
+          "kind": "public-symbol",
+          "module": "sage.rings.number_field.totallyreal_rel",
+          "name": "sage.rings.number_field.totallyreal_rel.enumerate_totallyreal_fields_all",
+          "objectType": "function",
+          "owner": "enumerate_totallyreal_fields_all"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-005118",
+      "portfolioId": "graphs-matroids",
+      "title": "Graph Representation: Pq Trees",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.graphs.pq_trees"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-05f49e38ecfc5f3072b6a3ca",
+          "kind": "public-symbol",
+          "module": "sage.graphs.pq_trees",
+          "name": "sage.graphs.pq_trees.P",
+          "objectType": "class",
+          "owner": "P"
+        },
+        {
+          "id": "op-2ecd362fcef84479a54b1996",
+          "kind": "public-symbol",
+          "module": "sage.graphs.pq_trees",
+          "name": "sage.graphs.pq_trees.P.cardinality",
+          "objectType": "method",
+          "owner": "P"
+        },
+        {
+          "id": "op-298ce467689d899c694f9f7b",
+          "kind": "public-symbol",
+          "module": "sage.graphs.pq_trees",
+          "name": "sage.graphs.pq_trees.P.orderings",
+          "objectType": "method",
+          "owner": "P"
+        },
+        {
+          "id": "op-9df815c4596418454c2aad73",
+          "kind": "public-symbol",
+          "module": "sage.graphs.pq_trees",
+          "name": "sage.graphs.pq_trees.P.set_contiguous",
+          "objectType": "method",
+          "owner": "P"
+        },
+        {
+          "id": "op-9f11ab08c94aee8be06ede53",
+          "kind": "public-symbol",
+          "module": "sage.graphs.pq_trees",
+          "name": "sage.graphs.pq_trees.PQ",
+          "objectType": "class",
+          "owner": "PQ"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-005817",
+      "portfolioId": "graphs-matroids",
+      "title": "Generators: Generators",
+      "selectionStratum": "risk-trace",
+      "operationCount": 28,
+      "occurrenceCount": 28,
+      "operationKinds": {
+        "public-symbol": 28
+      },
+      "modules": [
+        "sage.graphs.generators.basic",
+        "sage.graphs.generators.chessboard",
+        "sage.graphs.generators.classical_geometries",
+        "sage.graphs.generators.families",
+        "sage.graphs.generators.random",
+        "sage.graphs.generators.smallgraphs",
+        "sage.graphs.generators.trees",
+        "sage.graphs.generators.world_map"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 127
+      },
+      "focusedProviderClues": {
+        "scipy": 2
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-9d57f379df047f2917c488d3",
+          "kind": "public-symbol",
+          "module": "sage.graphs.generators.basic",
+          "name": "sage.graphs.generators.basic.BullGraph",
+          "objectType": "function",
+          "owner": "BullGraph"
+        },
+        {
+          "id": "op-83670f4361a370321d7bb061",
+          "kind": "public-symbol",
+          "module": "sage.graphs.generators.basic",
+          "name": "sage.graphs.generators.basic.ButterflyGraph",
+          "objectType": "function",
+          "owner": "ButterflyGraph"
+        },
+        {
+          "id": "op-61f04391b78985987e491eb6",
+          "kind": "public-symbol",
+          "module": "sage.graphs.generators.chessboard",
+          "name": "sage.graphs.generators.chessboard.BishopGraph",
+          "objectType": "function",
+          "owner": "BishopGraph"
+        },
+        {
+          "id": "op-c1c1cff600215a01288fbbd9",
+          "kind": "public-symbol",
+          "module": "sage.graphs.generators.chessboard",
+          "name": "sage.graphs.generators.chessboard.ChessboardGraphGenerator",
+          "objectType": "function",
+          "owner": "ChessboardGraphGenerator"
+        },
+        {
+          "id": "op-0bf3cd151dc020aa1190b23d",
+          "kind": "public-symbol",
+          "module": "sage.graphs.generators.classical_geometries",
+          "name": "sage.graphs.generators.classical_geometries.AffineOrthogonalPolarGraph",
+          "objectType": "function",
+          "owner": "AffineOrthogonalPolarGraph"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002264",
+      "portfolioId": "groups-representations",
+      "title": "Group Maps/actions: Groups / Indexed Free Group",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 19,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.groups.indexed_free_group"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-cfbc1233776d249658950dfa",
+          "kind": "public-symbol",
+          "module": "sage.groups.indexed_free_group",
+          "name": "sage.groups.indexed_free_group.IndexedFreeAbelianGroup",
+          "objectType": "class",
+          "owner": "IndexedFreeAbelianGroup"
+        },
+        {
+          "id": "op-d37b998d832385feb7d964ae",
+          "kind": "public-symbol",
+          "module": "sage.groups.indexed_free_group",
+          "name": "sage.groups.indexed_free_group.IndexedFreeAbelianGroup.Element",
+          "objectType": "class",
+          "owner": "IndexedFreeAbelianGroup"
+        },
+        {
+          "id": "op-d86a35fe414a89e6ae43bdcb",
+          "kind": "public-symbol",
+          "module": "sage.groups.indexed_free_group",
+          "name": "sage.groups.indexed_free_group.IndexedFreeAbelianGroup.gen",
+          "objectType": "method",
+          "owner": "IndexedFreeAbelianGroup"
+        },
+        {
+          "id": "op-73dd1711d92fed96b20a217a",
+          "kind": "public-symbol",
+          "module": "sage.groups.indexed_free_group",
+          "name": "sage.groups.indexed_free_group.IndexedFreeAbelianGroup.one",
+          "objectType": "method",
+          "owner": "IndexedFreeAbelianGroup"
+        },
+        {
+          "id": "op-6b90b841d921e6a61071b39f",
+          "kind": "public-symbol",
+          "module": "sage.groups.indexed_free_group",
+          "name": "sage.groups.indexed_free_group.IndexedFreeGroup",
+          "objectType": "class",
+          "owner": "IndexedFreeGroup"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000001",
+      "portfolioId": "groups-representations",
+      "title": "Perm Gps: Permutation Group Generic operations (part 1)",
+      "selectionStratum": "long-pole-boundary",
+      "operationCount": 29,
+      "occurrenceCount": 207,
+      "operationKinds": {
+        "doctest-block": 29
+      },
+      "modules": [
+        "sage.groups.perm_gps.permgroup",
+        "sage.groups.perm_gps.permgroup_named"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 66
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": [
+          {
+            "from": "clu-000001",
+            "to": "clu-000095",
+            "type": "semantic_requires",
+            "contract": "Action dispatch contract: actor and domain identity, left/right convention, underlying set, and act/__call__ behavior."
+          }
+        ]
+      },
+      "representativeOperations": [
+        {
+          "id": "op-8d1aec94215c0d91d96a272c",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.permgroup_named",
+          "name": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree"
+        },
+        {
+          "id": "op-3cf2cdb53892338d81dbf7d8",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.permgroup_named",
+          "name": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree._repr_",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree._repr_"
+        },
+        {
+          "id": "op-8816bdc02e2dc37f30de059e",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.permgroup_named",
+          "name": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree.bool",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree.bool"
+        },
+        {
+          "id": "op-e9e152fc526d544ca3cbc3f9",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.permgroup_named",
+          "name": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree.cardinality",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.permgroup_named.TransitiveGroupsOfDegree.cardinality"
+        },
+        {
+          "id": "op-3516c44e42be70e26ecf41e1",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.permgroup",
+          "name": "sage.groups.perm_gps.permgroup.direct_product_permgroups",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.permgroup.direct_product_permgroups"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002494",
+      "portfolioId": "groups-representations",
+      "title": "Group Maps/actions: Groups / Perm Gps",
+      "selectionStratum": "risk-trace",
+      "operationCount": 15,
+      "occurrenceCount": 78,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+        "sage.groups.perm_gps.partn_ref.refinement_binary",
+        "sage.groups.perm_gps.partn_ref.refinement_matrices",
+        "sage.groups.perm_gps.permgroup",
+        "sage.groups.perm_gps.permgroup_element",
+        "sage.groups.perm_gps.permgroup_named"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 107
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-02e1c77551f3e154ea4ce84d",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+          "name": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label"
+        },
+        {
+          "id": "op-da5c938e9cd5b5f7ccb67e42",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+          "name": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.?",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.?"
+        },
+        {
+          "id": "op-065c17cdd29b0b9643501f4f",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+          "name": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.coset_rep",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.coset_rep"
+        },
+        {
+          "id": "op-ed3a7ce3f7a065a99ddf8724",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label",
+          "name": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.test_intersect_parabolic_with_alternating",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.partn_ref.automorphism_group_canonical_label.test_intersect_parabolic_with_alternating"
+        },
+        {
+          "id": "op-273f724031af17bcfdd06a28",
+          "kind": "doctest-block",
+          "module": "sage.groups.perm_gps.partn_ref.refinement_binary",
+          "name": "sage.groups.perm_gps.partn_ref.refinement_binary.LinearBinaryCodeStruct.automorphism_group",
+          "objectType": null,
+          "owner": "sage.groups.perm_gps.partn_ref.refinement_binary.LinearBinaryCodeStruct.automorphism_group"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003998",
+      "portfolioId": "interfaces-distribution",
+      "title": "Features / interfaces: InterfaceFeature operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 43,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.features.interfaces"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-fcec46b26a7ec284ff67e03e",
+          "kind": "doctest-block",
+          "module": "sage.features.interfaces",
+          "name": "sage.features.interfaces.all_features",
+          "objectType": null,
+          "owner": "sage.features.interfaces.all_features"
+        },
+        {
+          "id": "op-76a9d8a359f861e099491b4e",
+          "kind": "doctest-block",
+          "module": "sage.features.interfaces",
+          "name": "sage.features.interfaces.InterfaceFeature",
+          "objectType": null,
+          "owner": "sage.features.interfaces.InterfaceFeature"
+        },
+        {
+          "id": "op-964e20fda9c328fc29e84afe",
+          "kind": "doctest-block",
+          "module": "sage.features.interfaces",
+          "name": "sage.features.interfaces.InterfaceFeature.__classcall__",
+          "objectType": null,
+          "owner": "sage.features.interfaces.InterfaceFeature.__classcall__"
+        },
+        {
+          "id": "op-9a4960458d9d1dc5814ec4d9",
+          "kind": "doctest-block",
+          "module": "sage.features.interfaces",
+          "name": "sage.features.interfaces.InterfaceFeature.__init__",
+          "objectType": null,
+          "owner": "sage.features.interfaces.InterfaceFeature.__init__"
+        },
+        {
+          "id": "op-e4ab40c55997f6625369827b",
+          "kind": "doctest-block",
+          "module": "sage.features.interfaces",
+          "name": "sage.features.interfaces.InterfaceFeature._is_present",
+          "objectType": null,
+          "owner": "sage.features.interfaces.InterfaceFeature._is_present"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001909",
+      "portfolioId": "interfaces-distribution",
+      "title": "Public CAS Interfaces: Singular",
+      "selectionStratum": "risk-trace",
+      "operationCount": 25,
+      "occurrenceCount": 218,
+      "operationKinds": {
+        "doctest-block": 25
+      },
+      "modules": [
+        "sage.libs.singular.option",
+        "sage.libs.singular.polynomial",
+        "sage.libs.singular.ring",
+        "sage.libs.singular.singular"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "singular": 298
+      },
+      "focusedProviderClues": {
+        "gmp": 5
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-d1f9abf7481d11528b43e11b",
+          "kind": "doctest-block",
+          "module": "sage.libs.singular.option",
+          "name": "sage.libs.singular.option",
+          "objectType": null,
+          "owner": "sage.libs.singular.option"
+        },
+        {
+          "id": "op-95bacc597b319156059bc74a",
+          "kind": "doctest-block",
+          "module": "sage.libs.singular.option",
+          "name": "sage.libs.singular.option.LibSingularVerboseOptions",
+          "objectType": null,
+          "owner": "sage.libs.singular.option.LibSingularVerboseOptions"
+        },
+        {
+          "id": "op-4bf11b3d27b70ccdfe358be6",
+          "kind": "doctest-block",
+          "module": "sage.libs.singular.polynomial",
+          "name": "sage.libs.singular.polynomial.?",
+          "objectType": null,
+          "owner": "sage.libs.singular.polynomial.?"
+        },
+        {
+          "id": "op-2c75089f38526a0bd14c6838",
+          "kind": "doctest-block",
+          "module": "sage.libs.singular.polynomial",
+          "name": "sage.libs.singular.polynomial.noexcept",
+          "objectType": null,
+          "owner": "sage.libs.singular.polynomial.noexcept"
+        },
+        {
+          "id": "op-72c6c268ab133278a248c254",
+          "kind": "doctest-block",
+          "module": "sage.libs.singular.polynomial",
+          "name": "sage.libs.singular.polynomial.noexcept",
+          "objectType": null,
+          "owner": "sage.libs.singular.polynomial.noexcept"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-004815",
+      "portfolioId": "language-runtime",
+      "title": "Doctest / forker: SageDocTestRunner operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.doctest.forker"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-6a76703218ebfdbdcbea30b8",
+          "kind": "public-symbol",
+          "module": "sage.doctest.forker",
+          "name": "sage.doctest.forker.SageDocTestRunner",
+          "objectType": "class",
+          "owner": "SageDocTestRunner"
+        },
+        {
+          "id": "op-c1e2fe9d0fbb934ce9a2777d",
+          "kind": "public-symbol",
+          "module": "sage.doctest.forker",
+          "name": "sage.doctest.forker.SageDocTestRunner.compile_and_execute",
+          "objectType": "method",
+          "owner": "SageDocTestRunner"
+        },
+        {
+          "id": "op-791d6342f5a28560cf757cf5",
+          "kind": "public-symbol",
+          "module": "sage.doctest.forker",
+          "name": "sage.doctest.forker.SageDocTestRunner.report_overtime",
+          "objectType": "method",
+          "owner": "SageDocTestRunner"
+        },
+        {
+          "id": "op-b0fe97ff9ff12bb1bd17bb05",
+          "kind": "public-symbol",
+          "module": "sage.doctest.forker",
+          "name": "sage.doctest.forker.SageDocTestRunner.report_unexpected_exception",
+          "objectType": "method",
+          "owner": "SageDocTestRunner"
+        },
+        {
+          "id": "op-7e937c2123f708fb316773fb",
+          "kind": "public-symbol",
+          "module": "sage.doctest.forker",
+          "name": "sage.doctest.forker.SageDocTestRunner.summarize",
+          "objectType": "method",
+          "owner": "SageDocTestRunner"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000691",
+      "portfolioId": "language-runtime",
+      "title": "Randstate: Randstate operations",
+      "selectionStratum": "risk-trace",
+      "operationCount": 25,
+      "occurrenceCount": 150,
+      "operationKinds": {
+        "doctest-block": 25
+      },
+      "modules": [
+        "sage.misc.randstate"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 10,
+        "pari": 5
+      },
+      "focusedProviderClues": {
+        "gmp": 2,
+        "ntl": 2
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-1138170d070c481da071a035",
+          "kind": "doctest-block",
+          "module": "sage.misc.randstate",
+          "name": "sage.misc.randstate",
+          "objectType": null,
+          "owner": "sage.misc.randstate"
+        },
+        {
+          "id": "op-200ef6b7b222833c5349a00e",
+          "kind": "doctest-block",
+          "module": "sage.misc.randstate",
+          "name": "sage.misc.randstate.benchmark_libc",
+          "objectType": null,
+          "owner": "sage.misc.randstate.benchmark_libc"
+        },
+        {
+          "id": "op-6bd257e136fa93bfaaa4fbab",
+          "kind": "doctest-block",
+          "module": "sage.misc.randstate",
+          "name": "sage.misc.randstate.benchmark_mt",
+          "objectType": null,
+          "owner": "sage.misc.randstate.benchmark_mt"
+        },
+        {
+          "id": "op-a521c94a6286c6a1e550cda7",
+          "kind": "doctest-block",
+          "module": "sage.misc.randstate",
+          "name": "sage.misc.randstate.current_randstate",
+          "objectType": null,
+          "owner": "sage.misc.randstate.current_randstate"
+        },
+        {
+          "id": "op-04cdec86f53af1d734b11cf6",
+          "kind": "doctest-block",
+          "module": "sage.misc.randstate",
+          "name": "sage.misc.randstate.initial_seed",
+          "objectType": null,
+          "owner": "sage.misc.randstate.initial_seed"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000777",
+      "portfolioId": "linear-algebra",
+      "title": "Matrix Polynomial Dense: Matrix Polynomial Dense operations (part 2)",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.matrix.matrix_polynomial_dense"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-d2ddceca0212c3556566d573",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_polynomial_dense",
+          "name": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense",
+          "objectType": "class",
+          "owner": "Matrix_polynomial_dense"
+        },
+        {
+          "id": "op-d9d8c8585b6b343a007447e8",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_polynomial_dense",
+          "name": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense.coefficient_matrix",
+          "objectType": "method",
+          "owner": "Matrix_polynomial_dense"
+        },
+        {
+          "id": "op-d970f1210e010cef923dcaa1",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_polynomial_dense",
+          "name": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense.constant_matrix",
+          "objectType": "method",
+          "owner": "Matrix_polynomial_dense"
+        },
+        {
+          "id": "op-a8679de9e6cfc76ffc622aed",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_polynomial_dense",
+          "name": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense.degree",
+          "objectType": "method",
+          "owner": "Matrix_polynomial_dense"
+        },
+        {
+          "id": "op-cef0883588d76ea972b1abe6",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_polynomial_dense",
+          "name": "sage.matrix.matrix_polynomial_dense.Matrix_polynomial_dense.degree_matrix",
+          "objectType": "method",
+          "owner": "Matrix_polynomial_dense"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003110",
+      "portfolioId": "linear-algebra",
+      "title": "Matrix Integer Dense — Dense Exact Matrices",
+      "selectionStratum": "risk-trace",
+      "operationCount": 17,
+      "occurrenceCount": 17,
+      "operationKinds": {
+        "public-symbol": 17
+      },
+      "modules": [
+        "sage.matrix.matrix_integer_dense"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "pari": 15,
+        "singular": 3
+      },
+      "focusedProviderClues": {
+        "flint": 3,
+        "fplll": 26,
+        "gmp": 2,
+        "linbox": 1,
+        "ntl": 8
+      },
+      "dependencyEdges": {
+        "incoming": [
+          {
+            "from": "clu-000530",
+            "to": "clu-003110",
+            "type": "algorithm_requires",
+            "contract": "Exact integer boundary-matrix contract: stable row/column representation, rank, pivots, transpose, and Smith normal form."
+          }
+        ],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-ad9657c70b1d9dd02e087285",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_integer_dense",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+          "objectType": "method",
+          "owner": "Matrix_integer_dense"
+        },
+        {
+          "id": "op-dbed015de63dce646ee5f193",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_integer_dense",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.charpoly",
+          "objectType": "method",
+          "owner": "Matrix_integer_dense"
+        },
+        {
+          "id": "op-ac11d2233f64996afddbe835",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_integer_dense",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.column",
+          "objectType": "method",
+          "owner": "Matrix_integer_dense"
+        },
+        {
+          "id": "op-b689d05794717cbe0e0f2bf1",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_integer_dense",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.decomposition",
+          "objectType": "method",
+          "owner": "Matrix_integer_dense"
+        },
+        {
+          "id": "op-e15e903f88bbfef917eea13a",
+          "kind": "public-symbol",
+          "module": "sage.matrix.matrix_integer_dense",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.index_in_saturation",
+          "objectType": "method",
+          "owner": "Matrix_integer_dense"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003290",
+      "portfolioId": "manifolds-tensors",
+      "title": "Local Frame — Topological Differentiable Manifolds",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.manifolds.local_frame"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-2ac76de98ca67718ace8da43",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.local_frame",
+          "name": "sage.manifolds.local_frame.LocalCoFrame",
+          "objectType": "class",
+          "owner": "LocalCoFrame"
+        },
+        {
+          "id": "op-b92ca85b7244e9e4dcfb1f1c",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.local_frame",
+          "name": "sage.manifolds.local_frame.LocalCoFrame.at",
+          "objectType": "method",
+          "owner": "LocalCoFrame"
+        },
+        {
+          "id": "op-a00c7090e8dfe0082bb7418c",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.local_frame",
+          "name": "sage.manifolds.local_frame.LocalCoFrame.set_name",
+          "objectType": "method",
+          "owner": "LocalCoFrame"
+        },
+        {
+          "id": "op-2568c47a5f4d8fe53950e4ef",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.local_frame",
+          "name": "sage.manifolds.local_frame.LocalFrame",
+          "objectType": "class",
+          "owner": "LocalFrame"
+        },
+        {
+          "id": "op-0578eba91e8950fd696e1f15",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.local_frame",
+          "name": "sage.manifolds.local_frame.LocalFrame.at",
+          "objectType": "method",
+          "owner": "LocalFrame"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001090",
+      "portfolioId": "manifolds-tensors",
+      "title": "Topological/Differentiable Manifolds: Differentiable",
+      "selectionStratum": "risk-trace",
+      "operationCount": 30,
+      "occurrenceCount": 30,
+      "operationKinds": {
+        "public-symbol": 30
+      },
+      "modules": [
+        "sage.manifolds.differentiable.diff_form",
+        "sage.manifolds.differentiable.diff_form_module",
+        "sage.manifolds.differentiable.diff_map",
+        "sage.manifolds.differentiable.scalarfield"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": [
+          {
+            "from": "clu-001090",
+            "to": "clu-000438",
+            "type": "representation_requires",
+            "contract": "Finite-rank module contract: rank, basis/frame identity, change of basis, dual/exterior/tensor modules, and component construction."
+          }
+        ]
+      },
+      "representativeOperations": [
+        {
+          "id": "op-06d8498096eeba842330e708",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.differentiable.diff_form_module",
+          "name": "sage.manifolds.differentiable.diff_form_module.DiffFormFreeModule",
+          "objectType": "class",
+          "owner": "DiffFormFreeModule"
+        },
+        {
+          "id": "op-44e0921b26a7dc9bcdcb4d6a",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.differentiable.diff_form_module",
+          "name": "sage.manifolds.differentiable.diff_form_module.DiffFormFreeModule.Element",
+          "objectType": "attribute",
+          "owner": "DiffFormFreeModule"
+        },
+        {
+          "id": "op-82a7176564262952801c1a60",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.differentiable.diff_form_module",
+          "name": "sage.manifolds.differentiable.diff_form_module.DiffFormModule",
+          "objectType": "class",
+          "owner": "DiffFormModule"
+        },
+        {
+          "id": "op-144604a69a37aa621539082a",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.differentiable.diff_form_module",
+          "name": "sage.manifolds.differentiable.diff_form_module.DiffFormModule.base_module",
+          "objectType": "method",
+          "owner": "DiffFormModule"
+        },
+        {
+          "id": "op-1f5f993a9890d94992ca8046",
+          "kind": "public-symbol",
+          "module": "sage.manifolds.differentiable.diff_form_module",
+          "name": "sage.manifolds.differentiable.diff_form_module.DiffFormModule.degree",
+          "objectType": "method",
+          "owner": "DiffFormModule"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000050",
+      "portfolioId": "modular-forms",
+      "title": "Abvar capability (part 1)",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 87,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.modular.abvar.abvar",
+        "sage.modular.abvar.cuspidal_subgroup"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-c00e63fa5e12e589fc87848b",
+          "kind": "doctest-block",
+          "module": "sage.modular.abvar.abvar",
+          "name": "sage.modular.abvar.abvar.ModularAbelianVariety_abstract._ambient_cuspidal_subgroup",
+          "objectType": null,
+          "owner": "sage.modular.abvar.abvar.ModularAbelianVariety_abstract._ambient_cuspidal_subgroup"
+        },
+        {
+          "id": "op-0863dd86de8ae42a4fa7935a",
+          "kind": "doctest-block",
+          "module": "sage.modular.abvar.abvar",
+          "name": "sage.modular.abvar.abvar.ModularAbelianVariety_abstract.cuspidal_subgroup",
+          "objectType": null,
+          "owner": "sage.modular.abvar.abvar.ModularAbelianVariety_abstract.cuspidal_subgroup"
+        },
+        {
+          "id": "op-f89ba2198fd7a60bfb4f9fdf",
+          "kind": "doctest-block",
+          "module": "sage.modular.abvar.abvar",
+          "name": "sage.modular.abvar.abvar.ModularAbelianVariety_abstract.rational_cuspidal_subgroup",
+          "objectType": null,
+          "owner": "sage.modular.abvar.abvar.ModularAbelianVariety_abstract.rational_cuspidal_subgroup"
+        },
+        {
+          "id": "op-42e6d75f48ffa19e4e83c95c",
+          "kind": "doctest-block",
+          "module": "sage.modular.abvar.cuspidal_subgroup",
+          "name": "sage.modular.abvar.cuspidal_subgroup",
+          "objectType": null,
+          "owner": "sage.modular.abvar.cuspidal_subgroup"
+        },
+        {
+          "id": "op-802e597a1da8b57c4e3e89e0",
+          "kind": "doctest-block",
+          "module": "sage.modular.abvar.cuspidal_subgroup",
+          "name": "sage.modular.abvar.cuspidal_subgroup.bool",
+          "objectType": null,
+          "owner": "sage.modular.abvar.cuspidal_subgroup.bool"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-004983",
+      "portfolioId": "modular-forms",
+      "title": "Modular Symbols: Modform",
+      "selectionStratum": "risk-trace",
+      "operationCount": 29,
+      "occurrenceCount": 29,
+      "operationKinds": {
+        "public-symbol": 29
+      },
+      "modules": [
+        "sage.modular.modform.constructor",
+        "sage.modular.modform.cuspidal_submodule",
+        "sage.modular.modform.eis_series",
+        "sage.modular.modform.eis_series_cython",
+        "sage.modular.modform.eisenstein_submodule",
+        "sage.modular.modform.element",
+        "sage.modular.modform.l_series_gross_zagier_coeffs",
+        "sage.modular.modform.space",
+        "sage.modular.modform.vm_basis"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "pari": 14
+      },
+      "focusedProviderClues": {
+        "flint": 12,
+        "gmp": 1
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-64236ac5ba7c3d3428dd1ce7",
+          "kind": "public-symbol",
+          "module": "sage.modular.modform.constructor",
+          "name": "sage.modular.modform.constructor.canonical_parameters",
+          "objectType": "function",
+          "owner": "canonical_parameters"
+        },
+        {
+          "id": "op-63810c93604b07d1a4d2a6d1",
+          "kind": "public-symbol",
+          "module": "sage.modular.modform.constructor",
+          "name": "sage.modular.modform.constructor.CuspForms",
+          "objectType": "function",
+          "owner": "CuspForms"
+        },
+        {
+          "id": "op-8679b81dbf4ead813814e0da",
+          "kind": "public-symbol",
+          "module": "sage.modular.modform.constructor",
+          "name": "sage.modular.modform.constructor.EisensteinForms",
+          "objectType": "function",
+          "owner": "EisensteinForms"
+        },
+        {
+          "id": "op-b5cb217da0dd9f6c746d039e",
+          "kind": "public-symbol",
+          "module": "sage.modular.modform.cuspidal_submodule",
+          "name": "sage.modular.modform.cuspidal_submodule.CuspidalSubmodule.modular_symbols",
+          "objectType": "method",
+          "owner": "CuspidalSubmodule"
+        },
+        {
+          "id": "op-6b4086d513007bdd68735fcb",
+          "kind": "public-symbol",
+          "module": "sage.modular.modform.eis_series_cython",
+          "name": "sage.modular.modform.eis_series_cython.eisenstein_series_poly",
+          "objectType": "function",
+          "owner": "eisenstein_series_poly"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000291",
+      "portfolioId": "numerical-scientific",
+      "title": "Hmm: Gaussian Mixture Distribution operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.stats.hmm.distributions",
+        "sage.stats.hmm.util"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-07d2023d399f09eb032a8e02",
+          "kind": "public-symbol",
+          "module": "sage.stats.hmm.distributions",
+          "name": "sage.stats.hmm.distributions.DiscreteDistribution",
+          "objectType": "class",
+          "owner": "DiscreteDistribution"
+        },
+        {
+          "id": "op-50a58db5c86c32786b6e0961",
+          "kind": "public-symbol",
+          "module": "sage.stats.hmm.distributions",
+          "name": "sage.stats.hmm.distributions.Distribution",
+          "objectType": "class",
+          "owner": "Distribution"
+        },
+        {
+          "id": "op-bb7da8d59949200b0bf7232c",
+          "kind": "public-symbol",
+          "module": "sage.stats.hmm.distributions",
+          "name": "sage.stats.hmm.distributions.Distribution.plot",
+          "objectType": "method",
+          "owner": "Distribution"
+        },
+        {
+          "id": "op-1ac3aeec9274f7f3f46110af",
+          "kind": "public-symbol",
+          "module": "sage.stats.hmm.distributions",
+          "name": "sage.stats.hmm.distributions.Distribution.prob",
+          "objectType": "method",
+          "owner": "Distribution"
+        },
+        {
+          "id": "op-0c5df30dd2ae8c88994160f2",
+          "kind": "public-symbol",
+          "module": "sage.stats.hmm.distributions",
+          "name": "sage.stats.hmm.distributions.Distribution.sample",
+          "objectType": "method",
+          "owner": "Distribution"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000756",
+      "portfolioId": "numerical-scientific",
+      "title": "Benchmark capability",
+      "selectionStratum": "risk-trace",
+      "operationCount": 28,
+      "occurrenceCount": 82,
+      "operationKinds": {
+        "doctest-block": 28
+      },
+      "modules": [
+        "sage.tests.benchmark"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 1,
+        "maxima": 1,
+        "pari": 2,
+        "singular": 6
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-0c96bdd380cf0059753ef0e2",
+          "kind": "doctest-block",
+          "module": "sage.tests.benchmark",
+          "name": "sage.tests.benchmark",
+          "objectType": null,
+          "owner": "sage.tests.benchmark"
+        },
+        {
+          "id": "op-df21f53b5d5befffb101348e",
+          "kind": "doctest-block",
+          "module": "sage.tests.benchmark",
+          "name": "sage.tests.benchmark.MPolynomialMult2.magma",
+          "objectType": null,
+          "owner": "sage.tests.benchmark.MPolynomialMult2.magma"
+        },
+        {
+          "id": "op-a2fd3b8a4b0ab322f2008558",
+          "kind": "doctest-block",
+          "module": "sage.tests.benchmark",
+          "name": "sage.tests.benchmark.MPolynomialMult2.maple",
+          "objectType": null,
+          "owner": "sage.tests.benchmark.MPolynomialMult2.maple"
+        },
+        {
+          "id": "op-877a7b4d811ded0109db7d6a",
+          "kind": "doctest-block",
+          "module": "sage.tests.benchmark",
+          "name": "sage.tests.benchmark.MPolynomialMult2.mathematica",
+          "objectType": null,
+          "owner": "sage.tests.benchmark.MPolynomialMult2.mathematica"
+        },
+        {
+          "id": "op-e3c74a0de965afa4e6e84ee0",
+          "kind": "doctest-block",
+          "module": "sage.tests.benchmark",
+          "name": "sage.tests.benchmark.MPolynomialMult2.maxima",
+          "objectType": null,
+          "owner": "sage.tests.benchmark.MPolynomialMult2.maxima"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001160",
+      "portfolioId": "object-model",
+      "title": "Categories And Generic Methods: Coalgebras",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 27,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.categories.coalgebras"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-3250189611403b0c611c9f65",
+          "kind": "public-symbol",
+          "module": "sage.categories.coalgebras",
+          "name": "sage.categories.coalgebras.Coalgebras",
+          "objectType": "class",
+          "owner": "Coalgebras"
+        },
+        {
+          "id": "op-0f96f43fac17dcc4f5610160",
+          "kind": "public-symbol",
+          "module": "sage.categories.coalgebras",
+          "name": "sage.categories.coalgebras.Coalgebras.Cocommutative",
+          "objectType": "class",
+          "owner": "Coalgebras"
+        },
+        {
+          "id": "op-5d76d93307983dcc61e386e8",
+          "kind": "public-symbol",
+          "module": "sage.categories.coalgebras",
+          "name": "sage.categories.coalgebras.Coalgebras.DualObjects",
+          "objectType": "class",
+          "owner": "Coalgebras"
+        },
+        {
+          "id": "op-ffe32ec4f5166a928da8408e",
+          "kind": "public-symbol",
+          "module": "sage.categories.coalgebras",
+          "name": "sage.categories.coalgebras.Coalgebras.ElementMethods",
+          "objectType": "class",
+          "owner": "Coalgebras"
+        },
+        {
+          "id": "op-92004c97e39ba3b6dd0ea6f5",
+          "kind": "public-symbol",
+          "module": "sage.categories.coalgebras",
+          "name": "sage.categories.coalgebras.Coalgebras.Filtered",
+          "objectType": "class",
+          "owner": "Coalgebras"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-003838",
+      "portfolioId": "object-model",
+      "title": "Sage Object — Categories And Generic Methods",
+      "selectionStratum": "risk-trace",
+      "operationCount": 1,
+      "occurrenceCount": 7,
+      "operationKinds": {
+        "doctest-block": 1
+      },
+      "modules": [
+        "sage.structure.sage_object"
+      ],
+      "sizeException": {
+        "reason": "This 1-operation capability is complete at the reviewed module/owner boundary; merging it would cross a source-neighborhood, evidence-kind, or portfolio boundary."
+      },
+      "historicalProviderClues": {
+        "gap": 6,
+        "maxima": 2,
+        "pari": 5,
+        "singular": 4
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-8b25f215999fe2fe6ceeac12",
+          "kind": "doctest-block",
+          "module": "sage.structure.sage_object",
+          "name": "sage.structure.sage_object.SageObject._test_not_implemented_methods",
+          "objectType": null,
+          "owner": "sage.structure.sage_object.SageObject._test_not_implemented_methods"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000073",
+      "portfolioId": "optional-data",
+      "title": "Conway: Conway Polynomials operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 42,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.databases.conway"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-0ab82169c5ac54e189d0bcd5",
+          "kind": "doctest-block",
+          "module": "sage.databases.conway",
+          "name": "sage.databases.conway.ConwayPolynomials.__getitem__",
+          "objectType": null,
+          "owner": "sage.databases.conway.ConwayPolynomials.__getitem__"
+        },
+        {
+          "id": "op-e422d5eb401ec66134471c0a",
+          "kind": "doctest-block",
+          "module": "sage.databases.conway",
+          "name": "sage.databases.conway.ConwayPolynomials.__init__",
+          "objectType": null,
+          "owner": "sage.databases.conway.ConwayPolynomials.__init__"
+        },
+        {
+          "id": "op-598defe87be10416a037c297",
+          "kind": "doctest-block",
+          "module": "sage.databases.conway",
+          "name": "sage.databases.conway.ConwayPolynomials.__iter__",
+          "objectType": null,
+          "owner": "sage.databases.conway.ConwayPolynomials.__iter__"
+        },
+        {
+          "id": "op-608f2f67eea6e24105c13796",
+          "kind": "doctest-block",
+          "module": "sage.databases.conway",
+          "name": "sage.databases.conway.ConwayPolynomials.__len__",
+          "objectType": null,
+          "owner": "sage.databases.conway.ConwayPolynomials.__len__"
+        },
+        {
+          "id": "op-88463c5c26aafcae74a1b402",
+          "kind": "doctest-block",
+          "module": "sage.databases.conway",
+          "name": "sage.databases.conway.ConwayPolynomials.__reduce__",
+          "objectType": null,
+          "owner": "sage.databases.conway.ConwayPolynomials.__reduce__"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000577",
+      "portfolioId": "optional-data",
+      "title": "Cremona: Mini Cremona Database",
+      "selectionStratum": "risk-trace",
+      "operationCount": 1,
+      "occurrenceCount": 7,
+      "operationKinds": {
+        "doctest-block": 1
+      },
+      "modules": [
+        "sage.databases.cremona"
+      ],
+      "sizeException": {
+        "reason": "Only 1 canonical operation(s) occur in this narrow `sage.databases.cremona` capability; merging would cross its recorded source-neighborhood or owner boundary."
+      },
+      "historicalProviderClues": {
+        "pari": 4
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-fdb480a04a13a7808c84248d",
+          "kind": "doctest-block",
+          "module": "sage.databases.cremona",
+          "name": "sage.databases.cremona.MiniCremonaDatabase.data_from_coefficients",
+          "objectType": null,
+          "owner": "sage.databases.cremona.MiniCremonaDatabase.data_from_coefficients"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000876",
+      "portfolioId": "plotting",
+      "title": "Arrow: Arrow operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 65,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.plot.arrow"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-ae203f6068efd8311be1a378",
+          "kind": "doctest-block",
+          "module": "sage.plot.arrow",
+          "name": "sage.plot.arrow.arrow",
+          "objectType": null,
+          "owner": "sage.plot.arrow.arrow"
+        },
+        {
+          "id": "op-8ca3b17292ced6502203ec23",
+          "kind": "doctest-block",
+          "module": "sage.plot.arrow",
+          "name": "sage.plot.arrow.Arrow",
+          "objectType": null,
+          "owner": "sage.plot.arrow.Arrow"
+        },
+        {
+          "id": "op-0b7dd07beedf980c334f4f20",
+          "kind": "doctest-block",
+          "module": "sage.plot.arrow",
+          "name": "sage.plot.arrow.Arrow.__init__",
+          "objectType": null,
+          "owner": "sage.plot.arrow.Arrow.__init__"
+        },
+        {
+          "id": "op-bfcdb5decc948392ead13ad4",
+          "kind": "doctest-block",
+          "module": "sage.plot.arrow",
+          "name": "sage.plot.arrow.Arrow._allowed_options",
+          "objectType": null,
+          "owner": "sage.plot.arrow.Arrow._allowed_options"
+        },
+        {
+          "id": "op-d3cafcc734b51753c3590d27",
+          "kind": "doctest-block",
+          "module": "sage.plot.arrow",
+          "name": "sage.plot.arrow.Arrow._plot3d_options",
+          "objectType": null,
+          "owner": "sage.plot.arrow.Arrow._plot3d_options"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001307",
+      "portfolioId": "plotting",
+      "title": "2D Primitives: Misc",
+      "selectionStratum": "risk-trace",
+      "operationCount": 4,
+      "occurrenceCount": 4,
+      "operationKinds": {
+        "public-symbol": 4
+      },
+      "modules": [
+        "sage.plot.misc"
+      ],
+      "sizeException": {
+        "reason": "Only 4 canonical operations are present for this exact source-and-owner capability boundary; merging with a neighboring proposal would mix independently implementable APIs or doctest contracts."
+      },
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": [
+          {
+            "from": "clu-001307",
+            "to": "clu-000260",
+            "type": "algorithm_requires",
+            "contract": "Symbolic plotting-input contract: variable discovery and ordering, callable conversion, substitution, numerical evaluation, and domain-error behavior."
+          }
+        ]
+      },
+      "representativeOperations": [
+        {
+          "id": "op-41c1352dbe32965335d7f0c9",
+          "kind": "public-symbol",
+          "module": "sage.plot.misc",
+          "name": "sage.plot.misc.FastCallablePlotWrapper",
+          "objectType": "class",
+          "owner": "FastCallablePlotWrapper"
+        },
+        {
+          "id": "op-5f85feabb78c823f63816ed2",
+          "kind": "public-symbol",
+          "module": "sage.plot.misc",
+          "name": "sage.plot.misc.get_matplotlib_linestyle",
+          "objectType": "function",
+          "owner": "get_matplotlib_linestyle"
+        },
+        {
+          "id": "op-de9dbbf6791c4b253017f93f",
+          "kind": "public-symbol",
+          "module": "sage.plot.misc",
+          "name": "sage.plot.misc.setup_for_eval_on_grid",
+          "objectType": "function",
+          "owner": "setup_for_eval_on_grid"
+        },
+        {
+          "id": "op-c10459efe90df3aaecaf5f50",
+          "kind": "public-symbol",
+          "module": "sage.plot.misc",
+          "name": "sage.plot.misc.unify_arguments",
+          "objectType": "function",
+          "owner": "unify_arguments"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001054",
+      "portfolioId": "polyhedra-discrete-geometry",
+      "title": "H/V Core: Ribbon Graph",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.geometry.ribbon_graph"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-3af0a44a47a57a0232040e6e",
+          "kind": "public-symbol",
+          "module": "sage.geometry.ribbon_graph",
+          "name": "sage.geometry.ribbon_graph.bipartite_ribbon_graph",
+          "objectType": "function",
+          "owner": "bipartite_ribbon_graph"
+        },
+        {
+          "id": "op-36b4192f923d6a3c17c410f4",
+          "kind": "public-symbol",
+          "module": "sage.geometry.ribbon_graph",
+          "name": "sage.geometry.ribbon_graph.make_ribbon",
+          "objectType": "function",
+          "owner": "make_ribbon"
+        },
+        {
+          "id": "op-e295c600530cd9da4345b660",
+          "kind": "public-symbol",
+          "module": "sage.geometry.ribbon_graph",
+          "name": "sage.geometry.ribbon_graph.RibbonGraph",
+          "objectType": "class",
+          "owner": "RibbonGraph"
+        },
+        {
+          "id": "op-af3a87390bad284e58dff47f",
+          "kind": "public-symbol",
+          "module": "sage.geometry.ribbon_graph",
+          "name": "sage.geometry.ribbon_graph.RibbonGraph.boundary",
+          "objectType": "method",
+          "owner": "RibbonGraph"
+        },
+        {
+          "id": "op-d6f44d96c50922214d4267bc",
+          "kind": "public-symbol",
+          "module": "sage.geometry.ribbon_graph",
+          "name": "sage.geometry.ribbon_graph.RibbonGraph.contract_edge",
+          "objectType": "method",
+          "owner": "RibbonGraph"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-001714",
+      "portfolioId": "polyhedra-discrete-geometry",
+      "title": "H/V Core: Hyperplane Arrangement",
+      "selectionStratum": "risk-trace",
+      "operationCount": 27,
+      "occurrenceCount": 27,
+      "operationKinds": {
+        "public-symbol": 27
+      },
+      "modules": [
+        "sage.geometry.hyperplane_arrangement.arrangement",
+        "sage.geometry.hyperplane_arrangement.check_freeness",
+        "sage.geometry.hyperplane_arrangement.library",
+        "sage.geometry.hyperplane_arrangement.ordered_arrangement",
+        "sage.geometry.hyperplane_arrangement.plot"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "singular": 3
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-def1de02982185f1e391296f",
+          "kind": "public-symbol",
+          "module": "sage.geometry.hyperplane_arrangement.arrangement",
+          "name": "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements",
+          "objectType": "class",
+          "owner": "HyperplaneArrangements"
+        },
+        {
+          "id": "op-255df1b4c059eecd56a8dbc3",
+          "kind": "public-symbol",
+          "module": "sage.geometry.hyperplane_arrangement.arrangement",
+          "name": "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.ambient_space",
+          "objectType": "method",
+          "owner": "HyperplaneArrangements"
+        },
+        {
+          "id": "op-b7ecc69e1be42b906131a5cd",
+          "kind": "public-symbol",
+          "module": "sage.geometry.hyperplane_arrangement.arrangement",
+          "name": "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.base_ring",
+          "objectType": "method",
+          "owner": "HyperplaneArrangements"
+        },
+        {
+          "id": "op-9ead2ee3dc943cb57d5ec371",
+          "kind": "public-symbol",
+          "module": "sage.geometry.hyperplane_arrangement.arrangement",
+          "name": "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.change_ring",
+          "objectType": "method",
+          "owner": "HyperplaneArrangements"
+        },
+        {
+          "id": "op-09c8a550353e01b49f288662",
+          "kind": "public-symbol",
+          "module": "sage.geometry.hyperplane_arrangement.arrangement",
+          "name": "sage.geometry.hyperplane_arrangement.arrangement.HyperplaneArrangements.Element",
+          "objectType": "attribute",
+          "owner": "HyperplaneArrangements"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-004868",
+      "portfolioId": "polynomials-series",
+      "title": "Rings / puiseux series ring: PuiseuxSeriesRing operations",
+      "selectionStratum": "breadth",
+      "operationCount": 14,
+      "occurrenceCount": 14,
+      "operationKinds": {
+        "public-symbol": 14
+      },
+      "modules": [
+        "sage.rings.puiseux_series_ring"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-02155ad3c2c0751ea20bfeae",
+          "kind": "public-symbol",
+          "module": "sage.rings.puiseux_series_ring",
+          "name": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing",
+          "objectType": "class",
+          "owner": "PuiseuxSeriesRing"
+        },
+        {
+          "id": "op-7bdfa6b585f941a8fac13f1c",
+          "kind": "public-symbol",
+          "module": "sage.rings.puiseux_series_ring",
+          "name": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.base_extend",
+          "objectType": "method",
+          "owner": "PuiseuxSeriesRing"
+        },
+        {
+          "id": "op-95ff860ca2b7147ef4bf2e64",
+          "kind": "public-symbol",
+          "module": "sage.rings.puiseux_series_ring",
+          "name": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.change_ring",
+          "objectType": "method",
+          "owner": "PuiseuxSeriesRing"
+        },
+        {
+          "id": "op-65140c0d34b56396b471a1ba",
+          "kind": "public-symbol",
+          "module": "sage.rings.puiseux_series_ring",
+          "name": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.default_prec",
+          "objectType": "method",
+          "owner": "PuiseuxSeriesRing"
+        },
+        {
+          "id": "op-262f55e8120e1b06a8a37a22",
+          "kind": "public-symbol",
+          "module": "sage.rings.puiseux_series_ring",
+          "name": "sage.rings.puiseux_series_ring.PuiseuxSeriesRing.fraction_field",
+          "objectType": "method",
+          "owner": "PuiseuxSeriesRing"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-005850",
+      "portfolioId": "polynomials-series",
+      "title": "Generic Polynomial Contract: Polynomial",
+      "selectionStratum": "risk-trace",
+      "operationCount": 29,
+      "occurrenceCount": 29,
+      "operationKinds": {
+        "public-symbol": 29
+      },
+      "modules": [
+        "sage.rings.polynomial.multi_polynomial_element",
+        "sage.rings.polynomial.multi_polynomial_libsingular",
+        "sage.rings.polynomial.padics.polynomial_padic_capped_relative_dense",
+        "sage.rings.polynomial.plural",
+        "sage.rings.polynomial.polydict",
+        "sage.rings.polynomial.polynomial_element",
+        "sage.rings.polynomial.polynomial_modn_dense_ntl",
+        "sage.rings.polynomial.polynomial_real_mpfr_dense"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "gap": 2,
+        "pari": 6,
+        "singular": 571
+      },
+      "focusedProviderClues": {
+        "gmp": 1,
+        "mpfr": 1,
+        "ntl": 21
+      },
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-d68dd4914e1d0998829bac07",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_element",
+          "name": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.coefficient",
+          "objectType": "method",
+          "owner": "MPolynomial_polydict"
+        },
+        {
+          "id": "op-4fa30363079dba75c3d0b55b",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_element",
+          "name": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.constant_coefficient",
+          "objectType": "method",
+          "owner": "MPolynomial_polydict"
+        },
+        {
+          "id": "op-f58e2722d5f1fa703ef4eae9",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_element",
+          "name": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_generator",
+          "objectType": "method",
+          "owner": "MPolynomial_polydict"
+        },
+        {
+          "id": "op-6ee4f57da87ddc7843b721c6",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_element",
+          "name": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_monomial",
+          "objectType": "method",
+          "owner": "MPolynomial_polydict"
+        },
+        {
+          "id": "op-4d18709b23f9d7974f2415b7",
+          "kind": "public-symbol",
+          "module": "sage.rings.polynomial.multi_polynomial_element",
+          "name": "sage.rings.polynomial.multi_polynomial_element.MPolynomial_polydict.is_univariate",
+          "objectType": "method",
+          "owner": "MPolynomial_polydict"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-002178",
+      "portfolioId": "symbolics-calculus",
+      "title": "Integration And Transforms: Calculus / Riemann",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 15,
+      "operationKinds": {
+        "public-symbol": 15
+      },
+      "modules": [
+        "sage.calculus.riemann"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-863d9d6ea51f84442f2e9747",
+          "kind": "public-symbol",
+          "module": "sage.calculus.riemann",
+          "name": "sage.calculus.riemann.analytic_boundary",
+          "objectType": "function",
+          "owner": "analytic_boundary"
+        },
+        {
+          "id": "op-24a1347c5b6108a06d4f4e22",
+          "kind": "public-symbol",
+          "module": "sage.calculus.riemann",
+          "name": "sage.calculus.riemann.analytic_interior",
+          "objectType": "function",
+          "owner": "analytic_interior"
+        },
+        {
+          "id": "op-42c027445ae8b9ece0a72380",
+          "kind": "public-symbol",
+          "module": "sage.calculus.riemann",
+          "name": "sage.calculus.riemann.cauchy_kernel",
+          "objectType": "function",
+          "owner": "cauchy_kernel"
+        },
+        {
+          "id": "op-c0e7c43273293a2b15c0c3fb",
+          "kind": "public-symbol",
+          "module": "sage.calculus.riemann",
+          "name": "sage.calculus.riemann.complex_to_rgb",
+          "objectType": "function",
+          "owner": "complex_to_rgb"
+        },
+        {
+          "id": "op-fc897875de38bc712084f727",
+          "kind": "public-symbol",
+          "module": "sage.calculus.riemann",
+          "name": "sage.calculus.riemann.complex_to_spiderweb",
+          "objectType": "function",
+          "owner": "complex_to_spiderweb"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000260",
+      "portfolioId": "symbolics-calculus",
+      "title": "Expression: Expression operations (part 1)",
+      "selectionStratum": "long-pole-boundary",
+      "operationCount": 27,
+      "occurrenceCount": 27,
+      "operationKinds": {
+        "public-symbol": 27
+      },
+      "modules": [
+        "sage.symbolic.expression"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [
+          {
+            "from": "clu-000566",
+            "to": "clu-000260",
+            "type": "algorithm_requires",
+            "contract": "Symbolic coordinate-expression contract: variables and assumptions, substitution, differentiation, simplification, and matrix-ready Jacobian entries."
+          },
+          {
+            "from": "clu-001307",
+            "to": "clu-000260",
+            "type": "algorithm_requires",
+            "contract": "Symbolic plotting-input contract: variable discovery and ordering, callable conversion, substitution, numerical evaluation, and domain-error behavior."
+          }
+        ],
+        "outgoing": [
+          {
+            "from": "clu-000260",
+            "to": "clu-000151",
+            "type": "semantic_requires",
+            "contract": "Symbolic element contract: stable parent identity, canonical coercion, binary operator dispatch, and element truth/value boundaries."
+          }
+        ]
+      },
+      "representativeOperations": [
+        {
+          "id": "op-255bdf342aacae53f2155473",
+          "kind": "public-symbol",
+          "module": "sage.symbolic.expression",
+          "name": "sage.symbolic.expression.Expression.arcsin",
+          "objectType": "method",
+          "owner": "Expression"
+        },
+        {
+          "id": "op-37fa1341dab418ef46765713",
+          "kind": "public-symbol",
+          "module": "sage.symbolic.expression",
+          "name": "sage.symbolic.expression.Expression.arctan2",
+          "objectType": "method",
+          "owner": "Expression"
+        },
+        {
+          "id": "op-32a36b461950686ed223479d",
+          "kind": "public-symbol",
+          "module": "sage.symbolic.expression",
+          "name": "sage.symbolic.expression.Expression.compositional_inverse",
+          "objectType": "method",
+          "owner": "Expression"
+        },
+        {
+          "id": "op-34882c4e7888b329fff40512",
+          "kind": "public-symbol",
+          "module": "sage.symbolic.expression",
+          "name": "sage.symbolic.expression.Expression.content",
+          "objectType": "method",
+          "owner": "Expression"
+        },
+        {
+          "id": "op-29c73d393acbd414ca71273b",
+          "kind": "public-symbol",
+          "module": "sage.symbolic.expression",
+          "name": "sage.symbolic.expression.Expression.gamma_normalize",
+          "objectType": "method",
+          "owner": "Expression"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000075",
+      "portfolioId": "symbolics-calculus",
+      "title": "Calculus capability",
+      "selectionStratum": "risk-trace",
+      "operationCount": 20,
+      "occurrenceCount": 20,
+      "operationKinds": {
+        "public-symbol": 20
+      },
+      "modules": [
+        "sage.calculus.calculus"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {
+        "maxima": 9
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-aae8d4905ddab69fda2d85f9",
+          "kind": "public-symbol",
+          "module": "sage.calculus.calculus",
+          "name": "sage.calculus.calculus.at",
+          "objectType": "function",
+          "owner": "at"
+        },
+        {
+          "id": "op-77242d88cd99c65292286f8c",
+          "kind": "public-symbol",
+          "module": "sage.calculus.calculus",
+          "name": "sage.calculus.calculus.dummy_diff",
+          "objectType": "function",
+          "owner": "dummy_diff"
+        },
+        {
+          "id": "op-f93161e5fe414b7f8b8ab35a",
+          "kind": "public-symbol",
+          "module": "sage.calculus.calculus",
+          "name": "sage.calculus.calculus.dummy_integrate",
+          "objectType": "function",
+          "owner": "dummy_integrate"
+        },
+        {
+          "id": "op-706d57931e9f213dd32c0c68",
+          "kind": "public-symbol",
+          "module": "sage.calculus.calculus",
+          "name": "sage.calculus.calculus.dummy_inverse_laplace",
+          "objectType": "function",
+          "owner": "dummy_inverse_laplace"
+        },
+        {
+          "id": "op-0dfb6f967ca7d2fa1cae52dc",
+          "kind": "public-symbol",
+          "module": "sage.calculus.calculus",
+          "name": "sage.calculus.calculus.dummy_laplace",
+          "objectType": "function",
+          "owner": "dummy_laplace"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-000694",
+      "portfolioId": "topology-homology-knots",
+      "title": "Moment Angle Complex: Moment Angle Complex operations",
+      "selectionStratum": "breadth",
+      "operationCount": 15,
+      "occurrenceCount": 100,
+      "operationKinds": {
+        "doctest-block": 15
+      },
+      "modules": [
+        "sage.topology.moment_angle_complex"
+      ],
+      "sizeException": null,
+      "historicalProviderClues": {},
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-bbabd4d792a2f9a9685c8f96",
+          "kind": "doctest-block",
+          "module": "sage.topology.moment_angle_complex",
+          "name": "sage.topology.moment_angle_complex._cubical_complex_union",
+          "objectType": null,
+          "owner": "sage.topology.moment_angle_complex._cubical_complex_union"
+        },
+        {
+          "id": "op-81eb439e98c5dd775b6a5c2c",
+          "kind": "doctest-block",
+          "module": "sage.topology.moment_angle_complex",
+          "name": "sage.topology.moment_angle_complex.MomentAngleComplex",
+          "objectType": null,
+          "owner": "sage.topology.moment_angle_complex.MomentAngleComplex"
+        },
+        {
+          "id": "op-488d8821acaf86912a47b112",
+          "kind": "doctest-block",
+          "module": "sage.topology.moment_angle_complex",
+          "name": "sage.topology.moment_angle_complex.MomentAngleComplex.__classcall_private__",
+          "objectType": null,
+          "owner": "sage.topology.moment_angle_complex.MomentAngleComplex.__classcall_private__"
+        },
+        {
+          "id": "op-3c6c9d2f1a7f5ae954e85e39",
+          "kind": "doctest-block",
+          "module": "sage.topology.moment_angle_complex",
+          "name": "sage.topology.moment_angle_complex.MomentAngleComplex._moment_angle_complex",
+          "objectType": null,
+          "owner": "sage.topology.moment_angle_complex.MomentAngleComplex._moment_angle_complex"
+        },
+        {
+          "id": "op-2d420409e1d8103b3db0a88c",
+          "kind": "doctest-block",
+          "module": "sage.topology.moment_angle_complex",
+          "name": "sage.topology.moment_angle_complex.MomentAngleComplex.?",
+          "objectType": null,
+          "owner": "sage.topology.moment_angle_complex.MomentAngleComplex.?"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    },
+    {
+      "clusterId": "clu-005565",
+      "portfolioId": "topology-homology-knots",
+      "title": "Homology/Cohomology: Graded Resolution",
+      "selectionStratum": "risk-trace",
+      "operationCount": 4,
+      "occurrenceCount": 4,
+      "operationKinds": {
+        "public-symbol": 4
+      },
+      "modules": [
+        "sage.homology.graded_resolution"
+      ],
+      "sizeException": {
+        "reason": "Only 4 canonical operations are present for this exact source-and-owner capability boundary; merging with a neighboring proposal would mix independently implementable APIs or doctest contracts."
+      },
+      "historicalProviderClues": {
+        "singular": 13
+      },
+      "focusedProviderClues": {},
+      "dependencyEdges": {
+        "incoming": [],
+        "outgoing": []
+      },
+      "representativeOperations": [
+        {
+          "id": "op-817741f7c6ed064a3b0aa381",
+          "kind": "public-symbol",
+          "module": "sage.homology.graded_resolution",
+          "name": "sage.homology.graded_resolution.GradedFiniteFreeResolution",
+          "objectType": "class",
+          "owner": "GradedFiniteFreeResolution"
+        },
+        {
+          "id": "op-435b1a150afdf64478a01649",
+          "kind": "public-symbol",
+          "module": "sage.homology.graded_resolution",
+          "name": "sage.homology.graded_resolution.GradedFiniteFreeResolution_singular",
+          "objectType": "class",
+          "owner": "GradedFiniteFreeResolution_singular"
+        },
+        {
+          "id": "op-47e26c0c8d4ac1e11d685fe4",
+          "kind": "public-symbol",
+          "module": "sage.homology.graded_resolution",
+          "name": "sage.homology.graded_resolution.GradedFiniteFreeResolution.betti",
+          "objectType": "method",
+          "owner": "GradedFiniteFreeResolution"
+        },
+        {
+          "id": "op-85764587f38329883736616e",
+          "kind": "public-symbol",
+          "module": "sage.homology.graded_resolution",
+          "name": "sage.homology.graded_resolution.GradedFiniteFreeResolution.shifts",
+          "objectType": "method",
+          "owner": "GradedFiniteFreeResolution"
+        }
+      ],
+      "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result"
+    }
+  ]
+}

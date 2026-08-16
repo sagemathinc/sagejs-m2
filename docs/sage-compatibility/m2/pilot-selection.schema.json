@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schema/sage-compatibility/m2/pilot-selection.schema.json",
+  "title": "Sage.js M2 calibrated-pilot selection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "selectionPolicyVersion",
+    "target",
+    "inputReceipts",
+    "policy",
+    "counts",
+    "clusters"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "selectionPolicyVersion": {
+      "const": "m2-pilot-balanced-portfolios-v1"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sageVersion",
+        "sageCommit",
+        "sageJsImplementationBase",
+        "m1ClosureSha256"
+      ],
+      "properties": {
+        "sageVersion": { "const": "10.9" },
+        "sageCommit": { "$ref": "#/$defs/sha1" },
+        "sageJsImplementationBase": { "$ref": "#/$defs/sha1" },
+        "m1ClosureSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "inputReceipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clusterManifest",
+        "backendAttributionManifest",
+        "capabilityLedger",
+        "m1Closure"
+      ],
+      "properties": {
+        "clusterManifest": { "$ref": "#/$defs/receipt" },
+        "backendAttributionManifest": { "$ref": "#/$defs/receipt" },
+        "capabilityLedger": { "$ref": "#/$defs/receipt" },
+        "m1Closure": { "$ref": "#/$defs/receipt" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "portfolioRule",
+        "longPoleRule",
+        "riskRule",
+        "breadthRule",
+        "noCompatibilityInference"
+      ],
+      "properties": {
+        "seed": { "type": "string", "minLength": 1 },
+        "portfolioRule": { "type": "string", "minLength": 1 },
+        "longPoleRule": { "type": "string", "minLength": 1 },
+        "riskRule": { "type": "string", "minLength": 1 },
+        "breadthRule": { "type": "string", "minLength": 1 },
+        "noCompatibilityInference": { "const": true }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selectedClusters",
+        "portfolios",
+        "longPolePortfolios",
+        "portfolioSelections",
+        "selectionStrata",
+        "historicalProviderClusterCoverage",
+        "focusedProviderClusterCoverage"
+      ],
+      "properties": {
+        "selectedClusters": { "const": 50 },
+        "portfolios": { "const": 23 },
+        "longPolePortfolios": { "const": 4 },
+        "portfolioSelections": { "$ref": "#/$defs/nonnegativeCounts" },
+        "selectionStrata": { "$ref": "#/$defs/nonnegativeCounts" },
+        "historicalProviderClusterCoverage": {
+          "$ref": "#/$defs/nonnegativeCounts"
+        },
+        "focusedProviderClusterCoverage": {
+          "$ref": "#/$defs/nonnegativeCounts"
+        }
+      }
+    },
+    "clusters": {
+      "type": "array",
+      "minItems": 50,
+      "maxItems": 50,
+      "items": { "$ref": "#/$defs/cluster" }
+    }
+  },
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "nonnegativeCounts": {
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "positiveCounts": {
+      "type": "object",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "dependencyEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "type", "contract"],
+      "properties": {
+        "from": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+        "to": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+        "type": {
+          "enum": [
+            "algorithm_requires",
+            "representation_requires",
+            "semantic_requires"
+          ]
+        },
+        "contract": { "type": "string", "minLength": 1 }
+      }
+    },
+    "representativeOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "module", "name", "objectType", "owner"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^op-[0-9a-f]{24}$" },
+        "kind": { "enum": ["public-symbol", "doctest-block"] },
+        "module": { "type": ["string", "null"] },
+        "name": { "type": ["string", "null"] },
+        "objectType": { "type": ["string", "null"] },
+        "owner": { "type": ["string", "null"] }
+      }
+    },
+    "cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clusterId",
+        "portfolioId",
+        "title",
+        "selectionStratum",
+        "operationCount",
+        "occurrenceCount",
+        "operationKinds",
+        "modules",
+        "sizeException",
+        "historicalProviderClues",
+        "focusedProviderClues",
+        "dependencyEdges",
+        "representativeOperations",
+        "m2ExitRequirement"
+      ],
+      "properties": {
+        "clusterId": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+        "portfolioId": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "selectionStratum": {
+          "enum": ["breadth", "long-pole-boundary", "risk-trace"]
+        },
+        "operationCount": { "type": "integer", "minimum": 1 },
+        "occurrenceCount": { "type": "integer", "minimum": 1 },
+        "operationKinds": { "$ref": "#/$defs/positiveCounts" },
+        "modules": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sizeException": { "type": ["object", "null"] },
+        "historicalProviderClues": { "$ref": "#/$defs/positiveCounts" },
+        "focusedProviderClues": { "$ref": "#/$defs/positiveCounts" },
+        "dependencyEdges": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["incoming", "outgoing"],
+          "properties": {
+            "incoming": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/dependencyEdge" }
+            },
+            "outgoing": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/dependencyEdge" }
+            }
+          }
+        },
+        "representativeOperations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/representativeOperation" }
+        },
+        "m2ExitRequirement": {
+          "const": "accepted implementation receipts or a reviewed bounded-feasibility result"
+        }
+      }
+    }
+  }
+}
+
