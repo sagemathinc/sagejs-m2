@@ -41,7 +41,7 @@ Reproduce the pinned oracle on the pilot VM with:
 Validate the bounded result with:
 
 ```sh
-node --test test/sage-object-not-implemented.cjs
+node --test docs/sage-compatibility/m2/clusters/clu-003838/validate.cjs
 pnpm test:baselib:strict
 ```
 
