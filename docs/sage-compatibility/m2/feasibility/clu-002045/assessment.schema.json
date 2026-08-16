@@ -357,7 +357,8 @@
         "forbiddenWholeCas",
         "historicalClues",
         "focusedClues",
-        "observedForbiddenProviderCalls",
+        "representativeWorkflowForbiddenProviderCalls",
+        "semanticProbeProviderInstrumentation",
         "forbiddenRuntimeEligible",
         "focusedLibraryCandidates"
       ],
@@ -391,11 +392,14 @@
           "minItems": 0,
           "maxItems": 0
         },
-        "observedForbiddenProviderCalls": {
+        "representativeWorkflowForbiddenProviderCalls": {
           "type": "object",
           "required": [],
           "properties": {},
           "additionalProperties": false
+        },
+        "semanticProbeProviderInstrumentation": {
+          "const": "not collected; the nine semantic probes make no numeric zero-call claim"
         },
         "forbiddenRuntimeEligible": {
           "const": false

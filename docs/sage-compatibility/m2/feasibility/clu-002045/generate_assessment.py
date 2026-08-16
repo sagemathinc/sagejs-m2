@@ -169,7 +169,9 @@ def derive_gates(
         ],
         "providerFrameClosed": not source["providerPolicy"]["historicalClues"]
         and not source["providerPolicy"]["focusedClues"]
-        and not source["providerPolicy"]["observedForbiddenProviderCalls"]
+        and not source["providerPolicy"]["representativeWorkflowForbiddenProviderCalls"]
+        and source["providerPolicy"]["semanticProbeProviderInstrumentation"]
+        == "not collected; the nine semantic probes make no numeric zero-call claim"
         and not source["providerPolicy"]["forbiddenRuntimeEligible"],
         "workPackagesClosed": packages_are_closed(source, operation_ids)
         and assignment_days == {"minimum": summed_minimum, "maximum": summed_maximum},
