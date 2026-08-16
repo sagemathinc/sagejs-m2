@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-gaussian-mixture",
+  "title": "M2 Gaussian mixture distribution cluster",
+  "lane": "graphics",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 15 operations and 15 occurrences in selected M2 cluster clu-000291 with deterministic Sage 10.9 workflow evidence and either a complete certified implementation or a finite bounded-feasibility disposition",
+  "base_commit": "6603f78887902d4260c50e5dd552942733a68c45",
+  "claims": [
+    "test/statistics-hmm.cjs",
+    "docs/sage-compatibility/m2/implementations/clu-000291"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 source: src/sage/stats/hmm/distributions.pyx and src/sage/stats/hmm/util.pyx",
+    "M2 frozen cluster clu-000291 and linked selection/review evidence"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Deterministically seeded Sage 10.9 Gaussian-mixture workflow fixture",
+      "Independent normalization, moment, and statistical certificates"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:integration"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
