@@ -36,7 +36,9 @@ The intended architecture is ordinary CPython-parseable mathematics over the uni
 
 The Sage implementation is Cython. Python profiling cannot observe its internal C frames, so the provider result is deliberately narrow: across five selected-surface runs there are zero Python-profile-visible provider calls and zero provider import deltas; the frozen inventory has zero provider clues; and the exact selected source boundaries contain no runtime provider edge. The six lexical whole-CAS-name hits are recorded verbatim: two are PARI doctest requirement tags in an unselected method and four are ordinary mathematical uses of “singular.”
 
-The exact source, probes, runners, measurements, work-package plan, generated assessment, and exact closed schema are receipt-bound. Run the focused audit with:
+The exact source, probes, runners, measurements, work-package plan, generated assessment, and exact closed schema are receipt-bound. An independent read-only reviewer approved candidate commit `85b22fa3e67c90c3214df6dadc4b9bdca4de8e14` after reproducing the Sage oracle and Sage.js blocker. The verdict and detailed checks are bound in `review-receipt.json`.
+
+Run the focused audit with:
 
 ```bash
 python3 docs/sage-compatibility/m2/feasibility/clu-000777/test_feasibility.py

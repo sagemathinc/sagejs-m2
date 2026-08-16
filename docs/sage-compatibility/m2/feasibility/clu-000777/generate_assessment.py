@@ -108,6 +108,7 @@ def generate() -> dict[str, Any]:
     authority = load("source-authority.json")
     sage = load("sage-10.9.json")
     sagejs = load("sagejs-baseline.json")
+    review = load("review-receipt.json")
     packages = copy.deepcopy(source["workPackages"])
     package_ids = {package["id"] for package in packages}
     selected = set(scope["selectedMethodNames"])
@@ -183,6 +184,7 @@ def generate() -> dict[str, Any]:
             "sagejsProbe": "probe_sagejs.py",
             "sagejsRunner": "run_sagejs_probe.py",
             "assessmentSource": "assessment-source.json",
+            "independentReview": "review-receipt.json",
         }.items()
     }
     result["measuredFacts"] = {
@@ -317,6 +319,9 @@ def generate() -> dict[str, Any]:
         == "reject-forbidden-whole-cas-runtime-and-fallback",
         "compatibilityGapPreserved": source["compatibilityGap"]["status"]
         == "preserved-not-implemented",
+        "independentlyReviewed": review["decision"] == "approved"
+        and review["reviewedCommit"] == "85b22fa3e67c90c3214df6dadc4b9bdca4de8e14"
+        and not review["blockers"],
     }
     return result
 

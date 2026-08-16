@@ -204,6 +204,26 @@
           ],
           "type": "object"
         },
+        "independentReview": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1330
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "ce9b3c96cd89d0c3d9e9dd67ceea1ecee6a2fced46b6937abcb29cf042148bb6"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
         "sageOracle": {
           "additionalProperties": false,
           "properties": {
@@ -416,7 +436,8 @@
         "sagejsBaseline",
         "sagejsProbe",
         "sagejsRunner",
-        "assessmentSource"
+        "assessmentSource",
+        "independentReview"
       ],
       "type": "object"
     },
@@ -445,6 +466,9 @@
           "const": true
         },
         "forbiddenWholeCasRejected": {
+          "const": true
+        },
+        "independentlyReviewed": {
           "const": true
         },
         "pilotNeighborNotMisreported": {
@@ -484,7 +508,8 @@
         "allOperationsAccountedExactlyOnce",
         "finitePackagesClosed",
         "forbiddenWholeCasRejected",
-        "compatibilityGapPreserved"
+        "compatibilityGapPreserved",
+        "independentlyReviewed"
       ],
       "type": "object"
     },
