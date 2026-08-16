@@ -4,7 +4,7 @@
   "id": "m2-benchmark-capability-000756",
   "title": "M2 benchmark capability feasibility",
   "lane": "documentation-compat",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Close frozen M2 cluster clu-000756 with exact operation, occurrence, provider, Sage runtime, Sage.js prerequisite, package-DAG, platform, and resource evidence",
   "base_commit": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931",
@@ -34,12 +34,60 @@
   },
   "validation": [
     "pnpm docs:check",
+    "python3 docs/sage-compatibility/m2/feasibility/clu-000756/test_feasibility.py",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000756/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.079,
+      "started_at": "2026-08-16T21:40:15.069Z",
+      "commit": "ffbfc573d7e376694043c87c82e3e02fd8dcee54",
+      "workspace_fingerprint": "1deb9aaf75a16a1a6374dc8f62b188611c9447839bac156c7548b9fb29b7e5a4",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 1,
+      "started_at": "2026-08-16T21:40:23.314Z",
+      "commit": "ffbfc573d7e376694043c87c82e3e02fd8dcee54",
+      "workspace_fingerprint": "1deb9aaf75a16a1a6374dc8f62b188611c9447839bac156c7548b9fb29b7e5a4",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 280.572,
+      "started_at": "2026-08-16T21:41:08.382Z",
+      "commit": "ffbfc573d7e376694043c87c82e3e02fd8dcee54",
+      "workspace_fingerprint": "1deb9aaf75a16a1a6374dc8f62b188611c9447839bac156c7548b9fb29b7e5a4",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000756/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.647,
+      "started_at": "2026-08-16T21:45:55.567Z",
+      "commit": "ffbfc573d7e376694043c87c82e3e02fd8dcee54",
+      "workspace_fingerprint": "1deb9aaf75a16a1a6374dc8f62b188611c9447839bac156c7548b9fb29b7e5a4",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Closed exact clu-000756 as independently approved bounded feasibility: 28 operations and 82 occurrences, qualified Sage/provider/Sage.js evidence, a fail-closed seven-package DAG, and four-platform/resource contracts.",
+    "risks": [
+      "Provider tracing is import-only and pinned Sage currently stops at Maxima initialization.",
+      "Cross-platform implementation receipts remain future work and are not claimed by this disposition.",
+      "The lane's frozen base has stale generated reference documentation, so pnpm docs:check reaches its ordinary comparison and fails; integration must rerun it on the current pilot tip."
+    ],
+    "next_steps": [
+      "Integration lane may merge the reviewed immutable branch and record the central final disposition."
+    ]
   }
 }
