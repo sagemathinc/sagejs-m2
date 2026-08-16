@@ -4,7 +4,7 @@
   "id": "linear-codes-examples-feasibility",
   "title": "Linear-code examples M2 feasibility",
   "lane": "documentation-compat",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve all 16 frozen clu-003985 module-less linear_codes doctest operations and 108 occurrences with exact Sage 10.9 documentation provenance, executable oracles, provider/resource evidence, and finite implementation packages",
   "base_commit": "4059d622aab18606bcaafdaeeab5ed3e81562901",
@@ -31,13 +31,25 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-003985/test_feasibility.py",
     "pnpm docs:check",
-    "pnpm test:tutorial"
+    "pnpm test:tutorial",
+    "pnpm test:baselib:strict"
   ],
   "runs": [],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "All 16 frozen clu-003985 operations and 108 bilingual occurrences are resolved as an independently accepted bounded-feasibility result. The eight semantic blocks span Hamming/Golay codes, duals, syndrome decoding, weight distributions, LFSRs, and classical ciphers; Sage.js lacks these public foundations, so partial example implementation is rejected in favor of four finite packages.",
+    "risks": [
+      "First-call timing is inside an initialized Sage process, not process-start cold, and earlier workloads may warm shared caches.",
+      "Measurements cover four representative workloads rather than all eight semantic blocks.",
+      "In-process provider calls remain unmeasured; provider independence is not claimed.",
+      "No implementation or four-platform acceptance receipt is claimed."
+    ],
+    "next_steps": [
+      "Integration assigns ownership for coding and classical-crypto package boundaries.",
+      "Implement linear-code families, then dual/syndrome/weight operations with exact finite-field oracles.",
+      "Implement LFSR and classical-cipher packages independently with the bilingual examples as acceptance fixtures.",
+      "Add native Windows x64, Linux x64/arm64, and macOS arm64 receipts and full resource ladders before implementation acceptance."
+    ]
   }
 }
