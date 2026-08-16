@@ -4,7 +4,7 @@
   "id": "m2-graph-generators-005817",
   "title": "M2 Graph Generators 005817",
   "lane": "combinatorics-groups",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve frozen M2 cluster clu-005817 exactly with Sage 10.9 oracle and provider evidence, implementing all 28 operations and 28 occurrences only if the complete graph-generator surface is supportable in ordinary Python, otherwise delivering a reviewed closed bounded-feasibility result",
   "base_commit": "4a3c77e7d743ab2cbdf93e194492f9d691ba61ff",
@@ -31,10 +31,79 @@
     "pnpm test:baselib:strict",
     "pnpm test:compiler"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 32.7,
+      "started_at": "2026-08-16T17:18:58.812Z",
+      "commit": "dd6d875cd99271c19476be6e3c7bf33135d3cf8c",
+      "workspace_fingerprint": "dac543f2e1cba54671f85a458577d6c53d2d8dcd48c776d8688e93bd4bbec0a6",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 1.29,
+      "started_at": "2026-08-16T17:19:36.622Z",
+      "commit": "dd6d875cd99271c19476be6e3c7bf33135d3cf8c",
+      "workspace_fingerprint": "dac543f2e1cba54671f85a458577d6c53d2d8dcd48c776d8688e93bd4bbec0a6",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 27.765,
+      "started_at": "2026-08-16T17:26:22.051Z",
+      "commit": "dd6d875cd99271c19476be6e3c7bf33135d3cf8c",
+      "workspace_fingerprint": "dac543f2e1cba54671f85a458577d6c53d2d8dcd48c776d8688e93bd4bbec0a6",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 75.96,
+      "started_at": "2026-08-16T17:28:25.827Z",
+      "commit": "dd6d875cd99271c19476be6e3c7bf33135d3cf8c",
+      "workspace_fingerprint": "dac543f2e1cba54671f85a458577d6c53d2d8dcd48c776d8688e93bd4bbec0a6",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.035,
+      "started_at": "2026-08-16T17:31:46.682Z",
+      "commit": "24fa3e39977fa7bd5daf743ae80aa7e3aa1eb873",
+      "workspace_fingerprint": "66517bf9c74b218613261be21406a60bf85c52711e7115b74030a395ad8be2d5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 52.424,
+      "started_at": "2026-08-16T17:32:09.027Z",
+      "commit": "24fa3e39977fa7bd5daf743ae80aa7e3aa1eb873",
+      "workspace_fingerprint": "66517bf9c74b218613261be21406a60bf85c52711e7115b74030a395ad8be2d5",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently approved bounded-feasibility result for frozen clu-005817. Exact generators bind all 28 operations, 28 occurrences, 28 assignments, eight source modules, 127 historical GAP clues, and 129 source-local GAP/SciPy clues. Pinned Sage 10.9 executes every selected symbol with structural hashes and five deterministic ladders. Sage.js has a capable graph core, finite-field arithmetic, and BullGraph, but lacks 27 constructors, all eight canonical modules/publication, binary-tree contour, Furer gadget, and Africa data; the six-package ordinary-Python plan forecasts 51-84 person-days total and 28-46 critical path across four native platforms.",
+    "risks": [
+      "The focused ELF collector reports zero selected GAP/PARI/Singular boundary calls after initialization, but this does not negate AffineOrthogonalPolarGraph's exact direct libgap source dependency; provider-free quadratic-form construction remains required.",
+      "The 123 non-selected GAP source clues and two SciPy clues are neighboring module evidence, not dynamic proof for the selected owners; only four GAP clues bind exactly to a selected operation.",
+      "No implementation or non-Linux platform receipt exists, and fixed-reference provenance/license review remains an implementation deliverable."
+    ],
+    "next_steps": [
+      "Coordinator integrates agent/m2-graph-generators-005817 without self-merging this lane.",
+      "If implementation is authorized, create claimed runtime lanes for canonical publication, constructive families, fixed reference data, algebraic geometries, data/contour support, and final integration in dependency order.",
+      "Keep GAP, PARI, Singular, Maxima, SciPy, Sage subprocesses, network services, WSL, MSYS2, and MinGW out of the delivered runtime/fallback path; require all four native platform receipts."
+    ]
   }
 }
