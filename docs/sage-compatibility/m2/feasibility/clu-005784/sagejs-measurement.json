@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-clu-005784-sagejs-gap-measurement",
+  "clusterId": "clu-005784",
+  "target": {
+    "sagejsCommit": "491abda413a32feb59e0903eee6170e162d0a3ae",
+    "node": "v26.7.0"
+  },
+  "host": {
+    "hostname": "project-52d00914-04c1-4c7a-83d6-69240c2570f1",
+    "machine": "x64",
+    "logicalCpus": 16,
+    "cpuModel": "AMD EPYC 7B13",
+    "kernel": "6.17.0-1022-gcp"
+  },
+  "probes": [
+    {
+      "id": "exact-module-import",
+      "sourceSha256": "1c8d4a8c3ecde3e087fe09b91abaec16118ad1d4afab54f13bd47507c21e8026",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ImportError",
+      "errorMessageSha256": "b984e39ebcbfd2c1e52e8667ed1a32cc744d94475540274b704084e1b0de255c",
+      "wallNanoseconds": 153305909,
+      "userCpuMicroseconds": 69158,
+      "systemCpuMicroseconds": 863
+    },
+    {
+      "id": "global-lfun-quadratic-form",
+      "sourceSha256": "b38816da731bfc0dda49aeef2269080174a3de9c5bc607ad810a003555735582",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "ed234c428ef1e1235140e29f927468dd1e6ffdd2878f9e71ec7f8fd455e66110",
+      "wallNanoseconds": 9916940,
+      "userCpuMicroseconds": 12501,
+      "systemCpuMicroseconds": 887
+    },
+    {
+      "id": "global-LFunction",
+      "sourceSha256": "74a14577159542ff81e41cab6b1e36eb8398a30b1d1bde82ed386faeef42ae05",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "6693443e37c0c82c63e5def029dc8d0fe52dab6dda012a9c46382daeed128ce4",
+      "wallNanoseconds": 15651149,
+      "userCpuMicroseconds": 16772,
+      "systemCpuMicroseconds": 0
+    },
+    {
+      "id": "global-QuadraticForm",
+      "sourceSha256": "71d9e2d624b9f75152873e8526a502a57287d8de4e65d8b99ac56221ebd7d076",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "cc1a883b6c7b51b37474f9f831a679dd9680c6c5312392342c87d0d0a7288704",
+      "wallNanoseconds": 6255400,
+      "userCpuMicroseconds": 8735,
+      "systemCpuMicroseconds": 675
+    },
+    {
+      "id": "selected-workflow",
+      "sourceSha256": "bcb146280403ede6982161553779455ccbc3d28cb40accafee1e025b4b7545a5",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ImportError",
+      "errorMessageSha256": "b984e39ebcbfd2c1e52e8667ed1a32cc744d94475540274b704084e1b0de255c",
+      "wallNanoseconds": 31752218,
+      "userCpuMicroseconds": 58529,
+      "systemCpuMicroseconds": 7412
+    }
+  ],
+  "sourceScan": {
+    "roots": [
+      "src",
+      "packages"
+    ],
+    "excludedDirectories": [
+      "node_modules",
+      "dist",
+      "build",
+      "generated"
+    ],
+    "fileCount": 398,
+    "terms": {
+      "lfun_quadratic_form": [],
+      "class LFunction": [],
+      "class QuadraticForm": []
+    }
+  },
+  "dependencyScan": {
+    "manifestPaths": [
+      "package.json",
+      "packages/fflas/package.json",
+      "packages/flint-wasm/package.json",
+      "packages/flint/package.json",
+      "packages/graph/package.json",
+      "packages/m4ri/package.json",
+      "packages/native-darwin-arm64/package.json",
+      "packages/native-linux-arm64/package.json",
+      "packages/native-linux-x64/package.json",
+      "packages/native-win32-x64/package.json"
+    ],
+    "dependencyNames": [
+      "@astral-sh/ruff-wasm-nodejs",
+      "@cortex-js/compute-engine",
+      "@cowasm/memfs",
+      "@sagemath/sagejs-darwin-arm64",
+      "@sagemath/sagejs-fflas",
+      "@sagemath/sagejs-flint",
+      "@sagemath/sagejs-graph",
+      "@sagemath/sagejs-linux-arm64",
+      "@sagemath/sagejs-linux-x64",
+      "@sagemath/sagejs-m4ri",
+      "@sagemath/sagejs-win32-x64",
+      "@types/node",
+      "assert",
+      "buffer",
+      "esbuild",
+      "events",
+      "fflate",
+      "node-gyp",
+      "numpy-ts",
+      "path-browserify",
+      "playwright-core",
+      "plotly.js-dist-min",
+      "prismjs",
+      "process",
+      "pyright",
+      "stream-browserify",
+      "tree-sitter-cli",
+      "tree-sitter-macaulay2",
+      "tree-sitter-python",
+      "typescript",
+      "util",
+      "wasi-js",
+      "web-tree-sitter",
+      "zeromq"
+    ]
+  },
+  "resourceObservation": {
+    "userCPUTime": 708576,
+    "systemCPUTime": 224399,
+    "maxRSS": 1259600,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 48735,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 368,
+    "fsWrite": 128,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 761,
+    "involuntaryContextSwitches": 188,
+    "qualifier": "Node process RUSAGE_SELF only"
+  },
+  "gates": {
+    "exactModuleAbsent": true,
+    "allRequiredSymbolsAbsent": true,
+    "selectedWorkflowFailsClosed": true,
+    "noImplementationSurfaceFound": true,
+    "forbiddenWholeCasDependencyAbsent": true
+  }
+}
