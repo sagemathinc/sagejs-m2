@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "conway-polynomials-feasibility",
+  "title": "Conway polynomial database feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce a reviewed bounded-feasibility result for clu-000073 that binds exact ConwayPolynomials operations and defines portable finite data packages, provenance, licensing, mathematical oracles, benchmarks, platform fallback, and resource and effort receipts without hidden provider dependencies",
+  "base_commit": "c013939ae60a0fb944526c72773e2e5b66200c10",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-000073/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.databases.conway",
+    "Frank Luebeck Conway polynomial database provenance and license"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact Conway polynomial behavior",
+      "Independent finite-field primitivity and compatibility invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
