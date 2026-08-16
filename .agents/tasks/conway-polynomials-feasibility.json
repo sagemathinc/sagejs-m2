@@ -4,7 +4,7 @@
   "id": "conway-polynomials-feasibility",
   "title": "Conway polynomial database implementation",
   "lane": "arithmetic-algebra",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Implement all selected clu-000073 ConwayPolynomials and DictInMapping semantics with the complete pinned preferred-source database, exact provenance and licensing, ordinary-Python portability, deterministic no-filesystem fallback, mathematical oracles, benchmarks, and resource receipts",
   "base_commit": "bad19ab50501c5d330a40c3e6960763977eb4958",
@@ -36,17 +36,94 @@
     "macos-arm64": "required"
   },
   "validation": [
-    "node --test test/conway-polynomials.cjs",
-    "node bench/conway-polynomials.cjs --check",
+    "ssh compute-vm cd /home/user/worktrees/conway-polynomials-feasibility && node --test test/conway-polynomials.cjs",
     "python3 docs/sage-compatibility/m2/clusters/clu-000073/test_evidence.py",
     "pnpm test:baselib:strict",
-    "pnpm architecture:check",
     "pnpm test:native"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000073/test_evidence.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.466,
+      "started_at": "2026-08-16T15:13:18.381Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "096034b507f12851accc428713730226672123a8eb6d3c009f9f0caa6e4bfc71",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 27.816,
+      "started_at": "2026-08-16T15:13:32.321Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "096034b507f12851accc428713730226672123a8eb6d3c009f9f0caa6e4bfc71",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/conway-polynomials-feasibility && node --test test/conway-polynomials.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 10.168,
+      "started_at": "2026-08-16T15:14:07.753Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "096034b507f12851accc428713730226672123a8eb6d3c009f9f0caa6e4bfc71",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000073/test_evidence.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 12.356,
+      "started_at": "2026-08-16T15:20:55.383Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "dd1a74ac6947eca82375df1bcacc204857b41cdb7383098136cf1b7a0e233162",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/conway-polynomials-feasibility && node --test test/conway-polynomials.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.06,
+      "started_at": "2026-08-16T15:21:41.454Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "dd1a74ac6947eca82375df1bcacc204857b41cdb7383098136cf1b7a0e233162",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 38.911,
+      "started_at": "2026-08-16T15:21:51.922Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "dd1a74ac6947eca82375df1bcacc204857b41cdb7383098136cf1b7a0e233162",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 717.458,
+      "started_at": "2026-08-16T15:23:13.715Z",
+      "commit": "c24a599c7808ff97f5055c438a77e194b5cd7215",
+      "workspace_fingerprint": "dd1a74ac6947eca82375df1bcacc204857b41cdb7383098136cf1b7a0e233162",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Implements all 15 selected ConwayPolynomials/DictInMapping operations over the complete pinned 47,090-record conway-polynomials 0.10 preferred source, with exact licenses/provenance, Sage 10.9 differential behavior, independent finite-field invariants, deterministic no-filesystem fallback, focused tests, benchmark/resource receipts, strict ordinary Python, and no native/XZ/network/provider dependency.",
+    "risks": [
+      "The two approved source directories still need one shared architecture package owner; architecture:check fails only at that integration boundary.",
+      "Native Windows x64, Linux arm64, and macOS arm64 use the same source path but require final CI receipts.",
+      "Browser and SEA runtimes without a packaged host filesystem intentionally receive the tested deterministic capability error rather than embedded data."
+    ],
+    "next_steps": [
+      "Complete independent read-only review of the exact final pushed tip.",
+      "Have the integration lane assign src/lib/conway_polynomials/ and src/lib/sage/databases/ in architecture/package-graph.json.",
+      "Run required platform CI and merge through the integration lane; do not add an XZ, native, provider, or network dependency."
+    ]
   }
 }

@@ -6,8 +6,10 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import pickle
 import statistics
 import subprocess
+import sys
 from pathlib import Path
 
 import jsonschema
@@ -155,6 +157,30 @@ def main() -> int:
         raise RuntimeError(
             "native, compressed, process, or network dependency entered source"
         )
+
+    sys.path.insert(0, str(REPO / "src/lib"))
+    from sage.databases.conway import ConwayPolynomials, DictInMapping
+
+    conway = ConwayPolynomials()
+    if len(conway) != 47090 or conway[60869, 3] != (60867, 2, 0, 1):
+        raise RuntimeError("CPython API result differs from Sage oracle")
+    if pickle.loads(pickle.dumps(conway)) != conway:
+        raise RuntimeError("CPython reduction/pickle round trip differs")
+    try:
+        conway[[97, 12]]
+    except TypeError as error:
+        if str(error) != "unhashable type: 'list'":
+            raise RuntimeError("CPython list-key error differs") from error
+    else:
+        raise RuntimeError("CPython list key unexpectedly succeeded")
+    view = DictInMapping({0: 1})
+    try:
+        view[2] = 3
+    except TypeError as error:
+        if str(error) != "'DictInMapping' object does not support item assignment":
+            raise RuntimeError("CPython assignment error differs") from error
+    else:
+        raise RuntimeError("CPython immutable mapping accepted assignment")
 
     cold = benchmark["ladders"]["cold"]
     if (
