@@ -1,0 +1,1092 @@
+{
+  "artifactKind": "sagejs-m2-ideal-protocol-sagejs-baseline",
+  "clusterId": "clu-002048",
+  "execution": {
+    "host": {
+      "machine": "x86_64",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "nativeAddon": {
+      "bytes": 23126968,
+      "gitBlob": "821c6032b7f901e6319b03e81e467f0e4a89ce11",
+      "path": "packages/flint/build/Release/sagejs_flint.node",
+      "sha256": "037796bef486fd91f5703922d9d0e7d7ed37522f62e2ff389ade053fc3bff1f8"
+    },
+    "processIsolation": "fresh Sage.js process per repetition",
+    "repetitions": 5,
+    "sagejsCommit": "c896e01afe225270d8d14d1df32c46e44a446b6e"
+  },
+  "probe": {
+    "bytes": 1847,
+    "path": "probe_sagejs.py",
+    "sha256": "e3630cf9dcbca698299f34a94b245d77209a0538940ef0e497d3eccae02d3ad4"
+  },
+  "runs": [
+    {
+      "elapsedNanoseconds": 1196384173,
+      "maxChildRssKilobytes": 243712,
+      "repetition": 0,
+      "result": {
+        "artifactKind": "sagejs-m2-ideal-protocol-runtime-probe",
+        "clusterId": "clu-002048",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "prerequisites": {
+          "groebnerBasis": {
+            "status": "present",
+            "type": "<class 'PolynomialSequence'>",
+            "value": "[x^2 + y, x*y - 1, y^2 + x]"
+          },
+          "idealMembership": {
+            "status": "present",
+            "type": "<class 'bool'>",
+            "value": "True"
+          },
+          "multivariateElement": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialElement'>",
+            "value": "x^3 + 3*x^2*y + 3*x*y^2 + y^3"
+          },
+          "multivariateRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "noncommutativeFreeAlgebra": {
+            "message": "FreeAlgebra is not defined",
+            "status": "failed",
+            "type": "<function ReferenceError>"
+          },
+          "polynomialIdeal": {
+            "status": "present",
+            "type": "<class 'PolynomialIdeal'>",
+            "value": "Ideal (x^2 + y, x*y - 1) of Multivariate Polynomial Ring in x, y over\nRational Field"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "module": "sage.rings.polynomial",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.RequireField",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          }
+        }
+      },
+      "resultSha256": "dbfefca9b3dee4d8eed760b8870dd23d32bdb34f2bb3245676bc261e2a7d5c05",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 839892688,
+      "maxChildRssKilobytes": 243852,
+      "repetition": 1,
+      "result": {
+        "artifactKind": "sagejs-m2-ideal-protocol-runtime-probe",
+        "clusterId": "clu-002048",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "prerequisites": {
+          "groebnerBasis": {
+            "status": "present",
+            "type": "<class 'PolynomialSequence'>",
+            "value": "[x^2 + y, x*y - 1, y^2 + x]"
+          },
+          "idealMembership": {
+            "status": "present",
+            "type": "<class 'bool'>",
+            "value": "True"
+          },
+          "multivariateElement": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialElement'>",
+            "value": "x^3 + 3*x^2*y + 3*x*y^2 + y^3"
+          },
+          "multivariateRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "noncommutativeFreeAlgebra": {
+            "message": "FreeAlgebra is not defined",
+            "status": "failed",
+            "type": "<function ReferenceError>"
+          },
+          "polynomialIdeal": {
+            "status": "present",
+            "type": "<class 'PolynomialIdeal'>",
+            "value": "Ideal (x^2 + y, x*y - 1) of Multivariate Polynomial Ring in x, y over\nRational Field"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "module": "sage.rings.polynomial",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.RequireField",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          }
+        }
+      },
+      "resultSha256": "dbfefca9b3dee4d8eed760b8870dd23d32bdb34f2bb3245676bc261e2a7d5c05",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 803716551,
+      "maxChildRssKilobytes": 243920,
+      "repetition": 2,
+      "result": {
+        "artifactKind": "sagejs-m2-ideal-protocol-runtime-probe",
+        "clusterId": "clu-002048",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "prerequisites": {
+          "groebnerBasis": {
+            "status": "present",
+            "type": "<class 'PolynomialSequence'>",
+            "value": "[x^2 + y, x*y - 1, y^2 + x]"
+          },
+          "idealMembership": {
+            "status": "present",
+            "type": "<class 'bool'>",
+            "value": "True"
+          },
+          "multivariateElement": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialElement'>",
+            "value": "x^3 + 3*x^2*y + 3*x*y^2 + y^3"
+          },
+          "multivariateRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "noncommutativeFreeAlgebra": {
+            "message": "FreeAlgebra is not defined",
+            "status": "failed",
+            "type": "<function ReferenceError>"
+          },
+          "polynomialIdeal": {
+            "status": "present",
+            "type": "<class 'PolynomialIdeal'>",
+            "value": "Ideal (x^2 + y, x*y - 1) of Multivariate Polynomial Ring in x, y over\nRational Field"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "module": "sage.rings.polynomial",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.RequireField",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          }
+        }
+      },
+      "resultSha256": "dbfefca9b3dee4d8eed760b8870dd23d32bdb34f2bb3245676bc261e2a7d5c05",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 803626712,
+      "maxChildRssKilobytes": 243920,
+      "repetition": 3,
+      "result": {
+        "artifactKind": "sagejs-m2-ideal-protocol-runtime-probe",
+        "clusterId": "clu-002048",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "prerequisites": {
+          "groebnerBasis": {
+            "status": "present",
+            "type": "<class 'PolynomialSequence'>",
+            "value": "[x^2 + y, x*y - 1, y^2 + x]"
+          },
+          "idealMembership": {
+            "status": "present",
+            "type": "<class 'bool'>",
+            "value": "True"
+          },
+          "multivariateElement": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialElement'>",
+            "value": "x^3 + 3*x^2*y + 3*x*y^2 + y^3"
+          },
+          "multivariateRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "noncommutativeFreeAlgebra": {
+            "message": "FreeAlgebra is not defined",
+            "status": "failed",
+            "type": "<function ReferenceError>"
+          },
+          "polynomialIdeal": {
+            "status": "present",
+            "type": "<class 'PolynomialIdeal'>",
+            "value": "Ideal (x^2 + y, x*y - 1) of Multivariate Polynomial Ring in x, y over\nRational Field"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "module": "sage.rings.polynomial",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.RequireField",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          }
+        }
+      },
+      "resultSha256": "dbfefca9b3dee4d8eed760b8870dd23d32bdb34f2bb3245676bc261e2a7d5c05",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "elapsedNanoseconds": 747832166,
+      "maxChildRssKilobytes": 243920,
+      "repetition": 4,
+      "result": {
+        "artifactKind": "sagejs-m2-ideal-protocol-runtime-probe",
+        "clusterId": "clu-002048",
+        "moduleImports": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular": {
+            "message": "No module named 'sage.rings.polynomial'",
+            "status": "missing",
+            "type": "<class 'ImportError'>"
+          }
+        },
+        "prerequisites": {
+          "groebnerBasis": {
+            "status": "present",
+            "type": "<class 'PolynomialSequence'>",
+            "value": "[x^2 + y, x*y - 1, y^2 + x]"
+          },
+          "idealMembership": {
+            "status": "present",
+            "type": "<class 'bool'>",
+            "value": "True"
+          },
+          "multivariateElement": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialElement'>",
+            "value": "x^3 + 3*x^2*y + 3*x*y^2 + y^3"
+          },
+          "multivariateRing": {
+            "status": "present",
+            "type": "<class 'MultivariatePolynomialRingParent'>",
+            "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+          },
+          "noncommutativeFreeAlgebra": {
+            "message": "FreeAlgebra is not defined",
+            "status": "failed",
+            "type": "<function ReferenceError>"
+          },
+          "polynomialIdeal": {
+            "status": "present",
+            "type": "<class 'PolynomialIdeal'>",
+            "value": "Ideal (x^2 + y, x*y - 1) of Multivariate Polynomial Ring in x, y over\nRational Field"
+          }
+        },
+        "schemaVersion": 1,
+        "selectedSurface": {
+          "sage.rings.polynomial.multi_polynomial_ideal": {
+            "module": "sage.rings.polynomial",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_ideal.RequireField",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          },
+          "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": {
+            "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+            "reason": "selected Sage module path is absent",
+            "status": "missing"
+          }
+        }
+      },
+      "resultSha256": "dbfefca9b3dee4d8eed760b8870dd23d32bdb34f2bb3245676bc261e2a7d5c05",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "bytes": 921363,
+    "path": "scope.json",
+    "sha256": "0208cc4d38002c537d140b0f2472e74a00852918c4c4bc6725c7b70522007c0d"
+  },
+  "sourceReceipts": [
+    {
+      "bytes": 216784,
+      "gitBlob": "a7a1b7f84fb05e4a291ce61221a7326d2d455f71",
+      "path": "src/baselib/polynomial.py",
+      "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+    },
+    {
+      "bytes": 57845,
+      "gitBlob": "87337a41fd96d36dbe466ce51e3275743900d476",
+      "path": "packages/flint/src/multivariate.c",
+      "sha256": "0a4c770f49673e548b74227d77982dd255ae2d473496f19d37f4115efc2a5300"
+    }
+  ]
+}

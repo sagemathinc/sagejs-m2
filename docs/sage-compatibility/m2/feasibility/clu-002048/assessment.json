@@ -1,0 +1,2602 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "boundedFeasibilityDecision": {
+    "existingPrerequisites": [
+      "ordinary-Python commutative multivariate polynomial parent and element contracts",
+      "FLINT-backed PolynomialIdeal, Groebner basis, and membership support",
+      "source-transparent dynamic/native architecture and native package matrix"
+    ],
+    "missingFoundations": [
+      "complete selected libSingular-compatible element protocol including division, mapping, serialization, and error semantics",
+      "noncommutative free/g-algebra parents and NC ideal standard bases, two-sided bases, substitutions, and syzygies",
+      "Weil restriction with finite-extension coefficient decomposition",
+      "reviewed Singular replacement/provider boundary and optional msolve accelerator with forced-off behavior",
+      "all four native platform, SEA, license, resource, and benchmark receipts"
+    ],
+    "result": "defer-runtime-implementation-until-all-closed-packages-are-complete",
+    "whyNotPartial": "Exposing only the commutative ideal wrapper or a few Python dunder methods would misrepresent the frozen surface and split parent/coercion/provider state. No selected operation is implemented by this evidence lane."
+  },
+  "clusterId": "clu-002048",
+  "compatibilityGap": {
+    "reason": "The frozen unit is 30 doctest groups and 376 runnable occurrences spanning the complete low-level libSingular multivariate element protocol, ideal construction, field guards, noncommutative g-algebra standard/two-sided bases and syzygies, substitution, and Weil restriction. Current Sage.js has a useful commutative FLINT-backed PolynomialIdeal/Groebner prerequisite but neither selected Sage module, noncommutative free/g-algebra ideals, nor the full element protocol.",
+    "status": "preserved-not-implemented"
+  },
+  "dispositionCandidate": "bounded-feasibility",
+  "effort": {
+    "criticalPathPackageIds": {
+      "high": [
+        "clu-002048-wp1-element-lifecycle",
+        "clu-002048-wp3-element-access-maps",
+        "clu-002048-wp4-element-division-calculus",
+        "clu-002048-wp5-ideal-protocol",
+        "clu-002048-wp6-noncommutative-ideals",
+        "clu-002048-wp8-provider-packaging",
+        "clu-002048-wp9-acceptance"
+      ],
+      "low": [
+        "clu-002048-wp1-element-lifecycle",
+        "clu-002048-wp3-element-access-maps",
+        "clu-002048-wp4-element-division-calculus",
+        "clu-002048-wp5-ideal-protocol",
+        "clu-002048-wp6-noncommutative-ideals",
+        "clu-002048-wp8-provider-packaging",
+        "clu-002048-wp9-acceptance"
+      ]
+    },
+    "derivedTotalImplementerDays": {
+      "high": 153,
+      "low": 85
+    },
+    "forecastCriticalPathImplementerDays": {
+      "high": 124,
+      "low": 69
+    },
+    "qualifier": "Finite implementer-day bounds exclude CI queue time and independent acceptance review."
+  },
+  "evidenceReceipts": {
+    "assessmentSource": {
+      "bytes": 9171,
+      "path": "assessment-source.json",
+      "sha256": "58a7ed73bb0337f6dcdb171d0fb894cea1ed688fbc9cc0477d4dd23a6097a081"
+    },
+    "independentReview": {
+      "bytes": 301,
+      "path": "review-receipt.json",
+      "sha256": "9e0e283b3b69dac4367c939ea9abf133739aa55f3941a69cf247534e6992c0df"
+    },
+    "providerGenerator": {
+      "bytes": 5046,
+      "path": "generate_provider_assessment.py",
+      "sha256": "4ecc5c2a266597f9022410c9d9baba6f8eae2c687fc91d838e37f67fcb5c0989"
+    },
+    "providers": {
+      "bytes": 331067,
+      "path": "provider-assessment.json",
+      "sha256": "73a34848ecfc64503ffec0645f75f0bf7382020ecd3f1bca6d82db177950db21"
+    },
+    "sageOracle": {
+      "bytes": 77520,
+      "path": "sage-10.9.json",
+      "sha256": "c26714f1c9824821a8785d8c02e9777d7338023f7e030d0ccf9ea3597aab73a9"
+    },
+    "sageProbe": {
+      "bytes": 8781,
+      "path": "probe_case.py",
+      "sha256": "accf52206db7a7ba8f7c06c380403d9950fbfe96cb7c03b5c85ce5dbc276cba3"
+    },
+    "sageRunner": {
+      "bytes": 4041,
+      "path": "run_sage_probes.py",
+      "sha256": "55cc59d654a20b35483f2032e2d64465a21c1eb8d858804fe40d599e0f53e4d7"
+    },
+    "sagejsBaseline": {
+      "bytes": 56912,
+      "path": "sagejs-baseline.json",
+      "sha256": "c02a8dd6ae54d901cb3f0932483063ffe5664974999b50e5fc5954e9dacbe706"
+    },
+    "sagejsProbe": {
+      "bytes": 1847,
+      "path": "probe_sagejs.py",
+      "sha256": "e3630cf9dcbca698299f34a94b245d77209a0538940ef0e497d3eccae02d3ad4"
+    },
+    "sagejsRunner": {
+      "bytes": 4155,
+      "path": "run_sagejs_probe.py",
+      "sha256": "94eb65ee97bffd6f59bbc9a263bd66fe6ef85a5424bf22a144c2b03f5c58bc2e"
+    },
+    "scope": {
+      "bytes": 921363,
+      "path": "scope.json",
+      "sha256": "0208cc4d38002c537d140b0f2472e74a00852918c4c4bc6725c7b70522007c0d"
+    },
+    "scopeGenerator": {
+      "bytes": 7913,
+      "path": "generate_scope.py",
+      "sha256": "4f5f446b2bcdf29d6aef875fa98db7c46066d3ac4c0b811890b7b189c9c2bea1"
+    }
+  },
+  "gates": {
+    "allOccurrencesAccountedExactlyOnce": true,
+    "allOperationsAccountedExactlyOnce": true,
+    "allProviderCluesAccountedExactlyOnce": true,
+    "benchmarkStable": true,
+    "exactScopeBound": true,
+    "finitePackagesAndFourPlatformsClosed": true,
+    "fullPinnedDoctestPassed": true,
+    "independentlyReviewed": false,
+    "noPartialImplementationMisreported": true,
+    "providerAssessmentClosed": true,
+    "sageOracleCompleteStableAndBound": true,
+    "sagejsBaselineStableAndBound": true,
+    "sagejsGapAndPrerequisitesReproduced": true
+  },
+  "implementedInThisLane": false,
+  "measuredFacts": {
+    "measurementQualifier": "Pinned Sage and current Sage.js were measured on Linux x64. Sage.js lacks the selected surface, so no cross-runtime speed ratio is inferred; the committed ladder sizes the future acceptance work only.",
+    "occurrenceCount": 376,
+    "operationCount": 30,
+    "pinnedSources": [
+      {
+        "bytes": 228143,
+        "path": "src/sage/rings/polynomial/multi_polynomial_ideal.py",
+        "sha256": "a4628f2c831f76e4e70af1c14040394197fe7e3962347a0340e77d00dba012ec"
+      },
+      {
+        "bytes": 218731,
+        "path": "src/sage/rings/polynomial/multi_polynomial_libsingular.pyx",
+        "sha256": "64ae12fa8494ef62019504dd5102530c2ce652e08fff27a074be1e5c31380f96"
+      }
+    ],
+    "providerAssessment": {
+      "contracts": {
+        "msolve": {
+          "category": "optional-focused-accelerator",
+          "selectedRuntimePolicy": "A reviewed direct library/provider adapter may accelerate eligible commutative Groebner/variety paths. Absence must be explicit and deterministic unless the full provider-free path is semantically equivalent.",
+          "statePolicy": "Forced-off tests must not initialize or mutate msolve/Singular state and must preserve output/error equivalence."
+        },
+        "singular": {
+          "category": "forbidden-whole-cas-runtime",
+          "selectedRuntimePolicy": "No Sage, Singular executable, WSL, MSYS2, or MinGW subprocess fallback. A narrow library boundary is eligible only with native support on all four platforms and forced-capability-off correctness; otherwise implement provider-free algorithms.",
+          "statePolicy": "Ring/global provider state must restore on success and exception and cannot leak across contexts or workers."
+        }
+      },
+      "pilotDynamicEvidence": {
+        "nativeCallsByProvider": {
+          "singular": 2
+        },
+        "nativeFunctionsByProvider": {
+          "singular": [
+            "_Z15rChangeCurrRingP8ip_sring"
+          ]
+        },
+        "qualification": "This proves the Singular ring-change boundary for the five-example __deepcopy__ workflow only; it is not generalized to the other selected groups.",
+        "selectedDoctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+        "statementCount": 5
+      },
+      "rowCount": 581
+    },
+    "providerClues": {
+      "byModule": {
+        "sage.rings.polynomial.multi_polynomial_ideal": 75,
+        "sage.rings.polynomial.multi_polynomial_libsingular": 506
+      },
+      "byProvider": {
+        "msolve": 4,
+        "singular": 577
+      },
+      "total": 581
+    },
+    "sageOracle": {
+      "benchmark": [
+        {
+          "generatorCount": 2,
+          "maximumNanoseconds": 795270,
+          "medianNanoseconds": 740830,
+          "minimumNanoseconds": 693890,
+          "samples": 5,
+          "stableOutputSha256": "8d3b116d7f3e2e38647a2c6c9a2caad6a60252cdc2d1eea6b34817948306c212"
+        },
+        {
+          "generatorCount": 4,
+          "maximumNanoseconds": 537870,
+          "medianNanoseconds": 500300,
+          "minimumNanoseconds": 483660,
+          "samples": 5,
+          "stableOutputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "generatorCount": 8,
+          "maximumNanoseconds": 501120,
+          "medianNanoseconds": 490340,
+          "minimumNanoseconds": 467910,
+          "samples": 5,
+          "stableOutputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        },
+        {
+          "generatorCount": 16,
+          "maximumNanoseconds": 556630,
+          "medianNanoseconds": 533860,
+          "minimumNanoseconds": 523690,
+          "samples": 5,
+          "stableOutputSha256": "43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485"
+        }
+      ],
+      "casesPerRun": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "freshProcessRuns": 5,
+      "fullLongDoctest": {
+        "capturedAt": "2026-08-16T19:41:49Z",
+        "command": "python3 -m sage.doctest --long multi_polynomial_ideal.py multi_polynomial_libsingular.pyx",
+        "cpuSystemSeconds": 1.86,
+        "cpuUserSeconds": 36.58,
+        "elapsedSeconds": 42.24,
+        "files": 2,
+        "maximumRssKilobytes": 1145772,
+        "qualification": "Fresh compute-vm run against the exact source receipts above; all 982 ideal.py and 1370 libsingular.pyx long doctests passed.",
+        "status": "passed",
+        "tests": 2352
+      },
+      "peakChildRssKilobytes": 242236,
+      "stableResultSha256": {
+        "sage.rings.polynomial.multi_polynomial_ideal": "ec5639d8a15e005597cb0e61c028fb234bdc8f8d5c4f1721392df4228fbd72eb",
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": "cafab49ce8f7498e4c5258153ab5b7206f304b9268c7167ccc1dcb04d31bcb87",
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": "2f2e5c5d7d4f8c2c863f26a5a53fa7c81a6f062e09cee9683db9ba44b46c617c",
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": "561d92f0a3d59d201a50f793a2465ca9f3e97469d6164bf9acdf5c58280841ee",
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": "195b2b075128e426a7fa5c636f2603dab66ea2ee9e733b1730a5e4e174d841d8",
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": "62a3abf5b5e20df1a5460d173a789bb45cf3e5f05ef60eeb98549eb8e74a34d6",
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": "92b8c1c8257875bcbe155c80f830d859a1752f0cf339cb5b7ddafa930242b1fd",
+        "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": "8106cdf1fa27fcca8eba909327d9f22819987390c24eb9c0d482392044afe061",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": "3ccfdb41d1be0d152c058cdb0e3f8c38593df03b5a81ae9d5deb3c1984a563cb",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": "fc9f95f61b95eba966629331033d7471d216b08ae2665945667238c7079d10d4",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": "7f3fe70f007bdb858d769233024d39c9da05717a73c666a24ada04a90b8d8343",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": "6c34353db516115df25c9773e6f28a2bacd80f9fcba980809913dcb0780175e5",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": "cfc5de46cef4c6dae6d6d040a756d3d365d3edabb107aeb58c00207abf9fc61f",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": "6bc060725f2fbcf5c8a6254e3781c5620abe271070a16a5bbcebf3c22386fc06",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": "2d65f6c4a0861e15362fdeac745c57862ac4eda13b8fe75616c27170be0ce4a3",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": "518abb716c8c0fe42b187da5f73c573702750bd1c15947e4b4c27f170b89f503",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": "35bd36dfbcf766bc2f5d7b2e262135c7d816f9a9f52d174aea81c3c38b4f4b7a",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": "cb7cb97d3ad6d59c96e0e604074e2001eaabf6d6af4ac2c556ada68d86075354",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": "9a84e265ed67834b08f80f13485c15c4f1038ff88fa3341e096a16a4c40fd4a5",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": "1416f26b00b92ded5af478138b70f8113642e3a1e623af4ac6e4e447d73fccdf",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": "1ab5c9f7f5fd2ebcc95d7134cafdb647c1b03a21c505f73a3bcd64176259e6e8",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": "545390ad9985b69bfea4fe67437bbd118182215bbb9c8e0f5c503d66c6a167f4",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": "af21a535f583d4fc0d4afb4b9a51e4a70a1129b29378f45962417d13e863282f",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": "03e6322b9dd932e752e33dc546e38e172d372eb436e32dd94cdb96bc1128e59b",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": "64e7df00dbd5c627feccf0164e44604d4eea0e5bf2a601a904195b4284c17baf",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": "bdbeab481f914c1284e767b30a9c633c59e8a454b2df02fa5905e07050408d09",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": "b1adbc4560c18c162b5f917221c440c318c1360037bece1a3ec41e15e2d26c7b",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": "bbb9bc3c27379c4f7774c70cf0a9d31565f65ac58e0a4be9e52fd27db3ae8bac",
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": "87060a85f957c1caccfe30d9cb46a62ecf54da5f8e34f619550d6f937d068e28"
+      }
+    },
+    "sagejsBaseline": {
+      "freshProcessRuns": 5,
+      "moduleStatuses": {
+        "sage.rings.polynomial.multi_polynomial_ideal": {
+          "message": "No module named 'sage.rings.polynomial'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular": {
+          "message": "No module named 'sage.rings.polynomial'",
+          "status": "missing",
+          "type": "<class 'ImportError'>"
+        }
+      },
+      "prerequisites": {
+        "groebnerBasis": {
+          "status": "present",
+          "type": "<class 'PolynomialSequence'>",
+          "value": "[x^2 + y, x*y - 1, y^2 + x]"
+        },
+        "idealMembership": {
+          "status": "present",
+          "type": "<class 'bool'>",
+          "value": "True"
+        },
+        "multivariateElement": {
+          "status": "present",
+          "type": "<class 'MultivariatePolynomialElement'>",
+          "value": "x^3 + 3*x^2*y + 3*x*y^2 + y^3"
+        },
+        "multivariateRing": {
+          "status": "present",
+          "type": "<class 'MultivariatePolynomialRingParent'>",
+          "value": "Multivariate Polynomial Ring in x, y over Rational Field"
+        },
+        "noncommutativeFreeAlgebra": {
+          "message": "FreeAlgebra is not defined",
+          "status": "failed",
+          "type": "<function ReferenceError>"
+        },
+        "polynomialIdeal": {
+          "status": "present",
+          "type": "<class 'PolynomialIdeal'>",
+          "value": "Ideal (x^2 + y, x*y - 1) of Multivariate Polynomial Ring in x, y over\nRational Field"
+        }
+      },
+      "runtimeCommit": "c896e01afe225270d8d14d1df32c46e44a446b6e",
+      "selectedStatuses": {
+        "sage.rings.polynomial.multi_polynomial_ideal": {
+          "module": "sage.rings.polynomial",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__": {
+          "module": "sage.rings.polynomial.multi_polynomial_ideal.RequireField",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        },
+        "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly": {
+          "module": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular",
+          "reason": "selected Sage module path is absent",
+          "status": "missing"
+        }
+      },
+      "sourceReceipts": [
+        {
+          "bytes": 216784,
+          "gitBlob": "a7a1b7f84fb05e4a291ce61221a7326d2d455f71",
+          "path": "src/baselib/polynomial.py",
+          "sha256": "f509d22cdea0e5f357f9879b7797145ab186efe5cf95877c3d2a3815a7ef12b2"
+        },
+        {
+          "bytes": 57845,
+          "gitBlob": "87337a41fd96d36dbe466ce51e3275743900d476",
+          "path": "packages/flint/src/multivariate.c",
+          "sha256": "0a4c770f49673e548b74227d77982dd255ae2d473496f19d37f4115efc2a5300"
+        }
+      ],
+      "stableResultSha256": [
+        "dbfefca9b3dee4d8eed760b8870dd23d32bdb34f2bb3245676bc261e2a7d5c05"
+      ]
+    }
+  },
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "coefficientDomains": [
+        "QQ",
+        "ZZ",
+        "GF(7)",
+        "GF(2^8)",
+        "finite extensions"
+      ],
+      "degrees": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "fixedSeed": 2048,
+      "generatorCounts": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "idealSides": [
+        "commutative",
+        "left",
+        "right",
+        "twosided"
+      ],
+      "measuredRuns": 7,
+      "metrics": [
+        "wallNanoseconds",
+        "cpuNanoseconds",
+        "peakRssBytes",
+        "scratchBytes",
+        "outputSha256",
+        "certificateSha256"
+      ],
+      "variableCounts": [
+        2,
+        4,
+        8
+      ],
+      "warmupRuns": 2
+    },
+    "platformPolicy": {
+      "dynamicFallback": "required and forced in tests",
+      "forbiddenFallbacks": [
+        "whole Sage",
+        "Singular executable subprocess",
+        "arbitrary subprocess CAS",
+        "WSL",
+        "MSYS2",
+        "MinGW"
+      ],
+      "linuxArm64": "required",
+      "linuxX64": "required",
+      "macosArm64": "required",
+      "nativeWindowsX64": "required"
+    },
+    "resourceEnvelopePerLargestCase": {
+      "cpuCores": 8,
+      "elapsedSeconds": 900,
+      "outputMiB": 256,
+      "rssMiB": 8192,
+      "scratchMiB": 4096
+    }
+  },
+  "providerPolicy": {
+    "forbiddenFallbacks": [
+      "whole Sage",
+      "Singular executable subprocess",
+      "arbitrary subprocess CAS",
+      "WSL",
+      "MSYS2",
+      "MinGW"
+    ],
+    "msolve": "Optional focused direct-library acceleration only. Missing/ineligible msolve must be explicit unless a complete provider-free route returns equivalent values, parents, representations, warnings, and errors.",
+    "offlineOracleOnly": "Pinned Sage 10.9, Singular, and msolve may generate normalized fixtures and certificates but are never runtime fallbacks.",
+    "singular": "Either replace selected algorithms provider-free or use a narrow direct library capability that passes native Windows x64 and all other target receipts; forced-off behavior must be complete and state-safe."
+  },
+  "schemaVersion": 1,
+  "workPackages": [
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "ordinary-Python parent/coercion construction",
+        "copy/deepcopy/pickle identity and version semantics",
+        "stable equality/hash and zero truth semantics"
+      ],
+      "dependsOn": [],
+      "estimateImplementerDays": {
+        "high": 14,
+        "low": 8
+      },
+      "id": "clu-002048-wp1-element-lifecycle",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__bool__",
+          "occurrenceIds": [
+            "98eb4eddfe0a386894b9ce74aa0611f1d9ca3d54d5bc6025f3c61d54a5071cd1",
+            "a32bb845fcf1235382a40022c2a3485cc22fad578fac536bcf96847e7df181dc",
+            "c8980a8808938bd5458266b99cf324f56ef0feb11032a6465ecf9d99da1d01f9"
+          ],
+          "operationId": "op-b73b832288548e3894fce417"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__copy__",
+          "occurrenceIds": [
+            "238ef27d58e8146982d36ad6bb83ea09e50d1bbf8786f18a562779c7ece7cec5",
+            "2f91a37ecd4b646f33b4fe26fabfeb142d9cc97a132077257c8a9901dc1bc39c",
+            "4a40288705762d646a6c18e8d782b3c5909c8a9b05394cb233c1e4590dd32f5d",
+            "502d3147f62b582b4ad8d682c2d49230526565a26f989c73ed664271dead2490",
+            "aac15ca419a930649692c6091ef94065ff14c5ed173e312c2e7ea9f48ecc8fa2",
+            "c60e02d666f6a8e40b507239c110496ffc96bfc6a7b2c5d690262b9145f4a65a",
+            "dee0dae5b22b8e832ef644a678ed439c1b5111e12479772205a782bff6a217b8",
+            "fa573e712c90af66d9658655a00115910ea8df9e705d8305ee379bf72b7dc010",
+            "fe3687f5ebf8cfb59280af0df2d995de72c076f3cd60af86775a5c236528ad66"
+          ],
+          "operationId": "op-59d0fba265135ab6e5c6a97d"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__deepcopy__",
+          "occurrenceIds": [
+            "1b3b4bef14c8b07ea196f6309a31821a76d8ddc7c9a304bea6cd443dba44775a",
+            "21888b5be1508f39d4d29c78adbaecbfce19086f3de2a020ef70426f89c2399c",
+            "549c10b212e27205fb9ae6a33bac2add36505fb7e917d56279edf49c74ca882a",
+            "8bc42c733e3299e07f0030d7fbcb250dac96138bb827bed958a328ed3f075fbd",
+            "fd0d4f92b2b760a1a7312bcd519ad4b9af518aba9aca33d314c8cc5fd3c818e9"
+          ],
+          "operationId": "op-33cbb04e2868511d8822a9ab"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__hash__",
+          "occurrenceIds": [
+            "5ef1cb2db39062738219b7fd62e825653e125d9df9803ce1c0c420fd2172b97b",
+            "901789774fe6ed17ef9252070b67568c7d03b998b79ede8881553df848cc371a",
+            "acf8b98d7a440eddcfe9c9d297bd324df3d44a5aaad25944995bffed7c29a33a",
+            "b0f547cf012f86f36173b75236a7a659dc6d951ad520807c5c06b50e90721818",
+            "d4653ed9811506e827e0fa3924dfff3723f7445bd7526e0941fd28ab7391ef6b",
+            "e53b983d75affdec8abf258be6b5b5efab71534bd5c13dea743f1664b1b9b48c"
+          ],
+          "operationId": "op-f692f0937ac9793117d15c04"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__init__",
+          "occurrenceIds": [
+            "063674835da8114115d837d128cbb09491f6d279d7b3d16a2cb021fd0a7df7e1",
+            "67ff3ed18366e88154ef2f18be9353b80440a68a9ad5430049444aaeaed80da9",
+            "da8c368c308d4cf6632e7e5ac8006785607956429ab6f3d7bd0e9d99c33f5a3c"
+          ],
+          "operationId": "op-195447c76c013ab47d7dba9a"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__reduce__",
+          "occurrenceIds": [
+            "26348f08b0c6b2f70a3b01ea13a3e462a49c0902e40ba6a15cebf0c13b74c678",
+            "31dd3fd53d3e2db9bd42b74a45e4208baf9f06ae70eadae50178445e567102f5",
+            "4c27954bace021b955e20364e49eef44538bb79d532fd06c550ad69294d9ba4d",
+            "5793687a6ed1133b70a77f0e27ede72ad8281b971b51ccf06368067e33888911",
+            "5fdb3aee02e66d4f624123951edd17ba7a761cb692f6ba570e97d1a328120f27",
+            "77d871a72549bafe0db8d6a0ae4dc4b4b74480e8e80ea4c8333b72662687d3ec",
+            "87394c1fb5d73cb0965b6b227fc593f1ecc2a117e58e5659450e786b6b794185",
+            "8c771f38ce54c70b539665a9cfc3a508e1caddf3fa986022403fab59ce17a294",
+            "bcf1d2777a2851d695dafffa4ba48a8b0b09808db08117f54b6782ee9ea92113",
+            "ee8ee8da0dc3e15913e9a61648c5e574afee8a797ad2cad19c283ab718b6e6c3",
+            "f1572fed399b143f5eb894679a42f992b47b7b688314674efa1458c3d80d2685"
+          ],
+          "operationId": "op-946ee7a73a7463ed3878af2e"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Multivariate element lifecycle and identity semantics"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "coercion-preserving addition, multiplication, scalar multiplication, negation, and powers",
+        "zero/unit/incompatible-parent/large-exponent fixtures",
+        "dynamic/native output equivalence"
+      ],
+      "dependsOn": [
+        "clu-002048-wp1-element-lifecycle"
+      ],
+      "estimateImplementerDays": {
+        "high": 14,
+        "low": 8
+      },
+      "id": "clu-002048-wp2-element-arithmetic",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__neg__",
+          "occurrenceIds": [
+            "1b98aa15444a00e05ffa7b4ef3c5d00cf5a36b1ca4407f74cff1f47dadab6eb0",
+            "f001cf59a9c36f80778b338686e0c152778cc63c558abc6d8ee5fc20b6f29981",
+            "f03cefedd68cfd9d8ce6596adbda4c6831e9e807edcb0281231d2959649ecd57"
+          ],
+          "operationId": "op-970a4aa3d5eedbeb5e7bec85"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__pow__",
+          "occurrenceIds": [
+            "066448b15304720b191e0db5dab66c6f04c8e672cc47355912acdfab5dc93582",
+            "13781499c7fb090e4a266bc2c45ade821fe04c9b5e8dbb6e503eb172497a25ed",
+            "1b43b14d75322c294b756197d6c33243631e12263ef883c4e0384ddd332d7916",
+            "1f5fce270d448cca62475ad20fc7e74b2fcd4268f7afcc62d45868e0759b29fc",
+            "22b5a99fbecfa4ca75f84de590bb88a8da046b2b4b88e821f646b39bd22be972",
+            "245470c117a0b7086feac61264324912aae56796c8dd6345239e964d710ba044",
+            "26e659277b5fd67fa4579c98016cad8c47ae04243ef12ece9ec1d3b3c904e5dd",
+            "2a8e5310dc17a18222efffa7661d4bb6c37c1ae11a3817008601d89b71223555",
+            "3aef652740590a05d4c2b091e69de11634486528c16dbd73a5e29bbe3cbaa5e2",
+            "40807b41288757b29e99ff0fe7e61c2aac0fbb62eab5e25d2116a686e922a34f",
+            "4811c3d51cac63772798e84f8221184a7ba937d8dffda4f7dab1ebf165780165",
+            "499f241f1dc957bb4d2fd24a779cbd6d6972b61872a27ee07e02e81f4d232f40",
+            "5129357faf8ef9b1e0f510a4e525df05cc219d3d5eaf9e1bf64188297e2ba5ca",
+            "54b1b4971679ab6832c40db9c30b2a68ef61b50fd312f5685424e54b8ad30995",
+            "5e4984979ce4303c10d7ed96f2f57ce9595bd107bdbb3fe173f1f37ac78284fb",
+            "655bc61d29b5348fbd2f4ea0c2aed984f53b9c9312c4642119f67ae016593ecd",
+            "6eb7318125bb589179f13e633f8316225d2dabc46a142b6d8d930d2a99421629",
+            "7618a64f7855244cc94c968e5ea0dafab33c76a0f5312bd51375e60dc69e076a",
+            "7d8590e807fd96b87da587927ec6d0d450f248d29a90fb768c4d284ef547a93d",
+            "7edbdd2895edf52cbabe7cc0a71bd4a13d28f8df63dab1114d57795aba14310e",
+            "84f37338b53b86e1aaeb0e89c03c64577bd82937f90f947db847ee086fd5e5bf",
+            "8af13f8b968a122d9837c97d8b71b3247e49a2a30837c19162bb87e56e115b3d",
+            "8e5a22f26eeccfa5a79bf2855d06270192b6145bdbab75bee36feae54865e760",
+            "910ee9ce707e27493f56c5ec3e9c2709336440f99ec05f39dcaa67bd7fbbe279",
+            "9737643f45b2226c0def116612351f1ae217da8761877f04fcd03f553ae66189",
+            "99b22d36af6380f6af72f83674f567bf632caf513ab8f984afd48105ca1d24c3",
+            "9b215f3439cd1310bd92a3115e1ed59e6a5fdef3a025ed0fbd526d4794f2323c",
+            "a385f78c2ad5258c123b9a6b28d98e83b59f0be39742c48d42d63dd0d47e4c30",
+            "a9f51ae6e7922199ae2db26163a71732c559dae963d4a54141de15d0acc8130b",
+            "abe606242cec47bb99d9a419b82570c5cc1da9a53973f0e57d317817b1abf177",
+            "b22263fea6000aa6513a01af40893fcfd942d299f3097edb1862aaacecaf807d",
+            "b27b014d363edde76c6ff87288b19e41877a41e999c8eff85d720f3c404eb066",
+            "b600e4f3152369a5c3994cdebb842fc90bebafb9f0f236d2f2f2ef932428656e",
+            "ba4069c2b8eca0f522dc533a7313140e55103423c20501b1debd13c36d4d4af9",
+            "bb4acdbaa2f0fee4c8f1126d400a91c140700db55016f080804e3b60bd5e4486",
+            "c120b6ae349255294bda73f1bc2c90d69bfb35613c4d362c06ee51dad0593767",
+            "c94434d2f125889e131db2d6d59cf87feb976fb32c255c27a0c2f4b44c7bcc2e",
+            "cb93ba59e4c865ee42310a14e83414de30695b5235a115203326954474916972",
+            "db90725b62328f11ecedeab081c532285424561a12ff02d7648c1b40b6ab37d1",
+            "dcd77e28b11705b8747ea84793eac9cf093e7ed93b18d12e05158d67b1031cc3",
+            "e5130ae1d4ce04ac29b90302fed36aca6ba1cd19cce6f4d2a82e8d404b760a31",
+            "e614206f528802190a2ec3f2618f1ad8322304730398bd93d377a81a0bee5f0d",
+            "e7b2c01f9f761fabb426c42e6ba89ee18a1e6eed87316f4e459f9a22814da615",
+            "f6d955bb3250cd9981b51c62e228919b12514c32c2ac1f1c035df7b36cbc4b45",
+            "f6f4a9365f7ce2e4959b126015c79fbcc4efe999b5d9f51e260dd26b135ef88c"
+          ],
+          "operationId": "op-22d9226b5805f7167fcc36f8"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._add_",
+          "occurrenceIds": [
+            "40d6788e05ae52291ba0052132b053e8b03fb5658cde56ff1b90069c091e4726",
+            "86f12f19250f09cc1532602c20e0a17e5a67ebd6e987575df4ce82c0d385f645"
+          ],
+          "operationId": "op-57fe445d5a8aa25694d1a77c"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._lmul_",
+          "occurrenceIds": [
+            "1865b640620a886f459ad160e4467a668a4ac67a94fe21aa7f8018a4f99f6d04",
+            "1b136846bb1e3127437155668955c4fd25a9fb2464df03805e196e77d659509f",
+            "a71c96015457540b59d282fa2ce623287dc077b6fd948495ca3d0fe42c01fedc",
+            "fa30395e9e143862ad1f72f12ea7cdc58d7cbc9a9c22ab4f060ebf0c1b70be11"
+          ],
+          "operationId": "op-cb87045cbfbc7b0ec2a327ac"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._mul_",
+          "occurrenceIds": [
+            "6c67ba9c4e63ca02f77d1054916462923fb499ce7e1d38b2a4c635186575ba4a",
+            "6c9bd184db694e9a3532a06e3ed8406970b190f91edcaa589cac358f000866a3",
+            "80742ce8938e0d8cc3d920203a8fd7fb52dc64e56816255306110faeca3b2a7a",
+            "99633cba40ac4978f867f91521de344cda0f78fb3222b0adba9a9c98291e86dc"
+          ],
+          "operationId": "op-98c083df3dd96afbd367e640"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Multivariate element arithmetic"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "exact substitution/evaluation and exponent access",
+        "ordering-preserving iteration and map-to-new-parent semantics",
+        "LaTeX and constant construction",
+        "explicit Macaulay2 capability absence without subprocess fallback"
+      ],
+      "dependsOn": [
+        "clu-002048-wp1-element-lifecycle"
+      ],
+      "estimateImplementerDays": {
+        "high": 16,
+        "low": 9
+      },
+      "id": "clu-002048-wp3-element-access-maps",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__call__",
+          "occurrenceIds": [
+            "0e93337a87e46c6a0ffd38705fd3a09034b18e50f32f2c8dca3ba3134fe47b0e",
+            "189e17f06c1353ed6ac2863db0572e834580a7f3cb346d080e24996282876b17",
+            "1993579c09449bcdb4c301aa49bbf8424b226fa0f7134d65fa4f3391db7ac663",
+            "24290f1574893251a0a2bc94cdf63cbe97aa2115e5055028be9de18c343a48ff",
+            "2ff90282f0eba2e9c5ecbabf9e19a25a954dd1e6e67d380c7e9dc74e97ca6a14",
+            "2ff9eb8a4a6e8e658cdf575ee2a67e5f3baab94169c19e4588538e14f76981b3",
+            "35c47cc9f8eb20728ec0e9ec22c1b35a7a99087d99e34897adb7c2d726cb8772",
+            "3be8d0fb6b5b262d99027cc0c4791f07cf29fc1030fe44d43aac5c414570687f",
+            "3f45701910880f83538f409e3eb8b7cc1761e66881f0c462c8f0acf8408d2d4c",
+            "3fed426fb8b086bdff769c9f43021d2f7f39e932bf388e2a7e79de989f5e1007",
+            "44d20f084eac193900b9baedda7b61dc205c0b289e9f4c9ff8e53b8532c76a10",
+            "66648e5fe748906a54e88f0e8e83315e08731b39fdab90543ee3b2dc2d714b45",
+            "6cb872c853c73b464174464d0bcf8dc91d7443f6efb879128756127fbfe151fd",
+            "6d4abf6b89fff0ac19ef02d8f4cd41f2082c4d4df6bd54c4261e3d6689a41fd2",
+            "735a7abc81990041006212282a5128083858cd1a9705becf09fcbd8d5da85908",
+            "82c8021f8da1bb422bc6ae24160699f214d6068a0e7021d09e990c4062942cb7",
+            "917d189734138ec1408b00a8be082f0080b6d3cd2ffba48fb3f1a562062ca67f",
+            "92fb358a4095d50a2371d29e2be8aea0f59e32fce64e1cfbd6ffb1790467c4a8",
+            "9e2a334d230b04059a2aaf3ec43cc164050ca49c7c1a1f9b62156607b4e3284a",
+            "a6ec99d630364d2371e61cc18c063291524bb5bf45f92db173ba098f366a80a3",
+            "ae7b758e5c5e5c8edf3be9799e3c72073e92060722d13db9e776d3448dac06c5",
+            "baa2d37dd33a1cca3379dd05928efcc52ef0bfe46e527e4a659e839ee8affd5f",
+            "c0a96fb1669face590579f5911191721e001061ed66d6365ea0170f4f68e97ab",
+            "e0f892d222cb94097a5a551962c7cae1b57964f43a52d60a8cf579cdc313d0ae",
+            "e7ffc10d21e7da0ba4f559b06451f02d040fb60845990fc4359d2f29bf655543",
+            "e8c9ee634490ece71ae3fbb60d5adcae6d5eb1e13ecb50822ddedb0459d50fd6",
+            "f3421d100a7900ee73c9ebc60260c447ed421608001dde1fa68b21fc00bc9eae",
+            "f8bda21211b86417d4016dd4c507f0b7f3adfe7cb830f530f1a65ee9345a6b91",
+            "fd7f3fbb3e4b7764caaa4826f4afce4a7d5dc2d8275657f07c6e6c2e21774850"
+          ],
+          "operationId": "op-4df1e9d3b322540802dd71f3"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__getitem__",
+          "occurrenceIds": [
+            "0e5c58d8a61cd3971497a2af2958967810a7595f484091fc4ad70ad3d88d3cba",
+            "8d6120932d1d973549d69a2d64b2376fb86c044e3cd5811dd183969baae52f41",
+            "8d72733f1f691ddead242e8e119f3367e8c481c60acb56c1ff4fb53384509db2",
+            "90ae7802c0322e94ee25731781ea74545538371f173026b5043b4d2e9216e559",
+            "c85d1e82b6fe3c657a5389de8ae3e967b303442f66f416dad823cb7167bac8e5",
+            "f45d2b7a055997f27393cdad7808dbba8bd62cae6a4048ba89ad80ef74418958",
+            "fcfc1a1b612ec5b2cd2733a0608800c39263190581616545d371f22b75bfd014",
+            "fedf732015dcb31e64e4edd20ea28b57c019529aaf1228e2d7018d475b8441e8"
+          ],
+          "operationId": "op-6daa5762c1c126cc7b9a1d96"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular.__iter__",
+          "occurrenceIds": [
+            "782c37db874e837f35ae980e2456bd00ab27cafbb260b12ad778d85c5c8dff90",
+            "7e0e5d1ba4225ddb9291891c7bee9b03b229096f8ad0da337991503b6bfe5921",
+            "93e501719a9149761e4fe3dcc6450c0943807787996f7595fcfa601570da17ec",
+            "ac550a9d6572651dccb42390c5d006d62b6354e7e1948897981f9e75b40a9f0f",
+            "b6cd1f69e33d5c7b246acd3a406119b04807c6248a83621907464c5f3bfedbb9",
+            "cf5174c2132596039ce257c807ab73d1214fa148d0db6f01ba9a90821fa1e0b0",
+            "d4bb78d1f8be76936add966043de8e9346aafc595c98d2f1b0cd5351f50d7619"
+          ],
+          "operationId": "op-4de466a3c596b19004f26ddd"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._im_gens_",
+          "occurrenceIds": [
+            "029da7548509e889af08f51d6a90e132f6551ba0ac7ff8add1acb06aec4ac817",
+            "0697833b81148d64655ead7e1cb355446436b27f3ee10474b73a054895515602",
+            "0735a7fb68b7b024b1f6557390d962edf3c4a232c721ed6e5d2a61879e3f7192",
+            "0a5896f65ef3bda2457480d19e754d7e6a16b6999864243a01cabcf3ada3cc9e",
+            "229cc7e54da45774b0236d823b9ec522ff8ee0c855a1c85c358c4c515f0a8b2f",
+            "3ea46dfabceec84ba5654cc0b94afdcb50f76598ed5b214b8f13c7ae8671926d",
+            "4934b5fab7bd31fc3ac02cc04bfd9447d48ba9cd77023bf728e6219e383e3b18",
+            "6773dc3a712fa90e618a6d5ca35a0db9830ac015c6c67c8826f08670cb126370",
+            "7a0a41b63b0a44787d16e003410f94391808adce6ebff2d6849a7cf4e47ae64f",
+            "95fdddf981f14ed1939e7da7f2428fa1e77fda76fe23d6c5ef6ce033814d04ce",
+            "be542a84725636b1bc68d5ac5da821d5b6dcd24210d10e34750254c868dd04e7",
+            "c5d324c771c60f0ff466b5425911a8674ca96404392e269eae2c8db79c4ac39c",
+            "f09b9413a7c2ef8906b6f7026f8ca361641cf561ef3d371b11ea938179828a4b"
+          ],
+          "operationId": "op-6a3bdc523250756b2d736b81"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._latex_",
+          "occurrenceIds": [
+            "a4381887bcf87b6cfa90153d2803df7e63e634c76596054b41b2162e0fdc2d27",
+            "c4e5a4783a3c49cd58c383f18484b086444176e4a9918719cb9e5e590485a47a",
+            "ff69b91d15ed9112db998e5e9fe1e4b0dee2cd162426b2fe26aa52712a90ec61"
+          ],
+          "operationId": "op-52d6a4c2b1d308e0da1fb478"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._macaulay2_",
+          "occurrenceIds": [
+            "4255ee290803e62555a259f4066b6dd7c209ee2c4fd456febbcfcfdadbe93535",
+            "54324dcd2234319b2c2874f47d46f9286e2abfcd7220228918d7bb242ba5c676",
+            "59f87e6b38d5397090651c235777d477db3c8fd4be1b897fa7be7f97a800d10c",
+            "62e4af2a052136eff73c69a9fe190148d50691d4776191930a1c91484c82106b",
+            "66c4c13affea800ce13a9cbd5e1205e33ef926c6a6cb38101d23cd2576e3c8de",
+            "6d1a3a114856bc4b086461e572f1c64704139d9911512dfb26da1dacb80ae075",
+            "af3a234139db9a0e4b7e508aca395c0fbc49b47c9e4ab2ef5c7e21cd38f8bd3d",
+            "ec9d7615d320c7ac8056c695db6754413195f4badb978bcf4915c4f7d5c1df62",
+            "f949ef5c9c8e75ac0a473968e775a9e66246feedba8220d2cb6a91762a068c32"
+          ],
+          "operationId": "op-a09247b32a3fef7431d1ef46"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._new_constant_poly",
+          "occurrenceIds": [
+            "6e1a4ef5532f6d730143418aa5fc008ca72b935167c2ac717ae30e0fdc75caa9",
+            "af5130f7ee957e84d8fecbcf84fd6a835d1faf53b8f175ed0e39dce75a14a886"
+          ],
+          "operationId": "op-e3bd1b98cf3f17483b408b4c"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Element indexing, evaluation, maps, iteration, display, and constants"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "field/nonfield exact division and quotient/error behavior",
+        "multi-index derivatives and chain/linearity invariants",
+        "homogenization parent and degree certificates"
+      ],
+      "dependsOn": [
+        "clu-002048-wp2-element-arithmetic",
+        "clu-002048-wp3-element-access-maps"
+      ],
+      "estimateImplementerDays": {
+        "high": 17,
+        "low": 9
+      },
+      "id": "clu-002048-wp4-element-division-calculus",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._derivative",
+          "occurrenceIds": [
+            "2617b9effdf78acdb568c7ae4b9a511df01f4e73d076825484d68ba7243670c7",
+            "3b3f0225f336a229523b623dc343976f6e25e8ab578e1162fda869767b121b67",
+            "674fa5095e052fbe6ab80e3ff5a8a3e9b51d47ed4ed7b771dde1ea2b8abfb56b",
+            "9cf136fe94b2317e56d656f6ec224bfb8082f7926d06692854b90ddaf8ba400c",
+            "b468ac1b8b29ca981c9d25ecb92702443f861f658e4250a985c66f3a044acb3a",
+            "cc6e1603854d9205336623a1cec669e1460cc688d647291ac6dd576394f7232e",
+            "e41d58c74a02497d0116f505428bc70a4dc5d2cf96039a2c815ebb60f95c0e20"
+          ],
+          "operationId": "op-756ff357d5b3800e04755bf6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._div_",
+          "occurrenceIds": [
+            "042d17c5baae1cab1c1986ea72b4875d1970bd6634a3f215bca8e1ebd8666585",
+            "0aa0d04090bb4818615ca5241296a3e74f8d11482ed386cc5da466a8e4762307",
+            "13b5a36594397c8d4eb1f82819535374065610f93c0f720ed85c242c5a42806a",
+            "147c61f4477956839b23eae8c5968f434aa89763a76ce068f51fb1947f8a0365",
+            "4277a49a749d85326f15a50205283ffdf42c9882ce365f1dd3c8740ae27c7053",
+            "46fd87a086ba8a59bc0f6695c916a5c4a0a88e6a17415bc4d953b30a66adf16a",
+            "497568c455c47592ba08bfd1bdb5b1c55f47faf48a4ee18531187a3bedb478a0",
+            "4bdfe6251b55a7eca692cca4b413c1e190b621adc2e074c44a135a8ad2084feb",
+            "53204639bb583c061ff776701f96854fd4203e780e3e962acc44ef84f8b9d52d",
+            "5620c447a34f16a61052fc547c08adf583aaf5142049342b8e48de3f44d0bb85",
+            "6a0d0c9a5ad634e2fe4dadf2ba5c88de81586d7e9db763ab7a8b929ca91cd3bc",
+            "729bbbba23f38b160796aef1a6ac8fe11924b27d525be3d772d301570586385b",
+            "74700ab7f88e79e1db3b0737ad0048697a7f5a33796c2051d954e4d2ad50e409",
+            "8360de494ae2bac96696c05971ed19e480a8842c794bd8d62e1d071f732dd813",
+            "902bed3646bbe8f73b6099310dd4cb07ab039752ee30674977485df40576c9be",
+            "95851855f419ab8cc358974f76f12bdbd84b8d5d46c9137cd4166b3d21ab91c8",
+            "a1a61bbbc771afd427408fc0ecda372be5033db2686a8562953de92002912a64",
+            "ac210e5a6b3fed3e88048ffc8d67763d2ec3dce1f7b29aa1e3207d23e344f45e",
+            "adc3646174f945f5f71da618854dfea03e6a6d3ea98a439e4d9860bb27eb7f4a",
+            "d1c9eea6bc06aff7886a7c1df69a90f44e8832212bf749ff5b4596b5b799b10b",
+            "f0a2174799cac6fd81c6e3b3d299553b994ea1b498a3c31112b0ffc09d6a442a",
+            "f0ee6bbb59c66d224dd257f763e35851a10eedf41e9413bb667b887a14066b04",
+            "f7556cca9eb4cf52642f3b6c6c113c9370ad669f8ec47240b3000f3abcd6facb",
+            "fbfda2e3c4424d68ed5c3142eaf657361059ecec25e40c43b436aacc7b30ef50",
+            "fd3153a6c1cc53c9c0f26801b1d2171a0e65b4b83d6c02fa90a35d2ec0b39275"
+          ],
+          "operationId": "op-97f959c9f8b24efa34fdddea"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._floordiv_",
+          "occurrenceIds": [
+            "016a4f8e1362b8f8793318dacf2a28886e4de1834a06dc984b97f7d3eafe24be",
+            "03f6f97ed076737653a73999492927fd419787f20bcd90c41bb16819e53f1fbd",
+            "0e571e76484e19ab0f68b0a6c927d3d30ce6923e36520f021f1752279c562fa3",
+            "17c30d0cfb619c15f158ab87d25c3af43bec5c2e6e515fd6a888a163e2c3586c",
+            "1f73a2b49769288827c47b10d9c84b294a0f0808906f68c76952a5389c6f5bca",
+            "21dae5d96d017290df414ad27a433a6a97b256134910d58bdd8ee3420c059055",
+            "380711197e18a85102191bdc01b3186fc27b421f5c39b0ba2745100b7d55497a",
+            "3bbe48471859083512736fcb6784dbeb52f3d1a9a179a12a95ea4d884e0c3a19",
+            "3cc6a112ce8132162ed15e463c920bacee31a3c7902250b939a15a2efc3305c7",
+            "421ac1cbafe76ca3aa939a523654eedab1bcb14a6cd506d2fbc9ff91c17a5818",
+            "457d81934c3012ed28cec1807ae662075a8dba8c73271a7ca6f6735f2056c4c2",
+            "5211b8294a694b307616b2779d7c16326880efa1afe1287a360544be9cdff71d",
+            "5ceb818833431f15add4a9d87997cbecfef8e6ee2d0f1931dde023712fcb4e97",
+            "64f4155daa12b6c37b62967d5802e0b31c5831da98f30be4a7f0403feb077f17",
+            "6b216888896be83566d6286c258f4b5fc72ef94c1d4bb21b721bb2968561cdef",
+            "776086529292da56e950a0cef78847347ba79d84b2ac5d55232c5cb1b09a84a7",
+            "7c2861ee43b7bfdba5b815f58d994a9ce8611e1b2b43f8f1911d3cab4b9f6d45",
+            "81af0a45fe90fe8af232b0b19777b84327be9b5c65d3fd3f328d3aa0e448cf85",
+            "842b88507bbbb25822f19efa115b3213fef3db6328de4ad19495d6ddcaa95a98",
+            "872e3dc16c4089722835d4d9b21f5c208f060b868493a5846d7ef4921bbe0655",
+            "8ac4757f00487efb8e72184d3d4002a9d842492282a38300e773434ca29f6656",
+            "8b8d91e16d2d0989102e805d16ad4a81d8c41b7583be6acbe96e2bcda3f9cfcb",
+            "91dd9499e48de9cd8c847ca71af66cdc79d0776d40394d9af21d4a54fba0b0bd",
+            "922b1602e229015c31438fb20e8d7df2852b5368a08c8f4f965d355fb0c9df14",
+            "bc1e287dc3b21da8a701c3eb0d99843ca0048ba30d61c66ba5b0b3638b72ee9f",
+            "c7b0a920dcf041de43c18cb90dd3bed7afadc235d183c22b94dad11b7fcfe192",
+            "dd9491ad5db68153277a475f48ff6c04d2193ac66c0353f682d8ae526b96f5c5",
+            "e31a3fe7bf4251e338c56f1a5f28fee24023e8d378976a57c46000284f550f9b",
+            "f14724f8aa06c6373fe2059e73c02b58c1df7b30acdc86d27cb1aac13fc34932",
+            "f5f83e3bcde3195c2647dfbaee64c4b4b38205c297d9fc51b7e510c2c73b8fcd"
+          ],
+          "operationId": "op-04249949174f72d790ab423e"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_libsingular.MPolynomial_libsingular._homogenize",
+          "occurrenceIds": [
+            "0906382a202eb0df570f7f3bdb24ca358420ff28b59b08c20553919a77c7c0dd",
+            "28c44355704245e6b85b4689fb26b98d74c4cb9f6c7ba14c5725f2c27a9f1be1",
+            "5d5a9fcf09b563b3996d21c2b03af2b57c332b0ef1a8d3d967060ae49599f36c",
+            "8f6faa98bebc1290abbc03136c0d7b5524b13da3c2b80955ee83e2722c74944a",
+            "9407f6dabd2338b14ed2ab31253470a5825168af62b0aa0df53e7cb600d952b7"
+          ],
+          "operationId": "op-35a0db9ad22395b633922ddf"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Division, differentiation, and homogenization"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "Sage-compatible ideal parents, immutable generator sequences, equality, and membership",
+        "exact RequireField acceptance/errors",
+        "commutative ideal cache and ordering invariants"
+      ],
+      "dependsOn": [
+        "clu-002048-wp4-element-division-calculus"
+      ],
+      "estimateImplementerDays": {
+        "high": 16,
+        "low": 9
+      },
+      "id": "clu-002048-wp5-ideal-protocol",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal",
+          "occurrenceIds": [
+            "02daf48f30875ae679facb65f4b1f7991585bea57dac183df63059e01e15e09a",
+            "06a75c9ce416934222474d0b3f21b3cb0bfbc78476d7c5b72f5079329764a309",
+            "0c55c55dadb35a6cf1fbd3d19f835764956e2246161d3f3a3cefd34bb6f0716d",
+            "0e295a9448098c462ebaae4a6452ec12d18b859a655214aaafb3ee8f050a0967",
+            "0e84db0ed58319b9bb5368df6d8c6297dbb222ea6cb209c139e1f319868f47f8",
+            "1eeec8d488218f7f6d9dc2320068160bc9ba2011519c3c0ea97d816df6e74389",
+            "1f7c9c3d8711f876c6d370330b034d2d8ac2c8815e774de53a0f2f5028e26a4d",
+            "20a513ab3de216cd27f1442219443305a8bc9875c65fd31218946e71f1731112",
+            "26d81dc1815955e5ed70c738b2a4de96057a9d53316a55c6e15f13deaa2e4e65",
+            "2ebf480a261be4d2d006aa75dd8ba7a4e62501788be814ac1cd4ab19e9c925fd",
+            "2ee896e17f0912d9c5477f392f17cae82466bf79beac3c6a1f950bb79c26742c",
+            "303e7d076e60669389b766369cbb12b018bef58db793298195eed9ea5b5791bd",
+            "32c04f146dfb346627948f4ee0610a487f61d9b15f2147b831500f3dbf6f6f2d",
+            "339558f2816e5c423fde6c018eb5875d1cb78c134179348a7dcb77b1328c86be",
+            "35d06a2fc975b0b9fcec490ea66e8af98e76a4380c5f4d293ebfe6e51c87102f",
+            "39381c09a0e366cc36a811b5a7b8719afb8cec58d3d41e1f6af83aa5c543e321",
+            "39dfb8e5ebf20f6989a915451aac8270c56c24bd510a686721c5181c4ee029c0",
+            "4002815517b48b48939c85d3c050649857a58334049cf2e5bdedf50fba69f97b",
+            "4078543ed2ab4fd1fc3a722817ea4a0955a3db960a4ff091202d7ce948c8ef57",
+            "414600c7bceb47ef119375d6132c4ab7823df57b96e1ee3467584040abb9f541",
+            "44de032339685480373044e50822f17a6c63ef25c7e37d3e78ef40621aca608c",
+            "47429bb00f479d7bfdb66e0beca0d4ec998bf8ec0c6fa40c59927bf38cd45da3",
+            "482ce7195626851c7c49d8a40fbf178f9385ab46edcb924f58579f03c19be01e",
+            "4db02843e194b56af7330b80bb1b1c3194c199814af434dac60b121a5f8b1f18",
+            "50048b3f54f66ed9825edf2aa3e875b9d300a6ff82b7fe04e8e5957defe721af",
+            "51128871192b47134335a75cda0eac102711e21ed0790af200754b9f3d50ef16",
+            "53d5c47b612879ba55980e3893b1b56b4628ec520be85934e0b493a3844968aa",
+            "624c96e9fc3e97b37e3e0518af375368ca346dba1c8475b5dcb0e045ebaf7625",
+            "66dbe652404406e3ce270414f68f2844bd1bf3e999a7a6c47dafbc20f9499512",
+            "7028f1f3a38dd67e60b8fff003ad90f193f5872b5884533e93c0a0aed7245e7a",
+            "732a18e9f2033cb3b67a16a4c03a690269077a3a6bbe7fc8eb3c5a8510eb52ac",
+            "794c65b045dfe637b99c4d294ab81cb4d1ad28c8d5df53e6ffd6188083e57ef7",
+            "7a321306ee67296c2e9d8475514b3ceaa0b42e188b88d7b285240b96e694bf6c",
+            "7a39b099377494b0bd4e139d384f08f5b1ba6f2b8c319bebeefbdd5659334156",
+            "7cc1ee76092e351314751f9d2b8bf46cf183f4c28d3510ecd1faf060634c788b",
+            "80ae0c794a3becf6e76aee1ed42bcc054ed9122ec7b84a1637f4817fb932d2c5",
+            "94f160e5d6cd888b9c2fbd2f23a2a3d07a24753601a69ad41b4c751295736068",
+            "956ddf9feb4f42cd74c0ab844278fab87be1dad82a50e09efd85b6f1e00ed8f1",
+            "98d5e4bd788d3073244008cccc815dfc7c072ca92c9e427d11779874faeef592",
+            "98ee44fd0dc5d05a08b1c58227734ddea5565eb87c17dc42ef1fb5fb7cd9696c",
+            "9c54c0ce4084d4da7b6ae8092b8b669fc996a517370677f706b9b9b911e57398",
+            "9cdcca4ff31d2baacd8f46837d78615c646b7978088bdfa3256728def3f9ee55",
+            "aca14f7fc6d05a4277585c8c09f0b8d497f60da9c8e9c4279daeba1da7dbcf8d",
+            "b1f0bac377f106849a011ce5c6fb00d3acf7a83b7176764eec532cefbd6af865",
+            "b2b05d1e33aef2e4c0f51e8eb75e039c53f55768a6a5a7e23007039bd398d01b",
+            "b59895f618ce1cae32719b2911294c6d73b86685ee026862b59691729ccd25c9",
+            "b9afc88b2639f06c71af1b016a5d8a2d64bad2cf6bc58fa5bad5f57580965723",
+            "b9e027410204ac12194294f7a1611e6da4c14a1876e7556fcbda4f2f8461cf1c",
+            "bb08a61bec3c04314b724c83ae787388dac4b3e6d36a9ef3896e9c33bcead627",
+            "c1654d69c566dbab96b8ba093a951ef1fbe8fe69e10c8cedccfc01fe3c2e6dc1",
+            "c3edad08345d876240d7878f8598d7f3e184ec87e3939f62e3edf466f93ae86f",
+            "d3a5b2b1a9a28a7235c830b9eed03126b970de16f7511ca9ee2b703f4153717d",
+            "e328ab444fbe1904873347e340d15231d26bd561da6c413957ab551398d6e82b",
+            "e59606032a609a7683bce125ad8138807cc30392dc16064be47c44a604f7a8a4",
+            "e6c3e273a121653324cda1272f97b07d8ebad1c0819ccdb1f52fdabcec2be090",
+            "eb7e8b4fb7888d47458f8bfa6d0aae549b49c6fccb3d20a34df185bc40a05b75",
+            "fc6c90e31b249ecc8c744fd2e69329bb59b891911f4882dd06cdc8109b63b4a8"
+          ],
+          "operationId": "op-9a2c432f3a6bcda04014d279"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.Sequence_generic",
+          "occurrenceIds": [
+            "1a25cb26e8ad46a3471ce4d0d763446da6ec2f51569e2b90af65d7cc6c9edec9",
+            "30051603ea9cacb69a6f1974b0656d87f0eb45ef45b591395cac78391fe9e102",
+            "b3aad5cec4c8381d0c496c59bbc4f9e0d9ef39e5167e3dd5bdf7035faf82476b"
+          ],
+          "operationId": "op-1336b30c54caa55fb9ee02b6"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.RequireField.__call__",
+          "occurrenceIds": [
+            "28744d17ed21a6436a8d27618c3a05c847a6d25a0e34954137a2c716bd37af47",
+            "28aa4f31430523ba089563e2e598245db6338b5cdd63a93814a01af4af67d68e",
+            "5aa5b04306a97d39e7a0430c4e09f3f851e28d4f9741c9adc3176b195c3e337b",
+            "67320fa1503220db0ed816f8d89703ba77524a3ed8f78645e649c11716b9b2d7",
+            "6e064379500b38581f2b99c685be893a16cadec2b14be9e6ff72317f577be0b6",
+            "807c5fe72d71fa6767d916613733b00f2776d440e1d991f733eae31a112f2ac9"
+          ],
+          "operationId": "op-ab8f717c7b4ae729f11e0c23"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Ideal construction, sequences, and field guards"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "free/g-algebra parent and relation normalization",
+        "left/right/two-sided standard basis and substitution semantics",
+        "syzygy module certificates and exception-safe provider state"
+      ],
+      "dependsOn": [
+        "clu-002048-wp5-ideal-protocol"
+      ],
+      "estimateImplementerDays": {
+        "high": 28,
+        "low": 16
+      },
+      "id": "clu-002048-wp6-noncommutative-ideals",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.std",
+          "occurrenceIds": [
+            "120ad863dabcd9c25a76ef9fa9534eec2ab4fa79d73648b938a867372b9d0304",
+            "1aab59e4cd46eea72e98547a712ac1001d42c636436cd61f0a3c743eb673349c",
+            "4d81859736c0a9d336b29930d1ecb4db96ca881cb0f568e189e0b5ba549f8e15",
+            "55a3bec10bac9767e64d87a183799bec3951fa117c6a1601f13be4c163b52f13",
+            "75fb009f2b8c1afd6d6bfb491c4e2dd60f67edbf006127edba9782d7a7cc1bb2",
+            "784966a3ae0fe363b18885b120ed9ec1825d245bd4e20392bf68430886306ef5",
+            "8a5528f527ad527cdbb7f2cf55b9ea0072f363ff2681874e7f39eec2420d8977",
+            "9436c06ffabf3502c6a47ecf396bb6c6c27d5d94f00ea4b7131cf8ffda033484",
+            "96033faed696ea4f93cc56de297f069046a5f573ac96f392c4e4524f178fb152",
+            "a31f5b4409526398c0e1fbb9061553e29128faada629cebadd2719c79a4ed6b6",
+            "afc7a0f6691e5bbc300c65af68d1cc1b1dd43721c59b047ab85120ff58b9ff32",
+            "b0d63c3d1ba529e9f95a2f21a270ce5380b05cf05bd8fa79f4e183bf72c0f6f7",
+            "b66f1c8a9633bf540e22f63ff0bf66e367953c70ec3057f6f5dadaca8c49f4a6",
+            "cd94b005bce1b22c992ffc820ec03a0631d8edfb14d5ae6c09da6538ac89ab99",
+            "d05098a6afe1c99bb42f1f03c87c4c61866743c146440c6354bbb5ea7bb5ead0",
+            "e29e2815ef3a6bd829e952e8cb87f1ae0aaefe33d469124f614fb2d10cde79a3",
+            "fd8d71abd7caa625894bdcb1dd69efb2d508d602a50b6c41c4bc65a363ec5526"
+          ],
+          "operationId": "op-696fa62082281db7fc6abd71"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.subs",
+          "occurrenceIds": [
+            "01634530040b8d3faffd7b1511f8589317ca48e246e2fff6b624213812641ead",
+            "19b9676a5f40c0b4c1e8bbb74db40326cd16c655cc08b7f25548dbb3c8f3f17b",
+            "2e678651e3726582e439db8f73a2552476ea61367bca265ac32ca9a0f29f9be3",
+            "512993745189c700e25902ce851f0a56c96189d814c355817f26f4d44d13c088",
+            "5a1c966bd2a4ac91ef4b97a34ec8e0e92bcf0b3dd83d9139abdc015c754ef64b",
+            "6a08f60d0ecd992fe3a196251ffed9af844678c1accc52634672f0ce665c927c",
+            "6ba52fc638e8556489c80bcf54a343da7c230b106a2751284ba00b0d0149e11b",
+            "77d944537deb2153cb7282e792d869cf8668ffbc3493bd3938aa44a7d488b3a0",
+            "882b871d8a258a60d66a95f373eca8fbee42862623db19ca677fa5c19fd5cf3e",
+            "9674454d580a8a9efbec2cc63bf9c0b10e12ac9b19207c6902cf888a9ee00328",
+            "aa04c047b96eab6942530ecba25a4e522cabce727a32463a277fee08aee6ed4e",
+            "aa4c467075dc998e1619bcce9b85150f17295ac2a51b65cf13215d658c90095f",
+            "c50f08cda0128fd102f5051b7f2a52bc3d05f627037e6e1e7b0f52ef630e56d3",
+            "d441b0059a081b5b8ecc68e7a86587ee11bc862270f3d72223c72268f242b820",
+            "e838357360d0bc2ecc0e9c48c171b4178540abd9c371d24eba9a667444f5f011"
+          ],
+          "operationId": "op-a5554031b698123588dbe014"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.syzygy_module",
+          "occurrenceIds": [
+            "0b208b125660fc31da5c287d8bdbd300eeb32563e84ed2591a7b011e4ad3301e",
+            "411743843fc0c2e92598af226710e510e88ea8d637f630dfc03ab8e7987564df",
+            "72dd08d32b1109dd20e6d17030d2bc01e563a43f5a5d90ac3518776d77e7d82b",
+            "8ae7b5e98c08d499b168c13d0d99aa0195333db74a6ab60e6bce3a53142db0b8",
+            "a523530876cc8694daa0f42fb1d24ac64566160cbbb04ec993f96cec6915c6d1",
+            "b375c202326a93229b23d4c87ca43ae9341fdefdcc5738965a59327dae1f755b",
+            "de4509390da05857994a7acaa127fb7c5e8ba300cbb5048abd17c971acd04418"
+          ],
+          "operationId": "op-84f398023808c0b80d3a4860"
+        },
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.twostd",
+          "occurrenceIds": [
+            "0b5b35e073b155450537857b932c3318c1144e6c5e6ec57c0d165c24ff7e2e9a",
+            "6a11db8f53587a13c97bd83b9fbf83bce6507864066e63ad4c4af2d909ceff56",
+            "a01150f55c76428b3f63200fec8870e2914584ec181c69c0668e6c31a23c515e",
+            "b772496b14cdd7acd928a5286c2df27f9c455485d701c7707d7c124a65bf1923",
+            "cd1a37a9995db9b4937876bfc9818d031fcf7c5669570e63cf349ed5e2656489",
+            "d57d8920f4bd5a529d06d78a1cfe094571f616bcb9cbaf4d21a0effd2be8abf2"
+          ],
+          "operationId": "op-88b88bfbc9e92a11ac139cb5"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Noncommutative g-algebra ideal algorithms"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "finite-extension Weil restriction with coefficient and parent certificates",
+        "direct msolve eligibility and forced-off policy for all four focused clues",
+        "complete provider-free fallback or explicit deterministic unavailability"
+      ],
+      "dependsOn": [
+        "clu-002048-wp5-ideal-protocol"
+      ],
+      "estimateImplementerDays": {
+        "high": 15,
+        "low": 8
+      },
+      "id": "clu-002048-wp7-weil-msolve",
+      "operations": [
+        {
+          "doctestName": "sage.rings.polynomial.multi_polynomial_ideal.NCPolynomialIdeal.weil_restriction",
+          "occurrenceIds": [
+            "000c8b2747ffceaab1bb03cfaf08c7b965b658dfd52ce13b49fbb9fe45339867",
+            "09ab50c4edeae89ab2ca5ed94e2c5a215303fe05e3177b2a8d4e071585e12d45",
+            "0d56127d32c2208cafeb34d3f6295b53fc378884bcd51c3ab927435a762de6fa",
+            "0eae6a7d012002a9714fc48849fdbd2f732456df778b4f376f867564f14734ed",
+            "0f40f8d8f36a545b771ff8a823c975ce5e1658226eded8057d4d1e484784c4a6",
+            "14bcf843a66ed68762a0e27136e531c2bbf4128f84cb44e32249613d15760ec8",
+            "151b7c0c43b35918d420ca7fa5e3a7987e01d7c3a43c87eefab1a82a0e240873",
+            "1f9c5e7348ab4f52c0b303b3cd4e7565a85fbcf02a5dd1f11925856d337d6d9a",
+            "2b13b23594325ae3bf9709b7c129876fb69ab19276d9180c73e8e1eb59fa73de",
+            "36783d2b3494d11c9fbe462709a8e814a30e3f48778e2f853245c41b7bae8efb",
+            "36ee891040b69af70d36613b99342938c99b6c9a3d5c8582c1083885dbeb590d",
+            "3bd3a8c7dcb9a9369a5286269d087b513c74d179c5354fca21e9bf223a32c594",
+            "48eecbbab6786fea6ee25e78fd0f9f27403b1524c715f8ecd90ab69cd48a7b02",
+            "4f3a429af0e42972b5da93333777a0c69a3374eac5bce3e192839e132673bb5a",
+            "54d163898d34915351b851be535b19dc145c6726f1da4ec714ac274b7e42236a",
+            "5eea597f75bc999cbf19656b4279530cc4713b9c1a7b97752ef030a5b0cb22e3",
+            "6a1b4990d31c23ae4184f2bdfadc0bc4e258e6a96be5f2056cbfa3fa39059a8c",
+            "77c45f1ae4f443f5cb8083984c7387e463876913ede93279ef959f9d3ea838d7",
+            "821f4a22b6a95460d273f9dd06c550a65ed7d6770de3cc5a453b13737959e946",
+            "8fb24bf7bcb180433c579db2329217bfdb59b7dc695383d73ca3a1b398a1e50c",
+            "92a1cbe8611b39b34cfce0122d43b3a8dab1ccf6bc983ec874889554aee39ec5",
+            "9e5a946dbd323eb1756ff212cce8b17b09465d9720d96dc4344afe62283c43e3",
+            "b2b1dd320810761beb6ab01e50629e18dad086bd76fb7fde5695f00c00fb3f17",
+            "b4bf2b8883c6a9021c4be3fd5b0fb69099ce00262c0670551263ee0c0764758c",
+            "b567c23712e29d328879924b69150ee3582da00804cf9db8a57980a1274054a1",
+            "c3cad354c9d1ff18ef99292375ed1f65950c359b960df3de688134901e1ff8ce",
+            "c50fe9a899f845b100fd3fe54f8109d230ffe3ed54815ab20700f10c8556ceb7",
+            "c79442c7e07ed4854a7293c00b3327dd3fd732560d35b5b0134acc8773cdad64",
+            "cff19b8e7fd323d233d8732b4d2b5825212209847b3d01c860ce6210ed1bcdb6",
+            "d2c0b63fa9c4f0032b086501686f3ed2d8fd4382dd7d1229f4350cae99b86c70",
+            "e0248af7ecfc777250abff2d1665dd441da5968e3f58901ef1ba1ce7e70c844e",
+            "f81f7243e7aa12a63af89d954f1f25c468f1b9c0524321946f06ea4b4c5b21b8"
+          ],
+          "operationId": "op-75002bc8706b3de777ccf372"
+        }
+      ],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [
+        "backend-clue:06d4b0173df3cd088005df79",
+        "backend-clue:4c6e2f8bf461f574a5c5cf3e",
+        "backend-clue:63356f228f38e9cc27112948",
+        "backend-clue:cca319a932b6d210709dfba9"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Weil restriction and focused msolve capability"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "all 577 Singular and four msolve clue dispositions",
+        "forced-off/provider-free and success/exception state-restoration receipts",
+        "SEA assets, provenance, licenses, checksums, and platform-specific capability manifests"
+      ],
+      "dependsOn": [
+        "clu-002048-wp6-noncommutative-ideals",
+        "clu-002048-wp7-weil-msolve"
+      ],
+      "estimateImplementerDays": {
+        "high": 20,
+        "low": 11
+      },
+      "id": "clu-002048-wp8-provider-packaging",
+      "operations": [],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [
+        "backend-clue:00073666c35cf06260825b0a",
+        "backend-clue:0132e0a636fcd43128af225f",
+        "backend-clue:0184888ecc2b4989806ca41d",
+        "backend-clue:029edfda6d6c7c754db2a31f",
+        "backend-clue:02dabc25221ec33e4d375ebf",
+        "backend-clue:036df78f854c5e3a513e4fdb",
+        "backend-clue:04162c560ee7260c0e2fde69",
+        "backend-clue:04b6d2d424338b76a653330a",
+        "backend-clue:057eb829ad3e22bf6abed395",
+        "backend-clue:059198cb5c71c6eff2775f05",
+        "backend-clue:05f7f72a1b32d36fc2855a92",
+        "backend-clue:05fcf6e939359aad20db2cc1",
+        "backend-clue:0633050682c2231c32334f1c",
+        "backend-clue:06703465f69a612ba19fa861",
+        "backend-clue:076d700933a38cf1d1f8012e",
+        "backend-clue:08073fe3e484c97b5b5279db",
+        "backend-clue:0856eb426aa789275c6ee110",
+        "backend-clue:094a30cf263bceac4fd75e43",
+        "backend-clue:09778b230f2e798c9d912160",
+        "backend-clue:099ea91a0994e7e5ce7f8885",
+        "backend-clue:09bd5f44fa6f7d84e0c63952",
+        "backend-clue:0a29a5d86d6456a54489891f",
+        "backend-clue:0a8460d902285ed8df1822fa",
+        "backend-clue:0a84c8fab01be56969d8b7a5",
+        "backend-clue:0ace450cc30164cf224b747a",
+        "backend-clue:0aeebd47783120b613340481",
+        "backend-clue:0b3d64f36e1e398a7102c538",
+        "backend-clue:0b45ffe1112b5ff5ce8f040b",
+        "backend-clue:0ba81a77c6d0ac8b705f2bc9",
+        "backend-clue:0bd91c2623fea4c0b5b45b78",
+        "backend-clue:0c08ce19d1e8359e97b0b46e",
+        "backend-clue:0ca416a7c1e94d35d039ff24",
+        "backend-clue:0d376d837f0194700a7d4e36",
+        "backend-clue:0d7def8e53c55a2761383229",
+        "backend-clue:0db3f9d684a931291b0c0811",
+        "backend-clue:0fbcf4755dd4ba95263d6a14",
+        "backend-clue:0fbde09ba66d4d5aef686b55",
+        "backend-clue:10a1e4c27a3147cae72461ae",
+        "backend-clue:10aac4776ca402204e1a3986",
+        "backend-clue:10eda6254e352c2f59be7b86",
+        "backend-clue:10fe6aadfa018d7df558391b",
+        "backend-clue:12508edff41164827059d70d",
+        "backend-clue:12cdfdba2707b23fe9614b29",
+        "backend-clue:1308e608f79cf8f31ed6f227",
+        "backend-clue:1382f3c15ffc065d310e08ae",
+        "backend-clue:13a57a1adf16a9aaf3791205",
+        "backend-clue:13a9bb6aaa26fd6959e772d2",
+        "backend-clue:13b9e4601da94ebeba699e74",
+        "backend-clue:13d15adb4c6f7d088f2705a5",
+        "backend-clue:145a2f9247afc4cc920cd2f1",
+        "backend-clue:15a6503b87a22484e9379f52",
+        "backend-clue:15b18318f3297438977e0ca2",
+        "backend-clue:167c94a96769297ec82411c9",
+        "backend-clue:16a7034f198d9ad193ba6296",
+        "backend-clue:170603bb14ba42340708fce0",
+        "backend-clue:170b00cef947558cb0663432",
+        "backend-clue:171f551f2ce59c1335b0025b",
+        "backend-clue:17677f0eb1d6ceea3bfbca53",
+        "backend-clue:178ade9edcbdbb12ea794af1",
+        "backend-clue:17d2a9b24010e6853d5e2423",
+        "backend-clue:18951d6bddf861f0a5ef1f8f",
+        "backend-clue:1923fc4e2436104ee22422e0",
+        "backend-clue:193dacc6ee8795fd8a6ce691",
+        "backend-clue:198170d30b2da74995ea169d",
+        "backend-clue:19f081f1f097efbed6894f0d",
+        "backend-clue:1a0002d62395743a66fd4cd2",
+        "backend-clue:1aa0bf437c749aa643630014",
+        "backend-clue:1b34e47a16cdaef185e1c186",
+        "backend-clue:1b4d095c140a7da64ba5cc72",
+        "backend-clue:1c553d76b492caf535de404a",
+        "backend-clue:1d871a744a111839bf0318f9",
+        "backend-clue:1dc3603fd7a5f079b9c15bb6",
+        "backend-clue:1dde659b811c8a4019dd05b5",
+        "backend-clue:1e6ad39e930ee4bae09602a5",
+        "backend-clue:1e870c92e5881eb4b9b909cc",
+        "backend-clue:1eb7b576321594fae83a9086",
+        "backend-clue:1efbf077b7e68be3a69840fb",
+        "backend-clue:1f3e5bd32438cdfb6c9e2fcc",
+        "backend-clue:1f8ba88ab34340dfb5fccfe7",
+        "backend-clue:1ff95950b4325ab1e87c9745",
+        "backend-clue:2004b935464854b58ed5fda0",
+        "backend-clue:201981e1daed7b2fb460395f",
+        "backend-clue:204296ff3760a8a925030086",
+        "backend-clue:20bfbc45b0d0dd42097e3ae8",
+        "backend-clue:215f053521dcdaebcb42db0c",
+        "backend-clue:219ea7efda2a480d7384c9ae",
+        "backend-clue:220b99235b9ec48b0f9280d0",
+        "backend-clue:22228be59561b389e609a3c1",
+        "backend-clue:233ec450759a8618da98af19",
+        "backend-clue:237b2de7af2f210241a50925",
+        "backend-clue:24361f1d1192c5dbd0b716e6",
+        "backend-clue:254f310d8db223fb9e5fdef0",
+        "backend-clue:261b0b0bcd75c390dd638e8a",
+        "backend-clue:26a9255ce5fc93443c9f18bf",
+        "backend-clue:26c4ce4881c6b40311e69cf0",
+        "backend-clue:26cf1ed50a6c98446fb90238",
+        "backend-clue:26d269dc1e4a193b97e58618",
+        "backend-clue:26fce6bace0cbea1c09ae132",
+        "backend-clue:27a12d68d0f55b3fcbddf05f",
+        "backend-clue:280344853f3f62ffcb9ff542",
+        "backend-clue:2807d7bc42103e675656adce",
+        "backend-clue:28f7d4c842fb1800e1af048c",
+        "backend-clue:291c2be4a20a4330d07b90c3",
+        "backend-clue:2a6652e19e78c330afe92fa6",
+        "backend-clue:2aabac601ddea37d29a86543",
+        "backend-clue:2d906b918b7c78645bcfda70",
+        "backend-clue:2e9716cd7476fa1244a03836",
+        "backend-clue:2ea7d25b985b79c8ec24eab2",
+        "backend-clue:2ec5aff37cf37114a62ae750",
+        "backend-clue:2efefeaf51f3dfda369c84cc",
+        "backend-clue:2f1699a5b6ee36471455652d",
+        "backend-clue:2f817702783dc150e6c903da",
+        "backend-clue:30539b55f0b44d844e05fde8",
+        "backend-clue:3059257a96d235ee4eebd2dc",
+        "backend-clue:30c364667dddb7b1db063b14",
+        "backend-clue:31691b309c6702f4356afeb6",
+        "backend-clue:32333a497f49132fac886d65",
+        "backend-clue:35322f70657972e059a500c6",
+        "backend-clue:36318937b03bf60dfe8a0ad2",
+        "backend-clue:3671f4a6931fa6673a6dd9e5",
+        "backend-clue:37de19d82e357032e9adf605",
+        "backend-clue:381c8c792610d6d0da675870",
+        "backend-clue:38fbd7f70e5461ca66312abe",
+        "backend-clue:39a4b1465b1314dc6d5de8b4",
+        "backend-clue:3a0dea6d98e57cbdda1ddb53",
+        "backend-clue:3a5bd7ac2a546ad397b3e510",
+        "backend-clue:3aedaf32b98076e95dca7288",
+        "backend-clue:3b03d25f07597e90fbdd0b66",
+        "backend-clue:3b23419d9891c37041ca7b84",
+        "backend-clue:3b25323e2936925d578d8e49",
+        "backend-clue:3b308a53a7eee8f27880d4a4",
+        "backend-clue:3b36b477a5f358a9827c3859",
+        "backend-clue:3b5af48a067803f55e24ad07",
+        "backend-clue:3b69c8f1fbf380b01b5224e1",
+        "backend-clue:3ba7d7169b2c29cc52f6f99d",
+        "backend-clue:3be098856bc85289fc3349ac",
+        "backend-clue:3c5e0138eecf29ab2ced8c1a",
+        "backend-clue:3c9b76736b84f2256120da0f",
+        "backend-clue:3cfa9943bd482778569dbdd7",
+        "backend-clue:3d44324b982036f3be9ca1ce",
+        "backend-clue:3e7bfcaed4eeb0ab85851847",
+        "backend-clue:3e8a82ce825b2c11c2d31e9a",
+        "backend-clue:3eea1e5e9e7c9646eda52e8b",
+        "backend-clue:3fd83a2821418a3a11baf91a",
+        "backend-clue:3fe7d43a71e7802d76c24d74",
+        "backend-clue:4093762e36101da75816ef2e",
+        "backend-clue:4228a91285881a36ccb2edfd",
+        "backend-clue:42df085c330165fc74d29a83",
+        "backend-clue:43851172783af5832020df8e",
+        "backend-clue:4428b464195e28234a60ce2b",
+        "backend-clue:44331056614131d9be38d6dc",
+        "backend-clue:45581469205ce10572d7cd62",
+        "backend-clue:45ab3d7af048f0d06407a281",
+        "backend-clue:45e33937563bbf9a4546e895",
+        "backend-clue:460bc9e24d07bd5bf386db60",
+        "backend-clue:46238083635d0b0f82c16d43",
+        "backend-clue:462a810d86adbd5c5af29341",
+        "backend-clue:4658216d50a330a2eb7f40d9",
+        "backend-clue:4684681bff2243552381b9fa",
+        "backend-clue:4714d9444db798be82920d77",
+        "backend-clue:47762f5fe29f0947f1fb6a43",
+        "backend-clue:47be834ada68aaaaa5765e95",
+        "backend-clue:482d7a0f5e47222291c5f1ab",
+        "backend-clue:48bf714222628dc077d25b49",
+        "backend-clue:4950bf27e2213a5f4dd4e0c3",
+        "backend-clue:49bd88f11a32bf80ee1a8fd1",
+        "backend-clue:4a2250f5a0f9b53ede93e92a",
+        "backend-clue:4a39e7ff959165ff094a1a77",
+        "backend-clue:4ad6640c10f3c92555778422",
+        "backend-clue:4b1f3f3a6814cfbbacb41794",
+        "backend-clue:4b8446c2e1206f3490511e65",
+        "backend-clue:4bb5ceb07ecc64f62b236e12",
+        "backend-clue:4be200a5b2ee5cce6f97833c",
+        "backend-clue:4d16e530f639356380c856d7",
+        "backend-clue:4dd26fd49c01ed777eeea332",
+        "backend-clue:4e2f8c1898fa9663782dc567",
+        "backend-clue:500e4898476df1730892086b",
+        "backend-clue:50214afd288958adb051c966",
+        "backend-clue:503e60117f1508aad525b9b6",
+        "backend-clue:5194b35939b831441f6e9e96",
+        "backend-clue:521a41498ee05752b429ff22",
+        "backend-clue:52f2b5a61e6e8c4b249c6a20",
+        "backend-clue:530a15ca9600e8d2b3745ecd",
+        "backend-clue:534bf124c1ea49e78e4d18d6",
+        "backend-clue:53b6ed569953e68265485774",
+        "backend-clue:542276967c6487c058a21dc4",
+        "backend-clue:54c34baec70a329ebb0f123a",
+        "backend-clue:54ebb6655726ba149cd09bfb",
+        "backend-clue:5525c1a3a80c93d310eddeb1",
+        "backend-clue:5547de1ad0601242b9fb7f6f",
+        "backend-clue:5562334a5791394a1be68e1d",
+        "backend-clue:55f000470509c6f8e62fee81",
+        "backend-clue:5659e6507a57b9795cb3cd34",
+        "backend-clue:5682359bb08eecf0ef390444",
+        "backend-clue:56b54f550364bd6e0328a79a",
+        "backend-clue:57cb845eca3b849a07e4a01e",
+        "backend-clue:58da9a3ca54a38580ce09b96",
+        "backend-clue:597b5ba7429dabc77e8c5a7c",
+        "backend-clue:5a15f744476f973df96fcfc8",
+        "backend-clue:5a7665ba1e12f3507cac8e8b",
+        "backend-clue:5a7c4a9804f1123e88763c62",
+        "backend-clue:5ac124543c22f81f14eda44c",
+        "backend-clue:5af2e98974bc251bc957cdca",
+        "backend-clue:5ba7c96dd874665bbb4f288f",
+        "backend-clue:5bbb57809f01896505fd1edd",
+        "backend-clue:5c3a4d9ccf2c6d152c63f52e",
+        "backend-clue:5c8b7d5bf69d850933d4fc28",
+        "backend-clue:5d0247e9163069f588fcad72",
+        "backend-clue:5dad181a3720f0ebf98c2b6f",
+        "backend-clue:5e2075cafab6ec369566b210",
+        "backend-clue:5e46d7453df083347948e17e",
+        "backend-clue:5f226a921c4eaf8b49deea53",
+        "backend-clue:5f279334dddd662bfc6a28c3",
+        "backend-clue:60591bfe8a5cc62b3ee319d7",
+        "backend-clue:6067565bd8d3ac93c4a6b7fc",
+        "backend-clue:60989ff6b94387abad8d591c",
+        "backend-clue:60994605d23e70e235651547",
+        "backend-clue:616322142934a31a1415ab8b",
+        "backend-clue:61952180c9f7f4f69a6b9825",
+        "backend-clue:61f18b3c69085f7000a98ae1",
+        "backend-clue:62abc40c6fc00e88d048f551",
+        "backend-clue:62da21bec8fdc8feb2b3decc",
+        "backend-clue:6305d0d29a5975405721d821",
+        "backend-clue:6388d27c5a8f9aefbede912b",
+        "backend-clue:63dfd1ef25fb79771dc089a8",
+        "backend-clue:642b014c9d171560c1416730",
+        "backend-clue:64a764234cb6009787abecc1",
+        "backend-clue:64f4cccd28b76be55b282126",
+        "backend-clue:65604969b5ddee1bd9d0184d",
+        "backend-clue:65b513f4fc09790c5bf839d1",
+        "backend-clue:66f0d1d36e32c93768904f82",
+        "backend-clue:67766b700bd087ba4c3f4fe6",
+        "backend-clue:67c16a33db4d1deac09d6ece",
+        "backend-clue:67d86c7e1f24fd310cac4b46",
+        "backend-clue:688983e018e1d9aa889ce76c",
+        "backend-clue:68a2a008ad72d553269452a4",
+        "backend-clue:6958c5024d88c7dfe6ab9e94",
+        "backend-clue:69a002c697ad7c0cf444b8b1",
+        "backend-clue:69ef6c02920476c1488d1b9d",
+        "backend-clue:6a1baeff9feae64e1059a207",
+        "backend-clue:6a586ef048430fbc32a92f84",
+        "backend-clue:6b1d3810a5845ddb97c11b5f",
+        "backend-clue:6b1f27888c4e85297a501971",
+        "backend-clue:6b24804a5aaa4f4d8ee46150",
+        "backend-clue:6c479f0ba6f72b5ca5214818",
+        "backend-clue:6ca7b95aa9eaaca63f853597",
+        "backend-clue:6d37ddb362af977ffb10dbc6",
+        "backend-clue:6deba8cc2d53bfd0b9fba02b",
+        "backend-clue:6eba32cffdc59610d85d1486",
+        "backend-clue:6f3004c8b90dfb22c99799d8",
+        "backend-clue:6f34bd6ef5c803127107fcee",
+        "backend-clue:704d2960ddf6caa84d2878bb",
+        "backend-clue:70c78b7bcdb20bffdfa24b70",
+        "backend-clue:711a10e3a814622ecd8197a0",
+        "backend-clue:713ce42dd830d93dab514585",
+        "backend-clue:71810460bb3d2c8ae2de6a89",
+        "backend-clue:72133929eaa8cf2c1eec2910",
+        "backend-clue:722eaf4ec682759a50b723d9",
+        "backend-clue:724e4e332109ee6ab5e6ae47",
+        "backend-clue:725c3f55127dbbe18cb009cf",
+        "backend-clue:728a5211915e865eeb50c845",
+        "backend-clue:7319bd36d7fa6af3526dbf25",
+        "backend-clue:73468e5125c3a3fa6c5cbf11",
+        "backend-clue:73646bc4db82e61b0b74c747",
+        "backend-clue:738453c0ad9714d81e3b36f9",
+        "backend-clue:7411b3902b3b414554ccb922",
+        "backend-clue:744af2e9e154393c435aa792",
+        "backend-clue:74afa43f1530ff76cdc003b9",
+        "backend-clue:74e24a04e704a39f8a686b1b",
+        "backend-clue:750877d4337a3fc05cfc82ec",
+        "backend-clue:758f0047c256c7594f63abcd",
+        "backend-clue:75d7e00329d990fb73f54232",
+        "backend-clue:75fce1473c417aed3fc47403",
+        "backend-clue:763f447f98751822ba470ab7",
+        "backend-clue:76cdff5060cbbab563281735",
+        "backend-clue:77e08a165fdead0e29bd8b25",
+        "backend-clue:781b09dbb41b97fbb0f067e1",
+        "backend-clue:789115b46a7434932d983fc5",
+        "backend-clue:791ddf1cd6d57ce2935edd48",
+        "backend-clue:7a8092204c748fee8344612c",
+        "backend-clue:7acb620d0642d67a8e08a2b7",
+        "backend-clue:7b2e8798112dab2168714dad",
+        "backend-clue:7b524b16a5bb0a3325fce39e",
+        "backend-clue:7baa028de84d9359988a5d34",
+        "backend-clue:7bd720399296557d641b87ca",
+        "backend-clue:7befa39bbb8f15272f4778a8",
+        "backend-clue:7d10e2d8c15e085976218c03",
+        "backend-clue:7d5ce6c69b4c861e9ad81e5b",
+        "backend-clue:7d6074790e898b2ab5a8b131",
+        "backend-clue:7d8a48cd49f6d3200ceacacb",
+        "backend-clue:7dc51e2ae4026a79bc5fe3c0",
+        "backend-clue:7dea8096f6c1e9dde706c097",
+        "backend-clue:7e0caef25f7d27eabaf7e2f1",
+        "backend-clue:7ea4723768129ab45afac988",
+        "backend-clue:7eb93e8c9e4b1cd755ac828e",
+        "backend-clue:7fa7f09196daad999dc2e63e",
+        "backend-clue:7ff4a697e493c11cfebd3df3",
+        "backend-clue:80a952ed0fa53b31ea0f75a0",
+        "backend-clue:81012748c2fb62984ed2d2c1",
+        "backend-clue:8107cb235d06395759d401c3",
+        "backend-clue:81316e1f01fb2278baaf8d2a",
+        "backend-clue:81d66e7b94b9af38556962a0",
+        "backend-clue:82f9a231674d4387ba818dce",
+        "backend-clue:8300d077719294bc6c023098",
+        "backend-clue:83794c8bb1aeefa786029d71",
+        "backend-clue:839e939cebf661331e2a58c0",
+        "backend-clue:840c7f3e8d088c2ab3afa475",
+        "backend-clue:849fed485b01577114b039a2",
+        "backend-clue:84a969029e6395ef261e7005",
+        "backend-clue:85af5ff744cd7932aa56b382",
+        "backend-clue:85ba496b2f6e272ed9680f21",
+        "backend-clue:860eaf0168fad3679b398d66",
+        "backend-clue:8617e0a372e4fbbbe17d0fcc",
+        "backend-clue:869f465759e1ab6e0e7902e0",
+        "backend-clue:86a88bc6bb7f54fa3a1c6c48",
+        "backend-clue:892f581d2eff52ab2ec9d9eb",
+        "backend-clue:89f065f9020649735817f73a",
+        "backend-clue:8a025a8786fe5f9fc7ef42f7",
+        "backend-clue:8a1306d977a719ad13d24098",
+        "backend-clue:8b4fce5d6d374c36f732a3f6",
+        "backend-clue:8c027d3e0a26b46f95655227",
+        "backend-clue:8c22d8dbd77b735522bbbe2e",
+        "backend-clue:8c58ce8e5f09b6fe212bd856",
+        "backend-clue:8c79b818176c66ba8f326a1c",
+        "backend-clue:8c8282befabee1155ac2deb3",
+        "backend-clue:8c86f88cfa929c966ed59de5",
+        "backend-clue:8da636968b50e1414fc3fbdd",
+        "backend-clue:8e303be703d0cae1a9a7fb7e",
+        "backend-clue:8e30c1725e70b0fb94cb2d93",
+        "backend-clue:8f08dbf1b0a8eaab8e89736f",
+        "backend-clue:8f2eaf6c6adf06cdb2129ffd",
+        "backend-clue:8f6cf2a39470a1ea9d0b73b4",
+        "backend-clue:8f7208722c63d5bdbf72fc65",
+        "backend-clue:8fa2788a3487fca487d645db",
+        "backend-clue:90054a28c57b395e50355e79",
+        "backend-clue:922421236f04885cbb92afd1",
+        "backend-clue:92355a4da218e6605fc9a94e",
+        "backend-clue:92ace088399534c180588e8e",
+        "backend-clue:92fd28320c5746fd42123336",
+        "backend-clue:93dc71f088cc18454f80e004",
+        "backend-clue:9424d0afaf88917278f610ba",
+        "backend-clue:954f274af66eb9820214d0b9",
+        "backend-clue:95f83a9ee0bec3e1b97844d2",
+        "backend-clue:967e98e07fc316dea14a8058",
+        "backend-clue:972c6567dd316ffd7affb686",
+        "backend-clue:974b7bb1eb8923ad63aa1dbf",
+        "backend-clue:975c4333efa0ecf7524b9b84",
+        "backend-clue:978441504b3a9d6bf3d5e1a3",
+        "backend-clue:97a67dccf6c48a9a070c326b",
+        "backend-clue:97accd7508c4677f56520a77",
+        "backend-clue:97e95585a9227ae57dd87561",
+        "backend-clue:983aaa5f6e8265ee44eb4db3",
+        "backend-clue:98828838e54afdb38969ed6d",
+        "backend-clue:98d0b3aef27c1fb43e7ae490",
+        "backend-clue:98def6d4757213cc8e66d428",
+        "backend-clue:9960ba0c9ae4cfad7fedb174",
+        "backend-clue:9a39e4bc9d7e1a1cad01345e",
+        "backend-clue:9a981d10a4d7c44f31ffeb53",
+        "backend-clue:9aa6da545675ba949035c4d2",
+        "backend-clue:9bbc0547320a580d6a875fb1",
+        "backend-clue:9bf493e07b4fa366f93d8d54",
+        "backend-clue:9c8bf07f9f8d7cf51d1e3b61",
+        "backend-clue:9e4c65d04773deb74dcecc21",
+        "backend-clue:9edeea5bd9bf9f6649174c91",
+        "backend-clue:a010c3af877e499f9c44c9e1",
+        "backend-clue:a01b71f1206b454160015ffd",
+        "backend-clue:a04c5aeb6f92086cbe5074b8",
+        "backend-clue:a12312ff6abf8a7a3a1057ed",
+        "backend-clue:a136309fff11d816fcda98dd",
+        "backend-clue:a14a943348c2bccc795c0f5d",
+        "backend-clue:a161def8a07f6f6ca50b85c0",
+        "backend-clue:a16499458f933916c0669d2a",
+        "backend-clue:a173fefb29428b51fbd3d9bd",
+        "backend-clue:a1fc539aaebd143d6aaabe11",
+        "backend-clue:a26e484afbea097b6a9aa3ff",
+        "backend-clue:a2a4894d0a01e05f57b162c5",
+        "backend-clue:a2de6147b97a452c4f2221f6",
+        "backend-clue:a2fa478c3da7aa31cee2b593",
+        "backend-clue:a305931617d329b9d6970ac9",
+        "backend-clue:a436b3cf102ea2390d4048e7",
+        "backend-clue:a53731012077a0042280a4b3",
+        "backend-clue:a55dad3b91cb9e6bc16d15db",
+        "backend-clue:a617d86c9d4a6ff29afaf808",
+        "backend-clue:a65a2767ce8fda221b461b90",
+        "backend-clue:a80519802669bb812865e9d9",
+        "backend-clue:a820dd0382c285f226660741",
+        "backend-clue:a85322cce0d6207902e4fb00",
+        "backend-clue:a8715d0ca3989e7cd5596ffe",
+        "backend-clue:a89855fc1c797e2755a9440b",
+        "backend-clue:a9f4e73437e11f5f7dd330b5",
+        "backend-clue:aa3e560d0e68dc7a87cf13c7",
+        "backend-clue:aa9a3c9f8b5549ee0c7293dc",
+        "backend-clue:aae4852c4619efa318d4d895",
+        "backend-clue:aaf492a1904a3274c8bd816d",
+        "backend-clue:aafa2122b150dcd4c24f6169",
+        "backend-clue:ac6cc3acfe3d06119f64e6cc",
+        "backend-clue:ac71cd5de8c98303f7144fd4",
+        "backend-clue:ad2ac4ba8865d06924ca3a32",
+        "backend-clue:ad32e9dbce130cb42d7b1f17",
+        "backend-clue:ad3a9731437d03cb19821bc8",
+        "backend-clue:ad56748c1526ac6038568746",
+        "backend-clue:adbb6ab0452327ffb4ae04c2",
+        "backend-clue:ae5474edb9ef0a60a33feaa1",
+        "backend-clue:ae88fd975add653ba6346558",
+        "backend-clue:aeaba9786a4f32a97740dece",
+        "backend-clue:af4fda85262ad1904d7d1201",
+        "backend-clue:b073aa83321e96a74fd1a375",
+        "backend-clue:b0edffd71d16f08b5c91ce44",
+        "backend-clue:b129fad43ae30707a7fbab19",
+        "backend-clue:b1cec021d8dcc4ab4385b48d",
+        "backend-clue:b1d27cd574035d56909e723c",
+        "backend-clue:b31933e6a84e1919dd90a28d",
+        "backend-clue:b374c63259713d175f163a5e",
+        "backend-clue:b4957519e2f6eced72bd757d",
+        "backend-clue:b4e32c79a4a067b232a15cc1",
+        "backend-clue:b4fe04a5dc8e336bfdfe4dff",
+        "backend-clue:b52bd7f3a093d2d6de3e677c",
+        "backend-clue:b6b70455c39d28e2728163b0",
+        "backend-clue:b6f3c839791a650785df9611",
+        "backend-clue:b7325c69799563b25ac052e5",
+        "backend-clue:b7920a761a2011e4a97e26ad",
+        "backend-clue:b7959fb7caa8a4522270d454",
+        "backend-clue:b8d6a89539f863f65517bba5",
+        "backend-clue:b96224634c150bf2c0bf556b",
+        "backend-clue:b963bb8a3dbfb2d0b1f6b265",
+        "backend-clue:b967f588b327dd28da5f729e",
+        "backend-clue:ba3a5929debdbb73e35e4af8",
+        "backend-clue:baed8cd5d3a72dad96c623de",
+        "backend-clue:bb1992644b4d4b31f294dd40",
+        "backend-clue:bba37837ae1a8fba1c834676",
+        "backend-clue:bc011e4594d325417e1f0b47",
+        "backend-clue:bc4e2fe7afe9a3ce7854e523",
+        "backend-clue:bce804139be0ed5de65c7ebd",
+        "backend-clue:bdc0fc303c2292ec256e7fa9",
+        "backend-clue:bdd4122d9e5784ae52a2a673",
+        "backend-clue:bdd7be24ce4f47303af0e7cc",
+        "backend-clue:bdeb697bf66a97fe1a5ad4c3",
+        "backend-clue:be473b9c1073739fa937a533",
+        "backend-clue:be801d8dca5c7d81166d47db",
+        "backend-clue:bef0537794d439cac36b40b5",
+        "backend-clue:bf37d41567c6acad14996d8a",
+        "backend-clue:c025ef8c663276b290dd02c2",
+        "backend-clue:c03b10b92be5025151352218",
+        "backend-clue:c0536d12a2fd8d8c238d9d14",
+        "backend-clue:c0776dfa28be92b240514ffc",
+        "backend-clue:c08ce91111b88fd3f047c845",
+        "backend-clue:c16dba8db2567b19f72805f3",
+        "backend-clue:c1d347fc40d2db58da18823c",
+        "backend-clue:c2c2a2320679ade892ec91f4",
+        "backend-clue:c42a7c68dc4ca0f778c029be",
+        "backend-clue:c42f23d4d520c4e29c88554f",
+        "backend-clue:c46507ac50ddc4d453de0051",
+        "backend-clue:c4836da80213cb29c6c85a92",
+        "backend-clue:c4d1108e85c9bebe1bd39fde",
+        "backend-clue:c5002c499b22caa4abbdaed9",
+        "backend-clue:c54d3d5283430081d3c9d49d",
+        "backend-clue:c5ae7bf70e6f6f047a5f33c0",
+        "backend-clue:c5cc750a52d3034c97d8ea04",
+        "backend-clue:c70583913fcef888120f6367",
+        "backend-clue:c7525f283cdd1a3210ac41fc",
+        "backend-clue:c77c673be1bb92401e386654",
+        "backend-clue:c783b71bea13bc764488ec7a",
+        "backend-clue:c8d44259682240e004a2c035",
+        "backend-clue:c955b38b5dc9b81b54f8fa99",
+        "backend-clue:c96bac634877d88c2f9d5597",
+        "backend-clue:cbf842f9f792569ac9e634f2",
+        "backend-clue:cc04522cdd5b297a5335b20a",
+        "backend-clue:ccef33c3d9a6d49921b85a23",
+        "backend-clue:cd8213e133f3bec6a7317d30",
+        "backend-clue:ce997dbcc46683c04fd9ff21",
+        "backend-clue:ce9daf5e9dd05f3e31573d72",
+        "backend-clue:cf95c35d85b1c91568636b57",
+        "backend-clue:cf974b1facf0e413d8df2fe8",
+        "backend-clue:d0a6860d5783725496ae9a8e",
+        "backend-clue:d1267dd1da2386712f904c84",
+        "backend-clue:d16ac326d3655da47060e13d",
+        "backend-clue:d16b565a7241355032c38161",
+        "backend-clue:d27bff8e00da32726166c22c",
+        "backend-clue:d312e9c7e29cec6939808730",
+        "backend-clue:d369d4eb42f847a028b9db36",
+        "backend-clue:d38604dbb413c98f3468ec26",
+        "backend-clue:d4b25d7c94ecaa51238ea17e",
+        "backend-clue:d51017e94959b718ed870a3e",
+        "backend-clue:d578e669b00155ea070a11dd",
+        "backend-clue:d57f53b38e02e7f1605ccb16",
+        "backend-clue:d5d96acf76e23f4eac088a85",
+        "backend-clue:d63228853c5ea8fc6f4fbc15",
+        "backend-clue:d6615c9cffeb99f2f5668048",
+        "backend-clue:d661c8afef857b1a65124c81",
+        "backend-clue:d661d7a7862845c5dedb1cad",
+        "backend-clue:d681b9ff7f9c005b98d01e3d",
+        "backend-clue:d683c7873c6dd1dea93da19f",
+        "backend-clue:d7244555c3abb95a103a6c49",
+        "backend-clue:d8452d67e323dbde77d839ca",
+        "backend-clue:d8a6ec2a40eb54cc9f791476",
+        "backend-clue:d8dddad4a58a546332eeaeab",
+        "backend-clue:d954066de45f513d6756ef1c",
+        "backend-clue:d9d4744ef17d50d6c5b8c2fa",
+        "backend-clue:d9f61467b22907c475dbdab6",
+        "backend-clue:da377e70c85f73342041184e",
+        "backend-clue:daecc86f73870ab389b28fbb",
+        "backend-clue:db3baaedafa24cac5e20279c",
+        "backend-clue:db79ac5a37520a373033f376",
+        "backend-clue:dbf99e414b9c2e94e5e404e0",
+        "backend-clue:dc410fedd1e831422204a5b3",
+        "backend-clue:dc78ae10207e4510e70ca6ce",
+        "backend-clue:dc9335db1452e1b4a6feaf37",
+        "backend-clue:dca5013d2a38fed7e6f32ddc",
+        "backend-clue:dcf9fc7858a24d9e36462934",
+        "backend-clue:dd226a8dd435c89f40574ec8",
+        "backend-clue:dd4484e9a19903f23a567fa1",
+        "backend-clue:deffa1961a75cf96d12df26a",
+        "backend-clue:e0c3f6d307eeff4a717d25c7",
+        "backend-clue:e0c590aaf2ef0663dfcee266",
+        "backend-clue:e0e73db20e85e9fcef4a76dd",
+        "backend-clue:e2e2aae1ba7618b6276820b5",
+        "backend-clue:e37f658094b2b4fd48695b4a",
+        "backend-clue:e3a3ff1f083e86a10a8b250f",
+        "backend-clue:e3ad31bc843270a91b724512",
+        "backend-clue:e43b054d8a07ab2780c61334",
+        "backend-clue:e444b9f45db5d2c6988bb302",
+        "backend-clue:e4b65edc8154d369cb5fa039",
+        "backend-clue:e4f0283f6e2e7361c40a923c",
+        "backend-clue:e6dfb8eb759f1ec26b9735e6",
+        "backend-clue:e6f86c2068e1cde8b719483e",
+        "backend-clue:e75ed8d66fee72d1afa20ab6",
+        "backend-clue:e788e9fa8d97cdd2fe3ae63f",
+        "backend-clue:e79da8df9d2c311002db747d",
+        "backend-clue:e82fb205db15e337972f18a2",
+        "backend-clue:e84992bec401ae13d0c4b56b",
+        "backend-clue:e89352cd9edf1a776cede9cc",
+        "backend-clue:e95809630febdb77df4f70fd",
+        "backend-clue:e95a80165729aad3a3bbfec0",
+        "backend-clue:e9743fd862797bd032f8bb05",
+        "backend-clue:ea1ac36cc73c227be99acc2b",
+        "backend-clue:ea613f0a654e5ceefe587bf7",
+        "backend-clue:eb6ee30b83850b9cf9e1071d",
+        "backend-clue:ebf5346899f05a6184915e1f",
+        "backend-clue:ec2cf7386893333f113bd578",
+        "backend-clue:ed110b0da03bffd7fe8cc26e",
+        "backend-clue:ed837eb00bbabcac2c751d67",
+        "backend-clue:ee1da30d5ac44aeaff18d40f",
+        "backend-clue:ee5b9796c309b2cb9a433039",
+        "backend-clue:ee9968747371bb2b1901c361",
+        "backend-clue:eed024cca10a76a17168ee92",
+        "backend-clue:f0b11c403e94ab9db03c3f1c",
+        "backend-clue:f12f56ce3d210a42385e086a",
+        "backend-clue:f1502768218a7d16ea6b1892",
+        "backend-clue:f1c6b816a3934fb64bca42a4",
+        "backend-clue:f22a21c00e7f7a0914e60698",
+        "backend-clue:f2806c6d17290db9209ed9e0",
+        "backend-clue:f2d8f81985f664a8aaac0c42",
+        "backend-clue:f33708091e61238a96c65bd2",
+        "backend-clue:f395d25227f70e3b1c155d68",
+        "backend-clue:f40ebddad4642e88dc740dad",
+        "backend-clue:f498974cd6248366fb17e8e9",
+        "backend-clue:f521a3062f83cbf75aff140e",
+        "backend-clue:f53f98ec33147de306f0cd76",
+        "backend-clue:f621deed89a2b648eeef2024",
+        "backend-clue:f62445bdd453cb9c57c21bb9",
+        "backend-clue:f63ffcdbd820a58cb64fa6e0",
+        "backend-clue:f67d33020d49f116616f015a",
+        "backend-clue:f6984d7f55f8869e10e14fe1",
+        "backend-clue:f6efa6d1856043961ab0eb11",
+        "backend-clue:f784f328000e03e652c1d53c",
+        "backend-clue:f79dd881f35612b3634d3bea",
+        "backend-clue:f8043c725d2d596b57f90090",
+        "backend-clue:f936e1b3d79c8d2ef6d24d4f",
+        "backend-clue:fa891c4c057db6f4ec45ca98",
+        "backend-clue:fb46210ba7d8d3da474e1075",
+        "backend-clue:fcdf223f707694a12699bde7",
+        "backend-clue:fcf3d4973a21aab770ae2647",
+        "backend-clue:fd126208217ccd16bf2b7adf",
+        "backend-clue:fd644aa3a0c435a608f3eb43",
+        "backend-clue:fda9d6d8b30c1a3ad391bfd7",
+        "backend-clue:febde4c0484843814ffcf022",
+        "backend-clue:ff49c2480e7a361e04aaa8be"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Provider, resource, packaging, and state closure"
+    },
+    {
+      "acceptanceReceipt": {
+        "requiredEvidence": [
+          "pinned-sage-10.9-differential",
+          "independent-invariants",
+          "provider-capability-and-forced-off",
+          "benchmark-resource",
+          "linux-x64",
+          "linux-arm64",
+          "native-windows-x64",
+          "macos-arm64"
+        ]
+      },
+      "benchmarkLadder": {
+        "coefficientDomains": [
+          "QQ",
+          "ZZ",
+          "GF(7)",
+          "GF(2^8)",
+          "finite extensions"
+        ],
+        "degrees": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "fixedSeed": 2048,
+        "generatorCounts": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "idealSides": [
+          "commutative",
+          "left",
+          "right",
+          "twosided"
+        ],
+        "measuredRuns": 7,
+        "metrics": [
+          "wallNanoseconds",
+          "cpuNanoseconds",
+          "peakRssBytes",
+          "scratchBytes",
+          "outputSha256",
+          "certificateSha256"
+        ],
+        "variableCounts": [
+          2,
+          4,
+          8
+        ],
+        "warmupRuns": 2
+      },
+      "deliverables": [
+        "all 30 operations and 376 occurrences accounted exactly once",
+        "differential and independent ideal-theoretic invariants",
+        "Linux x64/arm64, native Windows x64, and macOS arm64 receipts",
+        "benchmark ladder and hard resource caps with output/certificate equality"
+      ],
+      "dependsOn": [
+        "clu-002048-wp8-provider-packaging"
+      ],
+      "estimateImplementerDays": {
+        "high": 13,
+        "low": 7
+      },
+      "id": "clu-002048-wp9-acceptance",
+      "operations": [],
+      "platformPolicy": {
+        "dynamicFallback": "required and forced in tests",
+        "forbiddenFallbacks": [
+          "whole Sage",
+          "Singular executable subprocess",
+          "arbitrary subprocess CAS",
+          "WSL",
+          "MSYS2",
+          "MinGW"
+        ],
+        "linuxArm64": "required",
+        "linuxX64": "required",
+        "macosArm64": "required",
+        "nativeWindowsX64": "required"
+      },
+      "providerClueIds": [],
+      "resourceEnvelope": {
+        "cpuCores": 8,
+        "elapsedSeconds": 900,
+        "outputMiB": 256,
+        "rssMiB": 8192,
+        "scratchMiB": 4096
+      },
+      "title": "Complete semantic, benchmark, resource, and platform acceptance"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-ideal-protocol-002048",
+  "title": "M2 ideal protocol frozen cluster",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-002048, implementing the complete portable selected multi-polynomial ideal surface only if all 30 operations and 376 occurrences are correct, otherwise closing a deterministic fail-closed bounded-feasibility plan with exact provider, fallback, platform, resource, benchmark, and effort contracts.",
+  "base_commit": "c896e01afe225270d8d14d1df32c46e44a446b6e",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-002048/"
+  ],
+  "dependencies": [],
+  "references": [],
+  "architecture": {
+    "strategy": "external-library",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned Sage 10.9 multi_polynomial_ideal and multi_polynomial_libsingular source and fresh differential probes",
+      "Independent ideal-theoretic invariants and current Sage.js prerequisite inspection"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-002048/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.117,
+      "started_at": "2026-08-16T20:02:22.911Z",
+      "commit": "c896e01afe225270d8d14d1df32c46e44a446b6e",
+      "workspace_fingerprint": "26d79ee15ffdc664074009dae83f2c1520daf58daa44c484db7b545153cd2692",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.093,
+      "started_at": "2026-08-16T20:02:31.797Z",
+      "commit": "c896e01afe225270d8d14d1df32c46e44a446b6e",
+      "workspace_fingerprint": "26d79ee15ffdc664074009dae83f2c1520daf58daa44c484db7b545153cd2692",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
