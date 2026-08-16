@@ -10,7 +10,6 @@ from __future__ import annotations
 import os
 from typing import IO
 
-
 _conway_dict: dict[int, dict[int, tuple[int, ...]]] | None = None
 _UNAVAILABLE = "Conway polynomial database data is unavailable in this runtime."
 

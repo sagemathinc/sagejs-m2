@@ -7,12 +7,10 @@ The separately packaged table and loader retain their GPL-3.0-or-later notice.
 
 from __future__ import annotations
 
-from collections.abc import (
-    ItemsView as _ItemsView,
-    KeysView as _KeysView,
-    Mapping,
-    ValuesView as _ValuesView,
-)
+from collections.abc import ItemsView as _ItemsView
+from collections.abc import KeysView as _KeysView
+from collections.abc import Mapping
+from collections.abc import ValuesView as _ValuesView
 from typing import Any, Iterator, cast
 
 
@@ -195,7 +193,7 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
         except KeyError:
             raise RuntimeError(
                 "Conway polynomial over F_%s of degree %s not in database." % (p, n)
-            )
+            ) from None
 
     def has_polynomial(self, p: Any, n: Any) -> bool:
         return (p, n) in self
