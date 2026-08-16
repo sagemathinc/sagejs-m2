@@ -1,13 +1,19 @@
 # M2 cluster `clu-000734`: power-series polynomials
 
 This lane implements the frozen 15-operation, 136-occurrence cluster against
-the exact Sage 10.9 source in `src/sage/rings/power_series_poly.pyx`. The
-checked-in oracle is produced by `capture-sage-10.9.py`; recapturing it twice
-on the pinned Sage runtime produced identical bytes.
+Sage 10.9 source commit `686dc1a8d420c2e0aabadd4f602d9a0aa4690c50` in
+`src/sage/rings/power_series_poly.pyx`. The checked-in oracle is produced by
+`capture-sage-10.9.py`; its version comes from the running Sage installation,
+and recapturing it twice on the pinned runtime produced identical bytes.
+`generate-scope.py` independently joins the authoritative assignment,
+canonical-operation, and occurrence shards into `scope.json`, which records
+all 15 operation IDs, all 136 occurrence IDs, and every input-resource hash.
 
 The implementation remains ordinary CPython-parseable dynamic Python. It uses
-the series family's existing FLINT polynomial boundary, adds no dependency,
-and has no platform-specific code. `ZZ` is now accepted in addition to `QQ`
+the series family's existing FLINT polynomial and exact-matrix boundaries,
+adds no dependency, and has no platform-specific code. Reversion uses Newton
+iteration rather than a dense coefficient recurrence; after one JIT warm-up,
+local `n=40,50,60` measurements were 33, 23, and 22 ms. `ZZ` is now accepted in addition to `QQ`
 and prime fields because the existing legacy bridge already has an integer
 polynomial representation.
 
@@ -19,9 +25,9 @@ polynomial representation.
 | `_symbolic_` | 10 | bounded: exact polynomial conversion only; symbolic `Order` is unavailable |
 | `truncate` | 3 | implemented |
 | `_mul_` | 2 | implemented |
-| `pade` | 16 | implemented for nonsingular exact systems; degenerate rational-reconstruction normalization remains a gate |
+| `pade` | 16 | implemented for nonsingular exact systems over `ZZ`, `QQ`, and prime fields; singular rational reconstruction remains a gate |
 | `_unsafe_mutate` | 11 | intentionally unavailable: Sage.js series are immutable and their native resource is frozen |
-| `integral` | 13 | implemented, including `ZZ` to `QQ` promotion |
+| `integral` | 13 | implemented, including Sage's strict exact-divisibility behavior over `ZZ` |
 | `reverse` | 53 | implemented over `ZZ`, `QQ`, and prime fields, including nonunit `ZZ` promotion; nested coefficient rings remain a gate |
 | `_sub_` | 3 | implemented |
 | `truncate_powerseries` | 3 | implemented |
@@ -34,7 +40,7 @@ polynomial representation.
 The cluster is therefore a bounded partial implementation, not an accepted
 full-compatibility claim. Its remaining gates are explicit: mutable native
 series state, symbolic big-O representation, nested coefficient rings, and
-degenerate Padé reconstruction. The focused test binds all implemented
+singular Padé reconstruction. The focused test binds all implemented
 behavior to the Sage 10.9 fixture and asserts the two deliberate bounded
 failures rather than silently dropping information.
 
@@ -43,9 +49,9 @@ failures rather than silently dropping information.
 ```sh
 /path/to/sage-10.9/bin/python capture-sage-10.9.py \
   --check sage-10.9-oracle.json
+python generate-scope.py --check scope.json
 pnpm build
 node --test test/series.cjs
 pnpm test:baselib:strict
 pnpm test:native
 ```
-

@@ -16,8 +16,28 @@ import sagejs as sage
 import sagejs.runtime as runtime
 
 
+def _untyped(value: Any) -> Any:
+    return value
+
+
+def _series_global(name: str) -> Any:
+    value = runtime.reflect.get(runtime.global_object, name)
+    if value is runtime.undefined:
+        raise RuntimeError(name + " is not available in this runtime")
+    return value
+
+
 @runtime.lightweight_math_class
 class _SeriesPositiveInfinity:
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, _SeriesPositiveInfinity):
+            return True
+        return (
+            runtime.jstype(other) == "number"
+            and not runtime.number.isFinite(other)
+            and _untyped(other) > 0
+        )
+
     def __repr__(self) -> str:
         return "+Infinity"
 
@@ -85,34 +105,17 @@ class SeriesElement(sage.Element):
         return self._shift
 
     def polynomial(self) -> Any:
-        """Return the finite polynomial formed by the known coefficients.
-
-        Power-series storage removes leading zeroes and records their count in
-        `_shift`; polynomial conversion must restore those positions.  A
-        Laurent series with a negative valuation has no polynomial image.
-        """
+        """Return the finite polynomial formed by the known coefficients."""
         if self._shift < 0:
             raise ValueError(
                 "a Laurent series with negative valuation is not a polynomial"
             )
-        coefficients = self._parent._polynomial_ring._from_native(
-            self._native
-        ).coefficients()
-        if len(coefficients) == 0:
-            return self._parent._polynomial_ring(0)
-        return self._parent._polynomial_ring._from_coefficients(
-            [self._parent.base_ring()(0) for _index in range(self._shift)]
-            + coefficients
-        )
+        polynomial = self._parent._polynomial_ring._from_native(self._native)
+        return polynomial << self._shift
 
     def degree(self) -> int:
         """Return the degree of the known polynomial part, or `-1` for zero."""
-        if self._native_is_zero():
-            return -1
-        coefficients = self._parent._polynomial_ring._from_native(
-            self._native
-        ).coefficients()
-        return self._shift + len(coefficients) - 1
+        return self.polynomial().degree()
 
     def precision_absolute(self) -> Any:
         return self._precision
@@ -169,14 +172,12 @@ class SeriesElement(sage.Element):
         """
         dictionary_constructor = runtime.reflect.get(runtime.global_object, "ρσ_dict")
         result = runtime.reflect.apply(dictionary_constructor, runtime.undefined, [])
-        coefficients = self._parent._polynomial_ring._from_native(
-            self._native
-        ).coefficients()
         zero = self._parent.base_ring()(0)
+        coefficients = self.list()
         for index in range(len(coefficients)):
             coefficient = coefficients[index]
             if coefficient != zero:
-                result.__setitem__(self._shift + index, coefficient)
+                result.__setitem__(index, coefficient)
         return result
 
     dict = monomial_coefficients
@@ -196,9 +197,7 @@ class SeriesElement(sage.Element):
             raise ValueError("power-series precision must be nonnegative")
         target_precision = _minimum_precision(self._precision, precision)
         polynomial = self.polynomial().truncate(precision)
-        return self._parent._from_native(
-            _legacy_series_polynomial(polynomial), 0, target_precision
-        )
+        return self._parent(polynomial).add_bigoh(target_precision)
 
     def add_bigoh(self, precision: Any) -> SeriesElement:
         precision = int(precision)
@@ -383,7 +382,16 @@ class SeriesElement(sage.Element):
             raise ValueError("cannot integrate with respect to " + str(variable))
         polynomial = self.polynomial().integral()
         target_parent = self._parent
-        if polynomial.parent().base_ring() is not self._parent.base_ring():
+        if self._parent.base_ring() is sage.ZZ:
+            integer_coefficients = []
+            for coefficient in polynomial.coefficients():
+                if coefficient.denominator() != 1:
+                    raise TypeError("no conversion of this rational to integer")
+                integer_coefficients.append(sage.ZZ(coefficient.numerator()))
+            polynomial = self._parent._polynomial_ring._from_coefficients(
+                integer_coefficients
+            )
+        elif polynomial.parent().base_ring() is not self._parent.base_ring():
             target_parent = PowerSeriesRing(
                 polynomial.parent().base_ring(),
                 self._parent.variable_name(),
@@ -392,47 +400,14 @@ class SeriesElement(sage.Element):
         precision = None
         if self._precision is not None:
             precision = self._precision + 1
-        return target_parent._from_native(
-            _legacy_series_polynomial(
-                target_parent._polynomial_ring._from_coefficients(
-                    polynomial.coefficients()
-                )
-            ),
-            0,
-            precision,
-        )
-
-    def _composition_coefficient(
-        self,
-        inner_coefficients: list[Any],
-        exponent: int,
-    ) -> Any:
-        """Return one coefficient of `self(inner)` by truncated Horner steps."""
-        base = self._parent.base_ring()
-        zero = base(0)
-        outer = self.polynomial().coefficients()
-        value = [zero for _index in range(exponent + 1)]
-        outer_index = len(outer) - 1
-        while outer_index >= 0:
-            product = [zero for _index in range(exponent + 1)]
-            for left_index in range(len(value)):
-                if value[left_index] == zero:
-                    continue
-                maximum = min(len(inner_coefficients), exponent - left_index + 1)
-                for right_index in range(maximum):
-                    product[left_index + right_index] += (
-                        value[left_index] * inner_coefficients[right_index]
-                    )
-            value = product
-            value[0] += outer[outer_index]
-            outer_index -= 1
-        return value[exponent]
+        answer = target_parent(polynomial)
+        return answer if precision is None else answer.add_bigoh(precision)
 
     def reverse(self, precision: Any = None) -> SeriesElement:
         """Return the compositional reverse through the requested precision."""
         if self.valuation() != 1:
             raise ValueError("Series must have valuation one for reversion.")
-        if precision is None:
+        if precision is None or int(precision) == 0:
             precision = (
                 self._parent.default_prec()
                 if self._precision is None
@@ -440,10 +415,12 @@ class SeriesElement(sage.Element):
             )
         else:
             precision = int(precision)
+            if precision < 0:
+                raise ValueError("prec (= " + str(precision) + ") must be nonnegative")
             if self._precision is not None:
                 precision = min(precision, self._precision)
-        if precision <= 1:
-            return self._parent._bigoh(precision)
+        if precision == 1:
+            raise IndexError("coefficient not known")
         base = self._parent.base_ring()
         leading = self[1]
         if base is sage.ZZ:
@@ -472,64 +449,28 @@ class SeriesElement(sage.Element):
             return self._parent._from_native(
                 _legacy_series_polynomial(integer_polynomial), 0, precision
             )
-        coefficients = [base(0) for _index in range(precision)]
-        coefficients[1] = base(1) / leading
-        exponent = 2
-        while exponent < precision:
-            unwanted = self._composition_coefficient(coefficients, exponent)
-            coefficients[exponent] = -unwanted / leading
-            exponent += 1
-        polynomial = self._parent._polynomial_ring._from_coefficients(coefficients)
-        return self._parent._from_native(
-            _legacy_series_polynomial(polynomial), 0, precision
+        coefficients = [base(0), base(1) / leading]
+        outer_polynomial = self.polynomial()
+        outer_derivative = outer_polynomial.derivative()
+        approximation = self._parent._from_native(
+            _legacy_series_polynomial(
+                self._parent._polynomial_ring._from_coefficients(coefficients)
+            ),
+            0,
+            min(2, precision),
         )
-
-    def _solve_linear_system(
-        self,
-        rows: list[list[Any]],
-        right_hand_side: list[Any],
-    ) -> list[Any]:
-        """Solve a square exact system, choosing zero for any free variables."""
-        base = self._parent.base_ring()
-        zero = base(0)
-        one = base(1)
-        size = len(rows)
-        augmented = []
-        for index in range(size):
-            augmented.append(list(rows[index]) + [right_hand_side[index]])
-        pivot_columns = []
-        pivot_row = 0
-        for column in range(size):
-            selected = pivot_row
-            while selected < size and augmented[selected][column] == zero:
-                selected += 1
-            if selected == size:
-                continue
-            temporary = augmented[pivot_row]
-            augmented[pivot_row] = augmented[selected]
-            augmented[selected] = temporary
-            inverse_pivot = one / augmented[pivot_row][column]
-            for position in range(column, size + 1):
-                augmented[pivot_row][position] *= inverse_pivot
-            for row in range(size):
-                if row == pivot_row:
-                    continue
-                scale = augmented[row][column]
-                if scale == zero:
-                    continue
-                for position in range(column, size + 1):
-                    augmented[row][position] -= scale * augmented[pivot_row][position]
-            pivot_columns.append(column)
-            pivot_row += 1
-            if pivot_row == size:
-                break
-        for row in range(pivot_row, size):
-            if augmented[row][size] != zero:
-                raise ValueError("Padé system has no solution")
-        solution = [zero for _index in range(size)]
-        for row in range(len(pivot_columns)):
-            solution[pivot_columns[row]] = augmented[row][size]
-        return solution
+        current_precision = 2
+        while current_precision < precision:
+            current_precision = min(2 * current_precision, precision)
+            approximation = self._parent._from_native(
+                _legacy_series_polynomial(approximation.polynomial()),
+                0,
+                current_precision,
+            )
+            approximation -= (outer_polynomial(approximation) - self._parent.gen()) / (
+                outer_derivative(approximation)
+            )
+        return approximation
 
     def pade(self, numerator_degree: Any, denominator_degree: Any) -> Any:
         """Return the Padé approximant of index `(m, n)`."""
@@ -540,9 +481,10 @@ class SeriesElement(sage.Element):
         required = numerator_degree + denominator_degree + 1
         if self._precision is not None and self._precision < required:
             raise ValueError("the precision of the series is not large enough")
-        base = self._parent.base_ring()
+        original_base = self._parent.base_ring()
+        base = sage.QQ if original_base is sage.ZZ else original_base
         zero = base(0)
-        coefficients = [self[index] for index in range(required)]
+        coefficients = [base(self[index]) for index in range(required)]
         denominator_tail = []
         if denominator_degree:
             rows = []
@@ -555,7 +497,9 @@ class SeriesElement(sage.Element):
                     row.append(coefficients[source] if source >= 0 else zero)
                 rows.append(row)
                 right_hand_side.append(-coefficients[exponent])
-            denominator_tail = self._solve_linear_system(rows, right_hand_side)
+            matrix = _series_global("matrix")(base, rows)
+            vector = _series_global("vector")(base, right_hand_side)
+            denominator_tail = list(matrix.solve_right(vector))
         denominator = [base(1)] + denominator_tail
         numerator = []
         for exponent in range(numerator_degree + 1):
@@ -572,6 +516,34 @@ class SeriesElement(sage.Element):
         numerator = [coefficient * normalizer for coefficient in numerator]
         denominator = [coefficient * normalizer for coefficient in denominator]
         polynomial_ring = self._parent._polynomial_ring
+        if original_base is sage.ZZ:
+            common_denominator = runtime.bigint(1)
+            for coefficient in numerator + denominator:
+                value_denominator = runtime.integer_bigint(coefficient._denominator)
+                common_denominator = runtime.native_mul(
+                    runtime.bigint_divexact(
+                        common_denominator,
+                        runtime.bigint_gcd(common_denominator, value_denominator),
+                    ),
+                    value_denominator,
+                )
+            integers = []
+            for coefficient in numerator + denominator:
+                integers.append(
+                    runtime.bigint_divexact(
+                        runtime.native_mul(
+                            runtime.integer_bigint(coefficient._numerator),
+                            common_denominator,
+                        ),
+                        runtime.integer_bigint(coefficient._denominator),
+                    )
+                )
+            content = runtime.bigint(0)
+            for value in integers:
+                content = runtime.bigint_gcd(content, value)
+            integers = [runtime.bigint_divexact(value, content) for value in integers]
+            numerator = [sage.ZZ(value) for value in integers[: len(numerator)]]
+            denominator = [sage.ZZ(value) for value in integers[len(numerator) :]]
         return polynomial_ring._from_coefficients(
             numerator
         ) / polynomial_ring._from_coefficients(denominator)

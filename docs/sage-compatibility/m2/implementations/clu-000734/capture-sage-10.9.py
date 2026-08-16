@@ -6,7 +6,8 @@ import argparse
 import json
 from pathlib import Path
 
-from sage.all import GF, O, QQ, SR, ZZ, PowerSeriesRing, factorial
+from sage.all import GF, O, QQ, SR, ZZ, Infinity, PowerSeriesRing, factorial
+from sage.version import version as sage_version
 
 
 def raised(callable_value):
@@ -30,10 +31,12 @@ def capture():
     x = integer_ring.gen()
     integer_reverse_source = x - x**2 - 2 * x**4 + x**5 + O(x**6)
     nonunit_reverse_source = 2 * x - 4 * x**2 + x**4 - x**5 + O(x**6)
+    integral_integer_source = 1 + 2 * x + 3 * x**2 + O(x**4)
+    integral_nonintegral_source = 1 + x + O(x**3)
+    integer_pade_source = 1 + 2 * x + x**2 + O(x**3)
+    integer_pade_unit_source = 1 + x + x**2 + O(x**3)
 
-    exp_series = ring(
-        [QQ(1) / factorial(index) for index in range(8)]
-    ).add_bigoh(8)
+    exp_series = ring([QQ(1) / factorial(index) for index in range(8)]).add_bigoh(8)
 
     mutable = PowerSeriesRing(GF(7), "u").gen()
     mutable_value = 3 + 6 * mutable**3 + O(mutable**5)
@@ -42,11 +45,12 @@ def capture():
 
     symbolic_finite = ring([1, 2, 3, 4, 5]).add_bigoh(10)
     symbolic_polynomial = ring([1, 2, 3, 4, 5])
+    symbolic_t = SR.var("t")
 
     return {
         "schemaVersion": 1,
         "clusterId": "clu-000734",
-        "sageVersion": "10.9",
+        "sageVersion": sage_version,
         "operationIds": [
             "op-0077ec6d608de83f96f102ce",
             "op-07d0a3f370efde2253cbd073",
@@ -68,6 +72,7 @@ def capture():
             "polynomial": str(finite.polynomial()),
             "valuation": str(finite.valuation()),
             "zeroValuation": str(ring(0).valuation()),
+            "zeroValuationIsInfinity": ring(0).valuation() is Infinity,
             "bigOhValuation": str(O(t**7).valuation()),
             "degree": int(finite.degree()),
             "zeroDegree": int(O(t**7).degree()),
@@ -76,27 +81,43 @@ def capture():
             "truncate": str(finite.truncate(4)),
             "truncatePowerSeries": str(finite.truncate_powerseries(4)),
             "integral": str(finite.integral()),
+            "integralInteger": str(integral_integer_source.integral()),
+            "integralIntegerParent": str(integral_integer_source.integral().parent()),
+            "integralNonintegralError": raised(
+                lambda: integral_nonintegral_source.integral()
+            ),
             "subtraction": str(left - right),
             "multiplication": str(
-                (1 + 17 * t + 15 * t**3 + O(t**5))
-                * (19 * t**10 + O(t**12))
+                (1 + 17 * t + 15 * t**3 + O(t**5)) * (19 * t**10 + O(t**12))
             ),
             "rightScalarMultiplication": str(
                 (mutable + 3 * mutable**4 + O(mutable**11)) * GF(7)(3)
             ),
             "reverse": str(reverse_source.reverse()),
             "reversePrecision3": str(reverse_source.reverse(precision=3)),
+            "reversePrecision0": str(reverse_source.reverse(precision=0)),
+            "reversePrecision1Error": raised(
+                lambda: reverse_source.reverse(precision=1)
+            ),
+            "reverseNegativePrecisionError": raised(
+                lambda: reverse_source.reverse(precision=-1)
+            ),
             "catalanReverse8": str(catalan_source.reverse(precision=8)),
             "integerReverse": str(integer_reverse_source.reverse()),
             "nonunitIntegerReverse": str(nonunit_reverse_source.reverse()),
             "reverseValuationError": raised(lambda: (1 + t).reverse()),
             "pade33": str(exp_series.pade(3, 3)),
-            "padeLowPrecisionError": raised(
-                lambda: (t + O(t**6)).pade(4, 4)
-            ),
+            "padeInteger11": str(integer_pade_source.pade(1, 1)),
+            "padeInteger11Parent": str(integer_pade_source.pade(1, 1).parent()),
+            "padeIntegerUnit11": str(integer_pade_unit_source.pade(1, 1)),
+            "padeLowPrecisionError": raised(lambda: (t + O(t**6)).pade(4, 4)),
             "unsafeMutation": str(mutable_value),
             "symbolicFinite": str(SR(symbolic_finite)),
             "symbolicPolynomial": str(SR(symbolic_polynomial)),
+            "symbolicPolynomialCoefficients": [
+                str(SR(symbolic_polynomial).coefficient(symbolic_t, index))
+                for index in range(5)
+            ],
         },
     }
 
