@@ -6,9 +6,13 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from typing import Any
+
+from jsonschema import Draft202012Validator
 
 
 HERE = Path(__file__).resolve().parent
@@ -29,6 +33,7 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         cls.scope = load("scope.json")
         cls.measurement = load("measurement.json")
         cls.providers = load("provider-measurement.json")
+        cls.facts = load("evidence-facts.json")
         cls.schema = load("assessment.schema.json")
         cls.assessment = load("assessment.json")
 
@@ -49,6 +54,14 @@ class FeasibilityAssessmentTest(unittest.TestCase):
             len(self.scope["focusedProviderClueResolutions"]), 4
         )
         self.assertTrue(all(self.scope["gates"].values()))
+
+    def test_derived_facts_and_assessment_are_reproducible(self) -> None:
+        for script in ("generate_evidence_facts.py", "generate_assessment.py"):
+            subprocess.run(
+                [sys.executable, str(HERE / script), "--check"],
+                cwd=REPO,
+                check=True,
+            )
 
     def test_semantic_measurement_is_receipt_bound(self) -> None:
         inputs = self.measurement["inputs"]
@@ -119,6 +132,14 @@ class FeasibilityAssessmentTest(unittest.TestCase):
                 "factory-ideal": {"pari": 3164},
             },
         )
+        self.assertEqual(
+            self.providers["collectorCoverage"],
+            {
+                "coveredProviders": ["gap", "pari", "singular"],
+                "uncoveredForbiddenProviders": ["maxima"],
+                "zeroSemantics": "An omitted covered provider has zero interposed calls for that phase. An uncovered provider has no numeric zero claim.",
+            },
+        )
         for row in by_case.values():
             self.assertEqual(row["initializationProviderCalls"], {"pari": 11, "singular": 4})
             self.assertNotIn("singular", row["providerCalls"])
@@ -137,11 +158,11 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         )
 
     def test_assessment_contract_and_receipts(self) -> None:
+        Draft202012Validator.check_schema(self.schema)
+        Draft202012Validator(self.schema).validate(self.assessment)
         self.assertEqual(set(self.schema["required"]), set(self.assessment))
         self.assertEqual(self.assessment["dispositionCandidate"], "bounded-feasibility")
-        self.assertEqual(
-            self.assessment["reviewState"], "candidate-awaiting-independent-review"
-        )
+        self.assertEqual(self.assessment["reviewState"], "lane-reviewed-awaiting-integration-review")
         self.assertEqual(
             self.assessment["scopeReceipt"]["sha256"], sha256(HERE / "scope.json")
         )
@@ -153,33 +174,94 @@ class FeasibilityAssessmentTest(unittest.TestCase):
             self.assessment["measurementReceipt"]["providers"]["sha256"],
             sha256(HERE / "provider-measurement.json"),
         )
+        self.assertEqual(
+            self.assessment["measurementReceipt"]["facts"]["sha256"],
+            sha256(HERE / "evidence-facts.json"),
+        )
         expected_gates = set(self.schema["properties"]["gates"]["required"])
         self.assertEqual(set(self.assessment["gates"]), expected_gates)
-        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
-        self.assertTrue(
-            all(
-                value
-                for key, value in self.assessment["gates"].items()
-                if key != "reviewedDispositionCandidate"
-            )
+        self.assertTrue(all(self.assessment["gates"].values()))
+
+    def test_provider_zeros_are_qualified_by_collector_coverage(self) -> None:
+        provider_facts = self.facts["providerCollectorFacts"]
+        self.assertEqual(provider_facts["coveredProviders"], ["gap", "pari", "singular"])
+        self.assertEqual(provider_facts["uncoveredProviders"], ["maxima"])
+        self.assertEqual(
+            provider_facts["coveredCaseTotals"], {"gap": 0, "pari": 3538, "singular": 0}
         )
+        for row in provider_facts["caseFacts"]:
+            self.assertIsNone(row["counts"]["maxima"])
+            self.assertEqual(row["coverage"]["maxima"], "not-covered-by-collector")
+            for provider in ("gap", "pari", "singular"):
+                self.assertIsInstance(row["counts"][provider], int)
+                self.assertEqual(row["coverage"][provider], "elf-symbol-frame-covered")
+        by_case = {row["caseId"]: row for row in provider_facts["caseFacts"]}
+        for resolution in self.assessment["historicalProviderResolution"]:
+            receipt = resolution["providerFactReceipt"]
+            self.assertEqual(receipt["path"], "evidence-facts.json")
+            self.assertEqual(by_case[receipt["caseId"]]["counts"]["pari"], resolution["nativeCalls"])
 
     def test_work_packages_are_finite_and_cover_every_operation(self) -> None:
         packages = self.assessment["workPackages"]
         package_ids = [row["id"] for row in packages]
         self.assertEqual(len(package_ids), len(set(package_ids)))
-        seen: set[str] = set()
+        package_id_set = set(package_ids)
+        receipt_ids = {
+            "receipt:scope",
+            "receipt:semantic",
+            "receipt:provider",
+            "receipt:facts",
+            *(package["acceptanceReceiptId"] for package in packages),
+        }
         covered: set[str] = set()
+        implementation_assignments: list[str] = []
         for package in packages:
-            self.assertTrue(set(package["dependsOn"]).issubset(seen))
-            seen.add(package["id"])
+            self.assertTrue(set(package["dependsOn"]).issubset(package_id_set))
             covered.update(package["operations"])
+            if package["accountingRole"] == "implementation":
+                implementation_assignments.extend(package["operations"])
             estimate = package["estimateImplementerDays"]
             self.assertGreater(estimate["low"], 0)
             self.assertGreaterEqual(estimate["high"], estimate["low"])
+            self.assertTrue(set(package["requiresReceiptIds"]).issubset(receipt_ids))
+            self.assertEqual(package["acceptanceReceiptContract"]["status"], "required-not-produced")
+            ladder = package["benchmarkLadder"]
+            self.assertGreaterEqual(ladder["measuredRuns"], 5)
+            self.assertTrue(ladder["dimensions"])
+            self.assertIn("outputSha256", ladder["metrics"])
+            verification = package["verificationPlan"]
+            self.assertTrue(verification["independentOracle"])
+            self.assertTrue(verification["invariants"])
+            self.assertTrue(verification["outputEquivalence"])
+            platform = package["platformPolicy"]
+            self.assertIn("required", platform["nativeWindowsX64"])
+            self.assertTrue(platform["fallback"])
+            envelope = package["resourceEnvelope"]
+            for key in ("elapsedSecondsPerLargestCase", "cpuCores", "rssMiB", "diskMiB"):
+                self.assertGreater(envelope[key], 0)
         self.assertEqual(
             covered, {row["id"] for row in self.scope["operations"]}
         )
+        self.assertEqual(len(implementation_assignments), len(set(implementation_assignments)))
+        self.assertEqual(set(implementation_assignments), covered)
+
+        visiting: set[str] = set()
+        visited: set[str] = set()
+        by_id = {package["id"]: package for package in packages}
+
+        def visit(package_id: str) -> None:
+            self.assertNotIn(package_id, visiting, "cyclic package prerequisites")
+            if package_id in visited:
+                return
+            visiting.add(package_id)
+            for dependency in by_id[package_id]["dependsOn"]:
+                visit(dependency)
+            visiting.remove(package_id)
+            visited.add(package_id)
+
+        for package_id in package_ids:
+            visit(package_id)
+        self.assertEqual(visited, package_id_set)
         resolutions = self.assessment["historicalProviderResolution"]
         self.assertEqual(
             {row["operationId"] for row in resolutions}, covered

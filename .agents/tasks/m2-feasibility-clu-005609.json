@@ -4,7 +4,7 @@
   "id": "m2-feasibility-clu-005609",
   "title": "M2 Feasibility Clu 005609",
   "lane": "arithmetic-algebra",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Produce a bounded, evidence-backed feasibility disposition for M2 hard-timeout cluster clu-005609 (p-adic number-field elements and embeddings), including deterministic capped reproductions, representation/provider blocker analysis, oracle and certificate requirements, prerequisites, and finite work packages without broad implementation",
   "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
@@ -29,12 +29,96 @@
   },
   "validation": [
     "pnpm test:baselib:strict",
-    "pnpm test:native"
+    "pnpm test:native",
+    "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-005609/test_feasibility.py",
+    "python3 -m unittest discover -s docs/sage-compatibility/m2 -p test*.py",
+    "node docs/sage-compatibility/validate.mjs"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.514,
+      "started_at": "2026-08-16T11:51:49.005Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "633c6eb301e8ebfff437cae652a9e52c70e8553eddf3082358a8f5fab90b4d31",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1005.197,
+      "started_at": "2026-08-16T11:52:13.103Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "633c6eb301e8ebfff437cae652a9e52c70e8553eddf3082358a8f5fab90b4d31",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-005609/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.087,
+      "started_at": "2026-08-16T12:33:27.128Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "a391bf439971f5444a8fbeeef558856ec43f9865cdeb5f8993ae692f7d7b89ba",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest discover -s docs/sage-compatibility/m2 -p test*.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 15.304,
+      "started_at": "2026-08-16T12:33:35.314Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "a391bf439971f5444a8fbeeef558856ec43f9865cdeb5f8993ae692f7d7b89ba",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/validate.mjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 27.014,
+      "started_at": "2026-08-16T12:33:55.155Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "a391bf439971f5444a8fbeeef558856ec43f9865cdeb5f8993ae692f7d7b89ba",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.141,
+      "started_at": "2026-08-16T12:35:00.385Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "a391bf439971f5444a8fbeeef558856ec43f9865cdeb5f8993ae692f7d7b89ba",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 812.701,
+      "started_at": "2026-08-16T12:35:21.504Z",
+      "commit": "287e17a36a51223060fdeaf53ba9a47a70e03910",
+      "workspace_fingerprint": "a391bf439971f5444a8fbeeef558856ec43f9865cdeb5f8993ae692f7d7b89ba",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Reviewed bounded-feasibility candidate for all 5 clu-005609 operations and 23 occurrences. Exact Sage 10.9 semantic probes pass quickly; the pilot timeout is BoundaryProfiler overhead. The genuine 30-51 day gap is decomposed into six receipt-bound packages covering p-adic extensions, number-field protocols, Mac Lane valuations, ideal selection, provider replacement, and cross-platform acceptance. Deterministic derived facts qualify every provider zero by collector coverage, and the closed Draft 2020-12 contract has all ten gates true.",
+    "risks": [
+      "Mac Lane termination/equivalence and p-adic precision semantics need independent augmentation certificates; output-only fixtures are insufficient.",
+      "The Linux ELF collector does not cover Maxima, so its dynamic count remains explicitly unmeasured; no historical Maxima clue exists in the exact static frame.",
+      "The 30-51 person-day forecast is a bounded feasibility estimate, not implementation evidence or a delivery commitment.",
+      "Native Windows acceptance and forced dynamic-fallback receipts remain future package exits, not evidence produced by this Linux feasibility lane."
+    ],
+    "next_steps": [
+      "Integration lane independently reviews the candidate, receipt graph, and exact-schema generation before merging.",
+      "Shared trace lane filters irrelevant events before path normalization and makes statement timeout delivery non-swallowable.",
+      "Schedule work packages in dependency order and require each named acceptance receipt before unlocking downstream packages.",
+      "Do not accept implementation until provider-free Linux and native Windows traces plus capability-off fallback receipts pass."
+    ]
   }
 }
