@@ -4,7 +4,7 @@
   "id": "m2-randstate-000691",
   "title": "M2 randstate cluster",
   "lane": "compiler-runtime",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-000691, implementing the complete portable sage.misc.randstate selected surface only if exact Sage 10.9 semantics are feasible, otherwise closing a deterministic fail-closed bounded-feasibility plan.",
   "base_commit": "28096f1f9047570db8edc47783680294a39ca6fe",
@@ -30,14 +30,129 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-000691/test_feasibility.py",
+    "pnpm test:baselib:strict",
+    "pnpm test:native",
     "pnpm build",
     "pnpm test:compiler",
     "pnpm test:integration"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000691/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.081,
+      "started_at": "2026-08-16T18:08:03.334Z",
+      "commit": "a6e737d2033a9b22a85850aed48aae3c66e0771a",
+      "workspace_fingerprint": "81d8fdf891a3d709e25f074d9c9dcd601aa7d02ff9d8867951dc6af2fb4a8778",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.89,
+      "started_at": "2026-08-16T18:08:11.124Z",
+      "commit": "a6e737d2033a9b22a85850aed48aae3c66e0771a",
+      "workspace_fingerprint": "81d8fdf891a3d709e25f074d9c9dcd601aa7d02ff9d8867951dc6af2fb4a8778",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000691/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 7.781,
+      "started_at": "2026-08-16T18:15:12.499Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.222,
+      "started_at": "2026-08-16T18:15:21.005Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 845.827,
+      "started_at": "2026-08-16T18:15:40.003Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm build",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 253.352,
+      "started_at": "2026-08-16T18:30:23.149Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 51.162,
+      "started_at": "2026-08-16T18:34:37.455Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 482.536,
+      "started_at": "2026-08-16T18:35:29.424Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 455.677,
+      "started_at": "2026-08-16T18:43:41.076Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:integration",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 452.279,
+      "started_at": "2026-08-16T18:51:38.016Z",
+      "commit": "3abc803b0b8091e990c9b25c150cdf5c16d67111",
+      "workspace_fingerprint": "4c7a857258a5d52b1ee289dd8f7ece25ef38f48b328e70b237d2428f5993845b",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently approved bounded-feasibility disposition for frozen clu-000691: exact 25-operation / 150-runnable-occurrence scope; 18 static provider clues; five fresh Sage 10.9 processes with stable GMP/core/context/Python-child and real NTL, PARI, GP, GAP, libGAP, and explicitly nonportable libc results; 25 samples per benchmark workload; exact current Sage.js source/runtime receipts showing the absent randstate/provider surface and conflicting public binary64 LCG; closed exact schemas and 10 fail-closed focused tests; and an eight-package 36-65 total / 22-38 critical-path implementation plan. No runtime implementation is claimed because the full selected contract requires an atomic shared-state and provider migration. Current evidence-fingerprint focused, strict baselib, native, build, and compiler receipts pass. The broad integration tier has no semantic randstate failure but remains red after three 451/454 runs because unrelated timing budgets alternately failed in dense-prime host reads and SagePack deserialization.",
+    "risks": [
+      "The existing Sage.js public random() and shared matrix consumers use a binary64 LCG; introducing Sage's GMP-backed 31-bit stream without a coherent repository-wide migration would silently split or perturb global state.",
+      "NTL, PARI, GP, GAP, libGAP, and libc require independent capability, lifecycle, SEA/resource, and forced-off acceptance on Linux x64/arm64, macOS arm64, and native Windows x64.",
+      "Sage documents libc random output as nonportable; implementations must test state ownership and capability behavior without asserting cross-platform numeric equality.",
+      "Provider restoration semantics differ: NTL has documented partial isolation, while the other saved provider states require exact restoration and must not be collapsed into one invented policy.",
+      "The required broad integration tier is currently blocked by unrelated performance-threshold flakes: one run measured a dense-prime scalar read at 18.4 microseconds; two later runs measured SagePack deserialization at 13.62 and 8.07 milliseconds. All 451 non-skipped tests, including the random-module and sparse-random contracts, passed each run."
+    ],
+    "next_steps": [
+      "Cherry-pick the complete independently reviewed lane range into the M2 integration branch.",
+      "Schedule the eight packages through shared compiler-runtime and provider owners; do not land a partial set_random_seed or randstate wrapper.",
+      "Before implementation acceptance, add the four-platform resource/performance matrix and forced capability-off receipts required by assessment.json.",
+      "Re-run pnpm test:integration on an unloaded integration runner and record the required fresh pass; do not weaken or reclassify the unrelated performance budgets in this lane."
+    ]
   }
 }
