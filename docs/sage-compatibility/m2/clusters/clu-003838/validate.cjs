@@ -7,12 +7,10 @@ const path = require("node:path");
 const test = require("node:test");
 const { gunzipSync } = require("node:zlib");
 
-const { createSage } = require("../dist/tools/kernel.js");
+const repositoryRoot = path.resolve(__dirname, "../../../../..");
+const { createSage } = require(path.join(repositoryRoot, "dist/tools/kernel.js"));
 
-const clusterDirectory = path.join(
-  __dirname,
-  "../docs/sage-compatibility/m2/clusters/clu-003838",
-);
+const clusterDirectory = __dirname;
 const oracleBytes = fs.readFileSync(
   path.join(clusterDirectory, "sage-10.9-oracle.json"),
 );
@@ -22,7 +20,7 @@ const assessment = JSON.parse(
 );
 
 function readJsonLines(relativePath) {
-  return gunzipSync(fs.readFileSync(path.join(__dirname, "..", relativePath)))
+  return gunzipSync(fs.readFileSync(path.join(repositoryRoot, relativePath)))
     .toString("utf8")
     .trim()
     .split("\n")
