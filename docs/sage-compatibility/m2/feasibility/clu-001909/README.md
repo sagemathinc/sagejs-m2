@@ -59,6 +59,14 @@ python3 docs/sage-compatibility/m2/feasibility/clu-001909/generate_assessment.py
 python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-001909/test_feasibility.py
 ```
 
+The cluster-local suite passes. The documentation-compat lane's broader
+required checks are not green on the inherited `e8f5d5a6` base: `docs:check`
+reports the shared generated API reference as stale, and after restoring every
+cached native adapter `test:tutorial` passes 656 of 662 examples but retains six
+unrelated `tour_rings.rst` local-variable scope failures. This lane does not
+claim the shared generated reference or compiler source, so those integration
+failures are preserved rather than repaired here.
+
 Re-capture the non-deterministic timing observation only in the pinned offline
 Sage environment, with an outer timeout:
 
