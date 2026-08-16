@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-003679",
+  "portfolioId": "analytic-number-theory",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "evidenceAuthority": {
+    "canonicalScope": "Frozen M1 reviewed cluster, canonical operation corpus, and authoritative input-occurrence shards.",
+    "sageSemantics": "Pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50; Sage remains an offline oracle only.",
+    "sourceStructure": "Exact src/sage/quadratic_forms/ternary.pyx bytes at SHA-256 31827088a588a05d4c67e2667d53172fc25c4ea6b241c7476f2d2badf787e564.",
+    "nativeProviders": "Linux x86-64 ELF interposition for covered PARI, GAP, and Singular symbols, separated into initialization and exact semantic-group phases.",
+    "sageJsGap": "Dynamic probes and an implementation-root scan at the receipt-bound Sage.js commit.",
+    "limitations": [
+      "The ELF interposer does not cover Maxima, so Maxima has no numeric zero-call claim; the exact static frame independently has no Maxima clue.",
+      "Stripped native objects preserve caller object and return offset, not a Cython source-line identity.",
+      "Linux measurements cannot discharge native Windows x64, Linux arm64, or macOS arm64 acceptance.",
+      "The source-structure result establishes portability shape, not correctness of a future port."
+    ]
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The 15 owners are the complete helper-algorithm layer used by the ternary quadratic form value type: exact evaluation and content primitives, Eisenstein reduction, projective conic zeros, discriminant/level enumeration, and p-neighbor construction. Splitting the accounting boundary would hide the shared TernaryQF and exact-matrix certificate contract exercised by the 111 occurrences.",
+    "selectedModule": "sage.quadratic_forms.ternary",
+    "observableContracts": [
+      "exact coefficient tuples and exception behavior",
+      "Eisenstein-reduced representatives with optional unimodular transformation matrices",
+      "complete normalized projective zeros of nonsingular ternary conics over F_p",
+      "complete reduced-form enumeration for an admissible level/discriminant pair",
+      "p-neighbor representatives and rational transformation certificates",
+      "the exact 111 frozen Sage doctest occurrences"
+    ],
+    "nonGoals": [
+      "general PARI emulation",
+      "runtime Sage subprocesses or network oracles",
+      "unselected quadratic-form modules",
+      "preserving Cython's internal storage representation"
+    ]
+  },
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "currentState": "Sage.js has working exact xgcd, inverse_mod, and matrix determinants, but no sage.quadratic_forms.ternary module, no TernaryQF value type, and none of the 15 selected algorithm bodies. The exact selected workflow fails closed at import.",
+    "whyNotLeafImplementation": "The 970 nonblank selected source lines are structurally portable, but porting them alone would not satisfy the 111 selected occurrences: those occurrences construct, call, print, reduce, inspect level/discriminant, and compare TernaryQF values and matrices. A helper-only implementation would be an incomplete compatibility claim.",
+    "architectureConclusion": "A complete implementation is compatible with the ordinary-Python-first architecture and needs no new handwritten native code. It first requires a stable TernaryQF contract and then a provider-free port with certificate oracles and cross-platform receipts.",
+    "preservedSemantics": [
+      "signed exact coefficient and rational transformation arithmetic",
+      "Sage exception types and admissibility conditions",
+      "Eisenstein reduction uniqueness and equivalence",
+      "complete projective conic-zero enumeration",
+      "complete level/discriminant form enumeration",
+      "p-neighbor lattice equivalence",
+      "random-seed-independent validity and completeness"
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "missing-ternary-qf-contract",
+      "evidence": "Dynamic and source probes find no TernaryQF, while frozen occurrences require construction, evaluation, representation, disc(), level(), reciprocal_reduced(), is_eisenstein_reduced(), and matrix action.",
+      "packageId": "clu-003679-wp1-ternary-qf-contract"
+    },
+    {
+      "id": "missing-selected-algorithms",
+      "evidence": "All three representative selected-body search terms and the exact module are absent from current Sage.js; the selected import/workflow fail closed.",
+      "packageId": "clu-003679-wp2-exact-foundations"
+    },
+    {
+      "id": "provider-square-test",
+      "evidence": "Direct pseudorandom seed selection and its wrapper each cross one PARI Zn_issquare call plus six CyPari ownership calls; adjacent expansion, mod-2, reduction, enumeration, and neighbor groups record zero covered provider calls.",
+      "packageId": "clu-003679-wp4-conic-zeros"
+    },
+    {
+      "id": "numeric-search-boundaries",
+      "evidence": "The two form enumerators use double cube/square-root bounds around exact integer loops; a port needs exact conservative bounds and boundary certificates rather than blindly copying floating cutoff behavior.",
+      "packageId": "clu-003679-wp5-form-enumeration"
+    },
+    {
+      "id": "platform-acceptance",
+      "evidence": "All retained dynamic evidence is Linux x86-64. Native Windows x64 and portable fallback receipts do not yet exist.",
+      "packageId": "clu-003679-wp7-integration-platform"
+    }
+  ],
+  "workPackageSources": [
+    {
+      "id": "clu-003679-wp1-ternary-qf-contract",
+      "title": "Selected TernaryQF value and certificate contract",
+      "owners": [],
+      "dependsOn": [],
+      "deliverables": [
+        "ordinary CPython-parseable TernaryQF coefficient value with selected constructor, repr, equality, and call semantics",
+        "exact Gram/matrix action, discriminant, level, reciprocal_reduced, and Eisenstein-condition protocols required by the frozen occurrences",
+        "independent coefficient/matrix certificate verifier and malformed-certificate rejection"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 fixtures for every TernaryQF use in the 111 occurrences",
+        "direct coefficient expansion for evaluation and matrix action",
+        "determinant/content identities for discriminant and level",
+        "all published Eisenstein inequalities checked independently"
+      ],
+      "benchmarkPlan": {
+        "coefficientBits": [8, 32, 128, 512, 2048],
+        "batchSizes": [1, 100, 10000],
+        "repetitions": 9,
+        "wallCapSecondsPerCell": 30,
+        "metrics": ["wall-ns", "certificate-bytes", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [4, 7],
+        "integrationDays": [1, 2],
+        "computeHours": [5, 15],
+        "peakRamGiB": 2,
+        "scratchDiskGiB": 2,
+        "persistentReceiptsMiB": 30
+      },
+      "exitCriteria": [
+        "every selected TernaryQF occurrence dependency executes",
+        "certificate verifier shares no constructor implementation path",
+        "arbitrary exact coefficients never silently coerce through binary64"
+      ]
+    },
+    {
+      "id": "clu-003679-wp2-exact-foundations",
+      "title": "Exact scalar, vector, and extension helpers",
+      "owners": ["red_mfact", "primitivize", "evaluate", "extend", "_basic_lemma_vec", "_basic_lemma"],
+      "dependsOn": ["clu-003679-wp1-ternary-qf-contract"],
+      "deliverables": [
+        "ordinary-Python implementations of all six assigned owners",
+        "signed quotient, modular inverse, xgcd, primitive-vector, and 3x3 extension semantics",
+        "explicit signed-64 compatibility tests for the one typed public boundary and wider exact-integer policy outside it"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 exhaustive small-integer differential corpus",
+        "Bezout identities for extend and xgcd",
+        "first-column and determinant-equals-gcd matrix certificate",
+        "direct polynomial evaluation identity"
+      ],
+      "benchmarkPlan": {
+        "integerBits": [8, 32, 64, 256, 1024, 4096],
+        "batchSizes": [1, 1000, 100000],
+        "repetitions": 9,
+        "wallCapSecondsPerCell": 30,
+        "metrics": ["operations-per-second", "wall-ns", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [3, 5],
+        "integrationDays": [1, 2],
+        "computeHours": [5, 15],
+        "peakRamGiB": 2,
+        "scratchDiskGiB": 2,
+        "persistentReceiptsMiB": 40
+      },
+      "exitCriteria": [
+        "all assigned occurrences pass exactly",
+        "every matrix certificate replays independently",
+        "signed and zero edge cases match the frozen Sage contract"
+      ]
+    },
+    {
+      "id": "clu-003679-wp3-eisenstein-reduction",
+      "title": "Certified Eisenstein ternary reduction",
+      "owners": ["_reduced_ternary_form_eisenstein_with_matrix", "_reduced_ternary_form_eisenstein_without_matrix"],
+      "dependsOn": ["clu-003679-wp1-ternary-qf-contract", "clu-003679-wp2-exact-foundations"],
+      "deliverables": [
+        "ordinary-Python reduction preserving the exact Dickson/Eisenstein branch conditions",
+        "with-matrix and without-matrix paths with identical reduced coefficients",
+        "termination witness and transformation replay certificate"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 differentials across fixed-seed positive-definite forms",
+        "Q(M)=Q_reduced coefficient identity",
+        "unimodular determinant and discriminant preservation",
+        "independent Eisenstein inequality verifier"
+      ],
+      "benchmarkPlan": {
+        "coefficientBits": [8, 32, 128, 512, 2048],
+        "conditionFamilies": ["already-reduced", "near-boundary", "large-transform"],
+        "repetitions": 9,
+        "wallCapSecondsPerCell": 30,
+        "metrics": ["wall-ns", "iterations", "transform-bits", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [4, 7],
+        "integrationDays": [1, 2],
+        "computeHours": [10, 25],
+        "peakRamGiB": 3,
+        "scratchDiskGiB": 3,
+        "persistentReceiptsMiB": 80
+      },
+      "exitCriteria": [
+        "all assigned occurrences and randomized differentials pass",
+        "both APIs return the same reduced coefficients",
+        "every result has a replayable transformation and reduction certificate"
+      ]
+    },
+    {
+      "id": "clu-003679-wp4-conic-zeros",
+      "title": "Provider-free projective conic zero enumeration",
+      "owners": ["_find_zeros_mod_p_2", "pseudorandom_primitive_zero_mod_p", "_find_zeros_mod_p_odd", "_find_zeros_mod_p"],
+      "dependsOn": ["clu-003679-wp1-ternary-qf-contract", "clu-003679-wp2-exact-foundations"],
+      "deliverables": [
+        "provider-free ordinary-Python seed selection and complete normalized P^2(F_p) zero enumeration",
+        "Euler-criterion or focused finite-field square test replacing measured Zn_issquare",
+        "deterministic test seed policy without changing validity for ordinary randomized calls"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 fixtures for p=2 and odd primes",
+        "independent brute-force P^2(F_p) enumeration through p=101",
+        "every vector primitive, normalized, unique, and Q(v)=0 mod p",
+        "p+1 completeness certificate for nonsingular conics"
+      ],
+      "benchmarkPlan": {
+        "primes": [2, 11, 101, 1009, 5003, 10007, 65537],
+        "formFamilies": ["diagonal", "mixed", "near-singular-rejected"],
+        "repetitions": 7,
+        "wallCapSecondsPerCell": 60,
+        "metrics": ["zeros-per-second", "wall-ns", "provider-call-count", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [4, 7],
+        "integrationDays": [1, 2],
+        "computeHours": [15, 45],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 4,
+        "persistentReceiptsMiB": 100
+      },
+      "exitCriteria": [
+        "all assigned occurrences pass",
+        "provider-free trace records zero forbidden whole-CAS calls",
+        "independent completeness verifier accepts every retained corpus case",
+        "native Windows and dynamic fallback return equivalent normalized sets"
+      ]
+    },
+    {
+      "id": "clu-003679-wp5-form-enumeration",
+      "title": "Certified level/discriminant ternary-form enumeration",
+      "owners": ["_find_all_ternary_qf_by_level_disc", "_find_a_ternary_qf_by_level_disc"],
+      "dependsOn": ["clu-003679-wp1-ternary-qf-contract", "clu-003679-wp2-exact-foundations"],
+      "deliverables": [
+        "ordinary-Python admissibility and reduced-form enumeration",
+        "exact conservative cube/square-root loop bounds replacing unsafe binary64 cutoffs",
+        "first-result projection that agrees with complete enumeration and preserves None/error behavior"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 differential ladders across admissible and rejected pairs",
+        "each output has exact requested level/discriminant and is Eisenstein reduced",
+        "independent exhaustive small-bound enumerator",
+        "search-domain exhaustion certificate and one-is-first-of-all invariant"
+      ],
+      "benchmarkPlan": {
+        "discriminantBits": [4, 8, 12, 16, 24, 32],
+        "outputCardinalityTargets": [0, 1, 2, 10, 100],
+        "repetitions": 7,
+        "wallCapSecondsPerCell": 120,
+        "metrics": ["candidates", "forms-per-second", "wall-ns", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [4, 8],
+        "integrationDays": [1, 3],
+        "computeHours": [15, 50],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 5,
+        "persistentReceiptsMiB": 120
+      },
+      "exitCriteria": [
+        "all assigned occurrences and invalid-input contracts pass",
+        "small ranges match independent exhaustive enumeration",
+        "floating-boundary adversarial cases cannot omit a form",
+        "resource caps return explicit capability outcomes, never provider fallback"
+      ]
+    },
+    {
+      "id": "clu-003679-wp6-p-neighbor",
+      "title": "Certified ternary p-neighbor construction",
+      "owners": ["_find_p_neighbor_from_vec"],
+      "dependsOn": ["clu-003679-wp1-ternary-qf-contract", "clu-003679-wp2-exact-foundations", "clu-003679-wp3-eisenstein-reduction", "clu-003679-wp4-conic-zeros"],
+      "deliverables": [
+        "ordinary-Python p-neighbor construction for both matrix and coefficient-only modes",
+        "exact rational matrix arithmetic without binary64 coercion",
+        "neighbor lattice and reduced-representative certificate"
+      ],
+      "oraclesAndCertificates": [
+        "Sage 10.9 differentials for every zero at fixed primes/forms",
+        "Q(M)=Q_neighbor exact coefficient identity",
+        "discriminant preservation and p-index lattice determinant identity",
+        "independent Eisenstein reduction verification"
+      ],
+      "benchmarkPlan": {
+        "primes": [2, 3, 11, 101, 1009, 5003],
+        "coefficientBits": [8, 32, 128, 512],
+        "repetitions": 7,
+        "wallCapSecondsPerCell": 60,
+        "metrics": ["neighbors-per-second", "matrix-entry-bits", "wall-ns", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [4, 7],
+        "integrationDays": [1, 2],
+        "computeHours": [10, 30],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 4,
+        "persistentReceiptsMiB": 100
+      },
+      "exitCriteria": [
+        "all assigned occurrences pass",
+        "every matrix certificate replays exactly",
+        "all projective zeros produce valid neighbors or the exact documented rejection",
+        "coefficient-only and matrix modes agree"
+      ]
+    },
+    {
+      "id": "clu-003679-wp7-integration-platform",
+      "title": "Public imports, exact corpus, and cross-platform acceptance",
+      "owners": [],
+      "dependsOn": ["clu-003679-wp1-ternary-qf-contract", "clu-003679-wp2-exact-foundations", "clu-003679-wp3-eisenstein-reduction", "clu-003679-wp4-conic-zeros", "clu-003679-wp5-form-enumeration", "clu-003679-wp6-p-neighbor"],
+      "deliverables": [
+        "sage.quadratic_forms.ternary import surface and selected TernaryQF exports",
+        "all 15 operations and 111 occurrences in the deterministic differential corpus",
+        "Linux x64, Linux arm64, macOS arm64, and native Windows x64 fallback receipts",
+        "provider/subprocess/network dependency audit and optional source-transparent accelerator audit"
+      ],
+      "oraclesAndCertificates": [
+        "frozen exact scope and Sage 10.9 fixtures",
+        "all package certificate verifiers",
+        "same deterministic corpus on every target",
+        "provider-free runtime and dependency traces"
+      ],
+      "benchmarkPlan": {
+        "platforms": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"],
+        "modes": ["ordinary-dynamic", "source-transparent-native-when-eligible"],
+        "repetitions": 5,
+        "wallCapSecondsPerCell": 120,
+        "metrics": ["wall-ns", "artifact-bytes", "certificate-verification-ns", "peak-process-RSS"]
+      },
+      "resourceEnvelope": {
+        "implementerDays": [3, 5],
+        "integrationDays": [2, 4],
+        "computeHours": [10, 30],
+        "peakRamGiB": 6,
+        "scratchDiskGiB": 8,
+        "persistentReceiptsMiB": 200
+      },
+      "exitCriteria": [
+        "all 111 occurrences pass on every required platform",
+        "native Windows uses no WSL, MSYS2, or MinGW path",
+        "ordinary Python fallback is always correct and available",
+        "runtime dependency graph has zero PARI, CyPari, Sage subprocess, or network route"
+      ]
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": ["pari", "singular", "gap", "maxima"],
+    "runtimeDecision": "reject-all-forbidden-whole-cas-dependencies",
+    "observedSelectedCaseProviders": ["pari"],
+    "eligibleReplacement": "ordinary-Python Euler criterion or Sage.js finite-field square testing; no new native dependency is required",
+    "offlineOraclePolicy": "Sage 10.9 and its PARI path may generate bounded fixtures only; no delivered code or test requires them"
+  },
+  "platformPolicy": {
+    "linuxX64": "required",
+    "linuxArm64": "required",
+    "macosArm64": "required",
+    "windowsX64": "required native Windows CI; WSL, MSYS2, and MinGW excluded",
+    "fallback": "ordinary CPython-parseable implementation is mandatory and correct; any source-transparent native compilation is optional and differentially tested",
+    "nativeCode": "no handwritten native mathematical code or architecture exception is planned"
+  },
+  "benchmarkEnvelope": {
+    "retainedBaseline": "Sage measurement.json records exact ladders and one Linux x86-64 baseline; it is not projected Sage.js performance.",
+    "statistics": "retain every sample plus median/min/max, fixed seeds, cold first sample, explicit timeout outcome, process/tree RSS qualifier, and artifact/certificate bytes",
+    "regressionPolicy": "No more than 2x median regression per fixed ladder cell without reviewed explanation; certificate verification must not exceed construction time; caps fail explicitly"
+  },
+  "effort": {
+    "studyImplementerMinutes": 75,
+    "modelReasoning": "frontier agentic coding model with high reasoning recommended for reduction termination, exact enumeration bounds, and certificate design",
+    "humanExpertise": ["integral ternary quadratic forms", "lattice reduction", "finite-field conics", "cross-platform exact arithmetic"],
+    "forecastCriticalPathImplementerDays": [22, 38],
+    "forecastTotalImplementerDays": [26, 46],
+    "forecastIntegrationDays": [8, 17],
+    "forecastComputeHours": [70, 210],
+    "forecastReviewCycles": [3, 6],
+    "parallelism": "After WP1 and WP2 freeze their contracts, WP3, WP4, and WP5 can proceed in parallel; WP6 waits for WP3/WP4; WP7 is terminal."
+  },
+  "risks": [
+    {
+      "risk": "Cython long-long overflow behavior is accidentally widened or narrowed",
+      "mitigation": "freeze signed-64 boundary cases and explicitly document/test any intentional wider exact-integer behavior"
+    },
+    {
+      "risk": "floating search cutoffs omit a boundary form",
+      "mitigation": "replace them with exact conservative integer bounds and independent exhaustion certificates"
+    },
+    {
+      "risk": "randomized conic seeding hides incompleteness",
+      "mitigation": "compare normalized sets, not seed order, and verify p+1 completeness plus brute-force small primes"
+    },
+    {
+      "risk": "matrix output looks plausible but does not certify equivalence",
+      "mitigation": "replay Q(M)=Q' coefficient identities in an independent verifier for every retained case"
+    },
+    {
+      "risk": "an optional accelerator becomes required on Unix only",
+      "mitigation": "ordinary-Python fallback is normative; native Windows CI and fallback differential tests are acceptance gates"
+    }
+  ],
+  "dispositionRationale": "Advance clu-003679 as bounded feasibility, not rejection and not an implementation receipt. The pinned algorithms are fast, provider use is confined to one replaceable modular-square query, and the Cython source is structurally portable. Current Sage.js nevertheless lacks the TernaryQF contract and every selected body, so a helper-only port cannot satisfy the complete 15-operation/111-occurrence boundary. Seven finite, acyclic packages preserve every occurrence, specify independent certificates, resource/benchmark ladders, provider replacement, and native-Windows/fallback acceptance."
+}

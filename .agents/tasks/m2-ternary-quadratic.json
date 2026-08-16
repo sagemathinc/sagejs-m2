@@ -24,7 +24,10 @@
     "strategy": "dynamic-python",
     "fallback": "same-source",
     "oracles": [
-      "sage"
+      "sage",
+      "independent quadratic-form and matrix coefficient certificates",
+      "projective conic brute-force and p+1 completeness",
+      "provider-free ELF boundary traces"
     ],
     "exceptions": []
   },
@@ -35,6 +38,10 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_scope.py --check",
+    "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-003679/test_feasibility.py",
+    "pnpm test:changed",
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
