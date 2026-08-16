@@ -166,7 +166,7 @@
           "const": true
         },
         "independentReviewAccepted": {
-          "const": false
+          "const": true
         },
         "oracleComplete": {
           "const": true
@@ -791,8 +791,58 @@
       "properties": {
         "acceptedLimitations": {
           "items": false,
-          "maxItems": 0,
-          "minItems": 0,
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "maxima-unmeasured"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "focused-provider-representatives-not-exhaustive"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "implementation-platform-receipts-pending"
+                },
+                "status": {
+                  "const": "accepted-qualified-limitation"
+                }
+              },
+              "required": [
+                "id",
+                "status"
+              ],
+              "type": "object"
+            }
+          ],
           "type": "array"
         },
         "artifactKind": {
@@ -802,7 +852,7 @@
           "const": "clu-000050"
         },
         "currentDecision": {
-          "const": "pending"
+          "const": "accepted"
         },
         "disposition": {
           "const": "bounded-feasibility"
@@ -814,16 +864,74 @@
           "type": "array"
         },
         "reviewedCommit": {
-          "type": "null"
+          "const": "c358b90f14d59c7cbf820b450d343371f56a924e"
         },
         "reviewedFileSha256": {
           "additionalProperties": false,
-          "properties": {},
-          "required": [],
+          "properties": {
+            "README.md": {
+              "const": "cf04ece98fdd6325f9f3debfb72964dd55506f9eeabaa0755d99bf880e2761f5"
+            },
+            "assessment.source.json": {
+              "const": "55b309b8bb7de4a636bffc45c6fb6aec21cf3082e5757340f3380006acd1368e"
+            },
+            "audit_prerequisites.py": {
+              "const": "1ed0e911d59c20d59c74cb6ad13b98f49cc38f4e38466f2ef11e0ddafa7d9172"
+            },
+            "benchmark-sage-10.9.json": {
+              "const": "181f6ec6822e6c8d7c79dc971ff70507951127585d818225a33f45dcc5ccb526"
+            },
+            "benchmark_sage_10_9.py": {
+              "const": "e286a8e68a0da9138a2c76b0536c60bef34008693b1dd3708aad4e6b7f0dbf59"
+            },
+            "capture_sage_10_9.py": {
+              "const": "2024867909074ac96da3aaf85a3834e4201a2fe237afe6d1953e35ebaaf6630c"
+            },
+            "generate_assessment.py": {
+              "const": "e8488b0980e1bd38c9cc279886ffaa2ed66959ec4eba6fc762b2e663e043c279"
+            },
+            "generate_scope.py": {
+              "const": "308f8bde8f9a3e7663e33cc746b32952c699f9d0afc716f2196d158768ecfa17"
+            },
+            "measure_providers.py": {
+              "const": "0d762a68681e75c35455006b1429065abaa27d268fed562c4e37c0547ede0307"
+            },
+            "prerequisite-audit.json": {
+              "const": "aefa0f6a684cd0d8a6ee40d475e55c9cd4ffea14d9ce046a0c430c917616c92f"
+            },
+            "provider-measurement.json": {
+              "const": "a0adc2eb40450610249ffbc6d93f6f7894675adb9ffd7831c56426bc0be8753f"
+            },
+            "sage-10.9-oracle.json": {
+              "const": "6b97b40dc3f57486b7342f6c483ebaa92db4730ece087d905e602839fd46e3ea"
+            },
+            "scope.json": {
+              "const": "a330a4bb141728ab4cb380411a3b462f27b65eee1e8744fa52e94168525bd3a9"
+            },
+            "test_feasibility.py": {
+              "const": "2f254451e2167580bef60e30da10963204e7f837cae43edf508e750b5d523805"
+            }
+          },
+          "required": [
+            "README.md",
+            "assessment.source.json",
+            "audit_prerequisites.py",
+            "benchmark-sage-10.9.json",
+            "benchmark_sage_10_9.py",
+            "capture_sage_10_9.py",
+            "generate_assessment.py",
+            "generate_scope.py",
+            "measure_providers.py",
+            "prerequisite-audit.json",
+            "provider-measurement.json",
+            "sage-10.9-oracle.json",
+            "scope.json",
+            "test_feasibility.py"
+          ],
           "type": "object"
         },
         "reviewer": {
-          "type": "null"
+          "const": "/root/resume_lazy_species/review_abvar_000050"
         },
         "schemaVersion": {
           "const": 1
