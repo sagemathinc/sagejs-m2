@@ -1,0 +1,1308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "const": "sagejs-m2-bounded-feasibility-assessment"
+    },
+    "assessmentContract": {
+      "const": "sagejs-m2-bounded-feasibility-v1"
+    },
+    "clusterId": {
+      "const": "clu-001054"
+    },
+    "compatibilityGap": {
+      "additionalProperties": false,
+      "properties": {
+        "completeSurfaceImplementableInClaimedPaths": {
+          "const": false
+        },
+        "leafPortSound": {
+          "const": false
+        },
+        "reason": {
+          "const": "This docs-only lane cannot publish runtime code. Sage.js has a basic permutation element and a cached_method alias, but lacks the callable action, cycle decomposition, parent/domain coercion, general constructor, unique representation, canonical ribbon_graph module, and publication required for Sage-compatible identity and algorithms."
+        }
+      },
+      "required": [
+        "completeSurfaceImplementableInClaimedPaths",
+        "leafPortSound",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "dispositionCandidate": {
+      "const": "bounded-feasibility"
+    },
+    "effort": {
+      "additionalProperties": false,
+      "properties": {
+        "estimateBasis": {
+          "const": "Pinned complete semantic oracle, source/prerequisite audit, deterministic ladders, and six finite work packages."
+        },
+        "implementationForecast": {
+          "additionalProperties": false,
+          "properties": {
+            "acyclic": {
+              "const": true
+            },
+            "criticalPathPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 51
+                },
+                "low": {
+                  "const": 30
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            },
+            "dependencyIdsClosed": {
+              "const": true
+            },
+            "packageCount": {
+              "const": 6
+            },
+            "totalPersonDays": {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "const": 56
+                },
+                "low": {
+                  "const": 33
+                }
+              },
+              "required": [
+                "low",
+                "high"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "packageCount",
+            "dependencyIdsClosed",
+            "acyclic",
+            "totalPersonDays",
+            "criticalPathPersonDays"
+          ],
+          "type": "object"
+        },
+        "implementationStatus": {
+          "const": "blocked on unclaimed permutation protocols, canonical module/publication, and coordinated strict-library work"
+        }
+      },
+      "required": [
+        "implementationStatus",
+        "estimateBasis",
+        "implementationForecast"
+      ],
+      "type": "object"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkLaddersComplete": {
+          "const": true
+        },
+        "exactScope": {
+          "const": true
+        },
+        "fourPlatformFallbackPlanned": {
+          "const": true
+        },
+        "occurrencePartitionExact": {
+          "const": true
+        },
+        "operationPartitionExact": {
+          "const": true
+        },
+        "oracleComplete": {
+          "const": true
+        },
+        "packageDagClosed": {
+          "const": true
+        },
+        "prerequisiteGapMeasured": {
+          "const": true
+        },
+        "providerFrameQualified": {
+          "const": true
+        },
+        "reviewedDispositionCandidate": {
+          "const": false
+        }
+      },
+      "required": [
+        "exactScope",
+        "oracleComplete",
+        "benchmarkLaddersComplete",
+        "providerFrameQualified",
+        "prerequisiteGapMeasured",
+        "packageDagClosed",
+        "operationPartitionExact",
+        "occurrencePartitionExact",
+        "fourPlatformFallbackPlanned",
+        "reviewedDispositionCandidate"
+      ],
+      "type": "object"
+    },
+    "implementationReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "fallback": {
+          "const": "source-identical ordinary Python; providers forbidden"
+        },
+        "platforms": {
+          "additionalProperties": false,
+          "properties": {
+            "linux-arm64": {
+              "const": "pending"
+            },
+            "linux-x64": {
+              "const": "feasibility evidence only"
+            },
+            "macos-arm64": {
+              "const": "pending"
+            },
+            "windows-x64-native": {
+              "const": "pending"
+            }
+          },
+          "required": [
+            "linux-x64",
+            "linux-arm64",
+            "windows-x64-native",
+            "macos-arm64"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "const": "not-run-no-complete-sagejs-implementation"
+        }
+      },
+      "required": [
+        "status",
+        "platforms",
+        "fallback"
+      ],
+      "type": "object"
+    },
+    "measurementReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 7723
+            },
+            "path": {
+              "const": "benchmark-sage-10.9.json"
+            },
+            "sha256": {
+              "const": "dd0c4036378ab69e354bddc82ee2471fbeb10fb5829b50eaf96cf4d1367cb7f7"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "generators": {
+          "additionalProperties": false,
+          "properties": {
+            "assessment": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 8914
+                },
+                "path": {
+                  "const": "generate_assessment.py"
+                },
+                "sha256": {
+                  "const": "d525106a3ae7de5af116de815bf5753038bc5d090c967ed81d02fe0cde4805bd"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "benchmark": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 3013
+                },
+                "path": {
+                  "const": "benchmark_sage_10_9.py"
+                },
+                "sha256": {
+                  "const": "b61922be4d22f44bf128e11cda20cfaf46282334e87d226021d5372f7d9b7a6d"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "oracle": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 5894
+                },
+                "path": {
+                  "const": "capture_sage_10_9.py"
+                },
+                "sha256": {
+                  "const": "4173c456c4bee447f44fe57a19aa73fed60d3eb705858401bf17e149090691fc"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "prerequisites": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 3984
+                },
+                "path": {
+                  "const": "audit_prerequisites.py"
+                },
+                "sha256": {
+                  "const": "e28e520f7898e86ad3694820a79aaaa98c7a439d3b80eb8e7cd48804d99d7ea4"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "providers": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 4424
+                },
+                "path": {
+                  "const": "measure_providers.py"
+                },
+                "sha256": {
+                  "const": "a56f761842a6e3b0231066077d4ecd5e621b282e356d8bd39a23bdcbf01d75a8"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "scope": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "const": 7960
+                },
+                "path": {
+                  "const": "generate_scope.py"
+                },
+                "sha256": {
+                  "const": "8b099897e121140f5e85a558d1efa0ada7e61355bc404e4b9c491ab51be809b0"
+                }
+              },
+              "required": [
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "scope",
+            "assessment",
+            "oracle",
+            "benchmark",
+            "providers",
+            "prerequisites"
+          ],
+          "type": "object"
+        },
+        "oracle": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 24418
+            },
+            "path": {
+              "const": "sage-10.9-oracle.json"
+            },
+            "sha256": {
+              "const": "5d7062741a4861728e0d47b3b7e25ba2f8146dde71f5313599e06938d981be9a"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisites": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1761
+            },
+            "path": {
+              "const": "prerequisite-audit.json"
+            },
+            "sha256": {
+              "const": "6cd78d066ef6d86b6ca069c8ff80448206cdb3c8c4a199677da7fd73f752f8a5"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "providers": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1356
+            },
+            "path": {
+              "const": "provider-measurement.json"
+            },
+            "sha256": {
+              "const": "8c15a2752448f56f14e2f36e26f183cd06c8c7895da631ccb791ada375f266f8"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "review": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 305
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "aa9cdbaf8c51aa376124b584e01db51a5a583eb1d67064ecc1d03cb5a1e8b6a2"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "scope": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 77067
+            },
+            "path": {
+              "const": "scope.json"
+            },
+            "sha256": {
+              "const": "33d90fa183b3be1e701d24d9117bd400c28676189f92c45882f0fc9fe7c7d447"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "scope",
+        "oracle",
+        "benchmark",
+        "providers",
+        "prerequisites",
+        "review",
+        "generators"
+      ],
+      "type": "object"
+    },
+    "providerPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "focusedDynamicFrame": {
+          "const": "The full 15-operation oracle crosses zero covered GAP, PARI, or Singular symbols after the selected token; shared initialization makes 11 PARI and four Singular calls. Maxima is unmeasured."
+        },
+        "runtimeDecision": {
+          "const": "GAP, PARI, Singular, Maxima, Sage subprocesses, network services, and whole-CAS fallback are forbidden; ordinary Python is primary and fallback."
+        },
+        "staticFrame": {
+          "const": "The exact historical and source-local frames are empty."
+        }
+      },
+      "required": [
+        "staticFrame",
+        "focusedDynamicFrame",
+        "runtimeDecision"
+      ],
+      "type": "object"
+    },
+    "resourceObservations": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmarkPeakRssKilobytes": {
+          "const": 225968
+        },
+        "largeArtifactsCommitted": {
+          "const": false
+        },
+        "largestMeasuredCase": {
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "const": 20
+            },
+            "invariantPassed": {
+              "const": true
+            },
+            "madNanoseconds": {
+              "const": 3684099
+            },
+            "medianNanoseconds": {
+              "const": 65866620
+            },
+            "result": {
+              "additionalProperties": false,
+              "properties": {
+                "boundaries": {
+                  "const": 4
+                },
+                "darts": {
+                  "const": 254
+                },
+                "edges": {
+                  "const": 127
+                },
+                "genus": {
+                  "const": 20
+                },
+                "mu": {
+                  "const": 43
+                }
+              },
+              "required": [
+                "boundaries",
+                "darts",
+                "edges",
+                "genus",
+                "mu"
+              ],
+              "type": "object"
+            },
+            "samplesNanoseconds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": 69550719
+                },
+                {
+                  "const": 61315790
+                },
+                {
+                  "const": 68765690
+                },
+                {
+                  "const": 69845279
+                },
+                {
+                  "const": 61388509
+                },
+                {
+                  "const": 65866620
+                },
+                {
+                  "const": 63706849
+                }
+              ],
+              "type": "array"
+            },
+            "workload": {
+              "const": "genericization"
+            }
+          },
+          "required": [
+            "input",
+            "invariantPassed",
+            "madNanoseconds",
+            "medianNanoseconds",
+            "result",
+            "samplesNanoseconds",
+            "workload"
+          ],
+          "type": "object"
+        },
+        "oraclePeakRssKilobytes": {
+          "const": 224532
+        },
+        "oracleWallNanoseconds": {
+          "const": 124747588
+        }
+      },
+      "required": [
+        "oracleWallNanoseconds",
+        "oraclePeakRssKilobytes",
+        "benchmarkPeakRssKilobytes",
+        "largestMeasuredCase",
+        "largeArtifactsCommitted"
+      ],
+      "type": "object"
+    },
+    "reviewState": {
+      "const": "candidate-awaiting-independent-review"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "semanticBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "retain-reviewed-cluster"
+        },
+        "rationale": {
+          "const": "The class, its twelve selected methods, and two constructors share one permutation representation, canonical identity, topology, mutation, and homology contract."
+        }
+      },
+      "required": [
+        "decision",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 6,
+      "minItems": 6,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Permutation degrees [2,20,200,2000], sparse/dense cycles, two warmups and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Sage-compatible permutation construction/coercion, callable action, cycle tuples with singleton policy, parent/domain semantics, unique representation, and cached-method identity needed by RibbonGraph."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 8
+                },
+                {
+                  "const": 14
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-001054-permutation-prerequisites"
+            },
+            "kind": {
+              "const": "shared-prerequisite"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Differential permutation composition/action/cycle/coercion fixtures, canonical parent and object identity, hash/equality, and cache invalidation invariants."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; the same dynamic implementation is fallback."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Dart counts [2,20,200,2000], boundary profiles, two warmups and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Canonical RibbonGraph construction and identity, sigma/rho access, clean oriented boundary cycles, Betti number, genus, and cached boundary count."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-001054-permutation-prerequisites"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 7
+                },
+                {
+                  "const": 12
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-001054-core-topology"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-269f753f275bd6d510eb1f4b"
+                },
+                {
+                  "const": "occ-symbol-4e920cf6320faaaf69814729"
+                },
+                {
+                  "const": "occ-symbol-6753e75bc1aa650d14d70625"
+                },
+                {
+                  "const": "occ-symbol-6a7e57bf08080e39387ccc63"
+                },
+                {
+                  "const": "occ-symbol-7551fe3a4e71d598988ecc7b"
+                },
+                {
+                  "const": "occ-symbol-9074744e846c039501ce0cd6"
+                },
+                {
+                  "const": "occ-symbol-990460de48c58a1b48cab255"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "op-5633fbcf94fa577eb329d520"
+                },
+                {
+                  "const": "op-5a63100b5f548213d229e0c3"
+                },
+                {
+                  "const": "op-6f2db47f04235b30361e2b0c"
+                },
+                {
+                  "const": "op-863e225e654ab2d2c5323df4"
+                },
+                {
+                  "const": "op-af3a87390bad284e58dff47f"
+                },
+                {
+                  "const": "op-af90b2efc5abc0d29b27e1df"
+                },
+                {
+                  "const": "op-e295c600530cd9da4345b660"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Exact permutation/boundary fixtures, unique construction, Euler relation mu=2g+b-1, orientation, singleton-loop, and cache invariants."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python primary/fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; provider routes forbidden."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 7,
+              "minItems": 7,
+              "prefixItems": [
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.boundary"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.genus"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.mu"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.number_boundaries"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.rho"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.sigma"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Reduction genus [1,10,30,60], genericization genus [1,5,10,20], plus adversarial loop/valency cases."
+            },
+            "deliverable": {
+              "const": "Topology-preserving contraction/extrusion, deterministic reduction, trivalent genericization, and canonical dart relabeling with Sage errors."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-001054-core-topology"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 8
+                },
+                {
+                  "const": 13
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-001054-mutations-normalization"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-4153220ef56a832adcda36ba"
+                },
+                {
+                  "const": "occ-symbol-6ea45f38438a34e119c059d5"
+                },
+                {
+                  "const": "occ-symbol-a5d4673af3b8aec40707c853"
+                },
+                {
+                  "const": "occ-symbol-b16c01a534323480f29f1c6e"
+                },
+                {
+                  "const": "occ-symbol-eb3fd39ed1a72acaccb70f9e"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "op-2e67d496854245ad5ea73de9"
+                },
+                {
+                  "const": "op-a91b86fcbcc8ea8da4c02e14"
+                },
+                {
+                  "const": "op-ad70c0ee64b1ebb6d2d15d9a"
+                },
+                {
+                  "const": "op-d6f44d96c50922214d4267bc"
+                },
+                {
+                  "const": "op-f4d57acb7838f2c49c67c384"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Exact before/after permutations, genus/boundary preservation, contraction-extrusion inverse witnesses, reduced Betti edge count, trivalence, and idempotent normalization."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; dynamic path is fallback."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 5,
+              "minItems": 5,
+              "prefixItems": [
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.contract_edge"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.extrude_edge"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.make_generic"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.normalize"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.reduced"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 900 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Betti ranks [1,10,100,1000], sparse/dense centers, two warmups and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Deterministic oriented first-homology basis over graph edges with exact Sage ordering."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-001054-mutations-normalization"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 4
+                },
+                {
+                  "const": 7
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-001054-homology"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-24d2c202dc5c3504cddd20a7"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "op-5ce406c0aa876d04046f1383"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Rank equals mu, every chain is a cycle, independence/spanning over GF(2) and ZZ incidence, and exact pinned orientation/order fixtures."
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python primary/fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; no native dependency."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "sage.geometry.ribbon_graph.RibbonGraph.homology_basis"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 900 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Genus [1,10,50,100] and bipartite sides [2,5,10,20], one warmup and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Genus/boundary and Brieskorn--Pham bipartite constructors with exact labeling, coercion, validation, and classcall routing."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "wp-001054-core-topology"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 3
+                },
+                {
+                  "const": 5
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-001054-constructors"
+            },
+            "kind": {
+              "const": "selected-operations"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "occ-symbol-2c09ab389bdcc94dca1856c4"
+                },
+                {
+                  "const": "occ-symbol-d7fb2cfb804f5a8a10572a6e"
+                }
+              ],
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "op-36b4192f923d6a3c17c410f4"
+                },
+                {
+                  "const": "op-3af0a44a47a57a0232040e6e"
+                }
+              ],
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Requested genus/boundary, gcd boundary formula, bipartite genus formula, edge/dart counts, exact label/permutation fixtures, and direct-function coercion behavior."
+            },
+            "platformAndFallback": {
+              "const": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; same-source fallback."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "sage.geometry.ribbon_graph.bipartite_ribbon_graph"
+                },
+                {
+                  "const": "sage.geometry.ribbon_graph.make_ribbon"
+                }
+              ],
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "2 CPUs, 2 GiB RSS, 1 GiB scratch, 300 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "const": "Full corpus batches [1,15,150,1500] plus package maxima, two warmups and seven repetitions."
+            },
+            "deliverable": {
+              "const": "Canonical sage.geometry.ribbon_graph publication, graphs-independent strict source, exact 15/15 closure, provider audit, docs, and four-platform receipts."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "wp-001054-homology"
+                },
+                {
+                  "const": "wp-001054-constructors"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 3
+                },
+                {
+                  "const": 5
+                }
+              ],
+              "type": "array"
+            },
+            "id": {
+              "const": "wp-001054-integration"
+            },
+            "kind": {
+              "const": "integration-acceptance"
+            },
+            "occurrenceIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "oracleAndInvariants": {
+              "const": "Full frozen Sage differential corpus, public identity, work-package certificates, and fail-closed provider frame."
+            },
+            "platformAndFallback": {
+              "const": "Required Linux x64, Linux arm64, native Windows x64, and macOS arm64 acceptance; ordinary Python only, excluding WSL, MSYS2, MinGW, providers, and networks."
+            },
+            "publicNames": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "resourceEnvelope": {
+              "const": "8 CPUs, 8 GiB RSS, 4 GiB scratch/evidence, 1200 seconds per platform job."
+            }
+          },
+          "required": [
+            "id",
+            "kind",
+            "dependsOn",
+            "publicNames",
+            "effortBandPersonDays",
+            "deliverable",
+            "oracleAndInvariants",
+            "benchmarkLadder",
+            "resourceEnvelope",
+            "platformAndFallback",
+            "operationIds",
+            "occurrenceIds"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "assessmentContract",
+    "dispositionCandidate",
+    "reviewState",
+    "semanticBoundary",
+    "providerPolicy",
+    "effort",
+    "workPackages",
+    "compatibilityGap",
+    "resourceObservations",
+    "implementationReceipts",
+    "measurementReceipts",
+    "gates"
+  ],
+  "type": "object"
+}
