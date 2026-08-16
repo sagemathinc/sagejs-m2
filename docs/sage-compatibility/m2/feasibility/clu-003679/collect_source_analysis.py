@@ -68,16 +68,36 @@ def main() -> int:
         end = min(later) - 1 if later else len(lines)
         body_lines = lines[start - 1 : end]
         body = "\n".join(body_lines) + "\n"
+        code_lines = list(body_lines)
+        docstring_start = next(
+            (
+                index
+                for index, line in enumerate(code_lines[1:], start=1)
+                if line.strip()
+            ),
+            None,
+        )
+        if docstring_start is not None and code_lines[docstring_start].lstrip().startswith('"""'):
+            docstring_end = docstring_start
+            if code_lines[docstring_start].count('"""') < 2:
+                docstring_end = next(
+                    index
+                    for index in range(docstring_start + 1, len(code_lines))
+                    if '"""' in code_lines[index]
+                )
+            for index in range(docstring_start, docstring_end + 1):
+                code_lines[index] = ""
+        executable = "\n".join(code_lines) + "\n"
         calls = sorted(
             candidate
             for candidate in SELECTED_NAMES
             if candidate != name
-            and re.search(rf"(?<![A-Za-z0-9_]){re.escape(candidate)}\s*\(", "\n".join(body_lines[1:]))
+            and re.search(rf"(?<![A-Za-z0-9_]){re.escape(candidate)}\s*\(", "\n".join(code_lines[1:]))
         )
         dependency_calls = sorted(
             candidate
             for candidate in DEPENDENCIES
-            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(candidate)}\s*\(", body)
+            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(candidate)}\s*\(", executable)
         )
         c_declarations = [
             {"line": start + offset, "declaration": line.strip()}
@@ -103,9 +123,9 @@ def main() -> int:
                     "raiseStatements": sum(bool(re.match(r"\s*raise\s", line)) for line in body_lines),
                 },
                 "arithmeticSyntax": {
-                    "floorDivisionTokens": body.count("//"),
-                    "trueDivisionTokens": len(re.findall(r"(?<!/)/(?!/)", body)),
-                    "moduloTokens": body.count("%"),
+                    "floorDivisionTokens": executable.count("//"),
+                    "trueDivisionTokens": len(re.findall(r"(?<!/)/(?!/)", executable)),
+                    "moduloTokens": executable.count("%"),
                 },
             }
         )
