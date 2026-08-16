@@ -233,7 +233,9 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
                 "valid": bool(is_orthogonal_array(valid, 3, 2)),
                 "wrongN": bool(is_orthogonal_array(valid, 3, 3)),
                 "invalid": bool(is_orthogonal_array(invalid, 3, 2)),
-                "strengthThree": bool(is_orthogonal_array(valid, 3, 2, t=3)),
+                "strengthThree": exception(
+                    lambda: is_orthogonal_array(valid, 3, 2, t=3)
+                ),
             },
             lambda value: value,
         )
