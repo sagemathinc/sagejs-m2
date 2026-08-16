@@ -1,0 +1,1465 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-provider-replacement-assessment",
+  "assessmentContract": "sagejs-m2-provider-replacement-v1",
+  "clusterId": "clu-005784",
+  "portfolioId": "analytic-number-theory",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "ready-for-independent-review",
+  "evidenceAuthority": {
+    "canonical": "M1 frozen artifacts are authoritative for operation, occurrence, workflow, clue, and trace scope.",
+    "sage": "Pinned Sage 10.9 and source commit are behavioral/offline differential authorities, not an eligible runtime.",
+    "pari": "Pinned PARI 2.17.3 source explains the historical algorithm; PARI is an offline oracle only.",
+    "sagejs": "The measured lane-base runtime and implementation roots are authoritative only for current absence, not future impossibility.",
+    "negativeEvidence": "Unobserved static lines are never reported as unreachable or provider-free."
+  },
+  "scopeReceipt": {
+    "path": "docs/sage-compatibility/m2/feasibility/clu-005784/scope.json",
+    "bytes": 135508,
+    "sha256": "faf0428e6057ec5d63e74f3f6c20570b6cf7a7f4030b50500567ebaf525e16fa"
+  },
+  "measurementReceipt": {
+    "path": "docs/sage-compatibility/m2/feasibility/clu-005784/measurement.json",
+    "bytes": 8060,
+    "sha256": "ae02fc736d30f61ecca9029ea03fe13e8824537afbb8c602154c188084b35cac"
+  },
+  "sagejsMeasurementReceipt": {
+    "path": "docs/sage-compatibility/m2/feasibility/clu-005784/sagejs-measurement.json",
+    "bytes": 5055,
+    "sha256": "8b115024b9e2f706b9ca589486bd88d7397429e7408010239ed529e56c26cc40"
+  },
+  "semanticBoundary": {
+    "selectedOwner": "sage.lfunctions.pari.lfun_quadratic_form",
+    "acceptedInput": "positive-definite integral Sage QuadraticForm; non-positive-definite inputs raise ValueError",
+    "observableOutput": "an L-data descriptor consumed by LFunction, with theta-series coefficients, dual/conductor/gamma/weight/root/pole data and arbitrary-precision evaluation",
+    "exactHistoricalDelegation": "return pari.lfunqf(qf.matrix())",
+    "algorithmReplacement": "primitive/even integral Gram normalization; exact certified lattice representation enumeration; theta/Poisson dual L-data; certified Mellin or approximate-functional-equation evaluation with explicit truncation and ball-error certificate",
+    "representationReplacement": "typed immutable integral matrices, coefficient streams, dual-lattice metadata, and provider-neutral ball enclosures replace PARI GEN values and clone/stack machinery",
+    "certificateBoundary": "constructor certificates prove normalization/positivity; enumeration certificates prove coefficient completeness; evaluation certificates bind coefficients, tail bound, precision, and functional-equation residual",
+    "nonGoals": [
+      "general PARI emulation",
+      "runtime Sage subprocess",
+      "neighboring sage.lfunctions.pari owners",
+      "bit-for-bit PARI internal representations"
+    ]
+  },
+  "compatibilityGap": {
+    "currentState": "Sage.js has no QuadraticForm, sage.lfunctions.pari public surface, LFunction wrapper, theta coefficient engine, or certified L-function evaluator.",
+    "measuredBlocker": "The one-line selected wrapper is not independently useful: its output is a PARI-owned descriptor and the selected workflow immediately requires a missing LFunction consumer. All three algorithmic native calls lfunqf, qfgaussred0, and lfun0 occurred.",
+    "whyNotImplementationNow": "A wrapper-only port would invent an incompatible inert value or smuggle in forbidden PARI. The closed prerequisite DAG is estimated at 67-117 implementer-days before integration/review, beyond this bounded M2 lane.",
+    "preservedSemantics": [
+      "positive-definite rejection",
+      "primitive scaling invariance",
+      "GL_n(Z) invariance",
+      "theta coefficients",
+      "functional equation metadata",
+      "requested-precision numerical enclosure"
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "missing-qf-contract",
+      "evidence": "Sage.js source/dynamic probes find no QuadraticForm",
+      "packageId": "wp-01-quadratic-form-contract"
+    },
+    {
+      "id": "missing-theta-coefficients",
+      "evidence": "Historical qfgaussred0 plus lfunqf create coefficients; no Sage.js implementation exists",
+      "packageId": "wp-02-certified-theta-coefficients"
+    },
+    {
+      "id": "missing-ldata",
+      "evidence": "PARI lfunqf source lines 2669-2711 construct dual/conductor/gamma/weight/poles",
+      "packageId": "wp-03-theta-ldata"
+    },
+    {
+      "id": "missing-analytic-consumer",
+      "evidence": "selected trace calls lfun0 and selected Sage.js workflow fails at import",
+      "packageId": "wp-04-certified-lfunction-evaluator"
+    },
+    {
+      "id": "provider-representation",
+      "evidence": "63 of 66 workflow PARI calls are precision/GEN representation-memory operations",
+      "packageId": "wp-05-integration-platform"
+    }
+  ],
+  "historicalProviderResolution": [
+    {
+      "clueId": "backend-clue:055365a25809fa353fb3e2c9",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 314,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:0e7f62fed874b9a28385725f",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 476,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:19f9657c4707f63444b63fd8",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 836,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:1af07d830ca0816d99fa2c98",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 471,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:1bfc44c913e5ae4291ee4c35",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 237,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:21903c4d0a799715737eb18c",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 239,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:227849c438edc34c4b3ecbc3",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 244,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:295b4a859978ba228acfa41a",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 332,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:309a83dfdad61259a12744df",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 384,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:51d68c0c93e01adef140cd02",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 945,
+      "kind": "attribute-access",
+      "ownershipStatus": "lexical-only-undocumented-symbol",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:5e9d0ed638843cd0c970f5a3",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 663,
+      "kind": "attribute-access",
+      "ownershipStatus": "lexical-only-undocumented-symbol",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:5f16061dbd14f617f4e6845f",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 333,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:61ab2819c58f89dd6291d80a",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 221,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:6546b93b93667ebfb671590b",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 791,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:66cc0af4a96101c060c2ae67",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 236,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:7000f6338517463e967e6fdb",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 216,
+      "kind": "call",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:71c41f6f16423a514df5cc21",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 27,
+      "kind": "import",
+      "ownershipStatus": "documented-module-no-symbol-scope",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:75d9a848426eea9b5b7a935f",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 235,
+      "kind": "call",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:7fab5f8376a68e8546e505bd",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 517,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "selected-wrapper-provider-boundary-confirmed-by-controlled-proxy",
+      "exactStaticLineObserved": false,
+      "qualifier": "The controlled proxy proves the exact selected function delegates once to pari.lfunqf, but is not a line profiler.",
+      "replacementPackageId": "wp-03-theta-ldata"
+    },
+    {
+      "clueId": "backend-clue:802bea02a95376cd7537a35d",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 334,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:8aa02307f18284868b3c11fb",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 882,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:8b672320deecb1387ad7dc62",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 880,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:8d06f06981c3d67e8630493f",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 560,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:958049753cfae3321cd91dde",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 475,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:979fefa55d2bf6331bbb5441",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 497,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:98d0a620dcd5c889566558d6",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 560,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:a3ec4c92a650dbc53b499413",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 209,
+      "kind": "call",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:a9521a743820e022c4aeaeb1",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 426,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:a95840f6602c78f7ff81d145",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 980,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:ab8ba1598785b9c869184784",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 897,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:b12472e3e864ab928c02d501",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 815,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:b6eaa030e6f149dc50c7fd48",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 478,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:c03db9b18703a4d59a402960",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 476,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:c1f1340f274f373250c47589",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 498,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:c75ed419074334ceb872bd56",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 158,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:ce990288fb02d07a874da3d5",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 477,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:d3f47b71726d21cd7f1599db",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 770,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:d70d49870b5b77deeb613bf7",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 983,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:ed439e6f3f7362c66ea43396",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 225,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:f56572d88b90eafe6e1a84a9",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 361,
+      "kind": "attribute-access",
+      "ownershipStatus": "documented-unique",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "clueId": "backend-clue:f6bb2c0b6f152bcf435a0772",
+      "path": "src/sage/lfunctions/pari.py",
+      "line": 681,
+      "kind": "attribute-access",
+      "ownershipStatus": "lexical-only-undocumented-symbol",
+      "inputDisposition": "pending",
+      "m1Disposition": "unobserved-in-completed-workflow",
+      "m1EvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "m2Disposition": "unobserved-in-completed-selected-workflow-and-exact-owner-probe",
+      "exactStaticLineObserved": false,
+      "qualifier": "Neighboring same-module clue; neither the completed selected workflow nor the exact-owner proxy proves this source line executed or is unreachable.",
+      "replacementPackageId": "wp-05-integration-platform"
+    }
+  ],
+  "dynamicProviderResolution": [
+    {
+      "callsiteId": "m2-callsite:070d277289354ec98885e032",
+      "tracePhase": "initialization",
+      "nativeFunction": "default0",
+      "count": 2,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x1bddb9",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:17e1642f43dcab5219d8058f",
+      "tracePhase": "initialization",
+      "nativeFunction": "initprimetable",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa7e07",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:46ca86b6863b4faadc4d821a",
+      "tracePhase": "initialization",
+      "nativeFunction": "install",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/closure.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x8cfa",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:83bd6166b48efcbef07b3f53",
+      "tracePhase": "initialization",
+      "nativeFunction": "maxprime",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa7d5d",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:e5f2816f21ffa7fd29ce9911",
+      "tracePhase": "initialization",
+      "nativeFunction": "pari_init_opts",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa09b2",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:7576f8e058d35dbebfd864f9",
+      "tracePhase": "initialization",
+      "nativeFunction": "pari_is_default",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa0ac4",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:d963b5fde8838fcdcc7f7c39",
+      "tracePhase": "initialization",
+      "nativeFunction": "pari_is_default",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa0ae1",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:3bf08829eb9535dca48d98ec",
+      "tracePhase": "initialization",
+      "nativeFunction": "pari_stackcheck_init",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa09c0",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:ffa0db23c945aa8b9ede936a",
+      "tracePhase": "initialization",
+      "nativeFunction": "paristack_setsize",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xc611",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:0f2e300d54565ac4263b94d2",
+      "tracePhase": "initialization",
+      "nativeFunction": "sd_realbitprecision",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xa9032",
+      "classification": "provider-runtime-initialization-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:ee5a21a4ba6265475973ca1e",
+      "tracePhase": "workflow",
+      "nativeFunction": "bitprecision00",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x1d58fa",
+      "classification": "analytic-evaluation-or-precision-control-replaced",
+      "replacementPackageId": "wp-04-certified-lfunction-evaluator"
+    },
+    {
+      "callsiteId": "m2-callsite:f27d631a1a4164ba72936209",
+      "tracePhase": "workflow",
+      "nativeFunction": "bitprecision00",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xd9c38",
+      "classification": "analytic-evaluation-or-precision-control-replaced",
+      "replacementPackageId": "wp-04-certified-lfunction-evaluator"
+    },
+    {
+      "callsiteId": "m2-callsite:72f3778e48b58eabeeac3014",
+      "tracePhase": "workflow",
+      "nativeFunction": "gclone",
+      "count": 3,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xc323",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:2c80534c345b6f08ecec450b",
+      "tracePhase": "workflow",
+      "nativeFunction": "gclone_refc",
+      "count": 11,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xb1436",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:397245712326f6c0ef2c8d22",
+      "tracePhase": "workflow",
+      "nativeFunction": "gcopy",
+      "count": 4,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xac8b4",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:4a1db6e96efa5ca99e35f6b2",
+      "tracePhase": "workflow",
+      "nativeFunction": "glength",
+      "count": 10,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x18017d",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:138903f0cb4f1b5e20cca8a7",
+      "tracePhase": "workflow",
+      "nativeFunction": "glength",
+      "count": 10,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x1801a4",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:fb9feb440cdccdf2423de733",
+      "tracePhase": "workflow",
+      "nativeFunction": "glength",
+      "count": 3,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x180a9c",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:af5cf777bcc2610e2a6cb29d",
+      "tracePhase": "workflow",
+      "nativeFunction": "gunclone_deep",
+      "count": 14,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x95a63",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:d2e9728fffec25cb2148d662",
+      "tracePhase": "workflow",
+      "nativeFunction": "hash_GEN",
+      "count": 2,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x9643c",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    },
+    {
+      "callsiteId": "m2-callsite:2e3c15a6d6a25bed8f0d2858",
+      "tracePhase": "workflow",
+      "nativeFunction": "lfun0",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x15f530",
+      "classification": "analytic-evaluation-or-precision-control-replaced",
+      "replacementPackageId": "wp-04-certified-lfunction-evaluator"
+    },
+    {
+      "callsiteId": "m2-callsite:f8642c0f4ccf84695f326267",
+      "tracePhase": "workflow",
+      "nativeFunction": "lfunqf",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0x159216",
+      "classification": "theta-L-data-construction-replaced",
+      "replacementPackageId": "wp-03-theta-ldata"
+    },
+    {
+      "callsiteId": "m2-callsite:d44400bb761bd96241432393",
+      "tracePhase": "workflow",
+      "nativeFunction": "qfgaussred0",
+      "count": 1,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xab00c",
+      "classification": "lattice-reduction-and-enumeration-replaced",
+      "replacementPackageId": "wp-02-certified-theta-coefficients"
+    },
+    {
+      "callsiteId": "m2-callsite:303a9c50681b0045bf81aa9e",
+      "tracePhase": "workflow",
+      "nativeFunction": "simplify",
+      "count": 4,
+      "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+      "callerReturnOffset": "0xac8b4",
+      "classification": "PARI-GEN-memory-and-representation-machinery-eliminated",
+      "replacementPackageId": "wp-05-integration-platform"
+    }
+  ],
+  "providerPolicy": {
+    "runtimeEligible": false,
+    "fallbackEligible": false,
+    "optionalProviderEligible": false,
+    "requiredTestDependencyEligible": false,
+    "offlineOracleEligible": true,
+    "allowedOfflineArtifacts": [
+      "bounded outputs generated by pinned Sage 10.9",
+      "PARI 2.17.3 source and tarball checksums",
+      "independently verifiable coefficient/value fixtures"
+    ],
+    "forbiddenRuntimePaths": [
+      "PARI or CyPari native dependency",
+      "Sage subprocess/service",
+      "network oracle",
+      "silent provider fallback"
+    ]
+  },
+  "workPackages": [
+    {
+      "id": "wp-01-quadratic-form-contract",
+      "title": "Integral positive-definite quadratic-form value contract",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "prerequisitePackageIds": [],
+      "deliverables": [
+        "immutable integral Gram representation",
+        "exact positive-definiteness certificate",
+        "primitive-part/evenization normalization matching PARI lfunqf",
+        "GL_n(Z) change-of-basis invariance tests"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 matrices and rejection behavior",
+        "exact determinant, Smith/content, Sylvester/LDL certificates",
+        "unimodular round trips generated from fixed seeds"
+      ],
+      "benchmarkPlan": {
+        "dimensions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "determinantBits": [
+          8,
+          32,
+          128,
+          512
+        ],
+        "repetitions": 9,
+        "wallCapSecondsPerCase": 30,
+        "metrics": [
+          "wall-ns",
+          "peak-process-RSS",
+          "allocation-count"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required-native-Windows-CI; WSL/MSYS2/MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory; any source-transparent native accelerator remains optional and differentially tested"
+      },
+      "resourceEnvelope": {
+        "implementerPersonDays": [
+          10,
+          16
+        ],
+        "reviewCycles": [
+          2,
+          3
+        ],
+        "integrationPersonDays": [
+          2,
+          4
+        ],
+        "computeHours": [
+          15,
+          40
+        ],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 4,
+        "persistentReceiptsMiB": 50
+      },
+      "exitCriteria": [
+        "normalization is idempotent",
+        "certificate verifier is independent of constructor",
+        "all invalid selected-boundary cases fail identically"
+      ]
+    },
+    {
+      "id": "wp-02-certified-theta-coefficients",
+      "title": "Provider-free theta representation coefficients",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "prerequisitePackageIds": [
+        "wp-01-quadratic-form-contract"
+      ],
+      "deliverables": [
+        "Fincke-Pohst-style exact ellipsoid enumeration",
+        "coefficient stream r_Q(n)",
+        "enumeration completeness certificate with exact bounds",
+        "optional source-transparent acceleration"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 lfunan offline differential corpus",
+        "independent brute-force boxes at small bounds",
+        "rank-two divisor formulas including sums of two squares",
+        "GL_n(Z) and primitive-scaling metamorphic invariants"
+      ],
+      "benchmarkPlan": {
+        "dimensions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "coefficientLimits": [
+          16,
+          64,
+          256,
+          1024,
+          4096,
+          16384
+        ],
+        "repetitions": 7,
+        "wallCapSecondsPerCase": 60,
+        "metrics": [
+          "coefficients/s",
+          "wall-ns",
+          "certificate-bytes",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required-native-Windows-CI; WSL/MSYS2/MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory; any source-transparent native accelerator remains optional and differentially tested"
+      },
+      "resourceEnvelope": {
+        "implementerPersonDays": [
+          14,
+          24
+        ],
+        "reviewCycles": [
+          3,
+          5
+        ],
+        "integrationPersonDays": [
+          3,
+          5
+        ],
+        "computeHours": [
+          60,
+          180
+        ],
+        "peakRamGiB": 8,
+        "scratchDiskGiB": 12,
+        "persistentReceiptsMiB": 250
+      },
+      "exitCriteria": [
+        "every emitted coefficient has a replayable certificate",
+        "small bounds match two independent algorithms",
+        "benchmark caps have explicit unsupported/capability outcomes rather than provider fallback"
+      ]
+    },
+    {
+      "id": "wp-03-theta-ldata",
+      "title": "Theta L-data descriptor and functional equation",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "prerequisitePackageIds": [
+        "wp-01-quadratic-form-contract",
+        "wp-02-certified-theta-coefficients"
+      ],
+      "deliverables": [
+        "weight n/2 and gamma shifts",
+        "primitive conductor and dual-lattice descriptor",
+        "root number and pole/residue descriptor",
+        "stable inspectable representation replacing PARI GEN"
+      ],
+      "oraclePlan": [
+        "exact Sage 10.9 lfunparams/descriptor corpus",
+        "Poisson-duality algebra checked independently",
+        "scale and GL_n(Z) invariance",
+        "known theta-series identities"
+      ],
+      "benchmarkPlan": {
+        "dimensions": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "determinantBits": [
+          8,
+          32,
+          128,
+          512
+        ],
+        "repetitions": 9,
+        "wallCapSecondsPerCase": 30,
+        "metrics": [
+          "wall-ns",
+          "descriptor-bytes",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required-native-Windows-CI; WSL/MSYS2/MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory; any source-transparent native accelerator remains optional and differentially tested"
+      },
+      "resourceEnvelope": {
+        "implementerPersonDays": [
+          8,
+          14
+        ],
+        "reviewCycles": [
+          2,
+          4
+        ],
+        "integrationPersonDays": [
+          2,
+          4
+        ],
+        "computeHours": [
+          20,
+          60
+        ],
+        "peakRamGiB": 4,
+        "scratchDiskGiB": 6,
+        "persistentReceiptsMiB": 100
+      },
+      "exitCriteria": [
+        "descriptor is provider-free and serializable",
+        "dual-of-dual and conductor identities are certified",
+        "poles/residues match independent theta identities"
+      ]
+    },
+    {
+      "id": "wp-04-certified-lfunction-evaluator",
+      "title": "Arbitrary-precision certified theta L-function evaluator",
+      "operationIds": [
+        "op-b9ead101f8e093a92f2e47c2"
+      ],
+      "occurrenceIds": [
+        "7a0cb27f7564a01f9fef398d36676defee303747835025f3971380c078b07a52",
+        "be74256ead7a8fdcfcf86855105b78e812969fa551a77f59153fe78d95f2b93c",
+        "c6304f44cab9efa332cb85ab50eb378f8d97b6438cf2fde2b23e22a683fe48a8",
+        "c7c5900bde5fb69ca4cf4eabf6fb852194388731b2d4ffb3469a7fffaa87b58f"
+      ],
+      "prerequisitePackageIds": [
+        "wp-02-certified-theta-coefficients",
+        "wp-03-theta-ldata"
+      ],
+      "deliverables": [
+        "theta/Mellin or approximate-functional-equation evaluator",
+        "ball/interval error propagation",
+        "explicit coefficient and tail truncation certificate",
+        "functional-equation residual certificate",
+        "LFunction call protocol including selected L(3)"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 values retained as offline differential oracle only",
+        "independent interval recomputation from certified coefficients and tail bounds",
+        "functional-equation involution and conjugation checks",
+        "closed-form rank-one/two zeta and Dirichlet-L identities"
+      ],
+      "benchmarkPlan": {
+        "precisionBits": [
+          53,
+          106,
+          212,
+          424,
+          848
+        ],
+        "coefficientLimits": [
+          64,
+          256,
+          1024,
+          4096,
+          16384
+        ],
+        "arguments": [
+          "outside-critical-strip",
+          "critical-strip",
+          "near-pole",
+          "selected-s=3"
+        ],
+        "repetitions": 5,
+        "wallCapSecondsPerCase": 120,
+        "metrics": [
+          "certified-bits/s",
+          "wall-ns",
+          "tail-bound",
+          "peak-process-RSS"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required-native-Windows-CI; WSL/MSYS2/MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory; any source-transparent native accelerator remains optional and differentially tested"
+      },
+      "resourceEnvelope": {
+        "implementerPersonDays": [
+          25,
+          45
+        ],
+        "reviewCycles": [
+          4,
+          7
+        ],
+        "integrationPersonDays": [
+          4,
+          8
+        ],
+        "computeHours": [
+          120,
+          360
+        ],
+        "peakRamGiB": 12,
+        "scratchDiskGiB": 20,
+        "persistentReceiptsMiB": 500
+      },
+      "exitCriteria": [
+        "selected output encloses Sage value 0.377597233183583 at requested precision",
+        "independent verifier accepts every result certificate",
+        "precision doubling produces nested/tighter enclosures",
+        "no PARI/Sage subprocess or network path exists"
+      ]
+    },
+    {
+      "id": "wp-05-integration-platform",
+      "title": "Sage public surface, fallback, and cross-platform integration",
+      "operationIds": [],
+      "occurrenceIds": [],
+      "prerequisitePackageIds": [
+        "wp-01-quadratic-form-contract",
+        "wp-02-certified-theta-coefficients",
+        "wp-03-theta-ldata",
+        "wp-04-certified-lfunction-evaluator"
+      ],
+      "deliverables": [
+        "sage.lfunctions.pari-compatible public import without PARI runtime",
+        "selected four-statement doctest",
+        "native Windows x64 CI",
+        "Linux x64/arm64 and macOS arm64 CI",
+        "forbidden-provider dependency and subprocess audit"
+      ],
+      "oraclePlan": [
+        "frozen selected workflow",
+        "provider-free process/dependency audit",
+        "same certificate verifier on every target",
+        "offline Sage corpus generated once and checked in as bounded fixtures"
+      ],
+      "benchmarkPlan": {
+        "platforms": [
+          "linux-x64",
+          "linux-arm64",
+          "macos-arm64",
+          "windows-x64"
+        ],
+        "modes": [
+          "pure-fallback",
+          "optional-native-when-eligible"
+        ],
+        "repetitions": 5,
+        "wallCapSecondsPerCase": 120,
+        "metrics": [
+          "wall-ns",
+          "artifact-bytes",
+          "peak-process-RSS",
+          "certificate-verification-ns"
+        ]
+      },
+      "platformPolicy": {
+        "linuxX64": "required",
+        "linuxArm64": "required",
+        "macosArm64": "required",
+        "windowsX64": "required-native-Windows-CI; WSL/MSYS2/MinGW excluded",
+        "fallback": "ordinary CPython-parseable implementation is mandatory; any source-transparent native accelerator remains optional and differentially tested"
+      },
+      "resourceEnvelope": {
+        "implementerPersonDays": [
+          10,
+          18
+        ],
+        "reviewCycles": [
+          3,
+          5
+        ],
+        "integrationPersonDays": [
+          4,
+          7
+        ],
+        "computeHours": [
+          35,
+          90
+        ],
+        "peakRamGiB": 8,
+        "scratchDiskGiB": 12,
+        "persistentReceiptsMiB": 300
+      },
+      "exitCriteria": [
+        "all four canonical occurrences execute",
+        "native Windows uses no Unix compatibility layer",
+        "fallback is behaviorally correct and always available",
+        "runtime dependency graph has zero PARI/CyPari/Sage entries"
+      ]
+    }
+  ],
+  "packageDag": {
+    "rootPackageIds": [
+      "wp-01-quadratic-form-contract"
+    ],
+    "terminalPackageIds": [
+      "wp-05-integration-platform"
+    ],
+    "acyclic": true,
+    "selectedOperationAssignedExactlyOnce": true,
+    "selectedOccurrencesAssignedExactlyOnce": true
+  },
+  "benchmarkEnvelope": {
+    "baselineReceipt": "measurement.json benchmarks are warm/cold mixed micro-observations on one Linux x64 host and are not projected Sage.js performance.",
+    "requiredAxes": [
+      "dimension",
+      "determinant bits",
+      "coefficient limit",
+      "precision",
+      "argument region",
+      "platform",
+      "fallback/native mode"
+    ],
+    "statistics": "record every sample, median, min/max, cold first sample, process/tree RSS with explicit qualifier, artifact/certificate bytes, and timeout/cap outcomes",
+    "regressionGate": "per ladder cell: no >2x median regression without reviewed explanation; certificate verification <= evaluation time; all caps fail explicitly"
+  },
+  "resourceObservations": {
+    "availablePilotVm": {
+      "architecture": "x86_64 AMD EPYC",
+      "realCpuCountProvided": 32,
+      "visibleLogicalCpuCountMeasured": 60,
+      "ramGiBProvided": 256,
+      "persistentHomeGiBProvided": 400,
+      "restartPolicy": "spot VM may restart; repository/GitHub receipts are durable"
+    },
+    "measured": {
+      "measurementWallSeconds": 0.01644420623779297,
+      "measurementParentMaxRssKiBBefore": 222628,
+      "measurementParentMaxRssKiBAfter": 225092,
+      "sageTreeBytes": 292127569,
+      "pariSourceTreeBytes": 18104309,
+      "freeHomeBytesAfter": 503836651520,
+      "qualifier": "RUSAGE_SELF is the measurement parent only; no child/tree RSS claim is made"
+    },
+    "sagejsProcess": {
+      "userCPUTime": 708576,
+      "systemCPUTime": 224399,
+      "maxRSS": 1259600,
+      "sharedMemorySize": 0,
+      "unsharedDataSize": 0,
+      "unsharedStackSize": 0,
+      "minorPageFault": 48735,
+      "majorPageFault": 0,
+      "swappedOut": 0,
+      "fsRead": 368,
+      "fsWrite": 128,
+      "ipcSent": 0,
+      "ipcReceived": 0,
+      "signalsCount": 0,
+      "voluntaryContextSwitches": 761,
+      "involuntaryContextSwitches": 188,
+      "qualifier": "Node process RUSAGE_SELF only"
+    },
+    "sufficiency": "The pilot VM is ample for Linux development/corpora within the package caps; native Windows x64 and other architecture CI remain required external integration resources."
+  },
+  "effort": {
+    "implementerPersonDays": [
+      67,
+      117
+    ],
+    "integrationPersonDays": [
+      15,
+      28
+    ],
+    "reviewCycles": [
+      5,
+      9
+    ],
+    "computeHours": [
+      250,
+      730
+    ],
+    "modelReasoning": "frontier agentic coding model with high reasoning recommended for analytic algorithm/certificate design; exact model identity for this lane was not exposed and is not claimed",
+    "humanExpertise": [
+      "quadratic forms/lattice enumeration",
+      "analytic number theory",
+      "validated numerics",
+      "cross-platform runtime integration"
+    ],
+    "parallelism": "WP-01 must land first; WP-02 and descriptor design can overlap only after its contract freezes; WP-04 follows WP-02/WP-03; WP-05 is terminal."
+  },
+  "risks": [
+    {
+      "risk": "high-rank enumeration blowup",
+      "mitigation": "explicit capability/complexity caps and certified pure fallback; never provider fallback"
+    },
+    {
+      "risk": "functional-equation normalization mismatch",
+      "mitigation": "dual/involution certificates plus independent known identities and pinned Sage corpus"
+    },
+    {
+      "risk": "false confidence from PARI differential tests",
+      "mitigation": "independent enumeration, divisor formulas, interval/tail verifier, and metamorphic invariants"
+    },
+    {
+      "risk": "native accelerator lacks Windows support",
+      "mitigation": "ordinary CPython-parseable fallback is normative and native Windows CI is required before accelerator eligibility"
+    }
+  ],
+  "dispositionRationale": "Bounded feasibility, not rejection: the exact selected behavior is well-defined and has a finite provider-free replacement DAG, but the measured current surface is absent and the wrapper depends on substantial quadratic-form, theta-series, and certified analytic infrastructure. Implementing only the one-line public owner cannot satisfy its four occurrences or selected workflow.",
+  "integrationEnvelope": {
+    "docsLanePlatforms": "This evidence-only lane ran Linux x64, so its task contract marks Windows execution not applicable.",
+    "implementationPlatforms": "Every implementation package requires native Windows x64 plus Linux x64/arm64 and macOS arm64; no WSL/MSYS2/MinGW route.",
+    "sharedFiles": "This lane changes only docs/sage-compatibility/m2/feasibility/clu-005784 and its own task receipt; future implementation requires integration-owned registries/CI.",
+    "durability": "commits and generated bounded JSON receipts are pushed to GitHub after coherent milestones; compute-vm source trees are reproducible caches, not sole evidence storage."
+  },
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsAccounted": true,
+    "allOccurrencesAccounted": true,
+    "everyHistoricalClueResolved": true,
+    "everyDynamicPariCallsiteResolved": true,
+    "workflowPariCallCountPreserved": true,
+    "concreteMeasuredBlocker": true,
+    "compatibilityGapPreserved": true,
+    "preciseReplacementSpecified": true,
+    "finiteClosedWorkPackages": true,
+    "packageDagAcyclic": true,
+    "selectedScopePartitionExact": true,
+    "forbiddenWholeCasRejected": true,
+    "offlineOracleOnly": true,
+    "independentCertificatesValidated": true,
+    "sagejsGapDynamicallyMeasured": true,
+    "platformEnvelopeComplete": true,
+    "resourceEnvelopeComplete": true,
+    "reviewedDispositionCandidate": false
+  }
+}
