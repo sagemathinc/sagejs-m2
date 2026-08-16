@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-graded-resolution",
+  "title": "M2 Graded Resolution",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-005565 with exact 4-operation/4-occurrence authority, pinned Sage 10.9 semantics and provider traces, and either a complete portable implementation or reviewed bounded feasibility",
+  "base_commit": "45460662ca12f903842401998fda4ac8885d476c",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-005565/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.homology.graded_resolution source and runtime",
+    "M2 pilot selection and reviewed canonical cluster corpus"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 differential semantics",
+      "Independent Hilbert-series and exact-complex invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

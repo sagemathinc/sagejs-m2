@@ -1,0 +1,165 @@
+{
+  "artifactKind": "sagejs-m2-pinned-sage-benchmark",
+  "case": {
+    "caseId": "benchmark",
+    "host": {
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "python": "3.12.13",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "maxRssKilobytes": 226048,
+    "result": {
+      "policy": {
+        "coldWarm": "one process; two unrecorded warmups and seven recorded fresh-resolution constructions per size",
+        "outputEquivalence": "Koszul shifts, total Betti number, length, and consecutive-differential zero certificate must pass before timing is accepted",
+        "sizes": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "workload": "quadratic-monomial-complete-intersection-resolution"
+      },
+      "rows": [
+        {
+          "generatorCount": 2,
+          "maximumNanoseconds": 363310,
+          "medianAbsoluteDeviationNanoseconds": 12380,
+          "medianNanoseconds": 328430,
+          "minimumNanoseconds": 302070,
+          "polynomialVariables": 2,
+          "repetitions": 7,
+          "resultSummary": {
+            "consecutiveProductsZero": true,
+            "expectedKoszulShifts": true,
+            "length": 2,
+            "moduleRanks": [
+              1,
+              2,
+              1,
+              0
+            ],
+            "totalBetti": 4
+          },
+          "warmups": 2
+        },
+        {
+          "generatorCount": 3,
+          "maximumNanoseconds": 398890,
+          "medianAbsoluteDeviationNanoseconds": 14940,
+          "medianNanoseconds": 382910,
+          "minimumNanoseconds": 357500,
+          "polynomialVariables": 3,
+          "repetitions": 7,
+          "resultSummary": {
+            "consecutiveProductsZero": true,
+            "expectedKoszulShifts": true,
+            "length": 3,
+            "moduleRanks": [
+              1,
+              3,
+              3,
+              1,
+              0
+            ],
+            "totalBetti": 8
+          },
+          "warmups": 2
+        },
+        {
+          "generatorCount": 4,
+          "maximumNanoseconds": 620450,
+          "medianAbsoluteDeviationNanoseconds": 18500,
+          "medianNanoseconds": 580860,
+          "minimumNanoseconds": 544500,
+          "polynomialVariables": 4,
+          "repetitions": 7,
+          "resultSummary": {
+            "consecutiveProductsZero": true,
+            "expectedKoszulShifts": true,
+            "length": 4,
+            "moduleRanks": [
+              1,
+              4,
+              6,
+              4,
+              1,
+              0
+            ],
+            "totalBetti": 16
+          },
+          "warmups": 2
+        },
+        {
+          "generatorCount": 5,
+          "maximumNanoseconds": 1495640,
+          "medianAbsoluteDeviationNanoseconds": 7440,
+          "medianNanoseconds": 1478080,
+          "minimumNanoseconds": 1464170,
+          "polynomialVariables": 5,
+          "repetitions": 7,
+          "resultSummary": {
+            "consecutiveProductsZero": true,
+            "expectedKoszulShifts": true,
+            "length": 5,
+            "moduleRanks": [
+              1,
+              5,
+              10,
+              10,
+              5,
+              1,
+              0
+            ],
+            "totalBetti": 32
+          },
+          "warmups": 2
+        },
+        {
+          "generatorCount": 6,
+          "maximumNanoseconds": 8188410,
+          "medianAbsoluteDeviationNanoseconds": 121870,
+          "medianNanoseconds": 8066540,
+          "minimumNanoseconds": 7650989,
+          "polynomialVariables": 6,
+          "repetitions": 7,
+          "resultSummary": {
+            "consecutiveProductsZero": true,
+            "expectedKoszulShifts": true,
+            "length": 6,
+            "moduleRanks": [
+              1,
+              6,
+              15,
+              20,
+              15,
+              6,
+              1,
+              0
+            ],
+            "totalBetti": 64
+          },
+          "warmups": 2
+        }
+      ]
+    },
+    "wallNanoseconds": 959877523
+  },
+  "clusterId": "clu-005565",
+  "inputs": {
+    "captureSha256": "b2014df9a8b3aadbf66c5de436dc9780f29b41f277fbe2375c7b20259528fd94",
+    "probeSha256": "a1e1efda09586dc83f0c58cb8f4d5fa76aa45138aae47d84d4cca2bf103b5474",
+    "scopeSha256": "b342f643f71c3539121557b76ec3afa4d7216b3cc3fe2a218b472436e3d098ec"
+  },
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sourcePath": "src/sage/homology/graded_resolution.py",
+    "sourceSha256": "d9db6d799fda6f87a13b52d3b4f6450d602869d5addfc075698ea394db99e7ce"
+  }
+}
