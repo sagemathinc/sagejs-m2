@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-pinned-cython-source-analysis",
+  "clusterId": "clu-003679",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "path": "src/sage/quadratic_forms/ternary.pyx",
+    "bytes": 37075,
+    "lines": 1153,
+    "sha256": "31827088a588a05d4c67e2667d53172fc25c4ea6b241c7476f2d2badf787e564"
+  },
+  "imports": [
+    {
+      "line": 15,
+      "source": "from sage.arith.misc import gcd, inverse_mod, xgcd"
+    },
+    {
+      "line": 16,
+      "source": "from sage.matrix.constructor import matrix"
+    },
+    {
+      "line": 17,
+      "source": "from sage.misc.prandom import randint"
+    },
+    {
+      "line": 18,
+      "source": "from sage.rings.finite_rings.integer_mod import mod"
+    },
+    {
+      "line": 19,
+      "source": "from sage.rings.integer_ring import ZZ"
+    }
+  ],
+  "operations": [
+    {
+      "operationId": "op-0646b87b88bc3f276cf02ce7",
+      "owner": "sage.quadratic_forms.ternary._find_zeros_mod_p",
+      "startLine": 644,
+      "endLine": 674,
+      "sourceBytes": 1014,
+      "sourceSha256": "4af6fc5f02630baf6b4a4be3c4b4ece32086ddd9d2bc23e32960aac34283309f",
+      "nonblankLines": 26,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [
+        "_find_zeros_mod_p_2",
+        "_find_zeros_mod_p_odd",
+        "pseudorandom_primitive_zero_mod_p"
+      ],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 0
+      }
+    },
+    {
+      "operationId": "op-0d914e216381940a2849301b",
+      "owner": "sage.quadratic_forms.ternary._reduced_ternary_form_eisenstein_without_matrix",
+      "startLine": 311,
+      "endLine": 469,
+      "sourceBytes": 3874,
+      "sourceSha256": "a62823ce716ce620ce7bfcf6306d0e4b5f97f273958ede71a61f845aa371215b",
+      "nonblankLines": 131,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [
+        "red_mfact"
+      ],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 1,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 1
+      }
+    },
+    {
+      "operationId": "op-12c2133e4ef948df11bed7de",
+      "owner": "sage.quadratic_forms.ternary._find_zeros_mod_p_2",
+      "startLine": 508,
+      "endLine": 541,
+      "sourceBytes": 910,
+      "sourceSha256": "800f65ec862165c6900918a9ce46ca231366a323eaa09825dd4bbeae638c4249",
+      "nonblankLines": 30,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [
+        "evaluate"
+      ],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 3,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 3
+      }
+    },
+    {
+      "operationId": "op-2af74b2153cb2b0e27470b1b",
+      "owner": "sage.quadratic_forms.ternary._find_zeros_mod_p_odd",
+      "startLine": 575,
+      "endLine": 643,
+      "sourceBytes": 2122,
+      "sourceSha256": "e291bb89e53154a867b6481842946af062a05aa48cba3a7663f9d1a8ead152f9",
+      "nonblankLines": 61,
+      "cythonScalarDeclarations": [
+        {
+          "line": 599,
+          "declaration": "cdef long long a_i"
+        },
+        {
+          "line": 600,
+          "declaration": "cdef long long c_i"
+        },
+        {
+          "line": 601,
+          "declaration": "cdef long long a_inf"
+        },
+        {
+          "line": 602,
+          "declaration": "cdef long long c_inf"
+        },
+        {
+          "line": 603,
+          "declaration": "cdef long long i"
+        },
+        {
+          "line": 604,
+          "declaration": "cdef long long l"
+        },
+        {
+          "line": 605,
+          "declaration": "cdef long long x0"
+        },
+        {
+          "line": 606,
+          "declaration": "cdef long long y0"
+        }
+      ],
+      "typedSignature": true,
+      "selectedOperationCalls": [
+        "primitivize"
+      ],
+      "importedDependencyCalls": [
+        "ZZ",
+        "inverse_mod"
+      ],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 1,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 10
+      }
+    },
+    {
+      "operationId": "op-2e33db50524072b989cfd9b9",
+      "owner": "sage.quadratic_forms.ternary._find_a_ternary_qf_by_level_disc",
+      "startLine": 806,
+      "endLine": 932,
+      "sourceBytes": 4979,
+      "sourceSha256": "cd6266cc1f6c2f64e27f9ecd3f813657a3d02a97573fc21b7cae83ffe5e18a1a",
+      "nonblankLines": 113,
+      "cythonScalarDeclarations": [
+        {
+          "line": 831,
+          "declaration": "cdef long long a"
+        },
+        {
+          "line": 832,
+          "declaration": "cdef long long b"
+        },
+        {
+          "line": 833,
+          "declaration": "cdef long long c"
+        },
+        {
+          "line": 834,
+          "declaration": "cdef long long r"
+        },
+        {
+          "line": 835,
+          "declaration": "cdef long long s"
+        },
+        {
+          "line": 836,
+          "declaration": "cdef long long t"
+        },
+        {
+          "line": 837,
+          "declaration": "cdef long long m"
+        },
+        {
+          "line": 838,
+          "declaration": "cdef long long g"
+        },
+        {
+          "line": 839,
+          "declaration": "cdef long long u"
+        },
+        {
+          "line": 840,
+          "declaration": "cdef long long v"
+        },
+        {
+          "line": 841,
+          "declaration": "cdef long long g1"
+        },
+        {
+          "line": 842,
+          "declaration": "cdef long long m_q"
+        },
+        {
+          "line": 843,
+          "declaration": "cdef double a_max"
+        },
+        {
+          "line": 844,
+          "declaration": "cdef double r_max"
+        },
+        {
+          "line": 845,
+          "declaration": "cdef double b_max"
+        }
+      ],
+      "typedSignature": true,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [
+        "ZZ",
+        "gcd",
+        "xgcd"
+      ],
+      "controlFlow": {
+        "whileStatements": 5,
+        "forStatements": 0,
+        "raiseStatements": 2
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 9,
+        "trueDivisionTokens": 7,
+        "moduloTokens": 5
+      }
+    },
+    {
+      "operationId": "op-46449bf041a605c8306b68fe",
+      "owner": "sage.quadratic_forms.ternary.red_mfact",
+      "startLine": 22,
+      "endLine": 46,
+      "sourceBytes": 434,
+      "sourceSha256": "ec10d3c802c5ff0b40dea60f2c8716d64d8f3ed0e25b29561b58123026faeb67",
+      "nonblankLines": 17,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 1,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 0
+      }
+    },
+    {
+      "operationId": "op-4e2ae7a1202dbeeeabb1cbeb",
+      "owner": "sage.quadratic_forms.ternary._basic_lemma",
+      "startLine": 1124,
+      "endLine": 1153,
+      "sourceBytes": 681,
+      "sourceSha256": "378b3305361c3bdcfb9d08deb997bf7c22106daa7cd0094f7f6a00c01cc81260",
+      "nonblankLines": 25,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 1
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 6
+      }
+    },
+    {
+      "operationId": "op-5a29fc857501b1a0a7a702c3",
+      "owner": "sage.quadratic_forms.ternary.extend",
+      "startLine": 933,
+      "endLine": 983,
+      "sourceBytes": 1208,
+      "sourceSha256": "cc0177a67acbfa2a4c43f84106ac1bc8e54aab84c3d43fd1388f65a1bfb6662d",
+      "nonblankLines": 43,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [
+        "xgcd"
+      ],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 0
+      }
+    },
+    {
+      "operationId": "op-6048a12c42f7954dcd0f5442",
+      "owner": "sage.quadratic_forms.ternary.pseudorandom_primitive_zero_mod_p",
+      "startLine": 542,
+      "endLine": 574,
+      "sourceBytes": 1280,
+      "sourceSha256": "f1460cc0ed98f727fb4eb4d5dc3b2d8039baa68a620daa2178cc3e78908448f3",
+      "nonblankLines": 26,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [
+        "inverse_mod",
+        "mod",
+        "randint"
+      ],
+      "controlFlow": {
+        "whileStatements": 1,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 5
+      }
+    },
+    {
+      "operationId": "op-63ec9b2568dbc67f22483408",
+      "owner": "sage.quadratic_forms.ternary._reduced_ternary_form_eisenstein_with_matrix",
+      "startLine": 47,
+      "endLine": 310,
+      "sourceBytes": 8353,
+      "sourceSha256": "2736076be718720e2f929064ca58c6059c9f0006631a8ede84ded5c43a23d592",
+      "nonblankLines": 235,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [
+        "red_mfact"
+      ],
+      "importedDependencyCalls": [
+        "matrix"
+      ],
+      "controlFlow": {
+        "whileStatements": 1,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 1
+      }
+    },
+    {
+      "operationId": "op-696ee97a2ffe136969f7a654",
+      "owner": "sage.quadratic_forms.ternary._basic_lemma_vec",
+      "startLine": 1089,
+      "endLine": 1123,
+      "sourceBytes": 769,
+      "sourceSha256": "c7a558a1048d8159d84b4d951bd21d8a974fe9b173c898fca853c5fd039190ba",
+      "nonblankLines": 28,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 1
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 6
+      }
+    },
+    {
+      "operationId": "op-791cfbd57adca0c04d276f28",
+      "owner": "sage.quadratic_forms.ternary.evaluate",
+      "startLine": 491,
+      "endLine": 507,
+      "sourceBytes": 471,
+      "sourceSha256": "d5d10dfd43be7100cd197fb0e20a3787eb047bd83da21f7dffe260a3f661b4d5",
+      "nonblankLines": 13,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 0
+      }
+    },
+    {
+      "operationId": "op-91fa1d7bc796b28a8cd1cdb0",
+      "owner": "sage.quadratic_forms.ternary._find_all_ternary_qf_by_level_disc",
+      "startLine": 675,
+      "endLine": 805,
+      "sourceBytes": 5156,
+      "sourceSha256": "558ece8bf66fcccc1bb35efabee0a847b80f2a3a62023d8fe3e03b948354c79a",
+      "nonblankLines": 116,
+      "cythonScalarDeclarations": [
+        {
+          "line": 701,
+          "declaration": "cdef long long a"
+        },
+        {
+          "line": 702,
+          "declaration": "cdef long long b"
+        },
+        {
+          "line": 703,
+          "declaration": "cdef long long c"
+        },
+        {
+          "line": 704,
+          "declaration": "cdef long long r"
+        },
+        {
+          "line": 705,
+          "declaration": "cdef long long s"
+        },
+        {
+          "line": 706,
+          "declaration": "cdef long long t"
+        },
+        {
+          "line": 707,
+          "declaration": "cdef long long m"
+        },
+        {
+          "line": 708,
+          "declaration": "cdef long long g"
+        },
+        {
+          "line": 709,
+          "declaration": "cdef long long u"
+        },
+        {
+          "line": 710,
+          "declaration": "cdef long long v"
+        },
+        {
+          "line": 711,
+          "declaration": "cdef long long g1"
+        },
+        {
+          "line": 712,
+          "declaration": "cdef long long m_q"
+        },
+        {
+          "line": 713,
+          "declaration": "cdef double a_max"
+        },
+        {
+          "line": 714,
+          "declaration": "cdef double r_max"
+        },
+        {
+          "line": 715,
+          "declaration": "cdef double b_max"
+        }
+      ],
+      "typedSignature": true,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [
+        "ZZ",
+        "gcd",
+        "xgcd"
+      ],
+      "controlFlow": {
+        "whileStatements": 5,
+        "forStatements": 0,
+        "raiseStatements": 2
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 9,
+        "trueDivisionTokens": 7,
+        "moduloTokens": 5
+      }
+    },
+    {
+      "operationId": "op-ce05ebd7a69f58644a0752ea",
+      "owner": "sage.quadratic_forms.ternary.primitivize",
+      "startLine": 470,
+      "endLine": 490,
+      "sourceBytes": 574,
+      "sourceSha256": "097330b1fd28846a61ddaf5b3c91a9b76962c8163d93528298d10cc5687d0a8d",
+      "nonblankLines": 17,
+      "cythonScalarDeclarations": [],
+      "typedSignature": true,
+      "selectedOperationCalls": [],
+      "importedDependencyCalls": [
+        "inverse_mod"
+      ],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 0,
+        "moduloTokens": 5
+      }
+    },
+    {
+      "operationId": "op-e5774f28957b69cb2a1b5ead",
+      "owner": "sage.quadratic_forms.ternary._find_p_neighbor_from_vec",
+      "startLine": 984,
+      "endLine": 1088,
+      "sourceBytes": 4478,
+      "sourceSha256": "519ac6d2ddcf76966dd5265f976b311302a1d1c736f9851f1203b39da73b517a",
+      "nonblankLines": 89,
+      "cythonScalarDeclarations": [],
+      "typedSignature": false,
+      "selectedOperationCalls": [
+        "_reduced_ternary_form_eisenstein_with_matrix",
+        "_reduced_ternary_form_eisenstein_without_matrix",
+        "extend"
+      ],
+      "importedDependencyCalls": [
+        "ZZ"
+      ],
+      "controlFlow": {
+        "whileStatements": 0,
+        "forStatements": 0,
+        "raiseStatements": 0
+      },
+      "arithmeticSyntax": {
+        "floorDivisionTokens": 0,
+        "trueDivisionTokens": 68,
+        "moduloTokens": 6
+      }
+    }
+  ],
+  "summary": {
+    "operations": 15,
+    "selectedSourceBytes": 36303,
+    "selectedNonblankLines": 970,
+    "cythonScalarDeclarations": 38,
+    "typedSignatures": 4,
+    "cimports": 0,
+    "externalCDeclarations": 0,
+    "pointerTokens": 0,
+    "memoryviewTokens": 0
+  },
+  "portabilityConclusion": {
+    "ordinaryPythonPortStructurallyFeasible": true,
+    "basis": "The selected module has only ordinary Sage imports and scalar Cython declarations; it has no cimport, extern-C declaration, pointer, or typed-memoryview boundary. This is structural evidence, not a correctness or effort claim.",
+    "semanticHazards": [
+      "four functions expose signed long-long arguments and must preserve Sage overflow behavior or deliberately document/test a wider exact-integer contract",
+      "floating cube/square-root search bounds in the form enumerators need boundary differential tests",
+      "true-division expressions in p-neighbor construction require exact rational semantics",
+      "the randomized modular-zero seed must preserve validity and distribution-independent API guarantees"
+    ]
+  },
+  "receipts": {
+    "scopeSha256": "8493fa5e7f395f4887f6e55c7c7d0b64029e577117643db5ffccf6d1a9ea8ffe",
+    "collectorSha256": "cdabfd86d4ba9f983557728d43384c8e62cfbbc7f55d082ad3aa0e6fedb0e1d8"
+  }
+}
