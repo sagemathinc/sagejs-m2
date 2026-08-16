@@ -73,6 +73,16 @@ test("ConwayPolynomials matches Sage 10.9 API and mapping semantics", async () =
       "True",
     );
     assert.equal(await repr(session, "loads(dumps(c)) == c"), "True");
+    assert.equal(await repr(session, "type(c.keys()).__name__"), "'KeysView'");
+    assert.equal(
+      await repr(session, "repr(c.keys())"),
+      '"KeysView(Frank Lübeck\'s database of Conway polynomials)"',
+    );
+    assert.equal(await repr(session, "type(c.items()).__name__"), "'ItemsView'");
+    assert.equal(await repr(session, "type(c.values()).__name__"), "'ValuesView'");
+    assert.equal(await repr(session, "c.get((60869, 3))"), "(60867, 2, 0, 1)");
+    assert.equal(await repr(session, "c.get((97, 128), 'x')"), "'x'");
+    assert.equal(await repr(session, "c == {}"), "False");
 
     await session.evaluate(
       [
@@ -116,6 +126,17 @@ test("ConwayPolynomials matches Sage 10.9 API and mapping semantics", async () =
     );
     assert.equal(await repr(session, "view"), "{0: 1}");
     assert.equal(await repr(session, "(len(view), next(iter(view)), view[0])"), "(1, 0, 1)");
+    assert.equal(await repr(session, "(bool(view), bool(DictInMapping({})))"), "(True, False)");
+    assert.equal(await repr(session, "type(view.keys()).__name__"), "'KeysView'");
+    assert.equal(await repr(session, "repr(view.keys())"), "'KeysView({0: 1})'");
+    assert.equal(await repr(session, "type(view.items()).__name__"), "'ItemsView'");
+    assert.equal(await repr(session, "repr(view.items())"), "'ItemsView({0: 1})'");
+    assert.equal(await repr(session, "type(view.values()).__name__"), "'ValuesView'");
+    assert.equal(await repr(session, "repr(view.values())"), "'ValuesView({0: 1})'");
+    assert.equal(await repr(session, "(view.get(0), view.get(2, 'x'))"), "(1, 'x')");
+    assert.equal(await repr(session, "view == {0: 1}"), "True");
+    assert.equal(await repr(session, "view.keys() == {0}"), "True");
+    assert.equal(await repr(session, "view.items() == {(0, 1)}"), "True");
     assert.equal(
       await repr(session, "assignment_error"),
       '"\'DictInMapping\' object does not support item assignment"',

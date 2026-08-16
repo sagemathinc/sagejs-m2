@@ -164,6 +164,19 @@ def main() -> int:
     conway = ConwayPolynomials()
     if len(conway) != 47090 or conway[60869, 3] != (60867, 2, 0, 1):
         raise RuntimeError("CPython API result differs from Sage oracle")
+    expected_views = (
+        "KeysView(Frank Lübeck's database of Conway polynomials)",
+        "ItemsView(Frank Lübeck's database of Conway polynomials)",
+        "ValuesView(Frank Lübeck's database of Conway polynomials)",
+    )
+    if tuple(map(repr, (conway.keys(), conway.items(), conway.values()))) != (
+        expected_views
+    ):
+        raise RuntimeError("CPython mapping views differ from Sage")
+    if conway.get((60869, 3)) != (60867, 2, 0, 1) or conway.get((97, 128), "x") != "x":
+        raise RuntimeError("CPython Mapping.get semantics differ from Sage")
+    if conway != dict(conway.items()):
+        raise RuntimeError("CPython Mapping equality differs from Sage")
     if pickle.loads(pickle.dumps(conway)) != conway:
         raise RuntimeError("CPython reduction/pickle round trip differs")
     try:
@@ -174,6 +187,16 @@ def main() -> int:
     else:
         raise RuntimeError("CPython list key unexpectedly succeeded")
     view = DictInMapping({0: 1})
+    if not view or DictInMapping({}):
+        raise RuntimeError("CPython Mapping truthiness differs from Sage")
+    if tuple(map(repr, (view.keys(), view.items(), view.values()))) != (
+        "KeysView({0: 1})",
+        "ItemsView({0: 1})",
+        "ValuesView({0: 1})",
+    ):
+        raise RuntimeError("CPython DictInMapping views differ from Sage")
+    if view.get(0) != 1 or view.get(2, "x") != "x" or view != {0: 1}:
+        raise RuntimeError("CPython DictInMapping mixins differ from Sage")
     try:
         view[2] = 3
     except TypeError as error:

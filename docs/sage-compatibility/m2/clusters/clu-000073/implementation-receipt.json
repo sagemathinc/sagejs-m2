@@ -82,7 +82,8 @@
       "The compressed XZ payload was rejected because the preferred source is only 1.33 MB and raw packaging avoids a native or decompression dependency.",
       "importlib.resources was rejected after the compiled runtime exposed an undefined-anchor closure; ordinary __file__ plus open preserves CPython and native-platform portability.",
       "Storing the complete table on each session-visible object was rejected because live scope synchronization traversed all records; the shared table remains module-owned.",
-      "Sage.js tuple/list representation and compact-pickle differences required explicit CPython-compatible guards and state hooks while preserving Sage's reduction result."
+      "Sage.js tuple/list representation and compact-pickle differences required explicit CPython-compatible guards and state hooks while preserving Sage's reduction result.",
+      "The marker-only Sage.js Mapping ABC did not supply Sage's inherited truthiness, get, view, or equality semantics; independent review required explicit differential mixins."
     ]
   },
   "portability": {
@@ -102,7 +103,7 @@
     }
   },
   "review": {
-    "feasibilityReview": "APPROVE implementation as a finite core-runtime plus content-only data package; provenance and platform gates were incorporated.",
+    "feasibilityReview": "APPROVE finite implementation; provenance/platform findings and the later independent Mapping-mixin differential are incorporated.",
     "finalIndependentReview": "pending on exact pushed implementation tip"
   },
   "remainingIntegration": [

@@ -7,14 +7,70 @@ The separately packaged table and loader retain their GPL-3.0-or-later notice.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import (
+    ItemsView as _ItemsView,
+    KeysView as _KeysView,
+    Mapping,
+    ValuesView as _ValuesView,
+)
 from typing import Any, Iterator, cast
+
+
+class KeysView(_KeysView[Any]):
+    """Sage-compatible dynamic view of mapping keys."""
+
+    def __repr__(self) -> str:
+        return "KeysView(%r)" % self._mapping
+
+    def __eq__(self, other: Any) -> bool:
+        try:
+            if len(self) != len(other):
+                return False
+            return all(key in other for key in self)
+        except (AttributeError, TypeError):
+            return False
+
+
+class ItemsView(_ItemsView[Any, Any]):
+    """Sage-compatible dynamic view of mapping items."""
+
+    def __repr__(self) -> str:
+        return "ItemsView(%r)" % self._mapping
+
+    def __eq__(self, other: Any) -> bool:
+        try:
+            if len(self) != len(other):
+                return False
+            return all(any(item == candidate for candidate in other) for item in self)
+        except (AttributeError, TypeError):
+            return False
+
+
+class ValuesView(_ValuesView[Any]):
+    """Sage-compatible dynamic view of mapping values."""
+
+    def __repr__(self) -> str:
+        return "ValuesView(%r)" % self._mapping
 
 
 def _database() -> dict[int, dict[int, tuple[int, ...]]]:
     import conway_polynomials
 
     return conway_polynomials.database()
+
+
+def _mapping_equal(left: Mapping[Any, Any], right: Any) -> bool:
+    if not isinstance(right, Mapping):
+        return False
+    if len(left) != len(right):
+        return False
+    for key in left:
+        try:
+            if left[key] != right[key]:
+                return False
+        except KeyError:
+            return False
+    return True
 
 
 class DictInMapping(Mapping[Any, Any]):
@@ -38,27 +94,28 @@ class DictInMapping(Mapping[Any, Any]):
     def __contains__(self, key: Any) -> bool:
         return key in self._store
 
+    def __bool__(self) -> bool:
+        return len(self) != 0
+
     def __repr__(self) -> str:
         return repr(self._store)
 
-    def keys(self) -> Any:
-        return self._store.keys()
+    def keys(self) -> KeysView:
+        return KeysView(self)
 
-    def items(self) -> Any:
-        return self._store.items()
+    def items(self) -> ItemsView:
+        return ItemsView(self)
 
-    def values(self) -> Any:
-        return self._store.values()
+    def values(self) -> ValuesView:
+        return ValuesView(self)
 
     def get(self, key: Any, default: Any = None) -> Any:
         return self._store.get(key, default)
 
     def __eq__(self, other: Any) -> bool:
-        if isinstance(other, DictInMapping):
+        if type(other) is DictInMapping:
             return self._store == other._store
-        if isinstance(other, dict):
-            return self._store == other
-        return False
+        return _mapping_equal(self, other)
 
 
 class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
@@ -101,6 +158,9 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
             for degree in degrees:
                 yield prime, degree
 
+    def __bool__(self) -> bool:
+        return len(self) != 0
+
     def __contains__(self, key: Any) -> bool:
         try:
             self[key]
@@ -108,16 +168,25 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
         except KeyError:
             return False
 
-    def keys(self) -> Any:
-        return list(iter(self))
+    def keys(self) -> KeysView:
+        return KeysView(self)
 
-    def items(self) -> Any:
-        return [(key, self[key]) for key in self]
+    def items(self) -> ItemsView:
+        return ItemsView(self)
+
+    def values(self) -> ValuesView:
+        return ValuesView(self)
+
+    def get(self, key: Any, default: Any = None) -> Any:
+        try:
+            return self[key]
+        except KeyError:
+            return default
 
     def __eq__(self, other: Any) -> bool:
-        if not isinstance(other, ConwayPolynomials):
-            return False
-        return _database() == _database()
+        if type(other) is ConwayPolynomials:
+            return True
+        return _mapping_equal(self, other)
 
     def polynomial(self, p: Any, n: Any) -> tuple[int, ...]:
         """Return coefficients, or raise Sage's exact missing-entry error."""
