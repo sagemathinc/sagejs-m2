@@ -1,0 +1,104 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "riemann-calculus-feasibility",
+  "title": "Riemann Calculus Feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve every frozen clu-002178 Sage calculus Riemann operation with pinned Sage 10.9 semantic, provider, deterministic workload, and resource evidence; implement only if the complete surface is correct and portable, otherwise deliver a fail-closed bounded-feasibility assessment partitioned into finite closed work packages",
+  "base_commit": "77089a2187e9f36b807d51acc33e0451849894d3",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-002178/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 frozen clu-002178 corpus and sage.calculus.riemann"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned Sage 10.9 exact API and deterministic behavior",
+      "Independent mathematical invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-002178/test_feasibility.py",
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-002178/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.348,
+      "started_at": "2026-08-16T17:44:28.386Z",
+      "commit": "3dfc9ae5d3407039d2b1359ef60eb2aef4f32a6b",
+      "workspace_fingerprint": "002195ed300c9b57f5398f97764d141744cb20f7ab5793449602a8a4c05d70a2",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 110.38,
+      "started_at": "2026-08-16T17:44:35.782Z",
+      "commit": "3dfc9ae5d3407039d2b1359ef60eb2aef4f32a6b",
+      "workspace_fingerprint": "002195ed300c9b57f5398f97764d141744cb20f7ab5793449602a8a4c05d70a2",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 271.636,
+      "started_at": "2026-08-16T17:56:18.876Z",
+      "commit": "3dfc9ae5d3407039d2b1359ef60eb2aef4f32a6b",
+      "workspace_fingerprint": "002195ed300c9b57f5398f97764d141744cb20f7ab5793449602a8a4c05d70a2",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 278.321,
+      "started_at": "2026-08-16T18:01:01.893Z",
+      "commit": "771b7835fc3a56568d5a7e8ebdb36f9f5a9605d6",
+      "workspace_fingerprint": "002195ed300c9b57f5398f97764d141744cb20f7ab5793449602a8a4c05d70a2",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node scripts/run-sage-tutorial.cjs --allow-failures",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.589,
+      "started_at": "2026-08-16T18:06:50.117Z",
+      "commit": "771b7835fc3a56568d5a7e8ebdb36f9f5a9605d6",
+      "workspace_fingerprint": "002195ed300c9b57f5398f97764d141744cb20f7ab5793449602a8a4c05d70a2",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Fail-closed bounded-feasibility candidate for the exact 15-operation/15-occurrence clu-002178 surface. Pinned Sage 10.9 compute-VM evidence exercises every selected operation, binds exact signatures, records independent numerical invariants, a four-step resource ladder, and a phase-qualified provider observation. A derived prerequisite audit rejects a partial implementation and the generated assessment partitions every operation exactly into five closed acyclic portable packages.",
+    "risks": [
+      "The oracle is deliberately bounded to a unit-circle map and small arrays; difficult and multiply connected regions remain future package gates.",
+      "In-process provider calls are unmeasured, so no provider-independence claim is made.",
+      "The strict tutorial suite has six inherited tour_rings failures at the base/current integration state involving local imaginary-unit assignment; all 656 other examples pass and the lane changes documentation evidence only. The allow-failures receipt preserves this exact baseline rather than claiming a clean tutorial suite.",
+      "Implementation platform receipts for native Windows x64, Linux arm64, and macOS arm64 are deferred because this lane adds no runtime implementation."
+    ],
+    "next_steps": [
+      "Integration may accept the bounded-feasibility disposition without merging any runtime implementation.",
+      "Assign the portable array/calculus foundation before beginning helper, numerical-core, plotting, and platform packages.",
+      "Resolve the inherited tour_rings imaginary-unit failures in their owning compiler/runtime lane."
+    ]
+  }
+}
