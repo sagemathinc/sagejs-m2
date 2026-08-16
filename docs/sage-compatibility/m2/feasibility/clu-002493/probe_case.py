@@ -470,7 +470,7 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
         from sage.combinat.designs.group_divisible_designs import GroupDivisibleDesign
 
         groups = [[0, 1], [2, 3], [4, 5]]
-        blocks = [[a, b, c] for a in groups[0] for b in groups[1] for c in groups[2]]
+        blocks = [[a, 2 + b, 4 + ((a + b) % 2)] for a in range(2) for b in range(2)]
 
         def summarize(value: Any) -> Any:
             return {
@@ -486,7 +486,7 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
         from sage.combinat.designs.group_divisible_designs import GroupDivisibleDesign
 
         groups = [[0, 1], [2, 3], [4, 5]]
-        blocks = [[a, b, c] for a in groups[0] for b in groups[1] for c in groups[2]]
+        blocks = [[a, 2 + b, 4 + ((a + b) % 2)] for a in range(2) for b in range(2)]
         design = GroupDivisibleDesign(6, groups, blocks)
         return lambda: design.groups(), lambda value: [
             sorted(map(int, group)) for group in value
