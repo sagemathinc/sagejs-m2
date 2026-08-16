@@ -1,0 +1,46 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "sage-compatibility-m2-pilot",
+  "title": "Sage compatibility M2 calibrated pilot",
+  "lane": "integration",
+  "status": "active",
+  "owner": "user",
+  "objective": "Execute the 30-50 cluster Sage 10.9 M2 calibrated pilot with dynamic backend traces, implementation or bounded-feasibility receipts, and measured forecast calibration",
+  "base_commit": "e4018fd70bf2b9549b826e20d825e08bf43dafe5",
+  "claims": [
+    "docs/sage-compatibility/m2/",
+    "docs/sage-compatibility/README.md",
+    "docs/sage-compatibility/roadmap.md"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "M1 closure 43c9ba9e8ab54c37598f57444269afb0989e1f3de1876ea8c269d7d619b023f9"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Pinned Sage 10.9 runtime and M1 corpus"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "not-applicable",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm architecture:check",
+    "pnpm test:portable",
+    "pnpm test:baselib:strict"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
