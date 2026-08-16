@@ -2,13 +2,17 @@
   "$schema": "../task.schema.json",
   "schema_version": 2,
   "id": "conway-polynomials-feasibility",
-  "title": "Conway polynomial database feasibility",
-  "lane": "documentation-compat",
+  "title": "Conway polynomial database implementation",
+  "lane": "arithmetic-algebra",
   "status": "active",
   "owner": "user",
-  "objective": "Produce a reviewed bounded-feasibility result for clu-000073 that binds exact ConwayPolynomials operations and defines portable finite data packages, provenance, licensing, mathematical oracles, benchmarks, platform fallback, and resource and effort receipts without hidden provider dependencies",
-  "base_commit": "c013939ae60a0fb944526c72773e2e5b66200c10",
+  "objective": "Implement all selected clu-000073 ConwayPolynomials and DictInMapping semantics with the complete pinned preferred-source database, exact provenance and licensing, ordinary-Python portability, deterministic no-filesystem fallback, mathematical oracles, benchmarks, and resource receipts",
+  "base_commit": "bad19ab50501c5d330a40c3e6960763977eb4958",
   "claims": [
+    "src/lib/conway_polynomials/",
+    "src/lib/sage/databases/",
+    "test/conway-polynomials.cjs",
+    "bench/conway-polynomials.cjs",
     "docs/sage-compatibility/m2/clusters/clu-000073/"
   ],
   "dependencies": [],
@@ -17,7 +21,7 @@
     "Frank Luebeck Conway polynomial database provenance and license"
   ],
   "architecture": {
-    "strategy": "not-applicable",
+    "strategy": "dynamic-python",
     "fallback": "tested-capability",
     "oracles": [
       "Sage 10.9 exact Conway polynomial behavior",
@@ -28,12 +32,16 @@
   "platforms": {
     "linux-x64": "required",
     "linux-arm64": "required",
-    "windows-x64": "fallback",
+    "windows-x64": "required",
     "macos-arm64": "required"
   },
   "validation": [
-    "pnpm docs:check",
-    "pnpm test:tutorial"
+    "node --test test/conway-polynomials.cjs",
+    "node bench/conway-polynomials.cjs --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-000073/test_evidence.py",
+    "pnpm test:baselib:strict",
+    "pnpm architecture:check",
+    "pnpm test:native"
   ],
   "runs": [],
   "handoff": {
