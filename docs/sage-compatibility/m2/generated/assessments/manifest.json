@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-pilot-dynamic-assessments",
+  "assessmentContract": "sagejs-m2-pilot-assessment-v1",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageJsImplementationBase": "e4018fd70bf2b9549b826e20d825e08bf43dafe5",
+    "m1ClosureSha256": "43c9ba9e8ab54c37598f57444269afb0989e1f3de1876ea8c269d7d619b023f9"
+  },
+  "inputs": {
+    "selection": {
+      "path": "docs/sage-compatibility/m2/pilot-selection.json",
+      "bytes": 122579,
+      "sha256": "c20ce7785e2c9b58e23d9172a32f965e96dfff7600fd99fac1532d36954d8e65"
+    },
+    "workflowManifest": {
+      "path": "docs/sage-compatibility/m2/generated/workflows/manifest.json",
+      "bytes": 2828,
+      "sha256": "0b8ed3b462a533f2b6e77ade47f39fdd593abbd20e39fabfad3e65098b188028"
+    },
+    "workflows": {
+      "path": "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz",
+      "bytes": 55395,
+      "sha256": "e7c7fbef2d28c8cf21212bd0ac7870635ef64e09510a3029904b6aea62829f5a"
+    },
+    "staticClues": {
+      "path": "docs/sage-compatibility/m2/generated/workflows/pilot-static-historical-clues.jsonl.gz",
+      "bytes": 75255,
+      "sha256": "29395d1661943a6077e4df7fd6a2994be6b88da7490ba02c0d0dd86b9a7b865c"
+    },
+    "traceManifest": {
+      "path": "docs/sage-compatibility/m2/generated/traces/manifest.json",
+      "bytes": 6089,
+      "sha256": "96e3a98c5e3ef490aae94dd614f6391321b1ac92d681693ea46f9f6b276246b2"
+    },
+    "workflowResults": {
+      "path": "docs/sage-compatibility/m2/generated/traces/workflow-results.jsonl.gz",
+      "bytes": 28922,
+      "sha256": "65ee0b7aee68a4d902101cd289c18f22383d63cff91e7e11994900afe50837df"
+    },
+    "nativeCalls": {
+      "path": "docs/sage-compatibility/m2/generated/traces/native-provider-calls.jsonl.gz",
+      "bytes": 9616,
+      "sha256": "0d839a9e93e1c52cd505f33454e7037d5596a374b08856bd59bb08e1111d41bc"
+    },
+    "processEvents": {
+      "path": "docs/sage-compatibility/m2/generated/traces/process-events.jsonl.gz",
+      "bytes": 2852,
+      "sha256": "8f1175e867336b2c5a96becd526776e02662e9f07008486c85c6533cf3ca86aa"
+    },
+    "generator": {
+      "path": "docs/sage-compatibility/m2/generate-pilot-assessments.py",
+      "bytes": 20517,
+      "sha256": "a527b23951b0d07d2d59c26c20edc249380914327a9d7afc6621b2d6f3c9ba65"
+    }
+  },
+  "counts": {
+    "clusters": 50,
+    "staticClues": 1540,
+    "nativeCallsites": 914,
+    "clueDispositions": {
+      "observed-module-native-boundary": 780,
+      "observed-module-python-boundary": 53,
+      "unobserved-in-completed-workflow": 253,
+      "unresolved-source-module-not-directly-exercised": 445,
+      "unresolved-workflow-hard-timeout": 9
+    },
+    "clusterRecommendations": {
+      "bounded-feasibility-candidate": 4,
+      "implementation-candidate": 33,
+      "provider-replacement-analysis-required": 13
+    },
+    "finalDispositionsPending": 50,
+    "exactStaticClueCallsiteMatches": 0,
+    "debugLineAuthoritativeCallsites": 0
+  },
+  "gates": {
+    "exactClusterFrame": true,
+    "exactStaticClueFrame": true,
+    "allStaticCluesDispositioned": true,
+    "allStaticCluesHaveDirectWorkflows": true,
+    "noExactStaticLineObservationOverclaim": true,
+    "allClusterFinalDispositionsRemainPending": true,
+    "forbiddenWholeCasRuntimeRejected": true
+  },
+  "artifacts": [
+    {
+      "name": "pilot-clue-dispositions.jsonl.gz",
+      "rows": 1540,
+      "compressedBytes": 112179,
+      "compressedSha256": "d7f8f5dd577f76c4eef5550f004f7cb7564294920feb362a834fb097695a8eb0",
+      "uncompressedBytes": 1730526,
+      "uncompressedSha256": "8bb411a6f85a1f440635adf26b66108ae91f9c7f9f99b6fb03db5ab95e13fb32",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    },
+    {
+      "name": "pilot-native-callsites.jsonl.gz",
+      "rows": 914,
+      "compressedBytes": 36580,
+      "compressedSha256": "fa6dc37de80c8f8fd34a9910c82d451155c557106260265bfcb8de2b6388ac59",
+      "uncompressedBytes": 605580,
+      "uncompressedSha256": "7f6d49a0a43f29e29177efa48fc8ba3f172c086f1a3ceb5737dbbe382cb15309",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    },
+    {
+      "name": "pilot-cluster-assessments.jsonl.gz",
+      "rows": 50,
+      "compressedBytes": 39869,
+      "compressedSha256": "aaf7f051e840c4d0af7b85ebf5ab462341338be933d7ad9ccea7dc241ff7f82a",
+      "uncompressedBytes": 144945,
+      "uncompressedSha256": "347d1aa2d03250a1bb93b1dc9d45b9e22441db13ebd1df9dcfdee4f792e1da7a",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    }
+  ]
+}

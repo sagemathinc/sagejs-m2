@@ -88,3 +88,26 @@ This is the first M2 measurement layer, not pilot closure. The next authority
 layer resolves every one of the 1,540 static clues against this trace and
 turns each selected cluster into an implementation or bounded-feasibility
 work package.
+
+That first join is preserved in
+[`generated/assessments/`](generated/assessments/). It resolves 833 clues to
+an observed provider boundary in the same source module, records 253 as
+unobserved in a completed direct-module workflow, and leaves 454 explicitly
+unresolved because the related workflow timed out or the clue came from a
+reviewed neighboring module that the representative workflow did not execute.
+The stripped Sage binaries provide function names but no authoritative debug
+line information, so all 1,540 records explicitly reject an exact static-line
+observation claim.
+
+The resulting cluster queue contains 33 implementation candidates, 13
+provider-replacement analysis candidates, and four bounded-feasibility
+candidates. These are measured next-step recommendations; all 50 final M2
+dispositions remain pending. Reproduce and byte-check the ELF callsite join on
+the compute worker with:
+
+```sh
+python3 docs/sage-compatibility/m2/generate-pilot-assessments.py \
+  --sage-prefix /home/user/opt/sage-10.9 \
+  --output-directory docs/sage-compatibility/m2/generated/assessments \
+  --check
+```
