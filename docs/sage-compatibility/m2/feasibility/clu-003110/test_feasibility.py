@@ -51,6 +51,10 @@ class FeasibilityEvidenceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), row["sha256"])
 
     def test_scope_is_exact(self) -> None:
+        self.assertEqual(
+            self.assessment["artifactKind"],
+            "sagejs-m2-bounded-feasibility-assessment",
+        )
         self.assertEqual(self.scope["counts"]["operations"], 17)
         self.assertEqual(self.scope["counts"]["occurrences"], 17)
         self.assertEqual(self.scope["counts"]["staticClues"], 58)
