@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-coalgebras-001160",
+  "title": "M2 coalgebras compatibility feasibility",
+  "lane": "integration",
+  "status": "active",
+  "owner": "user",
+  "objective": "Close frozen cluster clu-001160 with exact Sage 10.9 semantic, provider, prerequisite, effort, resource, benchmark, and four-platform feasibility evidence",
+  "base_commit": "45460662ca12f903842401998fda4ac8885d476c",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001160/"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/cluster-m1.review.json",
+    "Sage-10.9"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact semantic probes"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm architecture:check",
+    "pnpm test:portable",
+    "pnpm test:baselib:strict"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
