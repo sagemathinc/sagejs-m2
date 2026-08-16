@@ -18,6 +18,8 @@ alarms, and the benchmark/provider surfaces remain absent. The generated
 assessment partitions all operations into a closed seven-package DAG estimated
 at 62–110 person-days. It requires deterministic unavailable-capability results
 for absent optional providers on Linux x64/arm64, Windows x64, and macOS arm64.
+The four optional external providers include three proprietary systems (Magma,
+Maple, and Mathematica) and the open-source Macaulay2 system.
 
 Run `python3 test_feasibility.py` to check the exact authorities, generated
 assessment, package partition, estimates, and fail-closed gates.

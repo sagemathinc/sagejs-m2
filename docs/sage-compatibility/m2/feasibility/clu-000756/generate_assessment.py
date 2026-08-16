@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -13,6 +14,19 @@ HERE = Path(__file__).resolve().parent
 
 def load(name: str):
     return json.loads((HERE / name).read_text())
+
+
+def is_acyclic(packages: list[dict]) -> bool:
+    dependencies = {row["id"]: set(row["dependsOn"]) for row in packages}
+    if any(not edges <= dependencies.keys() for edges in dependencies.values()):
+        return False
+    remaining = dict(dependencies)
+    while remaining:
+        ready = {name for name, edges in remaining.items() if not edges}
+        if not ready:
+            return False
+        remaining = {name: edges - ready for name, edges in remaining.items() if name not in ready}
+    return True
 
 
 def package_for(name: str) -> str:
@@ -72,12 +86,22 @@ def generate() -> dict:
     )
     lows = sum(p["personDays"][0] for p in packages)
     highs = sum(p["personDays"][1] for p in packages)
+    platform_contract = {
+        "required": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
+        "optionalProviders": "Provider adapters report a deterministic unavailable capability when the external system is absent.",
+        "forbidden": "Bundling, impersonating, or silently substituting proprietary providers.",
+    }
+    resource_contract = {
+        "measurement": "Each benchmark records repetitions, warmup, wall time, CPU time, peak RSS, provider version, and outcome.",
+        "limits": "Every provider invocation has explicit timeout and output limits; portfolio CI uses small deterministic fixtures.",
+        "largeRuns": "User-selected large benchmarks are opt-in and never part of startup or import.",
+    }
     return {
         "schemaVersion": 1,
         "artifactKind": "sagejs-m2-bounded-feasibility-source",
         "clusterId": "clu-000756",
         "decision": "bounded-feasibility",
-        "reason": "The selected surface is a cross-system benchmark harness, not one mathematical primitive. Sage.js has five useful mathematical prerequisites but lacks all 28 selected names, portable measurement primitives, and nine provider-module boundaries; four selected providers are optional proprietary systems.",
+        "reason": "The selected surface is a cross-system benchmark harness, not one mathematical primitive. Sage.js has five useful mathematical prerequisites but lacks all 28 selected names, portable measurement primitives, and nine provider-module boundaries; four selected providers are optional external systems, three of them proprietary.",
         "scope": {"operations": len(selected_ids), "occurrences": scope["counts"]["occurrences"], "module": "sage.tests.benchmark"},
         "evidence": {
             "sourceDefinitions": len(source["selectedDefinitions"]),
@@ -92,26 +116,29 @@ def generate() -> dict:
             "missingPrerequisites": missing_prerequisites,
         },
         "packagePlan": {"packages": packages, "totalPersonDays": [lows, highs], "assignedOperationIds": assigned_ids},
-        "platformContract": {
-            "required": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
-            "optionalProviders": "Provider adapters report a deterministic unavailable capability when the external system is absent.",
-            "forbidden": "Bundling, impersonating, or silently substituting proprietary providers.",
-        },
-        "resourceContract": {
-            "measurement": "Each benchmark records repetitions, warmup, wall time, CPU time, peak RSS, provider version, and outcome.",
-            "limits": "Every provider invocation has explicit timeout and output limits; portfolio CI uses small deterministic fixtures.",
-            "largeRuns": "User-selected large benchmarks are opt-in and never part of startup or import.",
-        },
+        "platformContract": platform_contract,
+        "resourceContract": resource_contract,
         "gates": {
-            "exactScope": scope["gates"]["exactSelectionCounts"] and selected_ids == assigned_ids,
+            "exactScope": all(scope["gates"].values()) and selected_ids == assigned_ids,
             "sourceAuthorityBound": all(source["gates"].values()),
             "sageOracleQualified": all(oracle["gates"].values()),
             "providerTraceQualified": provider["status"] == "passed-qualified-import-only" and provider["semanticOracleMatched"],
-            "sagejsBaselineBound": len(baseline_runs) == 5 and missing_surface == len(selected_ids),
+            "sagejsBaselineBound": (
+                len(baseline_runs) == 5
+                and len({row["resultSha256"] for row in baseline_runs}) == 1
+                and all(row["result"]["artifactKind"] == "sagejs-m2-benchmark-prerequisite-probe" for row in baseline_runs)
+                and all(
+                    sorted(item["operationId"] for item in row["result"]["selectedSurface"] if item["status"] == "missing") == selected_ids
+                    and len(row["result"]["providerModules"]) == 9
+                    and all(item["status"] == "missing" for item in row["result"]["providerModules"])
+                    for row in baseline_runs
+                )
+                and hashlib.sha256((HERE / baseline["probe"]["path"]).read_bytes()).hexdigest() == baseline["probe"]["sha256"]
+            ),
             "packagePartitionClosed": selected_ids == assigned_ids,
-            "packageDagClosed": all(set(p["dependsOn"]) <= {q["id"] for q in packages} for p in packages),
-            "fourPlatformPlanPresent": True,
-            "resourceContractPresent": True,
+            "packageDagClosed": is_acyclic(packages),
+            "fourPlatformPlanPresent": platform_contract["required"] == ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"] and bool(platform_contract["optionalProviders"]) and bool(platform_contract["forbidden"]),
+            "resourceContractPresent": set(resource_contract) == {"measurement", "limits", "largeRuns"} and all(resource_contract.values()),
         },
     }
 

@@ -21,6 +21,16 @@ def main() -> int:
     assert len(ids) == len(set(ids)) == 28
     low, high = assessment["packagePlan"]["totalPersonDays"]
     assert 40 <= low <= high <= 120
+    packages = assessment["packagePlan"]["packages"]
+    assert {row["id"] for row in packages} == {
+        "runtime-measurement", "mathematical-prerequisites", "benchmark-framework",
+        "native-benchmark-methods", "open-provider-adapters",
+        "optional-provider-adapters", "portfolio-validation",
+    }
+    assert assessment["platformContract"]["required"] == [
+        "linux-x64", "linux-arm64", "windows-x64", "macos-arm64"
+    ]
+    assert set(assessment["resourceContract"]) == {"measurement", "limits", "largeRuns"}
     print("clu-000756 feasibility checks passed")
     return 0
 
