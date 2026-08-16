@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-expression-part1",
+  "title": "M2 Expression operations part 1 calibrated pilot",
+  "lane": "symbolic",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve all 27 operations and 27 occurrences in frozen cluster clu-000260 with exact Sage 10.9 semantic/provider evidence, resource benchmarks, and either a complete correct implementation or an independently reviewed bounded-feasibility package DAG",
+  "base_commit": "b5629189bf2082d955358fdb7ff551cabad96176",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-000260/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.symbolic.expression.Expression",
+    "docs/sage-compatibility/m2/pilot-selection.json#clu-000260"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 isolated Expression semantic probes",
+      "Immutable reviewed operation and occurrence authority"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
