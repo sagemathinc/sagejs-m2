@@ -117,6 +117,11 @@ def main() -> int:
             "machine": platform.machine(),
             "sagePrefix": "$SAGE_PREFIX",
         },
+        "inputs": {
+            "collectorPath": Path(__file__).relative_to(repo).as_posix(),
+            "collectorSha256": sha256(Path(__file__)),
+            "sageJsCommit": command("git", "-C", str(repo), "rev-parse", "HEAD").strip(),
+        },
         "sagePackages": [
             package_version(prefix, "gmp"),
             package_version(prefix, "libflint"),
