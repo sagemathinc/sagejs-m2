@@ -33,6 +33,9 @@
   },
   "validation": [
     "pnpm test:baselib:strict",
+    "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
+    "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+    "pnpm architecture:check",
     "pnpm test:integration"
   ],
   "runs": [
@@ -55,17 +58,97 @@
       "commit": "a835911d103e2ec320650344747496efaa428e5e",
       "workspace_fingerprint": "28d6d9f171588b7523689227d3e3a48852da3161ae31f4d029d6fc0af87a8b37",
       "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.871,
+      "started_at": "2026-08-16T14:01:15.047Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "da2a3220cdd16e7d7709659cc5e571f77cf4adca46cfbc01f3b50d462595ca2a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.327,
+      "started_at": "2026-08-16T14:01:36.931Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "da2a3220cdd16e7d7709659cc5e571f77cf4adca46cfbc01f3b50d462595ca2a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.048,
+      "started_at": "2026-08-16T14:01:42.046Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "da2a3220cdd16e7d7709659cc5e571f77cf4adca46cfbc01f3b50d462595ca2a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.557,
+      "started_at": "2026-08-16T14:01:47.874Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "da2a3220cdd16e7d7709659cc5e571f77cf4adca46cfbc01f3b50d462595ca2a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 17.366,
+      "started_at": "2026-08-16T14:05:01.130Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "06aa76dfab02a1cee4dbb519f8bc07780742cd1e5090ff942e7ab6e4af82e938",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 3.662,
+      "started_at": "2026-08-16T14:05:19.240Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "06aa76dfab02a1cee4dbb519f8bc07780742cd1e5090ff942e7ab6e4af82e938",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.369,
+      "started_at": "2026-08-16T14:05:23.646Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "06aa76dfab02a1cee4dbb519f8bc07780742cd1e5090ff942e7ab6e4af82e938",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.664,
+      "started_at": "2026-08-16T14:05:28.733Z",
+      "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+      "workspace_fingerprint": "06aa76dfab02a1cee4dbb519f8bc07780742cd1e5090ff942e7ab6e4af82e938",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
-    "summary": "Implemented all four clu-001307 operations with exact Sage 10.9 oracle facts, focused differential tests, scaling benchmarks, and resource evidence. The branch does not modify Arrow or renderer semantics.",
+    "summary": "Implemented all four clu-001307 operations at semantic tip a211674c with exact Sage 10.9 oracle facts, CallableExpression and non-string adversarial coverage, a deterministic 4-operation/4-occurrence authority generator and schema, focused differential tests, scaling benchmarks, and bound resource evidence. The branch does not modify Arrow or renderer semantics.",
     "risks": [
-      "Multi-platform CI remains pending.",
+      "Linux ARM64, native Windows x64, and macOS ARM64 CI remain pending, so compatibility is not finally accepted.",
       "The full integration receipt reached 434 passes and failed only because generated API documentation for inherited Arrow changes was stale relative to the runtime; the focused plot-misc runner, existing graphics suite, strict checks, architecture checks, and test-manifest check pass."
     ],
     "next_steps": [
-      "Independently review commit a835911d and the evidence bound to commit 53167e09.",
-      "After integration with the Arrow lane, regenerate shared API documentation and run Linux and Windows CI."
+      "Independently review corrected semantic commit a211674c and its receipt commit.",
+      "After integration with the Arrow lane, regenerate shared API documentation and run Linux ARM64, native Windows x64, and macOS ARM64 CI."
     ]
   }
 }
