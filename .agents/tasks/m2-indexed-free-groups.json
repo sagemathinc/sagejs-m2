@@ -1,0 +1,47 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-indexed-free-groups",
+  "title": "M2 indexed free groups breadth cluster",
+  "lane": "combinatorics-groups",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve clu-002264 with exact 15-operation/19-occurrence authority, Sage 10.9 differential and invariant evidence, benchmark resources, and either a complete portable implementation or reviewed bounded-feasibility result",
+  "base_commit": "4020f11d95fe1ea892261d7e20a6af8b2a53a152",
+  "claims": [
+    "src/baselib/groups.py",
+    "docs/sage-compatibility/m2/clusters/clu-002264",
+    "test/indexed-free-groups.cjs",
+    "bench/indexed-free-groups.cjs"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.groups.indexed_free_group source and runtime",
+    "M2 pilot selection and reviewed canonical cluster corpus"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Sage 10.9 differential oracle for constructors, words, generators, rank and order",
+      "Independent free-word reduction and exponent-vector invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:compiler"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
