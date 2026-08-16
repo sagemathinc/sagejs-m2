@@ -32,7 +32,11 @@ class RiemannFeasibilityTest(unittest.TestCase):
 
     def test_oracle_complete_and_bound(self):
         oracle = load("sage-10.9-oracle.json")
-        self.assertEqual(len(oracle["signatures"]), 15)
+        expected = {
+            row["publicName"].removeprefix("sage.calculus.riemann.")
+            for row in load("scope.json")["operations"]
+        }
+        self.assertEqual(set(oracle["signatures"]), expected)
         self.assertTrue(all(oracle["independentInvariants"].values()))
         self.assertEqual(oracle["authority"]["captureScriptSha256"], digest("capture_sage_10_9.py"))
 

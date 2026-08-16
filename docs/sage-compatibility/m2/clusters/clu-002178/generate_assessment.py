@@ -41,6 +41,32 @@ def generate():
     ids = {row["id"] for row in scope["operations"]}
     packages = {row["id"] for row in source["workPackages"]}
     deps = {dep for row in source["workPackages"] for dep in row["dependsOn"]}
+    expected_signatures = {
+        row["publicName"].removeprefix("sage.calculus.riemann.")
+        for row in scope["operations"]
+    }
+    dependency_map = {
+        row["id"]: row["dependsOn"] for row in source["workPackages"]
+    }
+
+    def acyclic() -> bool:
+        visiting = set()
+        visited = set()
+
+        def visit(package_id):
+            if package_id in visiting:
+                return False
+            if package_id in visited:
+                return True
+            visiting.add(package_id)
+            if not all(visit(dependency) for dependency in dependency_map[package_id]):
+                return False
+            visiting.remove(package_id)
+            visited.add(package_id)
+            return True
+
+        return all(visit(package_id) for package_id in dependency_map)
+
     result = {**source,
               "scopeReceipt": receipt("scope.json"),
               "measurementReceipts": {name: receipt(name) for name in (
@@ -55,7 +81,7 @@ def generate():
               "gates": {
                   "exactFrozenScope": scope["counts"] == {"operations": 15, "occurrences": 15} and all(scope["gates"].values()),
                   "sageSourcePinned": oracle["authority"]["sourceSha256"] == scope["sourceAuthority"]["sourceSha256"],
-                  "all15SignaturesCaptured": len(oracle["signatures"]) == 15,
+                  "all15SignaturesCaptured": set(oracle["signatures"]) == expected_signatures,
                   "independentInvariantsPass": all(oracle["independentInvariants"].values()),
                   "benchmarkBounded": benchmark["policy"]["sizes"] == [8, 16, 32, 64] and all(row["invariantPassed"] for row in benchmark["rows"]),
                   "providerLimitationExplicit": provider["inProcessProviderCallsMeasured"] is False
@@ -63,7 +89,7 @@ def generate():
                   and provider["observedProviderChildProcesses"] == [],
                   "prerequisiteGapDerived": audit["decision"]["leafImplementationSound"] is False,
                   "operationPartitionExact": len(assigned) == len(set(assigned)) == 15 and set(assigned) == ids,
-                  "packageDependenciesClosed": deps <= packages,
+                  "packageDependenciesClosedAndAcyclic": deps <= packages and acyclic(),
                   "partialImplementationRejected": True,
               }}
     schema = {"$schema": "https://json-schema.org/draft/2020-12/schema",
