@@ -68,6 +68,8 @@ jobs:
         run: pnpm test:baselib:strict
 
       - name: Run the plot-misc differential test
+        env:
+          SAGEJS_NATIVE_DISABLE: "1"
         run: node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs
 
       - name: Verify exact plot-misc authority
