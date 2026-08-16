@@ -19,6 +19,11 @@
     "zeroSemantics": "Omitted covered native providers have zero interposed selected-group calls. Python and libraries outside the generated native-symbol frame are not claimed."
   },
   "exactSelectedSemanticsMatched": true,
+  "initializationBaselineProcessExecutions": {
+    "$EXTERNAL/sh": 1,
+    "$EXTERNAL/uname": 4,
+    "$SAGE_PREFIX/bin/python3.12": 1
+  },
   "initializationProviderCalls": {
     "pari": 5534,
     "singular": 17883
@@ -28,7 +33,7 @@
     "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
     "oracleSha256": "5f4ffca0b62b3fd16c1d42249f566e29b801b42ccbc2513267c4f23db4de6f2c",
     "probeSha256": "e0233adc9c669aa18e3adb37bff4c1fea48dc0f3131c45256d84084a87611c72",
-    "runnerSha256": "373d62cb2a49db68501a0a8743a77a79e2dc35cd1dc505399c5f7a6e0c42a26b"
+    "runnerSha256": "a41b3dba36ea52c09a09225be5c70b9c092fbe40ab2c5f963a28e0a0d73d78aa"
   },
   "processExecutions": {
     "$EXTERNAL/sh": 3,
@@ -36,7 +41,12 @@
     "$SAGE_PREFIX/bin/poly-6d.x": 2,
     "$SAGE_PREFIX/bin/python3.12": 1
   },
+  "processPhaseQualification": "Process events cannot carry the interposer's in-process token. The additional-process frame subtracts an independently traced init_sage baseline; it is bounded evidence, not a callsite-level proof for each selected example.",
   "schemaVersion": 1,
+  "selectedAdditionalProcessExecutions": {
+    "$EXTERNAL/sh": 2,
+    "$SAGE_PREFIX/bin/poly-6d.x": 2
+  },
   "selectedNativeCallsites": [],
   "selectedNativeFunctions": [],
   "selectedProviderCalls": {},

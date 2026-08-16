@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-001790",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The frozen cluster is a coherent toric ideal/scheme protocol: its 17 selected doctest groups share integer-lattice, polynomial-ideal, divisor/chow, fan, variety, and morphism foundations. Delivery is partitioned into closed packages while preserving all 108 occurrences."
+  },
+  "providerPolicy": {
+    "historicalStaticClues": 0,
+    "sourceBackendClues": 0,
+    "focusedCoveredNativeCalls": 0,
+    "qualification": "The exact selected replay crosses no post-token symbol in the generated GAP/PARI/Singular frame. A separately traced init_sage baseline leaves two additional PALP poly-6d.x executions and two shell executions during the selected run. Process baseline subtraction is bounded phase evidence, not per-example callsite proof, and the native frame does not cover every Python or internal-library boundary.",
+    "runtimeDecision": "The implementation must replace PALP subprocess work and any Sage-only toric ideal/fan machinery with project-owned ordinary Python plus explicitly qualified portable libraries. Sage, Singular, PALP, whole-CAS, shell, and network fallbacks are forbidden in the delivered runtime."
+  },
+  "effort": {
+    "implementationStatus": "blocked on unclaimed runtime paths and absent toric variety/fan, integer quotient-lattice, portable toric-ideal algorithm, divisor/chow, and morphism prerequisites",
+    "estimateBasis": "Exact 17-operation/108-occurrence scope, complete Sage 10.9 replay, selected source spans, focused native/process tracing with initialization subtraction, current Sage.js AST audit, and seven representative measured invariant cases."
+  },
+  "resourceContract": {
+    "observedBaseline": "Exact replay peak 332960 KiB RSS; representative benchmark peak 282900 KiB RSS; largest selected 213-generator case median 0.513 seconds on the 60-logical-CPU x86_64 oracle host.",
+    "derivation": "Package job envelopes round at least 8x observed RSS for algorithmic growth and include source/native build headroom. Integration rounds to 32 GiB RSS and 32 GiB scratch for four-platform evidence and stress ladders; these are planning ceilings, not measured implementation requirements.",
+    "artifactPolicy": "Commit only compact JSON/Markdown receipts and deterministic generators. Keep transient traces, build trees, and large benchmark workspaces outside Git; no benchmark artifact in this assessment exceeds 2 MiB."
+  },
+  "platformContract": {
+    "requiredPlatforms": ["linux-x64", "linux-arm64", "windows-x64-native", "macos-arm64"],
+    "currentStatus": "No Sage.js implementation exists, so implementation receipts are pending on all four platforms.",
+    "dynamicFallback": "Source-identical ordinary CPython-parseable Python is mandatory on every platform.",
+    "forbiddenRoutes": ["Sage runtime", "Singular process", "PALP process", "shell adapter", "network service", "WSL", "MSYS2", "MinGW"]
+  },
+  "workPackages": [
+    {
+      "id": "wp-001790-toric-foundation",
+      "kind": "shared-prerequisite",
+      "dependsOn": [],
+      "publicNames": [],
+      "effortBandPersonDays": [22, 38],
+      "deliverable": "Canonical sage.schemes.toric publication plus exact integer lattices/quotients, cones, fans, toric varieties, coordinate rings, parent/coercion identity, repr/latex, and source-transparent backend boundaries.",
+      "oracleAndInvariants": "Canonical import/identity and coercion fixtures; saturated lattice rank/index certificates; cone face/incidence and fan closure; coordinate-ring grading; CPython parsing, strict typing, and dynamic/native differential checks.",
+      "benchmarkLadder": "Lattice dimensions [2,4,8,16], rays/cones [4,16,64,256], coefficient bits [8,64,512,4096], two warmups and seven repetitions.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 1800 seconds per platform job; derived above the 0.33 GiB measured replay peak for construction and fan-growth headroom.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the required dynamic fallback."
+    },
+    {
+      "id": "wp-001790-toric-ideal-protocol",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001790-toric-foundation"],
+      "publicNames": [
+        "sage.schemes.toric.ideal.ToricIdeal",
+        "sage.schemes.toric.ideal.ToricIdeal.?",
+        "sage.schemes.toric.ideal.ToricIdeal.A",
+        "sage.schemes.toric.ideal.ToricIdeal.ker",
+        "sage.schemes.toric.ideal.ToricIdeal.nvariables",
+        "sage.schemes.toric.ideal.ToricIdeal._init_ring"
+      ],
+      "effortBandPersonDays": [18, 30],
+      "deliverable": "ToricIdeal construction, ring/name/base-ring behavior, matrix identity, saturated integer kernel, variable count, term order, repr, and exact constructor error staging.",
+      "oracleAndInvariants": "All selected QQ/ZZ/GF/fraction-field constructor outputs and errors; A identity; nvariables; kernel rank ncols-rank; A times every kernel basis vector is zero; deterministic ring/order/name semantics.",
+      "benchmarkLadder": "Matrix shapes [(2,3),(2,4),(3,5),(4,8),(8,16)], coefficient bits [4,16,64,256], and kernel coranks [1,2,4,8].",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 1800 seconds per platform job; ordinary Python matrix/lattice paths must remain available.",
+      "platformAndFallback": "Ordinary Python semantics on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and platform-specific ring behavior is forbidden."
+    },
+    {
+      "id": "wp-001790-portable-toric-ideal-algorithms",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": ["wp-001790-toric-foundation", "wp-001790-toric-ideal-protocol"],
+      "publicNames": [
+        "sage.schemes.toric.ideal",
+        "sage.schemes.toric.ideal.ToricIdeal._naive_ideal",
+        "sage.schemes.toric.ideal.ToricIdeal._ideal_quotient_by_variable",
+        "sage.schemes.toric.ideal.ToricIdeal._ideal_HostenSturmfels"
+      ],
+      "effortBandPersonDays": [35, 65],
+      "deliverable": "Complete portable toric-ideal generation, saturation/quotient by variables, Hosten-Sturmfels recursion, canonical generators, and equality semantics without Sage, Singular, PALP, shell, or whole-CAS fallback.",
+      "oracleAndInvariants": "All 25 module examples plus method groups; every generator is a primitive binomial; exponent differences lie in ker(A); naive ideal containment; saturation equality; zero/full-rank cases; deterministic generator/order and exact errors.",
+      "benchmarkLadder": "Selected families d=[2,3,4,8,16], matrices [(2,3),(2,4),(3,5),(4,8),(8,16)], generator counts through the selected 213-generator case, coefficient bits [4,32,256,2048].",
+      "resourceEnvelope": "16 CPUs, 24 GiB RSS, 24 GiB scratch, 7200 seconds per largest exact-algebra job; ceiling includes an 8x+ RSS margin and high-growth saturation evidence.",
+      "platformAndFallback": "Ordinary CPython-parseable algorithms over project-owned rings on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and Singular/PALP/process routes are forbidden."
+    },
+    {
+      "id": "wp-001790-divisor-class-lattice",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001790-toric-foundation"],
+      "publicNames": [
+        "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice",
+        "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice.__init__",
+        "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._repr_",
+        "sage.schemes.toric.divisor.ToricRationalDivisorClassGroup_basis_lattice._latex_"
+      ],
+      "effortBandPersonDays": [18, 32],
+      "deliverable": "Rational toric divisor class-group basis lattice with exact parent/element identity, basis construction, TestSuite behavior, repr, and latex.",
+      "oracleAndInvariants": "P1xP1 basis and rank; divisor-class parent identity; lattice closure and coordinate round trips; repr/latex fixtures; torsion and non-simplicial adversarial fans.",
+      "benchmarkLadder": "Fan rays [4,8,16,32,64], class rank [1,2,4,8,16], coefficient bits [8,64,512,4096].",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 1800 seconds per platform job; ordinary Python lattice fallback is mandatory.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback."
+    },
+    {
+      "id": "wp-001790-chow-degree-module",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-001790-toric-foundation", "wp-001790-divisor-class-lattice"],
+      "publicNames": ["sage.schemes.toric.chow_group.ChowGroup_degree_class.module"],
+      "effortBandPersonDays": [12, 22],
+      "deliverable": "Exact finitely generated integer quotient module returned by toric Chow degree classes, preserving invariants, parent identity, repr, and coercions.",
+      "oracleAndInvariants": "Projective-plane selected invariant (0); Smith-normal-form certificates; relation submodule containment; torsion/free adversarial groups; deterministic invariant factors and errors.",
+      "benchmarkLadder": "Presentation shapes [(2,4),(4,8),(8,16),(16,32)], coefficient bits [8,64,512,4096], torsion ranks [0,1,4,8].",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 1800 seconds per platform job.",
+      "platformAndFallback": "Ordinary Python quotient-module semantics on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback."
+    },
+    {
+      "id": "wp-001790-toric-morphisms",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": ["wp-001790-toric-foundation"],
+      "publicNames": [
+        "sage.schemes.toric.morphism.SchemeMorphism_fan_toric_variety_dominant.fiber_dimension",
+        "sage.schemes.toric.morphism.SchemeMorphism_fan_fiber_component_toric_variety.as_polynomial_map"
+      ],
+      "effortBandPersonDays": [32, 58],
+      "deliverable": "Dominant fan-morphism fiber dimensions/components and homogeneous polynomial embeddings, including exact failure when no homogeneous polynomial representation exists, without PALP or shell execution.",
+      "oracleAndInvariants": "All 27 selected morphism prompts; lattice-rank/generic-fiber formula; cone preimage dimension certificates; domain/codomain identity; homogeneous degree checks; 15-coordinate selected map; exact ValueError staging.",
+      "benchmarkLadder": "Fan dimensions [2,4,8,12], rays [4,16,64,256], cones [4,32,256,1024], coordinate counts [4,15,64,256].",
+      "resourceEnvelope": "16 CPUs, 24 GiB RSS, 24 GiB scratch, 7200 seconds per largest subdivision/map job; includes replacement of the measured PALP process boundary.",
+      "platformAndFallback": "Ordinary Python fan/morphism algorithms on Linux x64, Linux arm64, native Windows x64, and macOS arm64; ordinary Python is the fallback and PALP/shell/network routes are forbidden."
+    },
+    {
+      "id": "wp-001790-integration",
+      "kind": "integration-acceptance",
+      "dependsOn": [
+        "wp-001790-portable-toric-ideal-algorithms",
+        "wp-001790-chow-degree-module",
+        "wp-001790-toric-morphisms"
+      ],
+      "publicNames": [],
+      "effortBandPersonDays": [14, 24],
+      "deliverable": "Close all 17 operations and 108 occurrences with canonical publication, strict source, provider/process audit, performance thresholds, documentation, and four-platform receipts.",
+      "oracleAndInvariants": "Full pinned 108-example differential corpus, all independent algebraic certificates, adversarial rings/fans/morphisms, public identity tests, and fail-closed native/process scans.",
+      "benchmarkLadder": "Full selected corpus batches [1,17,108,1080] plus every package maximum, two warmups and seven repetitions.",
+      "resourceEnvelope": "32 CPUs, 32 GiB RSS, 32 GiB scratch/evidence, 10800 seconds per platform job; compact committed receipt ceiling 2 MiB per artifact.",
+      "platformAndFallback": "Required acceptance on Linux x64, Linux arm64, native Windows x64, and macOS arm64; dynamic ordinary Python is the only fallback and Sage, Singular, PALP, shell, WSL, MSYS2, MinGW, and network routes are excluded."
+    }
+  ]
+}

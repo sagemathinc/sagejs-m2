@@ -103,6 +103,32 @@ def main() -> int:
         raw = temporary / "native.tsv"
         observed_path = temporary / "selected.json"
         process_log = temporary / "execve.log"
+        baseline_process_log = temporary / "baseline-execve.log"
+        baseline_source = (
+            "import sage.all_cmdline; "
+            "from sage.doctest.forker import init_sage; "
+            "init_sage()"
+        )
+        baseline_process = subprocess.run(
+            [
+                "strace",
+                "-f",
+                "-qq",
+                "-e",
+                "trace=execve",
+                "-o",
+                str(baseline_process_log),
+                str(prefix / "bin/python"),
+                "-c",
+                baseline_source,
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=180,
+            check=False,
+        )
+        if baseline_process.returncode:
+            raise RuntimeError(baseline_process.stderr.decode(errors="replace")[-8000:])
         token = "selected-toric-protocol"
         process = subprocess.run(
             [
@@ -153,6 +179,9 @@ def main() -> int:
                     function = symbol["symbol"]
                     functions[(provider, function)] += count
                     callsites[(provider, function, normalize(caller, prefix), offset)] += count
+        process_executions = parse_execs(process_log, prefix)
+        baseline_process_executions = parse_execs(baseline_process_log, prefix)
+        selected_additional_process_executions = process_executions - baseline_process_executions
         value = {
             "schemaVersion": 1,
             "artifactKind": "sagejs-m2-focused-provider-receipt",
@@ -193,7 +222,14 @@ def main() -> int:
                 }
                 for (provider, function, caller, offset), count in sorted(callsites.items())
             ],
-            "processExecutions": dict(sorted(parse_execs(process_log, prefix).items())),
+            "processExecutions": dict(sorted(process_executions.items())),
+            "initializationBaselineProcessExecutions": dict(sorted(baseline_process_executions.items())),
+            "selectedAdditionalProcessExecutions": dict(sorted(selected_additional_process_executions.items())),
+            "processPhaseQualification": (
+                "Process events cannot carry the interposer's in-process token. The additional-process "
+                "frame subtracts an independently traced init_sage baseline; it is bounded evidence, not "
+                "a callsite-level proof for each selected example."
+            ),
             "exactSelectedSemanticsMatched": True,
             "status": "passed",
         }
