@@ -278,6 +278,35 @@ def benchmark_case(sage: Any, ternary: Any) -> dict[str, Any]:
     }
 
 
+def provider_zero_two_case(sage: Any, ternary: Any) -> dict[str, Any]:
+    form = tuple(sage.ZZ(item) for item in (1, 2, 2, -1, 0, 0))
+    return {"count": len(ternary._find_zeros_mod_p_2(*form))}
+
+
+def provider_pseudorandom_case(sage: Any, ternary: Any) -> dict[str, Any]:
+    form = tuple(sage.ZZ(item) for item in (1, 2, 2, -1, 0, 0))
+    sage.set_random_seed(20260816)
+    vector = ternary.pseudorandom_primitive_zero_mod_p(*form, sage.ZZ(1009))
+    return {
+        "vector": [int(item) for item in vector],
+        "isZero": bool(ternary.evaluate(*form, vector) % 1009 == 0),
+    }
+
+
+def provider_zero_expansion_case(sage: Any, ternary: Any) -> dict[str, Any]:
+    form = tuple(sage.ZZ(item) for item in (1, 2, 2, -1, 0, 0))
+    vectors = ternary._find_zeros_mod_p_odd(
+        *form, sage.ZZ(1009), (sage.ZZ(817), sage.ZZ(974), sage.ZZ(1))
+    )
+    return {"count": len(vectors)}
+
+
+def provider_zero_wrapper_case(sage: Any, ternary: Any) -> dict[str, Any]:
+    form = tuple(sage.ZZ(item) for item in (1, 2, 2, -1, 0, 0))
+    sage.set_random_seed(20260816)
+    return {"count": len(ternary._find_zeros_mod_p(*form, sage.ZZ(1009)))}
+
+
 CASES: dict[str, Callable[[Any, Any], dict[str, Any]]] = {
     "primitive-arithmetic": primitive_case,
     "reduction": reduction_case,
@@ -285,6 +314,10 @@ CASES: dict[str, Callable[[Any, Any], dict[str, Any]]] = {
     "form-enumeration": enumeration_case,
     "p-neighbor": neighbor_case,
     "benchmark": benchmark_case,
+    "provider-zero-two": provider_zero_two_case,
+    "provider-pseudorandom": provider_pseudorandom_case,
+    "provider-zero-expansion": provider_zero_expansion_case,
+    "provider-zero-wrapper": provider_zero_wrapper_case,
 }
 
 

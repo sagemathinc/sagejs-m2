@@ -18,7 +18,10 @@ from typing import Any
 CASES = (
     ("primitive-arithmetic", 30),
     ("reduction", 30),
-    ("zero-enumeration", 30),
+    ("provider-zero-two", 30),
+    ("provider-pseudorandom", 30),
+    ("provider-zero-expansion", 30),
+    ("provider-zero-wrapper", 30),
     ("form-enumeration", 30),
     ("p-neighbor", 30),
 )
