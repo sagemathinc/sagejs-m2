@@ -1,0 +1,1672 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-provider-receipt",
+  "clusterId": "clu-005609",
+  "evidenceKind": "linux-elf-symbol-interposition-boundary-count",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagejsCommit": "aa2ee2b9f97cac767ad02db567e9f7e562d25d60"
+  },
+  "inputs": {
+    "runnerSha256": "78a48444b44ec87da0043a19c188852496b45cf89545b858d7a33ea80b8bc791",
+    "probeSha256": "ea0cb2ec043275f7ef9a8f5db7094e8877da1e91c7e1298b96fa0bea64ca554d",
+    "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2"
+  },
+  "interposer": {
+    "architecture": "x86_64-sysv-elf",
+    "symbolCount": 1287,
+    "symbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    },
+    "symbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7"
+  },
+  "execution": {
+    "pythonBoundaryProfilerEnabled": false,
+    "processIsolation": "one-sage-process-per-case",
+    "externalHardCaps": true
+  },
+  "results": [
+    {
+      "caseId": "representative-baseline",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1241561140,
+      "stdoutSha256": "fe7d29297eb47cd8a7c0249e092ac66d9209ec9b8337a014b861fee0dbad0f69",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {
+        "pari": 2
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "gisanypower",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "gisanypower",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b7deb",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "caseId": "normalize-number-field",
+      "capSeconds": 30,
+      "status": "passed",
+      "wallNanoseconds": 1098993201,
+      "stdoutSha256": "b9a8d04e62c08d009c0f28b1e1b3de46196a75cfc4c86168bbd71d83d32606c8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {},
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [],
+      "nativeCallsites": []
+    },
+    {
+      "caseId": "factory-prime",
+      "capSeconds": 60,
+      "status": "passed",
+      "wallNanoseconds": 1348498731,
+      "stdoutSha256": "84f983a6738fda9d774ebf389cc8a5cfb17cd7d4bd9b0076d3738fdcc697b8de",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {
+        "pari": 144
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "GENtostr",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "bitprecision00",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "factor",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "fetch_user_var",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 11
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone_refc",
+          "count": 15
+        },
+        {
+          "providerId": "pari",
+          "function": "gcmp",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "count": 11
+        },
+        {
+          "providerId": "pari",
+          "function": "gdiv",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gimag",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "gmodulo",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gpolvar",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gppoldegree",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "greal",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gtopolyrev",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gtovecrev0",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 25
+        },
+        {
+          "providerId": "pari",
+          "function": "gvar",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "hash_GEN",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "lift0",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "mathnf0",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "modreverse",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_block",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_unblock",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "nfbasis",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "polcoef",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "poleval",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "roots",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "simplify",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "type_name",
+          "count": 16
+        },
+        {
+          "providerId": "pari",
+          "function": "variables_vec",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "GENtostr",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b48f2",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "bitprecision00",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xd9c38",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "factor",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc5986",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "fetch_user_var",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa4974",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xaf4c",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 8
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone_refc",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb1436",
+          "count": 15
+        },
+        {
+          "providerId": "pari",
+          "function": "gcmp",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc9e66",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180c95",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa2b84",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xabc74",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac8b4",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4eff",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gdiv",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xcb1d6",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc9e26",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gimag",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa2b84",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/bin/python3.12",
+          "callerReturnOffset": "0x251da5",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/matrix/matrix_integer_dense.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x319f6",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gmodulo",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xcc03c",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gpolvar",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xad854",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gppoldegree",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4cbf",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "greal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xabc74",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gtopolyrev",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb55bf",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gtovecrev0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x9b61c",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 25
+        },
+        {
+          "providerId": "pari",
+          "function": "gvar",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa4871",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "hash_GEN",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x9643c",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "lift0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4eff",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "mathnf0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/matrix/matrix_integer_dense.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x31990",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "modreverse",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa7564",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_block",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b4b16",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_unblock",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b4b2b",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "nfbasis",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12ce44",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "polcoef",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180c95",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "poleval",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12fc7c",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "roots",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa9fc7",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "simplify",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac8b4",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "type_name",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc5688",
+          "count": 16
+        },
+        {
+          "providerId": "pari",
+          "function": "variables_vec",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xad934",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "caseId": "factory-valuation",
+      "capSeconds": 60,
+      "status": "passed",
+      "wallNanoseconds": 1239169901,
+      "stdoutSha256": "064302fad8fa636faa38d2272107d2e7b884dcfd8de2269796712e97b17ed0ba",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {
+        "pari": 228
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "GENtostr",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "bitprecision00",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "factor",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "fetch_user_var",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone_refc",
+          "count": 27
+        },
+        {
+          "providerId": "pari",
+          "function": "gcmp",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "count": 15
+        },
+        {
+          "providerId": "pari",
+          "function": "gdiv",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gimag",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "gmodulo",
+          "count": 10
+        },
+        {
+          "providerId": "pari",
+          "function": "gpolvar",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gppoldegree",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "greal",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gtopolyrev",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "gtovecrev0",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 43
+        },
+        {
+          "providerId": "pari",
+          "function": "gvar",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "hash_GEN",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "lift0",
+          "count": 7
+        },
+        {
+          "providerId": "pari",
+          "function": "mathnf0",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "modreverse",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_block",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_unblock",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "nfbasis",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "polcoef",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "poleval",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "roots",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "simplify",
+          "count": 9
+        },
+        {
+          "providerId": "pari",
+          "function": "type_name",
+          "count": 24
+        },
+        {
+          "providerId": "pari",
+          "function": "variables_vec",
+          "count": 2
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "GENtostr",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b48f2",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "bitprecision00",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xd9c38",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "factor",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc5986",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "fetch_user_var",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa4974",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xaf4c",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 12
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone_refc",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb1436",
+          "count": 27
+        },
+        {
+          "providerId": "pari",
+          "function": "gcmp",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc9e66",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180c95",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa2b84",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xabc74",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac8b4",
+          "count": 9
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4eff",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gdiv",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xcb1d6",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc9e26",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gimag",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa2b84",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/bin/python3.12",
+          "callerReturnOffset": "0x251da5",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/matrix/matrix_integer_dense.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x319f6",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gmodulo",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xcc03c",
+          "count": 10
+        },
+        {
+          "providerId": "pari",
+          "function": "gpolvar",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xad854",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gppoldegree",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4cbf",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "greal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xabc74",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gtopolyrev",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb55bf",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "gtovecrev0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x9b61c",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 43
+        },
+        {
+          "providerId": "pari",
+          "function": "gvar",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa4871",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "hash_GEN",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x9643c",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "lift0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4eff",
+          "count": 7
+        },
+        {
+          "providerId": "pari",
+          "function": "mathnf0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/matrix/matrix_integer_dense.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x31990",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "modreverse",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa7564",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_block",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b4b16",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_unblock",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b4b2b",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "nfbasis",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12ce44",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "polcoef",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180c95",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "poleval",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12fc7c",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "roots",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa9fc7",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "simplify",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac8b4",
+          "count": 9
+        },
+        {
+          "providerId": "pari",
+          "function": "type_name",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc5688",
+          "count": 24
+        },
+        {
+          "providerId": "pari",
+          "function": "variables_vec",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xad934",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "caseId": "factory-ideal",
+      "capSeconds": 90,
+      "status": "passed",
+      "wallNanoseconds": 1895725050,
+      "stdoutSha256": "301201640e07d09f5b47654d6c95adab4ab3a63517c665a90ab843e8fc585577",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerCalls": {
+        "pari": 3164
+      },
+      "initializationProviderCalls": {
+        "pari": 11,
+        "singular": 4
+      },
+      "nativeFunctions": [
+        {
+          "providerId": "pari",
+          "function": "GENtostr",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "basistoalg",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "bitprecision00",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "content0",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "denominator",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "factor",
+          "count": 8
+        },
+        {
+          "providerId": "pari",
+          "function": "fetch_user_var",
+          "count": 64
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "count": 104
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone_refc",
+          "count": 244
+        },
+        {
+          "providerId": "pari",
+          "function": "gcmp",
+          "count": 29
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "count": 73
+        },
+        {
+          "providerId": "pari",
+          "function": "gdiv",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal0",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "ggcd0",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gimag",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "count": 1827
+        },
+        {
+          "providerId": "pari",
+          "function": "gmodulo",
+          "count": 45
+        },
+        {
+          "providerId": "pari",
+          "function": "gpidealfactor",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gpolvar",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gppoldegree",
+          "count": 27
+        },
+        {
+          "providerId": "pari",
+          "function": "greal",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gtopolyrev",
+          "count": 43
+        },
+        {
+          "providerId": "pari",
+          "function": "gtovecrev0",
+          "count": 18
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "count": 345
+        },
+        {
+          "providerId": "pari",
+          "function": "gvar",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "hash_GEN",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "idealadd",
+          "count": 11
+        },
+        {
+          "providerId": "pari",
+          "function": "idealhnf0",
+          "count": 18
+        },
+        {
+          "providerId": "pari",
+          "function": "idealnorm",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "idealtwoelt0",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "lift0",
+          "count": 27
+        },
+        {
+          "providerId": "pari",
+          "function": "mathnf0",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "modreverse",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_block",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_unblock",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "nf_rnfeq",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "nfbasis",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "nfinit0",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "polcoef",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "poldisc0",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "poleval",
+          "count": 9
+        },
+        {
+          "providerId": "pari",
+          "function": "polisirreducible",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "pollead",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "roots",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "simplify",
+          "count": 58
+        },
+        {
+          "providerId": "pari",
+          "function": "type_name",
+          "count": 89
+        },
+        {
+          "providerId": "pari",
+          "function": "variables_vec",
+          "count": 6
+        }
+      ],
+      "nativeCallsites": [
+        {
+          "providerId": "pari",
+          "function": "GENtostr",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b48f2",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "basistoalg",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12d34a",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "bitprecision00",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xd9c38",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "content0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xe1708",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "denominator",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xe1f08",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "factor",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc5986",
+          "count": 8
+        },
+        {
+          "providerId": "pari",
+          "function": "fetch_user_var",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa4974",
+          "count": 64
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xaf4c",
+          "count": 63
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/stack.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc323",
+          "count": 41
+        },
+        {
+          "providerId": "pari",
+          "function": "gclone_refc",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb1436",
+          "count": 244
+        },
+        {
+          "providerId": "pari",
+          "function": "gcmp",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc9e66",
+          "count": 29
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180c95",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa2b84",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xabc74",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac8b4",
+          "count": 58
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb495f",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gcopy",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4eff",
+          "count": 9
+        },
+        {
+          "providerId": "pari",
+          "function": "gdiv",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xcb1d6",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12bc67",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc9e26",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gequal0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x94d9e",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "ggcd0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf0fb8",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gimag",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa2b84",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/bin/python3.12",
+          "callerReturnOffset": "0x251da5",
+          "count": 8
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/bin/python3.12",
+          "callerReturnOffset": "0x2d6b49",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x18017d",
+          "count": 907
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1801a4",
+          "count": 907
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180a9c",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "glength",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/matrix/matrix_integer_dense.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x319f6",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gmodulo",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xcc03c",
+          "count": 45
+        },
+        {
+          "providerId": "pari",
+          "function": "gpidealfactor",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf7936",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "gpolvar",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xad854",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "gppoldegree",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4cbf",
+          "count": 27
+        },
+        {
+          "providerId": "pari",
+          "function": "greal",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xabc74",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "gtopolyrev",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb55bf",
+          "count": 43
+        },
+        {
+          "providerId": "pari",
+          "function": "gtovecrev0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x9b61c",
+          "count": 18
+        },
+        {
+          "providerId": "pari",
+          "function": "gunclone_deep",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x95a63",
+          "count": 345
+        },
+        {
+          "providerId": "pari",
+          "function": "gvar",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/pari_instance.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa4871",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "hash_GEN",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x9643c",
+          "count": 4
+        },
+        {
+          "providerId": "pari",
+          "function": "idealadd",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf611b",
+          "count": 11
+        },
+        {
+          "providerId": "pari",
+          "function": "idealhnf0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xf84e6",
+          "count": 18
+        },
+        {
+          "providerId": "pari",
+          "function": "idealnorm",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xfa76c",
+          "count": 5
+        },
+        {
+          "providerId": "pari",
+          "function": "idealtwoelt0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xfc3e6",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "lift0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4eff",
+          "count": 27
+        },
+        {
+          "providerId": "pari",
+          "function": "mathnf0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/matrix/matrix_integer_dense.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x31990",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "modreverse",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa7564",
+          "count": 3
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_block",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b4b16",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "mt_sigint_unblock",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x1b4b2b",
+          "count": 17
+        },
+        {
+          "providerId": "pari",
+          "function": "nf_rnfeq",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12d48a",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "nfbasis",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12ce44",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "nfinit0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa8557",
+          "count": 2
+        },
+        {
+          "providerId": "pari",
+          "function": "polcoef",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x180c95",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "poldisc0",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb4b9f",
+          "count": 6
+        },
+        {
+          "providerId": "pari",
+          "function": "poleval",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0x12fc7c",
+          "count": 9
+        },
+        {
+          "providerId": "pari",
+          "function": "polisirreducible",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa9c34",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "pollead",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xb495f",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "roots",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xa9fc7",
+          "count": 1
+        },
+        {
+          "providerId": "pari",
+          "function": "simplify",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xac8b4",
+          "count": 58
+        },
+        {
+          "providerId": "pari",
+          "function": "type_name",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xc5688",
+          "count": 89
+        },
+        {
+          "providerId": "pari",
+          "function": "variables_vec",
+          "callerObject": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so",
+          "callerReturnOffset": "0xad934",
+          "count": 6
+        }
+      ]
+    }
+  ]
+}

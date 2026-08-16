@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-005609",
+  "portfolioId": "fields-valuations",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "evidenceAuthority": {
+    "sageSemantics": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "clusterScope": "frozen M1 reviewed cluster and canonical operation corpus",
+    "runtimeMeasurements": "isolated Linux x86-64 processes with external hard caps",
+    "nativeProviders": "x86-64 ELF symbol interposition with caller object and return offset",
+    "staticFocusedClues": "lexical source facts, explicitly not dynamic-call proof",
+    "sageJsGap": "inspection of src/baselib/padics.py and src/baselib/number_fields.py at the branch base",
+    "limitations": [
+      "The Sage binaries are stripped, so native caller objects and return offsets do not establish an exact Cython source line.",
+      "The native interposer records provider symbol counts, not private mathematical argument values.",
+      "No Sage.js implementation or cross-platform runtime was built in this bounded study."
+    ]
+  },
+  "scopeReceipt": {
+    "path": "scope.json",
+    "sha256": "7f973893cbf48325c6e4c085da47c38eb87e9ee6316154d943ee851127f86c19",
+    "operations": 5,
+    "occurrences": 23,
+    "historicalProviderClues": 0,
+    "focusedGmpClues": 4,
+    "focusedGmpResolution": "All four are outside the selected operation bodies: three are module/pxd representation imports and one call is owned by pAdicGenericElement.valuation, not _number_field_."
+  },
+  "measurementReceipt": {
+    "semantic": {
+      "path": "measurement.json",
+      "sha256": "70a71357b812d5859d31a16afacb49ae7eed5d432e33242f38dffbcf14ef443c",
+      "cases": 8,
+      "passed": 7,
+      "expectedHardTimeouts": 1
+    },
+    "providers": {
+      "path": "provider-measurement.json",
+      "sha256": "cf05e7d588bf9b9f48d261d7eff93590f1f52e8cad78f81cb73296c8bb9cbb61",
+      "cases": 5,
+      "caseCalls": {"pari": 3538, "gap": 0, "maxima": 0, "singular": 0},
+      "initializationCallsPerProcess": {"pari": 11, "singular": 4}
+    }
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "The five operations share one canonical bridge between p-adic extension elements, number-field/quotient normalization, and unique p-adic valuation keys. The implementation must be staged, but splitting the accounting boundary would hide the representation prerequisites shared by the conversion and valuation paths.",
+    "selectedOwners": [
+      "sage.rings.padics.padic_generic_element.pAdicGenericElement._number_field_",
+      "sage.rings.padics.padic_valuation.PadicValuationFactory._normalize_number_field_data",
+      "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field",
+      "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field_from_valuation",
+      "sage.rings.padics.padic_valuation.PadicValuationFactory.create_key_and_extra_args_for_number_field_from_ideal"
+    ]
+  },
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "sageBehaviorMeasured": [
+      "Zq(125) constructs an unramified degree-three 5-adic extension whose exact field has defining polynomial x^3 + 3*x + 3, and its generator converts to a.",
+      "Polynomial quotients over QQ normalize to a base field, fraction field, and relative defining polynomial.",
+      "Integer primes, existing valuations, and fractional ideals select canonical extensions through Gauss/Mac Lane approximants.",
+      "The degree-six issue-28976 ideal has norm 2, is a prime above 2, and selects [ 2-adic valuation, v(x + 1) = 1/2 ]-adic valuation."
+    ],
+    "sageJsMissingRepresentation": [
+      "PAdicParent stores only prime, precision, and Qp/Zp kind; PAdicElement stores only an exact rational. There is no Zq/Qq extension modulus, residue extension, coefficient vector, generator, or exact_field bridge.",
+      "NumberFieldParent is a simple absolute QQ[a]/(f) field. It has no relative tower base, relative polynomial/degree protocol, or polynomial-quotient fraction-field normalization protocol needed by the selected factory.",
+      "NumberFieldIdeal is an HNF lattice over an order, but the selected fractional-ideal, relative-norm, primes_above, and valuation-selection protocol is absent."
+    ],
+    "sageJsMissingAlgorithms": [
+      "There is no DiscretePseudoValuation/Gauss valuation hierarchy, augmented/key-polynomial representation, residual polynomial operator, Mac Lane step, incomparable approximant enumeration, or approximant matching.",
+      "There is no canonical extension-of-valuations key factory joining primes, ideals, quotient rings, and number fields."
+    ]
+  },
+  "measuredBlockers": [
+    {
+      "id": "blk-trace-profiler",
+      "kind": "measurement-instrumentation",
+      "measurement": "The exact Sage workflow passes in 0.133 seconds after import. A null profiler observes 1,053,689 events and still passes in 0.292 seconds. The current M2 BoundaryProfiler spends 2.133 seconds on only 25,000 events, records zero relevant edges in that prefix, and its full control hits a 15-second external cap; the original workflow hit 180 seconds with no statement receipt.",
+      "conclusion": "The original hard timeout is a profiler path-normalization artifact, not a p-adic computation timeout. It cannot serve as the mathematical blocker.",
+      "followUp": "Filter events by module identity before resolving paths and make statement alarms non-swallowable by profiler exception handling in the shared trace lane."
+    },
+    {
+      "id": "blk-extension-representation",
+      "kind": "sagejs-representation",
+      "measurement": "All selected Sage cases pass, but Sage.js exposes only rational Qp/Zp elements and simple absolute number fields; the APIs required even to construct the representative inputs are absent.",
+      "conclusion": "The cluster cannot be implemented as five leaf methods. It first needs stable extension-field and relative/quotient number-field representations."
+    },
+    {
+      "id": "blk-mac-lane-core",
+      "kind": "algorithm-and-certificate",
+      "measurement": "The selected Sage source canonicalizes extensions with Gauss valuations, mac_lane_approximants(), mac_lane_approximant(), and repeated mac_lane_step(). The current Sage.js tree has none of these value types or algorithms.",
+      "conclusion": "A correct dynamic reference implementation and independently checkable Mac Lane certificate format are prerequisites; substituting prime-factor heuristics would not preserve Sage semantics."
+    },
+    {
+      "id": "blk-forbidden-pari",
+      "kind": "provider-replacement",
+      "measurement": "Profiler-free case traces observe 3,538 PARI calls: 2 for the extension conversion, 144 for prime dispatch, 228 for valuation dispatch, and 3,164 for ideal dispatch. High-level symbols include factor, nfbasis, mathnf0, roots, nfinit0, idealhnf0, idealnorm, idealadd, gpidealfactor, and idealtwoelt0. No Singular, GAP, or Maxima call occurs after initialization.",
+      "conclusion": "PARI is an offline oracle only under the M2 rule. Number-field initialization, maximal-order/ideal arithmetic, and factorization must use Sage.js-owned algorithms and eligible focused primitives before acceptance."
+    }
+  ],
+  "historicalProviderResolution": [
+    {
+      "operationId": "op-c0cf6426898432e9a5e7fe25",
+      "caseId": "representative-baseline",
+      "providerId": "pari",
+      "disposition": "observed-offline-oracle-only-replacement-required",
+      "nativeCalls": 2,
+      "calleeFunctions": ["gisanypower"],
+      "callerIdentity": "$SAGE_PREFIX/lib/python3.12/site-packages/cypari2/gen.cpython-312-x86_64-linux-gnu.so plus recorded return offset",
+      "classification": "power recognition during exact extension construction",
+      "candidateRoute": "ordinary Python representation with eligible FLINT finite-field/polynomial primitives",
+      "certificate": "irreducible defining polynomial, degree, and coefficient-lift/congruence witness"
+    },
+    {
+      "operationId": "op-25a01172fbaa25a3cdcd4c7c",
+      "caseId": "normalize-number-field",
+      "providerId": null,
+      "disposition": "unobserved-completed-direct-operation",
+      "nativeCalls": 0,
+      "calleeFunctions": [],
+      "classification": "representation normalization",
+      "candidateRoute": "ordinary Python protocol over Sage.js-owned quotient and number-field objects",
+      "certificate": "base/fraction-field/relative-polynomial identity"
+    },
+    {
+      "operationId": "op-5e0411bd1667b720121d1336",
+      "caseId": "factory-prime",
+      "providerId": "pari",
+      "disposition": "observed-offline-oracle-only-replacement-required",
+      "nativeCalls": 144,
+      "calleeFunctions": ["factor", "nfbasis", "mathnf0", "roots", "gmodulo"],
+      "callerIdentity": "cypari2 gen/pari_instance/stack objects, Sage's dense-integer-matrix adapter, and recorded return offsets",
+      "classification": "number-field initialization, integral basis, polynomial factoring, and canonical valuation dispatch",
+      "candidateRoute": "existing Sage.js number-field/HNF code plus eligible FLINT factorization primitives and new Mac Lane reference code",
+      "certificate": "factor product/irreducibility, integral-basis discriminant, and unique approximant witness"
+    },
+    {
+      "operationId": "op-62407522afdda7ed77c158e6",
+      "caseId": "factory-valuation",
+      "providerId": "pari",
+      "disposition": "observed-offline-oracle-only-replacement-required",
+      "nativeCalls": 228,
+      "calleeFunctions": ["factor", "nfbasis", "mathnf0", "roots", "gmodulo"],
+      "callerIdentity": "cypari2 gen/pari_instance/stack objects, Sage's dense-integer-matrix adapter, and recorded return offsets",
+      "classification": "number-field setup feeding Gauss/Mac Lane valuation lifting and matching",
+      "candidateRoute": "ordinary Python valuation hierarchy; focused finite-field polynomial operations may use FLINT through declared interfaces",
+      "certificate": "augmentation chain, residual factors, incomparability, and selected-approximant equivalence"
+    },
+    {
+      "operationId": "op-17f160ac723c5545e6eb193a",
+      "caseId": "factory-ideal",
+      "providerId": "pari",
+      "disposition": "observed-offline-oracle-only-replacement-required",
+      "nativeCalls": 3164,
+      "calleeFunctions": ["nfinit0", "idealhnf0", "idealnorm", "idealadd", "gpidealfactor", "idealtwoelt0", "factor", "nfbasis", "mathnf0"],
+      "callerIdentity": "cypari2 gen/pari_instance/stack objects, Sage's dense-integer-matrix adapter, and recorded return offsets",
+      "classification": "relative/fractional ideal normalization and arithmetic followed by Mac Lane ideal selection",
+      "candidateRoute": "extend Sage.js HNF-lattice ideals and number fields; use eligible FLINT integer/polynomial primitives; keep valuation selection in ordinary Python",
+      "certificate": "prime norm/factorization, ideal membership, positive generator valuations, uniqueness, and augmentation-chain witness"
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": ["pari", "singular", "gap", "maxima"],
+    "observedDuringSelectedCases": ["pari"],
+    "initializationOnly": ["singular"],
+    "runtimeDecision": "reject-all-forbidden-whole-cas-dependencies",
+    "eligibleFocusedDirection": [
+      "GMP remains eligible but its four static clues do not prove a selected operation call.",
+      "FLINT integer, rational, finite-field, polynomial, HNF, and simple number-field primitives may be evaluated through declared Sage.js boundaries; this study does not claim that FLINT supplies Mac Lane valuations or the missing ideal protocol."
+    ]
+  },
+  "workPackages": [
+    {
+      "id": "clu-005609-wp1-extension-representation",
+      "dependsOn": [],
+      "operations": ["op-c0cf6426898432e9a5e7fe25"],
+      "deliverable": "Ordinary-Python unramified p-adic extension parent/element representation with Zq/Qq construction, coefficient vectors, generator, exact defining polynomial, exact_field(), and _number_field_ conversion.",
+      "oraclesAndCertificates": ["Sage 10.9 fixtures over at least three primes/degrees/precisions", "defining-polynomial irreducibility and coefficient congruence witness"],
+      "estimateImplementerDays": {"low": 4, "high": 7}
+    },
+    {
+      "id": "clu-005609-wp2-number-field-protocols",
+      "dependsOn": [],
+      "operations": ["op-25a01172fbaa25a3cdcd4c7c"],
+      "deliverable": "Simple/relative number-field and polynomial-quotient protocols required by _normalize_number_field_data, including base ring, fraction field, relative polynomial, and relative degree identities.",
+      "oraclesAndCertificates": ["Sage 10.9 quotient and tower fixtures", "commuting embedding and defining-polynomial identities"],
+      "estimateImplementerDays": {"low": 3, "high": 5}
+    },
+    {
+      "id": "clu-005609-wp3-mac-lane-valuations",
+      "dependsOn": ["clu-005609-wp2-number-field-protocols"],
+      "operations": ["op-5e0411bd1667b720121d1336", "op-62407522afdda7ed77c158e6"],
+      "deliverable": "Discrete pseudo-valuation, Gauss valuation, augmented/key-polynomial, residual polynomial, Mac Lane step/approximant enumeration, extension, restriction, and canonical matching in ordinary Python.",
+      "oraclesAndCertificates": ["differential Sage 10.9 ladders", "augmentation-chain and residual-factor certificates", "independent valuation axioms and incomparability checks"],
+      "estimateImplementerDays": {"low": 9, "high": 15}
+    },
+    {
+      "id": "clu-005609-wp4-ideal-selection",
+      "dependsOn": ["clu-005609-wp2-number-field-protocols", "clu-005609-wp3-mac-lane-valuations"],
+      "operations": ["op-17f160ac723c5545e6eb193a"],
+      "deliverable": "Fractional/relative ideal normalization, relative norms, primes_above, and certified refinement-based selection of the unique valuation represented by an ideal.",
+      "oraclesAndCertificates": ["issue-28976 and relative-field Sage fixtures", "ideal HNF/norm/membership certificates", "positive-generator valuation and uniqueness witness"],
+      "estimateImplementerDays": {"low": 7, "high": 12}
+    },
+    {
+      "id": "clu-005609-wp5-provider-replacements",
+      "dependsOn": ["clu-005609-wp1-extension-representation", "clu-005609-wp3-mac-lane-valuations", "clu-005609-wp4-ideal-selection"],
+      "operations": ["op-c0cf6426898432e9a5e7fe25", "op-5e0411bd1667b720121d1336", "op-62407522afdda7ed77c158e6", "op-17f160ac723c5545e6eb193a"],
+      "deliverable": "Replace every measured high-level PARI role with Sage.js-owned code or an eligible declared focused primitive; add a fail-closed dependency audit and provider-free dynamic trace.",
+      "oraclesAndCertificates": ["provider-free Sage.js trace", "Sage/PARI retained offline only as differential oracle", "FLINT differential checks where a focused primitive is selected"],
+      "estimateImplementerDays": {"low": 4, "high": 7}
+    },
+    {
+      "id": "clu-005609-wp6-acceptance",
+      "dependsOn": ["clu-005609-wp1-extension-representation", "clu-005609-wp2-number-field-protocols", "clu-005609-wp3-mac-lane-valuations", "clu-005609-wp4-ideal-selection", "clu-005609-wp5-provider-replacements"],
+      "operations": ["op-c0cf6426898432e9a5e7fe25", "op-25a01172fbaa25a3cdcd4c7c", "op-5e0411bd1667b720121d1336", "op-62407522afdda7ed77c158e6", "op-17f160ac723c5545e6eb193a"],
+      "deliverable": "Deterministic differential corpus, size ladder, cold/warm benchmark, Linux and native Windows receipts, malformed-certificate tests, and reviewed compatibility documentation.",
+      "oraclesAndCertificates": ["all 23 selected occurrences", "randomized differential cases with fixed seeds", "Windows x64 and Linux x64 CI receipts"],
+      "estimateImplementerDays": {"low": 3, "high": 5}
+    }
+  ],
+  "resourceObservations": {
+    "computeHost": {"cpu": "AMD EPYC 7B13", "physicalVisibleCores": 60, "ramGiB": 235, "architecture": "x86_64"},
+    "semanticCases": {"maximumColdProcessWallSeconds": 1.300, "maximumCaseSecondsAfterImport": 0.177, "maximumRssMiB": 232.6},
+    "profileControls": {"nullProfileEvents": 1053689, "nullProfileCaseSeconds": 0.292, "boundarySampleEvents": 25000, "boundarySampleSeconds": 2.133, "fullBoundaryCapSeconds": 15, "initialPilotCapSeconds": 180},
+    "providerCases": {"isolatedCaseWallSeconds": 6.824, "semanticAndProfileCaseWallSeconds": 25.493, "nativeCaseCalls": 3538},
+    "disk": {"sageOracleGiB": 5.3, "pinnedSageSourceMiB": 319, "remoteWorktreeMiB": 533, "clusterArtifactKiB": 68, "persistentVolumeGiB": 492, "persistentVolumeFreeGiB": 476},
+    "implementationProvisioning": "The dedicated VM is ample for these probes and expected builds. Durable results still require Git/GitHub because the VM volume has no backups. Native Windows acceptance requires a separate Windows CI/runner."
+  },
+  "effort": {
+    "studyElapsedImplementerMinutes": 20,
+    "measuredChildProcessComputeSeconds": 32.317,
+    "modelClass": "GPT-5-class coding agent",
+    "reasoningClass": "high",
+    "reviewCycles": 2,
+    "failedApproaches": [
+      "The first capped run exposed and then corrected a probe dispatch type error.",
+      "The first provider run mixed sage.all initialization into case counts; moving the trace token after import produced the retained separation."
+    ],
+    "forecastCriticalPathImplementerDays": {"low": 30, "high": 51},
+    "forecastBasis": "finite package decomposition above; ranges include implementation and focused validation but exclude queue delay and independent review"
+  },
+  "risks": [
+    "A small doctest cluster masks a large prerequisite surface: upstream valuation and number-field source neighborhoods exceed 30,000 lines, although the work packages intentionally select only the needed protocols.",
+    "Mac Lane termination, equivalence, and precision semantics are subtle; output-only differential tests are insufficient without augmentation certificates.",
+    "FLINT is a plausible focused primitive source for finite-field polynomial and HNF work, but this study found no existing Sage.js boundary that supplies the complete valuation/ideal algorithms.",
+    "Relative number-field and ideal APIs can expand beyond this cluster unless each package holds to the listed certificate-driven acceptance boundary.",
+    "Any new native primitive must retain a correct dynamic fallback and native Windows x64 support or a tested capability fallback."
+  ],
+  "dispositionRationale": "Retain clu-005609 and advance it as a bounded-feasibility candidate. The original 180-second timeout was caused by trace instrumentation, and the complete Sage semantic cases are fast. Implementation is nevertheless not a bounded leaf change: Sage.js lacks the required p-adic extension, relative number-field, valuation, Mac Lane, and ideal-selection representations, while four of five operation groups exercise forbidden PARI paths in the offline oracle. Six finite work packages, explicit certificates, provider replacement facts, resource bounds, and acceptance gates now bound the gap without pretending it is implemented.",
+  "gates": {
+    "exactClusterBound": true,
+    "allOperationsAccounted": true,
+    "allOccurrencesAccounted": true,
+    "everyHistoricalClueResolved": true,
+    "concreteMeasuredBlocker": true,
+    "compatibilityGapPreserved": true,
+    "finiteWorkPackages": true,
+    "forbiddenWholeCasRejected": true,
+    "deterministicEvidenceValidated": true,
+    "reviewedDispositionCandidate": false
+  }
+}

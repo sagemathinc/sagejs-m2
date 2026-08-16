@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sagejs-m2-bounded-feasibility-assessment-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "assessmentContract",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "reviewState",
+    "evidenceAuthority",
+    "scopeReceipt",
+    "measurementReceipt",
+    "semanticBoundary",
+    "compatibilityGap",
+    "measuredBlockers",
+    "historicalProviderResolution",
+    "providerPolicy",
+    "workPackages",
+    "resourceObservations",
+    "effort",
+    "risks",
+    "dispositionRationale",
+    "gates"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-bounded-feasibility-assessment"},
+    "assessmentContract": {"const": "sagejs-m2-bounded-feasibility-v1"},
+    "clusterId": {"const": "clu-005609"},
+    "portfolioId": {"const": "fields-valuations"},
+    "dispositionCandidate": {"const": "bounded-feasibility"},
+    "reviewState": {"enum": ["candidate-awaiting-independent-review", "reviewed"]},
+    "evidenceAuthority": {"type": "object"},
+    "scopeReceipt": {
+      "type": "object",
+      "required": ["path", "sha256", "operations", "occurrences"],
+      "properties": {
+        "path": {"const": "scope.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "operations": {"const": 5},
+        "occurrences": {"const": 23}
+      }
+    },
+    "measurementReceipt": {"type": "object"},
+    "semanticBoundary": {"type": "object"},
+    "compatibilityGap": {"type": "object"},
+    "measuredBlockers": {"type": "array", "minItems": 1},
+    "historicalProviderResolution": {"type": "array", "minItems": 5},
+    "providerPolicy": {"type": "object"},
+    "workPackages": {"type": "array", "minItems": 1},
+    "resourceObservations": {"type": "object"},
+    "effort": {"type": "object"},
+    "risks": {"type": "array", "minItems": 1},
+    "dispositionRationale": {"type": "string", "minLength": 1},
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exactClusterBound",
+        "allOperationsAccounted",
+        "allOccurrencesAccounted",
+        "everyHistoricalClueResolved",
+        "concreteMeasuredBlocker",
+        "compatibilityGapPreserved",
+        "finiteWorkPackages",
+        "forbiddenWholeCasRejected",
+        "deterministicEvidenceValidated",
+        "reviewedDispositionCandidate"
+      ],
+      "properties": {
+        "exactClusterBound": {"const": true},
+        "allOperationsAccounted": {"const": true},
+        "allOccurrencesAccounted": {"const": true},
+        "everyHistoricalClueResolved": {"const": true},
+        "concreteMeasuredBlocker": {"const": true},
+        "compatibilityGapPreserved": {"const": true},
+        "finiteWorkPackages": {"const": true},
+        "forbiddenWholeCasRejected": {"const": true},
+        "deterministicEvidenceValidated": {"const": true},
+        "reviewedDispositionCandidate": {"type": "boolean"}
+      }
+    }
+  }
+}
