@@ -1,0 +1,97 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-puiseux-series",
+  "title": "M2 PuiseuxSeriesRing calibrated pilot",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Resolve all 14 PuiseuxSeriesRing operations in frozen cluster clu-004868 with exact Sage 10.9 workflows, prerequisite and rational-exponent representation analysis, differential/invariant oracles, resource benchmarks, and either a complete portable implementation or closed bounded-feasibility work packages",
+  "base_commit": "c81f5ad80b8fcb54a8ffe09890edf6a8fc00c46e",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-004868/",
+    "src/baselib/series.py",
+    "src/lib/sage/rings/puiseux_series_ring.py",
+    "src/lib/sage/rings/__init__.py",
+    "test/series.cjs"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.rings.puiseux_series_ring",
+    "docs/sage-compatibility/m2/pilot-selection.json#clu-004868"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 exact workflow transcripts",
+      "Deterministic rational-exponent invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 14.701,
+      "started_at": "2026-08-16T17:35:27.324Z",
+      "commit": "d6a1ca434d06472f5638221a53e57480fe0163e2",
+      "workspace_fingerprint": "2a4cd99cedc030112ffb2895e834ffb1b70b04b2cdc76c64c2bcd1642b71482a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm bash -lc cd /home/user/m2-puiseux-run && pnpm test:native",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 1.729,
+      "started_at": "2026-08-16T17:36:05.291Z",
+      "commit": "d6a1ca434d06472f5638221a53e57480fe0163e2",
+      "workspace_fingerprint": "2a4cd99cedc030112ffb2895e834ffb1b70b04b2cdc76c64c2bcd1642b71482a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "ssh compute-vm pnpm --dir /home/user/m2-puiseux-run test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1169.024,
+      "started_at": "2026-08-16T17:36:18.371Z",
+      "commit": "d6a1ca434d06472f5638221a53e57480fe0163e2",
+      "workspace_fingerprint": "2a4cd99cedc030112ffb2895e834ffb1b70b04b2cdc76c64c2bcd1642b71482a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 708.45,
+      "started_at": "2026-08-16T17:56:51.948Z",
+      "commit": "d6a1ca434d06472f5638221a53e57480fe0163e2",
+      "workspace_fingerprint": "2a4cd99cedc030112ffb2895e834ffb1b70b04b2cdc76c64c2bcd1642b71482a",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently approved accepted-implementation candidate for all 14 clu-004868 operations and 14 occurrences. Ordinary Python Puiseux elements reuse the portable Laurent engine with exact rational ramification, Sage-compatible coercion, precision, lattice, staged e=0, and parent semantics. Pinned Sage 10.9 cases match normal and forced-dynamic Sage.js case by case; a source-identical benchmark workload has matching output checksums. The approval receipt binds exact reviewed tip 810859b76eaec2d8a46810a6724a10a0fb124f56 and every reviewed artifact hash.",
+    "risks": [
+      "Large coprime denominator ladders inflate hidden Laurent support; canonical gcd reduction is correct but not an asymptotic acceleration.",
+      "Composite Zmod element arithmetic remains outside this accepted slice; only its parent classification and fraction-field error are approved.",
+      "Native Windows x64, Linux arm64, and macOS arm64 receipts are still required before final promotion."
+    ],
+    "next_steps": [
+      "Integration registers the lazy module in the package graph and pyrightconfig.json and adds test/series.cjs to the shared Node test manifest.",
+      "Run the focused normal and forced-dynamic cases on native Windows x64, Linux arm64, and macOS arm64 and bind the platform receipts.",
+      "Merge only after integration verifies the exact approval receipt, artifact hashes, package ownership, and all required platform jobs."
+    ]
+  }
+}

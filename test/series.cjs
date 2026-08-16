@@ -31,22 +31,175 @@ function pythonString(value) {
   return JSON.stringify(value);
 }
 
-function run(source) {
+function run(source, environment = {}) {
+  const options = {
+    cwd: root,
+    encoding: "utf8",
+    input: `${source}\n`,
+    timeout: 120_000,
+  };
+  if (Object.keys(environment).length > 0) {
+    options.env = { ...process.env, ...environment };
+    delete options.env.NODE_TEST_CONTEXT;
+  }
   const result = spawnSync(
     process.execPath,
     [resolve(root, "bin", "sagejs"), "--python"],
-    {
-      cwd: root,
-      encoding: "utf8",
-      input: `${source}\n`,
-      timeout: 120_000,
-    },
+    options,
   );
   if (result.error) throw result.error;
   assert.equal(result.status, 0, result.stderr || result.stdout);
   assert.equal(result.stderr.trim(), "", result.stderr || result.stdout);
   return result.stdout.trim().split("\n").at(-1);
 }
+
+const puiseuxParentSource = [
+  'P = PuiseuxSeriesRing(QQ, "y")',
+  "y = P.gen()",
+  'assert str(P) == "Puiseux Series Ring in y over Rational Field"',
+  "assert P.base_ring() is QQ",
+  'assert P.variable_name() == "y"',
+  "assert P.default_prec() == 20",
+  "assert str(y) == 'y' and y is P.gen()",
+  "assert str(P.gens()) == '(y,)' and P.ngens() == 1",
+  'assert str(P.laurent_series_ring()) == "Laurent Series Ring in y over Rational Field"',
+  "assert P.is_dense() and not P.is_sparse()",
+  "assert P.is_field() and P.fraction_field() is P",
+  "assert P.residue_field() is QQ and P.uniformizer() is y",
+  "try:",
+  "    P.gen(1)",
+  "except IndexError as error:",
+  '    assert str(error) == "generator 1 not defined"',
+  "else:",
+  '    raise AssertionError("accepted a second generator")',
+  'A = PuiseuxSeriesRing(ZZ, "t", 30)',
+  'assert str(A.base_extend(QQ)) == "Puiseux Series Ring in t over Rational Field"',
+  'assert str(A.change_ring(QQ)) == "Puiseux Series Ring in t over Rational Field"',
+  "assert A.fraction_field().base_ring() is QQ",
+  "assert A.fraction_field().default_prec() == 30",
+  "assert not A.is_field()",
+  "for operation in (A.residue_field, A.uniformizer):",
+  "    try:",
+  "        operation()",
+  "    except TypeError as error:",
+  '        assert str(error) == "the base ring is not a field"',
+  "    else:",
+  '        raise AssertionError("nonfield Puiseux parent accepted a field operation")',
+  'N = PuiseuxSeriesRing(Zmod(4), "t")',
+  "try:",
+  "    N.fraction_field()",
+  "except ValueError as error:",
+  '    assert str(error) == "must be an integral domain"',
+  "else:",
+  '    raise AssertionError("non-domain Puiseux parent acquired a fraction field")',
+  'F = PuiseuxSeriesRing(GF(17), "x")',
+  "assert F.is_field() and str(F.residue_field()) == 'Finite Field of size 17'",
+  'S = PuiseuxSeriesRing(QQ, "s", sparse=True)',
+  "assert S.is_sparse() and not S.is_dense()",
+  "assert S.laurent_series_ring().is_sparse()",
+  'assert str(S) == "Sparse Puiseux Series Ring in s over Rational Field"',
+  'L = LaurentSeriesRing(QQ, "u", sparse=True)',
+  "PL = PuiseuxSeriesRing(L)",
+  "assert PL.laurent_series_ring() is L",
+  "assert PL.is_sparse() and PL.variable_name() == 'u'",
+  'assert PuiseuxSeriesRing(QQ, name="x") is PuiseuxSeriesRing(QQ, "x")',
+  'Q = PuiseuxSeriesRing(QQ, "q")',
+  "for target in (ZZ, GF(5), Zmod(4)):",
+  "    try:",
+  "        Q.base_extend(target)",
+  "    except TypeError as error:",
+  '        assert str(error) == "no valid base extension defined"',
+  "    else:",
+  '        raise AssertionError("accepted an invalid base extension")',
+  "assert Q.base_extend(QQ) is Q",
+  "assert Q.change_ring(ZZ).base_ring() is ZZ",
+  'assert str(A.base_extend(GF(5))) == "Puiseux Series Ring in t over Finite Field of size 5"',
+  'print("clu-004868-parent-ok")',
+].join("\n");
+
+const puiseuxRationalSource = [
+  'P = PuiseuxSeriesRing(QQ, "y")',
+  "y = P.gen()",
+  "half = y**(QQ(1)/2)",
+  'assert str(half) == "y^(1/2)" and half.ramification_index() == 2',
+  "mixed = y**(QQ(1)/2) + y**(QQ(1)/3)",
+  'assert str(mixed) == "y^(1/3) + y^(1/2)"',
+  "assert mixed.ramification_index() == 6",
+  "assert [str(value) for value in mixed.exponents()] == ['1/3', '1/2']",
+  "workflow = y**(QQ(4)/3) + y**(-QQ(5)/6)",
+  'assert str(workflow) == "y^(-5/6) + y^(4/3)"',
+  "assert workflow.ramification_index() == 6",
+  'assert str(workflow.add_bigoh(2)) == "y^(-5/6) + y^(4/3) + O(y^2)"',
+  'assert str(workflow.add_bigoh(1)) == "y^(-5/6) + O(y)"',
+  "adapted = (y**(-QQ(1)/3) + 2*y**(QQ(1)/5)).add_bigoh(QQ(1)/2)",
+  'assert str(adapted) == "y^(-1/3) + 2*y^(1/5) + O(y^(7/15))"',
+  'assert str(adapted.prec()) == "7/15"',
+  "assert (y**(QQ(6)/3)).ramification_index() == 1",
+  "assert str((y**(QQ(1)/2)) * (y**(QQ(1)/3))) == 'y^(5/6)'",
+  "assert str((y**(QQ(1)/2)) + (y**(QQ(1)/2))) == '2*y^(1/2)'",
+  "assert P([1, 3, 5]).coefficients() == [QQ(1), QQ(3), QQ(5)]",
+  "lattice = 1 + y**(QQ(1)/2)",
+  "assert lattice.shift(QQ(1)/3) == lattice",
+  "assert str(lattice.shift(QQ(1)/2)) == 'y^(1/2) + y'",
+  "assert lattice.shift(QQ(1)/3).ramification_index() == 2",
+  "finite_monomial = y.add_bigoh(2)",
+  "powered = finite_monomial**(QQ(2)/3)",
+  "assert str(powered) == 'y^(2/3) + O(y^(4/3))'",
+  "assert str(powered.prec()) == '4/3'",
+  "try:",
+  "    finite_monomial**(-QQ(2)/3)",
+  "except ValueError as error:",
+  '    assert str(error) == "For finite precision only positive arguments allowed"',
+  "else:",
+  '    raise AssertionError("accepted a negative rational power at finite precision")',
+  "indexed = (y**(QQ(1)/2) + 2*y**(QQ(2)/3)).add_bigoh(QQ(5)/4)",
+  "assert indexed[QQ(1)/2] == 1 and indexed[QQ(2)/3] == 2",
+  "comparison = y**(QQ(1)/2) + y**(QQ(1)/3)",
+  "approximation = comparison.add_bigoh(QQ(1)/2)",
+  "assert approximation == comparison",
+  "assert approximation != y**(QQ(1)/3)",
+  "assert (approximation - y**(QQ(1)/3)).is_zero()",
+  "invalid_zero_ramification = P([0, 1], e=0)",
+  "assert invalid_zero_ramification.ramification_index() == 0",
+  "assert str(invalid_zero_ramification.laurent_part()) == 'y'",
+  "assert invalid_zero_ramification.list() == [1]",
+  "try:",
+  "    str(invalid_zero_ramification)",
+  "except ZeroDivisionError as error:",
+  '    assert str(error) == "rational division by zero"',
+  "else:",
+  '    raise AssertionError("accepted zero ramification")',
+  "for scalar in (P.gen(), QQ(1)/2, 1, 0):",
+  "    constructed = P(scalar, e=0)",
+  "    assert constructed == P(scalar)",
+  "    assert constructed.ramification_index() == 1",
+  "try:",
+  "    mixed**(QQ(1)/2)",
+  "except ValueError as error:",
+  '    assert str(error) == "can only exponentiate single term by rational"',
+  "else:",
+  '    raise AssertionError("nonmonomial acquired a rational power")',
+  'print("clu-004868-rational-ok")',
+].join("\n");
+
+test("clu-004868 matches all selected PuiseuxSeriesRing parent operations", () => {
+  assert.equal(run(puiseuxParentSource), "clu-004868-parent-ok");
+});
+
+test("clu-004868 normalizes rational exponents and adapted precision", () => {
+  assert.equal(run(puiseuxRationalSource), "clu-004868-rational-ok");
+});
+
+test("clu-004868 has an identical forced-dynamic fallback", () => {
+  assert.equal(
+    run(puiseuxParentSource, { SAGEJS_NATIVE_DISABLE: "1" }),
+    "clu-004868-parent-ok",
+  );
+  assert.equal(
+    run(puiseuxRationalSource, { SAGEJS_NATIVE_DISABLE: "1" }),
+    "clu-004868-rational-ok",
+  );
+});
 
 test("clu-000734 matches the exact Sage 10.9 power-series oracle", () => {
   const expected = oracle.facts;

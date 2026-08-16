@@ -1,0 +1,1879 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assessment.schema.json",
+  "title": "clu-004868 selected implementation assessment",
+  "type": "object",
+  "required": [
+    "artifactKind",
+    "assessmentContract",
+    "benchmarkEnvelope",
+    "clusterId",
+    "dispositionCandidate",
+    "dispositionRationale",
+    "effort",
+    "evidenceAuthority",
+    "gates",
+    "operationCoverage",
+    "oracleCoverage",
+    "platformPolicy",
+    "portfolioId",
+    "providerEvidence",
+    "receipts",
+    "remainingIntegrationWork",
+    "resourceEnvelope",
+    "reviewState",
+    "risks",
+    "schemaVersion",
+    "semanticBoundary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "const": 1
+    },
+    "artifactKind": {
+      "type": "string",
+      "minLength": 1,
+      "const": "sagejs-m2-selected-implementation-assessment"
+    },
+    "assessmentContract": {
+      "type": "string",
+      "minLength": 1,
+      "const": "sagejs-m2-selected-implementation-v1"
+    },
+    "clusterId": {
+      "type": "string",
+      "minLength": 1,
+      "const": "clu-004868"
+    },
+    "portfolioId": {
+      "type": "string",
+      "minLength": 1,
+      "const": "polynomials-series"
+    },
+    "dispositionCandidate": {
+      "type": "string",
+      "minLength": 1,
+      "const": "accepted-implementation"
+    },
+    "reviewState": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceAuthority": {
+      "type": "object",
+      "required": [
+        "behavior",
+        "implementation",
+        "provider",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "behavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "receipts": {
+      "type": "object",
+      "required": [
+        "benchmarkWorkload",
+        "bootstrapFactory",
+        "focusedTest",
+        "implementation",
+        "independentReview",
+        "sageBenchmark",
+        "sageBenchmarkRunner",
+        "sageJsMeasurement",
+        "sageJsMeasurementRunner",
+        "sageJsTime",
+        "sageMeasurement",
+        "sageMeasurementRunner",
+        "scope",
+        "semanticCaseContract",
+        "semanticProbe"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageMeasurement": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageBenchmark": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageJsMeasurement": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageJsTime": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "implementation": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "bootstrapFactory": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "focusedTest": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "semanticCaseContract": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "semanticProbe": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageMeasurementRunner": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageBenchmarkRunner": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sageJsMeasurementRunner": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "benchmarkWorkload": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "independentReview": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "semanticBoundary": {
+      "type": "object",
+      "required": [
+        "binaryArithmetic",
+        "coefficientRings",
+        "nonGoals",
+        "normalization",
+        "parent",
+        "precision",
+        "rationalPowers",
+        "representation",
+        "sparseContract",
+        "zeroRamification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "parent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "representation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binaryArithmetic": {
+          "type": "string",
+          "minLength": 1
+        },
+        "precision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationalPowers": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coefficientRings": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zeroRamification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sparseContract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonGoals": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "operationCoverage": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "focusedTestPath",
+              "implementationPath",
+              "occurrenceIds",
+              "operationId",
+              "oracleCaseIds",
+              "publicName",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publicName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrenceIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "implementationPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "focusedTestPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "oracleCaseIds": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "focusedTestPath",
+              "implementationPath",
+              "occurrenceIds",
+              "operationId",
+              "oracleCaseIds",
+              "publicName",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publicName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrenceIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "implementationPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "focusedTestPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "oracleCaseIds": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "focusedTestPath",
+              "implementationPath",
+              "occurrenceIds",
+              "operationId",
+              "oracleCaseIds",
+              "publicName",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publicName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrenceIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "implementationPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "focusedTestPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "oracleCaseIds": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "focusedTestPath",
+              "implementationPath",
+              "occurrenceIds",
+              "operationId",
+              "oracleCaseIds",
+              "publicName",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "operationId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "publicName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrenceIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "implementationPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "focusedTestPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "oracleCaseIds": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "oracleCoverage": {
+      "type": "object",
+      "required": [
+        "caseIds",
+        "caseStatuses",
+        "focusedSageJsTests",
+        "invariants",
+        "neighborWorkflowExactHashMatches",
+        "sageVersion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sageVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caseIds": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "caseStatuses": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "neighborWorkflowExactHashMatches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "focusedSageJsTests": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "providerEvidence": {
+      "type": "object",
+      "required": [
+        "focusedClueCount",
+        "historicalClueCount",
+        "offlineSageOracleEligible",
+        "optionalProviderEligible",
+        "runtimePolicy",
+        "wholeCasRuntimeEligible",
+        "workflowNativeCallCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "focusedClueCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historicalClueCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workflowNativeCallCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wholeCasRuntimeEligible": {
+          "type": "boolean"
+        },
+        "optionalProviderEligible": {
+          "type": "boolean"
+        },
+        "offlineSageOracleEligible": {
+          "type": "boolean"
+        },
+        "runtimePolicy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "benchmarkEnvelope": {
+      "type": "object",
+      "required": [
+        "interpretation",
+        "regressionPolicy",
+        "sage",
+        "sagejs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sage": {
+          "type": "object",
+          "required": [
+            "artifactKind",
+            "clusterId",
+            "host",
+            "inputs",
+            "policy",
+            "results",
+            "schemaVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "artifactKind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clusterId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "host": {
+              "type": "object",
+              "required": [
+                "maxRssKilobytes",
+                "node",
+                "platform"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "maxRssKilobytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "node": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "platform": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "inputs": {
+              "type": "object",
+              "required": [
+                "runner",
+                "workload"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "runner": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "workload": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            "policy": {
+              "type": "object",
+              "required": [
+                "arithmeticIterations",
+                "denominators",
+                "measuredRuns",
+                "parentIterations",
+                "warmupRuns"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "arithmeticIterations": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "denominators": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "measuredRuns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "parentIterations": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warmupRuns": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "results": {
+              "type": "object",
+              "required": [
+                "denominatorLadder",
+                "parentSurface",
+                "rationalArithmetic"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "denominatorLadder": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "medianWallNanoseconds",
+                    "outputSha256",
+                    "samples",
+                    "wallNanoseconds"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "medianWallNanoseconds": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "outputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "samples": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallNanoseconds": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                "parentSurface": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "medianWallNanoseconds",
+                    "outputSha256",
+                    "samples",
+                    "wallNanoseconds"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "medianWallNanoseconds": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "outputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "samples": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallNanoseconds": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                "rationalArithmetic": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "medianWallNanoseconds",
+                    "outputSha256",
+                    "samples",
+                    "wallNanoseconds"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "medianWallNanoseconds": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "outputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "samples": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallNanoseconds": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "schemaVersion": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "sagejs": {
+          "type": "object",
+          "required": [
+            "policy",
+            "results"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "policy": {
+              "type": "object",
+              "required": [
+                "arithmeticIterations",
+                "boundary",
+                "denominators",
+                "measuredRuns",
+                "parentIterations",
+                "warmupRuns"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "arithmeticIterations": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "denominators": {
+                  "type": "array",
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "measuredRuns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "parentIterations": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "warmupRuns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "boundary": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "results": {
+              "type": "object",
+              "required": [
+                "denominatorLadder",
+                "parentSurface",
+                "rationalArithmetic"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "denominatorLadder": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "medianWallNanoseconds",
+                    "outputSha256",
+                    "sageAnswer",
+                    "sageOutputMatches",
+                    "sageOutputSha256",
+                    "samples",
+                    "wallNanoseconds"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "outputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageAnswer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageOutputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageOutputMatches": {
+                      "type": "boolean"
+                    },
+                    "samples": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallNanoseconds": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "medianWallNanoseconds": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "parentSurface": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "medianWallNanoseconds",
+                    "outputSha256",
+                    "sageAnswer",
+                    "sageOutputMatches",
+                    "sageOutputSha256",
+                    "samples",
+                    "wallNanoseconds"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "outputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageAnswer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageOutputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageOutputMatches": {
+                      "type": "boolean"
+                    },
+                    "samples": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallNanoseconds": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "medianWallNanoseconds": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "rationalArithmetic": {
+                  "type": "object",
+                  "required": [
+                    "answer",
+                    "medianWallNanoseconds",
+                    "outputSha256",
+                    "sageAnswer",
+                    "sageOutputMatches",
+                    "sageOutputSha256",
+                    "samples",
+                    "wallNanoseconds"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "answer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "outputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageAnswer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageOutputSha256": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sageOutputMatches": {
+                      "type": "boolean"
+                    },
+                    "samples": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wallNanoseconds": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "medianWallNanoseconds": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "regressionPolicy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "platformPolicy": {
+      "type": "object",
+      "required": [
+        "fallback",
+        "linuxArm64",
+        "linuxX64",
+        "macosArm64",
+        "windowsPlan",
+        "windowsX64"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "linuxX64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linuxArm64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "macosArm64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "windowsX64": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 1
+        },
+        "windowsPlan": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "resourceEnvelope": {
+      "type": "object",
+      "required": [
+        "implementationBytes",
+        "implementationLines",
+        "integrationCaps",
+        "observedSageJs",
+        "observedSageJsProcessTreeMaxRssKilobytes",
+        "observedSageMaxRssKilobytes",
+        "pilotVm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observedSageMaxRssKilobytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observedSageJs": {
+          "type": "object",
+          "required": [
+            "fsRead",
+            "fsWrite",
+            "involuntaryContextSwitches",
+            "ipcReceived",
+            "ipcSent",
+            "majorPageFault",
+            "maxRSS",
+            "minorPageFault",
+            "qualifier",
+            "sharedMemorySize",
+            "signalsCount",
+            "swappedOut",
+            "systemCPUTime",
+            "unsharedDataSize",
+            "unsharedStackSize",
+            "userCPUTime",
+            "voluntaryContextSwitches"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "userCPUTime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "systemCPUTime": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxRSS": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sharedMemorySize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsharedDataSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsharedStackSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minorPageFault": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "majorPageFault": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "swappedOut": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fsRead": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fsWrite": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ipcSent": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ipcReceived": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "signalsCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "voluntaryContextSwitches": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "involuntaryContextSwitches": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "qualifier": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "observedSageJsProcessTreeMaxRssKilobytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "implementationBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "implementationLines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "integrationCaps": {
+          "type": "object",
+          "required": [
+            "ciComputeHours",
+            "peakRamGiB",
+            "persistentReceiptsMiB",
+            "scratchDiskGiB",
+            "wallSecondsPerBenchmarkWorkload"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "peakRamGiB": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scratchDiskGiB": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "persistentReceiptsMiB": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ciComputeHours": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "wallSecondsPerBenchmarkWorkload": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "pilotVm": {
+          "type": "object",
+          "required": [
+            "persistentHomeGiBProvided",
+            "ramGiBProvided",
+            "realCpuCountProvided",
+            "sufficiency"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ramGiBProvided": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "persistentHomeGiBProvided": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "realCpuCountProvided": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sufficiency": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "effort": {
+      "type": "object",
+      "required": [
+        "humanReviewExpertise",
+        "implementationState",
+        "reasoningLevel",
+        "remainingComputeHours",
+        "remainingIntegrationPersonDays",
+        "remainingReviewCycles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "implementationState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "remainingIntegrationPersonDays": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "remainingReviewCycles": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "remainingComputeHours": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "reasoningLevel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "humanReviewExpertise": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "remainingIntegrationWork": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "exit",
+              "id",
+              "owner",
+              "prerequisites",
+              "work"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prerequisites": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": false
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "work": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exit": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "exit",
+              "id",
+              "owner",
+              "prerequisites",
+              "work"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prerequisites": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "work": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exit": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "exit",
+              "id",
+              "owner",
+              "prerequisites",
+              "work"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "prerequisites": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "work": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exit": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "mitigation",
+          "risk"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "risk": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mitigation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "dispositionRationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "allOccurrencesImplemented",
+        "allOperationsImplemented",
+        "allSageCasesPassed",
+        "benchmarkOutputsEquivalent",
+        "deterministicBenchmarkComplete",
+        "everyOperationDifferentiallyTested",
+        "exactClusterBound",
+        "finiteIntegrationWork",
+        "integrationDagAcyclic",
+        "nativeWindowsRequired",
+        "ordinaryPythonFallback",
+        "providerFreeRuntime",
+        "resourceEnvelopeComplete",
+        "reviewedCaseMappingPinned",
+        "reviewedImplementationCandidate",
+        "sageAuthorityPinned",
+        "semanticModesIdentical",
+        "zeroProviderClues",
+        "zeroWorkflowProviderCalls"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exactClusterBound": {
+          "type": "boolean",
+          "const": true
+        },
+        "allOperationsImplemented": {
+          "type": "boolean",
+          "const": true
+        },
+        "allOccurrencesImplemented": {
+          "type": "boolean",
+          "const": true
+        },
+        "everyOperationDifferentiallyTested": {
+          "type": "boolean",
+          "const": true
+        },
+        "allSageCasesPassed": {
+          "type": "boolean",
+          "const": true
+        },
+        "reviewedCaseMappingPinned": {
+          "type": "boolean",
+          "const": true
+        },
+        "sageAuthorityPinned": {
+          "type": "boolean",
+          "const": true
+        },
+        "zeroProviderClues": {
+          "type": "boolean",
+          "const": true
+        },
+        "zeroWorkflowProviderCalls": {
+          "type": "boolean",
+          "const": true
+        },
+        "semanticModesIdentical": {
+          "type": "boolean",
+          "const": true
+        },
+        "deterministicBenchmarkComplete": {
+          "type": "boolean",
+          "const": true
+        },
+        "benchmarkOutputsEquivalent": {
+          "type": "boolean",
+          "const": true
+        },
+        "ordinaryPythonFallback": {
+          "type": "boolean",
+          "const": true
+        },
+        "providerFreeRuntime": {
+          "type": "boolean",
+          "const": true
+        },
+        "nativeWindowsRequired": {
+          "type": "boolean",
+          "const": true
+        },
+        "resourceEnvelopeComplete": {
+          "type": "boolean",
+          "const": true
+        },
+        "finiteIntegrationWork": {
+          "type": "boolean",
+          "const": true
+        },
+        "integrationDagAcyclic": {
+          "type": "boolean",
+          "const": true
+        },
+        "reviewedImplementationCandidate": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    }
+  }
+}
