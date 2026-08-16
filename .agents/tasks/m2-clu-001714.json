@@ -1,0 +1,80 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-clu-001714",
+  "title": "M2 frozen cluster clu-001714",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Produce an independently reviewed exact M2 disposition for frozen cluster clu-001714, implementing the complete selected surface only if semantics and portable architecture can be closed, otherwise preserving the gap with a bounded fail-closed implementation plan",
+  "base_commit": "2744ccb6e851df6b36d3aa9486b66c4992f1a132",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001714/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Frozen Sage compatibility cluster clu-001714 and pinned SageMath 10.9 authority"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned SageMath 10.9 differential semantics and independent certificates"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-001714/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.804,
+      "started_at": "2026-08-16T21:36:31.803Z",
+      "commit": "a0bdb9b6d1eb0a09d2dfa01220f09ade86f67a68",
+      "workspace_fingerprint": "83ac7669ffb81f1909f3363eec3c9c70a60f8098fde98e5d5d19abbcd235e669",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.883,
+      "started_at": "2026-08-16T21:36:39.328Z",
+      "commit": "a0bdb9b6d1eb0a09d2dfa01220f09ade86f67a68",
+      "workspace_fingerprint": "83ac7669ffb81f1909f3363eec3c9c70a60f8098fde98e5d5d19abbcd235e669",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 911.771,
+      "started_at": "2026-08-16T21:50:50.902Z",
+      "commit": "a0bdb9b6d1eb0a09d2dfa01220f09ade86f67a68",
+      "workspace_fingerprint": "83ac7669ffb81f1909f3363eec3c9c70a60f8098fde98e5d5d19abbcd235e669",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Preserved the exact 27-operation hyperplane-arrangement gap as an independently approved bounded-feasibility disposition. Pinned five Sage 10.9 source files and all three Singular clues; six finite packages partition the selected surface with derived 39-71 implementer-day bounds. Candidate 2e871111 was approved read-only and the approval is receipt-bound in the final lane.",
+    "risks": [
+      "No selected implementation is claimed; Sage.js continues to lack the five hyperplane-arrangement modules.",
+      "The ordered fundamental-group and plotting packages depend on future explicit portable capability boundaries.",
+      "Only linux-x64 validation ran in this lane; the package plan requires all four target platforms before a future accepted implementation."
+    ],
+    "next_steps": [
+      "Integration lane may merge this immutable reviewed branch and record clu-001714 as bounded-feasibility.",
+      "Any implementation follow-up must execute the six packages and acceptance evidence rather than treating the five-symbol pilot as surface completion."
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-001714",
+  "dispositionCandidate": "bounded-feasibility",
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "reason": "The exact selected surface contains 27 symbols spanning hyperplane-arrangement parents, six named families, ordered arrangements and fundamental groups, freeness, and plotting. Sage.js has no corresponding module implementation, while the frozen pilot exercises only five basic parent symbols."
+  },
+  "architectureDecision": {
+    "result": "ordinary-python-core-with-explicit-provider-and-renderer-boundaries",
+    "policy": "Implement the combinatorial and parent core in ordinary CPython-parseable Python. Singular may not be a hidden runtime fallback. Fundamental-group and plotting packages require explicit portable capability boundaries and correct capability-off behavior."
+  },
+  "measuredBlockers": [
+    {"id": "surface-mostly-unexercised", "summary": "The pilot exercises 5 of 27 selected symbols and leaves 22 without workflow coverage."},
+    {"id": "module-surface-absent", "summary": "No sage.geometry.hyperplane_arrangement implementation exists in src/baselib."},
+    {"id": "deep-prerequisite-stack", "summary": "Selected semantics require polynomial and linear algebra parents, graphs, matroids/posets, polyhedra, fundamental-group algebra, and 2D/3D rendering."},
+    {"id": "provider-boundary", "summary": "The exact pinned source binds all three historical Singular clues, so freeness and group algorithms require an explicit replacement rather than accidental provider dependence."}
+  ],
+  "workPackages": [
+    {"id": "clu-001714-wp1-parent-core", "group": "parent-core", "estimateImplementerDays": {"low": 7, "high": 12}, "dependsOn": []},
+    {"id": "clu-001714-wp2-library", "group": "library", "estimateImplementerDays": {"low": 5, "high": 9}, "dependsOn": ["clu-001714-wp1-parent-core"]},
+    {"id": "clu-001714-wp3-ordered-groups", "group": "ordered", "estimateImplementerDays": {"low": 12, "high": 22}, "dependsOn": ["clu-001714-wp1-parent-core"]},
+    {"id": "clu-001714-wp4-freeness", "group": "freeness", "estimateImplementerDays": {"low": 4, "high": 8}, "dependsOn": ["clu-001714-wp1-parent-core"]},
+    {"id": "clu-001714-wp5-plotting", "group": "plotting", "estimateImplementerDays": {"low": 6, "high": 11}, "dependsOn": ["clu-001714-wp1-parent-core"]},
+    {"id": "clu-001714-wp6-acceptance", "group": "acceptance", "estimateImplementerDays": {"low": 5, "high": 9}, "dependsOn": ["clu-001714-wp2-library", "clu-001714-wp3-ordered-groups", "clu-001714-wp4-freeness", "clu-001714-wp5-plotting"]}
+  ]
+}
