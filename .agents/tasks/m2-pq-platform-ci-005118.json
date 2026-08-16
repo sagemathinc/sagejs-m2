@@ -34,14 +34,108 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-005118/check_platform_ci.py",
+    "python3 docs/sage-compatibility/m2/feasibility/clu-005118/test_platform_ci.py",
+    "python3 -m jsonschema -i docs/sage-compatibility/m2/feasibility/clu-005118/acceptance-review.json docs/sage-compatibility/m2/feasibility/clu-005118/acceptance-review.schema.json",
+    "python3 docs/sage-compatibility/m2/feasibility/clu-005118/test_implementation.py",
+    "node --test test/pq-trees.cjs",
     "pnpm build",
     "pnpm test:compiler",
     "pnpm test:integration"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "pnpm build",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 271.305,
+      "started_at": "2026-08-16T19:13:10.951Z",
+      "commit": "21df7f1b07263a9c0f62c22a2cad6dd5f15447b8",
+      "workspace_fingerprint": "6d7bf6b682443116b739d1f49171cb18dd164a1b66fa846914602a1b47138a2f",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-005118/check_platform_ci.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.765,
+      "started_at": "2026-08-16T19:19:22.692Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-005118/test_platform_ci.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.655,
+      "started_at": "2026-08-16T19:19:25.310Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m jsonschema -i docs/sage-compatibility/m2/feasibility/clu-005118/acceptance-review.json docs/sage-compatibility/m2/feasibility/clu-005118/acceptance-review.schema.json",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.334,
+      "started_at": "2026-08-16T19:19:27.890Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-005118/test_implementation.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.936,
+      "started_at": "2026-08-16T19:19:30.135Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/pq-trees.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.614,
+      "started_at": "2026-08-16T19:19:39.906Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 21.455,
+      "started_at": "2026-08-16T19:20:03.513Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 53.653,
+      "started_at": "2026-08-16T19:27:45.729Z",
+      "commit": "f28c6db0492947122389a931e5fc0eaa32289c16",
+      "workspace_fingerprint": "a2a3ac865c22b6a0aa8d5731764a9d3157ca4a0ca745599a9eaa04ab36a0fa5d",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Fail-closed accepted-implementation receipt for PQ-tree cluster clu-005118. It binds successful GitHub Actions run 31964566198 at head 4185547191f93270dce5af552f113efd4ec91826; the exact four job identities, runner labels, URLs, statuses, conclusions, and timestamps; all 20 required job-step records; 14 exact tested workflow/source/test/evidence/architecture/strict-typing byte, SHA-256, and Git-blob tuples; prior semantic reviewer /root/review_pq_trees APPROVE at e27454db246e6222f628f7afba3f4a782aff0936; the reviewed and integrated ancestry; and the narrow three-strict-zip integration delta. Independent acceptance reviewer /root/resume_cremona/review_pq_platform_ci approved exact receipt candidate 21df7f1b07263a9c0f62c22a2cad6dd5f15447b8 after live verification and rejection of all 53 adversarial mutations. Local checker, mutation, acceptance schema, implementation evidence, focused PQ, build, and compiler receipts pass.",
+    "risks": [
+      "The acceptance receipt intentionally preserves the earlier semantic verdict as an implementation-candidate approval and adds a distinct independent platform/integration acceptance review; it does not rewrite the historical review into a stronger claim.",
+      "The fresh worktree's first compiler run lacked restored native cache artifacts and failed four unrelated FLINT-loading fixtures; restoring the repository native cache produced a clean 15-pass/17-historical-skip rerun.",
+      "A broad integration run was started but explicitly stopped after root confirmed it was not an acceptance gate; before cancellation it had unrelated dense-prime performance and compiled-boundary failures, while the exact four-platform PQ workflow remained green."
+    ],
+    "next_steps": [
+      "Cherry-pick the complete immutable lane range onto the current integration branch without editing the reviewed receipt artifacts.",
+      "Run the receipt checker, adversarial suite, acceptance schema validation, and parallel contract check after integration.",
+      "Update shared M2 progress/final-disposition state in the integration-owned lane using this accepted receipt."
+    ]
   }
 }
