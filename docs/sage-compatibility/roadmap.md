@@ -183,7 +183,9 @@ open before M1 can exit.
 - Classify 78/78 reference areas and connect 2,361/2,361 documented module
   targets to source records.
 - Inventory 2,999/2,999 `.py`/`.pyx` files, all `sage.all` and recursive
-  `all.py` exports, and 437/437 effective package manifests.
+  `all.py` exports for declared feature/platform profiles, and 437/437
+  effective package manifests. Static conditional candidates and runtime
+  profile differences remain separately visible.
 - Enumerate every source extension, including `.pyi`, `.pxd`, `.pxi`, C/C++
   sources/headers and provider languages such as `.gp`, `.gap`, and `.g`, then
   classify each file as declaration, implementation, generated code, vendored
@@ -194,16 +196,18 @@ open before M1 can exit.
 - Assign every documented public symbol and doctest to exactly one reviewed
   capability cluster or a visible unresolved bucket; report zero orphan
   generated facts before claiming census closure.
-- Make regeneration deterministic and content-hashed. An independent sample
-  must meet a predeclared inventory error threshold before the census becomes
-  a planning authority.
+- Make regeneration deterministic and content-hashed. Exact independent-frame
+  reconciliation plus the predeclared audit in `audit-plan.json` must pass
+  before the census becomes a planning authority; sampling alone cannot detect
+  omitted records.
 - Extract every package's type, source form, exact version, `math` marker,
   functional role, dependencies, feature tags, license/redistribution notes,
   platforms, and proposed Sage.js route. The 61 standard and 94 optional
   mathematical packages are reported separately rather than collapsed into a
   single dependency count.
-- Generate a separate drift report for later Sage stable releases; do not move
-  the baseline silently.
+- Ship and test deterministic drift tooling. Until a later Sage stable release
+  exists, record the release comparison as not applicable; never fabricate a
+  nonempty report or move the baseline silently.
 
 ### M2 — six-week calibrated pilot
 

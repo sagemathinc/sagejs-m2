@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "planId": "sagejs-m1-audit-v1",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+  },
+  "independence": {
+    "acceptanceAuditorMustNotAuthorExtractorOrClassification": true,
+    "ambiguousUnresolvedFactsAreAcceptableOnlyWhenReasonCodedBeforeSampling": true,
+    "disputesRequireThirdDomainReviewer": true,
+    "failedReceiptsAreImmutable": true
+  },
+  "exactFrameReconciliations": [
+    {
+      "id": "reference-areas",
+      "generatedFrame": "reference-areas.jsonl",
+      "independentFrame": "pinned Sphinx reference toctree",
+      "acceptance": "zero unexplained additions, omissions, duplicates, or dangling taxonomy owners"
+    },
+    {
+      "id": "documented-modules",
+      "generatedFrame": "documented-modules.jsonl",
+      "independentFrame": "pinned Sphinx directives and Python-domain object inventory",
+      "acceptance": "zero unexplained additions, omissions, duplicates, or dangling source links"
+    },
+    {
+      "id": "source-files",
+      "generatedFrame": "source-files.jsonl",
+      "independentFrame": "pinned Git tree object",
+      "acceptance": "exact path and content-hash agreement; every classification present or reason-coded unresolved"
+    },
+    {
+      "id": "public-symbols",
+      "generatedFrame": "reviewed public-symbol artifact",
+      "independentFrame": "Sphinx Python-domain objects, documented members, static declarations, and declared runtime profiles",
+      "acceptance": "zero unexplained set differences; lexical candidates alone are not the denominator"
+    },
+    {
+      "id": "doctests",
+      "generatedFrame": "Sage-native parsed examples",
+      "independentFrame": "prompt-location scan",
+      "acceptance": "every difference is zero or classified as a directive, intentionally skipped example, parser virtual example, or scan false positive"
+    },
+    {
+      "id": "packages",
+      "generatedFrame": "package-manifests.jsonl",
+      "independentFrame": "build/pkgs directories and pinned Sage package tooling",
+      "acceptance": "all package directories reconciled and every review field filled or reason-coded unresolved"
+    },
+    {
+      "id": "cluster-assignments",
+      "generatedFrame": "reviewed capability assignments",
+      "independentFrame": "all generated public-symbol and native-doctest fact identities",
+      "acceptance": "every fact has exactly one primary cluster or one reason-coded unresolved assignment"
+    }
+  ],
+  "sample": {
+    "familywiseConfidence": 0.95,
+    "populations": 7,
+    "bonferroniAlphaPerPopulation": 0.007142857142857143,
+    "maximumRecordsPerNonCensusPopulation": 492,
+    "selection": {
+      "seedExpression": "SHA256('sagejs-m1-audit-v1\\0' + sageCommit + '\\0' + manifestSha256 + '\\0' + populationId)",
+      "rankExpression": "SHA256(seed + '\\0' + canonicalItemId)",
+      "rule": "select the lowest bytewise digests without replacement"
+    },
+    "materialErrorAcceptance": "exact one-sided Clopper-Pearson upper confidence bound below 0.01 in every population",
+    "minorFieldErrorAcceptance": "exact one-sided Clopper-Pearson upper confidence bound below 0.03 in every population",
+    "zeroDefectMaterialUpperBoundAt492": 0.0099937,
+    "criticalErrorAcceptance": "zero",
+    "censusPopulations": ["reference-areas", "packages"],
+    "samplePopulations": [
+      "documented-module-source-links",
+      "source-records-and-classifications",
+      "flattened-public-symbol-facts",
+      "flattened-namespace-export-facts",
+      "native-parsed-doctest-examples-and-metadata",
+      "generated-fact-to-cluster-assignments"
+    ]
+  },
+  "riskSupplements": {
+    "affectConfidenceCalculation": false,
+    "materialDefectStillFailsAudit": true,
+    "strata": [
+      "every reference area",
+      "every source extension and classification",
+      "every public-symbol and export kind including lazy and conditional",
+      "rst py pyx continuation tolerance exception optional random long and skipped doctests",
+      "every package type math-marker source-form license and platform-route class",
+      "small large cross-area unresolved and SCC-member clusters"
+    ]
+  },
+  "requiredOutputs": [
+    "audit-sample.jsonl",
+    "audit-judgments.jsonl",
+    "audit-summary.json",
+    "audit-receipt.json",
+    "audit-failures.jsonl"
+  ],
+  "failurePolicy": "A defect requires population-wide root-cause repair, a generator or review revision, and a new audit round; failed receipts remain committed."
+}

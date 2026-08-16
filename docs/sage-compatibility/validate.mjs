@@ -32,6 +32,7 @@ const ledger = await json("capability-ledger.seed.json");
 const providers = await json("providers.json");
 const taxonomy = await json("taxonomy.json");
 const m1 = await json("generated/sage-10.9/manifest.json");
+const auditPlan = await json("audit-plan.json");
 
 function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
@@ -62,6 +63,12 @@ assert(m1.counts.publicExportGraph.unresolvedStarImports === 5, "unexpected unre
 assert(m1.counts.doctestPromptLines === 440622, "unexpected generated doctest prompt count");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
 assert(m1.authority.explicitlyPending.length > 0, "M1 must expose incomplete census work");
+assert(auditPlan.planId === "sagejs-m1-audit-v1", "unexpected M1 audit plan");
+assert(auditPlan.target.sageCommit === baseline.sage.sourceCommit, "audit plan and baseline Sage commits differ");
+assert(auditPlan.exactFrameReconciliations.length === 7, "M1 must reconcile all seven generated populations");
+assert(auditPlan.sample.maximumRecordsPerNonCensusPopulation === 492, "unexpected M1 sample size");
+assert(auditPlan.sample.materialErrorAcceptance.includes("0.01"), "M1 material-error threshold must be below one percent");
+assert(auditPlan.sample.criticalErrorAcceptance === "zero", "critical M1 errors must fail closure");
 unique(m1.artifacts.map(({ name }) => name), "M1 artifact names");
 for (const artifact of m1.artifacts) {
   const content = await readFile(resolve(root, "generated/sage-10.9", artifact.name));

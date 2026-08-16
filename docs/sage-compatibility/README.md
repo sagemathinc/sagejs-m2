@@ -41,6 +41,9 @@ The initial survey consists of:
   that require prototypes;
 - [`roadmap.md`](roadmap.md): dependency critical path, three prioritization
   queues, parallel work lanes, milestones, and phase exit criteria;
+- [`audit-plan.json`](audit-plan.json): predeclared exact-frame reconciliation,
+  independent sampling, error thresholds, adjudication, and immutable failure
+  rules for closing M1;
 - [`index.html`](index.html): a dependency-free searchable human viewer over
   the committed ledger, provider, dependency, taxonomy, and baseline JSON;
 - [`validate.mjs`](validate.mjs): structural and cross-reference validation for

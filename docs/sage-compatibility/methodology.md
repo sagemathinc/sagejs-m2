@@ -46,7 +46,9 @@ Generated facts are reproducible from a pinned source tree:
 - public symbols and signatures;
 - doctest identifiers, prompts, tags, and source hashes;
 - source locations, static imports, package metadata, and license texts;
-- dynamic provider traces from controlled Sage executions;
+- static provider clues and reason-coded unknowns; representative dynamic
+  provider traces are controlled pilot evidence rather than an exhaustive
+  generated frame;
 - Sage.js symbols, DocSpec entries, tests, benchmarks, and platform receipts.
 
 Reviewed judgments include:
@@ -114,10 +116,11 @@ The portfolio seed is expanded in six repeatable passes:
 1. Enumerate the 78 Sage 10.9 reference areas and their documented module
    targets from Sphinx source. Inventory all public-looking symbols and exact
    doctest locations from the pinned source commit.
-2. Run representative doctests under instrumented Sage to record lazy imports,
-   interfaces, library calls, database access, optional packages, and object
-   types actually reached. Static imports are retained as lower-bound evidence,
-   not treated as a call graph.
+2. Preserve static provider/interface/data clues and explicit unknowns. Run
+   representative doctests under instrumented Sage during M2 to record lazy
+   imports, library calls, database access, optional packages, and object types
+   actually reached. Neither static imports nor representative traces are
+   treated as an exhaustive call graph.
 3. Inventory the corresponding Sage.js public surface, documentation, tests,
    provider calls, native boundaries, benchmarks, and supported platforms at a
    pinned commit.
@@ -126,8 +129,9 @@ The portfolio seed is expanded in six repeatable passes:
    including coercion, precision, exception, ordering, and serialization.
 5. Add typed dependency edges and provider decision records. Collapse cycles
    of hard dependencies into strongly connected components before scheduling.
-6. Independently sample records against source, run their oracles, and publish
-   uncertainty and unresolved counts alongside coverage.
+6. Reconcile every generated population against an independent frame, then
+   apply the predeclared independent sample in `audit-plan.json`; publish exact
+   confidence bounds, failed receipts, and unresolved counts alongside coverage.
 
 The initial Sage 10.9 scan found 2,361 unique documented module targets, 2,999
 `.py`/`.pyx` files, and 437 effective package manifests. These establish scale;
