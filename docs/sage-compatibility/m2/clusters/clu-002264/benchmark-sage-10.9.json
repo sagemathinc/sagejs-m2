@@ -1,0 +1,235 @@
+{
+  "artifactKind": "sagejs-m2-benchmark-receipt",
+  "clusterId": "clu-002264",
+  "host": {
+    "logicalCpus": 60,
+    "machine": "x86_64",
+    "python": "3.12.13"
+  },
+  "policy": {
+    "claim": "feasibility resource ladder; no Sage.js performance claim",
+    "repetitions": 7,
+    "sizes": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "timing": "perf_counter_ns around operation only after exact invariant setup",
+    "warmups": 2
+  },
+  "resources": {
+    "maxRssKilobytes": 251444
+  },
+  "rows": [
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 940,
+      "medianNanoseconds": 26300,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        27240,
+        29620,
+        26300,
+        25890,
+        25720,
+        24940,
+        27830
+      ],
+      "size": 100,
+      "workload": "free-boundary-reduction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 390,
+      "medianNanoseconds": 7770,
+      "resultSha256": "3b5f1f4590e349d427a1e43f58f495a2caafb8df29c4204b8ae545dc8fd34dbf",
+      "samplesNanoseconds": [
+        21860,
+        18070,
+        8290,
+        7770,
+        7380,
+        7490,
+        7620
+      ],
+      "size": 100,
+      "workload": "free-word-expansion"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 160,
+      "medianNanoseconds": 3760,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        4450,
+        3920,
+        3760,
+        3540,
+        6950,
+        3760,
+        3630
+      ],
+      "size": 100,
+      "workload": "abelian-power-and-inverse"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 1550,
+      "medianNanoseconds": 42550,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        44100,
+        54180,
+        41990,
+        40650,
+        45080,
+        42550,
+        42430
+      ],
+      "size": 1000,
+      "workload": "free-boundary-reduction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 460,
+      "medianNanoseconds": 74400,
+      "resultSha256": "ac29f108268d0c14f85e6b576973e6edd9c91d9f599e4ac17b7ff1a4ceb9d3c7",
+      "samplesNanoseconds": [
+        73990,
+        222700,
+        74320,
+        73940,
+        78850,
+        74400,
+        77670
+      ],
+      "size": 1000,
+      "workload": "free-word-expansion"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 590,
+      "medianNanoseconds": 4080,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        4080,
+        6120,
+        332870,
+        6130,
+        3890,
+        3750,
+        3490
+      ],
+      "size": 1000,
+      "workload": "abelian-power-and-inverse"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 900,
+      "medianNanoseconds": 50690,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        52380,
+        50690,
+        50150,
+        49790,
+        49870,
+        70840,
+        51700
+      ],
+      "size": 10000,
+      "workload": "free-boundary-reduction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 42070,
+      "medianNanoseconds": 1369930,
+      "resultSha256": "6c6a5f69bd8c41197b884ebdf02aa3f444da8181dab31973ec196b72a727c9fb",
+      "samplesNanoseconds": [
+        1163660,
+        2080400,
+        1444380,
+        1327860,
+        1347060,
+        1369930,
+        1384530
+      ],
+      "size": 10000,
+      "workload": "free-word-expansion"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 180,
+      "medianNanoseconds": 3690,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        4440,
+        3750,
+        3690,
+        3490,
+        3730,
+        3480,
+        3510
+      ],
+      "size": 10000,
+      "workload": "abelian-power-and-inverse"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 560,
+      "medianNanoseconds": 59920,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        59920,
+        58520,
+        72370,
+        60480,
+        60470,
+        59030,
+        59360
+      ],
+      "size": 100000,
+      "workload": "free-boundary-reduction"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 972540,
+      "medianNanoseconds": 18484850,
+      "resultSha256": "10e58ac8aa30d0997977a9bfefa994783acdc477cec07d4c44dd561f5d8dde4f",
+      "samplesNanoseconds": [
+        15315219,
+        21636020,
+        18484850,
+        19871550,
+        18123940,
+        19282130,
+        17512310
+      ],
+      "size": 100000,
+      "workload": "free-word-expansion"
+    },
+    {
+      "invariantPassed": true,
+      "madNanoseconds": 298,
+      "medianNanoseconds": 3749,
+      "resultSha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "samplesNanoseconds": [
+        4591,
+        4251,
+        3749,
+        4620,
+        3600,
+        3451,
+        3451
+      ],
+      "size": 100000,
+      "workload": "abelian-power-and-inverse"
+    }
+  ],
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9"
+  }
+}
