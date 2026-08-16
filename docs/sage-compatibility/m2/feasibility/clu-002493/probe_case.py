@@ -386,12 +386,15 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
         )
 
     if public_name.endswith("difference_family.is_relative_difference_set"):
-        from sage.combinat.designs.difference_family import is_relative_difference_set
+        from sage.combinat.designs.difference_family import (
+            _get_submodule_of_order,
+            is_relative_difference_set,
+        )
 
-        group = Zmod(4)
-        subgroup = [group(0), group(2)]
-        valid = [group(0), group(1)]
-        invalid = [group(0), group(2)]
+        group = AdditiveAbelianGroup([4])
+        subgroup = _get_submodule_of_order(group, 2)
+        valid = [group[0], group[1]]
+        invalid = [group[0], group[2]]
         return (
             lambda: {
                 "valid": bool(
