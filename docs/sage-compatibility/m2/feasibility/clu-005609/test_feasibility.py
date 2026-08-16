@@ -232,7 +232,7 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         self.assertEqual(self.assessment["dispositionCandidate"], "bounded-feasibility")
         self.assertEqual(
             self.assessment["reviewState"],
-            "lane-remediated-awaiting-same-reviewer",
+            "independently-reviewed-awaiting-integration",
         )
         self.assertEqual(
             self.assessment["scopeReceipt"]["sha256"], sha256(HERE / "scope.json")
@@ -255,17 +255,8 @@ class FeasibilityAssessmentTest(unittest.TestCase):
         )
         expected_gates = set(self.schema["properties"]["gates"]["required"])
         self.assertEqual(set(self.assessment["gates"]), expected_gates)
-        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
-        self.assertTrue(
-            all(
-                value
-                for name, value in self.assessment["gates"].items()
-                if name != "reviewedDispositionCandidate"
-            )
-        )
-        self.assertEqual(
-            self.review["currentDecision"], "pending-same-reviewer-re-review"
-        )
+        self.assertTrue(all(self.assessment["gates"].values()))
+        self.assertEqual(self.review["currentDecision"], "accepted")
 
     def test_provider_zeros_are_qualified_by_collector_coverage(self) -> None:
         provider_facts = self.facts["providerCollectorFacts"]

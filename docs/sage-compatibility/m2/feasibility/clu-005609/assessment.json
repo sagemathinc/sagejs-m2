@@ -5,7 +5,7 @@
   "clusterId": "clu-005609",
   "portfolioId": "fields-valuations",
   "dispositionCandidate": "bounded-feasibility",
-  "reviewState": "lane-remediated-awaiting-same-reviewer",
+  "reviewState": "independently-reviewed-awaiting-integration",
   "evidenceAuthority": {
     "sageSemantics": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
     "clusterScope": "frozen M1 reviewed cluster and canonical operation corpus",
@@ -22,7 +22,7 @@
     "gateDerivation": {
       "generator": "generate_assessment.py derive_gates()",
       "reviewReceipt": "review-receipt.json",
-      "reviewDecision": "pending-same-reviewer-re-review",
+      "reviewDecision": "accepted",
       "rule": "nine evidence gates are computed from checked artifacts; reviewedDispositionCandidate additionally requires an accepted independent-review receipt"
     }
   },
@@ -65,8 +65,8 @@
     },
     "review": {
       "path": "review-receipt.json",
-      "bytes": 1987,
-      "sha256": "3600827af7f92f8efea231f36254682e670699605dd1d3daa86af40c7e09d93f"
+      "bytes": 2033,
+      "sha256": "20ec9d87d5e61be10b0909314b34246438b95d971455ab85d6a76a7a96595c68"
     }
   },
   "semanticBoundary": {
@@ -1009,6 +1009,6 @@
     "finiteWorkPackages": true,
     "forbiddenWholeCasRejected": true,
     "deterministicEvidenceValidated": true,
-    "reviewedDispositionCandidate": false
+    "reviewedDispositionCandidate": true
   }
 }

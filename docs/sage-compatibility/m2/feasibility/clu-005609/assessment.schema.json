@@ -44,7 +44,7 @@
       "const": "bounded-feasibility"
     },
     "reviewState": {
-      "const": "lane-remediated-awaiting-same-reviewer"
+      "const": "independently-reviewed-awaiting-integration"
     },
     "evidenceAuthority": {
       "type": "object",
@@ -114,7 +114,7 @@
               "const": "review-receipt.json"
             },
             "reviewDecision": {
-              "const": "pending-same-reviewer-re-review"
+              "const": "accepted"
             },
             "rule": {
               "const": "nine evidence gates are computed from checked artifacts; reviewedDispositionCandidate additionally requires an accepted independent-review receipt"
@@ -290,10 +290,10 @@
               "const": "review-receipt.json"
             },
             "bytes": {
-              "const": 1987
+              "const": 2033
             },
             "sha256": {
-              "const": "3600827af7f92f8efea231f36254682e670699605dd1d3daa86af40c7e09d93f"
+              "const": "20ec9d87d5e61be10b0909314b34246438b95d971455ab85d6a76a7a96595c68"
             }
           }
         }
@@ -3803,7 +3803,7 @@
           "const": true
         },
         "reviewedDispositionCandidate": {
-          "const": false
+          "const": true
         }
       }
     }
