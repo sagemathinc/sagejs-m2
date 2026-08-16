@@ -46,6 +46,33 @@ def _legacy_series_polynomial(polynomial: Any) -> Any:
     return polynomial._legacy_polynomial_oracle_input()
 
 
+def _series_base_is_field(base: sage.Parent) -> bool:
+    kind = getattr(base, "_kind", None)
+    if kind in ["QQ", "GF", "GF_EXTENSION"]:
+        return True
+    if kind == "ZMOD":
+        method = runtime.reflect.get(base, "is_field")
+        return bool(runtime.reflect.apply(method, base, []))
+    return False
+
+
+def _series_base_is_integral_domain(base: sage.Parent) -> bool:
+    if base is sage.ZZ or _series_base_is_field(base):
+        return True
+    if getattr(base, "_kind", None) == "ZMOD":
+        method = runtime.reflect.get(base, "is_integral_domain")
+        return bool(runtime.reflect.apply(method, base, []))
+    return False
+
+
+def _series_base_fraction_field(base: sage.Parent) -> sage.Parent:
+    if base is sage.ZZ:
+        return sage.QQ
+    if _series_base_is_field(base):
+        return base
+    raise ValueError("must be an integral domain")
+
+
 @runtime.sequence_class
 @runtime.lightweight_math_class
 class SeriesElement(sage.Element):
@@ -588,6 +615,7 @@ class SeriesRingParent(sage.Parent):
         variable: str,
         default_precision: int,
         laurent: bool,
+        sparse: bool = False,
     ) -> None:
         kind = "Laurent" if laurent else "Power"
         self._name = kind + " Series Ring in " + variable + " over " + str(base)
@@ -595,12 +623,14 @@ class SeriesRingParent(sage.Parent):
         self._variable = variable
         self._default_precision = default_precision
         self._is_laurent = laurent
+        self._is_sparse = sparse
         self._kind = "LaurentSeriesRing" if laurent else "PowerSeriesRing"
         self._construction = {
             "kind": "laurent_series" if laurent else "power_series",
             "base": base,
             "variable": variable,
             "default_precision": default_precision,
+            "sparse": sparse,
         }
         self._polynomial_ring = sage.PolynomialRing(base, variable)
 
@@ -612,6 +642,48 @@ class SeriesRingParent(sage.Parent):
 
     def default_prec(self) -> int:
         return self._default_precision
+
+    def is_sparse(self) -> bool:
+        return self._is_sparse
+
+    def is_dense(self) -> bool:
+        return not self._is_sparse
+
+    def ngens(self) -> int:
+        return 1
+
+    def is_field(self, proof: Any = True) -> bool:
+        del proof
+        return _series_base_is_field(self._base)
+
+    def change_ring(self, base: sage.Parent) -> SeriesRingParent:
+        return _series_ring(
+            base,
+            self._variable,
+            self._default_precision,
+            self._is_laurent,
+            self._is_sparse,
+        )
+
+    def base_extend(self, base: sage.Parent) -> SeriesRingParent:
+        return self.change_ring(base)
+
+    def fraction_field(self) -> SeriesRingParent:
+        if self.is_field():
+            return self
+        if not _series_base_is_integral_domain(self._base):
+            raise ValueError("must be an integral domain")
+        return self.change_ring(_series_base_fraction_field(self._base))
+
+    def residue_field(self) -> sage.Parent:
+        if not self.is_field():
+            raise TypeError("the base ring is not a field")
+        return self._base
+
+    def uniformizer(self) -> SeriesElement:
+        if not self.is_field():
+            raise TypeError("the base ring is not a field")
+        return self.gen()
 
     def _from_native(
         self,
@@ -695,6 +767,8 @@ class SeriesRingParent(sage.Parent):
             self._base,
             self._variable,
             self._default_precision,
+            None,
+            self._is_sparse,
         )
 
     def __call__(self, value: Any = 0) -> SeriesElement:
@@ -745,8 +819,9 @@ def _series_ring(
     variable: str,
     default_prec: int,
     laurent: bool,
+    sparse: bool = False,
 ) -> SeriesRingParent:
-    if base is not sage.ZZ and base is not sage.QQ and base._kind != "GF":
+    if base is not sage.ZZ and base is not sage.QQ and base._kind not in ["GF", "ZMOD"]:
         raise TypeError(
             "FLINT series currently support ZZ, QQ, and prime finite fields"
         )
@@ -761,10 +836,15 @@ def _series_ring(
     if by_variable is runtime.undefined:
         by_variable = runtime.map()
         ρσ_series_ring_cache.set(base, by_variable)
-    key = variable + ("|laurent|" if laurent else "|power|") + str(default_prec)
+    key = (
+        variable
+        + ("|laurent|" if laurent else "|power|")
+        + str(default_prec)
+        + ("|sparse" if sparse else "|dense")
+    )
     parent = by_variable.get(key)
     if parent is runtime.undefined:
-        parent = SeriesRingParent(base, variable, default_prec, laurent)
+        parent = SeriesRingParent(base, variable, default_prec, laurent, sparse)
         by_variable.set(key, parent)
     return parent
 
@@ -786,6 +866,7 @@ def PowerSeriesRing(
     variable: Any = None,
     default_prec: int = 20,
     names: Any = None,
+    sparse: bool = False,
 ) -> SeriesRingParent:
     if (
         variable is not None
@@ -793,6 +874,10 @@ def PowerSeriesRing(
         and variable[runtime.kwargs_symbol]
     ):
         names = variable.names
+        if hasattr(variable, "default_prec"):
+            default_prec = variable.default_prec
+        if hasattr(variable, "sparse"):
+            sparse = variable.sparse
         variable = None
     if names is not None:
         variable = names
@@ -803,6 +888,7 @@ def PowerSeriesRing(
         _series_variable_name(variable),
         default_prec,
         False,
+        sparse,
     )
 
 
@@ -811,6 +897,7 @@ def LaurentSeriesRing(
     variable: Any = None,
     default_prec: int = 20,
     names: Any = None,
+    sparse: bool = False,
 ) -> SeriesRingParent:
     if (
         variable is not None
@@ -818,6 +905,10 @@ def LaurentSeriesRing(
         and variable[runtime.kwargs_symbol]
     ):
         names = variable.names
+        if hasattr(variable, "default_prec"):
+            default_prec = variable.default_prec
+        if hasattr(variable, "sparse"):
+            sparse = variable.sparse
         variable = None
     if names is not None:
         variable = names
@@ -828,13 +919,41 @@ def LaurentSeriesRing(
         _series_variable_name(variable),
         default_prec,
         True,
+        sparse,
     )
 
 
-def big_oh(value: Any) -> SeriesElement:
-    if isinstance(value, SeriesElement):
+_puiseux_module_cache = runtime.undefined
+
+
+def _puiseux_module() -> Any:
+    global _puiseux_module_cache
+    if _puiseux_module_cache is runtime.undefined:
+        _puiseux_module_cache = __import__(
+            "sage.rings.puiseux_series_ring",
+            fromlist=["puiseux_series_ring"],
+        )
+    return _puiseux_module_cache
+
+
+def PuiseuxSeriesRing(
+    base: Any,
+    variable: Any = None,
+    default_prec: int = 20,
+    names: Any = None,
+    name: Any = None,
+    sparse: bool = False,
+) -> Any:
+    return _puiseux_module().PuiseuxSeriesRing(
+        base, variable, default_prec, names, name, sparse
+    )
+
+
+def big_oh(value: Any) -> Any:
+    parent_kind = getattr(getattr(value, "_parent", None), "_kind", None)
+    if isinstance(value, SeriesElement) or parent_kind == "PuiseuxSeriesRing":
         return value._bigoh()
-    raise TypeError("O(...) currently requires a power or Laurent series")
+    raise TypeError("O(...) currently requires a power, Laurent, or Puiseux series")
 
 
 runtime.reflect.set(runtime.global_object, "O", big_oh)
