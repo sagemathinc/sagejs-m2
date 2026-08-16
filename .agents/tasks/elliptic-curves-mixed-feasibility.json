@@ -46,16 +46,48 @@
       "commit": "83f24a990083cc0694e3182b3f4d200ba2a7af0d",
       "workspace_fingerprint": "44111c41d9ae7c44c37f6f567787324d3e58fe11a890c320a934b390e75de35f",
       "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.856,
+      "started_at": "2026-08-16T19:17:22.330Z",
+      "commit": "7f379b367ee28722d5f12626486884255d32c149",
+      "workspace_fingerprint": "57d019e42021b20d37209cf6130efe7b2e3ca5d3f4c0627844b28bf89f4b6e4e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm bench:elliptic-curves",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.769,
+      "started_at": "2026-08-16T19:17:42.000Z",
+      "commit": "7f379b367ee28722d5f12626486884255d32c149",
+      "workspace_fingerprint": "57d019e42021b20d37209cf6130efe7b2e3ca5d3f4c0627844b28bf89f4b6e4e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 806.107,
+      "started_at": "2026-08-16T19:18:06.127Z",
+      "commit": "7f379b367ee28722d5f12626486884255d32c149",
+      "workspace_fingerprint": "57d019e42021b20d37209cf6130efe7b2e3ca5d3f4c0627844b28bf89f4b6e4e",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
     "summary": "Independently accepted bounded-feasibility rejection for the exact frozen 19-operation/187-occurrence clu-001011 surface. Evidence includes reviewed static clues, five representative invariant-bound Sage cases, phase-separated provider child observation, runtime/frozen authority comparison, bounded resource ladder, and an exact five-package implementation partition.",
     "risks": [
+      "The receipt-wrapped full native suite exited 1 after 806 seconds on linux-x64; its detached late-stage output was unavailable, so parallel:check honestly remains blocked rather than inferring a pass from an earlier unwrapped run that advanced into the benchmark.",
       "Installed Sage 10.9.post1 differs from frozen 10.9 source for one Python module and two compiled-extension byte comparisons; the oracle is representative, not an exact frozen-source recapture.",
       "In-process PARI/eclib calls remain unmeasured, so provider independence is unresolved.",
       "Resource data is initialized-process Linux x86_64 evidence only; no process-cold, per-row allocation, worst-case, or cross-platform performance claim is made."
     ],
     "next_steps": [
+      "Reproduce and capture the late native-suite failure with durable logging; do not attribute it to this documentation-only lane without a failing subtest.",
       "Implement the five finite work packages in dependency order, beginning with owned finite-field curve/group foundations.",
       "Give each implementation package Sage differential oracles, provider/fallback tracing, bounded benchmark ladders, and receipts on linux-x64, linux-arm64, windows-x64, and macos-arm64.",
       "Recapture exact frozen Sage 10.9 authority or explicitly review any later authority upgrade before claiming complete selected semantics."
