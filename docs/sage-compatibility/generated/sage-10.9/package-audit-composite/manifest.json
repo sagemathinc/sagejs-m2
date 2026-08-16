@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "m1-package-audit-composite",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+  },
+  "authority": {
+    "join": "exact package name plus the package-manifest JSONL record SHA-256 stored by the decision",
+    "rawEvidence": "byte-hash-bound complete parsed records from both generated inputs",
+    "sourceFormClass": "filename and parsed wheel-tag classification of declared artifacts only",
+    "platformRouteClass": "literal decision route, disposition, and platform-assessment status; it is not a platform-support claim"
+  },
+  "inputs": {
+    "packageManifests": {
+      "path": "generated/sage-10.9/package-manifests.jsonl",
+      "bytes": 3855405,
+      "sha256": "31ffa279c1d102c388eae1947ff217f0c394795d7c49472e1df407eb25fd7cde",
+      "rows": 437
+    },
+    "packageDecisions": {
+      "path": "generated/sage-10.9/package-decisions.seed.jsonl",
+      "bytes": 2650725,
+      "sha256": "2bde750d3cba8de3e818a7afa448cb52724646ad62c8d004725339683233e819",
+      "rows": 437
+    },
+    "schema": {
+      "path": "package-audit-composite/package-audit-record.schema.json",
+      "bytes": 4583,
+      "sha256": "27edc9ced137f40c43d349d934010d6b0e6c813773883ea9fa48b708a42df6f6",
+      "rows": null
+    },
+    "generator": {
+      "path": "package-audit-composite/generate.mjs",
+      "bytes": 16352,
+      "sha256": "73b42877f61f3eb3f163b7323039fb7aa1a1ce5b575c5d0be68e07d0bfd23b43",
+      "rows": null
+    }
+  },
+  "classificationRules": {
+    "sourceFormClass": {
+      "values": [
+        "none",
+        "source-archive",
+        "wheel",
+        "mixed",
+        "other"
+      ],
+      "none": "no declared artifacts",
+      "wheel": "every declared artifact has parsed wheel tags or a .whl suffix",
+      "sourceArchive": "every declared artifact has one of: .tar.bz2, .tar.gz, .tar.xz, .tbz2, .tgz, .zip",
+      "mixed": "declared artifacts span more than one artifact class",
+      "other": "every declared artifact is present but is neither a recognized source archive nor a wheel"
+    },
+    "platformRouteClass": "<proposedSagejsRoute.route>|<proposedSagejsRoute.disposition>|platform-<platformAssessment.status>"
+  },
+  "counts": {
+    "packages": 437,
+    "packageTypeClass": {
+      "base": 1,
+      "experimental": 8,
+      "optional": 157,
+      "standard": 271
+    },
+    "mathMarkerClass": {
+      "false": 274,
+      "true": 163
+    },
+    "sourceFormClass": {
+      "mixed": 2,
+      "none": 64,
+      "other": 1,
+      "source-archive": 236,
+      "wheel": 134
+    },
+    "licenseClass": {
+      "absent": 70,
+      "compound-or-multiple": 11,
+      "custom-or-ambiguous": 157,
+      "spdx-single-candidate": 199
+    },
+    "platformRouteClass": {
+      "evaluate-data-import|evaluate|platform-unresolved": 23,
+      "evaluate-external-interoperability|evaluate|platform-reviewed": 2,
+      "evaluate-focused-library-or-port|evaluate|platform-reviewed": 16,
+      "evaluate-focused-library-or-port|evaluate|platform-unresolved": 95,
+      "exclude-sage-build-runtime|not-applicable|platform-reviewed": 1,
+      "exclude-sage-build-runtime|not-applicable|platform-unresolved": 263,
+      "fork-remove-forbidden-dependency|blocked|platform-reviewed": 1,
+      "offline-oracle-and-source-study-only|rejected|platform-reviewed": 5,
+      "replace-forbidden-dependent-package|blocked|platform-reviewed": 1,
+      "replace-forbidden-dependent-package|blocked|platform-unresolved": 22,
+      "use-focused-library|accepted|platform-reviewed": 8
+    },
+    "decisionOverallStatus": {
+      "partially-reviewed": 34,
+      "unresolved": 403
+    },
+    "recordsWithUnresolvedFields": 437
+  },
+  "gates": {
+    "expectedPackageCount": true,
+    "uniqueManifestPackages": true,
+    "uniqueDecisionPackages": true,
+    "exactNameSetJoin": true,
+    "everyDecisionBindsManifestRecordHash": true,
+    "fullRawRecordsPreserved": true,
+    "noPlatformSupportInference": true
+  },
+  "artifacts": [
+    {
+      "name": "package-audit-records.jsonl.gz",
+      "rows": 437,
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "compressedBytes": 774736,
+      "compressedSha256": "14dac8e339ca1a5877e844323ee25f2c05934e1f72c521426c1a0b405bfd8986",
+      "uncompressedBytes": 7522102,
+      "uncompressedSha256": "d60dc424e621aa34d9594f9a146cf464310b339e3e01d65f74aaa0bfc173a31d"
+    }
+  ],
+  "limitations": [
+    "Source-form classes describe only artifacts declared by the pinned Sage package metadata.",
+    "A wheel or source archive does not establish native Windows, browser/Wasm, or fallback support.",
+    "Decision and unresolved fields are preserved as M1 evidence; proposed or unresolved values are not upgraded by this join."
+  ]
+}

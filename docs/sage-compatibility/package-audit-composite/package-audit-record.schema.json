@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/sage-compatibility/package-audit-record-v1.schema.json",
+  "title": "Sage 10.9 package audit composite record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "package",
+    "inputRecords",
+    "packageTypeClass",
+    "mathMarkerClass",
+    "sourceFormClass",
+    "licenseClass",
+    "platformRouteClass",
+    "decisionStatus",
+    "unresolved",
+    "rawEvidence"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "inputRecords": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packageManifest", "packageDecision"],
+      "properties": {
+        "packageManifest": {
+          "$ref": "#/$defs/inputRecord",
+          "properties": {
+            "artifact": {
+              "const": "generated/sage-10.9/package-manifests.jsonl"
+            }
+          }
+        },
+        "packageDecision": {
+          "$ref": "#/$defs/inputRecord",
+          "properties": {
+            "artifact": {
+              "const": "generated/sage-10.9/package-decisions.seed.jsonl"
+            }
+          }
+        }
+      }
+    },
+    "packageTypeClass": {
+      "enum": ["base", "experimental", "optional", "standard"]
+    },
+    "mathMarkerClass": { "type": "boolean" },
+    "sourceFormClass": {
+      "enum": ["none", "source-archive", "wheel", "mixed", "other"]
+    },
+    "licenseClass": {
+      "enum": [
+        "absent",
+        "spdx-single-candidate",
+        "compound-or-multiple",
+        "custom-or-ambiguous"
+      ]
+    },
+    "platformRouteClass": {
+      "type": "string",
+      "pattern": "^(use-focused-library|evaluate-focused-library-or-port|evaluate-data-import|port-sage-or-literature-algorithms|fork-remove-forbidden-dependency|replace-forbidden-dependent-package|offline-oracle-and-source-study-only|evaluate-external-interoperability|exclude-sage-build-runtime|unresolved)\\|(accepted|evaluate|blocked|rejected|not-applicable|unresolved)\\|platform-(reviewed|proposed|unresolved)$"
+    },
+    "decisionStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "license", "platform", "route"],
+      "properties": {
+        "overall": {
+          "enum": [
+            "policy-reviewed",
+            "partially-reviewed",
+            "proposed",
+            "unresolved"
+          ]
+        },
+        "license": { "$ref": "#/$defs/status" },
+        "platform": { "$ref": "#/$defs/status" },
+        "route": { "$ref": "#/$defs/status" }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/unresolvedReason" }
+    },
+    "rawEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packageManifest", "packageDecision"],
+      "properties": {
+        "packageManifest": {
+          "type": "object",
+          "required": [
+            "name",
+            "packageRoot",
+            "treeEntries",
+            "declared",
+            "documentation",
+            "dependencyDeclarations",
+            "featureEvidence",
+            "platformEvidence",
+            "policyEvidence",
+            "unresolved"
+          ]
+        },
+        "packageDecision": {
+          "type": "object",
+          "required": [
+            "schemaVersion",
+            "package",
+            "source",
+            "priority",
+            "functionalRole",
+            "taxonomyPortfolios",
+            "featureTags",
+            "licenseAssessment",
+            "platformAssessment",
+            "proposedSagejsRoute",
+            "review",
+            "unresolved"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "status": { "enum": ["reviewed", "proposed", "unresolved"] },
+    "inputRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "recordSha256"],
+      "properties": {
+        "artifact": { "type": "string", "minLength": 1 },
+        "recordSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "unresolvedReason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "code", "detail"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
