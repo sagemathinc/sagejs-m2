@@ -91,6 +91,33 @@ def package(
     }
 
 
+def dependency_order(packages: list[dict[str, Any]]) -> list[str]:
+    """Return a deterministic topological order or reject a cyclic package DAG."""
+    by_id = {row["id"]: row for row in packages}
+    if len(by_id) != len(packages):
+        raise RuntimeError("duplicate follow-up package ID")
+    for row in packages:
+        unknown = sorted(set(row["dependencies"]) - set(by_id))
+        if unknown:
+            raise RuntimeError(f"unknown dependencies for {row['id']}: {unknown}")
+    pending = {
+        package_id: set(row["dependencies"]) for package_id, row in by_id.items()
+    }
+    order = []
+    while pending:
+        ready = sorted(package_id for package_id, deps in pending.items() if not deps)
+        if not ready:
+            raise RuntimeError(
+                f"cyclic follow-up package dependencies: {sorted(pending)}"
+            )
+        order.extend(ready)
+        for package_id in ready:
+            del pending[package_id]
+        for dependencies in pending.values():
+            dependencies.difference_update(ready)
+    return order
+
+
 def build() -> dict[str, Any]:
     scope = read_json(SCOPE_PATH)
     measurement = read_json(MEASUREMENT_PATH)
@@ -201,6 +228,7 @@ def build() -> dict[str, Any]:
     selected_ids = {row["id"] for row in scope["operations"]}
     if packaged_ids != selected_ids:
         raise RuntimeError("follow-up packages do not partition the selected operations")
+    package_dependency_order = dependency_order(packages)
 
     module_classification = {
         "sage.libs.singular.option": "global-state-control",
@@ -253,6 +281,11 @@ def build() -> dict[str, Any]:
             "dynamicTrace": "checked-in Linux x64 ELF interposition trace",
             "oracle": "pinned Sage 10.9 source, semantic probes, and fixed-seed doctests",
             "resourceMeasurement": "dedicated AMD EPYC compute-vm; raw observations retained in measurement.json",
+            "platform": (
+                "This documentation-only feasibility lane has no shipped runtime and therefore marks Windows x64 "
+                "not applicable in its task contract. Every follow-up implementation package independently requires "
+                "native Windows x64 evidence or a tested same-source capability fallback."
+            ),
         },
         "scopeReceipt": {
             "path": "docs/sage-compatibility/m2/feasibility/clu-001909/scope.json",
@@ -310,8 +343,14 @@ def build() -> dict[str, Any]:
                     "cpythonParseableFiles": sum(row["parse"]["cpythonParseable"] for row in sources),
                     "extensionModules": len(binary["extensionModules"]),
                     "extensionModuleBytes": binary["extensionModuleBytes"],
-                    "directLinkedLibraries": len(binary["uniqueDirectLinkedLibraries"]),
-                    "directLinkedLibraryBytes": binary["uniqueDirectLinkedLibraryBytes"],
+                    "directNeededLibraries": len(binary["uniqueDirectNeededLibraries"]),
+                    "directNeededLibraryBytes": binary["uniqueDirectNeededLibraryBytes"],
+                    "resolvedDependencyClosureLibraries": len(
+                        binary["uniqueResolvedDependencyClosureLibraries"]
+                    ),
+                    "resolvedDependencyClosureBytes": binary[
+                        "uniqueResolvedDependencyClosureBytes"
+                    ],
                 },
                 "conclusion": (
                     "All seven selected source files fail CPython parsing and the four installed extensions directly link "
@@ -369,7 +408,12 @@ def build() -> dict[str, Any]:
         "workPackages": packages,
         "resourceObservations": {
             "measurementWallNanoseconds": measurement["resourceObservations"]["wallNanoseconds"],
-            "measurementPeakRssKilobytes": measurement["resourceObservations"]["maxRssKilobytesAfter"],
+            "measurementParentMaxRssKilobytes": measurement["resourceObservations"][
+                "parentMaxRssKilobytesAfter"
+            ],
+            "measurementRssAuthority": measurement["resourceObservations"][
+                "rssAuthority"
+            ],
             "oracleDoctestCount": measurement["doctestObservation"]["totalTests"],
             "oracleDoctestWallNanoseconds": measurement["doctestObservation"]["wallNanoseconds"],
             "benchmark": measurement["benchmark"],
@@ -379,6 +423,11 @@ def build() -> dict[str, Any]:
                 "peakDiskGiB": max(row["resourceEnvelope"]["peakDiskGiB"] for row in packages),
                 "peakMemoryGiB": max(row["resourceEnvelope"]["peakMemoryGiB"] for row in packages),
                 "interpretation": "planning upper bounds for four finite packages, not performance claims",
+            },
+            "packageDependencyDag": {
+                "acyclic": True,
+                "edgeCount": sum(len(row["dependencies"]) for row in packages),
+                "topologicalOrder": package_dependency_order,
             },
         },
         "effort": {
@@ -423,7 +472,11 @@ def build() -> dict[str, Any]:
             "everyHistoricalClueResolved": clue_summary["observed"] + clue_summary["unobserved"] == 298,
             "concreteMeasuredBlocker": True,
             "compatibilityGapPreserved": True,
-            "finiteWorkPackages": len(packages) == 4 and packaged_ids == selected_ids,
+            "finiteWorkPackages": (
+                len(packages) == 4
+                and packaged_ids == selected_ids
+                and len(package_dependency_order) == len(packages)
+            ),
             "forbiddenWholeCasRejected": True,
             "deterministicEvidenceValidated": True,
             "reviewedDispositionCandidate": True,

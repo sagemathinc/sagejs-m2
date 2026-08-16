@@ -106,50 +106,100 @@ def source_observations(source: Path) -> list[dict[str, Any]]:
     return observations
 
 
-def direct_linked_libraries(binary: Path, source: Path, prefix: Path) -> list[dict[str, Any]]:
+def resolved_dependency_closure(
+    binary: Path, source: Path, prefix: Path
+) -> list[dict[str, Any]]:
+    """Return the resolved transitive dependency closure reported by `ldd`."""
     completed = subprocess.run(
         ["ldd", str(binary)], check=True, capture_output=True, text=True, timeout=15
     )
     libraries: dict[str, dict[str, Any]] = {}
     for line in completed.stdout.splitlines():
-        match = re.search(r"(?:=>\s+)?(/\S+)\s+\(0x", line)
+        match = re.search(
+            r"^\s*(?:(?P<soname>\S+)\s+=>\s+)?(?P<path>/\S+)\s+\(0x",
+            line,
+        )
         if not match:
             continue
-        path = Path(match.group(1)).resolve()
+        path = Path(match.group("path")).resolve()
         if not path.exists():
             continue
-        libraries[path.name] = {
-            "soname": path.name,
+        soname = match.group("soname") or path.name
+        libraries[soname] = {
+            "soname": soname,
             "path": normalize_path(path, source, prefix),
             "bytes": path.stat().st_size,
         }
     return [libraries[key] for key in sorted(libraries)]
 
 
+def direct_needed_libraries(
+    binary: Path,
+    closure: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Return actual ELF `DT_NEEDED` entries resolved through the `ldd` closure."""
+    completed = subprocess.run(
+        ["readelf", "-d", str(binary)],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    sonames = sorted(
+        {
+            match.group("soname")
+            for line in completed.stdout.splitlines()
+            if (
+                match := re.search(
+                    r"\(NEEDED\).*Shared library: \[(?P<soname>[^]]+)\]",
+                    line,
+                )
+            )
+        }
+    )
+    resolved = {item["soname"]: item for item in closure}
+    missing = [soname for soname in sonames if soname not in resolved]
+    if missing:
+        raise RuntimeError(f"unresolved DT_NEEDED entries for {binary}: {missing}")
+    return [resolved[soname] for soname in sonames]
+
+
 def binary_observations(source: Path, prefix: Path) -> dict[str, Any]:
     modules = []
-    all_libraries: dict[str, dict[str, Any]] = {}
+    all_direct: dict[str, dict[str, Any]] = {}
+    all_closure: dict[str, dict[str, Any]] = {}
     for name in MODULES:
         module = importlib.import_module(name)
         path = Path(module.__file__).resolve()
-        linked = direct_linked_libraries(path, source, prefix)
-        for item in linked:
-            all_libraries[item["path"]] = item
+        closure = resolved_dependency_closure(path, source, prefix)
+        direct = direct_needed_libraries(path, closure)
+        for item in direct:
+            all_direct[item["path"]] = item
+        for item in closure:
+            all_closure[item["path"]] = item
         modules.append(
             {
                 "module": name,
                 "path": normalize_path(path, source, prefix),
                 "bytes": path.stat().st_size,
                 "sha256": digest_bytes(path.read_bytes()),
-                "directLinkedSonames": [item["soname"] for item in linked],
+                "directNeededSonames": [item["soname"] for item in direct],
+                "resolvedDependencyClosureSonames": [
+                    item["soname"] for item in closure
+                ],
             }
         )
-    libraries = [all_libraries[key] for key in sorted(all_libraries)]
+    direct_libraries = [all_direct[key] for key in sorted(all_direct)]
+    closure_libraries = [all_closure[key] for key in sorted(all_closure)]
     return {
         "extensionModules": modules,
         "extensionModuleBytes": sum(item["bytes"] for item in modules),
-        "uniqueDirectLinkedLibraries": libraries,
-        "uniqueDirectLinkedLibraryBytes": sum(item["bytes"] for item in libraries),
+        "uniqueDirectNeededLibraries": direct_libraries,
+        "uniqueDirectNeededLibraryBytes": sum(item["bytes"] for item in direct_libraries),
+        "uniqueResolvedDependencyClosureLibraries": closure_libraries,
+        "uniqueResolvedDependencyClosureBytes": sum(
+            item["bytes"] for item in closure_libraries
+        ),
     }
 
 
@@ -350,8 +400,14 @@ def main() -> int:
     }
     observation["resourceObservations"] = {
         "wallNanoseconds": time.perf_counter_ns() - started,
-        "maxRssKilobytesBefore": rss_before,
-        "maxRssKilobytesAfter": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        "parentMaxRssKilobytesBefore": rss_before,
+        "parentMaxRssKilobytesAfter": resource.getrusage(
+            resource.RUSAGE_SELF
+        ).ru_maxrss,
+        "rssAuthority": (
+            "RUSAGE_SELF for the measurement parent only; excludes the four-process "
+            "Sage doctest subprocess tree"
+        ),
     }
     observation["measurementFactSha256"] = canonical_hash(observation)
     args.output.parent.mkdir(parents=True, exist_ok=True)
