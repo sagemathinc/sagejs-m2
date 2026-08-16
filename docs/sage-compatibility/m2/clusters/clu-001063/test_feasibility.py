@@ -14,8 +14,12 @@ class T(unittest.TestCase):
   x=j('package-contracts.json');allowed=set(x['allowedPackageFields']);names={p['name'] for p in x['packages']};assigned=[]
   for p in x['packages']:
    self.assertEqual(set(p),allowed);self.assertTrue(set(p['dependsOn'])<=names);self.assertEqual(set(p['platformPlan']),set(x['requiredPlatforms']));assigned+=p['operationIds']
+   for key,fields in x['allowedNestedFields'].items():self.assertEqual(set(p[key]),set(fields))
+   self.assertTrue(p['providerPolicy']['requiredProviderFree']);self.assertTrue(all(v in {'receipt','fallback receipt','fallback+provider receipts'} for v in p['platformPlan'].values()))
+   self.assertEqual(set(p['benchmarkLadder']),set(x['benchmarkFieldsByPackage'][p['name']]));self.assertIn(p['effortBounds']['uncertainty'],{'low','medium','high'})
    for group in ('resourceBounds','effortBounds'):
     for bound in p[group].values():
-     if isinstance(bound,dict) and 'low' in bound:self.assertLessEqual(bound['low'],bound['high'])
+     if isinstance(bound,dict) and 'low' in bound:self.assertEqual(set(bound),{'low','high'});self.assertLessEqual(bound['low'],bound['high'])
   self.assertEqual(len(assigned),len(set(assigned)));self.assertEqual(set(assigned),{o['id'] for o in j('scope.json')['operations']})
+  old={p['name']:(p['dependsOn'],p['operationIds']) for p in j('assessment.json')['packages']};new={p['name']:(p['dependsOn'],p['operationIds']) for p in x['packages']};self.assertEqual(old,new)
 if __name__=='__main__':unittest.main()
