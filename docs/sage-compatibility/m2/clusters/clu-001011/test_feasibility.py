@@ -13,6 +13,7 @@ class Feasibility(unittest.TestCase):
         self.assertEqual(oracle["scriptSha256"], hashlib.sha256(script.read_bytes()).hexdigest())
         self.assertEqual(set(oracle["cases"]), set(oracle["independentInvariants"])); self.assertTrue(all(oracle["independentInvariants"].values()))
         self.assertEqual(oracle["coverage"]["kind"], "representative-not-complete")
+        self.assertEqual(len(oracle["runtimeAuthority"]["installedModules"]), 14); self.assertFalse(oracle["runtimeAuthority"]["allInstalledBytesMatchFrozenSource"])
     def test_measurement_is_hash_bound(self):
         measured = load("measurement-sage-10.9.json"); script = HERE / "measure_sage_10_9.py"
         self.assertEqual(measured["scriptSha256"], hashlib.sha256(script.read_bytes()).hexdigest()); self.assertEqual(measured["selectedWorkloadChildren"], [])
@@ -20,6 +21,7 @@ class Feasibility(unittest.TestCase):
         for row in measured["rows"]: self.assertEqual(len(row["warmSamplesMs"]), 6)
     def test_audit_and_partition(self):
         current = json.loads(subprocess.check_output([sys.executable, HERE / "audit_prerequisites.py"])); self.assertEqual(current, load("prerequisite-audit.json")); self.assertFalse(current["decision"]["leafImplementationSound"])
+        self.assertEqual(len(current["selectedModulePresence"]), 14)
         scope_ids = {x["id"] for x in load("scope.json")["operations"]}; groups = [x for p in load("assessment.json")["workPackages"] for x in p["operationIds"]]
         self.assertEqual(len(groups), len(set(groups))); self.assertEqual(set(groups), scope_ids)
         for package in load("assessment.json")["workPackages"]:

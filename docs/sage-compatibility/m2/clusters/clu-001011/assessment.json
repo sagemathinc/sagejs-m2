@@ -5,13 +5,14 @@
   "summary": "The frozen 19-operation surface is not a sound implementation leaf over Sage.js's basic elliptic-curve layer. It requires five finite, separately ownable packages spanning finite-field enumeration/division, rational integral-point and torsion searches, CM/modular/Heegner computation, isogeny kernels, and p-adic/region machinery.",
   "evidenceBounds": {
     "scope": "Exact reviewed 19 operations and 187 runnable occurrences.",
-    "oracle": "Five representative Sage 10.9.post1 cases with five independent invariants; not a complete behavior oracle for all 19 operations.",
+    "oracle": "Five representative Sage 10.9.post1 cases with five independent invariants; not a complete behavior oracle for all 19 operations. Installed bytes are compared to frozen Sage 10.9 source hashes and diverge, including compiled-extension bytes, so this is not an exact frozen-source recapture.",
     "providers": "Static reviewed clues record PARI 24 and eclib 4. No selected-workload child process was observed; in-process PARI/eclib calls remain unmeasured and provider independence is unresolved.",
-    "resources": "Three representative initialized-process workloads only. No worst-case, memory, process-cold, cross-runtime, or cross-platform conclusion."
+    "resources": "Five bounded initialized-process rows, including a three-size enumeration ladder, plus process-wide peak RSS. No worst-case, per-row memory, process-cold, cross-runtime, or cross-platform conclusion."
   },
   "gates": {
     "exactScope": true,
     "representativeOracleOnly": true,
+    "installedAuthorityMatchesFrozenSource": false,
     "providerIndependenceProven": false,
     "completePortableSemantics": false,
     "leafImplementationSound": false
