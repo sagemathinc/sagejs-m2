@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-003774",
+  "disposition": "bounded-feasibility",
+  "rationale": "The 15-operation leaf is small but not independently implementable: its values, parent identity, membership, iteration, and cardinality inherit absent tableau, primed-entry, partition-enumeration, family, disjoint-union, category, and unique-parent protocols. Implementing names without those contracts would not preserve Sage semantics.",
+  "acceptedLimitations": [
+    "The frozen workflow exercises one semistandard constructor and parent protocol, not the complete selected surface; the focused Sage 10.9 oracle supplies complete selected-surface evidence.",
+    "The source has no historical provider clue or whole-CAS import. Provider evidence records the module-load delta after Sage startup and does not claim ELF symbol interposition where no provider boundary exists.",
+    "Measurements are Linux x64 feasibility evidence, not implementation receipts for the four required platforms."
+  ],
+  "workPackages": [
+    {
+      "id": "wp-01-tableau-foundations",
+      "title": "Tableau, primed alphabet, partition, and enumerated-parent foundations",
+      "dependsOn": [],
+      "selectedOperationIds": [],
+      "personDays": {"minimum": 25, "maximum": 45},
+      "deliverables": [
+        "Ordinary CPython-parseable PrimedEntry and tableau value contracts with structural shape validation and exact ordering",
+        "Partition enumeration, finite/infinite enumerated parents, family/disjoint union, stable parent identity, facade iteration, and indexing",
+        "Strict baselib registration with no whole-CAS runtime and native Windows x64 fallback coverage"
+      ],
+      "oracle": "Differential Sage 10.9 fixtures plus independent partition hook-length, membership, ordering, parent-identity, and enumeration invariants",
+      "resourceEnvelope": "Explicit size/cardinality caps for materialization; lazy iteration for unbounded parents; linear storage in tableau cells"
+    },
+    {
+      "id": "wp-02-semistandard-super-tableaux",
+      "title": "Semistandard super-tableau values and all-parent",
+      "dependsOn": ["wp-01-tableau-foundations"],
+      "selectedOperationIds": [
+        "op-19d849b99d86a323cc2913f1",
+        "op-432f82dc751be89cd1fe9cd7",
+        "op-92b20110f34f351126c0e67b",
+        "op-c2aa526c106917d40d65e613",
+        "op-ffd4df6914cdd2ede81303ac"
+      ],
+      "personDays": {"minimum": 8, "maximum": 14},
+      "deliverables": [
+        "Exact preprocessing of primed spellings and half-integer entries",
+        "Row/column weak and parity-sensitive strict validation with exact exception behavior",
+        "Canonical all-parent, Element binding, containment, representation, and empty-tableau semantics"
+      ],
+      "oracle": "All focused semistandard cases plus exhaustive bounded comparison over shapes through six cells and alphabets through four",
+      "resourceEnvelope": "Validation O(cells); construction O(cells); bounded exhaustive oracle only"
+    },
+    {
+      "id": "wp-03-standard-super-tableaux",
+      "title": "Standard values and unbounded parent",
+      "dependsOn": ["wp-01-tableau-foundations", "wp-02-semistandard-super-tableaux"],
+      "selectedOperationIds": [
+        "op-078efdde1a966c8699f57321",
+        "op-309c1a026e33572bd8fd01c4",
+        "op-76a6ebfd64da8c60ef817ca1",
+        "op-a0d066b5fabe160f7e854417",
+        "op-ba647b584260181224f70fb5",
+        "op-da9209660a5a8a54959d3591"
+      ],
+      "personDays": {"minimum": 8, "maximum": 14},
+      "deliverables": [
+        "Exact standard bijection validation and is_standard behavior",
+        "Canonical dispatch among all, size, and shape parents including invalid and skew inputs",
+        "Lazy disjoint-union iteration and membership with stable Element binding"
+      ],
+      "oracle": "Focused Sage fixtures and the bijection with ordinary standard tableaux under half-step relabeling",
+      "resourceEnvelope": "Validation O(cells log cells); all-parent remains lazy and non-materializing"
+    },
+    {
+      "id": "wp-04-fixed-size-and-shape",
+      "title": "Fixed-size and fixed-shape enumeration and cardinality",
+      "dependsOn": ["wp-01-tableau-foundations", "wp-03-standard-super-tableaux"],
+      "selectedOperationIds": [
+        "op-01a88a9f2879d1f0c143060f",
+        "op-3b2be53dd986cbbf00e8e4bc",
+        "op-aa77ec4ef85265feac8e29e0",
+        "op-f6c21ec5e5d54964c8b2474d"
+      ],
+      "personDays": {"minimum": 10, "maximum": 18},
+      "deliverables": [
+        "Hook-length cardinality for fixed shapes and involution-number cardinality for fixed sizes",
+        "Sage-compatible deterministic iteration order, indexing, first, last, list, containment, and representations",
+        "Arbitrary-precision cardinalities with explicit materialization caps"
+      ],
+      "oracle": "Sage size/shape ladders, independent hook-length formula, involution recurrence a(n)=a(n-1)+(n-1)a(n-2), and enumeration/cardinality equality",
+      "resourceEnvelope": "Cardinality polynomial in partition cells; iteration output-sensitive; list/index operations reject configured explosive materializations"
+    },
+    {
+      "id": "wp-05-integration-and-platform-closure",
+      "title": "Canonical publication, differential closure, and four-platform receipts",
+      "dependsOn": ["wp-02-semistandard-super-tableaux", "wp-03-standard-super-tableaux", "wp-04-fixed-size-and-shape"],
+      "selectedOperationIds": [],
+      "personDays": {"minimum": 8, "maximum": 14},
+      "deliverables": [
+        "Canonical sage.combinat module publication without startup regression",
+        "Linux x64, Linux arm64, native Windows x64, and macOS arm64 correctness receipts",
+        "Ordinary CPython fallback, Sage differential fixtures, fuzz invariants, benchmark, and memory-cap receipts"
+      ],
+      "oracle": "Exact selected-surface fixture lock plus cross-platform differential/invariant suites",
+      "resourceEnvelope": "CI ladders bounded to six cells exhaustively and size 12 for representative performance; larger cardinality is non-materializing"
+    }
+  ]
+}
