@@ -1,0 +1,348 @@
+{
+  "artifactKind": "m1-static-historical-backend-attribution",
+  "artifacts": [
+    {
+      "compressedBytes": 546991,
+      "compressedSha256": "d705acb4e9524112a47c33f98d99f7bc51fc12a8939326fc490444553be8fd78",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "name": "backend-clues.jsonl.gz",
+      "rows": 6326,
+      "uncompressedBytes": 7619239,
+      "uncompressedSha256": "91910bc06b3e488a14df6bae2998bf8c379379af80cc8f47a5b59714a6089056"
+    },
+    {
+      "compressedBytes": 91716,
+      "compressedSha256": "1353d09f6806ab2d7500e85c87400a3031ae2eaae657aaa838aca7c2a47bf094",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "name": "backend-files.jsonl.gz",
+      "rows": 1081,
+      "uncompressedBytes": 471268,
+      "uncompressedSha256": "0f24876d1220a241718cb3d1a847ec66769e3806a75cc72f09dd4c4533307458"
+    },
+    {
+      "compressedBytes": 9156,
+      "compressedSha256": "4e82107b46c8bdc42e97a9ce01cb4df4fed8e04aa300e9958e2b86cb734ca116",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "name": "replacement-work-queue.jsonl.gz",
+      "rows": 79,
+      "uncompressedBytes": 122809,
+      "uncompressedSha256": "e994732f739557fd5ee976d8fb06fc19304dc0eb387e7594d6f6dfc844aa4da9"
+    },
+    {
+      "compressedBytes": 657,
+      "compressedSha256": "5cb370c205d3796f84aef86f37aab13932a367ae7f3e68ac3f9635fca87143ba",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "name": "summary-by-provider.jsonl.gz",
+      "rows": 24,
+      "uncompressedBytes": 4462,
+      "uncompressedSha256": "8a4fdae7f9a3a8885897e186b88d77b9ad2c273dc039c31629128abcbb102e53"
+    },
+    {
+      "compressedBytes": 8276,
+      "compressedSha256": "0be136cc558363b274e28c7cdd9a659e9a3e4bda734ed60d327928d3cc03f29c",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "name": "summary-by-module.jsonl.gz",
+      "rows": 672,
+      "uncompressedBytes": 112129,
+      "uncompressedSha256": "084886f155a4dc7c9574e75664f526a2b6ffc47b3a885ac4a32ae41a39869ae0"
+    },
+    {
+      "compressedBytes": 1240,
+      "compressedSha256": "19eac9e958bc3f5ed9d7894c30fb5c6df1565e2f40943e74151754a913dc90a1",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "name": "summary-by-portfolio.jsonl.gz",
+      "rows": 24,
+      "uncompressedBytes": 5263,
+      "uncompressedSha256": "45e379dc14787e5168a1182f0a62bf79636ee1a4c64b9adfa6d440bbc5d10dd1"
+    }
+  ],
+  "authority": {
+    "clues": "conservative lexical import/call/attribute evidence after masking comments and strings",
+    "nonClaim": "not an executed, transitive, or complete dynamic call graph",
+    "rawReferenceFrame": "exact baseline-compatible literal lower bound over src/sage .py/.pyx/.pxd",
+    "replacementQueue": "generated low-confidence candidate seams requiring human source/algorithm review before scheduling",
+    "source": "exact Git tree and blob objects at target.sageCommit"
+  },
+  "counts": {
+    "clues": 6326,
+    "cluesByKind": {
+      "attribute-access": 1339,
+      "call": 2232,
+      "dynamic-import": 120,
+      "import": 2614,
+      "module-reference": 21
+    },
+    "cluesByOwnership": {
+      "documented-module-no-symbol-scope": 154,
+      "documented-unique": 877,
+      "lexical-only-undocumented-symbol": 2942,
+      "unresolved-documented-multiple-occurrences": 14,
+      "unresolved-undocumented-module-scope": 2339
+    },
+    "cluesByProvider": {
+      "brial": 364,
+      "cddlib": 7,
+      "eclib": 47,
+      "flint": 764,
+      "fplll": 36,
+      "gap": 957,
+      "gmp": 557,
+      "gsl": 158,
+      "igraph": 6,
+      "linbox": 218,
+      "m4ri": 66,
+      "maxima": 47,
+      "mpc": 4,
+      "mpfr": 198,
+      "mpmath": 338,
+      "msolve": 6,
+      "normaliz": 9,
+      "ntl": 472,
+      "pari": 488,
+      "ppl": 119,
+      "primecount": 7,
+      "scipy": 114,
+      "singular": 1344
+    },
+    "fileRecords": 1081,
+    "focusedLibraryClues": 3490,
+    "historicalBackendClues": 2836,
+    "moduleSummaries": 672,
+    "portfolioSummaries": 24,
+    "providerSummaries": 24,
+    "replacementWorkItems": 79
+  },
+  "frameCounts": {
+    "filesWithAnyRetainedLexicalClue": 780,
+    "filesWithHistoricalBackendClue": 247,
+    "rawDirectReferenceFileUnion": 561,
+    "rawDirectReferenceFiles": {
+      "gap": 194,
+      "maxima": 21,
+      "pari": 313,
+      "singular": 160
+    },
+    "sourceFilesPyPyxPxd": 3681
+  },
+  "inputs": {
+    "extractor": {
+      "bytes": 52870,
+      "path": "docs/sage-compatibility/backend-attribution/extract.py",
+      "sha256": "d743f81639e27022001529f59ad621237798f1dc6f98aff249f4eb08ffa13da6"
+    },
+    "portfolioLedger": {
+      "bytes": 62735,
+      "path": "docs/sage-compatibility/capability-ledger.seed.json",
+      "sha256": "f6ab0b5350106047f93e00d4c813cb723040740c77a9d13e3c779236f3a9e60a"
+    },
+    "providers": {
+      "bytes": 32533,
+      "path": "docs/sage-compatibility/providers.json",
+      "sha256": "e5f4279970624b76e3dc7698d1fb67b3df96f13d1b8d3b816e8d2c650087c0dd"
+    },
+    "sphinx": {
+      "artifact": {
+        "compressedBytes": 1681523,
+        "compressedSha256": "1af7c09bc34b58ae394591f9cd9dc5482554d02e877e8a6440b18103a2d432c4",
+        "compression": "gzip-level-9-mtime-0-empty-filename",
+        "name": "documented-python-domain-objects.jsonl.gz",
+        "rows": 43857,
+        "uncompressedBytes": 46066342,
+        "uncompressedSha256": "1ccc69e6b4498ac4d4f8fed2a9570aa3b23307471c4b9c6444a2ca0f576ae7f4"
+      },
+      "bytes": 294756,
+      "path": "docs/sage-compatibility/generated/sage-10.9/sphinx/sphinx-manifest.json",
+      "sha256": "c588f9d20529540a4339201854e23aa49300f3f1679ee61e161188f40528cd7d"
+    }
+  },
+  "limitations": [
+    "Lexical evidence misses dynamic dispatch, aliases imported through unrelated facade modules, generated code, and runtime-selected providers.",
+    "A retained clue establishes only that source mentions or uses a provider-bound name; it does not establish that every execution reaches the provider.",
+    "Cython/Python indentation supplies conservative lexical scope ownership; unmatched local scopes remain explicitly lexical-only or unresolved.",
+    "Portfolio ownership uses the longest explicit capability-ledger source-root prefix and remains unresolved on absent or tied roots.",
+    "Focused-library clues are restricted to provider-identifying namespaces; generic mathematical names are never attributed.",
+    "A clear rebinding invalidates a provider alias for the remainder of its file; this conservative rule can omit later uses after unrelated nested-scope writes.",
+    "Replacement seam labels are low-confidence source-module heuristics, explicitly unreviewed, and may describe conversions or data adapters rather than algorithms."
+  ],
+  "policyGates": {
+    "allRulesHaveProviderDecisions": true,
+    "forbiddenProvidersMatchProvidersJson": true,
+    "rawLowerBoundsMatchFrozenBaseline": true,
+    "replacementQueueSelectsNoForbiddenRuntime": true
+  },
+  "providerRules": [
+    {
+      "confidence": "high",
+      "forbidden": true,
+      "matchRule": "sage-module-pari",
+      "modulePattern": "sage\\.(?:libs\\.pari|interfaces\\.gp)[A-Za-z0-9_]*(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "pari"
+    },
+    {
+      "confidence": "high",
+      "forbidden": true,
+      "matchRule": "sage-module-singular",
+      "modulePattern": "sage\\.(?:libs\\.singular|interfaces\\.singular)[A-Za-z0-9_]*(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "singular"
+    },
+    {
+      "confidence": "high",
+      "forbidden": true,
+      "matchRule": "sage-module-gap",
+      "modulePattern": "sage\\.(?:libs\\.gap|interfaces\\.gap)[A-Za-z0-9_]*(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "gap"
+    },
+    {
+      "confidence": "high",
+      "forbidden": true,
+      "matchRule": "sage-module-maxima",
+      "modulePattern": "sage\\.interfaces\\.maxima[A-Za-z0-9_]*(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "maxima"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-gmp",
+      "modulePattern": "sage\\.libs\\.gmp(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "gmp"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-mpfr",
+      "modulePattern": "sage\\.libs\\.mpfr(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "mpfr"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-mpc",
+      "modulePattern": "sage\\.libs\\.mpc(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "mpc"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-flint",
+      "modulePattern": "sage\\.libs\\.flint(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "flint"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-m4ri",
+      "modulePattern": "sage\\.libs\\.m4ri(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "m4ri"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-igraph",
+      "modulePattern": "igraph(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "igraph"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-msolve",
+      "modulePattern": "sage\\.(?:rings\\.polynomial|features)\\.msolve(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "msolve"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-PyNormaliz",
+      "modulePattern": "PyNormaliz(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "normaliz"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-cddlib",
+      "modulePattern": "sage\\.geometry\\.polyhedron\\.backend_cdd(?:_rdf)?(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "cddlib"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-eclib",
+      "modulePattern": "sage\\.libs\\.eclib(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "eclib"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-fpylll",
+      "modulePattern": "fpylll(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "fplll"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-primecountpy",
+      "modulePattern": "primecountpy(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "primecount"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-ntl",
+      "modulePattern": "sage\\.libs\\.ntl(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "ntl"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-linbox",
+      "modulePattern": "sage\\.libs\\.linbox(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "linbox"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-gsl",
+      "modulePattern": "sage\\.libs\\.gsl(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "gsl"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-ppl",
+      "modulePattern": "ppl(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "ppl"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "sage-module-ecm",
+      "modulePattern": "sage\\.libs\\.libecm(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "ecm"
+    },
+    {
+      "confidence": "medium",
+      "forbidden": false,
+      "matchRule": "sage-module-brial",
+      "modulePattern": "sage\\.rings\\.polynomial\\.pbori(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "brial"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-scipy",
+      "modulePattern": "scipy(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "scipy"
+    },
+    {
+      "confidence": "high",
+      "forbidden": false,
+      "matchRule": "python-package-mpmath",
+      "modulePattern": "mpmath(?:\\.[A-Za-z_][\\w]*)*",
+      "providerId": "mpmath"
+    }
+  ],
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9"
+  }
+}
