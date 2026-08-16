@@ -13,8 +13,11 @@
     "test/series.cjs",
     "docs/sage-compatibility/m2/implementations/clu-000734/README.md",
     "docs/sage-compatibility/m2/implementations/clu-000734/capture-sage-10.9.py",
+    "docs/sage-compatibility/m2/implementations/clu-000734/capture-pade-cube-sage-10.9.py",
+    "docs/sage-compatibility/m2/implementations/clu-000734/benchmark-reverse.cjs",
     "docs/sage-compatibility/m2/implementations/clu-000734/generate-scope.py",
     "docs/sage-compatibility/m2/implementations/clu-000734/receipt.json",
+    "docs/sage-compatibility/m2/implementations/clu-000734/pade-cube-sage-10.9.json",
     "docs/sage-compatibility/m2/implementations/clu-000734/scope.json",
     "docs/sage-compatibility/m2/implementations/clu-000734/sage-10.9-oracle.json"
   ],
@@ -40,6 +43,7 @@
   },
   "validation": [
     "node --test test/series.cjs",
+    "node docs/sage-compatibility/m2/implementations/clu-000734/benchmark-reverse.cjs",
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
@@ -72,6 +76,26 @@
       "started_at": "2026-08-16T11:59:10.906Z",
       "commit": "cc4f05ee0465bddabdce5fff6f2b4a948a3d9cdd",
       "workspace_fingerprint": "30605ceccce4e290f4a1471be54fb004b61a3655e36f15677c12a312157ba35c",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node --test test/series.cjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.192,
+      "started_at": "2026-08-16T12:39:12.658Z",
+      "commit": "ead4aa10822586c69e26e70ba58e52f8b2c35980",
+      "workspace_fingerprint": "ac7afeabc81d2e6f70b2d6d915446238333ec484fa5a33da1f1de288735ff561",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.159,
+      "started_at": "2026-08-16T12:39:15.586Z",
+      "commit": "ead4aa10822586c69e26e70ba58e52f8b2c35980",
+      "workspace_fingerprint": "ac7afeabc81d2e6f70b2d6d915446238333ec484fa5a33da1f1de288735ff561",
       "platform": "linux-x64"
     }
   ],

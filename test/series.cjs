@@ -17,6 +17,15 @@ const oracle = JSON.parse(
     "utf8",
   ),
 );
+const padeCube = JSON.parse(
+  readFileSync(
+    resolve(
+      root,
+      "docs/sage-compatibility/m2/implementations/clu-000734/pade-cube-sage-10.9.json",
+    ),
+    "utf8",
+  ),
+);
 
 function pythonString(value) {
   return JSON.stringify(value);
@@ -47,9 +56,12 @@ test("clu-000734 matches the exact Sage 10.9 power-series oracle", () => {
     "finite = 1 - 5*t**3 + t**5 + O(t**7)",
     `assert str(finite.polynomial()) == ${pythonString(expected.polynomial)}`,
     `assert str(finite.valuation()) == ${pythonString(expected.valuation)}`,
-    `assert str(R(0).valuation()) == ${pythonString(expected.zeroValuation)}`,
-    `assert ${expected.zeroValuationIsInfinity ? "True" : "False"}`,
-    "assert R(0).valuation() == Infinity",
+    "zero_valuation = R(0).valuation()",
+    "assert zero_valuation is Infinity",
+    "assert zero_valuation > 10 and not zero_valuation < 10",
+    "assert min(10, zero_valuation) == 10",
+    "assert max(10, zero_valuation) is Infinity",
+    "assert hash(zero_valuation) == hash(Infinity)",
     `assert str(O(t**7).valuation()) == ${pythonString(expected.bigOhValuation)}`,
     `assert finite.degree() == ${expected.degree}`,
     `assert O(t**7).degree() == ${expected.zeroDegree}`,
@@ -143,4 +155,39 @@ test("clu-000734 records bounded unsupported mutability and symbolic big-O", () 
     'print("clu-000734-bounds-ok")',
   ].join("\n");
   assert.equal(run(source), "clu-000734-bounds-ok");
+});
+
+test("clu-000734 exhaustively matches nonsingular Padé degree-(2,2) cases", () => {
+  assert.equal(padeCube.caseCount, 243);
+  assert.equal(padeCube.nonsingularCount, 162);
+  const source = [
+    'R = PowerSeriesRing(QQ, "t", default_prec=5)',
+    "exact_count = 0",
+    "bounded_count = 0",
+  ];
+  for (const [index, testCase] of padeCube.cases.entries()) {
+    source.push(`series_${index} = R(${JSON.stringify(testCase.coefficients)}).add_bigoh(5)`);
+    if (testCase.nonsingular) {
+      source.push(
+        `assert str(series_${index}.pade(2, 2)) == ${pythonString(testCase.result)}`,
+        "exact_count += 1",
+      );
+    } else {
+      source.push(
+        "try:",
+        `    result_${index} = series_${index}.pade(2, 2)`,
+        "except ValueError:",
+        "    bounded_count += 1",
+        "else:",
+        `    assert str(result_${index}) == ${pythonString(testCase.result)}`,
+        "    exact_count += 1",
+      );
+    }
+  }
+  source.push(
+    "assert exact_count == 183",
+    "assert bounded_count == 60",
+    'print("clu-000734-pade-cube-ok")',
+  );
+  assert.equal(run(source.join("\n")), "clu-000734-pade-cube-ok");
 });

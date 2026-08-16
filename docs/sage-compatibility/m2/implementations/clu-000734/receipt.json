@@ -4,7 +4,7 @@
   "title": "Power Series Poly: Power Series Poly operations",
   "operationCount": 15,
   "occurrenceCount": 136,
-  "disposition": "bounded-partial-implementation",
+  "disposition": "bounded-feasibility",
   "scopeEvidence": {
     "fixture": "scope.json",
     "generator": "generate-scope.py",
@@ -28,21 +28,35 @@
     "padeLinearAlgebra": "existing exact matrix.solve_right implementation",
     "arithmeticPackageBudget": {
       "baseBytes": 619171,
-      "currentBytes": 631051,
+      "currentBytes": 630494,
       "configuredBudgetBytes": 621000,
-      "deltaBytes": 11880,
-      "minimumIntegrationIncreaseBytes": 10051,
+      "deltaBytes": 11323,
+      "minimumIntegrationIncreaseBytes": 9494,
       "status": "integration-gate"
     }
   },
   "differentialEvidence": {
     "qqPadeDegree22CoefficientCube": {
+      "fixture": "pade-cube-sage-10.9.json",
+      "capture": "capture-pade-cube-sage-10.9.py",
+      "fixtureSha256": "73311653f1088c9896c9dd950fe705650705d61b8a6952280695c163c33b646a",
+      "casesSha256": "cd38940f399baae428ad6d184dff8195e12553c2cdce644da92799dda37c3e8d",
       "coefficientSet": [-1, 0, 1],
       "cases": 243,
-      "nonsingularExactMatches": 183,
+      "nonsingularExactMatches": 162,
+      "singularExactMatches": 21,
       "singularBoundedCases": 60
     },
-    "reverseWarmMilliseconds": {"40": 33, "50": 23, "60": 22}
+    "reverseBenchmarkPolicy": {
+      "script": "benchmark-reverse.cjs",
+      "sha256": "e69cd415e22579de6931faa2313b8421f1daee70305db0832fbc533d36382718",
+      "sizes": [40, 50, 60],
+      "warmupsPerSize": 1,
+      "repetitionsPerSize": 3,
+      "statistic": "median",
+      "maximumWarmMedianMilliseconds": 250,
+      "correctnessInvariant": "f(reverse(f)) == x + O(x^precision)"
+    }
   },
   "operationDispositions": [
     {"id": "op-0077ec6d608de83f96f102ce", "owner": "monomial_coefficients", "occurrences": 4, "status": "implemented"},
@@ -59,14 +73,41 @@
     {"id": "op-8fabb27c7119b73fd8479eaa", "owner": "polynomial", "occurrences": 3, "status": "implemented"},
     {"id": "op-9ff5bd16dd13b72aad69b432", "owner": "list", "occurrences": 3, "status": "implemented"},
     {"id": "op-a35c75f5646cfe2a39c59cff", "owner": "degree", "occurrences": 4, "status": "implemented"},
-    {"id": "op-cb65f6886fad068d83f8b63f", "owner": "valuation", "occurrences": 5, "status": "implemented"}
+    {"id": "op-cb65f6886fad068d83f8b63f", "owner": "valuation", "occurrences": 5, "status": "implemented-canonical-runtime-infinity"}
   ],
   "remainingGates": [
     "No mutable native-series representation for _unsafe_mutate",
     "No symbolic Order term representation for finite-precision conversion",
     "Series parents do not yet support nested coefficient rings",
     "Degenerate Padé systems need Sage rational-reconstruction normalization",
-    "Arithmetic package budget needs an integration-lane increase of at least 10051 bytes",
+    "Arithmetic package budget needs an integration-lane increase of at least 9494 bytes",
     "Windows, macOS, and Linux arm64 receipts require CI"
+  ],
+  "followUpPackages": [
+    {
+      "id": "clu-000734-symbolic-order",
+      "scope": "Represent symbolic Order terms and enable finite-precision _symbolic_ conversion",
+      "exitCriterion": "Exact Sage 10.9 symbolicFinite oracle output and algebraic Order invariants pass"
+    },
+    {
+      "id": "clu-000734-mutable-series-resource",
+      "scope": "Design an explicitly mutable series resource for _unsafe_mutate without weakening immutable public values",
+      "exitCriterion": "All 11 mutation occurrences pass exact Sage traces with lifecycle and aliasing tests"
+    },
+    {
+      "id": "clu-000734-nested-coefficients",
+      "scope": "Add a generic series representation for nested coefficient rings outside FLINT scalar rings",
+      "exitCriterion": "Reverse, integral, and structural methods pass nested-ring Sage differential fixtures"
+    },
+    {
+      "id": "clu-000734-degenerate-pade",
+      "scope": "Implement Sage-compatible rational reconstruction for the 60 currently bounded singular degree-(2,2) cube cases",
+      "exitCriterion": "All 243 checked-in Padé cube cases match byte-for-byte"
+    },
+    {
+      "id": "clu-000734-platform-matrix",
+      "scope": "Run the exact focused, strict, benchmark, and native commands on Linux arm64, Windows x64, and macOS arm64",
+      "exitCriterion": "Fresh passing task receipts exist for every required platform"
+    }
   ]
 }

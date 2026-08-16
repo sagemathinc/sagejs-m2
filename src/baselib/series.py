@@ -16,36 +16,11 @@ import sagejs as sage
 import sagejs.runtime as runtime
 
 
-def _untyped(value: Any) -> Any:
-    return value
-
-
 def _series_global(name: str) -> Any:
     value = runtime.reflect.get(runtime.global_object, name)
     if value is runtime.undefined:
         raise RuntimeError(name + " is not available in this runtime")
     return value
-
-
-@runtime.lightweight_math_class
-class _SeriesPositiveInfinity:
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, _SeriesPositiveInfinity):
-            return True
-        return (
-            runtime.jstype(other) == "number"
-            and not runtime.number.isFinite(other)
-            and _untyped(other) > 0
-        )
-
-    def __repr__(self) -> str:
-        return "+Infinity"
-
-    __str__ = __repr__
-    toString = __repr__
-
-
-_series_positive_infinity = _SeriesPositiveInfinity()
 
 
 def _minimum_precision(left: Any, right: Any) -> Any:
@@ -101,7 +76,7 @@ class SeriesElement(sage.Element):
         if self._native_is_zero():
             if self._precision is not None:
                 return self._precision
-            return _series_positive_infinity
+            return runtime.number.POSITIVE_INFINITY
         return self._shift
 
     def polynomial(self) -> Any:
