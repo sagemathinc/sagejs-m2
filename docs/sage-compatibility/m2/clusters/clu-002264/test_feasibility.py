@@ -87,6 +87,8 @@ class IndexedFreeGroupFeasibilityTest(unittest.TestCase):
         self.assertEqual(self.providers["initializationProviderCalls"], {"pari": 11, "singular": 4})
         self.assertEqual(self.providers["collector"]["coveredProviders"], ["gap", "pari", "singular"])
         self.assertEqual(self.providers["collector"]["uncoveredForbiddenProviders"], ["maxima"])
+        self.assertEqual(self.providers["oracleCaseDigest"], self.oracle["caseDigest"])
+        self.assertEqual(self.providers["oracleSourceSha256"], self.oracle["source"]["sha256"])
         self.assertEqual(self.providers["inputs"]["runnerSha256"], sha256("measure_providers.py"))
         self.assertEqual(self.providers["inputs"]["probeSha256"], sha256("capture_sage_10_9.py"))
 

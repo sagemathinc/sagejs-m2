@@ -137,6 +137,8 @@ def derive_gates(
         and all(row["invariantPassed"] for row in benchmark["rows"]),
         "focusedProviderFrameQualified": providers["status"] == "passed"
         and providers["selectedProviderCalls"] == {}
+        and providers["oracleCaseDigest"] == oracle["caseDigest"]
+        and providers["oracleSourceSha256"] == oracle["source"]["sha256"]
         and providers["collector"]["coveredProviders"] == ["gap", "pari", "singular"]
         and providers["collector"]["uncoveredForbiddenProviders"] == ["maxima"]
         and provider_inputs["runnerSha256"] == sha256(HERE / "measure_providers.py")

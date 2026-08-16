@@ -73,6 +73,7 @@ def main() -> int:
         )
         if process.returncode:
             raise RuntimeError(process.stderr.decode(errors="replace")[-4000:])
+        focused_oracle = json.loads(oracle.read_text(encoding="utf-8"))
         calls: dict[str, Counter[str]] = {
             "initialization": Counter(),
             "selected": Counter(),
@@ -124,6 +125,8 @@ def main() -> int:
                 for (provider, function, caller, offset), count in sorted(callsites.items())
             ],
             "oracleSha256": sha256(oracle),
+            "oracleCaseDigest": focused_oracle["caseDigest"],
+            "oracleSourceSha256": focused_oracle["source"]["sha256"],
             "status": "passed",
         }
     args.output.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
