@@ -5,24 +5,51 @@
   "operationCount": 15,
   "occurrenceCount": 136,
   "disposition": "bounded-partial-implementation",
+  "scopeEvidence": {
+    "fixture": "scope.json",
+    "generator": "generate-scope.py",
+    "sha256": "f3903661653313c4a1ef1cb6a33fac8f8a0d980619aa4a117f403ff17f812f08",
+    "canonicalScopeSha256": "20e35ffdefc53a4bd0adad728b1e6f62eeaede5b928fc90c162907f902912920",
+    "resourceFileCount": 100
+  },
   "sageOracle": {
     "version": "10.9",
     "fixture": "sage-10.9-oracle.json",
     "capture": "capture-sage-10.9.py",
-    "sha256": "022d3952b8238ca6541671f5bafae4a8060654f6c3314f79d0e48ad8c6a51886"
+    "sha256": "65cf5b43ead1275dc597d154248d5b36382e6cce2ecca162fdbd9ecc35c4bdf4",
+    "sourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
   },
   "architecture": {
     "strategy": "dynamic-python",
     "nativeBoundary": "existing FLINT polynomial resource bridge",
     "newDependencies": [],
-    "platformSpecificCode": false
+    "platformSpecificCode": false,
+    "reverseAlgorithm": "Newton iteration through existing polynomial evaluation and series inversion kernels",
+    "padeLinearAlgebra": "existing exact matrix.solve_right implementation",
+    "arithmeticPackageBudget": {
+      "baseBytes": 619171,
+      "currentBytes": 631051,
+      "configuredBudgetBytes": 621000,
+      "deltaBytes": 11880,
+      "minimumIntegrationIncreaseBytes": 10051,
+      "status": "integration-gate"
+    }
+  },
+  "differentialEvidence": {
+    "qqPadeDegree22CoefficientCube": {
+      "coefficientSet": [-1, 0, 1],
+      "cases": 243,
+      "nonsingularExactMatches": 183,
+      "singularBoundedCases": 60
+    },
+    "reverseWarmMilliseconds": {"40": 33, "50": 23, "60": 22}
   },
   "operationDispositions": [
     {"id": "op-0077ec6d608de83f96f102ce", "owner": "monomial_coefficients", "occurrences": 4, "status": "implemented"},
     {"id": "op-07d0a3f370efde2253cbd073", "owner": "_symbolic_", "occurrences": 10, "status": "bounded-symbolic-order-unavailable"},
     {"id": "op-1599685a313fae346f841725", "owner": "truncate", "occurrences": 3, "status": "implemented"},
     {"id": "op-20ee19003d4cf79f5a8d3af6", "owner": "_mul_", "occurrences": 2, "status": "implemented"},
-    {"id": "op-262beab444316e38a9cbc038", "owner": "pade", "occurrences": 16, "status": "implemented-nonsingular-exact-systems"},
+    {"id": "op-262beab444316e38a9cbc038", "owner": "pade", "occurrences": 16, "status": "implemented-nonsingular-zz-qq-prime-fields"},
     {"id": "op-402fba9df9bea280c3fc95bb", "owner": "_unsafe_mutate", "occurrences": 11, "status": "bounded-immutable-representation"},
     {"id": "op-5c3dc5275132fd9e9e6481cc", "owner": "integral", "occurrences": 13, "status": "implemented"},
     {"id": "op-71d285b6aff9f971cc27a124", "owner": "reverse", "occurrences": 53, "status": "implemented-zz-qq-prime-fields"},
@@ -39,6 +66,7 @@
     "No symbolic Order term representation for finite-precision conversion",
     "Series parents do not yet support nested coefficient rings",
     "Degenerate Padé systems need Sage rational-reconstruction normalization",
+    "Arithmetic package budget needs an integration-lane increase of at least 10051 bytes",
     "Windows, macOS, and Linux arm64 receipts require CI"
   ]
 }

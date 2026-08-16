@@ -6,6 +6,12 @@
     "degree": 5,
     "integerReverse": "x + x^2 + 2*x^3 + 7*x^4 + 25*x^5 + O(x^6)",
     "integral": "t - 5/4*t^4 + 1/6*t^6 + O(t^8)",
+    "integralInteger": "x + x^2 + x^3 + O(x^5)",
+    "integralIntegerParent": "Power Series Ring in x over Integer Ring",
+    "integralNonintegralError": {
+      "message": "no conversion of this rational to integer",
+      "type": "TypeError"
+    },
     "list": [
       "1",
       "0",
@@ -18,12 +24,24 @@
     "multiplication": "19*t^10 + 323*t^11 + O(t^12)",
     "nonunitIntegerReverse": "1/2*x + 1/2*x^2 + x^3 + 79/32*x^4 + 437/64*x^5 + O(x^6)",
     "pade33": "(-t^3 - 12*t^2 - 60*t - 120)/(t^3 - 12*t^2 + 60*t - 120)",
+    "padeInteger11": "(-3*x - 2)/(x - 2)",
+    "padeInteger11Parent": "Fraction Field of Univariate Polynomial Ring in x over Integer Ring",
+    "padeIntegerUnit11": "-1/(x - 1)",
     "padeLowPrecisionError": {
       "message": "the precision of the series is not large enough",
       "type": "ValueError"
     },
     "polynomial": "t^5 - 5*t^3 + 1",
     "reverse": "1/2*t - 3/8*t^2 + 9/16*t^3 - 131/128*t^4 + O(t^5)",
+    "reverseNegativePrecisionError": {
+      "message": "prec (= -1) must be nonnegative",
+      "type": "ValueError"
+    },
+    "reversePrecision0": "1/2*t - 3/8*t^2 + 9/16*t^3 - 131/128*t^4 + O(t^5)",
+    "reversePrecision1Error": {
+      "message": "coefficient not known",
+      "type": "IndexError"
+    },
     "reversePrecision3": "1/2*t - 3/8*t^2 + O(t^3)",
     "reverseValuationError": {
       "message": "Series must have valuation one for reversion.",
@@ -33,12 +51,20 @@
     "subtraction": "-t^2 + O(t^3)",
     "symbolicFinite": "1 + 2*t + 3*t^2 + 4*t^3 + 5*t^4 + Order(t^10)",
     "symbolicPolynomial": "1 + 2*t + 3*t^2 + 4*t^3 + 5*t^4",
+    "symbolicPolynomialCoefficients": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
     "truncate": "-5*t^3 + 1",
     "truncatePowerSeries": "1 - 5*t^3 + O(t^4)",
     "unsafeMutation": "3 + u^2 + 6*u^3 + u^6 + O(u^7)",
     "valuation": "0",
     "zeroDegree": -1,
-    "zeroValuation": "+Infinity"
+    "zeroValuation": "+Infinity",
+    "zeroValuationIsInfinity": true
   },
   "operationIds": [
     "op-0077ec6d608de83f96f102ce",
