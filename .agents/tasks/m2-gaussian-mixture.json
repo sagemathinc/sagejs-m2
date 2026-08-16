@@ -10,7 +10,7 @@
   "base_commit": "6603f78887902d4260c50e5dd552942733a68c45",
   "claims": [
     "test/statistics-hmm.cjs",
-    "docs/sage-compatibility/m2/implementations/clu-000291"
+    "docs/sage-compatibility/m2/implementations/clu-000291/"
   ],
   "dependencies": [],
   "references": [
@@ -33,6 +33,8 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "node --test test/statistics-hmm.cjs",
+    "node docs/sage-compatibility/m2/implementations/clu-000291/probe-sagejs.cjs",
     "pnpm test:baselib:strict",
     "pnpm test:integration"
   ],
