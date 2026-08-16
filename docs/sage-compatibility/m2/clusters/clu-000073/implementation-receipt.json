@@ -2,7 +2,7 @@
   "artifactKind": "sagejs-m2-conway-implementation-receipt",
   "schemaVersion": 1,
   "clusterId": "clu-000073",
-  "status": "implementation-complete-platform-ci-and-independent-review-pending",
+  "status": "independently-reviewed-awaiting-integration",
   "scope": {
     "source": "src/sage/databases/conway.py",
     "operationCount": 15,
@@ -104,11 +104,13 @@
   },
   "review": {
     "feasibilityReview": "APPROVE finite implementation; provenance/platform findings and the later independent Mapping-mixin differential are incorporated.",
-    "finalIndependentReview": "pending on exact pushed implementation tip"
+    "finalIndependentReview": "APPROVE exact f2c7d626f1c08bb6c4d787c4e8ac727df2da68b6",
+    "reviewReceipt": "review-receipt.json",
+    "reviewReceiptSha256": "231a591773ac5ec7e4351cc3654104ef11a2bbb1c9ccaba9309e821d3f192254"
   },
   "remainingIntegration": [
     "Assign src/lib/conway_polynomials/ and src/lib/sage/databases/ to one shared architecture package owner.",
     "Record native Windows x64, Linux arm64, and macOS arm64 CI receipts.",
-    "Complete final independent review and integration-lane merge."
+    "Merge the reviewed implementation through the integration lane."
   ]
 }

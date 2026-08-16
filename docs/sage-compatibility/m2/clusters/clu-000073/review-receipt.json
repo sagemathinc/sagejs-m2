@@ -1,0 +1,80 @@
+{
+  "artifactKind": "sagejs-m2-conway-independent-review",
+  "schemaVersion": 1,
+  "clusterId": "clu-000073",
+  "state": "closed",
+  "reviewedTip": "f2c7d626f1c08bb6c4d787c4e8ac727df2da68b6",
+  "reviewerTask": "/root/review_conway_polynomials",
+  "verdict": "APPROVE",
+  "disposition": "independently-reviewed-awaiting-integration",
+  "accepted": false,
+  "scope": {
+    "operationCount": 15,
+    "occurrenceCount": 42,
+    "runnableOccurrenceCount": 42,
+    "scopeSha256": "7f2bfd564f0a46786385bae00573907993064de715df43134c6da472da6a6492"
+  },
+  "coverage": {
+    "frozenScopeAndHashes": "passed",
+    "upstreamTagCommitBlobPypiAndLicenses": "passed",
+    "structuralCanonicalAndFiniteFieldInvariants": "passed",
+    "selectedAndInheritedMappingSemantics": "passed",
+    "errorsPickleLiveViewsAndEquality": "passed",
+    "deterministicNoFilesystemFallback": "passed",
+    "ordinaryPythonAndDependencyBoundary": "passed",
+    "benchmarkAndResourceReceipt": "passed"
+  },
+  "reviewerReproductions": [
+    "deterministic evidence gate",
+    "focused Sage.js runtime suite",
+    "upstream provenance capture",
+    "strict Python and direct Pyright",
+    "benchmark gate",
+    "dynamic Mapping view and equality probe",
+    "parallel task contract"
+  ],
+  "freshLaneReceipts": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000073/test_evidence.py",
+      "result": "pass",
+      "seconds": 15.216,
+      "validatedCommit": "bfd3bdeb187d49580934be52b48f890c5d595ffc"
+    },
+    {
+      "command": "ssh compute-vm cd /home/user/worktrees/conway-polynomials-feasibility && node --test test/conway-polynomials.cjs",
+      "result": "pass",
+      "seconds": 10.924,
+      "validatedCommit": "bfd3bdeb187d49580934be52b48f890c5d595ffc"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "seconds": 40.437,
+      "validatedCommit": "bfd3bdeb187d49580934be52b48f890c5d595ffc"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "seconds": 725.368,
+      "validatedCommit": "bfd3bdeb187d49580934be52b48f890c5d595ffc"
+    }
+  ],
+  "remainingIntegration": [
+    {
+      "gate": "shared-package-graph-ownership",
+      "status": "pending"
+    },
+    {
+      "gate": "native-windows-x64-ci",
+      "status": "pending"
+    },
+    {
+      "gate": "linux-arm64-ci",
+      "status": "pending"
+    },
+    {
+      "gate": "macos-arm64-ci",
+      "status": "pending"
+    }
+  ]
+}

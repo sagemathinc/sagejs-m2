@@ -25,4 +25,7 @@ Evidence is independently reproducible:
   warm lookup/full-scan ladders with stable output hashes.
 
 The committed benchmark and implementation receipt record exact host, resource,
-effort, platform, review, and remaining-integration gates.
+effort, platform, review, and remaining-integration gates. The closed
+`review-receipt.json` records independent `APPROVE` of exact tip `f2c7d626`, so
+the result is independently reviewed but not accepted: shared package ownership
+and native Windows x64, Linux arm64, and macOS arm64 CI receipts remain pending.

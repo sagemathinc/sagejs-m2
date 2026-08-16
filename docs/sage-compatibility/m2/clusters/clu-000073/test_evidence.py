@@ -25,6 +25,7 @@ ARTIFACTS = (
     ("sagejs-measurement.json", "sagejs-measurement.schema.json"),
     ("invariants.json", "invariants.schema.json"),
     ("benchmark.json", "benchmark.schema.json"),
+    ("review-receipt.json", "review-receipt.schema.json"),
     ("implementation-receipt.json", "implementation-receipt.schema.json"),
 )
 
@@ -139,6 +140,23 @@ def main() -> int:
     for name, expected in expected_hashes.items():
         if receipt["correctness"][name] != expected:
             raise RuntimeError(f"stale implementation receipt field {name}")
+    review = load("review-receipt.json")
+    if receipt["status"] != "independently-reviewed-awaiting-integration":
+        raise RuntimeError("implementation receipt is not review-gated")
+    if receipt["review"]["reviewReceiptSha256"] != digest(HERE / "review-receipt.json"):
+        raise RuntimeError("stale independent review receipt digest")
+    if review["verdict"] != "APPROVE" or review["accepted"]:
+        raise RuntimeError("independent review disposition changed")
+    expected_integration_gates = {
+        "shared-package-graph-ownership",
+        "native-windows-x64-ci",
+        "linux-arm64-ci",
+        "macos-arm64-ci",
+    }
+    if {
+        entry["gate"] for entry in review["remainingIntegration"]
+    } != expected_integration_gates:
+        raise RuntimeError("independent review integration gates changed")
 
     imports: set[str] = set()
     for relative in (

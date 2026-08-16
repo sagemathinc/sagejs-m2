@@ -8,7 +8,7 @@
     "artifactKind": { "const": "sagejs-m2-conway-implementation-receipt" },
     "schemaVersion": { "const": 1 },
     "clusterId": { "const": "clu-000073" },
-    "status": { "enum": ["implementation-complete-platform-ci-and-independent-review-pending", "accepted"] },
+    "status": { "enum": ["independently-reviewed-awaiting-integration", "accepted"] },
     "scope": {
       "type": "object", "additionalProperties": false,
       "required": ["source", "operationCount", "occurrenceCount", "runnableOccurrenceCount", "scopeSha256"],
@@ -94,8 +94,13 @@
     },
     "review": {
       "type": "object", "additionalProperties": false,
-      "required": ["feasibilityReview", "finalIndependentReview"],
-      "properties": { "feasibilityReview": { "type": "string", "minLength": 1 }, "finalIndependentReview": { "type": "string", "minLength": 1 } }
+      "required": ["feasibilityReview", "finalIndependentReview", "reviewReceipt", "reviewReceiptSha256"],
+      "properties": {
+        "feasibilityReview": { "type": "string", "minLength": 1 },
+        "finalIndependentReview": { "const": "APPROVE exact f2c7d626f1c08bb6c4d787c4e8ac727df2da68b6" },
+        "reviewReceipt": { "const": "review-receipt.json" },
+        "reviewReceiptSha256": { "$ref": "#/$defs/sha" }
+      }
     },
     "remainingIntegration": { "type": "array", "items": { "type": "string", "minLength": 1 } }
   },
