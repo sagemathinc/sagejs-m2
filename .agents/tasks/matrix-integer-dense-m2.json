@@ -1,0 +1,46 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "matrix-integer-dense-m2",
+  "title": "M2 dense integer matrix risk trace",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Bind every clu-003110 operation, occurrence, and clue to reproducible Sage 10.9 provider/native/static evidence and either deliver a complete architecture-compliant implementation tranche or a closed bounded-feasibility disposition with finite packages and Windows plans",
+  "base_commit": "d840fcbcd333bc095cb76d52b64f8349802f1f02",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-003110/",
+    "test/matrix-integer-dense-m2.cjs",
+    "bench/matrix-integer-dense-m2.py"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "https://github.com/sagemath/sage/blob/10.9/src/sage/matrix/matrix_integer_dense.pyx"
+  ],
+  "architecture": {
+    "strategy": "external-library",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned Sage 10.9 differential workflows on compute-vm",
+      "Exact frozen cluster and upstream static source trace"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

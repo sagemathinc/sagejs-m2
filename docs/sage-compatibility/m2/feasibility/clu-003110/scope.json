@@ -1,0 +1,2344 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-scope",
+  "clusterId": "clu-003110",
+  "counts": {
+    "focusedProviderClues": 40,
+    "historicalProviderClues": 18,
+    "occurrences": 17,
+    "operations": 17,
+    "staticClues": 58,
+    "staticCluesByProvider": {
+      "flint": 3,
+      "fplll": 26,
+      "gmp": 2,
+      "linbox": 1,
+      "ntl": 8,
+      "pari": 15,
+      "singular": 3
+    }
+  },
+  "initialAssessment": {
+    "assessmentContract": "sagejs-m2-pilot-assessment-v1",
+    "clusterId": "clu-003110",
+    "evidenceAuthority": {
+      "nativeCallsites": "ELF-symbol-and-return-offset",
+      "sageJsCompatibility": "not-yet-established",
+      "sageOracle": "pinned-runtime-observation",
+      "staticClues": "module-provider-level-not-static-line-proof"
+    },
+    "executables": [
+      "$SAGE_PREFIX/bin/python",
+      "/bin/sh",
+      "/usr/bin/uname",
+      "/usr/local/bin/uname",
+      "/usr/local/sbin/uname",
+      "/usr/sbin/uname"
+    ],
+    "finalDisposition": "pending",
+    "forbiddenWholeCasRuntimeEligible": false,
+    "nativeCallsByProvider": {},
+    "nativeFunctionsByProvider": {},
+    "portfolioId": "linear-algebra",
+    "processExecEvents": 6,
+    "pythonBoundaryCalls": 0,
+    "recommendedNextDisposition": "implementation-candidate",
+    "schemaVersion": 1,
+    "selectionStratum": "risk-trace",
+    "statementComparisons": {
+      "exact-hash-match": 8
+    },
+    "staticClueDispositions": {
+      "observed-module-native-boundary": 15,
+      "unobserved-in-completed-workflow": 3
+    },
+    "staticClueIds": [
+      "backend-clue:01a269bece9b4d81b194cd49",
+      "backend-clue:0f1c3962166f729d32fc1cfd",
+      "backend-clue:13f671cc6c538b9eeda05920",
+      "backend-clue:2f3a924883632ca96c651214",
+      "backend-clue:4362e0f68f5c6d5587cbb36f",
+      "backend-clue:4e6f7acec99bfb3091a749f5",
+      "backend-clue:536c45dbc12c3c84e3da3ce3",
+      "backend-clue:57ba944b5168ea49ed8901ee",
+      "backend-clue:58a99044d81192753f15ebf8",
+      "backend-clue:5c7c8eabb54575a0e83aacca",
+      "backend-clue:69f31c76a7588b54ec665d07",
+      "backend-clue:799d24b3286fa325e6a4151b",
+      "backend-clue:9363081419384dbf130d9a8b",
+      "backend-clue:ab98524c0ae80980b34b6da7",
+      "backend-clue:c0a6bb9037adccc19a044f42",
+      "backend-clue:cf914b49d52fd868f29d6384",
+      "backend-clue:cfe54851fa1edd4243516ebe",
+      "backend-clue:e65bb55d66f65e333985c9a6"
+    ],
+    "title": "Matrix Integer Dense \u2014 Dense Exact Matrices",
+    "typedUnresolved": [
+      "static-clues-have-module-level-not-line-level-proof"
+    ],
+    "workflowId": "workflow-7771a4ccf4dabd9c4f27d458",
+    "workflowStatus": "passed",
+    "workflowWallNanoseconds": 915503236
+  },
+  "inputReceipts": {
+    "backendManifest": {
+      "bytes": 12143,
+      "path": "docs/sage-compatibility/generated/sage-10.9/backend-attribution/manifest.json",
+      "sha256": "bf44c62e4e033ce18c219ee4e4cc6aa67c897a2c1b15c49973356d9fa253e78a"
+    },
+    "clusterManifest": {
+      "bytes": 29771,
+      "path": "docs/sage-compatibility/generated/sage-10.9/clusters/manifest.json",
+      "sha256": "de8600a3ee38de288277cb000c930deef487ca79f832c3aaa46f3797af77c950"
+    },
+    "initialAssessment": {
+      "bytes": 39869,
+      "path": "docs/sage-compatibility/m2/generated/assessments/pilot-cluster-assessments.jsonl.gz",
+      "sha256": "aaf7f051e840c4d0af7b85ebf5ab462341338be933d7ad9ccea7dc241ff7f82a"
+    },
+    "m1Review": {
+      "bytes": 8030737,
+      "path": "docs/sage-compatibility/cluster-m1.review.json",
+      "sha256": "25a27919eac65f5d6382b4e8051fece5d5dbd2ea4379a5add2ddd5e143723931"
+    },
+    "occurrenceShards": [
+      {
+        "bytes": 1902179,
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/input-occurrences-028.jsonl.gz",
+        "sha256": "0aa0e6336895452327da3a5183972ca012f43db4c470da344d56520d837927c2"
+      },
+      {
+        "bytes": 1181919,
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/input-occurrences-029.jsonl.gz",
+        "sha256": "52425d66bc09fbcb6de99e176244578a8175d065cff5e35d4bc5b4e83b62c28d"
+      },
+      {
+        "bytes": 1186415,
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/input-occurrences-030.jsonl.gz",
+        "sha256": "43a4e019b47b4396fe455399f43c35313f2095c7731b7ab0f26164d1912beaf7"
+      },
+      {
+        "bytes": 1180498,
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/input-occurrences-031.jsonl.gz",
+        "sha256": "07f12dcf7863ed6a5926350d5d871b7b38c824c88c701caaf191bc038d32cf24"
+      },
+      {
+        "bytes": 1182172,
+        "path": "docs/sage-compatibility/generated/sage-10.9/clusters/input-occurrences-032.jsonl.gz",
+        "sha256": "cd600844c6685285ab2ca775d3647126b5dea0428cda521866a40a1267fa0ca5"
+      }
+    ],
+    "pilotClueDispositions": {
+      "bytes": 112179,
+      "path": "docs/sage-compatibility/m2/generated/assessments/pilot-clue-dispositions.jsonl.gz",
+      "sha256": "d7f8f5dd577f76c4eef5550f004f7cb7564294920feb362a834fb097695a8eb0"
+    },
+    "pilotSelection": {
+      "bytes": 122579,
+      "path": "docs/sage-compatibility/m2/pilot-selection.json",
+      "sha256": "c20ce7785e2c9b58e23d9172a32f965e96dfff7600fd99fac1532d36954d8e65"
+    },
+    "trace": {
+      "bytes": 28922,
+      "path": "docs/sage-compatibility/m2/generated/traces/workflow-results.jsonl.gz",
+      "sha256": "65ee0b7aee68a4d902101cd289c18f22383d63cff91e7e11994900afe50837df"
+    },
+    "workflow": {
+      "bytes": 55395,
+      "path": "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz",
+      "sha256": "e7c7fbef2d28c8cf21212bd0ac7870635ef64e09510a3029904b6aea62829f5a"
+    }
+  },
+  "m1Review": {
+    "acceptProposalIds": [
+      "proposal-875e0dfbd4fa1f6154030238"
+    ],
+    "occurrenceIds": [
+      "occ-symbol-0814ab17439f30ddb05536fd",
+      "occ-symbol-0c714aef1f119292efb5ea78",
+      "occ-symbol-1608c5755c047748508f9fd5",
+      "occ-symbol-2545c50a8109469b863ee2d0",
+      "occ-symbol-285d839e0d9360c8aa1e7645",
+      "occ-symbol-3fca03043965225147c11d21",
+      "occ-symbol-4babe7c274919b5de538d0fc",
+      "occ-symbol-582f69b4fa654875d6f25b15",
+      "occ-symbol-5d6175ca97ed822dbec4c065",
+      "occ-symbol-5fefc1253e99b06b8332cbaa",
+      "occ-symbol-6182ffae557b9f7cfc2d9926",
+      "occ-symbol-a61b120a3cf8c5c396fcea53",
+      "occ-symbol-c83be505491270d561e2bb4e",
+      "occ-symbol-d3ca363b1e0952d41bbc79b5",
+      "occ-symbol-e1f2901c5a74edd524c7caf2",
+      "occ-symbol-e9064aacfbafcef37247edd8",
+      "occ-symbol-eefdbc03a886cae36874317d"
+    ],
+    "operationIds": [
+      "op-9f352509d5fc4f4ce1220c08",
+      "op-a09197d2ebfef8a47df085bc",
+      "op-a185b988f26f838a7f1349e7",
+      "op-a52653fcda142046bda790b7",
+      "op-a5f23af545c33366dfed1070",
+      "op-ac11d2233f64996afddbe835",
+      "op-ad9657c70b1d9dd02e087285",
+      "op-b689d05794717cbe0e0f2bf1",
+      "op-b82091c0efba90d2dc02bf41",
+      "op-bccaa51ee187878e851578e0",
+      "op-bf181073845323380c732a49",
+      "op-dbed015de63dce646ee5f193",
+      "op-e0009699ad06f1f9a5781482",
+      "op-e15e903f88bbfef917eea13a",
+      "op-e3529820f81252cbecb61875",
+      "op-e35d7c9a9b4ab108e81e8aeb",
+      "op-fbe1ed3b841911ca1a3d9af3"
+    ],
+    "review": {
+      "notes": "Reviewed 17 canonical operations spanning 1 owner family in module sage.matrix.matrix_integer_dense; their API/evidence roles form one implementation-facing capability within the dense exact matrices decomposition.",
+      "reviewedBy": "codex-cluster-review-slice-3",
+      "revision": "c7ebc850/23e12e2a"
+    }
+  },
+  "operations": [
+    {
+      "id": "op-9f352509d5fc4f4ce1220c08",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-285d839e0d9360c8aa1e7645",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.pivots",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.pivots"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.pivots",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "pivots()",
+          "sourceRecordOrdinal": 26084
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.pivots"
+    },
+    {
+      "id": "op-a09197d2ebfef8a47df085bc",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-c83be505491270d561e2bb4e",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.integer_valued_polynomials_generators",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.integer_valued_polynomials_generators"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.integer_valued_polynomials_generators",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "integer_valued_polynomials_generators()",
+          "sourceRecordOrdinal": 26076
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.integer_valued_polynomials_generators"
+    },
+    {
+      "id": "op-a185b988f26f838a7f1349e7",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-e9064aacfbafcef37247edd8",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.smith_form",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.smith_form"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.smith_form",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "smith_form(transformation=True, integral=None)",
+          "sourceRecordOrdinal": 26091
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.smith_form"
+    },
+    {
+      "id": "op-a52653fcda142046bda790b7",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-3fca03043965225147c11d21",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.saturation",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.saturation"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.saturation",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "saturation(p=0, proof=None, max_dets=5)",
+          "sourceRecordOrdinal": 26090
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.saturation"
+    },
+    {
+      "id": "op-a5f23af545c33366dfed1070",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-0814ab17439f30ddb05536fd",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.insert_row",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.insert_row"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.insert_row",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "insert_row(index, row)",
+          "sourceRecordOrdinal": 26075
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.insert_row"
+    },
+    {
+      "id": "op-ac11d2233f64996afddbe835",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-1608c5755c047748508f9fd5",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.column",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.column"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.column",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "column(i, from_list=False)",
+          "sourceRecordOrdinal": 26065
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.column"
+    },
+    {
+      "id": "op-ad9657c70b1d9dd02e087285",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-e1f2901c5a74edd524c7caf2",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "BKZ(delta=None, algorithm='fpLLL', fp=None, block_size=10, prune=0, use_givens=False, precision=0, proof=None, **kwds)",
+          "sourceRecordOrdinal": 26060
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ"
+    },
+    {
+      "id": "op-b689d05794717cbe0e0f2bf1",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-6182ffae557b9f7cfc2d9926",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.decomposition",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.decomposition"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.decomposition",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "decomposition(**kwds)",
+          "sourceRecordOrdinal": 26066
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.decomposition"
+    },
+    {
+      "id": "op-b82091c0efba90d2dc02bf41",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-d3ca363b1e0952d41bbc79b5",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.p_minimal_polynomials",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.p_minimal_polynomials"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.p_minimal_polynomials",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "p_minimal_polynomials(p, s_max=None)",
+          "sourceRecordOrdinal": 26083
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.p_minimal_polynomials"
+    },
+    {
+      "id": "op-bccaa51ee187878e851578e0",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-2545c50a8109469b863ee2d0",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.inverse_of_unit",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.inverse_of_unit"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.inverse_of_unit",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "inverse_of_unit()",
+          "sourceRecordOrdinal": 26077
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.inverse_of_unit"
+    },
+    {
+      "id": "op-bf181073845323380c732a49",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-0c714aef1f119292efb5ea78",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.row",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.row"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.row",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "row(i, from_list=False)",
+          "sourceRecordOrdinal": 26089
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.row"
+    },
+    {
+      "id": "op-dbed015de63dce646ee5f193",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-582f69b4fa654875d6f25b15",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.charpoly",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.charpoly"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.charpoly",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "charpoly(var='x', algorithm=None)",
+          "sourceRecordOrdinal": 26064
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.charpoly"
+    },
+    {
+      "id": "op-e0009699ad06f1f9a5781482",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-4babe7c274919b5de538d0fc",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.transpose",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.transpose"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.transpose",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "transpose()",
+          "sourceRecordOrdinal": 26093
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.transpose"
+    },
+    {
+      "id": "op-e15e903f88bbfef917eea13a",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-5d6175ca97ed822dbec4c065",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.index_in_saturation",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.index_in_saturation"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.index_in_saturation",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "index_in_saturation(proof=None)",
+          "sourceRecordOrdinal": 26074
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.index_in_saturation"
+    },
+    {
+      "id": "op-e3529820f81252cbecb61875",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-eefdbc03a886cae36874317d",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_primitive",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_primitive"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_primitive",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "is_primitive()",
+          "sourceRecordOrdinal": 26080
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_primitive"
+    },
+    {
+      "id": "op-e35d7c9a9b4ab108e81e8aeb",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-5fefc1253e99b06b8332cbaa",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.minpoly",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.minpoly"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.minpoly",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "minpoly(var='x', algorithm=None)",
+          "sourceRecordOrdinal": 26081
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.minpoly"
+    },
+    {
+      "id": "op-fbe1ed3b841911ca1a3d9af3",
+      "kind": "public-symbol",
+      "module": "sage.matrix.matrix_integer_dense",
+      "objectType": "method",
+      "occurrences": [
+        {
+          "definitionLine": null,
+          "documentedByModule": "sage.matrix.matrix_integer_dense",
+          "id": "occ-symbol-a61b120a3cf8c5c396fcea53",
+          "kind": "documented-public-symbol",
+          "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced",
+          "objectType": "method",
+          "provenance": {
+            "definitionMatchesPinned": null,
+            "definitionPath": null,
+            "definitionSha256": null,
+            "directiveKind": "sage-generated-automodule",
+            "documentedByModule": "sage.matrix.matrix_integer_dense",
+            "generatedDocument": "modules/m1352",
+            "nodeIds": [
+              "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced"
+            ],
+            "renderedSource": "docstring of sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced",
+            "renderedSourceLine": 1
+          },
+          "schemaVersion": 1,
+          "signature": "is_LLL_reduced(delta=None, eta=None, algorithm='fpLLL')",
+          "sourceRecordOrdinal": 26078
+        }
+      ],
+      "owner": "Matrix_integer_dense",
+      "publicName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced"
+    }
+  ],
+  "pilotTrace": {
+    "clusterId": "clu-003110",
+    "coverageKind": "historical-clue-neighbor",
+    "cpuNanoseconds": 472352693,
+    "maxRssKilobytesAfter": 222932,
+    "maxRssKilobytesBefore": 221940,
+    "portfolioId": "linear-algebra",
+    "profileCallbackErrors": 0,
+    "profileEdgeLimit": 20000,
+    "profileEdgesDropped": 0,
+    "providerModulesImportedDuringWorkflow": [],
+    "pythonBoundaryCallCount": 0,
+    "pythonBoundaryCalls": [],
+    "schemaVersion": 1,
+    "statementResults": [
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "fb5a9208a0d6044f4895cfaf776f9b15de305af3169bf92b44a175f70383d26b",
+        "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 0,
+        "status": "passed",
+        "wallNanoseconds": 400192734
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "cadf5f8a752788be6cc10012eebd7d82e8dc5516c70aa039863a6bee7978ed41",
+        "expectedOutputSha256": "db827ad1b30987f34e681220ad59109b15dc617c974ffbd715e548103e4e6d89",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 64,
+          "sha256": "db827ad1b30987f34e681220ad59109b15dc617c974ffbd715e548103e4e6d89"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 1,
+        "status": "passed",
+        "wallNanoseconds": 49459019
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "c5992efddc16f9f8e5059234adf23ad9c31bcfb4875398f84f378de891f8ef3f",
+        "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 2,
+        "status": "passed",
+        "wallNanoseconds": 35985210
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "6bf202dc4c2e73668f6bd8b0bd833a70f67882e28083f21b37592d9b52e5dbf4",
+        "expectedOutputSha256": "14e70c04eebe17946ae9f7cfb3c993db1605dd19b09c2d8fd6b949edac1566a3",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 18,
+          "sha256": "14e70c04eebe17946ae9f7cfb3c993db1605dd19b09c2d8fd6b949edac1566a3"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 3,
+        "status": "passed",
+        "wallNanoseconds": 53742770
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "b0eb15c764248a3d6b984338a2f802abbdec5dd9011560ca0f2b528a9c6b116a",
+        "expectedOutputSha256": "e0862cbf9cfba179321ba5c65a70bc682c46172fb882d35928c6a634eb6a6651",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 16,
+          "sha256": "e0862cbf9cfba179321ba5c65a70bc682c46172fb882d35928c6a634eb6a6651"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 4,
+        "status": "passed",
+        "wallNanoseconds": 49249100
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "b9ff005fbed16bdaa1a026f32a64c080ba1e0edbbfdfe74b025a97240824d49d",
+        "expectedOutputSha256": "14e70c04eebe17946ae9f7cfb3c993db1605dd19b09c2d8fd6b949edac1566a3",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 18,
+          "sha256": "14e70c04eebe17946ae9f7cfb3c993db1605dd19b09c2d8fd6b949edac1566a3"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 5,
+        "status": "passed",
+        "wallNanoseconds": 65387509
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "a5805e53d1836b60ca633ecf3beaa52d93a794217cefb7af0c944a4391ed4e3c",
+        "expectedOutputSha256": "8043658507f1e2e9f4ae2cf3ce076cb10ed731203908e243370d49674bc15fc3",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 16,
+          "sha256": "8043658507f1e2e9f4ae2cf3ce076cb10ed731203908e243370d49674bc15fc3"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 6,
+        "status": "passed",
+        "wallNanoseconds": 116138568
+      },
+      {
+        "exactOutputHashMatch": true,
+        "exampleId": "156bb0887cfcf9c4f8ec966a1a709dcaa95d6590c3800fd6d5b0e9dcc1314692",
+        "expectedOutputSha256": "696a4a976d128345e3b7b9a85926aa8cbbc298859027d1751374f5ba865ba979",
+        "observedException": null,
+        "observedOutput": {
+          "bytes": 24,
+          "sha256": "696a4a976d128345e3b7b9a85926aa8cbbc298859027d1751374f5ba865ba979"
+        },
+        "observedStderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "statementIndex": 7,
+        "status": "passed",
+        "wallNanoseconds": 73898079
+      }
+    ],
+    "statementTimeoutSeconds": 60,
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 156,
+      "sha256": "cd728501cc1e007ddc9b50a4ad990be2de7cf44ae19a956bc119dfdbe75f8477"
+    },
+    "traceToken": "m2c003110",
+    "wallNanoseconds": 915503236,
+    "workflowId": "workflow-7771a4ccf4dabd9c4f27d458"
+  },
+  "pilotWorkflow": {
+    "clusterId": "clu-003110",
+    "coverageKind": "historical-clue-neighbor",
+    "historicalProvidersInCluster": [
+      "pari",
+      "singular"
+    ],
+    "nearbyStaticClueIds": [
+      "backend-clue:4362e0f68f5c6d5587cbb36f",
+      "backend-clue:ab98524c0ae80980b34b6da7",
+      "backend-clue:cfe54851fa1edd4243516ebe",
+      "backend-clue:cf914b49d52fd868f29d6384",
+      "backend-clue:2f3a924883632ca96c651214",
+      "backend-clue:9363081419384dbf130d9a8b",
+      "backend-clue:57ba944b5168ea49ed8901ee",
+      "backend-clue:58a99044d81192753f15ebf8",
+      "backend-clue:536c45dbc12c3c84e3da3ce3",
+      "backend-clue:799d24b3286fa325e6a4151b",
+      "backend-clue:5c7c8eabb54575a0e83aacca",
+      "backend-clue:4e6f7acec99bfb3091a749f5",
+      "backend-clue:13f671cc6c538b9eeda05920",
+      "backend-clue:e65bb55d66f65e333985c9a6",
+      "backend-clue:01a269bece9b4d81b194cd49",
+      "backend-clue:c0a6bb9037adccc19a044f42",
+      "backend-clue:69f31c76a7588b54ec665d07",
+      "backend-clue:0f1c3962166f729d32fc1cfd"
+    ],
+    "portfolioId": "linear-algebra",
+    "schemaVersion": 1,
+    "selectedOperationIds": [
+      "op-9f352509d5fc4f4ce1220c08",
+      "op-a09197d2ebfef8a47df085bc",
+      "op-a185b988f26f838a7f1349e7",
+      "op-a52653fcda142046bda790b7",
+      "op-a5f23af545c33366dfed1070",
+      "op-ac11d2233f64996afddbe835",
+      "op-ad9657c70b1d9dd02e087285",
+      "op-b689d05794717cbe0e0f2bf1",
+      "op-b82091c0efba90d2dc02bf41",
+      "op-bccaa51ee187878e851578e0",
+      "op-bf181073845323380c732a49",
+      "op-dbed015de63dce646ee5f193",
+      "op-e0009699ad06f1f9a5781482",
+      "op-e15e903f88bbfef917eea13a",
+      "op-e3529820f81252cbecb61875",
+      "op-e35d7c9a9b4ab108e81e8aeb",
+      "op-fbe1ed3b841911ca1a3d9af3"
+    ],
+    "selectionStratum": "risk-trace",
+    "source": {
+      "doctestName": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.transpose",
+      "groupStartLine": 5747,
+      "kind": "native-doctest-group",
+      "language": "sage",
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "sourceModule": "sage.matrix.matrix_integer_dense",
+      "statements": [
+        {
+          "exampleId": "fb5a9208a0d6044f4895cfaf776f9b15de305af3169bf92b44a175f70383d26b",
+          "expectedException": null,
+          "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "line": 5756,
+          "preparsedSource": "A = matrix(ZZ, Integer(2), Integer(3), range(Integer(6)))\n",
+          "preparsedSourceSha256": "460d374709ea453c256caf951ee49479f25a58da19cf38ab3b73f96918529e28",
+          "source": "A = matrix(ZZ, 2, 3, range(6))\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "cadf5f8a752788be6cc10012eebd7d82e8dc5516c70aa039863a6bee7978ed41",
+          "expectedException": null,
+          "expectedOutputSha256": "db827ad1b30987f34e681220ad59109b15dc617c974ffbd715e548103e4e6d89",
+          "line": 5757,
+          "preparsedSource": "type(A)\n",
+          "preparsedSourceSha256": "245e011b0577462c08cc4992466116b13b22965aa77efced85fb3e106e97f888",
+          "source": "type(A)\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "c5992efddc16f9f8e5059234adf23ad9c31bcfb4875398f84f378de891f8ef3f",
+          "expectedException": null,
+          "expectedOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "line": 5759,
+          "preparsedSource": "B = A.transpose()\n",
+          "preparsedSourceSha256": "1f65fc5bfa639cb543dd9cb7b5fb80a800ad7e9e452970b1639fd30fc9fd5329",
+          "source": "B = A.transpose()\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "6bf202dc4c2e73668f6bd8b0bd833a70f67882e28083f21b37592d9b52e5dbf4",
+          "expectedException": null,
+          "expectedOutputSha256": "14e70c04eebe17946ae9f7cfb3c993db1605dd19b09c2d8fd6b949edac1566a3",
+          "line": 5760,
+          "preparsedSource": "print(B)\n",
+          "preparsedSourceSha256": "a58de0eada93c281bcd19416cc7e45a750175cb60d9b2ae3882b33a3fe2569bc",
+          "source": "print(B)\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "b0eb15c764248a3d6b984338a2f802abbdec5dd9011560ca0f2b528a9c6b116a",
+          "expectedException": null,
+          "expectedOutputSha256": "e0862cbf9cfba179321ba5c65a70bc682c46172fb882d35928c6a634eb6a6651",
+          "line": 5764,
+          "preparsedSource": "print(A)\n",
+          "preparsedSourceSha256": "def9129da3771f02876ef0cf434d032fcee263b07d0fc58fb63d6ed45ce4eae3",
+          "source": "print(A)\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "b9ff005fbed16bdaa1a026f32a64c080ba1e0edbbfdfe74b025a97240824d49d",
+          "expectedException": null,
+          "expectedOutputSha256": "14e70c04eebe17946ae9f7cfb3c993db1605dd19b09c2d8fd6b949edac1566a3",
+          "line": 5770,
+          "preparsedSource": "A.T\n",
+          "preparsedSourceSha256": "1e53db02b11b373bf825be0edea6544e195d475d6b31f61d9630750d75497caf",
+          "source": "A.T\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "a5805e53d1836b60ca633ecf3beaa52d93a794217cefb7af0c944a4391ed4e3c",
+          "expectedException": null,
+          "expectedOutputSha256": "8043658507f1e2e9f4ae2cf3ce076cb10ed731203908e243370d49674bc15fc3",
+          "line": 5777,
+          "preparsedSource": "A.subdivide(None, Integer(1)); A\n",
+          "preparsedSourceSha256": "2c3a1461a91bac9e9893e190c2b17c56065241b559a0624172cd77c25c2860c6",
+          "source": "A.subdivide(None, 1); A\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        },
+        {
+          "exampleId": "156bb0887cfcf9c4f8ec966a1a709dcaa95d6590c3800fd6d5b0e9dcc1314692",
+          "expectedException": null,
+          "expectedOutputSha256": "696a4a976d128345e3b7b9a85926aa8cbbc298859027d1751374f5ba865ba979",
+          "line": 5780,
+          "preparsedSource": "A.transpose()\n",
+          "preparsedSourceSha256": "3cbe75c6a3d91d5e1c67ab8414c0c7525022c02d02aa91accef40c089143eb1e",
+          "source": "A.transpose()\n",
+          "sourceSha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+        }
+      ]
+    },
+    "traceStatus": "pending",
+    "workflowId": "workflow-7771a4ccf4dabd9c4f27d458"
+  },
+  "portfolioId": "linear-algebra",
+  "schemaVersion": 1,
+  "scopeFactSha256": "35aaf12dfb92b7b1e88e5efae5d86e541eff49953026f099fe56428fa07b9069",
+  "selection": {
+    "clusterId": "clu-003110",
+    "dependencyEdges": {
+      "incoming": [
+        {
+          "contract": "Exact integer boundary-matrix contract: stable row/column representation, rank, pivots, transpose, and Smith normal form.",
+          "from": "clu-000530",
+          "to": "clu-003110",
+          "type": "algorithm_requires"
+        }
+      ],
+      "outgoing": []
+    },
+    "focusedProviderClues": {
+      "flint": 3,
+      "fplll": 26,
+      "gmp": 2,
+      "linbox": 1,
+      "ntl": 8
+    },
+    "historicalProviderClues": {
+      "pari": 15,
+      "singular": 3
+    },
+    "m2ExitRequirement": "accepted implementation receipts or a reviewed bounded-feasibility result",
+    "modules": [
+      "sage.matrix.matrix_integer_dense"
+    ],
+    "occurrenceCount": 17,
+    "operationCount": 17,
+    "operationKinds": {
+      "public-symbol": 17
+    },
+    "portfolioId": "linear-algebra",
+    "representativeOperations": [
+      {
+        "id": "op-ad9657c70b1d9dd02e087285",
+        "kind": "public-symbol",
+        "module": "sage.matrix.matrix_integer_dense",
+        "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+        "objectType": "method",
+        "owner": "Matrix_integer_dense"
+      },
+      {
+        "id": "op-dbed015de63dce646ee5f193",
+        "kind": "public-symbol",
+        "module": "sage.matrix.matrix_integer_dense",
+        "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.charpoly",
+        "objectType": "method",
+        "owner": "Matrix_integer_dense"
+      },
+      {
+        "id": "op-ac11d2233f64996afddbe835",
+        "kind": "public-symbol",
+        "module": "sage.matrix.matrix_integer_dense",
+        "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.column",
+        "objectType": "method",
+        "owner": "Matrix_integer_dense"
+      },
+      {
+        "id": "op-b689d05794717cbe0e0f2bf1",
+        "kind": "public-symbol",
+        "module": "sage.matrix.matrix_integer_dense",
+        "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.decomposition",
+        "objectType": "method",
+        "owner": "Matrix_integer_dense"
+      },
+      {
+        "id": "op-e15e903f88bbfef917eea13a",
+        "kind": "public-symbol",
+        "module": "sage.matrix.matrix_integer_dense",
+        "name": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.index_in_saturation",
+        "objectType": "method",
+        "owner": "Matrix_integer_dense"
+      }
+    ],
+    "selectionStratum": "risk-trace",
+    "sizeException": null,
+    "title": "Matrix Integer Dense \u2014 Dense Exact Matrices"
+  },
+  "sourceBlobs": [
+    [
+      "src/sage/matrix/matrix_integer_dense.pxd",
+      "3b300e2b83f5c84a24d98265014d060d34df4eee",
+      "ec917d6af588966c45b0f6f1001befca740ab4d865b3628f4ddb1331e66be697"
+    ],
+    [
+      "src/sage/matrix/matrix_integer_dense.pyx",
+      "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+      "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+    ]
+  ],
+  "staticClues": [
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "pari",
+      "clueId": "backend-clue:01a269bece9b4d81b194cd49",
+      "column": 15,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 95,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:0316254f836fbf73151a4e9f",
+      "column": 19,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.echelon_form",
+      "line": 2117,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "fmpz_mat_t",
+      "clueId": "backend-clue:050c321acbb23b5000dc5cf1",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 2,
+      "path": "src/sage/matrix/matrix_integer_dense.pxd",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "flint",
+      "resolution": "shared-representation-declaration",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "3b300e2b83f5c84a24d98265014d060d34df4eee",
+        "sha256": "ec917d6af588966c45b0f6f1001befca740ab4d865b3628f4ddb1331e66be697"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:07987848deacbe5dc81ebb09",
+      "column": 15,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._ntl_",
+      "line": 2772,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:08dba389b718e9de753da265",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2956,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "pari",
+      "clueId": "backend-clue:0f1c3962166f729d32fc1cfd",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 93,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "_new_GEN_from_fmpz_mat_t_rotate90",
+      "clueId": "backend-clue:13f671cc6c538b9eeda05920",
+      "column": 11,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 96,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:21613a91281c5c53f5808f17",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3362,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:2ac08008277a5dca33b9352f",
+      "column": 50,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3374,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "_new_GEN_from_fmpz_mat_t_rotate90",
+      "clueId": "backend-clue:2f3a924883632ca96c651214",
+      "column": 12,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._hnf_pari",
+      "line": 5936,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:33bf65972e3f6d41d581c53a",
+      "column": 45,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2972,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:376eb93684b0653460463203",
+      "column": 65,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2959,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "SingularElement",
+      "clueId": "backend-clue:4362e0f68f5c6d5587cbb36f",
+      "column": 15,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._singular_",
+      "line": 5743,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "singular",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:445b88f0c74e374bee134311",
+      "column": 16,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3363,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "ntl_ZZ",
+      "clueId": "backend-clue:44902938131837aec048dc15",
+      "column": 13,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3253,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:45f272566602546365cda417",
+      "column": 12,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3376,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:4cbd9bf2f8a22c856e643d94",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3362,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "gen_to_sage_matrix",
+      "clueId": "backend-clue:4e6f7acec99bfb3091a749f5",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 97,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:4ff348977d61f3435fd4b708",
+      "column": 16,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced",
+      "line": 3449,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "pari",
+      "clueId": "backend-clue:536c45dbc12c3c84e3da3ce3",
+      "column": 35,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3388,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "ntl_ZZ",
+      "clueId": "backend-clue:5472c440fa6a7a78ccdbe5f7",
+      "column": 21,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3319,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:5589d9fa4790c01a42660b3e",
+      "column": 65,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3370,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "INT_to_mpz",
+      "clueId": "backend-clue:57ba944b5168ea49ed8901ee",
+      "column": 12,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.extract_hnf_from_pari_matrix",
+      "line": 6095,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:587818317ca4825ba372d0f5",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2956,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "INT_to_mpz",
+      "clueId": "backend-clue:58a99044d81192753f15ebf8",
+      "column": 8,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._det_pari",
+      "line": 3981,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "integer_matrix",
+      "clueId": "backend-clue:5c7c8eabb54575a0e83aacca",
+      "column": 16,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3384,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:6122d47869f7e755b77e13a3",
+      "column": 28,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2971,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "INT_to_mpz",
+      "clueId": "backend-clue:69f31c76a7588b54ec665d07",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 94,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:751f12f8543aabc0c6803175",
+      "column": 50,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2959,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "gen_to_sage_matrix",
+      "clueId": "backend-clue:799d24b3286fa325e6a4151b",
+      "column": 16,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3388,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:7bab2d028ed6ef08e39bcd4a",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced",
+      "line": 3448,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:8062f06764da728aea9f88cb",
+      "column": 25,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3366,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:81a6767c4dfe622c1b749122",
+      "column": 65,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3372,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:8b709055f4da782d92b4b4d6",
+      "column": 65,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3374,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:90730f244a3851d10599d55d",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 103,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "flint",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "_new_GEN_from_fmpz_mat_t",
+      "clueId": "backend-clue:9363081419384dbf130d9a8b",
+      "column": 17,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.pari_GEN",
+      "line": 6075,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:9db92a2bd3dbbbb5780bac50",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 1,
+      "path": "src/sage/matrix/matrix_integer_dense.pxd",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "gmp",
+      "resolution": "shared-representation-declaration",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "3b300e2b83f5c84a24d98265014d060d34df4eee",
+        "sha256": "ec917d6af588966c45b0f6f1001befca740ab4d865b3628f4ddb1331e66be697"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:a2a4a0c836faf2802c1d4066",
+      "column": 50,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3372,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "mat_ZZ",
+      "clueId": "backend-clue:a96fca5c3aeb12198372befa",
+      "column": 16,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3318,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "mat_ZZ",
+      "clueId": "backend-clue:a9bf7637578ac2d2756d795d",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3316,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "SingularElement",
+      "clueId": "backend-clue:ab98524c0ae80980b34b6da7",
+      "column": 13,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._singular_",
+      "line": 5742,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "singular",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:b02bbba4d9aa9e671f9f7f66",
+      "column": 54,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2976,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:b2692a6256de33d4d3f15728",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 72,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "gmp",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "BKZ",
+      "clueId": "backend-clue:bea9e954e1b749d0c0410cc7",
+      "column": 69,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2976,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "_new_GEN_from_fmpz_mat_t",
+      "clueId": "backend-clue:c0a6bb9037adccc19a044f42",
+      "column": 43,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 95,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:c1afc7afa817d32395e33d88",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 139,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "linbox",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:c708589dd06db95cbc5a39f1",
+      "column": 50,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.LLL",
+      "line": 3370,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:ceef49280f7e68fc79e2a19a",
+      "column": 15,
+      "kind": "module-reference",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._ntl_",
+      "line": 2773,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "integer_matrix",
+      "clueId": "backend-clue:cf914b49d52fd868f29d6384",
+      "column": 15,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.__pari__",
+      "line": 5860,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "singular_default",
+      "clueId": "backend-clue:cfe54851fa1edd4243516ebe",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense._singular_",
+      "line": 5734,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "singular",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:daeb7d0a603c2f843d913139",
+      "column": 16,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2979,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "load_strategies_json",
+      "clueId": "backend-clue:dc3aa7e6e79523d3877aa660",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2956,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "LLL",
+      "clueId": "backend-clue:e365878870dc169b0e0ec0b4",
+      "column": 19,
+      "kind": "attribute-access",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced",
+      "line": 3450,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "integer_matrix",
+      "clueId": "backend-clue:e65bb55d66f65e333985c9a6",
+      "column": 46,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 96,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": "observed-module-native-boundary",
+      "providerCategory": "historical-sage-backend-and-oracle",
+      "providerId": "pari",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "forbidden",
+      "selectionClass": "historical",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "load_strategies_json",
+      "clueId": "backend-clue:e96393a5e0b312f3bcd7aa7b",
+      "column": 41,
+      "kind": "call",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.BKZ",
+      "line": 2969,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:ecb0675b147e8a8d8884b95c",
+      "column": 5,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense",
+      "line": 102,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "flint",
+      "resolution": "shared-module-declaration",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": null,
+      "clueId": "backend-clue:ecc7122e773885f722c589bb",
+      "column": 16,
+      "kind": "module-reference",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.echelon_form",
+      "line": 2118,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "ntl",
+      "resolution": "outside-selected-operation-static-neighbor",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    },
+    {
+      "authority": "static-lexical-clue-not-dynamic-call-proof",
+      "binding": "IntegerMatrix",
+      "clueId": "backend-clue:f1690ea26ae8ca3ca93f7b43",
+      "column": 17,
+      "kind": "import",
+      "lexicalOwner": "sage.matrix.matrix_integer_dense.Matrix_integer_dense.is_LLL_reduced",
+      "line": 3448,
+      "path": "src/sage/matrix/matrix_integer_dense.pyx",
+      "pilotDynamicDisposition": null,
+      "providerCategory": "focused-library",
+      "providerId": "fplll",
+      "resolution": "direct-selected-operation-static-clue",
+      "runtimePolicy": "eligible-subject-to-decision",
+      "selectionClass": "focused",
+      "sourceBlob": {
+        "gitOid": "de41fff06cbe253d224dd26fcc5f8742a426b66a",
+        "sha256": "fd0bae4cafac52b106892bdba2e05e8bea992a271a8e3dfa3dbfec6fb1e9daa4"
+      }
+    }
+  ]
+}
