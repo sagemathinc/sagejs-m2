@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-000734",
+  "title": "Power Series Poly: Power Series Poly operations",
+  "operationCount": 15,
+  "occurrenceCount": 136,
+  "disposition": "bounded-partial-implementation",
+  "sageOracle": {
+    "version": "10.9",
+    "fixture": "sage-10.9-oracle.json",
+    "capture": "capture-sage-10.9.py",
+    "sha256": "022d3952b8238ca6541671f5bafae4a8060654f6c3314f79d0e48ad8c6a51886"
+  },
+  "architecture": {
+    "strategy": "dynamic-python",
+    "nativeBoundary": "existing FLINT polynomial resource bridge",
+    "newDependencies": [],
+    "platformSpecificCode": false
+  },
+  "operationDispositions": [
+    {"id": "op-0077ec6d608de83f96f102ce", "owner": "monomial_coefficients", "occurrences": 4, "status": "implemented"},
+    {"id": "op-07d0a3f370efde2253cbd073", "owner": "_symbolic_", "occurrences": 10, "status": "bounded-symbolic-order-unavailable"},
+    {"id": "op-1599685a313fae346f841725", "owner": "truncate", "occurrences": 3, "status": "implemented"},
+    {"id": "op-20ee19003d4cf79f5a8d3af6", "owner": "_mul_", "occurrences": 2, "status": "implemented"},
+    {"id": "op-262beab444316e38a9cbc038", "owner": "pade", "occurrences": 16, "status": "implemented-nonsingular-exact-systems"},
+    {"id": "op-402fba9df9bea280c3fc95bb", "owner": "_unsafe_mutate", "occurrences": 11, "status": "bounded-immutable-representation"},
+    {"id": "op-5c3dc5275132fd9e9e6481cc", "owner": "integral", "occurrences": 13, "status": "implemented"},
+    {"id": "op-71d285b6aff9f971cc27a124", "owner": "reverse", "occurrences": 53, "status": "implemented-zz-qq-prime-fields"},
+    {"id": "op-729bd5f400f3ec5291b109d9", "owner": "_sub_", "occurrences": 3, "status": "implemented"},
+    {"id": "op-7fd13fc5935a28b9071e7ac5", "owner": "truncate_powerseries", "occurrences": 3, "status": "implemented"},
+    {"id": "op-80a348594a38a4517ad6bdd2", "owner": "_rmul_", "occurrences": 3, "status": "implemented"},
+    {"id": "op-8fabb27c7119b73fd8479eaa", "owner": "polynomial", "occurrences": 3, "status": "implemented"},
+    {"id": "op-9ff5bd16dd13b72aad69b432", "owner": "list", "occurrences": 3, "status": "implemented"},
+    {"id": "op-a35c75f5646cfe2a39c59cff", "owner": "degree", "occurrences": 4, "status": "implemented"},
+    {"id": "op-cb65f6886fad068d83f8b63f", "owner": "valuation", "occurrences": 5, "status": "implemented"}
+  ],
+  "remainingGates": [
+    "No mutable native-series representation for _unsafe_mutate",
+    "No symbolic Order term representation for finite-precision conversion",
+    "Series parents do not yet support nested coefficient rings",
+    "Degenerate Padé systems need Sage rational-reconstruction normalization",
+    "Windows, macOS, and Linux arm64 receipts require CI"
+  ]
+}

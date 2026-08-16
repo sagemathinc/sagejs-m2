@@ -1,0 +1,46 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-power-series-poly",
+  "title": "M2 power series polynomial cluster",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Implement and validate Sage-compatible behavior for all 15 operations in M2 cluster clu-000734 (Power Series Poly), with exact Sage 10.9 oracle evidence and an honest cluster receipt",
+  "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
+  "claims": [
+    "src/baselib/series.py",
+    "test/series.cjs",
+    "docs/sage-compatibility/m2/implementations/clu-000734"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 source: src/sage/rings/power_series_poly.pyx",
+    "M2 frozen cluster clu-000734 and linked assessment evidence"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Exact Sage 10.9 differential fixture for power_series_poly operations",
+      "Focused Sage.js regression tests over the frozen operation surface"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
