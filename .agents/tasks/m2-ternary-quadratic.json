@@ -1,0 +1,47 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-ternary-quadratic",
+  "title": "M2 Ternary Quadratic",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Calibrate frozen M2 cluster clu-003679 (ternary quadratic forms): exact scope, Sage 10.9/provider/native traces, differential and certificate oracles, benchmark/resource envelopes, and either complete architecture-compliant implementation or bounded-feasibility packages",
+  "base_commit": "d840fcbcd333bc095cb76d52b64f8349802f1f02",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-003679/",
+    "upstream-tests/sage/quadratic_forms/ternary_qf/",
+    "bench/ternary-quadratic/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "src/sage/quadratic_forms/ternary.pyx at sha256 31827088a588a05d4c67e2667d53172fc25c4ea6b241c7476f2d2badf787e564",
+    "Dickson, Studies in the Theory of Numbers, pp. 164-171",
+    "Gonzalo Tornaria thesis, Theorem 3.5, p. 34"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "sage"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
