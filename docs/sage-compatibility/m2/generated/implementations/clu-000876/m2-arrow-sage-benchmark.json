@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-arrow-benchmark",
+  "clusterId": "clu-000876",
+  "runtime": "sage-10.9-oracle",
+  "host": {
+    "platform": "linux",
+    "architecture": "x86_64",
+    "python": "3.12.13",
+    "cpuModel": "AMD EPYC 7B13",
+    "logicalCpus": 60
+  },
+  "policy": {
+    "sizes": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "repetitions": 7,
+    "warmup": "one size-10 call after defining the function",
+    "timingBoundary": "in-process construction and len, excluding import",
+    "statistic": "minimum/median/maximum wall nanoseconds"
+  },
+  "measurements": [
+    {
+      "size": 1,
+      "repetitions": 7,
+      "nanoseconds": [
+        11391,
+        10851,
+        9349,
+        8600,
+        8340,
+        8860,
+        8391
+      ],
+      "minimumNanoseconds": 8340,
+      "medianNanoseconds": 8860,
+      "maximumNanoseconds": 11391
+    },
+    {
+      "size": 10,
+      "repetitions": 7,
+      "nanoseconds": [
+        88751,
+        82951,
+        81300,
+        105540,
+        81920,
+        80340,
+        80151
+      ],
+      "minimumNanoseconds": 80151,
+      "medianNanoseconds": 81920,
+      "maximumNanoseconds": 105540
+    },
+    {
+      "size": 100,
+      "repetitions": 7,
+      "nanoseconds": [
+        1030200,
+        903011,
+        852711,
+        840700,
+        853929,
+        851769,
+        852780
+      ],
+      "minimumNanoseconds": 840700,
+      "medianNanoseconds": 852780,
+      "maximumNanoseconds": 1030200
+    },
+    {
+      "size": 1000,
+      "repetitions": 7,
+      "nanoseconds": [
+        9861931,
+        8689960,
+        8786500,
+        8721540,
+        8638400,
+        8550600,
+        45873890
+      ],
+      "minimumNanoseconds": 8550600,
+      "medianNanoseconds": 8721540,
+      "maximumNanoseconds": 45873890
+    }
+  ]
+}

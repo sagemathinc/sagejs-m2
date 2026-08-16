@@ -3,6 +3,8 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
+const arrowOracle = require("../docs/sage-compatibility/m2/fixtures/arrow-sage-10.9.json");
+
 const { createSage } = require("../dist/tools/kernel.js");
 const { plotlyHtmlFallback } = require("../dist/tools/jupyter-kernel.js");
 
@@ -48,6 +50,241 @@ async function main() {
       "Line defined by 2 points",
     );
     assert.equal((await session.evaluate("g[0][1]")).repr, "(1.0, 1.0)");
+
+    const straightArrow = await session.evaluate(
+      "arrow((0,1), (2,3), width=5, head=2)",
+    );
+    assert.equal(straightArrow.repr, "Graphics object consisting of 1 graphics primitive");
+    assert.equal(straightArrow.display?.data.data[0].line.width, 5);
+    assert.deepEqual(straightArrow.display?.data.data[0].marker.size, [10, 10]);
+    assert.deepEqual(straightArrow.display?.data.data[0].marker.symbol, [
+      "arrow",
+      "arrow",
+    ]);
+    assert.deepEqual(straightArrow.display?.data.data[0].marker.angle, [225, 45]);
+    assert.equal(
+      (await session.evaluate("arrow((0,1), (2,3))[0]")).repr,
+      arrowOracle.facts.directArrowRepr,
+    );
+    assert.equal(
+      (await session.evaluate("arrow((0,1), (2,3))[0]._repr_()"))
+        .repr,
+      `'${arrowOracle.facts.directArrowRepr}'`,
+    );
+    assert.equal(
+      (await session.evaluate("type(arrow((0,1), (2,3))[0])")).repr,
+      "<class 'sage.plot.arrow.Arrow'>",
+    );
+    assert.equal(
+      Number(
+        (
+          await session.evaluate(
+            "arrow((1,5), (-2,3))[0].get_minmax_data()['xmin']",
+          )
+        ).repr,
+      ),
+      arrowOracle.facts.straightMinmax.xmin,
+    );
+    assert.deepEqual(
+      JSON.parse(
+        (
+          await session.evaluate(
+            "d=arrow((1,5),(-2,3))[0].get_minmax_data(); " +
+              "[d[k] for k in ('xmin','xmax','ymin','ymax')]",
+          )
+        ).repr,
+      ),
+      ["xmin", "xmax", "ymin", "ymax"].map(
+        (key) => arrowOracle.facts.straightMinmax[key],
+      ),
+    );
+    assert.equal(
+      (
+        await session.evaluate(
+          "sorted(arrow((0,0),(1,1))[0]._allowed_options().keys())",
+        )
+      ).repr,
+      `[${arrowOracle.facts.straightAllowedOptions.map((name) => `'${name}'`).join(", ")}]`,
+    );
+    for (const [name, description] of Object.entries(
+      arrowOracle.facts.straightAllowedOptionDescriptions,
+    )) {
+      assert.equal(
+        (
+          await session.evaluate(
+            `arrow((0,0),(1,1))[0]._allowed_options()[${JSON.stringify(name)}] == ${JSON.stringify(description)}`,
+          )
+        ).repr,
+        "True",
+      );
+    }
+    const arrowOptions = await session.evaluate(
+      "arrow((0,0),(1,1), width=20, arrowsize=15, arrowshorten=10, " +
+        "legend_label='up', legend_color='purple')",
+    );
+    assert.deepEqual(arrowOptions.display?.data.data[0].marker.size, [0, 30]);
+    assert.deepEqual(arrowOptions.display?.data.data[0].marker.standoff, [5, 5]);
+    assert.equal(
+      arrowOptions.display?.data.data[0].meta.sagejsArrow.legendColor,
+      "purple",
+    );
+    assert.equal(
+      (await session.evaluate("arrow((0,0),(1,1), width=20).plotly()['data'][0]['marker']['size']"))
+        .repr,
+      "[0, 10.0]",
+    );
+    assert.equal(
+      (await session.evaluate("arrow((0,0),(1,1), hue=0.5).plotly()['data'][0]['line']['color']"))
+        .repr,
+      "'rgb(0,255,255)'",
+    );
+    assert.equal(
+      (await session.evaluate("arrow2d((0,0),(1,1), frame=True).get_extra_kwds()['frame']"))
+        .repr,
+      "True",
+    );
+    assert.equal(
+      (await session.evaluate("arrow((0,0),(1,1), legend_label='up').legend()"))
+        .repr,
+      "True",
+    );
+    assert.equal(
+      Number(
+        (
+          await session.evaluate(
+            "arrow((0,0),(1,1), alpha=.5, legend_label='up')[0]" +
+              "._plot3d_options()['opacity']",
+          )
+        ).repr,
+      ),
+      0.5,
+    );
+    await assert.rejects(
+      session.evaluate("arrow((0,0),(1,1), arrowsize=15)[0].plot3d()"),
+      /Unknown plot3d equivalent for arrowsize/,
+    );
+    await assert.rejects(
+      session.evaluate("arrow2d((0,0), None)"),
+      /requires either both headpoint and tailpoint or a path parameter/,
+    );
+    await assert.rejects(
+      session.evaluate("arrow((0,0),(1,1), head=3).plotly()"),
+      /head parameter must be one of 0 .* 1 .* or 2/,
+    );
+    assert.equal(
+      (await session.evaluate("len(arrow2d(headpoint=None, tailpoint=None))"))
+        .repr,
+      "0",
+    );
+
+    const curveArrow = await session.evaluate(
+      "arrow(path=[[(0,0),(.5,.5),(1,0)],[(.5,1),(0,0)]])",
+    );
+    assert.equal(
+      curveArrow.repr,
+      "Graphics object consisting of 1 graphics primitive",
+    );
+    assert.ok(curveArrow.display?.data.data[0].x.length > 40);
+    assert.equal(
+      (
+        await session.evaluate(
+          "arrow(path=[[(0,0),(.5,.5),(1,0)],[(.5,1),(0,0)]])[0]",
+        )
+      ).repr,
+      arrowOracle.facts.curveArrowRepr,
+    );
+    assert.equal(
+      (
+        await session.evaluate(
+          "arrow(path=[[(0,0),(.5,.5),(1,0)],[(.5,1),(0,0)]])[0]._repr_()",
+        )
+      ).repr,
+      `'${arrowOracle.facts.curveArrowRepr}'`,
+    );
+    assert.equal(
+      (
+        await session.evaluate(
+          "arrow(path=[[(0,0),(.5,.5),(1,0)]])[0].get_minmax_data()['xmax']",
+        )
+      ).repr,
+      "1.0",
+    );
+    assert.equal(
+      (
+        await session.evaluate(
+          "arrow(path=[[(0,0),(.5,.5),(1,0)],[(.5,1),(0,0)]])[0].codes",
+        )
+      ).repr,
+      `[${arrowOracle.facts.curveCodes.join(", ")}]`,
+    );
+    assert.equal(
+      (
+        await session.evaluate(
+          "sorted(arrow(path=[[(0,0),(1,1)]])[0]._allowed_options().keys())",
+        )
+      ).repr,
+      `[${arrowOracle.facts.curveAllowedOptions.map((name) => `'${name}'`).join(", ")}]`,
+    );
+    for (const [name, description] of Object.entries(
+      arrowOracle.facts.curveAllowedOptionDescriptions,
+    )) {
+      assert.equal(
+        (
+          await session.evaluate(
+            `arrow(path=[[(0,0),(1,1)]])[0]._allowed_options()[${JSON.stringify(name)}] == ${JSON.stringify(description)}`,
+          )
+        ).repr,
+        "True",
+      );
+    }
+    assert.deepEqual(
+      JSON.parse(
+        (
+          await session.evaluate(
+            "b=arrow(path=[[(0,0),(.5,.5),(1,0)],[(.5,1),(0,0)]])[0]; " +
+              "[[float(p[0]),float(p[1])] for p in b.vertices]",
+          )
+        ).repr,
+      ),
+      arrowOracle.facts.curveVertices,
+    );
+    assert.deepEqual(
+      JSON.parse(
+        (
+          await session.evaluate(
+            "d=arrow(path=[[(0,0),(.5,.5),(1,0)],[(.5,1),(0,0)]])[0]" +
+              ".get_minmax_data(); [d[k] for k in ('xmin','xmax','ymin','ymax')]",
+          )
+        ).repr,
+      ),
+      ["xmin", "xmax", "ymin", "ymax"].map(
+        (key) => arrowOracle.facts.curveMinmax[key],
+      ),
+    );
+    assert.equal(
+      (
+        await session.evaluate(
+          "arrow(path=[[(0,0),(1,1)]], arrowsize=15).plotly()['data'][0]['marker']['size'][-1]",
+        )
+      ).repr,
+      "30.0",
+    );
+
+    const promotedArrow = await session.evaluate("arrow((0,0,1), (1,2,3))");
+    assert.equal(promotedArrow.display?.data.data[0].type, "scatter3d");
+    assert.equal(promotedArrow.display?.data.data.length, 2);
+    const promotedVectorArrow = await session.evaluate(
+      "arrow(vector([0,0,1]), vector([1,2,3]))",
+    );
+    assert.equal(promotedVectorArrow.display?.data.data[0].type, "scatter3d");
+    const primitiveArrow3d = await session.evaluate(
+      "arrow((0,0), (1,2), width=5)[0].plot3d(3,4)",
+    );
+    assert.equal(
+      primitiveArrow3d.display?.data.data[0].line.width,
+      arrowOracle.facts.straightPlot3dThickness,
+    );
+    assert.deepEqual(primitiveArrow3d.display?.data.data[0].z, [3, 4]);
 
     const sampled = await session.evaluate(
       [

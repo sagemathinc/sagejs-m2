@@ -218,6 +218,8 @@ def _point_pair(point_value: Any) -> tuple[float, float]:
         return float(point_value[0]), float(point_value[1])
     if hasattr(point_value, "__getitem__"):
         try:
+            if hasattr(point_value, "__len__") and len(point_value) != 2:
+                raise ValueError("points must have exactly two coordinates")
             get_item = point_value.__getitem__
             return float(get_item(0)), float(get_item(1))
         except Exception:
@@ -406,31 +408,359 @@ class Line(GraphicPrimitive):
         return trace
 
 
-@runtime.sequence_class
-class Arrow(Line):
+class Arrow(GraphicPrimitive):
     """A directed line segment between two points."""
 
+    def __init__(
+        self,
+        xtail: Any,
+        ytail: Any,
+        xhead: Any,
+        yhead: Any,
+        options: dict[str, Any],
+    ) -> None:
+        self.xtail = float(xtail)
+        self.ytail = float(ytail)
+        self.xhead = float(xhead)
+        self.yhead = float(yhead)
+        GraphicPrimitive.__init__(self, options)
+
     def __repr__(self) -> str:
-        return "Arrow from " + str(self[0]) + " to " + str(self[1])
+        return f"Arrow from ({self.xtail},{self.ytail}) to ({self.xhead},{self.yhead})"
 
     __str__ = __repr__
     toString = __repr__
 
+    def _repr_(self) -> str:
+        return self.__repr__()
+
+    def get_minmax_data(self) -> dict[str, float]:
+        return {
+            "xmin": min(self.xtail, self.xhead),
+            "xmax": max(self.xtail, self.xhead),
+            "ymin": min(self.ytail, self.yhead),
+            "ymax": max(self.ytail, self.yhead),
+        }
+
+    def _allowed_options(self) -> Any:
+        return runtime.scope_dict(
+            _native_record(
+                width="The width of the shaft of the arrow, in points.",
+                rgbcolor="The color as an RGB tuple.",
+                hue="The color given as a hue.",
+                arrowshorten="The length in points to shorten the arrow.",
+                arrowsize="The size of the arrowhead",
+                thickness="The thickness of the arrow.",
+                legend_label="The label for this item in the legend.",
+                legend_color="The color of the legend text.",
+                zorder="2-d only: The layer level in which to draw",
+                head=(
+                    "2-d only: Which end of the path to draw the head "
+                    "(one of 0 (start), 1 (end) or 2 (both)"
+                ),
+                linestyle=(
+                    "2d only: The style of the line, which is one of 'dashed', "
+                    "'dotted', 'solid', 'dashdot', or '--', ':', '-', '-.', "
+                    "respectively."
+                ),
+            )
+        )
+
+    def _plot3d_options(self, options: Any = None) -> dict[str, Any]:
+        converted = self.options() if options is None else _copy_options(options)
+        result = {}
+        if _option_has(converted, "width"):
+            result["thickness"] = _option_pop(converted, "width")
+        for name in ("zorder", "head", "linestyle"):
+            _option_pop(converted, name)
+        if _option_has(converted, "rgbcolor"):
+            result["rgbcolor"] = _option_pop(converted, "rgbcolor")
+        if _option_has(converted, "alpha"):
+            result["opacity"] = _option_pop(converted, "alpha")
+        for name in ("legend_color", "legend_label"):
+            _option_pop(converted, name)
+        unknown = runtime.object.keys(converted)
+        if len(unknown):
+            raise NotImplementedError(
+                "Unknown plot3d equivalent for " + ", ".join(unknown)
+            )
+        return result
+
+    def plot3d(self, ztail: Any = 0, zhead: Any = 0, **options: Any) -> Any:
+        from graphics3d import line3d
+
+        converted = self._plot3d_options()
+        _option_update(converted, options)
+        return line3d(
+            [
+                (self.xtail, self.ytail, float(ztail)),
+                (self.xhead, self.yhead, float(zhead)),
+            ],
+            arrow_head=True,
+            **converted,
+        )
+
     def _plotly_trace(self) -> Any:
-        trace = Line._plotly_trace(self)
+        trace = Line(
+            [self.xtail, self.xhead],
+            [self.ytail, self.yhead],
+            self._options,
+        )._plotly_trace()
         width = float(_option_get(self._options, "width", 2))
+        arrowsize = float(_option_get(self._options, "arrowsize", 5))
+        shorten = float(_option_get(self._options, "arrowshorten", 0)) / 2.0
+        head = int(_option_get(self._options, "head", 1))
+        marker_size = max(1.0, arrowsize * 2.0)
+        end_angle = (
+            runtime.math.atan2(
+                self.xhead - self.xtail,
+                self.yhead - self.ytail,
+            )
+            * 180.0
+            / _PI
+        )
+        angles = [(end_angle + 180.0) % 360.0, end_angle]
+        if head == 0:
+            symbols = ["arrow", "circle"]
+            sizes = [marker_size, 0]
+        elif head == 1:
+            symbols = ["circle", "arrow"]
+            sizes = [0, marker_size]
+        elif head == 2:
+            symbols = ["arrow", "arrow"]
+            sizes = [marker_size, marker_size]
+        else:
+            raise KeyError(
+                "head parameter must be one of 0 (start), 1 (end) or 2 (both)"
+            )
+        runtime.reflect.set(runtime.reflect.get(trace, "line"), "width", width)
         runtime.reflect.set(trace, "mode", "lines+markers")
         runtime.reflect.set(
             trace,
             "marker",
             _native_record(
                 color=_color_value(_option_get(self._options, "rgbcolor", [0, 0, 1])),
-                size=[0, max(6, width * 4)],
-                symbol=["circle", "arrow"],
-                angleref="previous",
+                size=sizes,
+                symbol=symbols,
+                standoff=[shorten, shorten],
+                angle=angles,
+                angleref="up",
+            ),
+        )
+        runtime.reflect.set(
+            trace,
+            "meta",
+            _native_record(
+                sagejsArrow=_native_record(
+                    arrowshorten=shorten * 2.0,
+                    arrowsize=arrowsize,
+                    head=head,
+                    legendColor=_option_get(self._options, "legend_color"),
+                    renderer="plotly",
+                )
             ),
         )
         return trace
+
+    def _render_on_subplot(self, subplot: Any) -> Any:
+        """Render through Sage.js's Plotly subplot boundary."""
+        trace = self._plotly_trace()
+        add_trace = runtime.reflect.get(subplot, "add_trace")
+        if runtime.jstype(add_trace) == "function":
+            runtime.reflect.apply(add_trace, subplot, [trace])
+        return trace
+
+
+class CurveArrow(GraphicPrimitive):
+    """An arrow following one or more quadratic or cubic Bézier segments."""
+
+    def __init__(self, path: Any, options: dict[str, Any]) -> None:
+        normalized = [
+            [runtime.math_tuple([point[0], point[1]]) for point in curve]
+            for curve in path
+        ]
+        if not normalized or not normalized[0]:
+            raise ValueError("an arrow path must contain at least one point")
+        self.path = normalized
+        self.vertices = []
+        for curve in normalized:
+            self.vertices.extend(curve)
+        self.codes = [1] + [len(normalized[0])] * (len(normalized[0]) - 1)
+        for curve in normalized[1:]:
+            self.codes.extend([len(curve) + 1] * len(curve))
+        sampled = self._sample_path()
+        self.xdata = [point[0] for point in sampled]
+        self.ydata = [point[1] for point in sampled]
+        GraphicPrimitive.__init__(self, options)
+
+    def _sample_path(self) -> list[Any]:
+        sampled = [
+            runtime.math_tuple([float(self.path[0][0][0]), float(self.path[0][0][1])])
+        ]
+        current = self.path[0][0]
+        segments = [self.path[0][1:]]
+        segments.extend(self.path[1:])
+        for controls in segments:
+            if len(controls) == 1:
+                sampled.append(
+                    runtime.math_tuple([float(controls[0][0]), float(controls[0][1])])
+                )
+            elif len(controls) == 2:
+                control, end = controls
+                current_x = float(current[0])
+                current_y = float(current[1])
+                control_x = float(control[0])
+                control_y = float(control[1])
+                end_x = float(end[0])
+                end_y = float(end[1])
+                for index in range(1, 25):
+                    t = index / 24.0
+                    u = 1.0 - t
+                    sampled.append(
+                        runtime.math_tuple(
+                            [
+                                u * u * current_x
+                                + 2 * u * t * control_x
+                                + t * t * end_x,
+                                u * u * current_y
+                                + 2 * u * t * control_y
+                                + t * t * end_y,
+                            ]
+                        )
+                    )
+            elif len(controls) == 3:
+                control1, control2, end = controls
+                current_x = float(current[0])
+                current_y = float(current[1])
+                control1_x = float(control1[0])
+                control1_y = float(control1[1])
+                control2_x = float(control2[0])
+                control2_y = float(control2[1])
+                end_x = float(end[0])
+                end_y = float(end[1])
+                for index in range(1, 25):
+                    t = index / 24.0
+                    u = 1.0 - t
+                    sampled.append(
+                        runtime.math_tuple(
+                            [
+                                u**3 * current_x
+                                + 3 * u * u * t * control1_x
+                                + 3 * u * t * t * control2_x
+                                + t**3 * end_x,
+                                u**3 * current_y
+                                + 3 * u * u * t * control1_y
+                                + 3 * u * t * t * control2_y
+                                + t**3 * end_y,
+                            ]
+                        )
+                    )
+            else:
+                raise ValueError("Bézier arrow segments must have 1 to 3 vertices")
+            current = controls[-1]
+        return sampled
+
+    def __repr__(self) -> str:
+        return f"CurveArrow from {self.path[0][0]} to {self.path[-1][-1]}"
+
+    __str__ = __repr__
+    toString = __repr__
+
+    def _repr_(self) -> str:
+        return self.__repr__()
+
+    def get_minmax_data(self) -> dict[str, float]:
+        xvalues = [float(point[0]) for point in self.vertices]
+        yvalues = [float(point[1]) for point in self.vertices]
+        return {
+            "xmin": min(xvalues),
+            "xmax": max(xvalues),
+            "ymin": min(yvalues),
+            "ymax": max(yvalues),
+        }
+
+    def _allowed_options(self) -> Any:
+        allowed = _copy_options(Arrow(0, 0, 1, 1, {})._allowed_options())
+        _option_pop(allowed, "arrowshorten")
+        allowed["arrowstyle"] = "todo"
+        return runtime.scope_dict(allowed)
+
+    def _plotly_trace(self) -> Any:
+        trace = Line(self.xdata, self.ydata, self._options)._plotly_trace()
+        width = float(_option_get(self._options, "width", 2))
+        arrowsize = float(_option_get(self._options, "arrowsize", 5))
+        head = int(_option_get(self._options, "head", 1))
+        symbols = ["circle"] * len(self.xdata)
+        sizes = [0.0] * len(self.xdata)
+        angles = [0.0] * len(self.xdata)
+        arrow_size = max(1.0, arrowsize * 2.0)
+        start_angle = (
+            runtime.math.atan2(
+                float(self.xdata[0]) - float(self.xdata[1]),
+                float(self.ydata[0]) - float(self.ydata[1]),
+            )
+            * 180.0
+            / _PI
+        )
+        end_angle = (
+            runtime.math.atan2(
+                float(self.xdata[-1]) - float(self.xdata[-2]),
+                float(self.ydata[-1]) - float(self.ydata[-2]),
+            )
+            * 180.0
+            / _PI
+        )
+        angles[0] = start_angle
+        angles[-1] = end_angle
+        if head in (0, 2):
+            symbols[0] = "arrow"
+            sizes[0] = arrow_size
+        if head in (1, 2):
+            symbols[-1] = "arrow"
+            sizes[-1] = arrow_size
+        if head not in (0, 1, 2):
+            raise KeyError(
+                "head parameter must be one of 0 (start), 1 (end) or 2 (both)"
+            )
+        runtime.reflect.set(runtime.reflect.get(trace, "line"), "width", width)
+        runtime.reflect.set(trace, "mode", "lines+markers")
+        runtime.reflect.set(
+            trace,
+            "marker",
+            _native_record(
+                color=_color_value(_option_get(self._options, "rgbcolor", [0, 0, 1])),
+                size=sizes,
+                symbol=symbols,
+                angle=angles,
+                angleref="up",
+            ),
+        )
+        runtime.reflect.set(
+            trace,
+            "meta",
+            _native_record(
+                sagejsArrow=_native_record(
+                    arrowsize=arrowsize,
+                    head=head,
+                    legendColor=_option_get(self._options, "legend_color"),
+                    renderer="plotly",
+                )
+            ),
+        )
+        return trace
+
+    def _render_on_subplot(self, subplot: Any) -> Any:
+        trace = self._plotly_trace()
+        add_trace = runtime.reflect.get(subplot, "add_trace")
+        if runtime.jstype(add_trace) == "function":
+            runtime.reflect.apply(add_trace, subplot, [trace])
+        return trace
+
+
+Arrow.__module__ = "sage.plot.arrow"
+CurveArrow.__module__ = "sage.plot.arrow"
+runtime.set_class_repr(Arrow, "<class 'sage.plot.arrow.Arrow'>")
+runtime.set_class_repr(CurveArrow, "<class 'sage.plot.arrow.CurveArrow'>")
 
 
 @runtime.sequence_class
@@ -2439,36 +2769,83 @@ def hyperbolic_regular_polygon(
     return hyperbolic_polygon(vertices, model="UHP", **options)
 
 
-def arrow(
-    tailpoint: Any,
-    headpoint: Any,
+def arrow2d(
+    tailpoint: Any = None,
+    headpoint: Any = None,
+    path: Any = None,
     **options: Any,
 ) -> Graphics:
-    """Return a directed line segment from `tailpoint` to `headpoint`."""
+    """Return a two-dimensional straight or Bézier-path arrow."""
     options = _copy_options(options)
-    tail = _point_pair(tailpoint)
-    head = _point_pair(headpoint)
     defaults = {
-        "alpha": 1,
         "rgbcolor": [0, 0, 1],
-        "thickness": 1,
         "width": 2,
-        "linestyle": "-",
+        "zorder": 2,
+        "head": 1,
+        "linestyle": "solid",
+        "legend_label": None,
+        "legend_color": None,
     }
     if _option_has(options, "color") and not _option_has(options, "rgbcolor"):
         options["rgbcolor"] = _option_pop(options, "color")
+    if _option_has(options, "hue"):
+        hue_value = _option_pop(options, "hue")
+        if isinstance(hue_value, (list, tuple)):
+            if len(hue_value) == 2:
+                options["rgbcolor"] = hue(hue_value[0], hue_value[1])
+            elif len(hue_value) == 3:
+                options["rgbcolor"] = hue(
+                    hue_value[0],
+                    hue_value[1],
+                    hue_value[2],
+                )
+            else:
+                raise ValueError("hue must be a number or a sequence of length 2 or 3")
+        else:
+            options["rgbcolor"] = hue(hue_value)
     _option_update(defaults, options)
     graphics_options = _graphics_options(defaults)
     graphic = Graphics()
     graphic.set_extra_kwds(graphics_options)
-    graphic.add_primitive(
-        Arrow(
-            [tail[0], head[0]],
-            [tail[1], head[1]],
-            defaults,
+    if tailpoint is not None and headpoint is not None:
+        tail = _point_pair(tailpoint)
+        head = _point_pair(headpoint)
+        graphic.add_primitive(
+            Arrow(
+                tail[0],
+                tail[1],
+                head[0],
+                head[1],
+                defaults,
+            )
         )
-    )
+    elif path is not None:
+        graphic.add_primitive(CurveArrow(path, defaults))
+    elif tailpoint is None and headpoint is None:
+        return graphic
+    else:
+        raise TypeError(
+            "arrow requires either both headpoint and tailpoint or a path parameter"
+        )
+    if _option_get(defaults, "legend_label"):
+        graphic.legend(True)
     return graphic
+
+
+def arrow(
+    tailpoint: Any = None,
+    headpoint: Any = None,
+    **options: Any,
+) -> Any:
+    """Return a two- or three-dimensional arrow according to its points."""
+    try:
+        return arrow2d(tailpoint, headpoint, **options)
+    except ValueError:
+        if _option_has(options, "path"):
+            raise
+        from graphics3d import arrow3d
+
+        return arrow3d(tailpoint, headpoint, **options)
 
 
 def point(points: Any, **options: Any) -> Graphics:
@@ -5039,7 +5416,6 @@ def list_plot_semilogy(
 
 
 line2d = line
-arrow2d = arrow
 point2d = point
 polygon2d = polygon
 

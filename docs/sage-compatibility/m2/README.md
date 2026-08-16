@@ -111,3 +111,30 @@ python3 docs/sage-compatibility/m2/generate-pilot-assessments.py \
   --output-directory docs/sage-compatibility/m2/generated/assessments \
   --check
 ```
+
+## First implementation lane
+
+Implementation has started with plotting cluster `clu-000876`, the 15-operation
+`sage.plot.arrow` surface. Sage.js now has separate `Arrow` and `CurveArrow`
+primitives, Sage-compatible construction, representation, bounds and option
+translation, 2D/3D dispatch, and a Plotly rendering adapter for straight and
+Bézier arrows. The checked-in Sage 10.9 oracle fixture records exact semantic
+facts for all 15 selected operation families, and the focused graphics test
+checks those facts together with adversarial head, endpoint, hue, legend,
+show-option, and 3D cases.
+
+This cluster is not yet an accepted M2 implementation. Plotly does not provide
+matplotlib's exact pixel-space `FancyArrowPatch` contract: `arrowshorten`
+currently offsets arrowhead markers but cannot shorten the whole scatter shaft,
+and per-item `legend_color` is retained as semantic metadata rather than drawn
+as a distinct legend-label color. Those renderer-boundary differences are
+explicit review items. Native Windows x64 validation is also pending.
+
+The two benchmark receipts under
+[`generated/implementations/clu-000876/`](generated/implementations/clu-000876/)
+preserve a shared construction-size ladder on the dedicated AMD EPYC worker.
+They deliberately support no Sage-versus-Sage.js speed ratio: Sage.js measures
+a warm kernel `session.evaluate` round trip, whereas the Sage oracle measures
+in-process construction. A follow-up implementation receipt binds the exact
+cluster frame, validation commands, platform evidence, and these non-comparable
+observations before any final disposition changes.

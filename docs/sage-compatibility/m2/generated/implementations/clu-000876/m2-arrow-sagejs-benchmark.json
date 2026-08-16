@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-arrow-benchmark",
+  "clusterId": "clu-000876",
+  "runtime": "sagejs-node",
+  "host": {
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v26.5.1",
+    "cpuModel": "AMD EPYC 7B13",
+    "logicalCpus": 60
+  },
+  "policy": {
+    "sizes": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "repetitions": 7,
+    "warmup": "one size-10 call after defining the function",
+    "timingBoundary": "session.evaluate round trip with a warm persistent kernel",
+    "statistic": "minimum/median/maximum wall nanoseconds"
+  },
+  "measurements": [
+    {
+      "size": 1,
+      "repetitions": 7,
+      "nanoseconds": [
+        7136711,
+        7016260,
+        6287209,
+        6299780,
+        6654980,
+        6159730,
+        6209030
+      ],
+      "minimumNanoseconds": 6159730,
+      "medianNanoseconds": 6299780,
+      "maximumNanoseconds": 7136711
+    },
+    {
+      "size": 10,
+      "repetitions": 7,
+      "nanoseconds": [
+        7428040,
+        6940920,
+        7387280,
+        6979320,
+        6903780,
+        6563530,
+        7181070
+      ],
+      "minimumNanoseconds": 6563530,
+      "medianNanoseconds": 6979320,
+      "maximumNanoseconds": 7428040
+    },
+    {
+      "size": 100,
+      "repetitions": 7,
+      "nanoseconds": [
+        21928410,
+        17502960,
+        18038260,
+        20097660,
+        15238379,
+        12756840,
+        13956711
+      ],
+      "minimumNanoseconds": 12756840,
+      "medianNanoseconds": 17502960,
+      "maximumNanoseconds": 21928410
+    },
+    {
+      "size": 1000,
+      "repetitions": 7,
+      "nanoseconds": [
+        80055260,
+        88766249,
+        101140929,
+        80586899,
+        68502690,
+        69761080,
+        70236729
+      ],
+      "minimumNanoseconds": 68502690,
+      "medianNanoseconds": 80055260,
+      "maximumNanoseconds": 101140929
+    }
+  ]
+}
