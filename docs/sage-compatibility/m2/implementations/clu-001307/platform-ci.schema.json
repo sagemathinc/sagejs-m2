@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-plot-misc-platform-ci-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "provider", "repository", "review", "run", "testedReceipts", "jobs"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-plot-misc-platform-ci-receipt"},
+    "clusterId": {"const": "clu-001307"},
+    "provider": {"const": "github-actions"},
+    "repository": {"const": "sagemathinc/sagejs"},
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision", "reviewer", "reviewedTip", "reviewedSemanticTip", "integratedSemanticCommit", "integratedEvidenceCommit"],
+      "properties": {
+        "decision": {"const": "approved-implementation-complete-platform-pending"},
+        "reviewer": {"const": "/root/review_plot_misc_final"},
+        "reviewedTip": {"$ref": "#/$defs/commit"}, "reviewedSemanticTip": {"$ref": "#/$defs/commit"},
+        "integratedSemanticCommit": {"$ref": "#/$defs/commit"}, "integratedEvidenceCommit": {"$ref": "#/$defs/commit"}
+      }
+    },
+    "run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "number", "event", "headBranch", "headSha", "name", "status", "conclusion", "url", "createdAt", "startedAt", "updatedAt"],
+      "properties": {
+        "id": {"const": 31954166662}, "number": {"const": 4}, "event": {"const": "push"},
+        "headBranch": {"const": "agent/sage-compatibility-m2-pilot"}, "headSha": {"const": "306c7cb284b383876e44d316c466968033a475d0"},
+        "name": {"const": "M2 plot-misc platform validation"}, "status": {"const": "completed"}, "conclusion": {"const": "success"},
+        "url": {"const": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662"},
+        "createdAt": {"$ref": "#/$defs/time"}, "startedAt": {"$ref": "#/$defs/time"}, "updatedAt": {"$ref": "#/$defs/time"}
+      }
+    },
+    "testedReceipts": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/gitReceipt"}},
+    "jobs": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/job"}}
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "time": {"type": "string", "format": "date-time"},
+    "gitReceipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "bytes": {"type": "integer", "minimum": 1}, "sha256": {"$ref": "#/$defs/sha256"}, "gitBlob": {"$ref": "#/$defs/commit"}}
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "number", "status", "conclusion"],
+      "properties": {"name": {"type": "string"}, "number": {"type": "integer", "minimum": 1}, "status": {"const": "completed"}, "conclusion": {"const": "success"}}
+    },
+    "job": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "status", "conclusion", "url", "startedAt", "completedAt", "requiredSteps"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1}, "name": {"type": "string"}, "status": {"const": "completed"}, "conclusion": {"const": "success"},
+        "url": {"type": "string", "pattern": "^https://github\\.com/sagemathinc/sagejs/actions/runs/31954166662/job/[0-9]+$"},
+        "startedAt": {"$ref": "#/$defs/time"}, "completedAt": {"$ref": "#/$defs/time"},
+        "requiredSteps": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/step"}}
+      }
+    }
+  }
+}

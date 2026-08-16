@@ -48,10 +48,12 @@ same input sizes, seven repetitions, and the same setup-plus-evaluation work.
 
 The implementation adds no native code, dependencies, persistent caches, or
 large runtime allocations. Its storage cost is the source, focused tests, and
-small JSON evidence in this directory. Linux x64 is measured on `compute-vm`;
-the code uses only existing portable baselib/runtime primitives and requires
-normal Windows, Linux ARM64, and macOS ARM64 CI validation before final
-acceptance. The evidence therefore keeps the final disposition pending.
+small JSON evidence in this directory. Linux x64 and native Windows x64 passed
+the exact focused, strict, authority, and architecture gates in GitHub Actions
+run 31954166662. `platform-ci.json` binds the run, jobs, step numbers, workflow,
+tested Git blobs, review-to-integration equality, and ancestry. Linux ARM64 and
+macOS ARM64 remain pending under this lane's four-platform policy, so the final
+disposition remains pending.
 
 On the dedicated AMD EPYC VM, median Sage timings at 10, 100, 1,000, and
 10,000 samples were 0.320, 0.378, 1.436, and 12.244 ms. Sage.js medians at the

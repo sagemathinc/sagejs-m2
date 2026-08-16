@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-plot-misc-platform-ci-receipt",
+  "clusterId": "clu-001307",
+  "provider": "github-actions",
+  "repository": "sagemathinc/sagejs",
+  "review": {
+    "decision": "approved-implementation-complete-platform-pending",
+    "reviewer": "/root/review_plot_misc_final",
+    "reviewedTip": "fb0103035a191f5435736d35ad2d0286d374438f",
+    "reviewedSemanticTip": "a211674cff1b7e03728663e2c2365cdd92ae7494",
+    "integratedSemanticCommit": "bffedcce5e3dee5078609f346180814db79db429",
+    "integratedEvidenceCommit": "d840fcbcd333bc095cb76d52b64f8349802f1f02"
+  },
+  "run": {
+    "id": 31954166662,
+    "number": 4,
+    "event": "push",
+    "headBranch": "agent/sage-compatibility-m2-pilot",
+    "headSha": "306c7cb284b383876e44d316c466968033a475d0",
+    "name": "M2 plot-misc platform validation",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662",
+    "createdAt": "2026-08-16T14:56:27Z",
+    "startedAt": "2026-08-16T14:56:27Z",
+    "updatedAt": "2026-08-16T15:04:57Z"
+  },
+  "testedReceipts": [
+    {"path": ".github/workflows/m2-plot-misc.yml", "bytes": 5354, "sha256": "e57e7a50c67b7fbda0d047cc310af7ae4b7480887d83e8f6d48955411361c4bf", "gitBlob": "7c6b3f98866473f138bb9024c1ae1e35b714a851"},
+    {"path": "src/baselib/graphics.py", "bytes": 201411, "sha256": "048f1c6bf5701739bcda09117b497053b19f2cf91338ea4e3f7522ed3ab75ed7", "gitBlob": "4eb4f3a7e0a9f06db3b0bc927d558d673be4acf6"},
+    {"path": "docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs", "bytes": 7061, "sha256": "1d8ce04c32dc6c921bc8330c3fe0d4f665591286a17ab179ab3f7e7829d3312b", "gitBlob": "c0c23aab7b7e5e235521ec5d87884c8d6a2e3bba"},
+    {"path": "docs/sage-compatibility/m2/implementations/clu-001307/scope.json", "bytes": 5342, "sha256": "b359d66c408a3797b423413dad407cfe602a0dada4dc8b0a160050957b090c53", "gitBlob": "971cd72145f6e25953973696042b9563936239b4"},
+    {"path": "architecture/package-graph.json", "bytes": 13087, "sha256": "09870cfafad04e96b3909749316f58b1bb726c08e9f3969da68514da3390cf93", "gitBlob": "0b3f8e4b01b0977f41be22407cce79a85d7bcd7a"},
+    {"path": "pyrightconfig.json", "bytes": 5029, "sha256": "bfe7ec2b200e66a891f26b76b32a1033726597bdefe46c81970c5a0944214cc3", "gitBlob": "9b30a078c5b1caf8117a9add648f849f157d7103"}
+  ],
+  "jobs": [
+    {
+      "id": 95182141648,
+      "name": "Plot misc semantics (linux-x64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662/job/95182141648",
+      "startedAt": "2026-08-16T14:56:45Z",
+      "completedAt": "2026-08-16T15:02:21Z",
+      "requiredSteps": [
+        {"name": "Build current source", "number": 12, "status": "completed", "conclusion": "success"},
+        {"name": "Validate strict mathematical source", "number": 13, "status": "completed", "conclusion": "success"},
+        {"name": "Run the plot-misc differential test", "number": 14, "status": "completed", "conclusion": "success"},
+        {"name": "Verify exact plot-misc authority", "number": 15, "status": "completed", "conclusion": "success"},
+        {"name": "Verify package ownership and architecture budgets", "number": 16, "status": "completed", "conclusion": "success"}
+      ]
+    },
+    {
+      "id": 95182141650,
+      "name": "Plot misc semantics (windows-x64-native)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662/job/95182141650",
+      "startedAt": "2026-08-16T14:56:45Z",
+      "completedAt": "2026-08-16T15:04:56Z",
+      "requiredSteps": [
+        {"name": "Build current source", "number": 12, "status": "completed", "conclusion": "success"},
+        {"name": "Validate strict mathematical source", "number": 13, "status": "completed", "conclusion": "success"},
+        {"name": "Run the plot-misc differential test", "number": 14, "status": "completed", "conclusion": "success"},
+        {"name": "Verify exact plot-misc authority", "number": 15, "status": "completed", "conclusion": "success"},
+        {"name": "Verify package ownership and architecture budgets", "number": 16, "status": "completed", "conclusion": "success"}
+      ]
+    }
+  ]
+}
