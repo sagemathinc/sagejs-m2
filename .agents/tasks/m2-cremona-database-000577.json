@@ -34,7 +34,28 @@
     "pnpm test:native",
     "pnpm bench:elliptic-curves"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-000577/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.635,
+      "started_at": "2026-08-16T15:52:20.720Z",
+      "commit": "c9209574faac94759b07bfcf5ab204e1e5e66846",
+      "workspace_fingerprint": "bbf182d3d77ecdd39899cddbabca8facc32bf084aa6c44b90cd71d4979712ce7",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.118,
+      "started_at": "2026-08-16T15:52:31.511Z",
+      "commit": "c9209574faac94759b07bfcf5ab204e1e5e66846",
+      "workspace_fingerprint": "bbf182d3d77ecdd39899cddbabca8facc32bf084aa6c44b90cd71d4979712ce7",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "",
     "risks": [],
