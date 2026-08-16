@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Capture bounded Sage 10.9 semantic witnesses for clu-001011."""
-import hashlib, inspect, json
+import hashlib, importlib, inspect, json, platform, sys
 from pathlib import Path
 from sage.all import EllipticCurve, GF, QQ
 from sage.schemes.elliptic_curves.cm import cm_j_invariants_and_orders
@@ -26,5 +26,7 @@ invariants = {
     "cmOrders": all(d < 0 and f > 0 for d, f, _ in cm),
     "chordAndTangentSignature": cases["chordAndTangentSignature"] == "(F, P)",
 }
-payload = {"schemaVersion": 1, "sageVersion": "10.9.post1", "scriptSha256": hashlib.sha256((Path.cwd() / "docs/sage-compatibility/m2/clusters/clu-001011/capture_sage_10_9.py").read_bytes()).hexdigest(), "coverage": {"kind": "representative-not-complete", "selectedOperations": 19, "semanticCases": 5}, "cases": cases, "independentInvariants": invariants}
+module_names = ["cm", "constructor", "ell_finite_field", "ell_padic_field", "ell_point", "ell_rational_field", "ell_torsion", "heegner", "height", "hom", "hom_composite", "hom_velusqrt", "mod_sym_num", "period_lattice_region"]
+modules = [importlib.import_module(f"sage.schemes.elliptic_curves.{name}").__file__ for name in module_names]
+payload = {"schemaVersion": 2, "sageVersion": "10.9.post1", "runtimeAuthority": {"pythonExecutable": sys.executable, "pythonExecutableSha256": hashlib.sha256(Path(sys.executable).read_bytes()).hexdigest(), "platform": platform.platform(), "sourceModules": {str(path): hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in modules}}, "scriptSha256": hashlib.sha256((Path.cwd() / "docs/sage-compatibility/m2/clusters/clu-001011/capture_sage_10_9.py").read_bytes()).hexdigest(), "coverage": {"kind": "representative-not-complete", "selectedOperations": 19, "semanticCases": 5}, "cases": cases, "independentInvariants": invariants}
 print(json.dumps(payload, indent=2, sort_keys=True))
