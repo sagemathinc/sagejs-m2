@@ -48,12 +48,12 @@
     {
       "path": "docs/sage-compatibility/m2/feasibility/clu-003679/assessment-source.json",
       "bytes": 21773,
-      "sha256": "38fdbc02102f02ae20347d59ea7317cf9fb071358dd859c41d66c9405b0aa425"
+      "sha256": "0915de4794486ea27055740fcf101c78882924c1fcc67e935c5262748831f504"
     },
     {
       "path": "docs/sage-compatibility/m2/feasibility/clu-003679/review-receipt.json",
-      "bytes": 166,
-      "sha256": "88d6e66368741e7dd52e182bb3ed8714d55109665d88cf65cd9ad6fbc46a2768"
+      "bytes": 1383,
+      "sha256": "32cc951da2c269697b4ca240f69343b2f2cbe1cccf02a48fdca4e3c0f512df0a"
     },
     {
       "path": "docs/sage-compatibility/m2/feasibility/clu-003679/generate_scope.py",
@@ -87,8 +87,8 @@
     },
     {
       "path": "docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py",
-      "bytes": 17438,
-      "sha256": "134fcd6bd4ad3c0f305db2561066e5b80474ec6349ea4e8727b1508c92aa01e2"
+      "bytes": 23090,
+      "sha256": "cf38bee11c74fb58157afec69eb0beb339e218071465edade7eea17b98ce8eb7"
     }
   ],
   "scopeReceipt": {
@@ -280,11 +280,15 @@
     "sha256": "7e5119f6d2c2f6476d80dd1fa65dfc44b67d98408756e31235e6954d77a76c01"
   },
   "reviewReceipt": {
-    "currentDecision": "pending",
-    "rounds": 0,
+    "currentDecision": "changes-requested",
+    "rounds": 1,
+    "reviewerTask": "/root/m2_indexed_free_groups",
+    "reviewerRole": "independent-non-owner",
+    "reviewedEvidenceCommit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+    "evidenceBindings": 0,
     "path": "docs/sage-compatibility/m2/feasibility/clu-003679/review-receipt.json",
-    "bytes": 166,
-    "sha256": "88d6e66368741e7dd52e182bb3ed8714d55109665d88cf65cd9ad6fbc46a2768"
+    "bytes": 1383,
+    "sha256": "32cc951da2c269697b4ca240f69343b2f2cbe1cccf02a48fdca4e3c0f512df0a"
   },
   "semanticBoundary": {
     "decision": "retain-reviewed-cluster",
@@ -1435,8 +1439,8 @@
       "cross-platform exact arithmetic"
     ],
     "forecastCriticalPathImplementerDays": [
-      22,
-      38
+      18,
+      31
     ],
     "forecastTotalImplementerDays": [
       26,
@@ -1454,7 +1458,8 @@
       3,
       6
     ],
-    "parallelism": "After WP1 and WP2 freeze their contracts, WP3, WP4, and WP5 can proceed in parallel; WP6 waits for WP3/WP4; WP7 is terminal."
+    "parallelism": "After WP1 and WP2 freeze their contracts, WP3, WP4, and WP5 can proceed in parallel; WP6 waits for WP3/WP4; WP7 is terminal.",
+    "derivation": "Additive totals are sums of package envelopes; critical bounds are the longest dependency-path sums to a terminal package, so parallel sibling packages are not added together."
   },
   "risks": [
     {
@@ -1496,6 +1501,7 @@
     "packageGraphClosed": true,
     "packageGraphAcyclic": true,
     "finiteResourceEnvelopes": true,
+    "effortTotalsDerivedFromPackages": true,
     "platformFallbackComplete": true,
     "forbiddenWholeCasRejected": true,
     "reviewedDispositionCandidate": false

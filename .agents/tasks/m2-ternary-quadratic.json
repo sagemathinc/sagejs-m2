@@ -45,7 +45,48 @@
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_scope.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.471,
+      "started_at": "2026-08-16T15:01:03.588Z",
+      "commit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+      "workspace_fingerprint": "4aa07cd06068b792e3024c89a3137279585b621c919eabebe1c4333a394ea7e8",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.081,
+      "started_at": "2026-08-16T15:01:08.781Z",
+      "commit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+      "workspace_fingerprint": "4aa07cd06068b792e3024c89a3137279585b621c919eabebe1c4333a394ea7e8",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-003679/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.8,
+      "started_at": "2026-08-16T15:01:09.605Z",
+      "commit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+      "workspace_fingerprint": "4aa07cd06068b792e3024c89a3137279585b621c919eabebe1c4333a394ea7e8",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:changed",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 337.863,
+      "started_at": "2026-08-16T15:01:28.880Z",
+      "commit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+      "workspace_fingerprint": "5b91fddda34e613a50e82d253a9b8ff88eb6b61c652d834fdc3c1a7fe4b7d825",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "",
     "risks": [],

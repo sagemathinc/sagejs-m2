@@ -6,6 +6,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -50,9 +52,119 @@ CASE_BY_OWNER = {
 }
 
 
-def review_gate(review: dict[str, Any]) -> bool:
-    """Fail closed unless an independent review receipt explicitly accepts."""
-    return review.get("currentDecision") == "accepted"
+REQUIRED_REVIEW_BINDINGS = {
+    "docs/sage-compatibility/m2/feasibility/clu-003679/README.md",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/assessment-source.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.schema.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/measurement.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/provider-measurement.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/sagejs-measurement.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/scope.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/source-analysis.json",
+    "docs/sage-compatibility/m2/feasibility/clu-003679/test_feasibility.py",
+}
+
+
+def git_file(repo: Path, commit: str, path: str) -> bytes:
+    return subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=repo)
+
+
+def review_gate(review: dict[str, Any], repo: Path = REPOSITORY) -> bool:
+    """Require an exact-tip, artifact-bound, multi-round independent approval."""
+    try:
+        if review.get("currentDecision") != "accepted":
+            return False
+        if review.get("reviewerRole") != "independent-non-owner":
+            return False
+        reviewer = review.get("reviewerTask")
+        if not isinstance(reviewer, str) or not reviewer.startswith("/root/"):
+            return False
+        if reviewer == "/root/m2_ternary_quadratic":
+            return False
+        commit = review.get("reviewedEvidenceCommit")
+        if not isinstance(commit, str) or re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+            return False
+        rounds = review.get("reviewRounds")
+        if not isinstance(rounds, list) or len(rounds) < 2:
+            return False
+        if rounds[-1].get("decision") != "accepted" or rounds[-1].get("reviewedTip") != commit:
+            return False
+        if rounds[-1].get("findings") != []:
+            return False
+        validations = rounds[-1].get("validation")
+        if not isinstance(validations, list) or len(validations) < 3:
+            return False
+        for round_receipt in rounds[:-1]:
+            for finding in round_receipt.get("findings", []):
+                if finding.get("status") not in {
+                    "resolved-in-next-evidence-commit",
+                    "withdrawn-by-reviewer",
+                }:
+                    return False
+        bindings = review.get("evidenceBindings")
+        if not isinstance(bindings, list):
+            return False
+        if {row.get("path") for row in bindings} != REQUIRED_REVIEW_BINDINGS:
+            return False
+        for binding in bindings:
+            data = git_file(repo, commit, binding["path"])
+            if len(data) != binding.get("bytes"):
+                return False
+            if hashlib.sha256(data).hexdigest() != binding.get("sha256"):
+                return False
+        return True
+    except (KeyError, OSError, subprocess.CalledProcessError, TypeError):
+        return False
+
+
+def derive_effort(packages: list[dict[str, Any]]) -> dict[str, Any]:
+    """Derive additive totals and longest-path implementer bounds from the DAG."""
+    by_id = {row["id"]: row for row in packages}
+    if len(by_id) != len(packages):
+        raise RuntimeError("duplicate package id")
+    low_path: dict[str, int] = {}
+    high_path: dict[str, int] = {}
+    for package in packages:
+        if any(dependency not in low_path for dependency in package["dependsOn"]):
+            raise RuntimeError("packages are not in topological order")
+        own_low, own_high = package["resourceEnvelope"]["implementerDays"]
+        low_path[package["id"]] = own_low + max(
+            (low_path[dependency] for dependency in package["dependsOn"]),
+            default=0,
+        )
+        high_path[package["id"]] = own_high + max(
+            (high_path[dependency] for dependency in package["dependsOn"]),
+            default=0,
+        )
+    total_implementer = [
+        sum(row["resourceEnvelope"]["implementerDays"][index] for row in packages)
+        for index in (0, 1)
+    ]
+    total_integration = [
+        sum(row["resourceEnvelope"]["integrationDays"][index] for row in packages)
+        for index in (0, 1)
+    ]
+    total_compute = [
+        sum(row["resourceEnvelope"]["computeHours"][index] for row in packages)
+        for index in (0, 1)
+    ]
+    terminal_ids = {
+        row["id"] for row in packages
+    } - {
+        dependency for row in packages for dependency in row["dependsOn"]
+    }
+    return {
+        "forecastCriticalPathImplementerDays": [
+            max(low_path[item] for item in terminal_ids),
+            max(high_path[item] for item in terminal_ids),
+        ],
+        "forecastTotalImplementerDays": total_implementer,
+        "forecastIntegrationDays": total_integration,
+        "forecastComputeHours": total_compute,
+        "derivation": "Additive totals are sums of package envelopes; critical bounds are the longest dependency-path sums to a terminal package, so parallel sibling packages are not added together.",
+    }
 
 
 def build() -> dict[str, Any]:
@@ -163,6 +275,18 @@ def build() -> dict[str, Any]:
         for package in packages
         for dependency in package["dependsOn"]
     )
+    derived_effort = derive_effort(packages)
+    for name in (
+        "forecastCriticalPathImplementerDays",
+        "forecastTotalImplementerDays",
+        "forecastIntegrationDays",
+        "forecastComputeHours",
+    ):
+        if source["effort"][name] != derived_effort[name]:
+            raise RuntimeError(
+                f"modeled effort does not match package derivation for {name}: "
+                f"{source['effort'][name]} != {derived_effort[name]}"
+            )
 
     semantic_results = {row["caseId"]: row for row in measurement["results"]}
     max_rss = max(
@@ -207,6 +331,15 @@ def build() -> dict[str, Any]:
             and package["resourceEnvelope"]["persistentReceiptsMiB"] > 0
             for package in packages
         ),
+        "effortTotalsDerivedFromPackages": all(
+            source["effort"][name] == derived_effort[name]
+            for name in (
+                "forecastCriticalPathImplementerDays",
+                "forecastTotalImplementerDays",
+                "forecastIntegrationDays",
+                "forecastComputeHours",
+            )
+        ),
         "platformFallbackComplete": all(
             package["platformPolicy"]["windowsX64"].startswith("required")
             and "ordinary CPython-parseable" in package["platformPolicy"]["fallback"]
@@ -214,7 +347,7 @@ def build() -> dict[str, Any]:
         ),
         "forbiddenWholeCasRejected": source["providerPolicy"]["runtimeDecision"]
         == "reject-all-forbidden-whole-cas-dependencies",
-        "reviewedDispositionCandidate": review_gate(review),
+        "reviewedDispositionCandidate": review_gate(review, REPOSITORY),
     }
 
     paths = [
@@ -282,6 +415,10 @@ def build() -> dict[str, Any]:
         "reviewReceipt": {
             "currentDecision": review["currentDecision"],
             "rounds": len(review["reviewRounds"]),
+            "reviewerTask": review["reviewerTask"],
+            "reviewerRole": review["reviewerRole"],
+            "reviewedEvidenceCommit": review["reviewedEvidenceCommit"],
+            "evidenceBindings": len(review["evidenceBindings"]),
             **receipt(HERE / "review-receipt.json"),
         },
         "semanticBoundary": source["semanticBoundary"],
@@ -341,21 +478,14 @@ def build() -> dict[str, Any]:
             "sufficiency": "The dedicated VM is ample for all Linux package ladders. Durable artifacts remain in GitHub because the VM has no backups; native Windows and other target receipts require their respective CI runners.",
         },
         "platformPolicy": source["platformPolicy"],
-        "effort": source["effort"],
+        "effort": {
+            **source["effort"],
+            **derived_effort,
+        },
         "risks": source["risks"],
         "dispositionRationale": source["dispositionRationale"],
         "gates": gates,
     }
-
-
-CONST_KEYS = {
-    "schemaVersion",
-    "artifactKind",
-    "assessmentContract",
-    "clusterId",
-    "portfolioId",
-    "dispositionCandidate",
-}
 
 
 def schema_for(value: Any, key: str = "") -> dict[str, Any]:
@@ -367,34 +497,24 @@ def schema_for(value: Any, key: str = "") -> dict[str, Any]:
             "properties": {name: schema_for(item, name) for name, item in value.items()},
         }
     if isinstance(value, list):
-        if not value:
-            return {"type": "array", "minItems": 0, "maxItems": 0, "items": False}
-        schemas = []
-        for item in value:
-            item_schema = schema_for(item, key)
-            if item_schema not in schemas:
-                schemas.append(item_schema)
-        return {
+        schema = {
             "type": "array",
             "minItems": len(value),
             "maxItems": len(value),
-            "items": schemas[0] if len(schemas) == 1 else {"anyOf": schemas},
+            "items": False,
         }
-    if isinstance(value, bool):
-        schema: dict[str, Any] = {"type": "boolean"}
-        if key != "reviewedDispositionCandidate":
-            schema["const"] = value
+        if value:
+            schema["prefixItems"] = [schema_for(item, key) for item in value]
         return schema
+    if isinstance(value, bool):
+        return {"type": "boolean", "const": value}
     if isinstance(value, int):
-        return {"type": "integer"}
+        return {"type": "integer", "const": value}
     if isinstance(value, float):
-        return {"type": "number", "minimum": 0}
+        return {"type": "number", "const": value}
     if value is None:
-        return {"type": "null"}
-    schema = {"type": "string", "minLength": 1}
-    if key in CONST_KEYS:
-        schema["const"] = value
-    return schema
+        return {"type": "null", "const": None}
+    return {"type": "string", "const": value}
 
 
 def main() -> int:
