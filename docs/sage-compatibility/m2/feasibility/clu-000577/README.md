@@ -29,6 +29,13 @@ boundaries. The receipt also exposes provider modules preloaded by Sage's
 general bootstrap and proves that the loaded set does not change during the
 selected method.
 
+The optional occurrence constructs `EllipticCurve('100467a2')`; it is therefore
+owned by the semantic implementation package, not just resource discovery.
+That package routes every configured mini/full label through the same database
+loader and maps `100467a2` to `[0,0,1,0,-93459427]`. Sage.js's present string
+constructor instead consults its hard-coded conductor-37 table, and its focused
+tests contain neither the optional label nor this routing contract.
+
 The implementation is tractable but crosses shared resource loading, npm/SEA
 packaging and elliptic-curve integration. Sage.js currently exposes only a
 hard-coded conductor-37 subset and has no selected method. A one-record patch

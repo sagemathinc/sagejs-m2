@@ -130,7 +130,10 @@
     "exactOperationSet": true,
     "finiteAcyclicWorkPackageDag": true,
     "fiveFreshRunsPerDataMode": true,
+    "implementationPackagesCoverExactOccurrenceSet": true,
+    "miniLabelAbsenceSemanticsObserved": true,
     "optionalGeneratorSemanticsConsistent": true,
+    "optionalLabelConstructorSemanticsConsistent": true,
     "planningTotalsDerived": true,
     "sageJsGapDemonstrated": true,
     "selectedProviderBoundaryClean": true,
@@ -190,9 +193,9 @@
       "sha256": "f41b37fd1d082258b880a8258e2e5cfcbc399f29bef65ec4d6622d6055cb7ed5"
     },
     {
-      "bytes": 42397,
+      "bytes": 45097,
       "path": "sage-10.9.json",
-      "sha256": "d80f44770b1b9bd71397195fa91bedcc69270df445cf685e0b49c56b22b1507b"
+      "sha256": "df0d4dabde6005f464e21e3d2a25750536bee283368ad4ba2ff4bb2de4200925"
     },
     {
       "bytes": 4041,
@@ -200,19 +203,19 @@
       "sha256": "6f859d50b3bb9627ace2eeb4f3b7889e0e468ce214c8d03da64fb602808d898f"
     },
     {
-      "bytes": 922,
+      "bytes": 1176,
       "path": "sagejs-baseline.json",
-      "sha256": "1e47266c545378d659b9ef344b6e8c558cad7fa392a2c179a56e50ca4a07ca6c"
+      "sha256": "0f2839a76aca936e0106ecef16cc05ad8273f5522b2a87506cb9e0d99338220c"
     },
     {
-      "bytes": 10270,
+      "bytes": 10902,
       "path": "assessment-source.json",
-      "sha256": "116e50ae36a292436ca7bf202e21a9deb51825fa0849393ddca9cce12bfbc562"
+      "sha256": "41fc765400918d0214153bf3354c5f72a7a2eb08b6777ef73ac096a8b0d3651b"
     },
     {
-      "bytes": 6554,
+      "bytes": 7166,
       "path": "probe_case.py",
-      "sha256": "309c98247e5edb467deaaf0b70fa906187dbc28e66f99420ea34f0b2cc9285b2"
+      "sha256": "2d4a092c613c719b813d1ca45e30a81ac7539b3a4024c2eac4968558f2a99bd4"
     },
     {
       "bytes": 2912,
@@ -306,7 +309,7 @@
       }
     },
     {
-      "deliverable": "Sage-compatible data_from_coefficients iterable normalization, exact dictionary fields, full-data extra fields, missing-equation exception, and factory routing.",
+      "deliverable": "Sage-compatible data_from_coefficients iterable normalization, exact dictionary fields, full-data extra fields, missing-equation exception, and label-to-a-invariants EllipticCurve constructor routing through the same configured mini/full resource loader.",
       "dependsOn": [
         "clu-000577-wp2-resource-loader"
       ],
@@ -318,6 +321,8 @@
         "all seven frozen occurrences match Sage 10.9",
         "list, tuple and one-shot generator inputs agree",
         "mini mode returns the four base fields and full mode adds modular_degree, gens and db_extra",
+        "every label present in the configured mini or full database routes through EllipticCurve construction; in particular full data maps 100467a2 to [0,0,1,0,-93459427]",
+        "label construction inherits the resource loader's absence, explicit-full and integrity errors and never consults the hard-coded conductor-37 table as a semantic fallback",
         "missing equations raise RuntimeError with the pinned message"
       ],
       "id": "clu-000577-wp3-method-semantics",
@@ -328,6 +333,7 @@
         "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
         "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
         "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
         "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
       ],
       "operationIds": [
@@ -352,6 +358,7 @@
       "exitCriteria": [
         "frozen fixtures cover every selected occurrence in both applicable data modes",
         "database row counts, conductor bounds, schemas and hashes match receipts",
+        "fresh mini/full Sage 10.9 fixtures pin 100467a2 label-constructor absence and success behavior",
         "negative fixtures prove that configured corruption and explicit-full absence/corruption fail closed without mini fallback",
         "PARI/cypari2 import and profiled-call counts remain zero",
         "benchmark records cold lookup plus 1, 10, 100 and 1,000 warm queries with output hashes"

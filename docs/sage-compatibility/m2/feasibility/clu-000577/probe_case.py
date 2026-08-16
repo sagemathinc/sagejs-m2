@@ -61,7 +61,9 @@ def main() -> None:
     curve_count = connection.execute("SELECT count(*) FROM t_curve").fetchone()[0]
     class_count = connection.execute("SELECT count(*) FROM t_class").fetchone()[0]
     conductor_bounds = list(
-        connection.execute("SELECT min(conductor),max(conductor) FROM t_class").fetchone()
+        connection.execute(
+            "SELECT min(conductor),max(conductor) FROM t_class"
+        ).fetchone()
     )
     connection.close()
 
@@ -96,14 +98,28 @@ def main() -> None:
     generator_result = database.data_from_coefficients(
         value for value in [1, -1, 1, 31, 128]
     )
-    missing = exception_record(
-        lambda: database.data_from_coefficients([0, 0, 0, 0, 0])
-    )
+    missing = exception_record(lambda: database.data_from_coefficients([0, 0, 0, 0, 0]))
+    from sage.schemes.elliptic_curves.constructor import EllipticCurve
+
+    label = "100467a2"
+    try:
+        optional_ainvs = EllipticCurve(label).ainvs()
+        label_lookup = {
+            "label": label,
+            "ainvs": normalize(optional_ainvs),
+            "exception": None,
+        }
+    except Exception as error:  # Sage's exact public exception is the observation.
+        optional_ainvs = None
+        label_lookup = {
+            "label": label,
+            "ainvs": None,
+            "exception": {"type": type(error).__name__, "message": str(error)},
+        }
     optional_result = None
     if type(database).__name__ == "LargeCremonaDatabase":
-        from sage.schemes.elliptic_curves.constructor import EllipticCurve
-
-        optional_ainvs = EllipticCurve("100467a2").ainvs()
+        if optional_ainvs is None:
+            raise RuntimeError("full database failed exact optional label lookup")
         optional_data = database.data_from_coefficients(optional_ainvs)
         optional_result = {
             "ainvs": normalize(optional_ainvs),
@@ -153,6 +169,7 @@ def main() -> None:
             "elapsedNanoseconds": selected_elapsed,
         },
         "optional": optional_result,
+        "labelLookup": label_lookup,
         "providerObservation": {
             "profiledCalls": provider_calls,
             "providerModulesLoadedBeforeSelection": provider_modules_before,

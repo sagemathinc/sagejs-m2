@@ -79,13 +79,16 @@
         "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
         "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
         "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
         "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
       ],
-      "deliverable": "Sage-compatible data_from_coefficients iterable normalization, exact dictionary fields, full-data extra fields, missing-equation exception, and factory routing.",
+      "deliverable": "Sage-compatible data_from_coefficients iterable normalization, exact dictionary fields, full-data extra fields, missing-equation exception, and label-to-a-invariants EllipticCurve constructor routing through the same configured mini/full resource loader.",
       "exitCriteria": [
         "all seven frozen occurrences match Sage 10.9",
         "list, tuple and one-shot generator inputs agree",
         "mini mode returns the four base fields and full mode adds modular_degree, gens and db_extra",
+        "every label present in the configured mini or full database routes through EllipticCurve construction; in particular full data maps 100467a2 to [0,0,1,0,-93459427]",
+        "label construction inherits the resource loader's absence, explicit-full and integrity errors and never consults the hard-coded conductor-37 table as a semantic fallback",
         "missing equations raise RuntimeError with the pinned message"
       ],
       "estimatePersonDays": {"low": 1, "high": 2},
@@ -109,6 +112,7 @@
       "exitCriteria": [
         "frozen fixtures cover every selected occurrence in both applicable data modes",
         "database row counts, conductor bounds, schemas and hashes match receipts",
+        "fresh mini/full Sage 10.9 fixtures pin 100467a2 label-constructor absence and success behavior",
         "negative fixtures prove that configured corruption and explicit-full absence/corruption fail closed without mini fallback",
         "PARI/cypari2 import and profiled-call counts remain zero",
         "benchmark records cold lookup plus 1, 10, 100 and 1,000 warm queries with output hashes"

@@ -176,6 +176,31 @@ class CremonaFeasibilityTests(unittest.TestCase):
         for run in by_mode["full-optional-data"]:
             self.assertTrue(run["optional"]["containsGens"])
             self.assertEqual(run["optional"]["ainvs"], [0, 0, 1, 0, -93459427])
+            self.assertEqual(
+                run["labelLookup"],
+                {
+                    "label": "100467a2",
+                    "ainvs": [0, 0, 1, 0, -93459427],
+                    "exception": None,
+                },
+            )
+        for run in by_mode["standard-mini-data"]:
+            self.assertEqual(
+                run["labelLookup"],
+                {
+                    "label": "100467a2",
+                    "ainvs": None,
+                    "exception": {
+                        "type": "ValueError",
+                        "message": (
+                            "There is no elliptic curve with label 100467a2 in the "
+                            "default database; try installing the optional package "
+                            "database_cremona_ellcurve which contains the complete "
+                            "Cremona database"
+                        ),
+                    },
+                },
+            )
 
     def test_exact_database_artifacts_and_sizes_are_bound(self) -> None:
         mini = self.data["standardMiniData"]
@@ -230,6 +255,15 @@ class CremonaFeasibilityTests(unittest.TestCase):
             selected_occurrences,
         )
         self.assertEqual(
+            {
+                occurrence
+                for package in packages
+                if package["kind"] == "implementation"
+                for occurrence in package["occurrenceIds"]
+            },
+            selected_occurrences,
+        )
+        self.assertEqual(
             self.assessment["derivedPlanning"]["totalPersonDays"],
             {"low": 8, "high": 15},
         )
@@ -244,6 +278,9 @@ class CremonaFeasibilityTests(unittest.TestCase):
         self.assertTrue(observations["cremonaDatabaseClassPresent"])
         self.assertFalse(observations["selectedMethodPresent"])
         self.assertFalse(observations["focusedTestExercisesSelectedMethod"])
+        self.assertTrue(observations["labelConstructorUsesHardCodedTable"])
+        self.assertFalse(observations["optionalLabel100467a2Bundled"])
+        self.assertFalse(observations["focusedTestExercisesOptionalLabel100467a2"])
         self.assertEqual(
             self.assessment["finalDisposition"], "bounded-feasibility-candidate"
         )

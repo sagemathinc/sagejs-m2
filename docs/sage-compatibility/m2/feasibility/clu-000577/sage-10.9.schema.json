@@ -235,251 +235,13 @@
             "databaseClass": {
               "type": "string"
             },
-            "maxRssKilobytes": {
-              "type": "integer"
-            },
-            "mode": {
-              "type": "string"
-            },
-            "optional": {
-              "type": "null"
-            },
-            "providerObservation": {
+            "labelLookup": {
               "additionalProperties": false,
               "properties": {
-                "profiledCalls": {
-                  "additionalProperties": false,
-                  "properties": {},
-                  "required": [],
-                  "type": "object"
+                "ainvs": {
+                  "type": "null"
                 },
-                "providerModulesImportedDuringSelection": {
-                  "items": false,
-                  "maxItems": 0,
-                  "minItems": 0,
-                  "prefixItems": [],
-                  "type": "array"
-                },
-                "providerModulesLoadedAfterSelection": {
-                  "items": false,
-                  "maxItems": 17,
-                  "minItems": 17,
-                  "prefixItems": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    }
-                  ],
-                  "type": "array"
-                },
-                "providerModulesLoadedBeforeSelection": {
-                  "items": false,
-                  "maxItems": 17,
-                  "minItems": 17,
-                  "prefixItems": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    }
-                  ],
-                  "type": "array"
-                }
-              },
-              "required": [
-                "profiledCalls",
-                "providerModulesImportedDuringSelection",
-                "providerModulesLoadedAfterSelection",
-                "providerModulesLoadedBeforeSelection"
-              ],
-              "type": "object"
-            },
-            "pythonVersion": {
-              "type": "string"
-            },
-            "repetition": {
-              "type": "integer"
-            },
-            "sageVersion": {
-              "type": "string"
-            },
-            "schemaVersion": {
-              "type": "integer"
-            },
-            "selected": {
-              "additionalProperties": false,
-              "properties": {
-                "completeData": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "conductor": {
-                      "type": "integer"
-                    },
-                    "cremona_label": {
-                      "type": "string"
-                    },
-                    "rank": {
-                      "type": "integer"
-                    },
-                    "torsion_order": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "conductor",
-                    "cremona_label",
-                    "rank",
-                    "torsion_order"
-                  ],
-                  "type": "object"
-                },
-                "elapsedNanoseconds": {
-                  "type": "integer"
-                },
-                "fields": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "conductor": {
-                      "type": "integer"
-                    },
-                    "cremona_label": {
-                      "type": "string"
-                    },
-                    "rank": {
-                      "type": "integer"
-                    },
-                    "torsion_order": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "conductor",
-                    "cremona_label",
-                    "rank",
-                    "torsion_order"
-                  ],
-                  "type": "object"
-                },
-                "generatorEquivalent": {
-                  "type": "boolean"
-                },
-                "input": {
-                  "items": false,
-                  "maxItems": 5,
-                  "minItems": 5,
-                  "prefixItems": [
-                    {
-                      "type": "integer"
-                    },
-                    {
-                      "type": "integer"
-                    },
-                    {
-                      "type": "integer"
-                    },
-                    {
-                      "type": "integer"
-                    },
-                    {
-                      "type": "integer"
-                    }
-                  ],
-                  "type": "array"
-                },
-                "missing": {
+                "exception": {
                   "additionalProperties": false,
                   "properties": {
                     "message": {
@@ -495,195 +257,16 @@
                   ],
                   "type": "object"
                 },
-                "tupleEquivalent": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "completeData",
-                "elapsedNanoseconds",
-                "fields",
-                "generatorEquivalent",
-                "input",
-                "missing",
-                "tupleEquivalent"
-              ],
-              "type": "object"
-            },
-            "stderrBytes": {
-              "type": "integer"
-            },
-            "stderrSha256": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "artifactKind",
-            "benchmark",
-            "clusterId",
-            "database",
-            "databaseClass",
-            "maxRssKilobytes",
-            "mode",
-            "optional",
-            "providerObservation",
-            "pythonVersion",
-            "repetition",
-            "sageVersion",
-            "schemaVersion",
-            "selected",
-            "stderrBytes",
-            "stderrSha256"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "artifactKind": {
-              "type": "string"
-            },
-            "benchmark": {
-              "items": false,
-              "maxItems": 4,
-              "minItems": 4,
-              "prefixItems": [
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "elapsedNanoseconds": {
-                      "type": "integer"
-                    },
-                    "queries": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "elapsedNanoseconds",
-                    "queries"
-                  ],
-                  "type": "object"
-                },
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "elapsedNanoseconds": {
-                      "type": "integer"
-                    },
-                    "queries": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "elapsedNanoseconds",
-                    "queries"
-                  ],
-                  "type": "object"
-                },
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "elapsedNanoseconds": {
-                      "type": "integer"
-                    },
-                    "queries": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "elapsedNanoseconds",
-                    "queries"
-                  ],
-                  "type": "object"
-                },
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "elapsedNanoseconds": {
-                      "type": "integer"
-                    },
-                    "queries": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "elapsedNanoseconds",
-                    "queries"
-                  ],
-                  "type": "object"
-                }
-              ],
-              "type": "array"
-            },
-            "clusterId": {
-              "type": "string"
-            },
-            "database": {
-              "additionalProperties": false,
-              "properties": {
-                "bytes": {
-                  "type": "integer"
-                },
-                "classRows": {
-                  "type": "integer"
-                },
-                "conductorBounds": {
-                  "items": false,
-                  "maxItems": 2,
-                  "minItems": 2,
-                  "prefixItems": [
-                    {
-                      "type": "integer"
-                    },
-                    {
-                      "type": "integer"
-                    }
-                  ],
-                  "type": "array"
-                },
-                "curveRows": {
-                  "type": "integer"
-                },
-                "pathToken": {
-                  "type": "string"
-                },
-                "schema": {
-                  "items": false,
-                  "maxItems": 4,
-                  "minItems": 4,
-                  "prefixItems": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "string"
-                    }
-                  ],
-                  "type": "array"
-                },
-                "sha256": {
+                "label": {
                   "type": "string"
                 }
               },
               "required": [
-                "bytes",
-                "classRows",
-                "conductorBounds",
-                "curveRows",
-                "pathToken",
-                "schema",
-                "sha256"
+                "ainvs",
+                "exception",
+                "label"
               ],
               "type": "object"
-            },
-            "databaseClass": {
-              "type": "string"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -973,6 +556,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -1134,6 +718,39 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "type": "null"
+                },
+                "exception": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -1423,6 +1040,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -1584,6 +1202,39 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "type": "null"
+                },
+                "exception": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -1873,6 +1524,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -2034,6 +1686,39 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "type": "null"
+                },
+                "exception": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -2323,6 +2008,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -2484,6 +2170,530 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "type": "null"
+                },
+                "exception": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
+            },
+            "maxRssKilobytes": {
+              "type": "integer"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "optional": {
+              "type": "null"
+            },
+            "providerObservation": {
+              "additionalProperties": false,
+              "properties": {
+                "profiledCalls": {
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "providerModulesImportedDuringSelection": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "providerModulesLoadedAfterSelection": {
+                  "items": false,
+                  "maxItems": 17,
+                  "minItems": 17,
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "providerModulesLoadedBeforeSelection": {
+                  "items": false,
+                  "maxItems": 17,
+                  "minItems": 17,
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "profiledCalls",
+                "providerModulesImportedDuringSelection",
+                "providerModulesLoadedAfterSelection",
+                "providerModulesLoadedBeforeSelection"
+              ],
+              "type": "object"
+            },
+            "pythonVersion": {
+              "type": "string"
+            },
+            "repetition": {
+              "type": "integer"
+            },
+            "sageVersion": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "selected": {
+              "additionalProperties": false,
+              "properties": {
+                "completeData": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "conductor": {
+                      "type": "integer"
+                    },
+                    "cremona_label": {
+                      "type": "string"
+                    },
+                    "rank": {
+                      "type": "integer"
+                    },
+                    "torsion_order": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "conductor",
+                    "cremona_label",
+                    "rank",
+                    "torsion_order"
+                  ],
+                  "type": "object"
+                },
+                "elapsedNanoseconds": {
+                  "type": "integer"
+                },
+                "fields": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "conductor": {
+                      "type": "integer"
+                    },
+                    "cremona_label": {
+                      "type": "string"
+                    },
+                    "rank": {
+                      "type": "integer"
+                    },
+                    "torsion_order": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "conductor",
+                    "cremona_label",
+                    "rank",
+                    "torsion_order"
+                  ],
+                  "type": "object"
+                },
+                "generatorEquivalent": {
+                  "type": "boolean"
+                },
+                "input": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "missing": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "message",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "tupleEquivalent": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "completeData",
+                "elapsedNanoseconds",
+                "fields",
+                "generatorEquivalent",
+                "input",
+                "missing",
+                "tupleEquivalent"
+              ],
+              "type": "object"
+            },
+            "stderrBytes": {
+              "type": "integer"
+            },
+            "stderrSha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "artifactKind",
+            "benchmark",
+            "clusterId",
+            "database",
+            "databaseClass",
+            "labelLookup",
+            "maxRssKilobytes",
+            "mode",
+            "optional",
+            "providerObservation",
+            "pythonVersion",
+            "repetition",
+            "sageVersion",
+            "schemaVersion",
+            "selected",
+            "stderrBytes",
+            "stderrSha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "artifactKind": {
+              "type": "string"
+            },
+            "benchmark": {
+              "items": false,
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "elapsedNanoseconds": {
+                      "type": "integer"
+                    },
+                    "queries": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "elapsedNanoseconds",
+                    "queries"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "elapsedNanoseconds": {
+                      "type": "integer"
+                    },
+                    "queries": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "elapsedNanoseconds",
+                    "queries"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "elapsedNanoseconds": {
+                      "type": "integer"
+                    },
+                    "queries": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "elapsedNanoseconds",
+                    "queries"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "elapsedNanoseconds": {
+                      "type": "integer"
+                    },
+                    "queries": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "elapsedNanoseconds",
+                    "queries"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            },
+            "clusterId": {
+              "type": "string"
+            },
+            "database": {
+              "additionalProperties": false,
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                },
+                "classRows": {
+                  "type": "integer"
+                },
+                "conductorBounds": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "curveRows": {
+                  "type": "integer"
+                },
+                "pathToken": {
+                  "type": "string"
+                },
+                "schema": {
+                  "items": false,
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bytes",
+                "classRows",
+                "conductorBounds",
+                "curveRows",
+                "pathToken",
+                "schema",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "databaseClass": {
+              "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "exception": {
+                  "type": "null"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -2939,6 +3149,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -3100,6 +3311,46 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "exception": {
+                  "type": "null"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -3555,6 +3806,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -3716,6 +3968,46 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "exception": {
+                  "type": "null"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -4171,6 +4463,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -4332,6 +4625,46 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "exception": {
+                  "type": "null"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -4787,6 +5120,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",
@@ -4948,6 +5282,46 @@
             },
             "databaseClass": {
               "type": "string"
+            },
+            "labelLookup": {
+              "additionalProperties": false,
+              "properties": {
+                "ainvs": {
+                  "items": false,
+                  "maxItems": 5,
+                  "minItems": 5,
+                  "prefixItems": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "exception": {
+                  "type": "null"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ainvs",
+                "exception",
+                "label"
+              ],
+              "type": "object"
             },
             "maxRssKilobytes": {
               "type": "integer"
@@ -5403,6 +5777,7 @@
             "clusterId",
             "database",
             "databaseClass",
+            "labelLookup",
             "maxRssKilobytes",
             "mode",
             "optional",

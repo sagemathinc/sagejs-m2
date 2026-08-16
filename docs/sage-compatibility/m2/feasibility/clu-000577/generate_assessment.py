@@ -102,6 +102,12 @@ def build() -> dict[str, Any]:
         for package in source["workPackages"]
         for occurrence in package["occurrenceIds"]
     }
+    implementation_occurrences = {
+        occurrence
+        for package in source["workPackages"]
+        if package["kind"] == "implementation"
+        for occurrence in package["occurrenceIds"]
+    }
     dependencies_closed = all(
         set(package["dependsOn"]).issubset(package_ids)
         for package in source["workPackages"]
@@ -135,10 +141,35 @@ def build() -> dict[str, Any]:
         and run["optional"]["containsGens"] is True
         for run in full_runs
     )
+    optional_label_consistent = all(
+        run["labelLookup"]
+        == {
+            "label": "100467a2",
+            "ainvs": [0, 0, 1, 0, -93459427],
+            "exception": None,
+        }
+        for run in full_runs
+    )
+    mini_label_absence_consistent = all(
+        run["labelLookup"]
+        == {
+            "label": "100467a2",
+            "ainvs": None,
+            "exception": {
+                "type": "ValueError",
+                "message": (
+                    "There is no elliptic curve with label 100467a2 in the default "
+                    "database; try installing the optional package "
+                    "database_cremona_ellcurve which contains the complete Cremona "
+                    "database"
+                ),
+            },
+        }
+        for run in mini_runs
+    )
     provider_free = all(
         run["providerObservation"]["profiledCalls"] == {}
-        and run["providerObservation"]["providerModulesImportedDuringSelection"]
-        == []
+        and run["providerObservation"]["providerModulesImportedDuringSelection"] == []
         and run["providerObservation"]["providerModulesLoadedBeforeSelection"]
         == run["providerObservation"]["providerModulesLoadedAfterSelection"]
         for run in oracle["runs"]
@@ -170,13 +201,17 @@ def build() -> dict[str, Any]:
     gates = {
         "exactOperationSet": package_operations == selected_operations,
         "exactOccurrenceSet": package_occurrences == selected_occurrences,
+        "implementationPackagesCoverExactOccurrenceSet": (
+            implementation_occurrences == selected_occurrences
+        ),
         "finiteAcyclicWorkPackageDag": dependencies_closed
         and len(package_ids) == len(source["workPackages"]),
         "fiveFreshRunsPerDataMode": len(mini_runs) == 5 and len(full_runs) == 5,
-        "bothDataModesObserved": modes
-        == {"standard-mini-data", "full-optional-data"},
+        "bothDataModesObserved": modes == {"standard-mini-data", "full-optional-data"},
         "selectedSemanticsConsistent": semantic_consistent,
         "optionalGeneratorSemanticsConsistent": optional_consistent,
+        "optionalLabelConstructorSemanticsConsistent": optional_label_consistent,
+        "miniLabelAbsenceSemanticsObserved": mini_label_absence_consistent,
         "databaseReceiptsConsistent": data_consistent,
         "selectedProviderBoundaryClean": provider_free,
         "allHistoricalCluesDispositioned": (
@@ -188,15 +223,25 @@ def build() -> dict[str, Any]:
             baseline["observations"]["cremonaDatabaseClassPresent"]
             and not baseline["observations"]["selectedMethodPresent"]
             and not baseline["observations"]["sqliteResourcePresent"]
+            and baseline["observations"]["labelConstructorUsesHardCodedTable"]
+            and not baseline["observations"]["optionalLabel100467a2Bundled"]
+            and not baseline["observations"][
+                "focusedTestExercisesOptionalLabel100467a2"
+            ]
         ),
         "planningTotalsDerived": (
-            total_low == source["implementationDecision"]["estimatedTotalPersonDays"]["low"]
+            total_low
+            == source["implementationDecision"]["estimatedTotalPersonDays"]["low"]
             and total_high
             == source["implementationDecision"]["estimatedTotalPersonDays"]["high"]
             and low_path[0]
-            == source["implementationDecision"]["estimatedCriticalPathPersonDays"]["low"]
+            == source["implementationDecision"]["estimatedCriticalPathPersonDays"][
+                "low"
+            ]
             and high_path[0]
-            == source["implementationDecision"]["estimatedCriticalPathPersonDays"]["high"]
+            == source["implementationDecision"]["estimatedCriticalPathPersonDays"][
+                "high"
+            ]
         ),
     }
     if not all(gates.values()):
@@ -241,9 +286,9 @@ def build() -> dict[str, Any]:
             "preloadedProviderModulesExplicitlyReported": True,
             "historicalPariClues": len(scope["historicalClueDispositions"]),
             "historicalCluesAtSelectedCallsite": 0,
-            "pilotWorkflowExercisesSelectedOperation": scope[
-                "workflowScopeFinding"
-            ]["workflowExercisesSelectedOperation"],
+            "pilotWorkflowExercisesSelectedOperation": scope["workflowScopeFinding"][
+                "workflowExercisesSelectedOperation"
+            ],
         },
         "implementationDecision": source["implementationDecision"],
         "architecture": source["architecture"],
@@ -263,23 +308,23 @@ def build() -> dict[str, Any]:
             {
                 "id": "data-license-and-regeneration",
                 "status": "open",
-                "closure": "Freeze notices, source instructions and byte-reproducible mini projection generation."
+                "closure": "Freeze notices, source instructions and byte-reproducible mini projection generation.",
             },
             {
                 "id": "shared-resource-packaging",
                 "status": "open",
-                "closure": "Integrate checkout/npm/SEA resource accounting without colliding with graph and Conway resources."
+                "closure": "Integrate checkout/npm/SEA resource accounting without colliding with graph and Conway resources.",
             },
             {
                 "id": "portable-mini-fallback",
                 "status": "open",
-                "closure": "Differentially prove a browser/file-capability-off mini lookup over all 64,687 rows."
+                "closure": "Differentially prove a browser/file-capability-off mini lookup over all 64,687 rows.",
             },
             {
                 "id": "four-platform-receipts",
                 "status": "open",
-                "closure": "Record Linux x64, Linux arm64, macOS arm64 and native Windows x64 acceptance."
-            }
+                "closure": "Record Linux x64, Linux arm64, macOS arm64 and native Windows x64 acceptance.",
+            },
         ],
         "gates": gates,
         "receipts": [

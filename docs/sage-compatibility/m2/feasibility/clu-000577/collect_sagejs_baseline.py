@@ -39,16 +39,23 @@ def main() -> None:
             "cremonaDatabaseClassPresent": "class CremonaDatabase_class:" in source,
             "selectedMethodPresent": "def data_from_coefficients(" in source,
             "sqliteResourcePresent": "cremona_mini.db" in source,
+            "labelConstructorUsesHardCodedTable": (
+                "if key not in _CREMONA_CURVES:" in source
+                and "record = _CREMONA_CURVES[key]" in source
+            ),
+            "optionalLabel100467a2Bundled": '"100467a2"' in source,
             "currentBundledConductors": [37],
             "focusedTestExercisesCurvesAndAllcurves": (
                 "db.curves(37)" in tests and "db.allcurves(37)" in tests
             ),
             "focusedTestExercisesSelectedMethod": "data_from_coefficients" in tests,
+            "focusedTestExercisesOptionalLabel100467a2": "100467a2" in tests,
         },
         "conclusion": (
             "Sage.js exposes a hard-coded conductor-37 CremonaDatabase subset, but "
             "does not expose the selected data_from_coefficients method or a mini/full "
-            "Cremona data resource."
+            "Cremona data resource; string construction routes only through its hard-coded "
+            "table and does not contain optional label 100467a2."
         ),
     }
     rendered = json.dumps(value, indent=2, sort_keys=True) + "\n"
