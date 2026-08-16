@@ -95,6 +95,26 @@
           ],
           "type": "object"
         },
+        "independentReview": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1142
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "a208ed82f76df67a7c4c20dea0011a173c5239a452c1d2a6b8e6bcd093d395ca"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
         "scope": {
           "additionalProperties": false,
           "properties": {
@@ -181,7 +201,8 @@
         "scopeGenerator",
         "sourceAuthority",
         "sourceCollector",
-        "assessmentSource"
+        "assessmentSource",
+        "independentReview"
       ],
       "type": "object"
     },
@@ -203,6 +224,9 @@
         "forbiddenWholeCasRejected": {
           "const": true
         },
+        "independentlyReviewed": {
+          "const": true
+        },
         "operationsAccountedExactlyOnce": {
           "const": true
         }
@@ -213,7 +237,8 @@
         "operationsAccountedExactlyOnce",
         "compatibilityGapPreserved",
         "finitePackagesClosed",
-        "forbiddenWholeCasRejected"
+        "forbiddenWholeCasRejected",
+        "independentlyReviewed"
       ],
       "type": "object"
     },

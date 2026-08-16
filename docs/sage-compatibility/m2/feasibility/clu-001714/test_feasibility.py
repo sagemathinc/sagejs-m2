@@ -20,6 +20,7 @@ class HyperplaneFeasibilityTest(unittest.TestCase):
         cls.authority = json.loads((HERE / "source-authority.json").read_text())
         cls.assessment = json.loads((HERE / "assessment.json").read_text())
         cls.schema = json.loads((HERE / "assessment.schema.json").read_text())
+        cls.review = json.loads((HERE / "review-receipt.json").read_text())
 
     def test_generators_current(self):
         for script in ("generate_scope.py", "generate_assessment.py"):
@@ -51,6 +52,11 @@ class HyperplaneFeasibilityTest(unittest.TestCase):
         mutated = json.loads(json.dumps(self.assessment)); mutated["extra"] = True
         with self.assertRaises(ValidationError): Draft202012Validator(self.schema).validate(mutated)
         self.assertTrue(all(self.assessment["gates"].values()))
+
+    def test_independent_review(self):
+        self.assertEqual(self.review["decision"], "approved")
+        self.assertEqual(self.review["reviewedCommit"], "2e871111c5d90d2690f27d2e0ef236c74009b622")
+        self.assertFalse(self.review["blockers"])
 
 
 if __name__ == "__main__": unittest.main()

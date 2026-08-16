@@ -8,6 +8,8 @@ The exact Sage 10.9 source authority binds all five files, all 27 definitions, a
 
 Six finite packages cover the surface: parent core, named arrangement libraries, ordered arrangements and fundamental groups, freeness, plotting, and four-platform acceptance. Their derived total is 39–71 implementer-days. The ordinary combinatorial core belongs in CPython-parseable Python; Singular is not an eligible hidden runtime fallback, and fundamental-group and renderer capabilities require explicit portable boundaries with correct fallbacks.
 
+An independent read-only review approved exact candidate `2e871111c5d90d2690f27d2e0ef236c74009b622` after reproducing the focused checks and auditing the operation partition, source authority, dependency closure, and platform requirements.
+
 Run the focused audit with:
 
 ```bash

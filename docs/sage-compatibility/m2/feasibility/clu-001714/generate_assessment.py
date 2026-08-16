@@ -63,7 +63,7 @@ def generate():
         "sourceFiles": len(authority["files"]),
     }
     result["effort"] = {"derivedTotalImplementerDays": totals, "qualifier": "Finite implementer-day package bounds, not elapsed-time promises."}
-    result["evidenceReceipts"] = {k: receipt(v) for k, v in {"scope": "scope.json", "scopeGenerator": "generate_scope.py", "sourceAuthority": "source-authority.json", "sourceCollector": "collect_source_authority.py", "assessmentSource": "assessment-source.json"}.items()}
+    result["evidenceReceipts"] = {k: receipt(v) for k, v in {"scope": "scope.json", "scopeGenerator": "generate_scope.py", "sourceAuthority": "source-authority.json", "sourceCollector": "collect_source_authority.py", "assessmentSource": "assessment-source.json", "independentReview": "review-receipt.json"}.items()}
     result["gates"] = {
         "exactScopeBound": all(scope["gates"].values()),
         "exactSourceBound": all(authority["gates"].values()),
@@ -71,6 +71,7 @@ def generate():
         "compatibilityGapPreserved": True,
         "finitePackagesClosed": totals == {"low": 39, "high": 71},
         "forbiddenWholeCasRejected": True,
+        "independentlyReviewed": load("review-receipt.json")["decision"] == "approved",
     }
     return result
 
