@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "clusterId", "disposition", "decision", "summary", "providerConclusion", "replacementPolicy", "platformConclusion", "resourceConclusion", "workPackages", "gates"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "clusterId": {"const": "clu-000001"},
+    "disposition": {"const": "bounded-feasibility"},
+    "decision": {"const": "not-a-sound-leaf"},
+    "summary": {"type": "string", "minLength": 40},
+    "providerConclusion": {"type": "object", "additionalProperties": false, "required": ["required", "optional", "notRequired", "limitation"], "properties": {"required": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "optional": {"type": "array", "maxItems": 0}, "notRequired": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "limitation": {"type": "string"}}},
+    "replacementPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementationAuthority", "externalRuntimeDependencies", "externalProviderFallbacks", "externalDistributionDependencies", "unimplementedCapability"],
+      "properties": {
+        "implementationAuthority": {"type": "string", "minLength": 40},
+        "externalRuntimeDependencies": {"type": "array", "maxItems": 0},
+        "externalProviderFallbacks": {"type": "array", "maxItems": 0},
+        "externalDistributionDependencies": {"type": "array", "maxItems": 0},
+        "unimplementedCapability": {"type": "string", "minLength": 60}
+      }
+    },
+    "platformConclusion": {"type": "string"},
+    "resourceConclusion": {"type": "string"},
+    "workPackages": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/package"}},
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frozenScopeExact", "sageOracleBound", "independentInvariantsPass", "historicalGapCluesFailClosed", "offlineReplacementOnly", "noExternalGroupRuntimePlan", "providerTraceLimitationExplicit", "benchmarkBounded", "platformCoverageHonest", "resourcesBounded", "packagesPartitionOperations", "partialImplementationRejected"],
+      "properties": {
+        "frozenScopeExact": {"const": true}, "sageOracleBound": {"const": true}, "independentInvariantsPass": {"const": true},
+        "historicalGapCluesFailClosed": {"const": true}, "offlineReplacementOnly": {"const": true}, "noExternalGroupRuntimePlan": {"const": true},
+        "providerTraceLimitationExplicit": {"const": true}, "benchmarkBounded": {"const": true},
+        "platformCoverageHonest": {"const": true}, "resourcesBounded": {"const": true}, "packagesPartitionOperations": {"const": true},
+        "partialImplementationRejected": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "operationIds", "dependsOn", "deliverables", "exitCriteria", "providerAndFallback", "externalRuntimeDependencies", "externalProviderFallbacks", "externalDistributionDependencies", "benchmarkLadder", "resourceEnvelope"],
+      "properties": {
+        "id": {"type": "string", "minLength": 3},
+        "kind": {"enum": ["prerequisite", "implementation", "integration"]},
+        "operationIds": {"type": "array", "items": {"type": "string", "pattern": "^op-[0-9a-f]{24}$"}},
+        "dependsOn": {"type": "array", "items": {"type": "string"}},
+        "deliverables": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "exitCriteria": {"type": "string", "minLength": 20},
+        "providerAndFallback": {"type": "string", "minLength": 20},
+        "externalRuntimeDependencies": {"type": "array", "maxItems": 0},
+        "externalProviderFallbacks": {"type": "array", "maxItems": 0},
+        "externalDistributionDependencies": {"type": "array", "maxItems": 0},
+        "benchmarkLadder": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "resourceEnvelope": {"$ref": "#/$defs/resources"}
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["implementerHoursLow", "implementerHoursHigh", "integrationHoursLow", "integrationHoursHigh", "ciCpuHoursLow", "ciCpuHoursHigh", "peakRamGiBLow", "peakRamGiBHigh", "peakScratchGiBLow", "peakScratchGiBHigh", "uncertainty"],
+      "properties": {
+        "implementerHoursLow": {"type": "number", "minimum": 0}, "implementerHoursHigh": {"type": "number", "minimum": 0},
+        "integrationHoursLow": {"type": "number", "minimum": 0}, "integrationHoursHigh": {"type": "number", "minimum": 0},
+        "ciCpuHoursLow": {"type": "number", "minimum": 0}, "ciCpuHoursHigh": {"type": "number", "minimum": 0},
+        "peakRamGiBLow": {"type": "number", "minimum": 0}, "peakRamGiBHigh": {"type": "number", "minimum": 0},
+        "peakScratchGiBLow": {"type": "number", "minimum": 0}, "peakScratchGiBHigh": {"type": "number", "minimum": 0},
+        "uncertainty": {"type": "string", "minLength": 20}
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "authority": "Sage 10.9 phase-separated runtime and source trace",
+  "conclusion": "Sage 10.9 uses GAP/libgap while producing selected order and database-cardinality observations, and its source contains direct-product and HAP clues. The selected phase launched GAP's sysinfo shell probe during Sage provider initialization; individual in-process calls are not instrumented. These observations are offline replacement facts only and do not authorize any Sage.js runtime dependency or fallback.",
+  "inProcessProviderCallsMeasured": false,
+  "initializationChildren": [],
+  "initializationProviderImports": [],
+  "libgapRuntimeType": "sage.libs.gap.libgap.Gap",
+  "providerSourceClues": {
+    "PermutationGroup_generic._regular_subgroup_gap": true,
+    "TransitiveGroupsOfDegree.cardinality": true,
+    "direct_product_permgroups": true,
+    "load_hap": true,
+    "permgroup imports libgap": true
+  },
+  "schemaVersion": 1,
+  "sageJsQualification": "offline-replacement-evidence-only",
+  "selectedWorkloadChildren": [
+    [
+      ". \"/home/user/opt/sage-10.9/lib/gap/sysinfo.gap\" && echo \":$GAP_VERSION:$GAParch\""
+    ]
+  ],
+  "selectedWorkloadPassed": true,
+  "selectedWorkloadProviderImports": [
+    "sage.interfaces.gap_workspace"
+  ],
+  "traceScriptSha256": "31055b19ebc2effd0dfd27ffeba3350668320bfa2ea5703b05ef8319f4805754",
+  "runtimeDependencyPermitted": false
+}
