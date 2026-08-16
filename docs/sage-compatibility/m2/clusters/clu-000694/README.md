@@ -9,5 +9,6 @@ union checks. A bounded compute-vm ladder measures fresh full-simplex inputs.
 Sage.js has none of the required `sage.topology` simplicial/cubical/homology
 foundation or package ownership. The selected surface is therefore partitioned
 into four finite packages in `assessment.json`; no partial class is implemented.
-Provider observation is limited to child processes and makes no claim about
+Provider observation records initialization-only GAP sysinfo and uname child
+processes but none attributed to selected operations; it makes no claim about
 unmeasured in-process calls.
