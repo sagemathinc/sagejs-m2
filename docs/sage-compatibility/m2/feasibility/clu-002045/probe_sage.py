@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import resource
 import sys
 
 
@@ -220,7 +221,18 @@ CASES = {
 def main() -> int:
     if len(sys.argv) != 2 or sys.argv[1] not in CASES:
         raise SystemExit(f"usage: {sys.argv[0]} CASE; cases={sorted(CASES)}")
-    print(json.dumps(CASES[sys.argv[1]](), sort_keys=True, separators=(",", ":")))
+    observation = CASES[sys.argv[1]]()
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    print(
+        json.dumps(
+            {
+                "observation": observation,
+                "resource": {"maxRssKilobytes": usage.ru_maxrss},
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
     return 0
 
 

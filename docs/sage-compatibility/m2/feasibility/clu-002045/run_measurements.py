@@ -63,7 +63,7 @@ def main() -> int:
                 f"probe {case_id} failed ({completed.returncode}): {completed.stderr}"
             )
         try:
-            observation = json.loads(completed.stdout)
+            probe_result = json.loads(completed.stdout)
         except json.JSONDecodeError as error:
             raise RuntimeError(f"invalid probe output for {case_id}") from error
         results.append(
@@ -77,12 +77,12 @@ def main() -> int:
                 "systemCpuNanoseconds": int(
                     (after.ru_stime - before.ru_stime) * 1_000_000_000
                 ),
-                "maxRssKilobytes": after.ru_maxrss,
+                "maxRssKilobytes": probe_result["resource"]["maxRssKilobytes"],
                 "stdoutBytes": len(completed.stdout.encode()),
                 "stdoutSha256": hashlib.sha256(completed.stdout.encode()).hexdigest(),
                 "stderrBytes": len(completed.stderr.encode()),
                 "stderrSha256": hashlib.sha256(completed.stderr.encode()).hexdigest(),
-                "observation": observation,
+                "observation": probe_result["observation"],
             }
         )
 
