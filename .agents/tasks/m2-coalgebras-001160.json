@@ -1,0 +1,104 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-coalgebras-001160",
+  "title": "M2 coalgebras compatibility feasibility",
+  "lane": "integration",
+  "status": "active",
+  "owner": "user",
+  "objective": "Close frozen cluster clu-001160 with exact Sage 10.9 semantic, provider, prerequisite, effort, resource, benchmark, and four-platform feasibility evidence",
+  "base_commit": "45460662ca12f903842401998fda4ac8885d476c",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001160/"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/cluster-m1.review.json",
+    "Sage-10.9"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Sage 10.9 exact semantic probes"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm architecture:check",
+    "pnpm test:portable",
+    "pnpm test:baselib:strict"
+  ],
+  "runs": [
+    {
+      "command": "pnpm architecture:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 12.943,
+      "started_at": "2026-08-16T15:49:17.713Z",
+      "commit": "73f6d45718e16cd348ba33263ec21921542e640d",
+      "workspace_fingerprint": "751ea85989b257e404cd6c1415ac85479c8da1f32dc216c4d77409100f635ee5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 41.68,
+      "started_at": "2026-08-16T15:49:32.839Z",
+      "commit": "73f6d45718e16cd348ba33263ec21921542e640d",
+      "workspace_fingerprint": "751ea85989b257e404cd6c1415ac85479c8da1f32dc216c4d77409100f635ee5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 56.21,
+      "started_at": "2026-08-16T15:59:04.013Z",
+      "commit": "73f6d45718e16cd348ba33263ec21921542e640d",
+      "workspace_fingerprint": "751ea85989b257e404cd6c1415ac85479c8da1f32dc216c4d77409100f635ee5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:portable",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 52.544,
+      "started_at": "2026-08-16T16:00:48.328Z",
+      "commit": "73f6d45718e16cd348ba33263ec21921542e640d",
+      "workspace_fingerprint": "751ea85989b257e404cd6c1415ac85479c8da1f32dc216c4d77409100f635ee5",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 38.136,
+      "started_at": "2026-08-16T16:02:03.822Z",
+      "commit": "73f6d45718e16cd348ba33263ec21921542e640d",
+      "workspace_fingerprint": "751ea85989b257e404cd6c1415ac85479c8da1f32dc216c4d77409100f635ee5",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Immutable bounded-feasibility candidate 73f6d45718e16cd348ba33263ec21921542e640d closes the exact 15-operation/27-occurrence frame with pinned Sage 10.9 category semantics, nine independent invariants, a four-size resource ladder, exact empty static provider frames, focused zero selected GAP/PARI/Singular calls, an explicit unmeasured Maxima disposition, a 0-of-13 canonical-path and 0-of-7 category-protocol prerequisite audit, and a closed generated Draft 2020-12 six-package assessment. The independent-review gate remains deliberately false and the review receipt pending. Focused tests pass 9/9 locally and on compute-vm; architecture and strict-baselib receipts pass.",
+    "risks": [
+      "Maxima is outside the Linux ELF symbol collector and is explicitly unmeasured rather than assigned a dynamic-zero count.",
+      "No implementation or four-platform implementation receipts exist; this artifact only bounds the prerequisite and delivery work.",
+      "The inherited integration base contains tracked test/statistics-hmm.cjs without its shared node-test-manifest registration, so pnpm test:portable fails only the host-test tier completeness assertion. This lane does not claim or edit that shared manifest."
+    ],
+    "next_steps": [
+      "Assign an independent reviewer to the exact immutable tip and populate review-receipt.json with file-bound findings and qualified limitations.",
+      "Regenerate assessment.json and assessment.schema.json after an accepted review so the fail-closed reviewedDispositionCandidate gate becomes true.",
+      "Have the integration lane register test/statistics-hmm.cjs in the shared manifest and rerun the portable receipt before changing this task to review.",
+      "Cherry-pick the reviewed result into the M2 integration branch without treating it as an implementation receipt."
+    ]
+  }
+}
