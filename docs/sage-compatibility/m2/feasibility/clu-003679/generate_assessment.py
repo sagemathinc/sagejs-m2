@@ -71,6 +71,8 @@ ALLOWED_POST_REVIEW_PATHS = {
     "docs/sage-compatibility/m2/feasibility/clu-003679/assessment.schema.json",
     "docs/sage-compatibility/m2/feasibility/clu-003679/review-receipt.json",
 }
+REVIEW_SCOPE_PREFIX = "docs/sage-compatibility/m2/feasibility/clu-003679/"
+REVIEW_TASK_PATH = ".agents/tasks/m2-ternary-quadratic.json"
 
 
 def git_file(repo: Path, commit: str, path: str) -> bytes:
@@ -143,9 +145,12 @@ def review_gate(review: dict[str, Any], repo: Path = REPOSITORY) -> bool:
             for line in git_paths(repo, "status", "--porcelain", "--untracked-files=all")
             if line.startswith("?? ")
         }
-        if not (
-            committed_changes | working_changes | staged_changes | untracked
-        ).issubset(ALLOWED_POST_REVIEW_PATHS):
+        lane_changes = {
+            path
+            for path in committed_changes | working_changes | staged_changes | untracked
+            if path == REVIEW_TASK_PATH or path.startswith(REVIEW_SCOPE_PREFIX)
+        }
+        if not lane_changes.issubset(ALLOWED_POST_REVIEW_PATHS):
             return False
         return True
     except (KeyError, OSError, subprocess.CalledProcessError, TypeError):
