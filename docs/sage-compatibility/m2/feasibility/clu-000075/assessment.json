@@ -35,6 +35,18 @@
     "aliasesRetainedAsOperations": ["lim", "nintegrate"],
     "workflowRelation": "historical-clue-neighbor",
     "workflowDirectlyCoversWholeCluster": false,
+    "externalPrerequisiteReceipts": [
+      {
+        "id": "m2-prereq-algebraic-number-conversion",
+        "status": "required-not-yet-accepted",
+        "exit": "An accepted differential receipt covers conversion of the minpoly ladder into exact algebraic elements."
+      },
+      {
+        "id": "m2-prereq-integer-relation-and-irreducibility-proof",
+        "status": "required-not-yet-accepted",
+        "exit": "An accepted receipt binds integer-relation candidates to exact annihilation and irreducibility certificates."
+      }
+    ],
     "decompositionClasses": [
       {
         "id": "local-symbolic-adapters",
@@ -97,6 +109,7 @@
       "line": 430,
       "sourceCall": "lazy_import(\"sage.interfaces.maxima_lib\", \"maxima\")",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-symbolic-sum"],
       "exactStaticLineObserved": false,
       "resolution": "The isolated probe imported sage.interfaces.maxima_lib after Sage initialization; source fixes the lazy-import declaration at this line."
@@ -106,6 +119,7 @@
       "line": 637,
       "sourceCall": "maxima.sr_sum(expression,v,a,b)",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-symbolic-sum"],
       "exactStaticLineObserved": false,
       "resolution": "The default symbolic_sum branch was forced by explicit input and entered maxima_lib."
@@ -115,6 +129,7 @@
       "line": 900,
       "sourceCall": "maxima.sr_prod(expression,v,a,b)",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-symbolic-product"],
       "exactStaticLineObserved": false,
       "resolution": "The default symbolic_product branch was forced by explicit input and entered maxima_lib."
@@ -124,6 +139,7 @@
       "line": 1596,
       "sourceCall": "maxima.sr_limit(ex, v, a)",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-limit"],
       "exactStaticLineObserved": false,
       "resolution": "The two-sided default limit branch entered maxima_lib."
@@ -133,6 +149,7 @@
       "line": 1598,
       "sourceCall": "maxima.sr_limit(ex, v, a, 'plus')",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-limit-plus"],
       "exactStaticLineObserved": false,
       "resolution": "The explicit plus-direction branch entered maxima_lib."
@@ -142,6 +159,7 @@
       "line": 1600,
       "sourceCall": "maxima.sr_limit(ex, v, a, 'minus')",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-limit-minus"],
       "exactStaticLineObserved": false,
       "resolution": "The explicit minus-direction branch entered maxima_lib."
@@ -151,6 +169,7 @@
       "line": 1603,
       "sourceCall": "maxima.sr_tlimit(ex, v, a)",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-limit-taylor"],
       "exactStaticLineObserved": false,
       "resolution": "The two-sided Taylor limit branch entered maxima_lib."
@@ -160,6 +179,7 @@
       "line": 1605,
       "sourceCall": "maxima.sr_tlimit(ex, v, a, 'plus')",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-limit-taylor-plus"],
       "exactStaticLineObserved": false,
       "resolution": "The plus-direction Taylor limit branch entered maxima_lib."
@@ -169,6 +189,7 @@
       "line": 1607,
       "sourceCall": "maxima.sr_tlimit(ex, v, a, 'minus')",
       "disposition": "observed",
+      "observationQualifier": "forced-source-branch-and-module-boundary-observed-not-line-profiled",
       "probeIds": ["probe-maxima-limit-taylor-minus"],
       "exactStaticLineObserved": false,
       "resolution": "The minus-direction Taylor limit branch entered maxima_lib."
@@ -199,16 +220,38 @@
         "op-f93161e5fe414b7f8b8ab35a",
         "op-fee1ef3e7bb7051d0fdb8f36"
       ],
+      "occurrenceIds": [
+        "occ-symbol-fb9e151b1906015dac793a17",
+        "occ-symbol-5eb4f32188895380d107c013",
+        "occ-symbol-2a360b0df052e5016bec7129",
+        "occ-symbol-4905193c71409fcde30c3a1f",
+        "occ-symbol-bd6344edace8e546babc266b",
+        "occ-symbol-a676b8c0f8432a7b2c9bd88b",
+        "occ-symbol-321c8ee2e09ad0559c836dfa",
+        "occ-symbol-46ebff4b817d85aef80c53b7",
+        "occ-symbol-ca449d9c81dbde02c6cec9b1"
+      ],
       "effortBandPersonDays": [1, 3],
-      "prerequisites": [],
+      "prerequisitePackageIds": [],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Warm deterministic call-count ladder [1, 10, 100, 1000] for every adapter, seven repetitions, median/MAD and output hashes on Sage 10.9 and Sage.js.",
+      "oraclePlan": "Pinned Sage outputs plus structural invariants for substitutions, held formal trees, option ordering, and parse round trips.",
+      "platformPolicy": "Pure ordinary Python/MathJSON; Linux and native Windows required, with macOS source-identical evidence and no provider fallback.",
+      "resourceEnvelope": "Planning cap: 1 CPU, 512 MiB RSS, 128 MiB generated evidence, 30 seconds per largest ladder case.",
       "exit": "All nine APIs import from sage.calculus.calculus and pass pinned repr, error, hold, and substitution examples without importing a forbidden provider."
     },
     {
       "id": "wp-000075-maxima-parser",
       "title": "Replace Maxima string conversion with a bounded Sage parser",
       "operationIds": ["op-3b1ccb95cfc847c408b8a1dd"],
+      "occurrenceIds": ["occ-symbol-158d6c3443d005dcff5618d4"],
       "effortBandPersonDays": [3, 8],
-      "prerequisites": ["wp-000075-adapters"],
+      "prerequisitePackageIds": ["wp-000075-adapters"],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Deterministic token-count ladder [8, 32, 128, 512] over fixed nested Maxima strings, seven warm repetitions with output-tree hashes.",
+      "oraclePlan": "Pinned Sage conversion plus parse/serialize/parse tree invariance and fail-closed malformed-token fixtures.",
+      "platformPolicy": "Pure ordinary Python parser; identical Linux, native Windows, and macOS behavior required; no Maxima fallback.",
+      "resourceEnvelope": "Planning cap: 1 CPU, 1024 MiB RSS, 256 MiB evidence, 60 seconds for a 512-token case.",
       "exit": "A documented Maxima-output grammar subset maps to Sage.js-owned MathJSON with differential fixtures and fail-closed unsupported syntax."
     },
     {
@@ -218,8 +261,17 @@
         "op-403130e3811c7b9a3d05825c",
         "op-761c009e2c7830473160ea36"
       ],
+      "occurrenceIds": [
+        "occ-symbol-7590456a0f993967e7ba1828",
+        "occ-symbol-312237ff0ebae12aae9c057a"
+      ],
       "effortBandPersonDays": [4, 10],
-      "prerequisites": ["wp-000075-adapters"],
+      "prerequisitePackageIds": ["wp-000075-adapters"],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Fixed expression-term ladder [1, 4, 16, 64] across polynomial, exponential, trigonometric, derivative, and formal-function families; seven warm repetitions.",
+      "oraclePlan": "Pinned Sage differential results plus forward/inverse composition, differentiation, and numerical evaluation invariants on the declared transform family.",
+      "platformPolicy": "Ordinary Python/MathJSON implementation; Linux and native Windows required, macOS source-identical; unsupported families use a tested formal fallback.",
+      "resourceEnvelope": "Planning cap: 2 CPUs, 2048 MiB RSS, 512 MiB evidence, 120 seconds for the largest expression family.",
       "exit": "Public functions wrap expanded source-owned transform algorithms, preserve formal transforms, and pass a fixed Sage differential ladder."
     },
     {
@@ -229,8 +281,17 @@
         "op-4e888d59398b8d88df25d8cd",
         "op-7d16d12da4ec029bdc7aecc4"
       ],
+      "occurrenceIds": [
+        "occ-symbol-0f9099b06417f8ac71ecd94b",
+        "occ-symbol-0e3629032e6407248687858a"
+      ],
       "effortBandPersonDays": [4, 10],
-      "prerequisites": ["wp-000075-adapters"],
+      "prerequisitePackageIds": ["wp-000075-adapters"],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Fixed expression-node ladder [8, 32, 128, 512] crossed with both directions and supported Taylor mode, seven warm repetitions.",
+      "oraclePlan": "Pinned Sage values plus one-sided numerical approach checks and truncated-series certificates where Taylor reasoning applies.",
+      "platformPolicy": "Ordinary Python/MathJSON; Linux and native Windows required, macOS source-identical; unsupported limit families raise an identical explicit error.",
+      "resourceEnvelope": "Planning cap: 2 CPUs, 2048 MiB RSS, 512 MiB evidence, 120 seconds at 512 nodes.",
       "exit": "Two-sided, directional, and supported Taylor limits have deterministic differential fixtures and explicit NotImplementedError boundaries."
     },
     {
@@ -240,8 +301,17 @@
         "op-c28fd6d9ec831a47110becde",
         "op-cf209919669e5d6cba4b5281"
       ],
+      "occurrenceIds": [
+        "occ-symbol-51fbf2a609b48e1dbab3c212",
+        "occ-symbol-a856506d2e6754d8c7efae93"
+      ],
       "effortBandPersonDays": [5, 12],
-      "prerequisites": ["wp-000075-adapters"],
+      "prerequisitePackageIds": ["wp-000075-adapters"],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Exact finite-range ladder [10, 100, 1000, 10000] and symbolic-degree ladder [1, 4, 8, 16], with fixed expressions and seven warm repetitions.",
+      "oraclePlan": "Pinned Sage results plus direct finite evaluation, recurrence, and substitution invariants; symbolic identities require independent certificate checks.",
+      "platformPolicy": "Ordinary Python first; Linux and native Windows required, macOS source-identical; no whole-CAS fallback.",
+      "resourceEnvelope": "Planning cap: 4 CPUs, 4096 MiB RSS, 1024 MiB evidence, 180 seconds per largest certified case.",
       "exit": "Finite exact cases and a declared symbolic identity subset are source-owned, differentially tested, and unsupported families fail explicitly."
     },
     {
@@ -251,24 +321,48 @@
         "op-e184bd5e8c59c279121359d4",
         "op-f40b04bb91a2c873a7708fab"
       ],
+      "occurrenceIds": [
+        "occ-symbol-0f11697e85e6bf06ce3c8499",
+        "occ-symbol-ab90234f453c589df2f327d4"
+      ],
       "effortBandPersonDays": [2, 5],
-      "prerequisites": [],
+      "prerequisitePackageIds": [],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Fixed tolerance ladder [1e-4, 1e-8, 1e-12, 1e-14] over smooth, improper, oscillatory, and endpoint-singular fixtures, seven repetitions with evaluation counts.",
+      "oraclePlan": "Pinned Sage values plus high-precision mpmath intervals and verification that the returned absolute-error bound covers the reference value.",
+      "platformPolicy": "Pure ordinary Python quadrature; Linux, native Windows, and macOS required with identical deterministic nodes and a tested interruption path.",
+      "resourceEnvelope": "Planning cap: 2 CPUs, 1024 MiB RSS, 512 MiB evidence, 120 seconds and 100000 integrand evaluations per case.",
       "exit": "nintegral/nintegrate adapt the existing Gauss-Kronrod implementation with Sage tuple/error semantics and a deterministic singular/improper-integral ladder."
     },
     {
       "id": "wp-000075-minpoly",
       "title": "Implement symbolic minimal-polynomial recognition and proof",
       "operationIds": ["op-96485f5a53b64ed558d62a15"],
+      "occurrenceIds": ["occ-symbol-7e4ba567c4491931c78aca32"],
       "effortBandPersonDays": [10, 25],
-      "prerequisites": ["algebraic-number conversion coverage", "integer relation algorithm and exact proof path"],
+      "prerequisitePackageIds": [],
+      "externalPrerequisiteReceiptIds": [
+        "m2-prereq-algebraic-number-conversion",
+        "m2-prereq-integer-relation-and-irreducibility-proof"
+      ],
+      "benchmarkPlan": "Fixed degree/precision ladder [(2,100), (4,200), (8,500), (24,1000)] plus the frozen 30-statement workflow, five repetitions and proof-status recording.",
+      "oraclePlan": "Pinned Sage polynomials plus exact annihilation, primitive normalization, degree bounds, and irreducibility certificates; numerical candidates are never accepted without proof unless epsilon is explicit.",
+      "platformPolicy": "Ordinary Python with eligible focused FLINT primitives only behind a correct dynamic fallback; Linux and native Windows required, macOS required where the focused primitive is shipped.",
+      "resourceEnvelope": "Planning cap: 8 CPUs, 8192 MiB RSS, 4096 MiB evidence/cache, 600 seconds for degree 24 at 1000 bits.",
       "exit": "Exact and numerical paths return Sage-compatible polynomials only with proof/certificate or an explicitly requested epsilon policy, across the frozen 30-statement ladder."
     },
     {
       "id": "wp-000075-online-limit-policy",
       "title": "Resolve the online Mathematica helper contract",
       "operationIds": ["op-d8a8fe937935298e322b7d1d"],
+      "occurrenceIds": ["occ-symbol-95731cd728d929323a27a8f2"],
       "effortBandPersonDays": [1, 2],
-      "prerequisites": [],
+      "prerequisitePackageIds": [],
+      "externalPrerequisiteReceiptIds": [],
+      "benchmarkPlan": "Policy ladder [offline, network-denied, malformed-response] with fixed fixtures; no live-network performance claim.",
+      "oraclePlan": "Pinned Sage optional examples are documentation oracles only; offline behavior and any parser use immutable fixtures with output hashes.",
+      "platformPolicy": "Native Windows, Linux, and macOS must all remain offline-capable; the accepted result is an explicit incompatibility or an offline source-owned route.",
+      "resourceEnvelope": "Planning cap: 1 CPU, 512 MiB RSS, 128 MiB fixtures/evidence, 30 seconds per policy case.",
       "exit": "Record an intentional incompatibility or replace it with an offline source-owned route; no network service becomes a required runtime or test dependency."
     }
   ],
