@@ -2,8 +2,20 @@
   "authority": "Sage 10.9 phase-separated import/child observation",
   "conclusion": "No child process or selected-phase GMP import is observed. Static clues identify GMP-backed Sage internals, but exact in-process native calls are not instrumented and are not attributed to this selected workload.",
   "inProcessNativeCallsMeasured": false,
-  "initializationChildren": [],
-  "initializationProviderImports": [],
+  "initializationChildren": [
+    [
+      ". \"/home/user/opt/sage-10.9/lib/gap/sysinfo.gap\" && echo \":$GAP_VERSION:$GAParch\""
+    ],
+    [
+      "uname",
+      "-p"
+    ]
+  ],
+  "initializationProviderImports": [
+    "gmpy2",
+    "sage.libs.gmp.pylong",
+    "sage.libs.pari.convert_gmp"
+  ],
   "sageJsPolicy": "The p-adic layer uses only public Sage.js Integer/QQ boundaries; no raw GMP API or external fallback is permitted.",
   "schemaVersion": 1,
   "selectedWorkloadChildren": [],
