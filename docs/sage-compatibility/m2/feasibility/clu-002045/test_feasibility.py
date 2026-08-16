@@ -137,11 +137,28 @@ class ComplexIntervalFeasibilityTest(unittest.TestCase):
         self.assertTrue(self.boundary["sageJsMpmathInterval"]["rectangularComplexType"])
         runtime = load("sagejs-measurement.json")
         self.assertEqual(
+            runtime["inputs"]["probeSha256"], sha256(HERE / "probe_sagejs.py")
+        )
+        self.assertRegex(runtime["inputs"]["measuredCommit"], r"^[0-9a-f]{40}$")
+        self.assertEqual(
+            runtime["inputs"]["runtimeCommand"],
+            "bin/sagejs --python docs/sage-compatibility/m2/feasibility/clu-002045/probe_sagejs.py",
+        )
+        self.assertEqual(
             [row["precision"] for row in runtime["precisionRows"]], [10, 53, 100, 256]
         )
         self.assertTrue(runtime["rectangularBox"]["containsCorner"])
         self.assertIn("[-inf,+inf]", runtime["divisionByZeroBox"])
         self.assertGreater(runtime["benchmark"]["wallNanoseconds"], 0)
+        differential = load("differential.json")
+        self.assertEqual(
+            differential["inputs"]["generatorSha256"],
+            sha256(HERE / "generate_differential.py"),
+        )
+        self.assertEqual(
+            differential["inputs"]["sageJsMeasurementSha256"],
+            sha256(HERE / "sagejs-measurement.json"),
+        )
 
     def test_packages_are_finite_acyclic_and_cover_operations_once(self) -> None:
         packages = {row["id"]: row for row in self.source["workPackages"]}
