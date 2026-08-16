@@ -112,6 +112,30 @@ python3 docs/sage-compatibility/m2/generate-pilot-assessments.py \
   --check
 ```
 
+## First integrated bounded-feasibility candidate
+
+Cluster `clu-000075`, the 20-operation symbolic-calculus surface, now has a
+reviewed [`bounded-feasibility`](feasibility/clu-000075/README.md) candidate.
+The original timeout was an instrumentation result rather than evidence that
+the Sage workflow itself was slow: the exact 30-statement workflow completed
+30/30 statements in 8.224 seconds without the legacy profiler, while that
+profiler recorded no completed statement before a 30.134-second cap.
+
+The result does not claim symbolic-calculus compatibility. It accounts for all
+20 selected operations and all nine Maxima clues, confirms that the exercised
+Maxima path is an in-process Sage oracle boundary rather than permission for a
+Sage.js dependency, and partitions the missing Sage.js surface into eight
+finite provider-free work packages. The assessment binds deterministic Linux
+measurements, independent-oracle plans, native-Windows policies, resource
+envelopes, and exact occurrence assignments. Its focused generator and nine
+fail-closed tests pass; inherited stale-reference and `tour_rings` failures are
+retained in the task handoff rather than attributed to this evidence-only
+lane.
+
+The evidence is merged, but the candidate does not become a final pilot
+disposition until the shared integration overlay binds it with the other 49
+clusters and passes the pilot-wide closure checks.
+
 ## First implementation lane
 
 Implementation has started with plotting cluster `clu-000876`, the 15-operation
