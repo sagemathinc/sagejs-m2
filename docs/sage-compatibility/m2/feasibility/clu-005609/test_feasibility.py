@@ -381,6 +381,17 @@ class FeasibilityAssessmentTest(unittest.TestCase):
             },
             derived,
         )
+        derived_total = {
+            bound: sum(
+                package["estimateImplementerDays"][bound] for package in packages
+            )
+            for bound in ("low", "high")
+        }
+        self.assertEqual(derived_total, {"low": 30, "high": 51})
+        self.assertEqual(
+            self.assessment["effort"]["derivedTotalImplementerDays"],
+            derived_total,
+        )
         resolutions = self.assessment["historicalProviderResolution"]
         self.assertEqual(
             {row["operationId"] for row in resolutions}, covered

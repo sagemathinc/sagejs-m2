@@ -290,10 +290,10 @@
               "const": "review-receipt.json"
             },
             "bytes": {
-              "const": 1687
+              "const": 1987
             },
             "sha256": {
-              "const": "444c3033486e424a1b4e0dfd11b66e6e6438e1420613362ffd2bc0001a1ecefb"
+              "const": "3600827af7f92f8efea231f36254682e670699605dd1d3daa86af40c7e09d93f"
             }
           }
         }
@@ -3584,7 +3584,8 @@
         "integrationPersonDays",
         "independentReviewCyclesRequired",
         "measurementReproductionModelEffort",
-        "derivedCriticalPath"
+        "derivedCriticalPath",
+        "derivedTotalImplementerDays"
       ],
       "properties": {
         "studyElapsedImplementerMinutes": {
@@ -3712,6 +3713,22 @@
                   "const": "clu-005609-wp6-acceptance"
                 }
               ]
+            }
+          }
+        },
+        "derivedTotalImplementerDays": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "high"
+          ],
+          "properties": {
+            "low": {
+              "const": 30
+            },
+            "high": {
+              "const": 51
             }
           }
         }
