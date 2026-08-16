@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cluster-m1.review.schema.json",
+  "title": "Sage compatibility M1 cluster review overlay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "reviewKind", "target", "clusters", "unresolved", "dependencyEdges"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "reviewKind": { "const": "m1-cluster-review" },
+    "target": { "type": "object" },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "portfolioId", "acceptProposalIds", "operationIds", "supersedes", "splitFrom", "review"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "portfolioId": { "type": ["string", "null"] },
+          "acceptProposalIds": { "type": "array", "items": { "type": "string", "pattern": "^proposal-[0-9a-f]{24}$" } },
+          "operationIds": { "type": "array", "items": { "type": "string", "pattern": "^op-[0-9a-f]{24}$" } },
+          "supersedes": { "type": "array", "items": { "type": "string", "pattern": "^clu-[0-9]{6}$" } },
+          "splitFrom": { "type": "array", "items": { "type": "string", "pattern": "^clu-[0-9]{6}$" } },
+          "sizeException": { "type": "object", "required": ["reason"] },
+          "review": { "$ref": "#/$defs/review" }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["occurrenceId", "reasonCode", "review"],
+        "properties": {
+          "occurrenceId": { "type": "string" },
+          "reasonCode": { "enum": ["ambiguous-capability-boundary", "insufficient-source-provenance", "missing-documentation-context", "missing-native-doctest-input"] },
+          "detail": { "type": "string" },
+          "review": { "$ref": "#/$defs/review" }
+        }
+      }
+    },
+    "dependencyEdges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type", "rationale", "contract", "review"],
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "enum": ["accelerates_with", "oracle_uses", "distribution_requires"] } } },
+            "then": { "required": ["providerId"] }
+          }
+        ],
+        "properties": {
+          "from": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+          "to": { "type": "string", "pattern": "^clu-[0-9]{6}$" },
+          "type": { "enum": ["semantic_requires", "representation_requires", "algorithm_requires", "accelerates_with", "oracle_uses", "distribution_requires"] },
+          "rationale": { "type": "string", "minLength": 1 },
+          "contract": { "type": "string", "minLength": 1 },
+          "providerId": { "type": "string" },
+          "review": { "$ref": "#/$defs/review" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewedBy", "revision"],
+      "properties": {
+        "reviewedBy": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
