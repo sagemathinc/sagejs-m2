@@ -71,7 +71,7 @@ def main() -> None:
             "degrees": list(DEGREES),
             "repetitions": REPETITIONS,
             "boundaries": ["cardinality on an already-constructed TransitiveGroups parent", "order on an already-constructed SymmetricGroup parent"],
-            "coldWarmPolicy": "sample zero is the first method-cache miss for that degree; samples one through six are method-cache hits. Degree 4 also includes lazy GAP initialization; later degrees reuse the warm provider.",
+            "coldWarmPolicy": "sample zero is the first method-cache miss for that degree; samples one through six are method-cache hits. Degree 4 also includes lazy GAP initialization in the observed Sage process; later degrees reuse that initialized Sage state.",
             "extrapolation": "none beyond degree 12",
         },
         "peakResidentSetKiB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

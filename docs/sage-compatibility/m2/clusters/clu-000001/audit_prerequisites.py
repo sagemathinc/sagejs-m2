@@ -11,7 +11,8 @@ paths = [
     "src/lib/sage/groups/perm_gps/permgroup.py",
     "src/lib/sage/groups/perm_gps/permgroup_named.py",
     "src/lib/sage/groups/perm_gps/permgroup_element.py",
-    "src/lib/sage/groups/libgap_wrapper.py",
+    "src/lib/sage/groups/perm_gps/algorithms.py",
+    "src/lib/sage/groups/perm_gps/transitive_group_data.py",
 ]
 present = [path for path in paths if (ROOT / path).exists()]
 graph = (ROOT / "architecture/package-graph.json").read_text()
@@ -27,7 +28,7 @@ print(
             "permutationGroupsOwned": owned,
             "decision": {
                 "leafImplementationSound": len(present) == len(paths) and owned,
-                "reason": "ready" if len(present) == len(paths) and owned else "Permutation elements, group parents/actions, libgap boundary, and package ownership are absent.",
+                "reason": "ready" if len(present) == len(paths) and owned else "Permutation elements, group parents/actions, Sage.js-owned algorithms/catalog data, and package ownership are absent.",
             },
         },
         indent=2,

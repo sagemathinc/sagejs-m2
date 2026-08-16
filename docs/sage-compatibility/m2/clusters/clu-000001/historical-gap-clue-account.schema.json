@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "clusterId", "authorities", "allowedDispositions", "counts", "rows", "gates"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "clusterId": {"const": "clu-000001"},
+    "authorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["staticWorkflow", "assessedDispositions"],
+      "properties": {
+        "staticWorkflow": {
+          "allOf": [
+            {"$ref": "#/$defs/authority"},
+            {"properties": {"path": {"const": "docs/sage-compatibility/m2/generated/workflows/pilot-static-historical-clues.jsonl.gz"}, "sha256": {"const": "29395d1661943a6077e4df7fd6a2994be6b88da7490ba02c0d0dd86b9a7b865c"}}}
+          ]
+        },
+        "assessedDispositions": {
+          "allOf": [
+            {"$ref": "#/$defs/authority"},
+            {"properties": {"path": {"const": "docs/sage-compatibility/m2/generated/assessments/pilot-clue-dispositions.jsonl.gz"}, "sha256": {"const": "d7f8f5dd577f76c4eef5550f004f7cb7564294920feb362a834fb097695a8eb0"}}}
+          ]
+        }
+      }
+    },
+    "allowedDispositions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observed-module-python-boundary", "unresolved-source-module-not-directly-exercised"],
+      "properties": {
+        "observed-module-python-boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["class", "qualification"],
+          "properties": {"class": {"const": "observed"}, "qualification": {"type": "string", "minLength": 40}}
+        },
+        "unresolved-source-module-not-directly-exercised": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["class", "qualification"],
+          "properties": {"class": {"const": "unresolved"}, "qualification": {"type": "string", "minLength": 40}}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "observedModuleBoundary", "unresolvedSourceModule"],
+      "properties": {
+        "total": {"const": 66},
+        "observedModuleBoundary": {"const": 53},
+        "unresolvedSourceModule": {"const": 13}
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 66,
+      "maxItems": 66,
+      "items": {"$ref": "#/$defs/row"}
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorityHashesExact", "authorityClueSetsExact", "exactHistoricalCount", "everyRowHasAllowedDisposition", "everyRowQualifiedOfflineOnly", "noExactCallsiteClaim"],
+      "properties": {
+        "authorityHashesExact": {"const": true},
+        "authorityClueSetsExact": {"const": true},
+        "exactHistoricalCount": {"const": true},
+        "everyRowHasAllowedDisposition": {"const": true},
+        "everyRowQualifiedOfflineOnly": {"const": true},
+        "noExactCallsiteClaim": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "selectedRowCount"],
+      "properties": {
+        "path": {"type": "string", "minLength": 20},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "selectedRowCount": {"const": 66}
+      }
+    },
+    "rowReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rowNumber", "serializedRowSha256"],
+      "properties": {
+        "rowNumber": {"type": "integer", "minimum": 1},
+        "serializedRowSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "sourceBlob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gitOid", "sha256"],
+      "properties": {
+        "gitOid": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clueId", "staticAuthority", "dispositionAuthority", "providerId", "path", "line", "column", "kind", "binding", "sourceBlob", "staticInterpretation", "dynamicDisposition", "dynamicDispositionClass", "dynamicEvidenceAuthority", "exactStaticClueCallsiteObserved", "sageJsQualification", "runtimeDependencyPermitted"],
+      "properties": {
+        "clueId": {"type": "string", "pattern": "^backend-clue:[0-9a-f]{24}$"},
+        "staticAuthority": {"$ref": "#/$defs/rowReference"},
+        "dispositionAuthority": {"$ref": "#/$defs/rowReference"},
+        "providerId": {"const": "gap"},
+        "path": {"enum": ["src/sage/groups/perm_gps/permgroup.py", "src/sage/groups/perm_gps/permgroup_named.py"]},
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 0},
+        "kind": {"enum": ["attribute-access", "call", "import"]},
+        "binding": {"enum": ["libgap", "LibGapElement"]},
+        "sourceBlob": {"$ref": "#/$defs/sourceBlob"},
+        "staticInterpretation": {"const": "static-lexical-clue-not-dynamic-call-proof"},
+        "dynamicDisposition": {"enum": ["observed-module-python-boundary", "unresolved-source-module-not-directly-exercised"]},
+        "dynamicDispositionClass": {"enum": ["observed", "unresolved"]},
+        "dynamicEvidenceAuthority": {"const": "module-provider-level-not-static-line-proof"},
+        "exactStaticClueCallsiteObserved": {"const": false},
+        "sageJsQualification": {"const": "offline-replacement-evidence-only"},
+        "runtimeDependencyPermitted": {"const": false}
+      },
+      "allOf": [
+        {"if": {"properties": {"dynamicDisposition": {"const": "observed-module-python-boundary"}}}, "then": {"properties": {"dynamicDispositionClass": {"const": "observed"}}}},
+        {"if": {"properties": {"dynamicDisposition": {"const": "unresolved-source-module-not-directly-exercised"}}}, "then": {"properties": {"dynamicDispositionClass": {"const": "unresolved"}}}}
+      ]
+    }
+  }
+}
