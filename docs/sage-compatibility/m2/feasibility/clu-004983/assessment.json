@@ -1,0 +1,296 @@
+{
+  "acceptedLimitations": [
+    "maxima-unmeasured",
+    "focused-provider-representatives-not-exhaustive",
+    "implementation-platform-receipts-pending"
+  ],
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-004983",
+  "decisionReason": "The complete 29-symbol modular-form surface is not a leaf port. Sage.js already supplies exact arithmetic, matrices, Dirichlet/cyclotomic fields, congruence subgroups, cusps, an Eisenstein form/q-expansion foundation, modular symbols, dimensions, and portable FLINT/GMP packaging. Ten higher-level families remain absent: canonical modform publication, cuspidal modular-form parents, the selected EisensteinSeries API, Eisenstein submodule variants, cyclotomic restriction maps, portable modular-form L-series, parameter enumeration, Delta/Victor-Miller publication, binary quadratic theta series, and the cuspidal modform-to-symbol bridge. Partial publication would invent incompatible parent identity, character parameters, change-ring, L-series, or modular-symbol coercion semantics.",
+  "disposition": "bounded-feasibility",
+  "estimate": {
+    "criticalPathPersonDays": {
+      "maximum": 65,
+      "minimum": 39
+    },
+    "totalPersonDays": {
+      "maximum": 85,
+      "minimum": 51
+    }
+  },
+  "evidence": {
+    "benchmark-sage-10.9.json": {
+      "sha256": "541707ee6b67be34c24346f07f6c0c1be65a4890ccbe16a2d5a4236e8b0fd06a"
+    },
+    "prerequisite-audit.json": {
+      "sha256": "b34da34ff4886780ca11c8fd97f5e9e7db05e51fb3206f0b9fd6fd849f140d5f"
+    },
+    "provider-measurement.json": {
+      "sha256": "90bc70c5b3cf88aa54ee7fa2f0151c17e8f49c6f313a596d883bc36e3d2fe350"
+    },
+    "sage-10.9-oracle.json": {
+      "sha256": "e5316b951a5ae9edaf8adac4dfaf59914b3c5d4b7067686e93ab0b0a44d5d4a9"
+    },
+    "scope.json": {
+      "sha256": "29da8ae506050bdb242630e3430dc873f7e46af317a6afd409ce8294fb99afc8"
+    }
+  },
+  "gates": {
+    "benchmarkBounded": true,
+    "estimateArithmetic": true,
+    "exactScope": true,
+    "fourPlatformPlanPresent": true,
+    "independentReviewAccepted": true,
+    "oracleComplete": true,
+    "packageDagClosedAcyclic": true,
+    "packagePartitionClosed": true,
+    "prerequisiteAuditClosed": true,
+    "providerClueFramesQualified": true,
+    "providerQualified": true
+  },
+  "packages": [
+    {
+      "deliverables": [
+        "canonical CuspForms and EisensteinForms parent identity",
+        "constructor parameter normalization and coercions",
+        "containment semantics and canonical module boundary"
+      ],
+      "dependsOn": [],
+      "id": "canonical-constructors-and-cuspidal-spaces",
+      "operationIds": [
+        "op-63810c93604b07d1a4d2a6d1",
+        "op-64236ac5ba7c3d3428dd1ce7",
+        "op-8679b81dbf4ead813814e0da",
+        "op-9decc777634444a2dcd9a376"
+      ],
+      "personDays": {
+        "maximum": 12,
+        "minimum": 7
+      }
+    },
+    {
+      "deliverables": [
+        "reuse and publication of exact Eisenstein q-expansions",
+        "Delta/Victor-Miller q-expansion",
+        "ordinary-Python binary quadratic theta series with allowed FLINT acceleration"
+      ],
+      "dependsOn": [],
+      "id": "qexp-delta-and-theta-kernels",
+      "operationIds": [
+        "op-4c29b48a16c13a754cdfdb5a",
+        "op-6b4086d513007bdd68735fcb",
+        "op-f2536ca0f14d08b3694a303f",
+        "op-f4b04c07cca44a80de46745e"
+      ],
+      "personDays": {
+        "maximum": 13,
+        "minimum": 8
+      }
+    },
+    {
+      "deliverables": [
+        "Gamma0/Gamma1/GammaH/character submodule variants",
+        "exact character-parameter enumeration and change-ring semantics",
+        "cyclotomic compositum restriction maps"
+      ],
+      "dependsOn": [
+        "canonical-constructors-and-cuspidal-spaces",
+        "qexp-delta-and-theta-kernels"
+      ],
+      "id": "eisenstein-parameters-and-submodules",
+      "operationIds": [
+        "op-152b47758c622a284f0e9a04",
+        "op-3ce9704ba1425036af9f8093",
+        "op-40103aca7d8d7633e1ccc2f2",
+        "op-6845eff0e858787d08d40bb3",
+        "op-6bdc516622dbf16d5bd16094",
+        "op-6ecf86302413d41877cbde12",
+        "op-b2d8ac205fe6104b33392f28",
+        "op-bda661437386de185fe0af47",
+        "op-ddc3eb6d2f01aeb550376bd1"
+      ],
+      "personDays": {
+        "maximum": 20,
+        "minimum": 12
+      }
+    },
+    {
+      "deliverables": [
+        "Sage-compatible EisensteinSeries class and parent identity",
+        "chi/psi/t/conductor/new-level parameter semantics",
+        "character identity and deterministic display behavior"
+      ],
+      "dependsOn": [
+        "canonical-constructors-and-cuspidal-spaces",
+        "qexp-delta-and-theta-kernels",
+        "eisenstein-parameters-and-submodules"
+      ],
+      "id": "eisenstein-series-elements",
+      "operationIds": [
+        "op-0d0ffe51d619ef690d812ab2",
+        "op-2c00bc2037adccb12276827a",
+        "op-32d598c7226f6f01c315875b",
+        "op-582cbfe1967a2328de93651c",
+        "op-6a9b3ed36da63cebd1d16255",
+        "op-79c1acf3b6ad9a5c8033449c",
+        "op-a2c9d2f9f3f8c8f444da563b",
+        "op-cb260747a0ec5ffcaaeda810",
+        "op-e6ceebea98d338b9077e4c28"
+      ],
+      "personDays": {
+        "maximum": 15,
+        "minimum": 9
+      }
+    },
+    {
+      "deliverables": [
+        "cuspidal modular-form to modular-symbol correspondence",
+        "sign, level, weight, and base-ring preservation",
+        "differential parent/coercion receipts"
+      ],
+      "dependsOn": [
+        "canonical-constructors-and-cuspidal-spaces"
+      ],
+      "id": "cuspidal-modular-symbol-bridge",
+      "operationIds": [
+        "op-b5cb217da0dd9f6c746d039e"
+      ],
+      "personDays": {
+        "maximum": 8,
+        "minimum": 5
+      }
+    },
+    {
+      "deliverables": [
+        "portable Eisenstein and Delta L-series without PARI",
+        "canonical nine-module publication",
+        "four-platform differential/resource and forbidden-provider receipts"
+      ],
+      "dependsOn": [
+        "qexp-delta-and-theta-kernels",
+        "eisenstein-series-elements",
+        "cuspidal-modular-symbol-bridge"
+      ],
+      "id": "portable-l-series-and-publication",
+      "operationIds": [
+        "op-631479c3bab6695bc696754e",
+        "op-a7e7ad67798d99d83112af3a"
+      ],
+      "personDays": {
+        "maximum": 17,
+        "minimum": 10
+      }
+    }
+  ],
+  "platformPlan": {
+    "linux-arm64": "Repeat the identical ordinary-Python corpus and allowed FLINT/GMP fallback path without x64-only assumptions.",
+    "linux-x64": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, allowed-provider capability checks, and forbidden-CAS assertions.",
+    "macos-arm64": "Repeat the identical corpus with native FLINT/GMP packaging and do not transfer Linux ELF trace claims to Mach-O.",
+    "windows-x64-native": "Run natively with the pinned FLINT/GMP vcpkg boundary, ordinary-Python fallbacks, and no WSL/MSYS2/MinGW user path."
+  },
+  "providerConclusion": {
+    "clues": "The historical frame contains 14 PARI clue IDs. The source-local frame contains those same 14 PARI clues plus 12 FLINT and one GMP clue, for 27 total; the overlapping PARI views are not double-counted as independent evidence.",
+    "runtimePolicy": "FLINT and GMP are allowed only through the existing portable, native-Windows-tested Sage.js provider boundary with ordinary-Python correctness fallbacks. GAP, PARI, Singular, Maxima, and whole-CAS delegation are forbidden runtime dependencies. Selected L-series and parameter behavior require portable algorithms or explicit deterministic capability failures. Maxima is unmeasured by the ELF collector.",
+    "traces": "The initial selected-module-neighbor workflow records two PARI calls. The focused 29-symbol oracle records 17,725 FLINT, 68,350 GMP, 3,751 PARI, and three Singular selected calls after an exact native-token round trip, plus 1,633 FLINT, 20,419 GMP, 11 PARI, and four Singular initialization calls. This bounded trace confirms provider activity but is not exhaustive for every weight, level, character, or precision."
+  },
+  "resourcePlan": {
+    "deterministicLadders": [
+      "Eisenstein q-expansions at precisions 32/128/512/2048",
+      "Delta q-expansions at precisions 32/128/512/2048",
+      "binary theta series at bounds 100/500/2000/5000",
+      "modular-form spaces at levels 11/14/15/20"
+    ],
+    "failurePolicy": "Return explicit deterministic capability/resource errors for unsupported weights, levels, character fields, precisions, or missing portable L-series algorithms; never delegate to a forbidden CAS.",
+    "implementationEnvelopes": {
+      "caseTimeoutSeconds": 180,
+      "maximumLevel": 20,
+      "maximumPrecision": 2048,
+      "maximumThetaBound": 5000,
+      "memoryLimitMiB": 512
+    },
+    "observedSageEnvelope": {
+      "maximumPeakRssKilobytes": 231768,
+      "rows": 16
+    }
+  },
+  "review": {
+    "acceptedLimitations": [
+      {
+        "id": "maxima-unmeasured",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "focused-provider-representatives-not-exhaustive",
+        "status": "accepted-qualified-limitation"
+      },
+      {
+        "id": "implementation-platform-receipts-pending",
+        "status": "accepted-qualified-limitation"
+      }
+    ],
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "clusterId": "clu-004983",
+    "currentDecision": "accepted",
+    "disposition": "bounded-feasibility",
+    "findings": [],
+    "reviewedCommit": "f383afd2b8ab4fdc6697cd9275360c108fb399f0",
+    "reviewedFileSha256": {
+      "README.md": "6991f2bbb2b0a0f361dba6e24abf4b0884f611a8888538461a447d9c6fdc707a",
+      "assessment.source.json": "3f9c3449b94bb10b5d779372132b2aed75a8ad46483f7c03674e960841c8c2bc",
+      "audit_prerequisites.py": "91c9281cccf628c53d37a40133e29e1ba26a7b83969acac5fed7f0bcf452c0e1",
+      "benchmark-sage-10.9.json": "541707ee6b67be34c24346f07f6c0c1be65a4890ccbe16a2d5a4236e8b0fd06a",
+      "benchmark_sage_10_9.py": "3258df11ff947224929c8a22afb563c67adbe903e38c9b3b24b28477e6ab0067",
+      "build_provider_interposer.py": "aed4d8dedbd69883258853eab2020514d4ba045fda4ba6c2745e18f0faa394a3",
+      "capture_sage_10_9.py": "560a19d7d045bdfcb9b14f52320445803de4582c7a356ee95bde275a69b20e23",
+      "generate_assessment.py": "a4ab1dc52a987bc73b3c6af4d3da7489bdfd5179e59f11cb455b3afbff576d55",
+      "generate_scope.py": "fa3849c4f7632b24d2579da9f39cc2b1dbceaa19fa0f55d07912a24c24f84579",
+      "measure_providers.py": "85d259ee6775955c0d76202100f34aa06a7488e6912c500ed6694b4228e9f65e",
+      "prerequisite-audit.json": "b34da34ff4886780ca11c8fd97f5e9e7db05e51fb3206f0b9fd6fd849f140d5f",
+      "provider-measurement.json": "90bc70c5b3cf88aa54ee7fa2f0151c17e8f49c6f313a596d883bc36e3d2fe350",
+      "sage-10.9-oracle.json": "e5316b951a5ae9edaf8adac4dfaf59914b3c5d4b7067686e93ab0b0a44d5d4a9",
+      "scope.json": "29da8ae506050bdb242630e3430dc873f7e46af317a6afd409ce8294fb99afc8",
+      "test_feasibility.py": "bab611ac3b319c75f8d1e1594af393b87ddc3fc6e78991833f9440331416cd35"
+    },
+    "reviewer": "/root/resume_lazy_species/review_modform_004983",
+    "schemaVersion": 1
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "assignments": 29,
+    "occurrenceCoverage": 29,
+    "occurrences": 29,
+    "operationIds": [
+      "op-0d0ffe51d619ef690d812ab2",
+      "op-152b47758c622a284f0e9a04",
+      "op-2c00bc2037adccb12276827a",
+      "op-32d598c7226f6f01c315875b",
+      "op-3ce9704ba1425036af9f8093",
+      "op-40103aca7d8d7633e1ccc2f2",
+      "op-4c29b48a16c13a754cdfdb5a",
+      "op-582cbfe1967a2328de93651c",
+      "op-631479c3bab6695bc696754e",
+      "op-63810c93604b07d1a4d2a6d1",
+      "op-64236ac5ba7c3d3428dd1ce7",
+      "op-6845eff0e858787d08d40bb3",
+      "op-6a9b3ed36da63cebd1d16255",
+      "op-6b4086d513007bdd68735fcb",
+      "op-6bdc516622dbf16d5bd16094",
+      "op-6ecf86302413d41877cbde12",
+      "op-79c1acf3b6ad9a5c8033449c",
+      "op-8679b81dbf4ead813814e0da",
+      "op-9decc777634444a2dcd9a376",
+      "op-a2c9d2f9f3f8c8f444da563b",
+      "op-a7e7ad67798d99d83112af3a",
+      "op-b2d8ac205fe6104b33392f28",
+      "op-b5cb217da0dd9f6c746d039e",
+      "op-bda661437386de185fe0af47",
+      "op-cb260747a0ec5ffcaaeda810",
+      "op-ddc3eb6d2f01aeb550376bd1",
+      "op-e6ceebea98d338b9077e4c28",
+      "op-f2536ca0f14d08b3694a303f",
+      "op-f4b04c07cca44a80de46745e"
+    ],
+    "operations": 29
+  },
+  "title": "Modular Symbols: Modform"
+}

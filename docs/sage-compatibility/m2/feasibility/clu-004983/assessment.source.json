@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-source",
+  "clusterId": "clu-004983",
+  "title": "Modular Symbols: Modform",
+  "disposition": "bounded-feasibility",
+  "decisionReason": "The complete 29-symbol modular-form surface is not a leaf port. Sage.js already supplies exact arithmetic, matrices, Dirichlet/cyclotomic fields, congruence subgroups, cusps, an Eisenstein form/q-expansion foundation, modular symbols, dimensions, and portable FLINT/GMP packaging. Ten higher-level families remain absent: canonical modform publication, cuspidal modular-form parents, the selected EisensteinSeries API, Eisenstein submodule variants, cyclotomic restriction maps, portable modular-form L-series, parameter enumeration, Delta/Victor-Miller publication, binary quadratic theta series, and the cuspidal modform-to-symbol bridge. Partial publication would invent incompatible parent identity, character parameters, change-ring, L-series, or modular-symbol coercion semantics.",
+  "providerConclusion": {
+    "clues": "The historical frame contains 14 PARI clue IDs. The source-local frame contains those same 14 PARI clues plus 12 FLINT and one GMP clue, for 27 total; the overlapping PARI views are not double-counted as independent evidence.",
+    "traces": "The initial selected-module-neighbor workflow records two PARI calls. The focused 29-symbol oracle records 17,725 FLINT, 68,350 GMP, 3,751 PARI, and three Singular selected calls after an exact native-token round trip, plus 1,633 FLINT, 20,419 GMP, 11 PARI, and four Singular initialization calls. This bounded trace confirms provider activity but is not exhaustive for every weight, level, character, or precision.",
+    "runtimePolicy": "FLINT and GMP are allowed only through the existing portable, native-Windows-tested Sage.js provider boundary with ordinary-Python correctness fallbacks. GAP, PARI, Singular, Maxima, and whole-CAS delegation are forbidden runtime dependencies. Selected L-series and parameter behavior require portable algorithms or explicit deterministic capability failures. Maxima is unmeasured by the ELF collector."
+  },
+  "packages": [
+    {
+      "id": "canonical-constructors-and-cuspidal-spaces",
+      "operationIds": ["op-63810c93604b07d1a4d2a6d1", "op-64236ac5ba7c3d3428dd1ce7", "op-8679b81dbf4ead813814e0da", "op-9decc777634444a2dcd9a376"],
+      "dependsOn": [],
+      "personDays": {"minimum": 7, "maximum": 12},
+      "deliverables": ["canonical CuspForms and EisensteinForms parent identity", "constructor parameter normalization and coercions", "containment semantics and canonical module boundary"]
+    },
+    {
+      "id": "qexp-delta-and-theta-kernels",
+      "operationIds": ["op-4c29b48a16c13a754cdfdb5a", "op-6b4086d513007bdd68735fcb", "op-f2536ca0f14d08b3694a303f", "op-f4b04c07cca44a80de46745e"],
+      "dependsOn": [],
+      "personDays": {"minimum": 8, "maximum": 13},
+      "deliverables": ["reuse and publication of exact Eisenstein q-expansions", "Delta/Victor-Miller q-expansion", "ordinary-Python binary quadratic theta series with allowed FLINT acceleration"]
+    },
+    {
+      "id": "eisenstein-parameters-and-submodules",
+      "operationIds": ["op-152b47758c622a284f0e9a04", "op-3ce9704ba1425036af9f8093", "op-40103aca7d8d7633e1ccc2f2", "op-6845eff0e858787d08d40bb3", "op-6bdc516622dbf16d5bd16094", "op-6ecf86302413d41877cbde12", "op-b2d8ac205fe6104b33392f28", "op-bda661437386de185fe0af47", "op-ddc3eb6d2f01aeb550376bd1"],
+      "dependsOn": ["canonical-constructors-and-cuspidal-spaces", "qexp-delta-and-theta-kernels"],
+      "personDays": {"minimum": 12, "maximum": 20},
+      "deliverables": ["Gamma0/Gamma1/GammaH/character submodule variants", "exact character-parameter enumeration and change-ring semantics", "cyclotomic compositum restriction maps"]
+    },
+    {
+      "id": "eisenstein-series-elements",
+      "operationIds": ["op-0d0ffe51d619ef690d812ab2", "op-2c00bc2037adccb12276827a", "op-32d598c7226f6f01c315875b", "op-582cbfe1967a2328de93651c", "op-6a9b3ed36da63cebd1d16255", "op-79c1acf3b6ad9a5c8033449c", "op-a2c9d2f9f3f8c8f444da563b", "op-cb260747a0ec5ffcaaeda810", "op-e6ceebea98d338b9077e4c28"],
+      "dependsOn": ["canonical-constructors-and-cuspidal-spaces", "qexp-delta-and-theta-kernels", "eisenstein-parameters-and-submodules"],
+      "personDays": {"minimum": 9, "maximum": 15},
+      "deliverables": ["Sage-compatible EisensteinSeries class and parent identity", "chi/psi/t/conductor/new-level parameter semantics", "character identity and deterministic display behavior"]
+    },
+    {
+      "id": "cuspidal-modular-symbol-bridge",
+      "operationIds": ["op-b5cb217da0dd9f6c746d039e"],
+      "dependsOn": ["canonical-constructors-and-cuspidal-spaces"],
+      "personDays": {"minimum": 5, "maximum": 8},
+      "deliverables": ["cuspidal modular-form to modular-symbol correspondence", "sign, level, weight, and base-ring preservation", "differential parent/coercion receipts"]
+    },
+    {
+      "id": "portable-l-series-and-publication",
+      "operationIds": ["op-631479c3bab6695bc696754e", "op-a7e7ad67798d99d83112af3a"],
+      "dependsOn": ["qexp-delta-and-theta-kernels", "eisenstein-series-elements", "cuspidal-modular-symbol-bridge"],
+      "personDays": {"minimum": 10, "maximum": 17},
+      "deliverables": ["portable Eisenstein and Delta L-series without PARI", "canonical nine-module publication", "four-platform differential/resource and forbidden-provider receipts"]
+    }
+  ],
+  "estimate": {
+    "totalPersonDays": {"minimum": 51, "maximum": 85},
+    "criticalPathPersonDays": {"minimum": 39, "maximum": 65}
+  },
+  "resourcePlan": {
+    "deterministicLadders": ["Eisenstein q-expansions at precisions 32/128/512/2048", "Delta q-expansions at precisions 32/128/512/2048", "binary theta series at bounds 100/500/2000/5000", "modular-form spaces at levels 11/14/15/20"],
+    "implementationEnvelopes": {"maximumPrecision": 2048, "maximumThetaBound": 5000, "maximumLevel": 20, "caseTimeoutSeconds": 180, "memoryLimitMiB": 512},
+    "observedSageEnvelope": {"rows": 16, "maximumPeakRssKilobytes": 231768},
+    "failurePolicy": "Return explicit deterministic capability/resource errors for unsupported weights, levels, character fields, precisions, or missing portable L-series algorithms; never delegate to a forbidden CAS."
+  },
+  "platformPlan": {
+    "linux-x64": "Run CPython, dynamic Sage.js, exact oracle, bounded ladders, allowed-provider capability checks, and forbidden-CAS assertions.",
+    "linux-arm64": "Repeat the identical ordinary-Python corpus and allowed FLINT/GMP fallback path without x64-only assumptions.",
+    "windows-x64-native": "Run natively with the pinned FLINT/GMP vcpkg boundary, ordinary-Python fallbacks, and no WSL/MSYS2/MinGW user path.",
+    "macos-arm64": "Repeat the identical corpus with native FLINT/GMP packaging and do not transfer Linux ELF trace claims to Mach-O."
+  },
+  "acceptedLimitations": ["maxima-unmeasured", "focused-provider-representatives-not-exhaustive", "implementation-platform-receipts-pending"]
+}
