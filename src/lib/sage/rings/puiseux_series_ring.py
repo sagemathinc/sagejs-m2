@@ -99,9 +99,28 @@ def _series_base_fraction_field(base: Any) -> Any:
     raise ValueError("must be an integral domain")
 
 
-def _is_series(value: Any) -> bool:
+def _is_series_element(value: Any) -> bool:
     parent = getattr(value, "_parent", None)
     return getattr(parent, "_kind", None) in ["PowerSeriesRing", "LaurentSeriesRing"]
+
+
+def _is_series_parent(value: Any) -> bool:
+    return getattr(value, "_kind", None) in ["PowerSeriesRing", "LaurentSeriesRing"]
+
+
+def _has_coerce_map(target: Any, source: Any) -> bool:
+    """Return the exact base-extension maps supported by the portable rings."""
+    if target is source:
+        return True
+    source_kind = getattr(source, "_kind", None)
+    target_kind = getattr(target, "_kind", None)
+    if source_kind == "ZZ":
+        return target_kind in ["ZZ", "QQ", "GF", "GF_EXTENSION", "ZMOD"]
+    if source_kind != target_kind:
+        return False
+    if source_kind in ["GF", "ZMOD"]:
+        return getattr(source, "_modulus", None) == getattr(target, "_modulus", None)
+    return False
 
 
 def _laurent_series_ring(*arguments: Any) -> Any:
@@ -301,7 +320,12 @@ class PuiseuxSeriesElement(sage.Element):
         return self._laurent[int(scaled)]
 
     def shift(self, exponent: Any) -> PuiseuxSeriesElement:
-        return self * self._parent.gen() ** sage.QQ(exponent)
+        # Sage shifts on the element's existing ramification lattice.  A
+        # rational shift which is not represented on that lattice is truncated
+        # toward zero rather than extending the lattice.
+        amount = _truncate_rational(sage.QQ(exponent) * self._ramification)
+        shifted = self._laurent * self._laurent._parent.gen() ** amount
+        return self._parent._from_laurent(shifted, self._ramification)
 
     def __lshift__(self, exponent: Any) -> PuiseuxSeriesElement:
         return self.shift(exponent)
@@ -419,6 +443,8 @@ class PuiseuxSeriesRingParent(sage.Parent):
         )
 
     def base_extend(self, base: Any) -> PuiseuxSeriesRingParent:
+        if not _has_coerce_map(base, self._base):
+            raise TypeError("no valid base extension defined")
         return self.change_ring(base)
 
     def fraction_field(self) -> PuiseuxSeriesRingParent:
@@ -479,6 +505,8 @@ class PuiseuxSeriesRingParent(sage.Parent):
     def __call__(
         self, value: Any = 0, e: int = 1, prec: Any = None
     ) -> PuiseuxSeriesElement:
+        if int(e) == 0:
+            raise ZeroDivisionError("rational division by zero")
         if isinstance(value, PuiseuxSeriesElement):
             if value._parent is self:
                 answer = value
@@ -487,7 +515,7 @@ class PuiseuxSeriesRingParent(sage.Parent):
                     _convert_laurent(self._laurent_series_ring, value._laurent),
                     value._ramification,
                 )
-        elif _is_series(value):
+        elif _is_series_element(value):
             answer = self._from_laurent(
                 _convert_laurent(self._laurent_series_ring, value),
                 e,
@@ -552,7 +580,7 @@ def PuiseuxSeriesRing(
         variable = name
     if names is not None:
         variable = names
-    if _is_series(base):
+    if _is_series_parent(base):
         if not base._is_laurent:
             raise TypeError("PuiseuxSeriesRing requires a Laurent series ring")
         laurent = base
