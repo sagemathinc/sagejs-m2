@@ -34,7 +34,7 @@
     "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
     "pnpm parallel:check",
     "pnpm docs:check",
-    "pnpm test:tutorial"
+    "pnpm test:baselib:strict"
   ],
   "runs": [
     {
@@ -66,6 +66,46 @@
       "commit": "eaa1941d0a80477dc7bb58f2f7009dd9bc51d00d",
       "workspace_fingerprint": "4ebd09c68785bb7d70807f4d592c779c613a80aa85d734e822393ab88d1f7358",
       "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000001/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.547,
+      "started_at": "2026-08-16T19:23:36.832Z",
+      "commit": "a7ec2919fd4661e465247e0361a35ad23a2170df",
+      "workspace_fingerprint": "5293365dba706ba5e81dcf82770dccd1b746521e8368af33f814de74a4bae46e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm parallel:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.757,
+      "started_at": "2026-08-16T19:23:40.144Z",
+      "commit": "a7ec2919fd4661e465247e0361a35ad23a2170df",
+      "workspace_fingerprint": "5293365dba706ba5e81dcf82770dccd1b746521e8368af33f814de74a4bae46e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 261.412,
+      "started_at": "2026-08-16T19:23:44.672Z",
+      "commit": "a7ec2919fd4661e465247e0361a35ad23a2170df",
+      "workspace_fingerprint": "5293365dba706ba5e81dcf82770dccd1b746521e8368af33f814de74a4bae46e",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.572,
+      "started_at": "2026-08-16T19:28:11.040Z",
+      "commit": "a7ec2919fd4661e465247e0361a35ad23a2170df",
+      "workspace_fingerprint": "5293365dba706ba5e81dcf82770dccd1b746521e8368af33f814de74a4bae46e",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
@@ -74,10 +114,10 @@
       "The selected surface requires Sage.js-owned group algorithms and repository-owned deterministic transitive-group data; neither is currently present.",
       "Individual in-process libgap calls in the Sage authority are not dynamically instrumented; all 66 historical clues and runtime observations are qualified as offline replacement facts only, never a Sage.js dependency plan.",
       "Benchmark samples cover method-cache behavior on already-constructed parents only at degrees 4, 8, 10, and 12 and make no extrapolation beyond degree 12.",
-      "The repository tutorial result is inherited at 656/662 with six tour_rings failures; this lane changes documentation evidence only."
+      "Only Linux x64 has a measured platform receipt in this feasibility lane; the integration tutorial gate is independently green at 662/662 on d4304fd6."
     ],
     "next_steps": [
-      "Hand the independently accepted corrected evidence tip and its validation-receipt descendant to integration without merging this lane.",
+      "Hand the independently accepted corrected evidence tip and its validation-receipt descendant to integration without merging this lane; the durable reviewer receipt is docs/sage-compatibility/m2/clusters/clu-000001/independent-review.json.",
       "Integration should assign one owner to the permutation element/parent and Sage.js-owned algorithm/data prerequisites before any selected implementation package starts.",
       "Implementation must collect Linux arm64, Windows x64, and macOS arm64 receipts proving the same owned behavior or deterministic capability failure, with no external runtime, fallback, optional provider, or distribution dependency."
     ]
