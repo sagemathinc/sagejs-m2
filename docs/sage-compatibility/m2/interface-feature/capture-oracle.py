@@ -160,6 +160,7 @@ def capture() -> dict[str, object]:
         required.require()
     except FeatureNotPresentError as exception:
         require_error = str(exception)
+        require_error_args = repr(exception.args)
     else:
         raise AssertionError("missing feature unexpectedly passed require()")
 
@@ -216,6 +217,7 @@ def capture() -> dict[str, object]:
                 "unhideRestoresCachedIdentity": unhidden is counting_first,
             },
             "requireError": require_error,
+            "requireErrorArgs": require_error_args,
             "allFeatures": {
                 "names": [feature.name for feature in named],
                 "repr": repr(named),

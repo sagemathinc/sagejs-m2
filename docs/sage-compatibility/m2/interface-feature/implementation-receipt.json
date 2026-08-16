@@ -23,7 +23,7 @@
     "focusedTest": "test/features.cjs",
     "sageVersion": "10.9",
     "sageSourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
-    "fixtureSha256": "583f96d863154014b2a3f509188554185959a177f7f86c028d97aaf349c3c0df"
+    "fixtureSha256": "a996a7449f30497a905f22a6a16253dc6b65982a736631aad6dbd029307fe3d2"
   },
   "performance": {
     "motivated": false,
@@ -43,7 +43,10 @@
         "commands": [
           "pnpm build",
           "node --test test/features.cjs",
-          "/home/user/opt/sage-10.9/bin/python capture-oracle.py --check"
+          "/home/user/opt/sage-10.9/bin/python capture-oracle.py --check",
+          "pnpm exec pyright src/baselib/features.py",
+          "python3 -m py_compile src/baselib/features.py",
+          "pnpm test:compiler"
         ],
         "result": "passed"
       }
@@ -51,6 +54,8 @@
   },
   "remainingIntegration": [
     "Record Linux x64, Linux arm64, Windows x64, and macOS arm64 CI receipts.",
+    "Assign src/baselib/features.py to core-runtime in architecture/package-graph.json.",
+    "Add src/baselib/features.py to the shared pyrightconfig.json strict include.",
     "Add a shared sage.features.interfaces package alias if exact import-path compatibility is required."
   ]
 }
