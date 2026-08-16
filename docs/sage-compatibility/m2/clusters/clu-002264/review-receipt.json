@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-independent-review-receipt",
+  "clusterId": "clu-002264",
+  "currentDecision": "accepted",
+  "disposition": "bounded-feasibility",
+  "reviewer": "independent-m2-bounded-feasibility-reviewer",
+  "reviewedCommit": "de335a10d809bc4f2adc6a2ed895f9d3e4aad758",
+  "reviewedEvidenceCommit": "36279ffb0ae11af4ab0c387e9afbe2a67ce5906a",
+  "findings": [],
+  "acceptedLimitations": [
+    {
+      "id": "maxima-unmeasured",
+      "status": "accepted-qualified-limitation",
+      "statement": "The focused Linux ELF interposer covers GAP, PARI, and Singular. Maxima is outside its symbol frame, so the receipt makes no dynamic-zero claim for Maxima."
+    },
+    {
+      "id": "initial-trace-import-only",
+      "status": "accepted-qualified-limitation",
+      "statement": "The initial frozen M2 workflow is import-only. Operation semantics and algebraic invariants are supplied by the separate focused Sage 10.9 oracle rather than inferred from that import trace."
+    },
+    {
+      "id": "implementation-platform-receipts-pending",
+      "status": "accepted-qualified-limitation",
+      "statement": "The retained evidence is Linux x86-64 feasibility evidence, not a Sage.js implementation receipt. Linux arm64, native Windows x64, macOS arm64, and dynamic fallback acceptance remain work-package exit requirements."
+    }
+  ],
+  "validation": [
+    "exact 15-operation/19-occurrence authority and pinned source",
+    "focused Sage 10.9 differential oracle and independent invariants",
+    "qualified static, import-only initial, and focused dynamic provider evidence",
+    "measured prerequisite gap and bounded-feasibility justification",
+    "closed six-package exact partition with platform and resource plans"
+  ],
+  "requirements": [
+    "verify exact 15-operation and 19-occurrence authority",
+    "verify focused Sage oracle and independent invariants",
+    "verify static and dynamic provider qualifications",
+    "verify the leaf implementation rejection against actual prerequisites",
+    "verify the finite package DAG, exact operation/occurrence partition, platform plans, and resource envelopes"
+  ]
+}

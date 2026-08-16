@@ -1,0 +1,179 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-002264",
+  "decision": {
+    "leafImplementationSound": false,
+    "reason": "The selected classes inherit their storage, constructor, family, category, and unique-representation contracts from absent shared modules; implementing only the 15 named symbols would either expose the wrong canonical module or duplicate shared indexed-monoid/category semantics inside groups.py."
+  },
+  "missingProtocolFamilies": [
+    "indexed monoid parent and free/abelian element representations",
+    "indexed-generator parsing, printing options, and finite/infinite index-set normalization",
+    "group/monoid/category refinement and Groups().free factories",
+    "finite and lazy Family with cardinality, iteration, and cached generator maps",
+    "UniqueRepresentation constructor canonicalization",
+    "canonical sage.groups.indexed_free_group module publication"
+  ],
+  "sagejsSource": {
+    "canonicalPublisherPath": "tools/self.js",
+    "canonicalPublisherSha256": "acda0449206b977f307b373d9bc0c8ecb82e2e937b7c5db6402f020a326cfd3f",
+    "groupsBytes": 28973,
+    "groupsPath": "src/baselib/groups.py",
+    "groupsSha256": "b29f7d75320e30dd309adb7b2dead5611cf506b7306b849768e5372e67cc7e3e",
+    "indexedFreeGroupModuleRegistrations": 0,
+    "presentRequiredCanonicalPaths": 0,
+    "requiredCanonicalPaths": [
+      {
+        "path": "src/lib/sage/categories/groups.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/monoids.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/sets_cat.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/categories/poor_man_map.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/groups/group.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/monoids/indexed_free_monoid.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/sets/family.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/structure/indexed_generators.py",
+        "present": false
+      },
+      {
+        "path": "src/lib/sage/structure/unique_representation.py",
+        "present": false
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "target": {
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sagejsCommit": "961e83f233505608a13e801c348acdb92a9d3def"
+  },
+  "upstreamSource": {
+    "bytes": 14531,
+    "classes": [
+      {
+        "bases": [
+          "IndexedMonoid"
+        ],
+        "methods": [
+          "order",
+          "rank",
+          "group_generators"
+        ],
+        "name": "IndexedGroup",
+        "nestedClasses": []
+      },
+      {
+        "bases": [
+          "IndexedGroup",
+          "Group"
+        ],
+        "methods": [
+          "__init__",
+          "_repr_",
+          "one",
+          "gen"
+        ],
+        "name": "IndexedFreeGroup",
+        "nestedClasses": [
+          "Element"
+        ]
+      },
+      {
+        "bases": [
+          "IndexedGroup",
+          "AbelianGroup"
+        ],
+        "methods": [
+          "__init__",
+          "_repr_",
+          "_element_constructor_",
+          "one",
+          "gen"
+        ],
+        "name": "IndexedFreeAbelianGroup",
+        "nestedClasses": [
+          "Element"
+        ]
+      }
+    ],
+    "imports": [
+      {
+        "module": "sage.categories.groups",
+        "symbols": [
+          "Groups"
+        ]
+      },
+      {
+        "module": "sage.categories.poor_man_map",
+        "symbols": [
+          "PoorManMap"
+        ]
+      },
+      {
+        "module": "sage.groups.group",
+        "symbols": [
+          "Group",
+          "AbelianGroup"
+        ]
+      },
+      {
+        "module": "sage.monoids.indexed_free_monoid",
+        "symbols": [
+          "IndexedMonoid",
+          "IndexedFreeMonoidElement",
+          "IndexedFreeAbelianMonoidElement"
+        ]
+      },
+      {
+        "module": "sage.misc.cachefunc",
+        "symbols": [
+          "cached_method"
+        ]
+      },
+      {
+        "module": "sage.data_structures.blas_dict",
+        "symbols": []
+      },
+      {
+        "module": "sage.rings.integer",
+        "symbols": [
+          "Integer"
+        ]
+      },
+      {
+        "module": "sage.rings.infinity",
+        "symbols": [
+          "infinity"
+        ]
+      },
+      {
+        "module": "sage.sets.family",
+        "symbols": [
+          "Family"
+        ]
+      }
+    ],
+    "lines": 487,
+    "path": "src/sage/groups/indexed_free_group.py",
+    "sha256": "95389a0dfd55542b99ae554f1b077d2dadb64266177170b870107e50f372321d"
+  }
+}
