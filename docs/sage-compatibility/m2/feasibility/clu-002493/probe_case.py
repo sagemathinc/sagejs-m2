@@ -551,9 +551,7 @@ def prepare(public_name: str) -> tuple[Callable[[], Any], Callable[[Any], Any]]:
 
         return (
             lambda: {
-                "values": [
-                    [n, int(largest_available_k(n))] for n in (0, 1, 10, 27, 100)
-                ],
+                "values": [[n, largest_available_k(n)] for n in (0, 1, 10, 27, 100)],
                 "negative": exception(lambda: largest_available_k(-1)),
             },
             lambda value: value,
