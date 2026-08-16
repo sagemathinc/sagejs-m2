@@ -158,11 +158,7 @@ def _dash_value(linestyle: str) -> str:
 
 
 def get_matplotlib_linestyle(linestyle: Any, return_type: str) -> Any:
-    r"""Translate between matplotlib's short and long line-style names.
-
-    Drawing-style prefixes such as `steps-pre` are retained.  Matplotlib only
-    accepts their short-line-style form, matching Sage's historical behavior.
-    """
+    r"""Translate between matplotlib's short and long line-style names."""
     long_to_short = {
         "solid": "-",
         "dashed": "--",
@@ -195,13 +191,7 @@ def get_matplotlib_linestyle(linestyle: Any, return_type: str) -> Any:
             return ""
         if style in long_to_short:
             return long_to_short[style]
-        raise ValueError(
-            "WARNING: Unrecognized linestyle '"
-            + style
-            + "'. Possible linestyle options are:\n"
-            + "{'solid', 'dashed', 'dotted', dashdot', 'None'}, respectively "
-            + "{'-', '--', ':', '-.', ''}"
-        )
+        raise ValueError(_invalid_linestyle_message(style))
 
     if return_type == "long":
         if style in long_to_short:
@@ -210,14 +200,18 @@ def get_matplotlib_linestyle(linestyle: Any, return_type: str) -> Any:
             return "None"
         if style in short_to_long:
             return short_to_long[style]
-        raise ValueError(
-            "WARNING: Unrecognized linestyle '"
-            + style
-            + "'. Possible linestyle options are:\n"
-            + "{'solid', 'dashed', 'dotted', dashdot', 'None'}, respectively "
-            + "{'-', '--', ':', '-.', ''}"
-        )
+        raise ValueError(_invalid_linestyle_message(style))
     return None
+
+
+def _invalid_linestyle_message(style: str) -> str:
+    return (
+        "WARNING: Unrecognized linestyle '"
+        + style
+        + "'. Possible linestyle options are:\n"
+        + "{'solid', 'dashed', 'dotted', dashdot', 'None'}, respectively "
+        + "{'-', '--', ':', '-.', ''}"
+    )
 
 
 def _variable_key(value: Any) -> str:
@@ -275,11 +269,7 @@ def unify_arguments(
 
 @runtime.callable_instance_class
 class FastCallablePlotWrapper:
-    r"""Convert numerical callable results to real floats for plotting.
-
-    Results whose imaginary component is at least `imag_tol` are represented
-    by `NaN`, as are `ValueError` failures raised by the wrapped callable.
-    """
+    r"""Convert numerical callable results to real floats or `NaN`."""
 
     def __init__(self, ff: Any, imag_tol: float) -> None:
         self._ff = ff
@@ -341,20 +331,8 @@ def _grid_fast_callable(
 
     if value_kind == "function":
         for symbolic_name in (
-            "sin",
-            "cos",
-            "tan",
-            "arcsin",
-            "arccos",
-            "arctan",
-            "sinh",
-            "cosh",
-            "tanh",
-            "exp",
-            "log",
-            "ln",
-            "sqrt",
-        ):
+            "sin cos tan arcsin arccos arctan sinh cosh tanh exp log ln sqrt"
+        ).split():
             symbolic_function = runtime.reflect.get(
                 runtime.global_object, symbolic_name
             )

@@ -1,9 +1,13 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
 const test = require("node:test");
 
 const oracle = require("../docs/sage-compatibility/m2/implementations/clu-001307/sage-10.9-oracle.json");
+const sageBenchmark = require("../docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sage.json");
+const sagejsBenchmark = require("../docs/sage-compatibility/m2/implementations/clu-001307/benchmark-sagejs.json");
+const evidence = require("../docs/sage-compatibility/m2/implementations/clu-001307/evidence.json");
 const { createSage } = require("../dist/tools/kernel.js");
 
 async function repr(session, source) {
@@ -27,7 +31,49 @@ function pythonLiteral(value) {
   return JSON.stringify(value);
 }
 
+function canonical(value) {
+  if (Array.isArray(value)) {
+    return `[${value.map(canonical).join(",")}]`;
+  }
+  if (value !== null && typeof value === "object") {
+    return `{${Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
 test("Sage-compatible plot misc utilities", async () => {
+  assert.equal(
+    crypto
+      .createHash("sha256")
+      .update(`${canonical(oracle.facts)}\n`)
+      .digest("hex"),
+    oracle.factsSha256,
+  );
+  assert.deepEqual(
+    sageBenchmark.results.map((result) => result.samples),
+    [10, 100, 1000, 10000],
+  );
+  assert.deepEqual(
+    sagejsBenchmark.results.map((result) => result.samples),
+    [10, 100, 1000, 10000],
+  );
+  assert.equal("ratio" in sageBenchmark, false);
+  assert.equal("ratio" in sagejsBenchmark, false);
+  assert.equal(evidence.cluster.operationCount, 4);
+  assert.equal(evidence.cluster.occurrenceCount, 4);
+  assert.deepEqual(
+    evidence.operationCoverage.map((entry) => entry.operationId).sort(),
+    [
+      "op-41c1352dbe32965335d7f0c9",
+      "op-5f85feabb78c823f63816ed2",
+      "op-c10459efe90df3aaecaf5f50",
+      "op-de9dbbf6791c4b253017f93f",
+    ],
+  );
+
   const session = await createSage();
   try {
     assert.equal(
