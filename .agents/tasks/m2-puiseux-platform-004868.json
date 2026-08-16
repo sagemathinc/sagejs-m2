@@ -1,0 +1,75 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-puiseux-platform-004868",
+  "title": "M2 Puiseux Platform 004868",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Bind successful GitHub Actions run 31968592435 for Puiseux cluster clu-004868 to exact four-platform job and step metadata, tested file identity, semantic-review ancestry, a recursively closed schema, fail-closed checker, and independently reviewed pending acceptance receipt",
+  "base_commit": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-004868/platform-ci.json",
+    "docs/sage-compatibility/m2/feasibility/clu-004868/platform-ci.schema.json",
+    "docs/sage-compatibility/m2/feasibility/clu-004868/check_platform_ci.py",
+    "docs/sage-compatibility/m2/feasibility/clu-004868/test_platform_ci.py"
+  ],
+  "dependencies": [],
+  "references": [
+    "GitHub Actions run 31968592435",
+    "Reviewed semantic tip 810859b76eaec2d8a46810a6724a10a0fb124f56"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "GitHub Actions REST API run/job evidence"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 15.559,
+      "started_at": "2026-08-16T20:09:03.815Z",
+      "commit": "d278e650c5e5cb5954d153fe472df760b260fb46",
+      "workspace_fingerprint": "91acf242e9350df4da8c604b351aab00413a3ae7a5a1a90c701b76f5fd1d9ab9",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 986.333,
+      "started_at": "2026-08-16T20:09:23.454Z",
+      "commit": "d278e650c5e5cb5954d153fe472df760b260fb46",
+      "workspace_fingerprint": "91acf242e9350df4da8c604b351aab00413a3ae7a5a1a90c701b76f5fd1d9ab9",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently accepted Puiseux platform receipt for successful GitHub Actions run 31968592435 at exact head 3677a6fe3041d471cee8e817f0b3a2c2ac9c1591. The receipt binds all four required runner jobs and steps 11-15 with exact identities, statuses, conclusions, and timestamps; 24 tested files by run-head bytes, SHA-256, and Git blob; reviewed semantic tip 810859b76eaec2d8a46810a6724a10a0fb124f56 and integration ancestry; six unchanged reviewed artifacts; a recursively closed Draft 2020-12 schema with FormatChecker; and an adversarial fail-closed checker suite.",
+    "risks": [
+      "The receipt is an immutable snapshot of GitHub-hosted run 31968592435 and does not continuously attest future changes.",
+      "Cross-platform provenance is the GitHub API runner label and successful job/step evidence; the local final validation receipt is Linux x64.",
+      "Any change to the tested implementation, evidence, workflow, job tuple, or integration ancestry requires a new reviewed platform receipt."
+    ],
+    "next_steps": [
+      "Integrate the immutable accepted receipt range without rewriting the reviewed semantic or CI ancestry.",
+      "Promote clu-004868 from reviewed implementation candidate to accepted implementation in the integration disposition ledger.",
+      "Require a fresh four-platform run and independent receipt review for subsequent Puiseux semantic or workflow changes."
+    ]
+  }
+}
