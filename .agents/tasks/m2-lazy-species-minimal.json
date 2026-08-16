@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-lazy-species-minimal",
+  "title": "M2 Lazy Species Minimal",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-003390 exactly with Sage 10.9 oracle and provider evidence, delivering a portable implementation only if all 1 operation and 7 occurrences are supportable, otherwise a reviewed bounded-feasibility result",
+  "base_commit": "7d1e7c7348c0697e290e2c4692bdc3421b7982a7",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-003390/"
+  ],
+  "dependencies": [],
+  "references": [
+    "SageMath 10.9 src/sage/rings/lazy_species.py",
+    "docs/sage-compatibility/m2/pilot-selection.json clu-003390"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned SageMath 10.9 arithmetic_product doctests and explicit semantic probes"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "fallback",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
