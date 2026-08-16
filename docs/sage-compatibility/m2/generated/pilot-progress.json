@@ -766,14 +766,29 @@
       "stage": "no-cluster-disposition-artifact"
     },
     {
-      "artifacts": [],
-      "candidateDispositionSignals": [],
+      "artifacts": [
+        {
+          "bytes": 157077,
+          "gitBlob": "f3c7d0868d1cb629ce360383e1a69bb3586806da",
+          "path": "docs/sage-compatibility/m2/clusters/clu-005565/assessment.json",
+          "sha256": "19b05612fe56e5421bbd9638019402fec40d40c7c11d5fde55722288438075d7"
+        },
+        {
+          "bytes": 6236,
+          "gitBlob": "587f7aed0316d96dad47f23cc7956210c26be135",
+          "path": "docs/sage-compatibility/m2/clusters/clu-005565/review-receipt.json",
+          "sha256": "087f993f95764d3e3ca691ab42433a2ecd13adbf7b7808372c2d570c73b259d0"
+        }
+      ],
+      "candidateDispositionSignals": [
+        "bounded-feasibility"
+      ],
       "clusterId": "clu-005565",
       "finalDispositionSignals": [],
-      "independentReviewSignal": false,
+      "independentReviewSignal": true,
       "portfolioId": "topology-homology-knots",
       "selectionStratum": "risk-trace",
-      "stage": "no-cluster-disposition-artifact"
+      "stage": "independently-reviewed-candidate"
     }
   ],
   "policy": {
@@ -786,8 +801,8 @@
   "summary": {
     "evidenceCandidate": 6,
     "finalDispositionRecorded": 2,
-    "independentlyReviewedCandidate": 12,
-    "noClusterDispositionArtifact": 30,
+    "independentlyReviewedCandidate": 13,
+    "noClusterDispositionArtifact": 29,
     "pilotClosureEstablished": false,
     "selectedClusters": 50
   }
