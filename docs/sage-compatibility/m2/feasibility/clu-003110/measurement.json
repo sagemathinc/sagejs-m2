@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-semantic-receipt",
+  "clusterId": "clu-003110",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagejsCommit": "ca071b9ea9ca09c2145a654d3ba7075fddfb69e9"
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "machine": "x86_64",
+    "logicalCpus": 60,
+    "python": "3.12.13"
+  },
+  "execution": {
+    "processIsolation": "one-sage-process-per-case",
+    "externalHardCaps": true,
+    "pythonHashSeed": 0
+  },
+  "inputs": {
+    "runnerSha256": "40cfa4f98b2e0cfda9c682da2ca6ed6dceb4d0ce905e89e069a0a6ca429e1b31",
+    "probeSha256": "bdba432e89ab813f1401a35e78d2de6f863e3339988f42a440b3970a2f620773"
+  },
+  "operations": [
+    "BKZ",
+    "charpoly",
+    "column",
+    "decomposition",
+    "index_in_saturation",
+    "insert_row",
+    "integer_valued_polynomials_generators",
+    "inverse_of_unit",
+    "is_LLL_reduced",
+    "is_primitive",
+    "minpoly",
+    "p_minimal_polynomials",
+    "pivots",
+    "row",
+    "saturation",
+    "smith_form",
+    "transpose"
+  ],
+  "results": [
+    {
+      "caseId": "basic",
+      "capSeconds": 30,
+      "status": "passed",
+      "processWallNanoseconds": 1036181342,
+      "stdoutSha256": "67135654a4f7e91a47b6bf6f16a4786ab013f5029c6153605b4d42e2f177e5cd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "basic",
+        "maxRssKilobytes": 222368,
+        "observations": {
+          "column": [
+            -2,
+            4,
+            0
+          ],
+          "inserted": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              -2,
+              7,
+              8,
+              3,
+              4,
+              -1,
+              0
+            ],
+            "ncols": 2,
+            "nrows": 4
+          },
+          "row": [
+            -1,
+            0
+          ],
+          "sourceUnchanged": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              -2,
+              3,
+              4,
+              -1,
+              0
+            ],
+            "ncols": 2,
+            "nrows": 3
+          },
+          "transpose": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              3,
+              -1,
+              -2,
+              4,
+              0
+            ],
+            "ncols": 3,
+            "nrows": 2
+          }
+        },
+        "operations": [
+          "row",
+          "column",
+          "insert_row",
+          "transpose"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 1563260,
+          "cpuNanoseconds": 7069914086,
+          "importNanoseconds": 846688894,
+          "wallNanoseconds": 848287634
+        }
+      }
+    },
+    {
+      "caseId": "canonical",
+      "capSeconds": 90,
+      "status": "passed",
+      "processWallNanoseconds": 1029274962,
+      "stdoutSha256": "1484ba49cae66739cd0f32c5154825f77f653010723c4dc2547663ad395d45f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "canonical",
+        "maxRssKilobytes": 223868,
+        "observations": {
+          "charpoly": {
+            "flint": "x^3 - 12*x^2 - 18*x",
+            "generic": "x^3 - 12*x^2 - 18*x",
+            "linbox": "x^3 - 12*x^2 - 18*x"
+          },
+          "minpoly": {
+            "generic": "x^3 - 12*x^2 - 18*x",
+            "linbox": "x^3 - 12*x^2 - 18*x"
+          },
+          "pivots": [
+            0,
+            1
+          ],
+          "smith": {
+            "diagonal": [
+              1,
+              3,
+              0
+            ],
+            "divisibility": true,
+            "identity": true,
+            "leftDetAbs": 1,
+            "rightDetAbs": 1,
+            "shape": [
+              3,
+              3
+            ]
+          }
+        },
+        "operations": [
+          "charpoly",
+          "minpoly",
+          "pivots",
+          "smith_form"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 4389130,
+          "cpuNanoseconds": 7096472375,
+          "importNanoseconds": 855688273,
+          "wallNanoseconds": 860113383
+        }
+      }
+    },
+    {
+      "caseId": "lattice",
+      "capSeconds": 120,
+      "status": "passed",
+      "processWallNanoseconds": 1236368141,
+      "stdoutSha256": "ccafeccfa6468c99b2636fb1e0f463c129450224db639ec4e95cfb64fbdca8a3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "lattice",
+        "maxRssKilobytes": 242980,
+        "observations": {
+          "fplll": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              -1,
+              0,
+              -1,
+              0,
+              1,
+              -1,
+              -1,
+              1,
+              2
+            ],
+            "ncols": 3,
+            "nrows": 3
+          },
+          "fplllGramDet": 16,
+          "inputIsReduced": false,
+          "ntl": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              -2,
+              1,
+              1
+            ],
+            "ncols": 3,
+            "nrows": 3
+          },
+          "ntlGramDet": 16,
+          "reducedFpLLL": true,
+          "reducedSage": true
+        },
+        "operations": [
+          "BKZ",
+          "is_LLL_reduced"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 73248819,
+          "cpuNanoseconds": 7143027799,
+          "importNanoseconds": 938258063,
+          "wallNanoseconds": 1011549063
+        }
+      }
+    },
+    {
+      "caseId": "saturation",
+      "capSeconds": 90,
+      "status": "passed",
+      "processWallNanoseconds": 1201640291,
+      "stdoutSha256": "ea47447d84f6433786b27f53b3aae45120873f4d21fa8555410907261a900daa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "saturation",
+        "maxRssKilobytes": 224972,
+        "observations": {
+          "index": 3,
+          "inputHnf": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              2,
+              3,
+              0,
+              3,
+              6
+            ],
+            "ncols": 3,
+            "nrows": 2
+          },
+          "rankPreserved": true,
+          "rowSpaceContainsInput": true,
+          "saturation": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              2,
+              3,
+              1,
+              1,
+              1
+            ],
+            "ncols": 3,
+            "nrows": 2
+          },
+          "saturationHnf": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              0,
+              -1,
+              0,
+              1,
+              2
+            ],
+            "ncols": 3,
+            "nrows": 2
+          }
+        },
+        "operations": [
+          "saturation",
+          "index_in_saturation"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 17992920,
+          "cpuNanoseconds": 7137605289,
+          "importNanoseconds": 994766223,
+          "wallNanoseconds": 1012791522
+        }
+      }
+    },
+    {
+      "caseId": "units-and-primitive",
+      "capSeconds": 30,
+      "status": "passed",
+      "processWallNanoseconds": 1063616122,
+      "stdoutSha256": "672553a2ed588f4897667cf5c44acbb756034dfdff7ff5647f112b5004ad785f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "units-and-primitive",
+        "maxRssKilobytes": 221808,
+        "observations": {
+          "inverse": {
+            "baseRing": "Integer Ring",
+            "entries": [
+              1,
+              -1,
+              -1,
+              2
+            ],
+            "ncols": 2,
+            "nrows": 2
+          },
+          "negative": false,
+          "nonUnitError": {
+            "message": "non-invertible matrix",
+            "type": "ArithmeticError"
+          },
+          "periodic": false,
+          "primitive": true,
+          "twoSidedIdentity": true
+        },
+        "operations": [
+          "inverse_of_unit",
+          "is_primitive"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 680540,
+          "cpuNanoseconds": 6983329425,
+          "importNanoseconds": 842523414,
+          "wallNanoseconds": 843230764
+        }
+      }
+    },
+    {
+      "caseId": "decomposition",
+      "capSeconds": 90,
+      "status": "passed",
+      "processWallNanoseconds": 1077564762,
+      "stdoutSha256": "48e6bec7b60f6543bdbf7eda600aae25d54a77a2f40e86c9dd6681b90dbe2995",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "decomposition",
+        "maxRssKilobytes": 227828,
+        "observations": {
+          "charpoly": "x^2 - x - 6",
+          "factorCount": 2,
+          "factors": [
+            {
+              "basis": {
+                "baseRing": "Integer Ring",
+                "entries": [
+                  5,
+                  -2
+                ],
+                "ncols": 2,
+                "nrows": 1
+              },
+              "irreducible": true,
+              "rank": 1
+            },
+            {
+              "basis": {
+                "baseRing": "Integer Ring",
+                "entries": [
+                  0,
+                  1
+                ],
+                "ncols": 2,
+                "nrows": 1
+              },
+              "irreducible": true,
+              "rank": 1
+            }
+          ],
+          "totalRank": 2
+        },
+        "operations": [
+          "decomposition"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 22986739,
+          "cpuNanoseconds": 7117671378,
+          "importNanoseconds": 856200114,
+          "wallNanoseconds": 879212883
+        }
+      }
+    },
+    {
+      "caseId": "integer-valued",
+      "capSeconds": 180,
+      "status": "passed",
+      "processWallNanoseconds": 1450954519,
+      "stdoutSha256": "2c0cc649527a3c3e88b20f334a5bb301702324872babca6c6d32df682e0eb6ac",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "observation": {
+        "caseId": "integer-valued",
+        "maxRssKilobytes": 234440,
+        "observations": {
+          "generators": [
+            "1",
+            "1/4*x^2 + 3/4*x + 1/2"
+          ],
+          "generatorsIntegral": [
+            true,
+            true
+          ],
+          "minimal": "x^3 + x^2 - 12*x - 20",
+          "minimalAnnihilates": true,
+          "pMinimal": {
+            "2": "x^2 + 3*x + 2"
+          }
+        },
+        "operations": [
+          "p_minimal_polynomials",
+          "integer_valued_polynomials_generators"
+        ],
+        "runtime": {
+          "machine": "x86_64",
+          "python": "3.12.13",
+          "sage": "10.9"
+        },
+        "schemaVersion": 1,
+        "status": "passed",
+        "timing": {
+          "caseNanoseconds": 388631517,
+          "cpuNanoseconds": 7426721256,
+          "importNanoseconds": 834928484,
+          "wallNanoseconds": 1223589021
+        }
+      }
+    }
+  ]
+}
