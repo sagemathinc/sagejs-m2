@@ -57,9 +57,11 @@ generic hint; URL and hidden-feature resolutions preserve Sage's observable
 format. A future package-system feature lane can replace the generic hint
 without changing presence or masking semantics.
 
-The baselib build automatically registers the implementation as
-`sagejs._baselib.features` and publishes its unique public names through the
-current Sage facade. The canonical cluster owners require a literal
-`sage.features.interfaces` package alias. That alias is a shared
-module-registry integration task and is intentionally not part of this narrow
-lane.
+The baselib build registers one implementation namespace as
+`sagejs._baselib.features`. Shared integration publishes that same namespace
+at `sage.features` and `sage.features.interfaces`, with a synthetic `sage`
+package parent. Focused tests require canonical imports to preserve the exact
+factory class and module identities rather than creating duplicate objects.
+Native Windows x64 and Linux x64 CI receipts remain the last platform gate
+before this candidate can be considered for an accepted implementation
+disposition.
