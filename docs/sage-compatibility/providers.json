@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagejsCommit": "950f0134dd51ca66776dc3d6290a5807cf3fd77f"
+  },
+  "runtimeArchitecture": "One Sage.js-owned mathematical object and execution model, composed with eligible focused libraries and JavaScript packages; never a federation of complete CAS runtimes.",
+  "libraryEligibility": [
+    "designed and supported as a library rather than a second interactive mathematical universe",
+    "narrow typed ownership-safe boundary over Sage.js-owned representations",
+    "measured algorithmic value on a representative benchmark ladder",
+    "controllable failures cancellation determinism threads and resource lifetime",
+    "proven license notices reproducible build native Windows path and portable fallback",
+    "no direct or transitive dependency on a forbidden runtime provider"
+  ],
+  "forbiddenRuntimeProviders": ["pari", "singular", "gap", "maxima"],
+  "decisions": [
+    {
+      "id": "sage-algorithm-port",
+      "name": "Sage and literature algorithm port",
+      "category": "implementation-policy",
+      "decision": "preferred",
+      "priority": "P0",
+      "route": "Port well-scoped algorithms into ordinary typed Python, preserving exact source and publication provenance; accelerate the same source with @native when measured.",
+      "publicBoundary": "Sage.js public objects and typed functions",
+      "windows": "same implementation",
+      "portable": "same implementation",
+      "license": "per-source audit required",
+      "sources": ["https://github.com/sagemath/sage/tree/10.9/src/sage"]
+    },
+    {
+      "id": "gmp",
+      "name": "GMP 6.3.0",
+      "category": "focused-library",
+      "decision": "integrated-deepen",
+      "priority": "P0",
+      "route": "Keep the integer/rational substrate behind generated opaque-resource boundaries.",
+      "publicBoundary": "Sage.js integers and rationals; no raw limbs or pointers",
+      "windows": "native path already demonstrated",
+      "portable": "existing Wasm path",
+      "license": "LGPL-3.0-or-later or GPL-2.0-or-later",
+      "sources": ["https://gmplib.org/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/gmp/package-version.txt"]
+    },
+    {
+      "id": "mpfr",
+      "name": "MPFR 4.2.2",
+      "category": "focused-library",
+      "decision": "integrated-deepen",
+      "priority": "P0",
+      "route": "Keep correctly rounded real arithmetic; model precision and rounding explicitly.",
+      "publicBoundary": "Sage.js real fields and elements",
+      "windows": "native path already demonstrated",
+      "portable": "existing Wasm path",
+      "license": "LGPL-3.0-or-later",
+      "sources": ["https://www.mpfr.org/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/mpfr/package-version.txt"]
+    },
+    {
+      "id": "mpc",
+      "name": "MPC (Sage 10.9: 1.3.1; Sage.js: 1.4.1 Unix, 1.3.1 Windows)",
+      "category": "focused-library",
+      "decision": "integrated-semantic-audit",
+      "priority": "P0",
+      "route": "Keep MPC resources, but resolve the semantic distinction between Sage ComplexField (two MPFR components) and MPComplexField (MPC).",
+      "publicBoundary": "Sage.js complex fields with an explicit precision model",
+      "windows": "native path already demonstrated",
+      "portable": "small follow-on to GMP/MPFR Wasm",
+      "license": "LGPL-3.0-or-later",
+      "sources": ["https://www.multiprecision.org/mpc/", "https://doc.sagemath.org/html/en/reference/rings_numerical/sage/rings/complex_mpc.html"]
+    },
+    {
+      "id": "flint",
+      "name": "FLINT (Sage 10.9: 3.4.0; Sage.js baseline: 3.6.0)",
+      "category": "focused-library",
+      "decision": "primary-arithmetic-provider",
+      "priority": "P0",
+      "route": "Deepen generated FFI for exact, modular, finite-field, polynomial, matrix, series, p-adic, number-field-basic, Arb/Acb, and special-function capabilities.",
+      "publicBoundary": "Sage.js-owned parents and elements; opaque owned resources and packed transfer only",
+      "windows": "native path already demonstrated",
+      "portable": "substantial Wasm path already demonstrated",
+      "license": "LGPL-3.0-or-later; use upstream version notices rather than stale Sage SPKG prose",
+      "sources": ["https://flintlib.org/", "https://github.com/flintlib/flint/blob/v3.4.0/README.md#license"]
+    },
+    {
+      "id": "openblas",
+      "name": "OpenBLAS (Sage 10.9: 0.3.28; Sage.js: 0.3.33)",
+      "category": "focused-library",
+      "decision": "integrated-deepen",
+      "priority": "P0",
+      "route": "Keep one BLAS/LAPACK provider for dense floating-point kernels; do not import SciPy solely for BLAS.",
+      "publicBoundary": "packed numerical arrays and Sage.js decomposition/result objects",
+      "windows": "native path already demonstrated",
+      "portable": "typed fallback first; Wasm SIMD/threads later",
+      "license": "BSD-3-Clause",
+      "sources": ["https://www.openblas.net/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/openblas/package-version.txt"]
+    },
+    {
+      "id": "m4ri",
+      "name": "M4RI 20260122",
+      "category": "focused-library",
+      "decision": "optional-accelerator",
+      "priority": "P1",
+      "route": "Retain dense GF(2) acceleration plus the correct packed fallback.",
+      "publicBoundary": "packed binary matrices",
+      "windows": "fallback preferred while upstream remains MSYS-oriented",
+      "portable": "existing generated M4RI Wasm resource path with surface and browser smoke coverage",
+      "license": "GPL-2.0-or-later",
+      "sources": ["https://github.com/malb/m4ri", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/m4ri/package-version.txt"]
+    },
+    {
+      "id": "fflas-ffpack",
+      "name": "FFLAS-FFPACK 2.5.0+sage-2024-05-18b and Givaro (Sage: 4.2.1.p1; Sage.js: 4.2.2)",
+      "category": "focused-library",
+      "decision": "narrow-optional-accelerator",
+      "priority": "P1",
+      "route": "Keep packed word-size finite-field matrix acceleration; FLINT remains the fallback. Defer wholesale LinBox integration.",
+      "publicBoundary": "packed uint64 matrix jobs",
+      "windows": "current unavailable-provider fallback is acceptable",
+      "portable": "low early Wasm payoff",
+      "license": "FFLAS LGPL-2.1-or-later; Givaro CeCILL-B at pinned upstream tag",
+      "sources": ["https://linbox-team.github.io/fflas-ffpack/", "https://github.com/linbox-team/givaro"]
+    },
+    {
+      "id": "igraph",
+      "name": "igraph (Sage 10.9: 0.10.15; Sage.js: 1.0.1)",
+      "category": "focused-library",
+      "decision": "integrated-focused-provider",
+      "priority": "P1",
+      "route": "Retain Bliss, VF2, layouts, and measured graph kernels behind the Sage.js graph model.",
+      "publicBoundary": "canonical labeled Sage.js graph values",
+      "windows": "native path already demonstrated",
+      "portable": "typed graph fallback for unsupported kernels",
+      "license": "GPL-2.0-or-later",
+      "sources": ["https://igraph.org/c/", "https://github.com/igraph/igraph"]
+    },
+    {
+      "id": "sagejs-worker-protocol",
+      "name": "Sage.js-owned worker and task protocol",
+      "category": "architecture",
+      "decision": "owned-runtime-contract",
+      "priority": "P0",
+      "route": "Use one versioned protocol for Sage.js-owned computations, canonical values, cancellation, limits, provenance, and capability discovery across threads, native tasks, and browser workers.",
+      "publicBoundary": "canonical Sage.js values and Sage.js-owned task handles",
+      "windows": "same Sage.js runtime and focused-library boundaries",
+      "portable": "same schema in Sage.js browser workers",
+      "license": "Sage.js project license",
+      "sources": ["https://github.com/sagemathinc/sagejs"]
+    },
+    {
+      "id": "pari",
+      "name": "PARI/GP 2.17.1",
+      "category": "historical-sage-backend-and-oracle",
+      "decision": "offline-oracle-and-source-only",
+      "runtimePolicy": "forbidden",
+      "allowedUses": ["source-study", "offline-differential-oracle", "benchmark-competitor"],
+      "forbiddenUses": ["runtime-dependency", "distribution-dependency", "fallback", "optional-provider", "required-test-dependency"],
+      "priority": "P0",
+      "route": "Trace Sage's PARI calls, study source and publications, and implement class groups, unit groups, ideals, Galois groups, local/global arithmetic, and related algorithms over Sage.js-owned representations and focused kernels.",
+      "publicBoundary": "none; PARI is excluded from the Sage.js runtime and distribution",
+      "windows": "not shipped or required; offline oracle use is development-only",
+      "portable": "not shipped or required; GP/Wasm may reproduce oracle results but is not a fallback",
+      "license": "GPL-2.0-or-later; source-derived work requires exact provenance and license review",
+      "sources": ["https://pari.math.u-bordeaux.fr/", "https://pari.math.u-bordeaux.fr/gpwasm.html", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/pari/package-version.txt"]
+    },
+    {
+      "id": "singular",
+      "name": "Singular 4.4.1",
+      "category": "historical-sage-backend-and-oracle",
+      "decision": "offline-oracle-and-source-only",
+      "runtimePolicy": "forbidden",
+      "allowedUses": ["source-study", "offline-differential-oracle", "benchmark-competitor"],
+      "forbiddenUses": ["runtime-dependency", "distribution-dependency", "fallback", "optional-provider", "required-test-dependency"],
+      "priority": "P0",
+      "route": "Trace Sage's Singular calls, study source and publications, and implement Groebner bases, modules, syzygies, resolutions, elimination, and decomposition over Sage.js-owned polynomial and ideal representations.",
+      "publicBoundary": "none; Singular is excluded from the Sage.js runtime and distribution",
+      "windows": "not shipped or required; offline oracle use is development-only",
+      "portable": "not shipped or required; Singular-in-browser is not a fallback",
+      "license": "Singular GPL-2.0 or GPL-3.0; source-derived work requires exact provenance and license review",
+      "sources": ["https://github.com/Singular/Singular", "https://github.com/Singular/Singular-in-browser", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/singular/package-version.txt"]
+    },
+    {
+      "id": "gap",
+      "name": "GAP 4.15.1",
+      "category": "historical-sage-backend-and-oracle",
+      "decision": "offline-oracle-and-source-only",
+      "runtimePolicy": "forbidden",
+      "allowedUses": ["source-study", "offline-differential-oracle", "benchmark-competitor", "algorithm-and-data-inventory"],
+      "forbiddenUses": ["runtime-dependency", "distribution-dependency", "fallback", "optional-provider", "required-test-dependency"],
+      "priority": "P0",
+      "route": "Trace Sage's GAP calls and package/data use, then implement permutation, finitely presented, polycyclic, matrix, recognition, homomorphism, character, and representation algorithms over Sage.js-owned group objects.",
+      "publicBoundary": "none; GAP is excluded from the Sage.js runtime and distribution",
+      "windows": "not shipped or required; offline oracle use is development-only",
+      "portable": "not shipped or required; GAP Emscripten builds are not fallbacks",
+      "license": "GPL-2.0-or-later; package/data/source-derived work requires exact provenance and license review",
+      "sources": ["https://github.com/gap-system/gap", "https://github.com/gap-system/gap/tree/v4.15.1/etc/emscripten", "https://github.com/gap-system/gap/tree/master/etc/emscripten", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/gap/package-version.txt"]
+    },
+    {
+      "id": "maxima",
+      "name": "Maxima 5.47.0",
+      "category": "historical-sage-backend-and-oracle",
+      "decision": "offline-oracle-and-source-only",
+      "runtimePolicy": "forbidden",
+      "allowedUses": ["source-study", "offline-differential-oracle", "benchmark-competitor"],
+      "forbiddenUses": ["runtime-dependency", "distribution-dependency", "fallback", "optional-provider", "required-test-dependency"],
+      "priority": "P0",
+      "route": "Trace Sage's Maxima calls, study source and literature, and implement assumptions, simplification, solving, limits, integration, transforms, sums, and ODE algorithms in the Sage.js expression system.",
+      "publicBoundary": "none; Maxima and ECL are excluded from the Sage.js runtime and distribution",
+      "windows": "not shipped or required; offline oracle use is development-only",
+      "portable": "not shipped or required; no Maxima/ECL fallback",
+      "license": "GPL family; source-derived work requires exact provenance and license review",
+      "sources": ["https://maxima.sourceforge.io/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/maxima/package-version.txt"]
+    },
+    {
+      "id": "msolve",
+      "name": "msolve 0.8.0",
+      "category": "focused-library",
+      "decision": "prototype-focused-accelerator",
+      "priority": "P2",
+      "route": "Add after the ideal API for fast selected Groebner and zero-dimensional capabilities; it is not a Singular replacement.",
+      "publicBoundary": "coarse canonical polynomial/ideal jobs and certificates",
+      "windows": "clean native path unproven; C core makes Wasm plausible",
+      "portable": "prototype Wasm after semantics",
+      "license": "GPL-2.0-or-later",
+      "sources": ["https://github.com/algebraic-solving/msolve", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/msolve/package-version.txt"]
+    },
+    {
+      "id": "normaliz",
+      "name": "Normaliz 3.11.1",
+      "category": "focused-library",
+      "decision": "prototype-after-polyhedron-model",
+      "priority": "P2",
+      "route": "Use for Hilbert bases, lattice points, cones, affine monoids, volumes, faces, and series after the Sage.js polyhedron frontend exists.",
+      "publicBoundary": "coarse property jobs returning canonical exact polyhedral data",
+      "windows": "official executables exist; clean native library integration needs proof",
+      "portable": "Wasm later",
+      "license": "GPL-3.0; distribution audit required",
+      "sources": ["https://github.com/Normaliz/Normaliz", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/normaliz/package-version.txt"]
+    },
+    {
+      "id": "cddlib",
+      "name": "cddlib 0.94n",
+      "category": "focused-library",
+      "decision": "prototype-core-polyhedron-provider",
+      "priority": "P2",
+      "route": "Prototype exact H/V conversion behind a provider-neutral polyhedron model before considering polymake.",
+      "publicBoundary": "exact rational H/V data and certificates",
+      "windows": "explicit clean native build proof required",
+      "portable": "portable C makes Wasm plausible",
+      "license": "GPL-2.0; distribution audit required",
+      "sources": ["https://github.com/cddlib/cddlib", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/cddlib/package-version.txt"]
+    },
+    {
+      "id": "highs",
+      "name": "HiGHS",
+      "category": "focused-library",
+      "decision": "prototype-after-solver-contract",
+      "priority": "P2",
+      "route": "Use a focused LP/MIP provider only after Sage.js model, result, status, tolerance, and certificate semantics are frozen.",
+      "publicBoundary": "canonical optimization models and result/status objects",
+      "windows": "upstream supports and tests Windows and ships x64 libraries; the Sage.js binding and packaging still need proof",
+      "portable": "basic typed fallback; Wasm assessed separately",
+      "license": "MIT; pin-specific distribution audit required",
+      "sources": ["https://highs.dev/", "https://github.com/ERGO-Code/HiGHS"]
+    },
+    {
+      "id": "eclib",
+      "name": "eclib 20250627",
+      "category": "focused-library",
+      "decision": "investigate-fork-to-eliminate-pari",
+      "runtimePolicy": "blocked",
+      "priority": "P2",
+      "route": "Investigate a maintained Sage.js eclib fork that removes PARI and preserves the focused C++ curve library. In parallel, study and port difficult QQ rank/descent/saturation algorithms. The fork becomes eligible only after the forbidden dependency is gone and the remaining narrow boundary passes standard qualification.",
+      "publicBoundary": "coarse curve jobs, bounds, generators, and certificates",
+      "windows": "no convincing clean native route yet",
+      "portable": "low early Wasm priority due dependency chain",
+      "license": "GPL-2.0-or-later",
+      "sources": ["https://github.com/JohnCremona/eclib", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/eclib/package-version.txt"]
+    },
+    {
+      "id": "nauty",
+      "name": "nauty 2.9.3",
+      "category": "focused-library",
+      "decision": "defer-until-measured-gap",
+      "priority": "P3",
+      "route": "Add for streaming generators or an isomorphism/automorphism gap not met by igraph; do not duplicate the current graph provider without evidence.",
+      "publicBoundary": "packed graph jobs and streamed canonical graphs",
+      "windows": "portable C but proof required",
+      "portable": "Wasm plausible",
+      "license": "custom GPL-compatible license since 2.6",
+      "sources": ["https://pallini.di.uniroma1.it/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/nauty/package-version.txt"]
+    },
+    {
+      "id": "fplll",
+      "name": "fplll 5.5.0",
+      "category": "focused-library",
+      "decision": "prototype-after-flint-benchmark",
+      "priority": "P2",
+      "route": "Use for LLL/BKZ/SVP/CVP only if representative workloads materially exceed FLINT's lattice capabilities.",
+      "publicBoundary": "coarse cancellable lattice jobs and certificates",
+      "windows": "requires work",
+      "portable": "Wasm later",
+      "license": "LGPL-2.1-or-later",
+      "sources": ["https://github.com/fplll/fplll", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/fplll/package-version.txt"]
+    },
+    {
+      "id": "primecount",
+      "name": "primecount 8.0",
+      "category": "focused-library",
+      "decision": "defer-until-measured-gap",
+      "priority": "P3",
+      "route": "Add only if a benchmark ladder shows a meaningful gap in current prime counting.",
+      "publicBoundary": "integer input/output function",
+      "windows": "portable native",
+      "portable": "Wasm plausible",
+      "license": "BSD-2-Clause",
+      "sources": ["https://github.com/kimwalisch/primecount", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/primecount/package-version.txt"]
+    },
+    {
+      "id": "ntl", "name": "NTL 11.6.0", "category": "focused-library", "decision": "defer-selective", "priority": "P3",
+      "route": "Do not bind wholesale; evaluate only large characteristic-two extensions, selected polynomial/lattice gaps, or downstream eclib/LinBox requirements after FLINT comparisons.",
+      "publicBoundary": "coarse exception-shielded jobs with canonical values", "windows": "upstream supports MSVC with caveats; Sage.js proof required", "portable": "low early Wasm value", "license": "LGPL-2.1-or-later",
+      "sources": ["https://libntl.org/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/ntl/package-version.txt"]
+    },
+    {
+      "id": "linbox", "name": "LinBox 1.7.1", "category": "focused-library", "decision": "defer-until-sparse-gap", "priority": "P3",
+      "route": "Consider only for measured sparse, black-box, or structured exact linear-algebra gaps after the sparse matrix contract.",
+      "publicBoundary": "coarse matrix jobs and certificates", "windows": "poor early target", "portable": "poor early target", "license": "LGPL-2.0-or-later",
+      "sources": ["https://linalg.org/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/linbox/package-version.txt"]
+    },
+    {
+      "id": "m4rie", "name": "M4RIE 20250128", "category": "focused-library", "decision": "defer-until-extension-matrix-gap", "priority": "P3",
+      "route": "Evaluate dense GF(2^e) acceleration only after extension-field matrix semantics and a benchmark ladder exist.",
+      "publicBoundary": "packed extension-field matrices", "windows": "upstream path requires qualification", "portable": "possible but low priority", "license": "GPL-2.0-or-later",
+      "sources": ["https://github.com/malb/m4rie", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/m4rie/package-version.txt"]
+    },
+    {
+      "id": "gsl", "name": "GSL 2.7.1", "category": "focused-library", "decision": "defer-replace-narrowly", "priority": "P3",
+      "route": "Reproduce selected quadrature, ODE, root, optimization, fitting, and special-function semantics with typed/focused kernels rather than embed callback-heavy GSL wholesale.",
+      "publicBoundary": "Sage.js numerical functions and result/status objects", "windows": "no base dependency planned", "portable": "typed kernels preferred", "license": "GPL-3.0-or-later",
+      "sources": ["https://www.gnu.org/software/gsl/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/gsl/package-version.txt"]
+    },
+    {
+      "id": "scipy", "name": "SciPy 1.17.1", "category": "python-package", "decision": "oracle-optional-interoperability", "priority": "P3",
+      "route": "Use CPython SciPy as an oracle or optional interoperability surface, not as a standalone Sage.js runtime dependency.",
+      "publicBoundary": "explicit array/result conversion", "windows": "wheels are mature but architecturally separate", "portable": "Pyodide exists but is not a base design", "license": "BSD-3-Clause",
+      "sources": ["https://scipy.org/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/scipy/package-version.txt"]
+    },
+    {
+      "id": "ppl", "name": "Parma Polyhedra Library 1.2.p1", "category": "focused-library", "decision": "prototype-after-polyhedron-model", "priority": "P2",
+      "route": "Compare with cddlib for exact convex-polyhedral operations after the provider-neutral H/V model.",
+      "publicBoundary": "exact canonical polyhedral data", "windows": "explicit clean build proof required", "portable": "later", "license": "GPL-3.0-or-later",
+      "sources": ["https://www.bugseng.com/ppl", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/ppl/package-version.txt"]
+    },
+    {
+      "id": "ecm", "name": "GMP-ECM 7.0.6", "category": "focused-library", "decision": "prototype-only-if-factor-benchmark-needs-it", "priority": "P3",
+      "route": "Add as a cancellable coarse factorization job only if current FLINT/factorization ladders show a material gap.",
+      "publicBoundary": "integer factors and proof/probability metadata", "windows": "qualification required", "portable": "later", "license": "LGPL-3.0-or-later",
+      "sources": ["https://gitlab.inria.fr/zimmerma/ecm", "https://github.com/sagemath/sage/tree/10.9/build/pkgs/ecm"]
+    },
+    {
+      "id": "brial", "name": "BRiAl 1.2.15", "category": "focused-library", "decision": "defer-until-boolean-polynomial-gap", "priority": "P3",
+      "route": "Evaluate only after Boolean polynomial, ZDD, SAT, and ideal semantics are inventoried and measured.",
+      "publicBoundary": "canonical Boolean polynomials and ideal jobs", "windows": "qualification required", "portable": "later", "license": "GPL-2.0-or-later",
+      "sources": ["https://github.com/BRiAl/BRiAl", "https://github.com/sagemath/sage/tree/10.9/build/pkgs/brial"]
+    },
+    {
+      "id": "polymake", "name": "polymake 4.14", "category": "stateful-cas-engine", "decision": "defer-advanced-optional", "priority": "P3",
+      "route": "Defer its Perl/C++ plugin stack until cddlib/PPL/Normaliz and the core polyhedron model expose a measured advanced gap.",
+      "publicBoundary": "isolated canonical geometry jobs", "windows": "no satisfactory native path", "portable": "major port", "license": "GPL-3.0",
+      "sources": ["https://polymake.org/", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/polymake/package-version.txt"]
+    },
+    {
+      "id": "giac", "name": "Giac 1.9.0.15p0", "category": "stateful-cas-engine", "decision": "optional-nondefault-engine", "priority": "P3",
+      "route": "Keep optional and non-authoritative for Sage semantics; evaluate a narrow C/text shim only for measured symbolic or Groebner gaps.",
+      "publicBoundary": "canonical expressions/polynomials and explicit sessions", "windows": "desktop exists; SDK proof required", "portable": "mature Xcas web route", "license": "GPL-3.0-or-later",
+      "sources": ["https://www-fourier.ujf-grenoble.fr/~parisse/giac.html", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/giac/package-version.txt"]
+    },
+    {
+      "id": "r", "name": "R", "category": "stateful-language-engine", "decision": "defer-independent-interoperability", "priority": "P3",
+      "route": "Treat persistent R sessions, packages, formulas, and graphics as an optional interoperability product, not a dependency of Sage.js statistics.",
+      "publicBoundary": "explicit R session and canonical conversion", "windows": "mature desktop process", "portable": "webR exists but its package matrix is separate", "license": "GPL-2.0 or GPL-3.0",
+      "sources": ["https://www.r-project.org/", "https://docs.r-wasm.org/webr/latest/"]
+    },
+    {
+      "id": "pynormaliz", "name": "PyNormaliz 2.24", "category": "python-package", "decision": "do-not-embed-python-wrapper", "priority": "P3",
+      "route": "Bind Normaliz through Sage.js focused FFI rather than embed its Python wrapper; retain PyNormaliz as an oracle.",
+      "publicBoundary": "canonical polyhedral values", "windows": "follows Normaliz qualification", "portable": "not a base dependency", "license": "GPL-2.0-or-later",
+      "sources": ["https://github.com/Normaliz/PyNormaliz", "https://github.com/sagemath/sage/blob/10.9/build/pkgs/pynormaliz/package-version.txt"]
+    },
+    {
+      "id": "pynac", "name": "Vendored Pynac/GiNaC symbolic sources", "category": "implementation-policy", "decision": "port-rules-with-provenance", "priority": "P1",
+      "route": "Inventory vendored symbolic algorithms and port selected canonicalization/function rules into the Sage.js expression system with source and publication provenance.",
+      "publicBoundary": "Sage.js expression DAG", "windows": "typed ports are portable", "portable": "typed ports are portable", "license": "per-file vendored-source audit required",
+      "sources": ["https://github.com/sagemath/sage/tree/10.9/src/sage/symbolic/ginac"]
+    },
+    {
+      "id": "compute-engine", "name": "Cortex Compute Engine 0.98.0", "category": "current-sagejs-provider", "decision": "integrated-symbolic-provider-audit", "priority": "P1",
+      "route": "Inventory and benchmark the exact symbolic behavior currently delegated to Compute Engine, including whether its integration, solving, simplification, assumptions, and special-function algorithms can satisfy Sage semantics. Deepen, fork, or contribute upstream when it is the strongest qualifying JavaScript library, while keeping the Sage.js expression contract authoritative.",
+      "publicBoundary": "MathJSON-compatible Sage.js expressions", "windows": "portable JavaScript", "portable": "portable JavaScript", "license": "MIT",
+      "sources": ["https://cortexjs.io/compute-engine/"]
+    },
+    {
+      "id": "numpy-ts", "name": "numpy-ts 1.6.0", "category": "current-sagejs-provider", "decision": "integrated-compatibility-subset", "priority": "P2",
+      "route": "Measure and document the selected NumPy-compatible array surface; do not imply full NumPy compatibility.",
+      "publicBoundary": "Sage.js/NumPy-compatible arrays", "windows": "portable JavaScript", "portable": "portable JavaScript", "license": "MIT",
+      "sources": ["https://www.npmjs.com/package/numpy-ts"]
+    },
+    {
+      "id": "mpmath", "name": "Bundled mpmath-derived algorithms", "category": "current-sagejs-provider", "decision": "integrated-provenance-audit", "priority": "P2",
+      "route": "Inventory bundled numerical/special-function algorithms and retain exact source/version/license provenance per capability.",
+      "publicBoundary": "Sage.js numerical functions and values", "windows": "portable typed implementation", "portable": "portable typed implementation", "license": "bundled-source audit required",
+      "sources": ["https://mpmath.org/"]
+    },
+    {
+      "id": "plotly", "name": "Plotly.js 3.7.0", "category": "current-sagejs-provider", "decision": "integrated-renderer", "priority": "P1",
+      "route": "Keep Plotly as renderer behind the Sage.js scene model and test geometric semantics independently of renderer output.",
+      "publicBoundary": "Sage.js scene graph", "windows": "portable JavaScript", "portable": "browser-native", "license": "MIT",
+      "sources": ["https://plotly.com/javascript/"]
+    },
+    {
+      "id": "zeromq", "name": "ZeroMQ Node binding 6.5.0", "category": "current-sagejs-provider", "decision": "integrated-jupyter-transport", "priority": "P1",
+      "route": "Retain as Jupyter transport infrastructure with clean native platform and source-provenance receipts.",
+      "publicBoundary": "Jupyter wire protocol", "windows": "native binding required", "portable": "browser runtime uses a different transport", "license": "MIT AND MPL-2.0; bundled-native notices require a pin-specific audit",
+      "sources": ["https://zeromq.org/", "https://www.npmjs.com/package/zeromq"]
+    },
+    {
+      "id": "ffpoly", "name": "ffpoly 1.2.7", "category": "current-sagejs-provider", "decision": "linux-x64-optional-accelerator", "priority": "P3",
+      "route": "Retain only as a measured optional accelerator with tested fallback; reassess before expanding platform cost.",
+      "publicBoundary": "finite-field polynomial jobs", "windows": "fallback only", "portable": "fallback only", "license": "pin-specific source audit required",
+      "sources": ["https://math.mit.edu/~drew/ffpoly.html", "https://github.com/sagemathinc/sagejs"]
+    },
+    {
+      "id": "smalljac", "name": "smalljac 4.1.3", "category": "current-sagejs-provider", "decision": "linux-x64-optional-accelerator", "priority": "P3",
+      "route": "Retain only as a measured optional accelerator with tested fallback and exact curve/capability bounds.",
+      "publicBoundary": "coarse curve point-counting jobs", "windows": "fallback only", "portable": "fallback only", "license": "GPL-2.0-or-later",
+      "sources": ["https://math.mit.edu/~drew/smalljac.html", "https://github.com/sagemathinc/sagejs"]
+    }
+  ],
+  "dependencyEdgeScope": "Selective historical/upstream seed of direct mathematical and build prerequisites, not the selected Sage.js runtime graph. An edge touching a forbidden runtime provider disqualifies the dependent candidate until that dependency is eliminated. M1 must generate the complete versioned and platform-typed graph, including currently unrepresented transitive providers.",
+  "dependencyEdges": [
+    { "from": "mpfr", "to": "gmp" },
+    { "from": "mpc", "to": "gmp" },
+    { "from": "mpc", "to": "mpfr" },
+    { "from": "flint", "to": "gmp" },
+    { "from": "flint", "to": "mpfr" },
+    { "from": "fflas-ffpack", "to": "gmp" },
+    { "from": "fflas-ffpack", "to": "gsl" },
+    { "from": "fflas-ffpack", "to": "openblas" },
+    { "from": "pari", "to": "gmp" },
+    { "from": "gap", "to": "gmp" },
+    { "from": "singular", "to": "gmp" },
+    { "from": "singular", "to": "ntl" },
+    { "from": "singular", "to": "flint" },
+    { "from": "singular", "to": "mpfr" },
+    { "from": "singular", "to": "cddlib" },
+    { "from": "msolve", "to": "gmp" },
+    { "from": "msolve", "to": "flint" },
+    { "from": "msolve", "to": "mpfr" },
+    { "from": "normaliz", "to": "gmp" },
+    { "from": "normaliz", "to": "flint" },
+    { "from": "normaliz", "to": "nauty" },
+    { "from": "eclib", "to": "pari" },
+    { "from": "eclib", "to": "ntl" },
+    { "from": "eclib", "to": "flint" },
+    { "from": "ntl", "to": "gmp" },
+    { "from": "linbox", "to": "gmp" },
+    { "from": "linbox", "to": "ntl" },
+    { "from": "linbox", "to": "mpfr" },
+    { "from": "linbox", "to": "flint" },
+    { "from": "linbox", "to": "fflas-ffpack" },
+    { "from": "fplll", "to": "gmp" },
+    { "from": "fplll", "to": "mpfr" },
+    { "from": "cddlib", "to": "gmp" },
+    { "from": "ppl", "to": "gmp" },
+    { "from": "ecm", "to": "gmp" },
+    { "from": "brial", "to": "m4ri" },
+    { "from": "smalljac", "to": "ffpoly" },
+    { "from": "m4rie", "to": "m4ri" },
+    { "from": "ffpoly", "to": "gmp" }
+  ]
+}

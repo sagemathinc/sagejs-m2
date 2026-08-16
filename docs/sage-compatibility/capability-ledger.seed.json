@@ -1,0 +1,718 @@
+{
+  "$schema": "./capability-ledger.schema.json",
+  "schemaVersion": 1,
+  "ledgerKind": "portfolio-seed",
+  "edgePolicy": "advisory-portfolio-seed",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagejsCommit": "950f0134dd51ca66776dc3d6290a5807cf3fd77f",
+    "observedAt": "2026-08-15"
+  },
+  "records": [
+    {
+      "id": "language-runtime",
+      "title": "Language, runtime, CLI, notebooks, and help",
+      "scope": "infrastructure",
+      "sageReferenceAreas": ["repl", "cpython", "doctest", "documentation", "parallel", "data_structures", "misc"],
+      "sageSourceRoots": ["sage.repl", "sage.doctest", "sage.parallel", "sage.data_structures", "sage.misc"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Sage mode, Python mode, native CLI, Jupyter, completion, inspection, and a substantial tutorial surface work; full Python/Sage behavior and browser-native coverage remain incomplete.",
+        "evidence": ["website/capabilities.json#sage-language", "website/capabilities.json#native-cli", "website/capabilities.json#jupyter", "upstream-tests/sage/tutorial/guided-tour.doctests.json"]
+      },
+      "semantics": ["preparser and Python-mode separation", "module/import identity", "session state", "help and completion", "interrupts and streaming output"],
+      "implementation": {
+        "route": "Continue ordinary Python compiler/runtime work; keep domain mathematics lazy and package boundaries explicit.",
+        "canonicalRepresentation": "Lexical compiled modules and stable Sage.js runtime objects.",
+        "providerDecisions": []
+      },
+      "oracles": ["pinned Sage tutorial and doctest corpora", "CPython behavior where Python mode applies", "Jupyter wire-protocol tests"],
+      "platforms": { "native": "required on Linux x64/arm64 and macOS arm64", "windows": "native x64 first-class", "portable": "browser compiler with explicit capability matrix" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 4, "nativeRisk": 2, "licenseRisk": 0, "distributionCost": 3, "parallelizability": 2, "uncertainty": 2 },
+        "reason": "Every mathematical workflow crosses the runtime, but domain expansion should not block on unrelated UI parity."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "ready" },
+      "decomposition": ["preparser and compiler corpus", "import/module semantics", "CLI and help", "Jupyter protocol", "browser/Wasm runtime", "parallel execution"]
+    },
+    {
+      "id": "object-model",
+      "title": "Parent, element, category, coercion, map, and action spine",
+      "scope": "include",
+      "sageReferenceAreas": ["structure", "coercion", "categories", "sets"],
+      "sageSourceRoots": ["sage.structure", "sage.categories", "sage.sets"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "A useful compact parent/element and coercion kernel exists, but Sage's category, homset, map, pushout, action, construction, and generic-test breadth is far larger.",
+        "evidence": ["src/baselib/sagejs_bootstrap.py", "src/baselib/algebra.py", "architecture/package-graph.json"]
+      },
+      "semantics": ["unique parent identity", "canonical coercion versus conversion", "pushouts and constructions", "element equality and hashing", "mutability and testsuites", "maps, homsets, and actions"],
+      "implementation": {
+        "route": "Port the semantic core in typed Python, keep the bootstrap small, and expose stable lazy extension protocols before domain breadth.",
+        "canonicalRepresentation": "Sage.js-owned Parent, Element, Category, Map, Homset, Action, and construction descriptors.",
+        "providerDecisions": []
+      },
+      "oracles": ["Sage category/coercion doctests", "cross-domain construction and coercion matrix", "identity/hash/mutation adversarial tests"],
+      "platforms": { "native": "provider-independent", "windows": "same typed implementation", "portable": "same typed implementation" },
+      "priority": {
+        "queues": ["critical-path", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 5, "nativeRisk": 1, "licenseRisk": 0, "distributionCost": 0, "parallelizability": 1, "uncertainty": 4 },
+        "reason": "This is the most important serial semantic contract and must be frozen before many domain lanes scale."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "ready", "serialization": "partial", "documentation": "partial", "provenance": "ready" },
+      "decomposition": ["parent and element contracts", "coercion and conversion", "maps/homsets/actions", "categories and generic methods", "constructions and pushouts", "serialization identity"]
+    },
+    {
+      "id": "algebraic-structures",
+      "title": "Generic monoids, semirings, rings, and algebras",
+      "scope": "include",
+      "sageReferenceAreas": ["monoids", "semirings", "rings", "algebras"],
+      "sageSourceRoots": ["sage.monoids", "sage.rings", "sage.algebras"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E2",
+        "confidence": "medium",
+        "summary": "Core arithmetic objects and selected generic algebraic behavior exist, but Sage's broad generic monoid, semiring, ring, algebra, quotient, and construction families are not inventoried or complete.",
+        "evidence": ["src/baselib/algebra.py", "website/capabilities.json"]
+      },
+      "semantics": ["algebraic parent identity", "generators and constructions", "ideals and quotients", "morphisms and actions", "category-provided methods", "finite and enumerated structure behavior"],
+      "implementation": {
+        "route": "Port ordinary generic algorithms behind the common object model and keep concrete coefficient providers independent.",
+        "canonicalRepresentation": "Sage.js-owned algebraic parents, elements, morphisms, constructions, and quotients.",
+        "providerDecisions": ["sage-algorithm-port"]
+      },
+      "oracles": ["Sage algebraic-structure doctests", "law and homomorphism properties", "construction/coercion round trips"],
+      "platforms": { "native": "ordinary typed implementation", "windows": "same", "portable": "same" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value"],
+        "score": { "userValue": 4, "fanout": 5, "oracleQuality": 5, "effort": 4, "nativeRisk": 1, "licenseRisk": 0, "distributionCost": 0, "parallelizability": 4, "uncertainty": 3 },
+        "reason": "Generic algebra is a domain-local layer above the object model and unlocks many independent concrete structures."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "unknown", "portability": "ready", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["monoids and semigroups", "semirings and generic rings", "algebras", "quotients and constructions", "generic morphisms/actions"]
+    },
+    {
+      "id": "exact-arithmetic",
+      "title": "Integers, rationals, finite fields, real/complex balls, and basic rings",
+      "scope": "include",
+      "sageReferenceAreas": ["rings_standard", "rings_numerical", "finite_rings", "quat_algebras"],
+      "sageSourceRoots": ["sage.rings", "sage.arith"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E4",
+        "confidence": "high",
+        "summary": "Integers, rationals, finite fields, factorization, substantial FLINT-backed exact arithmetic, and Arb-backed certified ball arithmetic are strong; precision-class semantics and the long tail of ring constructions remain incomplete.",
+        "evidence": ["website/capabilities.json#integers-rationals", "website/capabilities.json#finite-fields", "packages/flint", "test/native-kernel.cjs"]
+      },
+      "semantics": ["exactness and promotion", "parent-sensitive equality", "factorization units and ordering", "rounding and precision models", "random element distribution", "pickling and packed transfer"],
+      "implementation": {
+        "route": "Consolidate typed fallbacks and generated focused FFI around the existing exact resources.",
+        "canonicalRepresentation": "Sage.js integer/rational and finite-field elements; opaque FLINT/Arb resources where variable-size native ownership matters.",
+        "providerDecisions": ["gmp", "mpfr", "mpc", "flint"]
+      },
+      "oracles": ["Sage ring doctests", "FLINT/GMP/MPFR/MPC upstream tests", "cross-provider differential properties"],
+      "platforms": { "native": "generated FFI/resources", "windows": "same native libraries through MSVC/ClangCL-compatible builds", "portable": "typed fallback plus selected Wasm providers" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 3, "nativeRisk": 2, "licenseRisk": 1, "distributionCost": 2, "parallelizability": 4, "uncertainty": 2 },
+        "reason": "Already a strong vertical slice and the coefficient foundation for nearly every exact domain."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "ready", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "ready" },
+      "decomposition": ["integer/rational completion", "finite rings and fields", "real/complex precision semantics", "ball arithmetic", "quaternions and algebraic numbers"]
+    },
+    {
+      "id": "polynomials-series",
+      "title": "Polynomial, power-series, Laurent-series, and Ore-polynomial systems",
+      "scope": "include",
+      "sageReferenceAreas": ["polynomial_rings", "power_series", "noncommutative_polynomial_rings", "oremodules"],
+      "sageSourceRoots": ["sage.rings.polynomial", "sage.rings.power_series_ring", "sage.rings.laurent_series_ring"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E4",
+        "confidence": "high",
+        "summary": "Univariate and important multivariate exact polynomial families are broad and native-tested, while coefficient-domain breadth, series precision models, noncommutative systems, and generic protocols are incomplete.",
+        "evidence": ["website/capabilities.json#polynomials", "packages/flint", "architecture/package-graph.json"]
+      },
+      "semantics": ["coefficient-domain coercion", "term and monomial orders", "precision and truncation", "generator naming", "division and factorization conventions", "sparse/dense representation independence"],
+      "implementation": {
+        "route": "Freeze generic coefficient/term-order protocols, retain typed sparse fallbacks, and use FLINT focused resources for mature exact domains.",
+        "canonicalRepresentation": "Sage.js polynomial and series parents with representation-neutral elements and sealed provider resources.",
+        "providerDecisions": ["flint", "sage-algorithm-port"]
+      },
+      "oracles": ["Sage polynomial/series doctests", "FLINT polynomial tests", "cross-domain differential and round-trip corpus"],
+      "platforms": { "native": "FLINT accelerators", "windows": "native FLINT plus typed fallbacks", "portable": "typed sparse/dense fallback and selected Wasm FLINT" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 4, "nativeRisk": 2, "licenseRisk": 1, "distributionCost": 2, "parallelizability": 4, "uncertainty": 2 },
+        "reason": "High-fanout protocol work unlocks commutative algebra, number fields, coding, and geometry."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "ready" },
+      "decomposition": ["generic polynomial contract", "univariate domains", "multivariate arithmetic", "series and precision", "noncommutative/Ore systems"]
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Modules, vectors, matrices, tensors, and exact/numerical linear algebra",
+      "scope": "include",
+      "sageReferenceAreas": ["matrices", "modules", "tensor_free_modules"],
+      "sageSourceRoots": ["sage.matrix", "sage.modules", "sage.tensor.modules"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E4",
+        "confidence": "high",
+        "summary": "Dense exact integer, rational, and finite-field matrix work is strong; public sparse matrices, module breadth, decomposition conventions, and numerical coverage remain partial.",
+        "evidence": ["website/capabilities.json#linear-algebra", "website/capabilities.json#spectral-linear-algebra", "docs/audits/linear-algebra-api.json", "test/native-kernel.cjs"]
+      },
+      "semantics": ["base-ring and module identity", "sparse/dense behavior", "row/column mutability", "decomposition normalization", "exact versus numerical algorithms", "submodule/quotient/morphism semantics"],
+      "implementation": {
+        "route": "Stabilize dense exact and sparse representation contracts; use generated FFI for focused high-performance kernels.",
+        "canonicalRepresentation": "Sage.js matrix/vector/module interfaces over packed storage or opaque exact resources, never provider-specific public classes.",
+        "providerDecisions": ["flint", "openblas", "fflas-ffpack", "m4ri"]
+      },
+      "oracles": ["Sage matrix/module doctests", "provider upstream suites", "decomposition identity and residual checks", "performance budgets by shape/domain"],
+      "platforms": { "native": "focused FLINT/BLAS/FFLAS/M4RI kernels", "windows": "native exact and BLAS; correct fallback where a provider is unavailable", "portable": "typed and packed fallbacks" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 4, "nativeRisk": 3, "licenseRisk": 1, "distributionCost": 3, "parallelizability": 4, "uncertainty": 2 },
+        "reason": "Sparse and module contracts unlock homology, modular forms, matroids, groups, and scientific computing."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "ready" },
+      "decomposition": ["dense exact matrices", "sparse exact matrices", "modules and morphisms", "dense numerical decompositions", "tensor free modules"]
+    },
+    {
+      "id": "commutative-algebra",
+      "title": "Ideals, Groebner bases, syzygies, resolutions, and computational algebra",
+      "scope": "include",
+      "sageReferenceAreas": ["polynomial_rings", "resolutions", "schemes"],
+      "sageSourceRoots": ["sage.rings.polynomial", "sage.homology", "sage.schemes"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "medium",
+        "summary": "Basic ideals and focused Groebner bases exist for selected exact domains; Singular-quality modules, syzygies, resolutions, decomposition, normalization, and elimination breadth are absent.",
+        "evidence": ["website/capabilities.json#groebner", "packages/flint"]
+      },
+      "semantics": ["ring and term-order identity", "ideal equality versus generating sets", "algorithm selection", "standard-basis normalization", "module orders", "certificates and dimension conventions"],
+      "implementation": {
+        "route": "Own the polynomial/ideal/module model; extend FLINT mpoly, typed algorithms, and focused msolve kernels, and rewrite the remaining Groebner/module/syzygy/resolution algorithms without a Singular runtime dependency.",
+        "canonicalRepresentation": "Sage.js ideals, polynomial modules, term orders, and certificates with narrow conversion only at focused-library boundaries.",
+        "providerDecisions": ["flint", "msolve", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["singular"]
+      },
+      "oracles": ["Sage and Singular doctests", "ideal membership and certificate checks", "Macaulay-style invariant corpora", "cross-provider benchmarks"],
+      "platforms": { "native": "typed algorithms and focused libraries", "windows": "typed/FLINT/msolve path with no Singular dependency", "portable": "typed correct subset plus focused portable kernels" },
+      "priority": {
+        "queues": ["critical-path", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 5, "nativeRisk": 5, "licenseRisk": 3, "distributionCost": 5, "parallelizability": 3, "uncertainty": 5 },
+        "reason": "One of four long poles and the main prerequisite for algebraic geometry and advanced polynomial workflows."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "missing", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["ideal protocol", "Groebner engines", "modules and syzygies", "resolutions", "decomposition and normalization", "engine isolation prototype"]
+    },
+    {
+      "id": "fields-valuations",
+      "title": "Number fields, function fields, p-adics, valuations, and orders",
+      "scope": "include",
+      "sageReferenceAreas": ["number_fields", "function_fields", "padics", "valuations", "drinfeld_modules"],
+      "sageSourceRoots": ["sage.rings.number_field", "sage.rings.function_field", "sage.rings.padics", "sage.rings.valuation"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Quadratic fields and selected general field/order/ideal operations work; class and unit groups, broad ideal arithmetic, embeddings, local precision models, and function-field algorithms remain major gaps.",
+        "evidence": ["website/capabilities.json#quadratic-fields", "website/capabilities.json#number-fields", "website/capabilities.json#padics", "website/capabilities.json#general-class-groups"]
+      },
+      "semantics": ["defining versus absolute polynomials", "embeddings and coercion", "orders and ideals", "precision models", "places and valuations", "canonical versus algorithm-dependent presentations"],
+      "implementation": {
+        "route": "Build on FLINT fields and p-adics and implement the class-group, unit-group, ideal, valuation, local/global field, and Galois algorithms over Sage.js-owned representations.",
+        "canonicalRepresentation": "Sage.js fields, orders, ideals, places, and precision descriptors.",
+        "providerDecisions": ["flint", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
+      },
+      "oracles": ["Sage and PARI differential corpora", "ideal/class/unit certificates", "precision and embedding adversarial tests"],
+      "platforms": { "native": "FLINT plus Sage.js-owned algorithms", "windows": "the same FLINT and typed algorithms with no PARI dependency", "portable": "correct bounded subset with capability reporting" },
+      "priority": {
+        "queues": ["critical-path", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 3, "distributionCost": 4, "parallelizability": 3, "uncertainty": 5 },
+        "reason": "The deepest shared arithmetic prerequisite and one of the four long-pole laboratories."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "missing", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["p-adic rings and fields", "number-field elements and embeddings", "orders and ideals", "class/unit groups", "function fields", "valuations and places"]
+    },
+    {
+      "id": "groups-representations",
+      "title": "Permutation, finitely presented, abelian, matrix, Lie, and representation theory",
+      "scope": "include",
+      "sageReferenceAreas": ["groups", "monoids", "algebras", "quivers"],
+      "sageSourceRoots": ["sage.groups", "sage.algebras", "sage.combinat.root_system", "sage.quivers"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E2",
+        "confidence": "medium",
+        "summary": "Foundational permutation and small group objects exist, but broad algorithms, finitely presented and polycyclic groups, character tables, matrix groups, and GAP-dependent constructions are largely absent.",
+        "evidence": ["src/baselib/groups.py", "upstream-tests/sage/tutorial/guided-tour.doctests.json"]
+      },
+      "semantics": ["group parent and element identity", "permutation conventions", "generator and presentation ordering", "homomorphisms and actions", "finite versus unknown cardinality", "canonical labels and randomness"],
+      "implementation": {
+        "route": "Own packed permutations, BSGS, maps, and group objects and implement the finite, finitely presented, polycyclic, matrix, recognition, character, and representation algorithms and required datasets directly.",
+        "canonicalRepresentation": "Packed Sage.js permutations and explicit Sage.js-owned group presentations, elements, maps, and representations.",
+        "providerDecisions": ["sage-algorithm-port"],
+        "historicalOracleDecisions": ["gap"]
+      },
+      "oracles": ["Sage/GAP doctests", "group-law and homomorphism properties", "order/stabilizer/character certificates", "small-group exhaustive corpus"],
+      "platforms": { "native": "Sage.js-owned typed/native algorithms", "windows": "the same algorithms with no GAP dependency", "portable": "same typed core with explicit capability gaps" },
+      "priority": {
+        "queues": ["critical-path", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 4, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 3, "distributionCost": 4, "parallelizability": 3, "uncertainty": 5 },
+        "reason": "A major independent long pole whose core representations unlock combinatorics, coding, and symmetry consumers."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "missing", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["packed permutations and BSGS", "group maps/actions", "finitely presented groups", "polycyclic/abelian groups", "matrix groups and recognition", "characters and representations", "group databases and algorithm provenance"]
+    },
+    {
+      "id": "combinatorics",
+      "title": "Enumerative and algebraic combinatorics",
+      "scope": "include",
+      "sageReferenceAreas": ["combinat", "sets", "monoids", "algebras", "quivers"],
+      "sageSourceRoots": ["sage.combinat"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E2",
+        "confidence": "medium",
+        "summary": "Selected elementary combinatorial objects exist, but Sage's enormous partitions, tableaux, posets, species, symmetric functions, crystals, designs, and algebraic-combinatorics surface is mostly absent.",
+        "evidence": ["website/capabilities.json", "upstream-tests/sage/tutorial/guided-tour.doctests.json"]
+      },
+      "semantics": ["parented enumerated sets", "iteration and ranking order", "cardinality and infinity", "random generation", "category integration", "immutable combinatorial objects"],
+      "implementation": {
+        "route": "Port ordinary Python clusters behind stable parent/enumerated-set contracts; add focused kernels only after profiling.",
+        "canonicalRepresentation": "Immutable Sage.js combinatorial elements and lazy enumerated-set parents.",
+        "providerDecisions": ["sage-algorithm-port"]
+      },
+      "oracles": ["Sage combinatorics doctests", "rank/unrank round trips", "enumeration identities", "small exhaustive corpora"],
+      "platforms": { "native": "ordinary typed implementation", "windows": "same", "portable": "same" },
+      "priority": {
+        "queues": ["breadth-value"],
+        "score": { "userValue": 4, "fanout": 3, "oracleQuality": 5, "effort": 5, "nativeRisk": 1, "licenseRisk": 0, "distributionCost": 0, "parallelizability": 5, "uncertainty": 3 },
+        "reason": "Very broad and highly parallel once parent/enumeration contracts stabilize, with exceptionally rich doctest oracles."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "unknown", "portability": "ready", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["enumerated sets", "partitions and tableaux", "posets and lattices", "symmetric functions", "crystals/root systems", "designs/species", "combinatorial algebras"]
+    },
+    {
+      "id": "graphs-matroids",
+      "title": "Graphs, digraphs, networks, and matroids",
+      "scope": "include",
+      "sageReferenceAreas": ["graphs", "matroids"],
+      "sageSourceRoots": ["sage.graphs", "sage.matroids"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "A coherent graph API with igraph-backed Bliss, VF2, and layouts exists, but only a fraction of Sage's Graph methods are present and no reviewed Sage-compatible matroid slice was identified.",
+        "evidence": ["website/capabilities.json#graph-theory", "packages/graph/README.md", "packages/graph/src/addon.c"]
+      },
+      "semantics": ["labels, loops, multiedges, and directedness", "vertex/edge iteration order", "immutable and weighted variants", "canonical labeling and isomorphism", "graph views and mutation", "matroid representation independence"],
+      "implementation": {
+        "route": "Freeze a canonical packed graph store, grow ordinary algorithms, retain narrow igraph calls, and prototype nauty only for capabilities igraph cannot cover.",
+        "canonicalRepresentation": "Sage.js labeled graph and matroid objects with explicit packed transfer formats.",
+        "providerDecisions": ["igraph", "nauty", "sage-algorithm-port"]
+      },
+      "oracles": ["Sage graph/matroid doctests", "NetworkX comparisons where semantics align", "isomorphism certificates", "graph families and mutation fuzzing"],
+      "platforms": { "native": "igraph focused addon", "windows": "native igraph", "portable": "typed graph algorithms with capability flags for native accelerators" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value"],
+        "score": { "userValue": 5, "fanout": 4, "oracleQuality": 5, "effort": 4, "nativeRisk": 2, "licenseRisk": 1, "distributionCost": 2, "parallelizability": 5, "uncertainty": 2 },
+        "reason": "A stable graph representation unlocks many independent high-value algorithm lanes."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "ready" },
+      "decomposition": ["graph representation", "traversal/connectivity", "isomorphism/automorphisms", "optimization and flows", "generators", "matroid core", "advanced matroid algebra"]
+    },
+    {
+      "id": "polyhedra-discrete-geometry",
+      "title": "Polyhedra, cones, lattice geometry, and optimization geometry",
+      "scope": "include",
+      "sageReferenceAreas": ["discrete_geometry"],
+      "sageSourceRoots": ["sage.geometry"],
+      "current": {
+        "state": "absent",
+        "bestObservedEvidenceGrade": "E0",
+        "confidence": "high",
+        "summary": "Sage.js has plotting geometry but no reviewed backend-neutral exact polyhedron and cone system comparable with Sage.",
+        "evidence": ["website/capabilities.json", "architecture/package-graph.json"]
+      },
+      "semantics": ["H/V representation conversion", "exact versus floating base rings", "empty/universe/degenerate polyhedra", "face lattices", "lattice points and normal forms", "backend-independent equality"],
+      "implementation": {
+        "route": "Define a backend-neutral H/V model, then add cddlib, Normaliz, and HiGHS as focused providers with typed fallbacks for basic constructions.",
+        "canonicalRepresentation": "Sage.js polyhedron/cone objects with exact H/V data and provider-neutral faces/certificates.",
+        "providerDecisions": ["cddlib", "normaliz", "ppl", "highs"]
+      },
+      "oracles": ["Sage polyhedron doctests", "H/V round trips", "Farkas and lattice certificates", "cross-provider degeneracy corpus"],
+      "platforms": { "native": "focused providers", "windows": "provider prototypes must pass native Windows or expose tested fallback", "portable": "basic exact typed model; advanced capabilities explicit" },
+      "priority": {
+        "queues": ["breadth-value", "risk-burn-down"],
+        "score": { "userValue": 4, "fanout": 4, "oracleQuality": 5, "effort": 4, "nativeRisk": 4, "licenseRisk": 2, "distributionCost": 4, "parallelizability": 4, "uncertainty": 4 },
+        "reason": "High-value missing representation with clear focused provider candidates and several downstream domains."
+      },
+      "readiness": { "correctness": "missing", "oracles": "missing", "performance": "unknown", "portability": "missing", "serialization": "missing", "documentation": "missing", "provenance": "missing" },
+      "decomposition": ["H/V core", "faces and adjacency", "lattice points/normal forms", "optimization bridge", "fans and arrangements", "provider prototypes"]
+    },
+    {
+      "id": "topology-homology-knots",
+      "title": "Topology, homology, chain complexes, and knots",
+      "scope": "include",
+      "sageReferenceAreas": ["topology", "homology", "knots", "resolutions"],
+      "sageSourceRoots": ["sage.topology", "sage.homology", "sage.knots"],
+      "current": {
+        "state": "absent",
+        "bestObservedEvidenceGrade": "E0",
+        "confidence": "medium",
+        "summary": "Supporting exact algebra exists, but no public Sage-compatible topology, chain-complex, homology, simplicial, or knot subsystem was identified at the pinned snapshot.",
+        "evidence": ["website/capabilities.json", "src/baselib"]
+      },
+      "semantics": ["cell and orientation conventions", "chain/cochain grading", "coefficient rings", "sparse boundary maps", "homology generators and torsion", "knot/link presentation invariance"],
+      "implementation": {
+        "route": "Port ordinary cell/complex algorithms over stable sparse exact matrices; bind only focused knot or Smith-form kernels that measurements justify.",
+        "canonicalRepresentation": "Immutable cells, complexes, chain maps, and link diagrams owned by Sage.js.",
+        "providerDecisions": ["sage-algorithm-port"]
+      },
+      "oracles": ["Sage topology/homology doctests", "boundary-squared-zero checks", "known homology tables", "Reidemeister and presentation invariants"],
+      "platforms": { "native": "typed core plus optional exact sparse kernels", "windows": "same with correct fallback", "portable": "same typed core" },
+      "priority": {
+        "queues": ["breadth-value"],
+        "score": { "userValue": 4, "fanout": 3, "oracleQuality": 5, "effort": 4, "nativeRisk": 2, "licenseRisk": 0, "distributionCost": 1, "parallelizability": 4, "uncertainty": 3 },
+        "reason": "Becomes highly parallel after sparse exact matrix and module contracts stabilize."
+      },
+      "readiness": { "correctness": "missing", "oracles": "missing", "performance": "unknown", "portability": "missing", "serialization": "missing", "documentation": "missing", "provenance": "missing" },
+      "decomposition": ["chain complexes", "simplicial and cell complexes", "simplicial sets", "homology/cohomology", "knots and links", "advanced topology"]
+    },
+    {
+      "id": "analytic-number-theory",
+      "title": "Arithmetic functions, quadratic forms, L-functions, and Diophantine methods",
+      "scope": "include",
+      "sageReferenceAreas": ["diophantine_approximation", "quadratic_forms", "lfunctions", "arithgroup", "hecke"],
+      "sageSourceRoots": ["sage.arith", "sage.quadratic_forms", "sage.lfunctions", "sage.modular.arithgroup", "sage.modular.hecke"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Prime/factor arithmetic and Dirichlet characters are substantial, while broad quadratic forms, certified L-functions, arithmetic groups, S-unit methods, and Diophantine solvers are incomplete.",
+        "evidence": ["website/capabilities.json#primes-factorization", "website/capabilities.json#dirichlet", "packages/flint"]
+      },
+      "semantics": ["proof flags and conditional results", "certified error bounds", "local/global conventions", "character/conductor normalization", "factorization and unit conventions", "database dependencies"],
+      "implementation": {
+        "route": "Use FLINT/Arb for certified arithmetic, port Sage algorithms, and consider focused primecount/fplll/ECM/L-function providers only per measured cluster.",
+        "canonicalRepresentation": "Sage.js arithmetic objects and explicit certificates/error balls.",
+        "providerDecisions": ["flint", "fplll", "primecount", "ecm", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
+      },
+      "oracles": ["Sage/PARI differential corpora", "certified numerical identities", "known tables with independent provenance", "proof/certificate verification"],
+      "platforms": { "native": "FLINT/Arb plus focused providers", "windows": "native FLINT and tested capability fallbacks", "portable": "typed/ball subset and explicit unavailable features" },
+      "priority": {
+        "queues": ["breadth-value", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 4, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 2, "distributionCost": 4, "parallelizability": 4, "uncertainty": 4 },
+        "reason": "Many useful clusters can ship independently, while certified L-functions and Diophantine methods require early risk work."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["elementary arithmetic", "quadratic forms", "arithmetic groups/Hecke", "L-functions", "Diophantine approximation/equations", "certificates and proof policy"]
+    },
+    {
+      "id": "arithmetic-geometry",
+      "title": "Schemes, curves, elliptic curves, and arithmetic dynamics",
+      "scope": "include",
+      "sageReferenceAreas": ["schemes", "curves", "arithmetic_curves", "dynamics"],
+      "sageSourceRoots": ["sage.schemes", "sage.dynamics.arithmetic_dynamics"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E4",
+        "confidence": "high",
+        "summary": "Elliptic arithmetic over selected fields, Tate algorithms, and focused isogeny work are substantial, while general schemes/curves, rank/descent, number-field arithmetic geometry, and dynamics are incomplete.",
+        "evidence": ["website/capabilities.json#elliptic-arithmetic", "website/capabilities.json#tate-algorithm", "website/capabilities.json#isogenies"]
+      },
+      "semantics": ["base schemes and change of base", "projective/affine coordinates", "model and minimality conventions", "points and morphisms", "rank/proof status", "database-backed versus computed results"],
+      "implementation": {
+        "route": "Port generic scheme/curve algorithms atop stable ideal and field protocols; use qualifying focused curve libraries only when they do not introduce a forbidden CAS dependency.",
+        "canonicalRepresentation": "Sage.js schemes, curves, points, maps, and model metadata independent of provider objects.",
+        "providerDecisions": ["smalljac", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
+      },
+      "oracles": ["Sage arithmetic-geometry doctests", "curve/model invariants", "point and morphism certificates", "LMFDB-style data only with independent provenance"],
+      "platforms": { "native": "typed algorithms plus qualifying focused curve libraries", "windows": "typed core; every focused library must have a native or correct Sage.js fallback and no forbidden CAS dependency", "portable": "typed correct subset" },
+      "priority": {
+        "queues": ["breadth-value", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 4, "oracleQuality": 5, "effort": 5, "nativeRisk": 4, "licenseRisk": 3, "distributionCost": 4, "parallelizability": 4, "uncertainty": 4 },
+        "reason": "Existing elliptic strength can grow visibly while general work waits on fields and commutative algebra."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["scheme/space core", "curves and points", "elliptic curves over QQ", "elliptic curves over number fields", "hyperelliptic and general curves", "arithmetic dynamics"]
+    },
+    {
+      "id": "modular-forms",
+      "title": "Modular symbols, modular forms, Hecke modules, and modular abelian varieties",
+      "scope": "include",
+      "sageReferenceAreas": ["modsym", "modfrm", "modabvar", "hecke", "arithgroup"],
+      "sageSourceRoots": ["sage.modular"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E4",
+        "confidence": "high",
+        "summary": "Modular symbols and exact Eisenstein/Dirichlet slices are substantial; cuspidal spaces, broad q-expansions, Hecke decomposition, p-adic forms, and abelian varieties remain partial.",
+        "evidence": ["website/capabilities.json#modular-symbols", "website/capabilities.json#modular-forms", "website/capabilities.json#dirichlet"]
+      },
+      "semantics": ["ambient/subspace identity", "basis and sign conventions", "Hecke action", "q-expansion precision", "character/coefficient fields", "proof and database provenance"],
+      "implementation": {
+        "route": "Continue porting Sage algorithms over exact sparse matrices and field protocols; introduce focused providers only for measured bottlenecks.",
+        "canonicalRepresentation": "Sage.js modular symbols/forms spaces, elements, q-expansions, and Hecke maps.",
+        "providerDecisions": ["flint", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["pari"]
+      },
+      "oracles": ["Sage modular doctests", "dimension and trace formulas", "Hecke relations", "q-expansion/Sturm-bound comparisons"],
+      "platforms": { "native": "FLINT/typed exact core plus qualifying focused libraries", "windows": "same FLINT/typed core with no PARI dependency", "portable": "typed correct path with performance capability reporting" },
+      "priority": {
+        "queues": ["breadth-value"],
+        "score": { "userValue": 5, "fanout": 3, "oracleQuality": 5, "effort": 4, "nativeRisk": 3, "licenseRisk": 2, "distributionCost": 3, "parallelizability": 4, "uncertainty": 3 },
+        "reason": "A strong existing vertical slice with excellent algebraic oracles and visible independent clusters."
+      },
+      "readiness": { "correctness": "partial", "oracles": "ready", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["modular symbols", "Eisenstein forms", "cuspidal modular forms", "Hecke decomposition", "p-adic forms", "modular abelian varieties"]
+    },
+    {
+      "id": "symbolics-calculus",
+      "title": "Symbolic expressions, assumptions, functions, calculus, and asymptotics",
+      "scope": "include",
+      "sageReferenceAreas": ["calculus", "constants", "functions", "asymptotic"],
+      "sageSourceRoots": ["sage.symbolic", "sage.calculus", "sage.functions", "sage.rings.asymptotic"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "A substantial Sage-owned expression tree, simplification, differentiation, solving, and numeric slice exists; assumptions, canonicalization breadth, integration, limits, transforms, ODEs, and special functions remain large gaps.",
+        "evidence": ["website/capabilities.json#symbolics", "architecture/package-graph.json#symbolics", "src/baselib/symbolic.py"]
+      },
+      "semantics": ["canonical expression identity", "assumptions and domains", "exact versus approximate evaluation", "branch cuts", "unevaluated results", "function and substitution semantics", "printing/MathJSON transfer"],
+      "implementation": {
+        "route": "Keep the Sage.js expression tree authoritative; first audit and benchmark Cortex Compute Engine for assumption, simplification, solving, integration, and special-function clusters, then deepen/fork it or implement missing rule families with source and publication provenance.",
+        "canonicalRepresentation": "Sage.js MathJSON-compatible expression DAG and explicit assumption context.",
+        "providerDecisions": ["compute-engine", "mpmath", "pynac", "sage-algorithm-port"],
+        "historicalOracleDecisions": ["maxima"]
+      },
+      "oracles": ["Sage symbolic doctests", "independent numeric substitution checks", "identity/canonicalization properties", "branch-cut adversarial corpus"],
+      "platforms": { "native": "portable Sage.js rules plus focused numerical kernels", "windows": "the same Sage.js expression and rule implementation with no Maxima dependency", "portable": "the same Sage.js expression/rule subset" },
+      "priority": {
+        "queues": ["critical-path", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 4, "effort": 5, "nativeRisk": 2, "licenseRisk": 2, "distributionCost": 3, "parallelizability": 3, "uncertainty": 5 },
+        "reason": "One of four long poles; the expression/assumption contract must stabilize before calculus and manifolds can scale."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["expression and assumption contracts", "simplification", "solve", "limits and series", "integration and transforms", "ODEs", "special functions", "asymptotics"]
+    },
+    {
+      "id": "numerical-scientific",
+      "title": "Numerical calculus, dense numerics, optimization, probability, and statistics",
+      "scope": "include",
+      "sageReferenceAreas": ["numerical", "rings_numerical", "probability", "stats"],
+      "sageSourceRoots": ["sage.numerical", "sage.probability", "sage.stats", "sage.matrix"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Numerical integration, selected spectral linear algebra, NumPy compatibility, and basic statistics work; broad optimization, ODE, FFT, distributions, and numerical-method semantics are incomplete.",
+        "evidence": ["website/capabilities.json#numerical-integration", "website/capabilities.json#spectral-linear-algebra", "website/capabilities.json#numpy"]
+      },
+      "semantics": ["precision and dtype", "tolerance and convergence", "decomposition normalization", "randomness and seeding", "solver status/certificates", "NaN/infinity and exception behavior"],
+      "implementation": {
+        "route": "Use typed algorithms and focused BLAS/LAPACK/HiGHS-class providers; never hide solver variance or capability limits.",
+        "canonicalRepresentation": "Sage.js numerical vectors/matrices, distributions, solver models, and result/status objects.",
+        "providerDecisions": ["openblas", "numpy-ts", "mpmath", "highs", "scipy", "gsl", "sage-algorithm-port"]
+      },
+      "oracles": ["Sage numerical doctests", "residual and optimality certificates", "SciPy/NumPy comparisons where semantics align", "statistical distribution properties"],
+      "platforms": { "native": "focused numerical libraries", "windows": "native providers with deterministic capability matrix", "portable": "typed and JavaScript numerical paths" },
+      "priority": {
+        "queues": ["breadth-value", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 4, "oracleQuality": 4, "effort": 4, "nativeRisk": 4, "licenseRisk": 1, "distributionCost": 4, "parallelizability": 4, "uncertainty": 3 },
+        "reason": "High user value and parallel breadth, with provider reproducibility and numerical semantics needing explicit early contracts."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["dense numerical algebra", "calculus and ODEs", "linear/MIP optimization", "nonlinear optimization", "probability distributions", "statistics/time series", "NumPy compatibility"]
+    },
+    {
+      "id": "manifolds-tensors",
+      "title": "Differential and Riemannian geometry, manifolds, and tensor fields",
+      "scope": "include",
+      "sageReferenceAreas": ["euclidean_spaces", "manifolds", "riemannian_geometry", "hyperbolic_geometry", "tensor_free_modules"],
+      "sageSourceRoots": ["sage.manifolds", "sage.geometry.riemannian_manifolds", "sage.tensor"],
+      "current": {
+        "state": "absent",
+        "bestObservedEvidenceGrade": "E0",
+        "confidence": "high",
+        "summary": "Sage.js has graphics but no reviewed Sage-compatible manifold, chart, tensor-field, differential-form, connection, or Riemannian geometry system.",
+        "evidence": ["website/capabilities.json", "architecture/package-graph.json"]
+      },
+      "semantics": ["domains and restrictions", "charts and transition maps", "symbolic coordinate expressions", "tensor variance and frames", "cached identities", "differentiable maps and pullbacks"],
+      "implementation": {
+        "route": "Port the predominantly Python architecture after expression, coercion, sparse tensor, and restriction contracts stabilize.",
+        "canonicalRepresentation": "Sage.js manifolds, subsets, charts, maps, frames, tensor fields, and cached restrictions.",
+        "providerDecisions": ["sage-algorithm-port"]
+      },
+      "oracles": ["Sage manifold doctests", "coordinate-change round trips", "tensor identities", "known metric/curvature examples"],
+      "platforms": { "native": "ordinary typed implementation", "windows": "same", "portable": "same" },
+      "priority": {
+        "queues": ["breadth-value"],
+        "score": { "userValue": 4, "fanout": 2, "oracleQuality": 5, "effort": 5, "nativeRisk": 1, "licenseRisk": 0, "distributionCost": 0, "parallelizability": 4, "uncertainty": 4 },
+        "reason": "Large but mostly portable Python portfolio that should begin only after symbolic and restriction semantics stabilize."
+      },
+      "readiness": { "correctness": "missing", "oracles": "missing", "performance": "unknown", "portability": "missing", "serialization": "missing", "documentation": "missing", "provenance": "missing" },
+      "decomposition": ["topological/differentiable manifolds", "charts and maps", "vector/tensor fields", "forms and connections", "Riemannian geometry", "specialized geometries"]
+    },
+    {
+      "id": "coding-crypto-games",
+      "title": "Discrete dynamics, coding theory, cryptography, logic, SAT, and games",
+      "scope": "include",
+      "sageReferenceAreas": ["dynamics", "coding", "cryptography", "logic", "sat", "game_theory", "games"],
+      "sageSourceRoots": ["sage.dynamics", "sage.coding", "sage.crypto", "sage.logic", "sage.sat", "sage.game_theory", "sage.games"],
+      "current": {
+        "state": "absent",
+        "bestObservedEvidenceGrade": "E0",
+        "confidence": "medium",
+        "summary": "Underlying finite fields and matrices exist, but no reviewed Sage-compatible discrete-dynamics, code, decoder, SAT, logic, game-theory, or games subsystem was identified at the pinned snapshot.",
+        "evidence": ["website/capabilities.json", "architecture/package-graph.json"]
+      },
+      "semantics": ["dynamical-system state, iteration, and orbit conventions", "code parent and encoder/decoder identity", "distance/weight conventions", "randomness and security disclaimers", "SAT model mapping", "game equilibria and payoff conventions", "optional database use"],
+      "implementation": {
+        "route": "Port ordinary algorithms over finite-field/linear-algebra/combinatorics contracts; add focused SAT/ZDD providers only per capability.",
+        "canonicalRepresentation": "Sage.js codes, encoders, decoders, logical formulas, and game objects.",
+        "providerDecisions": ["sage-algorithm-port"]
+      },
+      "oracles": ["Sage domain doctests", "encode/decode/noise properties", "known code tables", "SAT model checks", "equilibrium residuals"],
+      "platforms": { "native": "ordinary typed core", "windows": "same", "portable": "same, with capability flags for optional solvers" },
+      "priority": {
+        "queues": ["breadth-value"],
+        "score": { "userValue": 3, "fanout": 2, "oracleQuality": 5, "effort": 3, "nativeRisk": 2, "licenseRisk": 1, "distributionCost": 2, "parallelizability": 5, "uncertainty": 3 },
+        "reason": "Many bounded educational and research clusters can proceed independently after the algebraic foundations."
+      },
+      "readiness": { "correctness": "missing", "oracles": "missing", "performance": "unknown", "portability": "missing", "serialization": "missing", "documentation": "missing", "provenance": "missing" },
+      "decomposition": ["finite and cellular dynamical systems", "complex dynamics", "sandpiles", "linear codes", "code families/decoders", "cryptography", "logic/SAT", "game theory", "games and educational modules"]
+    },
+    {
+      "id": "plotting",
+      "title": "Two- and three-dimensional plotting and rich display",
+      "scope": "include",
+      "sageReferenceAreas": ["plotting", "plot3d"],
+      "sageSourceRoots": ["sage.plot", "sage.plot.plot3d"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Plotly-backed 2D/3D graphics and rich display are useful; primitive, option, adaptive-geometry, rendering, and export parity remain incomplete.",
+        "evidence": ["website/capabilities.json#graphics-2d", "website/capabilities.json#graphics-3d"]
+      },
+      "semantics": ["graphics primitive and option behavior", "rich display and export", "adaptive sampling", "scene composition", "2D/3D coordinate conventions", "deterministic serialization"],
+      "implementation": {
+        "route": "Keep a provider-neutral Sage.js scene model and use Plotly as a renderer rather than the public object model.",
+        "canonicalRepresentation": "Sage.js 2D/3D scene graph and rich-display values.",
+        "providerDecisions": ["plotly"]
+      },
+      "oracles": ["Sage plotting doctests", "scene snapshots and geometric invariants", "render/export smoke tests"],
+      "platforms": { "native": "shared scene model and renderer", "windows": "same", "portable": "browser scene rendering" },
+      "priority": {
+        "queues": ["critical-path", "breadth-value", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 4, "oracleQuality": 4, "effort": 4, "nativeRisk": 4, "licenseRisk": 4, "distributionCost": 5, "parallelizability": 4, "uncertainty": 4 },
+        "reason": "User-visible plotting is an included mathematical capability and many option/primitive clusters can proceed independently."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["2D primitives", "plots and adaptive sampling", "3D primitives", "scene composition", "rich display", "static/export formats"]
+    },
+    {
+      "id": "optional-data",
+      "title": "Optional mathematical databases and network data services",
+      "scope": "optional-data",
+      "sageReferenceAreas": ["databases"],
+      "sageSourceRoots": ["sage.databases"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Tested bundled Cremona data and the complete small-graph SQLite database exist, but there is no reviewed registry spanning Sage's broader bundled, downloadable, and network-backed datasets.",
+        "evidence": ["test/elliptic-curves.cjs", "test/graphs.cjs", "website/capabilities.json#graph-theory"]
+      },
+      "semantics": ["dataset identity and version", "offline versus network behavior", "cache and integrity", "license and citation", "query/result types", "failure and update policy"],
+      "implementation": {
+        "route": "Inventory data separately and ship large corpora as content-addressed optional packages or explicit network services.",
+        "canonicalRepresentation": "Versioned dataset descriptors, content hashes, and typed query results.",
+        "providerDecisions": []
+      },
+      "oracles": ["Sage database doctests", "dataset hashes and citations", "offline/network failure tests"],
+      "platforms": { "native": "optional content-addressed packages", "windows": "same", "portable": "download/cache or explicit network capability" },
+      "priority": {
+        "queues": ["breadth-value", "risk-burn-down"],
+        "score": { "userValue": 3, "fanout": 2, "oracleQuality": 4, "effort": 3, "nativeRisk": 0, "licenseRisk": 4, "distributionCost": 5, "parallelizability": 5, "uncertainty": 4 },
+        "reason": "Data can be planned independently and must not inflate or block the base mathematical runtime."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "unknown", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["registry and cache", "bundled standard data", "downloadable databases", "network services", "licenses/citations"]
+    },
+    {
+      "id": "interfaces-distribution",
+      "title": "Public backend interfaces, package infrastructure, and distribution",
+      "scope": "infrastructure",
+      "sageReferenceAreas": ["interfaces", "libs", "spkg", "references", "history_and_license"],
+      "sageSourceRoots": ["sage.interfaces", "sage.libs"],
+      "current": {
+        "state": "partial",
+        "bestObservedEvidenceGrade": "E3",
+        "confidence": "high",
+        "summary": "Native executables, installers, Jupyter/ZeroMQ integration, and release machinery are substantial; Sage's documented CAS/library interface catalog and optional-provider policy are not integrated.",
+        "evidence": ["website/capabilities.json#release-installers", "website/capabilities.json#release-signing", "architecture/package-graph.json"]
+      },
+      "semantics": ["explicit engine session semantics", "conversion and errors", "cancellation and limits", "capability discovery", "package/data versioning", "installation and provenance"],
+      "implementation": {
+        "route": "Use isolated versioned provider protocols and generated focused FFI; keep optional engines and datasets outside the base object model.",
+        "canonicalRepresentation": "Sage.js capability descriptors, canonical worker values, package metadata, and signed artifacts.",
+        "providerDecisions": ["sagejs-worker-protocol", "zeromq"]
+      },
+      "oracles": ["Sage interface doctests", "conversion/session/error tests", "package inventory checks", "clean-room release tests"],
+      "platforms": { "native": "base runtime plus optional providers", "windows": "native base and first-class provider fallbacks; production signing is pending", "portable": "Wasm worker and browser capability protocol" },
+      "priority": {
+        "queues": ["critical-path", "risk-burn-down"],
+        "score": { "userValue": 5, "fanout": 5, "oracleQuality": 4, "effort": 4, "nativeRisk": 4, "licenseRisk": 5, "distributionCost": 5, "parallelizability": 3, "uncertainty": 4 },
+        "reason": "Provider and distribution contracts determine whether long-pole engines can be optional without destabilizing the base release."
+      },
+      "readiness": { "correctness": "partial", "oracles": "partial", "performance": "partial", "portability": "partial", "serialization": "partial", "documentation": "partial", "provenance": "partial" },
+      "decomposition": ["public CAS interfaces", "focused native library interfaces", "provider capability protocol", "package metadata", "distribution and signing"]
+    }
+  ],
+  "edges": [
+    { "from": "algebraic-structures", "to": "object-model", "type": "semantic_requires", "reason": "Generic algebraic structures use the common parents, categories, maps, and coercions." },
+    { "from": "exact-arithmetic", "to": "object-model", "type": "semantic_requires", "reason": "Ring and field identity, coercion, and equality use the common object model." },
+    { "from": "polynomials-series", "to": "object-model", "type": "semantic_requires", "reason": "Coefficient coercion and construction pushouts require the semantic spine." },
+    { "from": "polynomials-series", "to": "exact-arithmetic", "type": "algorithm_requires", "reason": "The priority exact domains require stable integers, rationals, and finite fields." },
+    { "from": "linear-algebra", "to": "object-model", "type": "semantic_requires", "reason": "Modules, morphisms, base change, and coercion share the object model." },
+    { "from": "linear-algebra", "to": "exact-arithmetic", "type": "algorithm_requires", "reason": "Exact matrix and module algorithms require coefficient rings." },
+    { "from": "commutative-algebra", "to": "polynomials-series", "type": "representation_requires", "reason": "Ideals and modules require stable multivariate polynomial and term-order contracts." },
+    { "from": "commutative-algebra", "to": "linear-algebra", "type": "algorithm_requires", "reason": "Syzygy and resolution work uses module and matrix algorithms." },
+    { "from": "fields-valuations", "to": "polynomials-series", "type": "representation_requires", "reason": "Field definitions, extensions, and local expansions depend on polynomial and series contracts." },
+    { "from": "fields-valuations", "to": "linear-algebra", "type": "algorithm_requires", "reason": "Orders, embeddings, and ideal arithmetic use exact modules and matrices." },
+    { "from": "groups-representations", "to": "object-model", "type": "semantic_requires", "reason": "Groups, actions, homomorphisms, and representations use parents, maps, and actions." },
+    { "from": "combinatorics", "to": "object-model", "type": "semantic_requires", "reason": "Enumerated sets and algebraic combinatorics depend on categories and parents." },
+    { "from": "graphs-matroids", "to": "linear-algebra", "type": "algorithm_requires", "reason": "Spectral graph, incidence, and represented matroid algorithms use matrices." },
+    { "from": "polyhedra-discrete-geometry", "to": "linear-algebra", "type": "representation_requires", "reason": "H/V data and exact geometry require matrix and module contracts." },
+    { "from": "topology-homology-knots", "to": "linear-algebra", "type": "algorithm_requires", "reason": "Chain complexes and homology require sparse exact matrices and modules." },
+    { "from": "analytic-number-theory", "to": "fields-valuations", "type": "algorithm_requires", "reason": "Global and local arithmetic and Diophantine methods use field, ideal, and valuation algorithms." },
+    { "from": "arithmetic-geometry", "to": "commutative-algebra", "type": "representation_requires", "reason": "Schemes, subschemes, and general curves require ideals and elimination." },
+    { "from": "arithmetic-geometry", "to": "fields-valuations", "type": "algorithm_requires", "reason": "Arithmetic geometry over general fields requires orders, ideals, places, and valuations." },
+    { "from": "modular-forms", "to": "linear-algebra", "type": "algorithm_requires", "reason": "Modular symbols and Hecke decompositions require sparse exact linear algebra." },
+    { "from": "modular-forms", "to": "fields-valuations", "type": "algorithm_requires", "reason": "Coefficient fields and p-adic forms require field and local arithmetic." },
+    { "from": "symbolics-calculus", "to": "object-model", "type": "semantic_requires", "reason": "Expression parents, coercions, functions, and assumptions need stable semantic contracts." },
+    { "from": "numerical-scientific", "to": "linear-algebra", "type": "representation_requires", "reason": "Numerical solvers share vector, matrix, dtype, and decomposition contracts." },
+    { "from": "manifolds-tensors", "to": "symbolics-calculus", "type": "algorithm_requires", "reason": "Coordinate expressions, differentiation, restrictions, and simplification require symbolic semantics." },
+    { "from": "manifolds-tensors", "to": "linear-algebra", "type": "representation_requires", "reason": "Frames and tensor components require module and tensor contracts." },
+    { "from": "coding-crypto-games", "to": "exact-arithmetic", "type": "algorithm_requires", "reason": "Codes and cryptographic examples depend on finite fields and exact rings." },
+    { "from": "coding-crypto-games", "to": "linear-algebra", "type": "algorithm_requires", "reason": "Linear codes and game solvers use matrices and vector spaces." },
+    { "from": "plotting", "to": "symbolics-calculus", "type": "algorithm_requires", "reason": "Symbolic plots and adaptive functions consume expression and numerical semantics." },
+    { "from": "interfaces-distribution", "to": "language-runtime", "type": "distribution_requires", "reason": "Optional providers, interfaces, and installers use the runtime and capability registry." }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-16",
+  "inputs": {
+    "packageManifests": {
+      "path": "generated/sage-10.9/package-manifests.jsonl",
+      "sha256": "31ffa279c1d102c388eae1947ff217f0c394795d7c49472e1df407eb25fd7cde",
+      "records": 437
+    },
+    "unassignedTreeEntries": {
+      "path": "generated/sage-10.9/package-unassigned-tree-entries.jsonl",
+      "sha256": "aa0c630462a3e9ee9c43939e751b7f7e3981a6c436268725d85d5c977ed0ce01",
+      "records": 10
+    },
+    "providers": {
+      "path": "providers.json",
+      "sha256": "e5f4279970624b76e3dc7698d1fb67b3df96f13d1b8d3b816e8d2c650087c0dd"
+    },
+    "taxonomy": {
+      "path": "taxonomy.json",
+      "sha256": "25f0dd188299068a66aeb230d469cbd5acd6d014c6f4753583ec85eef9df4ff5",
+      "portfolios": 23
+    }
+  },
+  "output": {
+    "path": "generated/sage-10.9/package-decisions.seed.jsonl",
+    "sha256": "2bde750d3cba8de3e818a7afa448cb52724646ad62c8d004725339683233e819",
+    "records": 437
+  },
+  "counts": {
+    "packages": 437,
+    "mathMarked": 163,
+    "forbiddenDependencyPath": 24,
+    "priorityTier": {
+      "P0-forbidden-path": 24,
+      "P1-mathematics": 146,
+      "P2-support": 267
+    },
+    "route": {
+      "evaluate-data-import": 23,
+      "evaluate-external-interoperability": 2,
+      "evaluate-focused-library-or-port": 111,
+      "exclude-sage-build-runtime": 264,
+      "fork-remove-forbidden-dependency": 1,
+      "offline-oracle-and-source-study-only": 5,
+      "replace-forbidden-dependent-package": 23,
+      "use-focused-library": 8
+    },
+    "disposition": {
+      "accepted": 8,
+      "blocked": 24,
+      "evaluate": 136,
+      "not-applicable": 264,
+      "rejected": 5
+    },
+    "overallReviewStatus": {
+      "partially-reviewed": 34,
+      "unresolved": 403
+    },
+    "functionalRoleStatus": {
+      "proposed": 410,
+      "reviewed": 27
+    },
+    "taxonomyStatus": {
+      "proposed": 342,
+      "unresolved": 95
+    },
+    "featureTagStatus": {
+      "proposed": 122,
+      "unresolved": 315
+    },
+    "licenseStatus": {
+      "proposed": 212,
+      "unresolved": 225
+    },
+    "structuredLicenseClearances": 0,
+    "platformStatus": {
+      "reviewed": 34,
+      "unresolved": 403
+    },
+    "routeStatus": {
+      "proposed": 289,
+      "reviewed": 26,
+      "unresolved": 122
+    },
+    "packagesWithAnyUnresolved": 437,
+    "unresolvedItems": 3791,
+    "unresolvedByField": {
+      "featureTags": 437,
+      "functionalRole": 410,
+      "licenseAssessment.clearance": 437,
+      "licenseAssessment.declarationClassification": 168,
+      "licenseAssessment.redistribution": 437,
+      "licenseAssessment.spdxIdentifiers": 225,
+      "platformAssessment.browserWasm": 403,
+      "platformAssessment.nativeWindows": 403,
+      "proposedSagejsRoute": 410,
+      "proposedSagejsRoute.forbiddenDependencyRemoval": 24,
+      "taxonomyPortfolios": 437
+    },
+    "unresolvedByCode": {
+      "feature-tags-need-review": 122,
+      "feature-tags-outside-math-priority": 274,
+      "feature-tags-unclassified": 41,
+      "forbidden-dependency-removal-not-evidenced": 24,
+      "functional-role-needs-review": 410,
+      "license-clearance-not-provided": 437,
+      "license-compound-or-custom-expression": 168,
+      "license-redistribution-needs-review": 437,
+      "license-spdx-unknown": 225,
+      "platform-browser-wasm-unknown": 403,
+      "platform-native-windows-unknown": 403,
+      "route-needs-review": 410,
+      "taxonomy-needs-review": 342,
+      "taxonomy-unclassified": 95
+    }
+  },
+  "acceptanceInvariants": {
+    "exactPackageCoverage": true,
+    "uniquePackageAssignment": true,
+    "forbiddenProviderFamilies": [
+      "gap",
+      "maxima",
+      "pari",
+      "singular"
+    ],
+    "forbiddenProviderPackageRecords": [
+      "gap",
+      "gap3",
+      "maxima",
+      "pari",
+      "singular"
+    ],
+    "forbiddenProviderFamilyCount": 4,
+    "forbiddenProviderPackageRecordCount": 5,
+    "reviewedLicensesWithoutStructuredClearance": 0,
+    "acceptedForbiddenPathsWithoutRemovalEvidence": 0,
+    "removalEvidenceStandard": "An accepted use/fork route with a current transitive forbidden-provider path must set forbiddenDependencyRemoval.status=evidenced and cite at least one evidence record. The seed supplies no such removal evidence."
+  }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sage compatibility M1 census viewer</title>
+    <link rel="stylesheet" href="m1-viewer.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#records">Skip to records</a>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Sage.js compatibility survey</p>
+        <h1>M1 census explorer</h1>
+        <p class="lede">
+          A read-only view of the frozen Sage and Sage.js census artifacts. Records
+          retain their exact generated provenance; this page does not infer compatibility.
+        </p>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">Loading manifests…</div>
+    </header>
+
+    <main>
+      <section aria-labelledby="summary-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">At a glance</p>
+            <h2 id="summary-heading">Frozen census summaries</h2>
+          </div>
+          <button id="reload" class="quiet" type="button">Reload manifests</button>
+        </div>
+        <div id="summaries" class="summary-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="records" aria-labelledby="records-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Evidence browser</p>
+            <h2 id="records-heading">Records</h2>
+          </div>
+          <p id="dataset-meta" class="dataset-meta"></p>
+        </div>
+
+        <form id="controls" class="controls" role="search">
+          <label>
+            Dataset
+            <select id="dataset" name="dataset"></select>
+          </label>
+          <label class="search-control">
+            Search loaded records
+            <input id="search" name="search" type="search" placeholder="name, module, path, provider…" />
+          </label>
+          <label>
+            Field
+            <select id="field" name="field">
+              <option value="">All fields</option>
+            </select>
+          </label>
+          <label>
+            Value contains
+            <input id="field-value" name="field-value" type="search" placeholder="filter value" />
+          </label>
+          <button id="load" type="button">Load dataset</button>
+        </form>
+
+        <div id="notice" class="notice" hidden></div>
+        <div class="table-shell" tabindex="0" aria-label="Scrollable census records">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <nav class="pager" aria-label="Record pages">
+          <button id="previous" class="quiet" type="button">Previous</button>
+          <span id="page-status" aria-live="polite">No records loaded</span>
+          <button id="next" class="quiet" type="button">Next</button>
+          <button id="more" class="quiet" type="button" hidden>Load next shard</button>
+        </nav>
+      </section>
+    </main>
+
+    <dialog id="detail">
+      <form method="dialog" class="dialog-heading">
+        <div>
+          <p class="eyebrow">Exact generated record</p>
+          <h2 id="detail-title">Record detail</h2>
+        </div>
+        <button class="quiet" aria-label="Close record detail">Close</button>
+      </form>
+      <div id="detail-flags" class="detail-flags"></div>
+      <dl id="detail-fields" class="detail-fields"></dl>
+      <details>
+        <summary>Raw JSON</summary>
+        <pre id="detail-json"></pre>
+      </details>
+    </dialog>
+
+    <footer>
+      <p>
+        Run from a static web server, for example
+        <code>python -m http.server</code> at the repository root, then open
+        <code>docs/sage-compatibility/m1-viewer.html</code>. Browsers normally block
+        relative data loading from <code>file://</code> pages.
+      </p>
+      <p>
+        Only manifests load at startup; artifact data loads after choosing a dataset.
+        Future manifests can be added without rebuilding by appending
+        <code>?manifest=relative/path/to/manifest.json</code> (repeat the parameter for
+        more than one). Manifest <code>shards</code>, <code>parts</code>, or
+        <code>files</code> arrays are loaded one at a time. Gzip shards use the browser's
+        <code>DecompressionStream</code>; if it is unavailable, decompress the file next
+        to the viewer and point a copied manifest at the uncompressed artifact.
+      </p>
+    </footer>
+
+    <script type="module" src="m1-viewer.mjs"></script>
+  </body>
+</html>

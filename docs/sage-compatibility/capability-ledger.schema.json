@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/sage-capability-ledger-v1.json",
+  "title": "Sage functional compatibility capability ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "target", "ledgerKind", "edgePolicy", "records", "edges"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "ledgerKind": { "enum": ["portfolio-seed", "capability-census"] },
+    "edgePolicy": { "enum": ["advisory-portfolio-seed", "executable-capability-dag"] },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sageVersion", "sageCommit", "sagejsCommit", "observedAt"],
+      "properties": {
+        "sageVersion": { "type": "string" },
+        "sageCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "sagejsCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "observedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/record" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "ledgerKind": { "const": "capability-census" } } },
+      "then": {
+        "properties": {
+          "edgePolicy": { "const": "executable-capability-dag" },
+          "records": {
+            "items": {
+              "required": ["lifecycle", "disposition", "upstreamAvailability", "generatedFacts", "review", "benchmarks", "effort", "scheduling", "intentionalDeltas"],
+              "properties": {
+                "current": {
+                  "properties": {
+                    "evidence": { "items": { "$ref": "#/$defs/structuredEvidence" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "ledgerKind": { "const": "portfolio-seed" } } },
+      "then": { "properties": { "edgePolicy": { "const": "advisory-portfolio-seed" } } }
+    }
+  ],
+  "$defs": {
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correctness", "oracles", "performance", "portability", "serialization", "documentation", "provenance"],
+      "properties": {
+        "correctness": { "$ref": "#/$defs/readinessValue" },
+        "oracles": { "$ref": "#/$defs/readinessValue" },
+        "performance": { "$ref": "#/$defs/readinessValue" },
+        "portability": { "$ref": "#/$defs/readinessValue" },
+        "serialization": { "$ref": "#/$defs/readinessValue" },
+        "documentation": { "$ref": "#/$defs/readinessValue" },
+        "provenance": { "$ref": "#/$defs/readinessValue" }
+      }
+    },
+    "readinessValue": { "enum": ["unknown", "missing", "partial", "ready"] },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["userValue", "fanout", "oracleQuality", "effort", "nativeRisk", "licenseRisk", "distributionCost", "parallelizability", "uncertainty"],
+      "properties": {
+        "userValue": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "fanout": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "oracleQuality": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "effort": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "nativeRisk": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "licenseRisk": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "distributionCost": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "parallelizability": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "uncertainty": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "scope", "sageReferenceAreas", "sageSourceRoots", "current", "semantics", "implementation", "oracles", "platforms", "priority", "readiness", "decomposition"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "title": { "type": "string", "minLength": 3 },
+        "scope": { "enum": ["include", "infrastructure", "optional-data", "exclude"] },
+        "sageReferenceAreas": {
+          "description": "Relevant, potentially cross-cutting reference areas. taxonomy.json is the unique primary-area assignment.",
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sageSourceRoots": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+        "current": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state", "bestObservedEvidenceGrade", "confidence", "summary", "evidence"],
+          "properties": {
+            "state": { "enum": ["absent", "stub", "partial", "implemented"] },
+            "bestObservedEvidenceGrade": { "enum": ["E0", "E1", "E2", "E3", "E4"] },
+            "confidence": { "enum": ["low", "medium", "high"] },
+            "summary": { "type": "string", "minLength": 10 },
+            "evidence": {
+              "type": "array",
+              "items": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/structuredEvidence" }] },
+              "minItems": 1
+            }
+          }
+        },
+        "semantics": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "implementation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["route", "canonicalRepresentation", "providerDecisions"],
+          "properties": {
+            "route": { "type": "string" },
+            "canonicalRepresentation": { "type": "string" },
+            "providerDecisions": {
+              "description": "Focused libraries or Sage.js implementation policies eligible for the runtime architecture.",
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "historicalOracleDecisions": {
+              "description": "Pinned systems used only outside the product as source, differential oracles, or benchmark competitors.",
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "oracles": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "platforms": {
+          "type": "object",
+          "required": ["native", "windows", "portable"],
+          "properties": {
+            "native": { "type": "string" },
+            "windows": { "type": "string" },
+            "portable": { "type": "string" }
+          }
+        },
+        "priority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["queues", "score", "reason"],
+          "properties": {
+            "queues": { "type": "array", "items": { "enum": ["critical-path", "breadth-value", "risk-burn-down"] }, "minItems": 1, "uniqueItems": true },
+            "score": { "$ref": "#/$defs/score" },
+            "reason": { "type": "string" }
+          }
+        },
+        "readiness": { "$ref": "#/$defs/readiness" },
+        "decomposition": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "lifecycle": { "enum": ["inventoried", "contracted", "implemented", "reviewed"] },
+        "disposition": { "enum": ["active", "deferred", "unavailable", "intentional-delta", "complete", "excluded"] },
+        "upstreamAvailability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["distribution", "runtimeRequirement", "role", "featureTags", "dataDelivery"],
+          "properties": {
+            "distribution": { "enum": ["base", "standard", "optional", "experimental", "external", "proprietary", "mixed"] },
+            "runtimeRequirement": { "enum": ["unconditional", "feature-detected", "dynamically-selected", "network-backed", "user-installed", "mixed"] },
+            "role": { "enum": ["mathematics", "library", "executable", "python-package", "data", "ui", "build-test", "mixed"] },
+            "featureTags": { "type": "array", "items": { "type": "string" } },
+            "dataDelivery": { "enum": ["not-data", "bundled-local", "downloadable-cacheable", "network-service", "mixed"] }
+          }
+        },
+        "generatedFacts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["publicSymbols", "signatures", "doctestIds", "sourceHashes", "providerTraces", "generator"],
+          "properties": {
+            "publicSymbols": { "type": "array", "items": { "type": "string" } },
+            "signatures": { "type": "array", "items": { "type": "string" } },
+            "doctestIds": { "type": "array", "items": { "type": "string" } },
+            "sourceHashes": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" } },
+            "providerTraces": { "type": "array", "items": { "type": "object" } },
+            "generator": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "version", "inputHash"],
+              "properties": {
+                "name": { "type": "string" },
+                "version": { "type": "string" },
+                "inputHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewer", "revision", "reviewedAt", "rationale"],
+          "properties": {
+            "reviewer": { "type": "string" },
+            "revision": { "type": "string" },
+            "reviewedAt": { "type": "string", "format": "date" },
+            "rationale": { "type": "string" }
+          }
+        },
+        "benchmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "parameters", "workloads", "oracle", "envelope", "receipts"],
+            "properties": {
+              "id": { "type": "string" },
+              "parameters": { "type": "array", "items": { "type": "string" } },
+              "workloads": { "type": "array", "items": { "type": "object" } },
+              "oracle": { "type": "string" },
+              "envelope": { "type": "string" },
+              "receipts": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "effort": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["p50", "p90", "unit", "basis"],
+          "properties": {
+            "p50": { "type": "number", "minimum": 0 },
+            "p90": { "type": "number", "minimum": 0 },
+            "unit": { "const": "reviewed-agent-days" },
+            "basis": { "type": "string" }
+          }
+        },
+        "scheduling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primaryQueue", "blockedBy", "scoreRevision"],
+          "properties": {
+            "primaryQueue": { "enum": ["critical-path", "breadth-value", "risk-burn-down"] },
+            "blockedBy": { "type": "array", "items": { "type": "string" } },
+            "scoreRevision": { "type": "string" }
+          }
+        },
+        "intentionalDeltas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["behavior", "reason", "decisionRevision"],
+            "properties": {
+              "behavior": { "type": "string" },
+              "reason": { "type": "string" },
+              "decisionRevision": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "structuredEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "claim", "sagejsCommit", "platform", "backend", "observedAt", "receipt"],
+      "properties": {
+        "id": { "type": "string" },
+        "claim": { "type": "string" },
+        "sagejsCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "platform": { "type": "string" },
+        "backend": { "type": "string" },
+        "observedAt": { "type": "string", "format": "date" },
+        "receipt": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "type", "reason"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "type": { "enum": ["semantic_requires", "representation_requires", "algorithm_requires", "accelerates_with", "oracle_uses", "distribution_requires"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

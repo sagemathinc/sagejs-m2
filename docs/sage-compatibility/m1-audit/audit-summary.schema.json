@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/sage-compatibility/m1-audit-summary-v1.json",
+  "title": "Sage.js M1 acceptance-audit summary",
+  "type": "object",
+  "required": ["schemaVersion", "toolVersion", "phase", "status", "acceptanceClaim", "planId", "roundId", "target", "populations", "frameReconciliations", "sampleCounts", "riskSupplements", "failures"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "toolVersion": { "type": "integer", "minimum": 1 },
+    "phase": { "enum": ["pre-audit/sample-plan", "acceptance-audit"] },
+    "status": { "enum": ["not-reviewed", "incomplete", "failed", "passed"] },
+    "acceptanceClaim": { "type": "boolean" },
+    "planId": { "type": "string", "minLength": 1 },
+    "roundId": { "type": "string", "minLength": 1 },
+    "target": { "type": "object" },
+    "populations": { "type": "array", "items": { "type": "object" } },
+    "frameReconciliations": { "type": "array", "items": { "type": "object" } },
+    "sampleCounts": {
+      "type": "object",
+      "required": ["census", "statistical", "risk-supplement", "frame-difference"],
+      "additionalProperties": false,
+      "properties": {
+        "census": { "type": "integer", "minimum": 0 },
+        "statistical": { "type": "integer", "minimum": 0 },
+        "risk-supplement": { "type": "integer", "minimum": 0 },
+        "frame-difference": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "riskSupplements": { "type": "object" },
+    "failures": { "type": "object" }
+  },
+  "additionalProperties": false
+}
+

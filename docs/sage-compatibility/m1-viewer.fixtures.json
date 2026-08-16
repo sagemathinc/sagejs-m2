@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "artifacts": [
+      {
+        "name": "package-manifests.jsonl",
+        "rows": 2,
+        "bytes": 400,
+        "sha256": "fixture"
+      },
+      {
+        "name": "native-doctests.jsonl.gz",
+        "rows": 20,
+        "shards": [
+          { "name": "native-doctests-000.jsonl.gz", "rows": 10, "compressedBytes": 120, "compressedSha256": "abc", "uncompressedBytes": 400, "uncompressedSha256": "def" },
+          { "name": "native-doctests-001.jsonl.gz", "rows": 10 }
+        ]
+      }
+    ],
+    "counts": {
+      "referenceAreas": 78,
+      "packageEvidence": { "packagesWithForbiddenDependencyPath": 1 }
+    }
+  },
+  "jsonl": "{\"name\":\"eclib\",\"declared\":{\"type\":\"optional\",\"version\":\"2026\"},\"dependencyDeclarations\":[{\"tokens\":[{\"kind\":\"package\",\"target\":\"pari\"}]}],\"policyEvidence\":{\"forbiddenProviderPackage\":false,\"forbiddenDependencyPaths\":[[\"eclib\",\"pari\"]]}}\n{\"name\":\"flint\",\"declared\":{\"type\":\"standard\"},\"dependencyDeclarations\":[],\"policyEvidence\":{\"forbiddenProviderPackage\":false,\"forbiddenDependencyPaths\":[]}}\n",
+  "surface": {
+    "id": "docspec:AffineSpace",
+    "name": "AffineSpace",
+    "module": "sage.schemes",
+    "surfaceKind": "docspec-declared",
+    "backendLabels": ["FLINT"],
+    "declaredSageCompatibility": { "status": "partial" }
+  }
+}

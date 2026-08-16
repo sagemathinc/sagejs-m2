@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/sage-compatibility/m1-audit-receipt-v1.json",
+  "title": "Sage.js M1 immutable audit-round receipt",
+  "type": "object",
+  "required": ["schemaVersion", "toolVersion", "phase", "status", "acceptanceClaim", "planId", "roundId", "target", "createdAt", "inputs", "outputs", "immutability"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "toolVersion": { "type": "integer", "minimum": 1 },
+    "phase": { "enum": ["pre-audit/sample-plan", "acceptance-audit"] },
+    "status": { "enum": ["not-reviewed", "incomplete", "failed", "passed"] },
+    "acceptanceClaim": { "type": "boolean" },
+    "planId": { "type": "string", "minLength": 1 },
+    "roundId": { "type": "string", "minLength": 1 },
+    "target": { "type": "object" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "inputs": { "type": "object" },
+    "outputs": { "type": "object" },
+    "immutability": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}

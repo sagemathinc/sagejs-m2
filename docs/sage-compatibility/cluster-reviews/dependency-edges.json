@@ -1,0 +1,339 @@
+{
+  "$schema": "../cluster-m1.review.schema.json",
+  "schemaVersion": 1,
+  "reviewKind": "m1-cluster-review",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagejsCommit": "950f0134dd51ca66776dc3d6290a5807cf3fd77f",
+    "observedAt": "2026-08-15"
+  },
+  "clusters": [],
+  "unresolved": [],
+  "dependencyEdges": [
+    {
+      "from": "clu-000001",
+      "to": "clu-000095",
+      "type": "semantic_requires",
+      "rationale": "PermutationGroup_action constructs and exposes group actions whose invocation and orbit semantics rely on Action.act, Action.__call__, and the underlying-set contract.",
+      "contract": "Action dispatch contract: actor and domain identity, left/right convention, underlying set, and act/__call__ behavior.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for groups-representations -> object-model."
+      }
+    },
+    {
+      "from": "clu-000042",
+      "to": "clu-000151",
+      "type": "semantic_requires",
+      "rationale": "LaurentSeriesRing._element_constructor_, _coerce_map_from_, change_ring, and base_extend require canonical parent selection and binary coercion before series arithmetic is well-defined.",
+      "contract": "Canonical coefficient/series parent identity and Element canonical_coercion/coerce_binop dispatch.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for polynomials-series -> object-model."
+      }
+    },
+    {
+      "from": "clu-000115",
+      "to": "clu-000411",
+      "type": "algorithm_requires",
+      "rationale": "AbstractLinearCodeNoMetric.generator_matrix, basis, information_set, and dual_code require matrix construction, row-space, rank, and coefficient-ring behavior.",
+      "contract": "Generator/parity matrix contract: shape and base ring, row-space basis, rank/kernel operations, and matrix conversion.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for coding-crypto-games -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-000115",
+      "to": "clu-001163",
+      "type": "algorithm_requires",
+      "rationale": "AbstractLinearCodeNoMetric.base_field and its word, generator, and dual-code operations require exact arithmetic in the finite field or finite ring used as the code alphabet.",
+      "contract": "Exact code-alphabet contract: finite-ring element identity, arithmetic, inversion where defined, characteristic, and canonical conversion.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for coding-crypto-games -> exact-arithmetic."
+      }
+    },
+    {
+      "from": "clu-000171",
+      "to": "clu-000930",
+      "type": "algorithm_requires",
+      "rationale": "EllipticCurve_number_field._get_local_data and conductor compute at number-field prime ideals and consume ideal factorization, residue, norm, and ramification data.",
+      "contract": "Number-field prime-ideal contract: factor/support, residue field, ramification index, norm, and localization-relevant ideal operations.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for arithmetic-geometry -> fields-valuations."
+      }
+    },
+    {
+      "from": "clu-000188",
+      "to": "clu-001189",
+      "type": "semantic_requires",
+      "rationale": "The permutation families expose __iter__, cardinality, rank, unrank, membership, and random_element with the same observable semantics as a finite enumerated parent.",
+      "contract": "Finite enumerated parent contract: deterministic iteration, membership, cardinality, rank/unrank round trips, and element construction.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for combinatorics -> object-model."
+      }
+    },
+    {
+      "from": "clu-000212",
+      "to": "clu-001063",
+      "type": "representation_requires",
+      "rationale": "Affine polynomial morphism indeterminacy_locus, image, and jacobian operations represent loci through multivariate polynomial rings and ideals and reduce them through the ideal protocol.",
+      "contract": "Multivariate ideal contract: ambient polynomial ring and term order, ideal construction, reduction, homogenization, and Groebner-basis access.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for arithmetic-geometry -> commutative-algebra."
+      }
+    },
+    {
+      "from": "clu-000260",
+      "to": "clu-000151",
+      "type": "semantic_requires",
+      "rationale": "Expression values participate in parent-aware arithmetic and callable conversion, so symbolic operators must preserve the shared Element coercion and binary-dispatch semantics.",
+      "contract": "Symbolic element contract: stable parent identity, canonical coercion, binary operator dispatch, and element truth/value boundaries.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for symbolics-calculus -> object-model."
+      }
+    },
+    {
+      "from": "clu-000382",
+      "to": "clu-000151",
+      "type": "semantic_requires",
+      "rationale": "RingExtension_generic._coerce_map_from_, _Hom_, common_base, and its element construction paths require the shared canonical-parent and coercion rules.",
+      "contract": "Canonical parent identity plus canonical_coercion/coerce_binop behavior for ring-extension elements and maps.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for algebraic-structures -> object-model."
+      }
+    },
+    {
+      "from": "clu-000411",
+      "to": "clu-000116",
+      "type": "algorithm_requires",
+      "rationale": "MatrixSpace.change_ring, characteristic, is_exact, identity_matrix, and row_space select and execute exact matrix behavior from the coefficient-ring contract.",
+      "contract": "Exact integer coefficient-ring contract: canonical ring identity, characteristic zero, exact conversion, arithmetic, and divisibility semantics.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for linear-algebra -> exact-arithmetic."
+      }
+    },
+    {
+      "from": "clu-000530",
+      "to": "clu-003110",
+      "type": "algorithm_requires",
+      "rationale": "ChainComplex_class.differential, rank, betti, and torsion_list require exact integer differential matrices and Smith-form invariants.",
+      "contract": "Exact integer boundary-matrix contract: stable row/column representation, rank, pivots, transpose, and Smith normal form.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for topology-homology-knots -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-000565",
+      "to": "clu-000108",
+      "type": "algorithm_requires",
+      "rationale": "NumberField_relative.relative_vector_space and vector_space require a free-module basis and consistent element-to-coordinate conversion over the exact base field.",
+      "contract": "Exact free-module/vector-space contract: base ring, dimension, basis order, coordinates, and round-trip element conversion.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for fields-valuations -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-000566",
+      "to": "clu-000260",
+      "type": "algorithm_requires",
+      "rationale": "MultiCoordFunction.expr, jacobian, and jacobian_det require symbolic coordinate expressions with substitution, differentiation, simplification, and exact expression identity.",
+      "contract": "Symbolic coordinate-expression contract: variables and assumptions, substitution, differentiation, simplification, and matrix-ready Jacobian entries.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for manifolds-tensors -> symbolics-calculus."
+      }
+    },
+    {
+      "from": "clu-000621",
+      "to": "clu-001083",
+      "type": "representation_requires",
+      "rationale": "NumberField_generic.defining_polynomial and polynomial_quotient_ring define a number field by a polynomial whose coefficient ring, variable, normalization, and arithmetic must remain stable.",
+      "contract": "Defining-polynomial contract: canonical polynomial parent, exact coefficient access, degree, arithmetic, factorization, and quotient-ring handoff.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for fields-valuations -> polynomials-series."
+      }
+    },
+    {
+      "from": "clu-000869",
+      "to": "clu-001136",
+      "type": "semantic_requires",
+      "rationale": "FreeModuleHomspace identity, zero, basis, and __call__ require the domain/codomain/category identity and endomorphism-set distinctions supplied by Homsets.",
+      "contract": "Homset contract: domain, codomain, category, equality, composition compatibility, and endomorphism-set identity.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for linear-algebra -> object-model."
+      }
+    },
+    {
+      "from": "clu-000952",
+      "to": "clu-000411",
+      "type": "algorithm_requires",
+      "rationale": "LinearMatroid.representation and representation_vectors define the matroid through a coefficient matrix whose dependence tests require matrix-space and row-space operations.",
+      "contract": "Represented-matroid matrix contract: base ring, row/column orientation, rank, row space, submatrices, and coefficient-preserving conversion.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for graphs-matroids -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-001083",
+      "to": "clu-000116",
+      "type": "algorithm_requires",
+      "rationale": "Integer dense polynomial gcd, factor, pseudo_divrem, discriminant, content, and real_root_intervals require exact integer coefficient and divisibility behavior.",
+      "contract": "Exact integer coefficient contract: canonical integer ring, arithmetic, divisibility, gcd/content, valuation, and lossless conversion.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for polynomials-series -> exact-arithmetic."
+      }
+    },
+    {
+      "from": "clu-001085",
+      "to": "clu-000409",
+      "type": "algorithm_requires",
+      "rationale": "The p-adic genus-symbol canonicalization and local Gram-matrix operations require prime-adic valuation, unit-part decomposition, roots, and controlled precision semantics.",
+      "contract": "Prime-adic local arithmetic contract: prime, valuation/ordp, val_unit decomposition, units, roots, and explicit precision behavior.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for analytic-number-theory -> fields-valuations."
+      }
+    },
+    {
+      "from": "clu-001090",
+      "to": "clu-000438",
+      "type": "representation_requires",
+      "rationale": "DiffFormModule.base_module, tensor_product, tensor, and DiffMap.differential represent differential forms and tangent maps through finite-rank modules, bases, and tensors.",
+      "contract": "Finite-rank module contract: rank, basis/frame identity, change of basis, dual/exterior/tensor modules, and component construction.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for manifolds-tensors -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-001163",
+      "to": "clu-000151",
+      "type": "semantic_requires",
+      "rationale": "FiniteRingElement, FinitePolyExtElement, IntegerMod_abstract, and their conversion maps are exact elements whose operations require shared parent identity and coercion dispatch.",
+      "contract": "Exact finite-ring elements obey Element parent identity, canonical coercion, coerce_binop dispatch, and conversion-map semantics.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for exact-arithmetic -> object-model."
+      }
+    },
+    {
+      "from": "clu-001279",
+      "to": "clu-000329",
+      "type": "algorithm_requires",
+      "rationale": "Modular-symbol relation_matrix_wtk_g0, T_relation_matrix_wtk_g0, sparse_2term_quotient, and PeriodMapping.matrix construct and transform sparse exact relation matrices.",
+      "contract": "Sparse relation-matrix contract: shape, exact coefficients, transpose/change_ring, row/column selection, augmentation, and sparse storage semantics.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for modular-forms -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-001307",
+      "to": "clu-000260",
+      "type": "algorithm_requires",
+      "rationale": "setup_for_eval_on_grid, unify_arguments, and FastCallablePlotWrapper consume symbolic expressions by discovering variables and converting them to deterministic numerical callables.",
+      "contract": "Symbolic plotting-input contract: variable discovery and ordering, callable conversion, substitution, numerical evaluation, and domain-error behavior.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for plotting -> symbolics-calculus."
+      }
+    },
+    {
+      "from": "clu-001729",
+      "to": "clu-002103",
+      "type": "representation_requires",
+      "rationale": "PolynomialSequence groebner_basis and is_groebner consume multivariate coefficient/monomial data and require monomial divisibility, quotient, lcm, reduction, and term-order behavior.",
+      "contract": "Backend-independent multivariate polynomial contract: coefficient ring, exponent tuples, term order, leading term, monomial divide/lcm/quotient, and reduction.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for commutative-algebra -> polynomials-series."
+      }
+    },
+    {
+      "from": "clu-001755",
+      "to": "clu-000411",
+      "type": "representation_requires",
+      "rationale": "Hrepresentation.A, b, homogeneous_vector, eval, equations, and inequalities encode polyhedral constraints as coefficient matrices and vectors over the base ring.",
+      "contract": "Polyhedral H-representation contract: A matrix and b vector shape/orientation, coefficient ring, homogeneous coordinates, and lossless row access.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for polyhedra-discrete-geometry -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-003206",
+      "to": "clu-000411",
+      "type": "representation_requires",
+      "rationale": "MatrixSDPBackend.get_matrix, row, linear constraints, and objective coefficients exchange dense numerical matrices and vectors with explicit dimensions and a base ring.",
+      "contract": "Dense numerical matrix contract: base ring, dimensions, row/column indexing, coefficient conversion, and deterministic matrix construction.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for numerical-scientific -> linear-algebra."
+      }
+    },
+    {
+      "from": "clu-003723",
+      "to": "clu-000409",
+      "type": "algorithm_requires",
+      "rationale": "OverconvergentDistributions prime, precision_cap, lift, specialize, change_ring, and pAdicLseries.series require coherent p-adic valuation and precision propagation.",
+      "contract": "P-adic coefficient contract: prime, valuation, unit arithmetic, precision cap and propagation, lifting, and change-ring conversion.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for modular-forms -> fields-valuations."
+      }
+    },
+    {
+      "from": "clu-004743",
+      "to": "clu-000108",
+      "type": "algorithm_requires",
+      "rationale": "Ideal_generic.free_resolution and graded_free_resolution return complexes of finite free modules and therefore require stable bases, coordinates, submodules, and module maps.",
+      "contract": "Finite free-resolution module contract: base ring, rank, ordered basis, coordinate conversion, submodules, and morphism matrices.",
+      "review": {
+        "reviewedBy": "codex-cluster-dependency-review",
+        "revision": "c7ebc850/23e12e2a",
+        "notes": "Representative for commutative-algebra -> linear-algebra."
+      }
+    }
+  ]
+}
