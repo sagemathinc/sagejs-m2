@@ -32,6 +32,10 @@
     "macos-arm64": "required"
   },
   "validation": [
+    "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_scope.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-005565/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-005565/test_feasibility.py",
+    "pnpm architecture:check",
     "pnpm test:baselib:strict",
     "pnpm test:native"
   ],

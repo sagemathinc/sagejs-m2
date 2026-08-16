@@ -53,6 +53,15 @@ async function evaluate(session, id, source) {
   }
 }
 
+async function evaluateIsolated(createSage, id, source) {
+  const session = await createSage();
+  try {
+    return await evaluate(session, id, source);
+  } finally {
+    await session.close();
+  }
+}
+
 function implementationFiles() {
   const files = [];
   function visit(relative) {
@@ -72,17 +81,15 @@ function implementationFiles() {
 
 async function main() {
   const { createSage } = require(path.join(REPO, "dist/tools/kernel.js"));
-  const session = await createSage();
-  try {
-    const probes = [];
-    probes.push(await evaluate(session, "exact-module-import", "from sage.homology.graded_resolution import GradedFiniteFreeResolution, GradedFiniteFreeResolution_singular\nTrue"));
-    probes.push(await evaluate(session, "global-graded-resolution-class", "GradedFiniteFreeResolution"));
-    probes.push(await evaluate(session, "existing-polynomial-ideal", "R = PolynomialRing(QQ, names=('x','y'))\nx,y = R.gens()\nI = R.ideal(x^2, y^3)\n(len(I.gens()), I.gens())"));
-    probes.push(await evaluate(session, "existing-groebner-basis", "R = PolynomialRing(QQ, names=('x','y'))\nx,y = R.gens()\nI = R.ideal(x^2, y^3)\nI.groebner_basis()"));
-    probes.push(await evaluate(session, "selected-constructor-workflow", "R = PolynomialRing(QQ, names=('x','y'))\nx,y = R.gens()\nI = R.ideal(x^2, y^3)\nr = I.graded_free_resolution(algorithm='heuristic')\n(r.shifts(1), r.betti(1))"));
-    probes.push(await evaluate(session, "existing-matrix-product", "A = matrix(QQ, 1, 2, [1,2])\nB = matrix(QQ, 2, 1, [2,-1])\nA*B"));
+  const probes = [];
+  probes.push(await evaluateIsolated(createSage, "exact-module-import", "from sage.homology.graded_resolution import GradedFiniteFreeResolution, GradedFiniteFreeResolution_singular\nTrue"));
+  probes.push(await evaluateIsolated(createSage, "global-graded-resolution-class", "GradedFiniteFreeResolution"));
+  probes.push(await evaluateIsolated(createSage, "existing-polynomial-ideal", "R = PolynomialRing(QQ, names=('x','y'))\nx,y = R.gens()\nI = R.ideal(x^2, y^3)\n(len(I.gens()), I.gens())"));
+  probes.push(await evaluateIsolated(createSage, "existing-groebner-basis", "R = PolynomialRing(QQ, names=('x','y'))\nx,y = R.gens()\nI = R.ideal(x^2, y^3)\nI.groebner_basis()"));
+  probes.push(await evaluateIsolated(createSage, "selected-constructor-workflow", "R = PolynomialRing(QQ, names=('x','y'))\nx,y = R.gens()\nI = R.ideal(x^2, y^3)\nr = I.graded_free_resolution(algorithm='heuristic')\n(r.shifts(1), r.betti(1))"));
+  probes.push(await evaluateIsolated(createSage, "existing-matrix-product", "A = matrix(QQ, 1, 2, [1,2])\nB = matrix(QQ, 2, 1, [2,-1])\nA*B"));
 
-    const files = implementationFiles();
+  const files = implementationFiles();
     const terms = [
       "class GradedFiniteFreeResolution",
       "class GradedFiniteFreeResolution_singular",
@@ -162,13 +169,10 @@ async function main() {
         forbiddenWholeCasDependencyAbsent: !dependencyNames.some((name) => /(?:^|[-_.])(singular|sage|pari|cypari|maxima|gap)(?:$|[-_.])/i.test(name)),
       },
     };
-    const encoded = `${JSON.stringify(result, null, 2)}\n`;
-    fs.writeFileSync(OUTPUT, encoded);
-    console.log(JSON.stringify({ output: OUTPUT, sha256: sha256(encoded), gates: result.gates }));
-    if (!Object.values(result.gates).every(Boolean)) process.exitCode = 2;
-  } finally {
-    await session.close();
-  }
+  const encoded = `${JSON.stringify(result, null, 2)}\n`;
+  fs.writeFileSync(OUTPUT, encoded);
+  console.log(JSON.stringify({ output: OUTPUT, sha256: sha256(encoded), gates: result.gates }));
+  if (!Object.values(result.gates).every(Boolean)) process.exitCode = 2;
 }
 
 main().catch((error) => {

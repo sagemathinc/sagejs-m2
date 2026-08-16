@@ -47,13 +47,15 @@ def const_schema(value: Any) -> dict[str, Any]:
             "properties": {key: const_schema(item) for key, item in sorted(value.items())},
         }
     if isinstance(value, list):
-        return {
+        schema: dict[str, Any] = {
             "type": "array",
             "minItems": len(value),
             "maxItems": len(value),
-            "prefixItems": [const_schema(item) for item in value],
             "items": False,
         }
+        if value:
+            schema["prefixItems"] = [const_schema(item) for item in value]
+        return schema
     if value is None:
         return {"type": "null"}
     if isinstance(value, bool):
