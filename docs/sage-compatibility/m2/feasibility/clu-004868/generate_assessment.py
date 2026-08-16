@@ -23,6 +23,7 @@ EXPECTED_SAGE_ELEMENT_SOURCE = {
     "bytes": 31363,
     "sha256": "8be2de5aa239f5f72a56045ef31abd9429da9c7cadf6d43170f6756c7bbde12b",
 }
+EXPECTED_REVIEWED_TIP = "810859b76eaec2d8a46810a6724a10a0fb124f56"
 
 
 def sha256(data: bytes) -> str:
@@ -71,12 +72,14 @@ def build(root: Path) -> dict[str, Any]:
         "sageBenchmarkRunner": here / "benchmark_sage.py",
         "sageJsMeasurementRunner": here / "measure_sagejs.cjs",
         "benchmarkWorkload": here / "benchmark_workload.py",
+        "independentReview": here / "review-receipt.json",
     }
     scope = json.loads(paths["scope"].read_text())
     sage = json.loads(paths["sageMeasurement"].read_text())
     sage_benchmark = json.loads(paths["sageBenchmark"].read_text())
     sagejs = json.loads(paths["sageJsMeasurement"].read_text())
     case_contract = json.loads(paths["semanticCaseContract"].read_text())
+    review = json.loads(paths["independentReview"].read_text())
     sagejs_time = paths["sageJsTime"].read_text()
     sagejs_max_rss = int(
         next(
@@ -87,6 +90,38 @@ def build(root: Path) -> dict[str, Any]:
     )
     occurrences = {item["name"]: item["id"] for item in scope["occurrences"]}
     operation_names = {item["publicName"] for item in scope["operations"]}
+    require(review["clusterId"] == CLUSTER, "review cluster drift")
+    require(
+        review["reviewerRole"] == "independent-implementation-reviewer",
+        "review role drift",
+    )
+    require(review["currentDecision"] == "accepted", "candidate is not approved")
+    require(
+        review["currentReviewedTip"] == EXPECTED_REVIEWED_TIP,
+        "reviewed implementation tip drift",
+    )
+    reviewed_paths = {
+        "implementation": paths["implementation"],
+        "semanticCaseContract": paths["semanticCaseContract"],
+        "semanticProbe": paths["semanticProbe"],
+        "sageMeasurement": paths["sageMeasurement"],
+        "sageBenchmark": paths["sageBenchmark"],
+        "sagejsMeasurement": paths["sageJsMeasurement"],
+    }
+    require(
+        set(review["reviewedArtifacts"]) == set(reviewed_paths),
+        "reviewed artifact set drift",
+    )
+    for name, path in reviewed_paths.items():
+        reviewed = review["reviewedArtifacts"][name]
+        require(
+            reviewed["path"] == path.relative_to(root).as_posix(),
+            f"reviewed artifact path drift: {name}",
+        )
+        require(
+            reviewed["sha256"] == sha256(path.read_bytes()),
+            f"reviewed artifact hash drift: {name}",
+        )
     require(
         sha256(paths["semanticCaseContract"].read_bytes())
         == EXPECTED_CASE_CONTRACT_SHA256,
@@ -249,7 +284,7 @@ def build(root: Path) -> dict[str, Any]:
         "clusterId": CLUSTER,
         "portfolioId": "polynomials-series",
         "dispositionCandidate": "accepted-implementation",
-        "reviewState": "ready-for-independent-review",
+        "reviewState": "independently-approved-pending-integration",
         "evidenceAuthority": {
             "scope": "Frozen reviewed M1 cluster, canonical operations, occurrences, and neighboring exact workflow in scope.json.",
             "behavior": "Pinned Sage 10.9 parent and element sources plus exact isolated semantic and benchmark measurements.",
@@ -395,7 +430,7 @@ def build(root: Path) -> dict[str, Any]:
                 "mitigation": "Sage.js reproduces the staged invalid element, its zero ramification and Laurent/list observations, and the later representation failure; accepted e=0 Puiseux and coefficient inputs are tested separately.",
             },
         ],
-        "dispositionRationale": "All 14 selected operations and 14 reviewed occurrences have a complete provider-free implementation. Exact Sage 10.9 semantic cases, focused normal and forced-dynamic regressions, canonical rational invariants, unchanged power-series regressions, bounded resources, and an ordinary Python fallback support an accepted-implementation candidate; independent review and non-Linux-x64 CI remain promotion gates.",
+        "dispositionRationale": "All 14 selected operations and 14 reviewed occurrences have a complete provider-free implementation. Exact Sage 10.9 semantic cases, focused normal and forced-dynamic regressions, canonical rational invariants, unchanged power-series regressions, bounded resources, and an ordinary Python fallback support an independently approved accepted-implementation candidate; non-Linux-x64 CI remains a promotion gate.",
         "gates": {
             "exactClusterBound": True,
             "allOperationsImplemented": len(coverage) == 14,
@@ -433,7 +468,8 @@ def build(root: Path) -> dict[str, Any]:
             "resourceEnvelopeComplete": True,
             "finiteIntegrationWork": True,
             "integrationDagAcyclic": True,
-            "reviewedImplementationCandidate": False,
+            "reviewedImplementationCandidate": review["currentDecision"]
+            == "accepted",
         },
     }
 
@@ -457,6 +493,7 @@ TRUE_GATES = {
     "resourceEnvelopeComplete",
     "finiteIntegrationWork",
     "integrationDagAcyclic",
+    "reviewedImplementationCandidate",
 }
 
 

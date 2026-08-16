@@ -24,6 +24,8 @@ python3 docs/sage-compatibility/m2/feasibility/clu-004868/test_implementation.py
 node --test test/series.cjs
 ```
 
-`accepted-implementation` is a candidate disposition, not a self-approval.
-Independent review plus native Windows x64, Linux arm64, and macOS arm64 CI
-remain explicit promotion gates.
+`accepted-implementation` is an independently approved candidate disposition.
+The fail-closed `review-receipt.json` binds approval to exact tip
+`810859b76eaec2d8a46810a6724a10a0fb124f56` and to every reviewed semantic and
+benchmark artifact. Native Windows x64, Linux arm64, and macOS arm64 CI remain
+explicit integration promotion gates.

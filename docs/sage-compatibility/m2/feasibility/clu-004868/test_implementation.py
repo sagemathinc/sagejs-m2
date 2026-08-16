@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import subprocess
 import unittest
 from pathlib import Path
@@ -20,6 +21,7 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
         cls.assessment = json.loads((HERE / "assessment.json").read_text())
         cls.schema = json.loads((HERE / "assessment.schema.json").read_text())
         cls.sagejs = json.loads((HERE / "sagejs-measurement.json").read_text())
+        cls.review = json.loads((HERE / "review-receipt.json").read_text())
 
     def test_generated_artifacts_are_current(self) -> None:
         subprocess.run(
@@ -49,9 +51,7 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
     def test_provider_free_same_source_fallback(self) -> None:
         gates = self.assessment["gates"]
         for name, value in gates.items():
-            if name != "reviewedImplementationCandidate":
-                self.assertTrue(value, name)
-        self.assertFalse(gates["reviewedImplementationCandidate"])
+            self.assertTrue(value, name)
         self.assertEqual(self.scope["providerClueResolutions"], [])
         declared_cases = {
             row["caseId"]
@@ -68,6 +68,22 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
             mode_outputs[0],
             mode_outputs[1],
         )
+
+    def test_independent_review_is_exact_tip_and_hash_bound(self) -> None:
+        self.assertEqual(
+            self.review["reviewerRole"], "independent-implementation-reviewer"
+        )
+        self.assertEqual(self.review["currentDecision"], "accepted")
+        self.assertEqual(
+            self.review["currentReviewedTip"],
+            "810859b76eaec2d8a46810a6724a10a0fb124f56",
+        )
+        self.assertTrue(self.assessment["gates"]["reviewedImplementationCandidate"])
+        for reviewed in self.review["reviewedArtifacts"].values():
+            path = ROOT / reviewed["path"]
+            self.assertEqual(
+                hashlib.sha256(path.read_bytes()).hexdigest(), reviewed["sha256"]
+            )
 
     def test_schema_is_closed_and_pins_identity(self) -> None:
         self.assertFalse(self.schema["additionalProperties"])

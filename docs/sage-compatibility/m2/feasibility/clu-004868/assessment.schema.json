@@ -97,6 +97,7 @@
         "bootstrapFactory",
         "focusedTest",
         "implementation",
+        "independentReview",
         "sageBenchmark",
         "sageBenchmarkRunner",
         "sageJsMeasurement",
@@ -410,6 +411,29 @@
           }
         },
         "benchmarkWorkload": {
+          "type": "object",
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "independentReview": {
           "type": "object",
           "required": [
             "bytes",
@@ -1846,7 +1870,8 @@
           "const": true
         },
         "reviewedImplementationCandidate": {
-          "type": "boolean"
+          "type": "boolean",
+          "const": true
         }
       }
     }

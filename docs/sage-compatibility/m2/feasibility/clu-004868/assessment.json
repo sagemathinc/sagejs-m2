@@ -5,7 +5,7 @@
   "clusterId": "clu-004868",
   "portfolioId": "polynomials-series",
   "dispositionCandidate": "accepted-implementation",
-  "reviewState": "ready-for-independent-review",
+  "reviewState": "independently-approved-pending-integration",
   "evidenceAuthority": {
     "scope": "Frozen reviewed M1 cluster, canonical operations, occurrences, and neighboring exact workflow in scope.json.",
     "behavior": "Pinned Sage 10.9 parent and element sources plus exact isolated semantic and benchmark measurements.",
@@ -82,6 +82,11 @@
       "path": "docs/sage-compatibility/m2/feasibility/clu-004868/benchmark_workload.py",
       "bytes": 2422,
       "sha256": "e9555e5013db29716cd7120c728fe819ffe5bf97174174cbe360f865474fb536"
+    },
+    "independentReview": {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/review-receipt.json",
+      "bytes": 3015,
+      "sha256": "b3fd52829104313de0cc2e41cec58b5adf743dff80aef8f54c09d4672aa5e9c4"
     }
   },
   "semanticBoundary": {
@@ -614,7 +619,7 @@
       "mitigation": "Sage.js reproduces the staged invalid element, its zero ramification and Laurent/list observations, and the later representation failure; accepted e=0 Puiseux and coefficient inputs are tested separately."
     }
   ],
-  "dispositionRationale": "All 14 selected operations and 14 reviewed occurrences have a complete provider-free implementation. Exact Sage 10.9 semantic cases, focused normal and forced-dynamic regressions, canonical rational invariants, unchanged power-series regressions, bounded resources, and an ordinary Python fallback support an accepted-implementation candidate; independent review and non-Linux-x64 CI remain promotion gates.",
+  "dispositionRationale": "All 14 selected operations and 14 reviewed occurrences have a complete provider-free implementation. Exact Sage 10.9 semantic cases, focused normal and forced-dynamic regressions, canonical rational invariants, unchanged power-series regressions, bounded resources, and an ordinary Python fallback support an independently approved accepted-implementation candidate; non-Linux-x64 CI remains a promotion gate.",
   "gates": {
     "exactClusterBound": true,
     "allOperationsImplemented": true,
@@ -634,6 +639,6 @@
     "resourceEnvelopeComplete": true,
     "finiteIntegrationWork": true,
     "integrationDagAcyclic": true,
-    "reviewedImplementationCandidate": false
+    "reviewedImplementationCandidate": true
   }
 }
