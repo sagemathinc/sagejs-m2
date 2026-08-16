@@ -31,6 +31,8 @@ Six finite packages cover the entire frozen surface:
 
 The derived total is 38–67 implementer-days, with a 29–51 day critical path. These are finite planning bounds, not elapsed-time promises.
 
+An independent read-only review approved exact evidence candidate `e26297913cced99d0b69bfb39f09c75870cd6528` after fresh full Sage, provider, and Sage.js reproductions. The generated assessment binds that durable review receipt and fails closed if its decision, blocker list, or reviewed commit changes.
+
 Common commutative operations belong on the unified Sage.js multivariate representation in ordinary CPython-parseable Python. Singular is forbidden as a runtime dependency or fallback. NTL is eligible only after an explicit native-Windows dependency decision and correct capability-off fallback. GMP and MPFR may be reused only through existing arithmetic primitives or declared focused boundaries.
 
 Run the focused audit with:

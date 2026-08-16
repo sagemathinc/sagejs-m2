@@ -29,6 +29,7 @@ class GenericPolynomialContractTest(unittest.TestCase):
         cls.sage = load("sage-10.9.json")
         cls.providers = load("provider-measurement.json")
         cls.sagejs = load("sagejs-baseline.json")
+        cls.review = load("review-receipt.json")
         cls.assessment = load("assessment.json")
         cls.schema = load("assessment.schema.json")
 
@@ -173,6 +174,14 @@ class GenericPolynomialContractTest(unittest.TestCase):
 
     def test_all_fail_closed_gates_pass(self) -> None:
         self.assertTrue(all(self.assessment["gates"].values()))
+
+    def test_independent_review_is_bound_to_candidate(self) -> None:
+        self.assertEqual(self.review["decision"], "approved")
+        self.assertEqual(
+            self.review["reviewedCommit"],
+            "e26297913cced99d0b69bfb39f09c75870cd6528",
+        )
+        self.assertFalse(self.review["blockers"])
 
 
 if __name__ == "__main__":
