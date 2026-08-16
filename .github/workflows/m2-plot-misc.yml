@@ -32,6 +32,12 @@ jobs:
           - platform: windows-x64-native
             runner: windows-2025
             cachePrefix: windows-x64
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+            cachePrefix: linux-arm64
+          - platform: macos-arm64
+            runner: macos-14
+            cachePrefix: macos-arm64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
 
