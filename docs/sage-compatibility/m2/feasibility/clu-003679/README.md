@@ -55,7 +55,7 @@ graph is closed and acyclic. Each package has fixed benchmark axes, oracle and
 certificate requirements, elapsed/RAM/disk/receipt caps, and a mandatory
 ordinary CPython-parseable fallback. No handwritten native mathematical code
 or architecture exception is planned. The estimated total is 26–46
-implementer-days plus 8–17 integration-days; the critical path is 22–38 days.
+implementer-days plus 8–17 integration-days; the critical path is 18–31 days.
 
 ## Evidence and reproduction
 

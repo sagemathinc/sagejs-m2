@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib.util
 import json
@@ -199,6 +200,23 @@ class TernaryQuadraticFeasibilityTest(unittest.TestCase):
         self.assertEqual(module.build(), self.assessment)
         Draft202012Validator.check_schema(self.schema)
         Draft202012Validator(self.schema).validate(self.assessment)
+        validator = Draft202012Validator(self.schema)
+
+        corruptions = []
+        wrong_hash = copy.deepcopy(self.assessment)
+        wrong_hash["evidenceReceipts"][0]["sha256"] = "not-a-hash"
+        corruptions.append(wrong_hash)
+        wrong_operation = copy.deepcopy(self.assessment)
+        wrong_operation["workPackages"][1]["operationIds"][0] = "not-an-operation"
+        corruptions.append(wrong_operation)
+        negative_effort = copy.deepcopy(self.assessment)
+        negative_effort["workPackages"][0]["resourceEnvelope"]["implementerDays"][0] = -999
+        corruptions.append(negative_effort)
+        wrong_scope = copy.deepcopy(self.assessment)
+        wrong_scope["scopeReceipt"]["occurrences"] = 999
+        corruptions.append(wrong_scope)
+        for corrupted in corruptions:
+            self.assertTrue(list(validator.iter_errors(corrupted)))
 
         operation_ids = [row["id"] for row in self.scope["operations"]]
         occurrence_ids = [
@@ -222,8 +240,61 @@ class TernaryQuadraticFeasibilityTest(unittest.TestCase):
                 for package in self.assessment["workPackages"]
             )
         )
+        derived = module.derive_effort(self.assessment["workPackages"])
+        self.assertEqual(derived["forecastCriticalPathImplementerDays"], [18, 31])
+        self.assertEqual(derived["forecastTotalImplementerDays"], [26, 46])
+        self.assertEqual(derived["forecastIntegrationDays"], [8, 17])
+        self.assertEqual(derived["forecastComputeHours"], [70, 210])
+        changed_packages = copy.deepcopy(self.assessment["workPackages"])
+        changed_packages[5]["resourceEnvelope"]["implementerDays"][0] += 5
+        self.assertNotEqual(
+            module.derive_effort(changed_packages)["forecastCriticalPathImplementerDays"],
+            derived["forecastCriticalPathImplementerDays"],
+        )
+
         self.assertFalse(module.review_gate({"currentDecision": "pending"}))
-        self.assertTrue(module.review_gate({"currentDecision": "accepted"}))
+        self.assertFalse(module.review_gate({"currentDecision": "accepted"}))
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{commit}"],
+            cwd=REPOSITORY,
+            text=True,
+            encoding="utf-8",
+        ).strip()
+        bindings = []
+        for path in sorted(module.REQUIRED_REVIEW_BINDINGS):
+            data = module.git_file(REPOSITORY, commit, path)
+            bindings.append(
+                {
+                    "path": path,
+                    "bytes": len(data),
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                }
+            )
+        accepted_fixture = {
+            "currentDecision": "accepted",
+            "reviewerTask": "/root/independent-reviewer",
+            "reviewerRole": "independent-non-owner",
+            "reviewedEvidenceCommit": commit,
+            "evidenceBindings": bindings,
+            "reviewRounds": [
+                {
+                    "decision": "changes-requested",
+                    "reviewedTip": "0" * 40,
+                    "findings": [{"status": "resolved-in-next-evidence-commit"}],
+                    "validation": [],
+                },
+                {
+                    "decision": "accepted",
+                    "reviewedTip": commit,
+                    "findings": [],
+                    "validation": ["scope", "assessment", "tests"],
+                },
+            ],
+        }
+        self.assertTrue(module.review_gate(accepted_fixture, REPOSITORY))
+        stale_fixture = copy.deepcopy(accepted_fixture)
+        stale_fixture["evidenceBindings"][0]["sha256"] = "0" * 64
+        self.assertFalse(module.review_gate(stale_fixture, REPOSITORY))
         self.assertEqual(
             self.assessment["gates"]["reviewedDispositionCandidate"],
             self.review["currentDecision"] == "accepted",

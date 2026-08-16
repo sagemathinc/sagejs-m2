@@ -2,6 +2,35 @@
   "schemaVersion": 1,
   "artifactKind": "sagejs-m2-independent-review-receipt",
   "clusterId": "clu-003679",
-  "currentDecision": "pending",
-  "reviewRounds": []
+  "currentDecision": "changes-requested",
+  "reviewerTask": "/root/m2_indexed_free_groups",
+  "reviewerRole": "independent-non-owner",
+  "reviewedBranch": "agent/m2-ternary-quadratic",
+  "reviewedEvidenceCommit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+  "evidenceBindings": [],
+  "reviewRounds": [
+    {
+      "round": 1,
+      "decision": "changes-requested",
+      "reviewedTip": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
+      "findings": [
+        {
+          "severity": "high",
+          "id": "critical-path-not-derived",
+          "status": "resolved-in-next-evidence-commit",
+          "summary": "The claimed 22-38 day critical path summed parallel packages; the committed DAG derives 18-31 days and the generator/tests did not calculate it."
+        },
+        {
+          "severity": "high",
+          "id": "review-gate-not-evidence-bound",
+          "status": "resolved-in-next-evidence-commit",
+          "summary": "A one-field accepted decision could promote the assessment without independent reviewer identity, exact reviewed tip, findings status, evidence hashes, or review-round validation."
+        }
+      ],
+      "validation": [
+        "six focused tests passed",
+        "both deterministic generators passed --check"
+      ]
+    }
+  ]
 }
