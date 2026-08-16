@@ -76,7 +76,7 @@ def canonical(sage: Any) -> dict[str, Any]:
 
 
 def lattice(sage: Any) -> dict[str, Any]:
-    matrix = sage.matrix(sage.ZZ, 3, 3, range(1, 10))
+    matrix = sage.matrix(sage.ZZ, 3, 3, [1, 2, 3, 4, 5, 7, 8, 9, 11])
     fplll = matrix.BKZ(block_size=2, proof=True)
     ntl = matrix.BKZ(algorithm="NTL", fp="rr", block_size=2)
     reduced = matrix.LLL()
