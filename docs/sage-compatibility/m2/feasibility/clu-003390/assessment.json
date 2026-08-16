@@ -1,0 +1,1246 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "clusterId": "clu-003390",
+  "compatibilityGap": {
+    "existingBoundedPrerequisites": [
+      "exact integer and rational arithmetic",
+      "integer divisor enumeration",
+      "a portable finite PermutationGroup implementation"
+    ],
+    "requiredBehavior": [
+      "construct the public univariate LazyCombinatorialSpecies parent over QQ with preparser-compatible generators",
+      "construct SetSpecies, CycleSpecies, and RestrictedSpeciesElement values with lazy coefficient streams",
+      "compute arithmetic-product coefficients by the divisor decomposition and the induced cartesian action of direct-product stabilizers",
+      "preserve parent/coercion behavior, the multisort NotImplementedError boundary, commutativity of coefficients, and canonical molecular-species rendering",
+      "produce all three selected outputs and their coefficients zero through six exactly"
+    ],
+    "sageJsMissingAlgorithms": [
+      "permutation-group stabilizer to molecular-species conversion",
+      "direct-product action on a cartesian label set and canonical image-group construction",
+      "arithmetic-product lazy coefficient stream and its coercion boundary"
+    ],
+    "sageJsMissingRepresentations": [
+      "LazyCombinatorialSpecies and LazyCombinatorialSpeciesElement",
+      "PolynomialSpecies molecular monomials and canonical species renderer",
+      "lazy coefficient streams equivalent to Stream_function and completion elements",
+      "SetSpecies, CycleSpecies, RestrictedSpeciesElement, and ArithmeticProductSpeciesElement"
+    ],
+    "status": "fail-closed-no-implementation"
+  },
+  "dispositionCandidate": "bounded-feasibility",
+  "dispositionRationale": "The selected method has a finite portable replacement plan, but its complete public input/result representation stack is absent and its intrinsic GAP action path cannot be retained. The exact gap is therefore bounded rather than implemented in this lane.",
+  "effort": {
+    "computeElapsedMinutesApproximate": 45,
+    "failedApproaches": [
+      "A first Sage.js gap measurement used a build without the host FLINT addon; the resulting divisor-probe failure was identified as environment provisioning rather than an arithmetic gap and was not accepted as final evidence.",
+      "A shared-object compute checkout could not fetch a recent remote branch because its alternates lacked required deltas; a clean shallow clone with initialized submodules replaced it."
+    ],
+    "implementationForecast": {
+      "acyclic": true,
+      "criticalPathPersonDays": {
+        "high": 40,
+        "low": 23
+      },
+      "dependencyIdsClosed": true,
+      "packageCount": 6,
+      "totalPersonDays": {
+        "high": 57,
+        "low": 33
+      }
+    },
+    "implementerElapsedMinutesApproximate": 100,
+    "integrationStatus": "pending coordinator integration and independent review",
+    "model": "Codex agent; exact deployment identifier is not exposed to this lane",
+    "modelFamily": "GPT-5 Codex",
+    "reasoningLevel": "high",
+    "reviewCycles": 0
+  },
+  "evidenceAuthority": {
+    "clusterScope": "frozen reviewed M1 operation/occurrence authority and exact generated M2 workflow",
+    "limitations": [
+      "Provider counts are Linux ELF boundary counts; they establish the Sage oracle route, not a portable Sage.js implementation.",
+      "Historical static clues have module-level dynamic evidence, so focused source-control-flow dispositions are recorded separately for all 39 rows.",
+      "The Sage benchmark is telemetry only; no comparative Sage.js performance claim exists without an implementation.",
+      "Only Linux x64 feasibility evidence exists; all four implementation-platform receipts remain pending."
+    ],
+    "runtimeTrace": "pinned Linux x86-64 exact selected workflow with ELF provider-symbol interposition and Python boundary profiling",
+    "sageJsGap": "fresh isolated Sage.js kernels and source scan at 670b4d7dc4a643712dd32448fe797f8995ce32bb",
+    "sageSemantics": "pinned Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50 with fresh-process semantic and benchmark probes"
+  },
+  "evidenceReceipts": [
+    {
+      "bytes": 7306,
+      "path": "scope.json",
+      "sha256": "6ee409f78ef0e2628e8d21cdc4e695e04c5ba71d9f5913797a7dc3f36e895bad"
+    },
+    {
+      "bytes": 33225,
+      "path": "provider-evidence.json",
+      "sha256": "3f6aa355c3070f6b709fbcc717ea254be88aa7f5ebec2b8d73bf35f60c3a4f6f"
+    },
+    {
+      "bytes": 10891,
+      "path": "sage-10.9-oracle.json",
+      "sha256": "30f436baacce23f6cf8c35e8ad9ddf80093a6a111b9e2dd19907583a26097e00"
+    },
+    {
+      "bytes": 5681,
+      "path": "sagejs-measurement.json",
+      "sha256": "ceefc72356e835178e79a854f034bfc52b06c961b8a8c70b1012b8255e84d44f"
+    },
+    {
+      "bytes": 17072,
+      "path": "assessment.source.json",
+      "sha256": "35bd382f794d3464732d8ee095ab859975397355fda9c4a4a39c997b624d8ece"
+    },
+    {
+      "bytes": 783,
+      "path": "review-receipt.json",
+      "sha256": "aa16376a154f15d0754ee27ee1c0ba782af5a88e4b6e03e853c3143df5173273"
+    }
+  ],
+  "gates": {
+    "allStaticCluesResolved": true,
+    "exactClusterScope": true,
+    "finiteWorkPackageDag": true,
+    "fourPlatformPlansPresent": true,
+    "pinnedOracleBound": true,
+    "providerEvidenceQualified": true,
+    "reviewedDispositionCandidate": false,
+    "sageJsGapFailsClosed": true,
+    "selectedCoverageExact": true,
+    "sourceModeUnchanged": true,
+    "traceReceiptBound": true
+  },
+  "gatesExpectedBeforeReview": [
+    "exactClusterScope",
+    "pinnedOracleBound",
+    "traceReceiptBound",
+    "providerEvidenceQualified",
+    "allStaticCluesResolved",
+    "sageJsGapFailsClosed",
+    "finiteWorkPackageDag",
+    "selectedCoverageExact",
+    "fourPlatformPlansPresent",
+    "sourceModeUnchanged"
+  ],
+  "generation": {
+    "generator": "generate_assessment.py",
+    "generatorSha256": "250b7794fae0d786cc7513545931a3fb34a033c254ba53ce430d0cb6e87de24f",
+    "sageJsEvidenceCommit": "670b4d7dc4a643712dd32448fe797f8995ce32bb"
+  },
+  "implementationReceipts": {
+    "benchmark": {
+      "claim": "No Sage.js speed claim is made; seven-repeat Sage medians are resource-forecast telemetry and future regression ceilings only.",
+      "performanceMotivated": false,
+      "status": "sage-telemetry-only-no-sagejs-implementation"
+    },
+    "fallback": {
+      "acceptance": "The same dynamic implementation and exact differential oracle must run on all four platforms; unsupported inputs must fail explicitly, never invoke a whole CAS, and never return reduced semantics.",
+      "nativeCapability": "not-applicable",
+      "providerFallback": "forbidden",
+      "requiredRoute": "source-identical ordinary CPython-parseable Python",
+      "status": "not-run-no-implementation"
+    },
+    "platforms": {
+      "linux-arm64": "not run; implementation receipt pending",
+      "linux-x64": "feasibility evidence only; implementation receipt pending",
+      "macos-arm64": "not run; implementation receipt pending",
+      "windows-x64": "not run; native Windows implementation receipt pending"
+    }
+  },
+  "measuredBlockers": [
+    {
+      "conclusion": "The selected method cannot be published as a correct leaf helper because its inputs, result parent, coefficient stream, and rendered values do not exist.",
+      "id": "blk-species-representation-absent",
+      "kind": "missing-public-representation-stack",
+      "measurement": "The exact module import, public constructor, and selected workflow all fail closed; source scanning finds none of six defining species/stream classes or method bodies."
+    },
+    {
+      "conclusion": "A portable implementation needs an ordinary-Python finite permutation-action replacement; bundling or invoking GAP is forbidden.",
+      "id": "blk-gap-action-replacement",
+      "kind": "forbidden-provider-semantic-replacement",
+      "measurement": "The exact selected workflow records 148832 GAP boundary calls. Four historical clues are inside the selected coefficient path at lines 1745-1747 and cover DirectProduct, Cartesian, ActionHomomorphism, and Image."
+    },
+    {
+      "conclusion": "Hard-coded degree-six strings would not implement arithmetic_product semantics or its lazy result and are rejected.",
+      "id": "blk-molecular-canonicalization",
+      "kind": "missing-canonical-data-model",
+      "measurement": "The selected coefficients distinguish E_n, C_n, Pb_4, and P_6 molecular species and require stable sum ordering; Sage's pinned module imports 27 direct support modules and is 103968 bytes."
+    }
+  ],
+  "measurementReceipt": {
+    "nativeProviderCalls": {
+      "authority": "Linux x86-64 ELF symbol interposition with initialization and selected-workflow phases separated",
+      "byPhaseAndProvider": {
+        "initialization": {
+          "pari": 11,
+          "singular": 4
+        },
+        "workflow": {
+          "gap": 148832,
+          "pari": 23,
+          "singular": 1
+        }
+      },
+      "interpretation": {
+        "gap": "intrinsic and forbidden: nontrivial arithmetic-product coefficients explicitly call libgap group-action operations; a portable replacement is required",
+        "pari": "intrinsic but replaceable: sage.arith.misc.divisors reaches PARI divisorsu; bounded ordinary-integer divisor enumeration is sufficient",
+        "singular": "one collateral ring-state boundary call; no selected source path references Singular and no Singular runtime may be inferred"
+      },
+      "workflowByProvider": {
+        "gap": 148832,
+        "pari": 23,
+        "singular": 1
+      },
+      "workflowFunctionsByProvider": {
+        "gap": {
+          "GAP_AssList": 1858,
+          "GAP_CSTR_STRING": 1107,
+          "GAP_CallFunc1Args": 3832,
+          "GAP_CallFunc2Args": 1556,
+          "GAP_CallFunc3Args": 1273,
+          "GAP_CallFuncList": 69,
+          "GAP_EQ": 269,
+          "GAP_ElmList": 10059,
+          "GAP_EnterStack_": 22567,
+          "GAP_Error_Prejmp_": 22566,
+          "GAP_EvalString": 3357,
+          "GAP_GetReadJmpError": 21319,
+          "GAP_IN": 1,
+          "GAP_Initialize": 1,
+          "GAP_IsChar": 2513,
+          "GAP_IsInt": 5360,
+          "GAP_IsList": 2513,
+          "GAP_IsMacFloat": 2513,
+          "GAP_IsRecord": 984,
+          "GAP_IsSmallInt": 1991,
+          "GAP_IsString": 2513,
+          "GAP_LeaveStack_": 22567,
+          "GAP_LenList": 8092,
+          "GAP_MakeObjInt": 738,
+          "GAP_MakeStringWithLen": 24,
+          "GAP_MarkBag": 315,
+          "GAP_NewPlist": 1457,
+          "GAP_POW": 538,
+          "GAP_ValueGlobalVariable": 3319,
+          "GAP_ValueInt": 1991,
+          "NEW_STRING": 1106,
+          "NewBag": 464
+        },
+        "pari": {
+          "divisorsu": 23
+        },
+        "singular": {
+          "_Z15rChangeCurrRingP8ip_sring": 1
+        }
+      }
+    },
+    "sageJs": {
+      "gates": {
+        "boundedArithmeticPrerequisitesPresent": true,
+        "exactModuleAbsent": true,
+        "forbiddenGapDependencyAbsent": true,
+        "publicConstructorAbsent": true,
+        "selectedRepresentationsAbsent": true,
+        "selectedWorkflowFailsClosed": true
+      },
+      "host": {
+        "cpuModel": "AMD EPYC 7B13",
+        "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+        "kernel": "6.17.0-1022-gcp",
+        "logicalCpus": 60,
+        "machine": "x64"
+      },
+      "probeStatuses": {
+        "exact-module-import": {
+          "errorClass": "ImportError",
+          "repr": null,
+          "status": "exception"
+        },
+        "integer-divisors": {
+          "errorClass": null,
+          "repr": "[1, 2, 3, 6]",
+          "status": "passed"
+        },
+        "permutation-group": {
+          "errorClass": null,
+          "repr": "(3, 3)",
+          "status": "passed"
+        },
+        "public-constructor": {
+          "errorClass": "ReferenceError",
+          "repr": null,
+          "status": "exception"
+        },
+        "rational-field": {
+          "errorClass": null,
+          "repr": "(1/3, Rational Field)",
+          "status": "passed"
+        },
+        "selected-workflow": {
+          "errorClass": "ReferenceError",
+          "repr": null,
+          "status": "exception"
+        }
+      },
+      "sourceTerms": {
+        "class ArithmeticProductSpeciesElement": [],
+        "class LazyCombinatorialSpecies": [],
+        "class LazyCombinatorialSpeciesElement": [],
+        "class PolynomialSpecies": [],
+        "class Stream_function": [],
+        "def ActionHomomorphism": [],
+        "def DirectProduct": [],
+        "def arithmetic_product": [],
+        "def permutation_group": []
+      },
+      "target": {
+        "node": "v26.5.1",
+        "sagejsCommit": "670b4d7dc4a643712dd32448fe797f8995ce32bb"
+      }
+    },
+    "staticClueDispositionCounts": {
+      "observed-module-prerequisite": 1,
+      "observed-selected-semantic-path": 4,
+      "unreachable-from-selected-operation": 34
+    },
+    "workflow": {
+      "cpuNanoseconds": 80867642682,
+      "maxRssKilobytesAfter": 343400,
+      "maxRssKilobytesBefore": 222392,
+      "pythonBoundaryCallCount": 128,
+      "selectedPythonCalls": [
+        {
+          "callee": {
+            "function": "ArithmeticProductSpeciesElement",
+            "line": 1705,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "caller": {
+            "function": "<module>",
+            "line": 1,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "count": 1,
+          "event": "python-call",
+          "providerId": null
+        },
+        {
+          "callee": {
+            "function": "ArithmeticProductSpeciesElement.__init__",
+            "line": 1706,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "caller": {
+            "function": "LazyCombinatorialSpeciesElement.arithmetic_product",
+            "line": 1035,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "count": 3,
+          "event": "python-call",
+          "providerId": null
+        },
+        {
+          "callee": {
+            "function": "ArithmeticProductSpeciesElement.__init__.<locals>.coefficient",
+            "line": 1732,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "caller": {
+            "function": "Stream_inexact.__getitem__",
+            "line": 394,
+            "module": "sage.data_structures.stream",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/data_structures/stream.py"
+          },
+          "count": 21,
+          "event": "python-call",
+          "providerId": null
+        },
+        {
+          "callee": {
+            "function": "LazyCombinatorialSpeciesElement.arithmetic_product",
+            "line": 1035,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "caller": {
+            "function": "<module>",
+            "line": 1,
+            "module": "__main__",
+            "path": "$REPO/<m2:workflow-a9513a0fcfb1e0c4abc9535f:3>"
+          },
+          "count": 1,
+          "event": "python-call",
+          "providerId": null
+        },
+        {
+          "callee": {
+            "function": "LazyCombinatorialSpeciesElement.arithmetic_product",
+            "line": 1035,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "caller": {
+            "function": "<module>",
+            "line": 1,
+            "module": "__main__",
+            "path": "$REPO/<m2:workflow-a9513a0fcfb1e0c4abc9535f:5>"
+          },
+          "count": 1,
+          "event": "python-call",
+          "providerId": null
+        },
+        {
+          "callee": {
+            "function": "LazyCombinatorialSpeciesElement.arithmetic_product",
+            "line": 1035,
+            "module": "sage.rings.lazy_species",
+            "path": "$SAGE_PREFIX/lib/python3.12/site-packages/sage/rings/lazy_species.py"
+          },
+          "caller": {
+            "function": "<module>",
+            "line": 1,
+            "module": "__main__",
+            "path": "$REPO/<m2:workflow-a9513a0fcfb1e0c4abc9535f:6>"
+          },
+          "count": 1,
+          "event": "python-call",
+          "providerId": null
+        }
+      ],
+      "statementComparisons": {
+        "exact-hash-match": 7
+      },
+      "status": "passed",
+      "wallNanoseconds": 145936482660
+    }
+  },
+  "oracleReceipt": {
+    "benchmarkMediansNanoseconds": {
+      "C-arithmetic-C": 66960509,
+      "C-arithmetic-Ep": 87178659,
+      "Ep-arithmetic-Ep": 56778500
+    },
+    "caseStatuses": {
+      "algebraic-invariants": "passed",
+      "benchmark": "passed",
+      "error-contract": "passed",
+      "selected-workflow": "passed",
+      "source-analysis": "passed"
+    },
+    "directImportCount": 27,
+    "host": {
+      "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "python": "3.12.3"
+    },
+    "selectedCoefficientCount": 21,
+    "selectedExpressionOutputs": [
+      "X + 2*E_2 + 2*E_3 + (2*E_4+Pb_4) + 2*E_5 + (2*E_6+2*P_6) + O^7",
+      "X + 2*E_2 + (E_3+C_3) + (E_4+Pb_4+C_4) + (E_5+C_5) + (E_6+P_6+2*C_6) + O^7",
+      "X + 2*E_2 + 2*C_3 + (2*C_4+Pb_4) + 2*C_5 + 4*C_6 + O^7"
+    ],
+    "sourceBytes": 103968,
+    "target": {
+      "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+      "sageVersion": "10.9",
+      "sourcePath": "src/sage/rings/lazy_species.py",
+      "sourceSha256": "b3e3df2a75a127df98f322b3bb8d4e5b209ec48316c6566cdb75007f91ebabdd"
+    }
+  },
+  "portfolioId": "exact-arithmetic",
+  "providerPolicy": {
+    "forbiddenWholeCas": [
+      "gap",
+      "pari",
+      "singular"
+    ],
+    "replacementDecision": {
+      "gap": "replace the selected finite direct-product/cartesian-action/image-group path with portable finite permutation algorithms",
+      "pari": "use the existing bounded Sage.js integer divisor enumeration instead of PARI divisorsu",
+      "singular": "treat the single trace call as collateral; selected source has no Singular path"
+    },
+    "runtimeDecision": "No forbidden provider may become a Sage.js runtime, optional dependency, build dependency, test oracle dependency, or fallback for this implementation."
+  },
+  "rejectedImplementation": {
+    "reason": "All six defining representations and algorithms are absent. A special-case output table would silently violate the lazy, parented, general arithmetic_product contract and ordinary Sage semantics.",
+    "sourceChangesMade": false,
+    "status": "not-attempted-after-prerequisite-proof"
+  },
+  "resourceObservations": {
+    "benchmarkReason": "No performance-motivated implementation exists; current measurements are forecast telemetry.",
+    "computeVm": {
+      "cpuModel": "AMD EPYC 7B13",
+      "homeAvailableBytesAtLaneStartApproximate": 490700800000,
+      "homeCapacityBytesApproximate": 528280977408,
+      "logicalCpusObserved": 60,
+      "ramBytesApproximate": 252329328640
+    },
+    "implementationBenchmarkRequired": false,
+    "largeBuildArtifactsCommitted": false,
+    "oracleTraceHost": {
+      "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "python": "3.12.3"
+    },
+    "pilotTraceMaxRssKilobytes": 343400,
+    "sageDirectImportCount": 27,
+    "sageModuleBytes": 103968,
+    "sageOracleMaxRssKilobytes": 338100
+  },
+  "reviewReceipt": {
+    "artifactKind": "sagejs-m2-independent-review-receipt",
+    "candidateCommit": null,
+    "clusterId": "clu-003390",
+    "currentDecision": "pending-independent-review",
+    "findings": [],
+    "notes": "This receipt is fail-closed until a different agent reviews an immutable candidate commit.",
+    "requiredChecks": [
+      "python docs/sage-compatibility/m2/feasibility/clu-003390/test_feasibility.py",
+      "python docs/sage-compatibility/m2/feasibility/clu-003390/generate_scope.py --check",
+      "python docs/sage-compatibility/m2/feasibility/clu-003390/generate_provider_evidence.py --check",
+      "python docs/sage-compatibility/m2/feasibility/clu-003390/generate_assessment.py --check"
+    ],
+    "reviewedArtifacts": [],
+    "reviewedCommit": null,
+    "reviewer": null,
+    "schemaVersion": 1
+  },
+  "reviewState": "awaiting-independent-review",
+  "risks": [
+    "Canonical molecular-species identity is a mathematical representation problem, not only a renderer problem; equality must not depend on display strings.",
+    "The selected coefficients exercise nontrivial stabilizer actions even at degree six, so a trivial/cyclic output table would be unsound.",
+    "Permutation action canonicalization may dominate runtime and memory before degree 12; explicit caps and regression telemetry are required.",
+    "The current Sage.js permutation group surface is useful but does not establish the image-group and molecular conversion contracts.",
+    "No implementation or platform acceptance may be inferred from this Linux-only feasibility evidence."
+  ],
+  "schemaVersion": 1,
+  "scopeReceipt": {
+    "historicalProviderClueIds": [
+      "backend-clue:07b9fa7de4c408713c59f3e9",
+      "backend-clue:0cd50dcfe3cc2dd8694f2c25",
+      "backend-clue:0ff18faea568112e485eb824",
+      "backend-clue:1460de792e71f57108f5a387",
+      "backend-clue:1bd6facfd3586fdfa971dcac",
+      "backend-clue:1f7e8070ee1bcd440dda0387",
+      "backend-clue:27bb5677bfcd4215489a25d3",
+      "backend-clue:34bc4676eea24c904f8edf5c",
+      "backend-clue:3b969cf7c48ae611cacb76d0",
+      "backend-clue:3ca8b9210f17791b7f4781a0",
+      "backend-clue:41dfef63ac1a698d910847cc",
+      "backend-clue:424a064d3da9a29f2f66529b",
+      "backend-clue:4aadc57b9c7b495eaf05b3e8",
+      "backend-clue:4de2860e837083545e6e3a83",
+      "backend-clue:4e44ad42913e5112ef9eccde",
+      "backend-clue:5ad6bf3a3d7eebd2274a5b48",
+      "backend-clue:612d3b2aa51a7eb42b2558b6",
+      "backend-clue:64d2a038b04d249c4fc2fc16",
+      "backend-clue:738e1efe0432092819429f4d",
+      "backend-clue:7726f5f090d6b42bb95e9b14",
+      "backend-clue:78171872156e60ae6d68aaec",
+      "backend-clue:783e75a0180518e035128db1",
+      "backend-clue:800cd674dfff5a7763a157f6",
+      "backend-clue:802b11a003ba70b5b255f729",
+      "backend-clue:82a34a9cd40007882fd00562",
+      "backend-clue:842b674105d8607398afc652",
+      "backend-clue:8bd3b7e78a8060ebbbd082fb",
+      "backend-clue:9398ee5546992c8164b841ce",
+      "backend-clue:a85e37ffe9191e2f2b3eb71e",
+      "backend-clue:b6e88b6e43f778d9f59ee51f",
+      "backend-clue:c22ae5131f26efa1940bbfbc",
+      "backend-clue:c322d6e42aeaf030a4a5029a",
+      "backend-clue:c3705cdbf2a8e1a5eede3d62",
+      "backend-clue:dd607ef85e577dd8744651e4",
+      "backend-clue:de1406dba032e3216839c74f",
+      "backend-clue:e0b73cbb3bebd57cd85531d7",
+      "backend-clue:ea65f369ec8c2f46701ffe28",
+      "backend-clue:ec8769fb37dfbe2a8fc74dcc",
+      "backend-clue:ef408cef2cbe517b553219c7"
+    ],
+    "occurrenceIds": [
+      "198154689d948e30a367e500a6b2e1277af548cbc01e7f288dedecab44003768",
+      "78921d21ea0be6f5c327565bf00eb851f758ba5211d16fd2bac984c694b517e5",
+      "7e74b6730e5256dbfd8e8c0c558ae7ec76b95b25035e40cb5a9144df5bf9ef09",
+      "9626b46224f55cc799b6c989a8c307812d9f3d5c04a557c128c41c5914ad5eca",
+      "9c59534bafab895a0eec302403b6435c9019e2afef9502b29ddcd897190ae830",
+      "a726368ed95d5c3e8202136738adde0160224db37091e3bdaade5bedeeb5ba39",
+      "cd0ec077af71b6e92d165618172ae4cdc0233b3e1ec84b6c87956bf6c4970c8a"
+    ],
+    "operationId": "op-ae864bd3c24fb9e95ad6cd22",
+    "sourceSha256": "b3e3df2a75a127df98f322b3bb8d4e5b209ec48316c6566cdb75007f91ebabdd",
+    "statementLines": [
+      1041,
+      1042,
+      1043,
+      1044,
+      1046,
+      1047,
+      1049
+    ],
+    "workflowId": "workflow-a9513a0fcfb1e0c4abc9535f"
+  },
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "operationId": "op-ae864bd3c24fb9e95ad6cd22",
+    "owner": "sage.rings.lazy_species.LazyCombinatorialSpeciesElement.arithmetic_product",
+    "rationale": "The seven occurrences are one exact doctest group that constructs univariate lazy species, set and cycle species, a restriction, and three arithmetic products whose coefficients through degree six are rendered canonically."
+  },
+  "staticClueResolutions": [
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:07b9fa7de4c408713c59f3e9",
+      "column": 24,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1665,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:0cd50dcfe3cc2dd8694f2c25",
+      "column": 66,
+      "focusedDisposition": "observed-selected-semantic-path",
+      "kind": "attribute-access",
+      "line": 1746,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in ArithmeticProductSpeciesElement.coefficient and implements direct products, cartesian actions, action homomorphisms, or image groups for nontrivial factors."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:0ff18faea568112e485eb824",
+      "column": 77,
+      "focusedDisposition": "observed-selected-semantic-path",
+      "kind": "attribute-access",
+      "line": 1747,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in ArithmeticProductSpeciesElement.coefficient and implements direct products, cartesian actions, action homomorphisms, or image groups for nontrivial factors."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:1460de792e71f57108f5a387",
+      "column": 22,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2888,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:1bd6facfd3586fdfa971dcac",
+      "column": 31,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2870,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:1f7e8070ee1bcd440dda0387",
+      "column": 15,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2884,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:27bb5677bfcd4215489a25d3",
+      "column": 8,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2877,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:34bc4676eea24c904f8edf5c",
+      "column": 19,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1651,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:3b969cf7c48ae611cacb76d0",
+      "column": 7,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2870,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:3ca8b9210f17791b7f4781a0",
+      "column": 33,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2928,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:41dfef63ac1a698d910847cc",
+      "column": 16,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1603,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:424a064d3da9a29f2f66529b",
+      "column": 32,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2873,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:4aadc57b9c7b495eaf05b3e8",
+      "column": 5,
+      "focusedDisposition": "observed-module-prerequisite",
+      "kind": "import",
+      "line": 66,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The eager module import initializes libgap before the selected method runs; it is not a portable Sage.js dependency route."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:4de2860e837083545e6e3a83",
+      "column": 12,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1589,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:4e44ad42913e5112ef9eccde",
+      "column": 15,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1595,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:5ad6bf3a3d7eebd2274a5b48",
+      "column": 13,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2931,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:612d3b2aa51a7eb42b2558b6",
+      "column": 34,
+      "focusedDisposition": "observed-selected-semantic-path",
+      "kind": "attribute-access",
+      "line": 1746,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in ArithmeticProductSpeciesElement.coefficient and implements direct products, cartesian actions, action homomorphisms, or image groups for nontrivial factors."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:64d2a038b04d249c4fc2fc16",
+      "column": 37,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2880,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:738e1efe0432092819429f4d",
+      "column": 11,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2886,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:7726f5f090d6b42bb95e9b14",
+      "column": 24,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2940,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:78171872156e60ae6d68aaec",
+      "column": 32,
+      "focusedDisposition": "observed-selected-semantic-path",
+      "kind": "attribute-access",
+      "line": 1745,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in ArithmeticProductSpeciesElement.coefficient and implements direct products, cartesian actions, action homomorphisms, or image groups for nontrivial factors."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:783e75a0180518e035128db1",
+      "column": 39,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2889,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:800cd674dfff5a7763a157f6",
+      "column": 31,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2925,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:802b11a003ba70b5b255f729",
+      "column": 15,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1590,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:82a34a9cd40007882fd00562",
+      "column": 18,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1650,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:842b674105d8607398afc652",
+      "column": 34,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2888,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:8bd3b7e78a8060ebbbd082fb",
+      "column": 7,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2919,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:9398ee5546992c8164b841ce",
+      "column": 27,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2889,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:a85e37ffe9191e2f2b3eb71e",
+      "column": 19,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2927,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:b6e88b6e43f778d9f59ee51f",
+      "column": 14,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2879,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:c22ae5131f26efa1940bbfbc",
+      "column": 14,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1594,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:c322d6e42aeaf030a4a5029a",
+      "column": 56,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2880,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:c3705cdbf2a8e1a5eede3d62",
+      "column": 21,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1670,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:dd607ef85e577dd8744651e4",
+      "column": 35,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2920,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:de1406dba032e3216839c74f",
+      "column": 47,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2924,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:e0b73cbb3bebd57cd85531d7",
+      "column": 12,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1588,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:ea65f369ec8c2f46701ffe28",
+      "column": 23,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2880,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:ec8769fb37dfbe2a8fc74dcc",
+      "column": 20,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 1664,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:ef408cef2cbe517b553219c7",
+      "column": 12,
+      "focusedDisposition": "unreachable-from-selected-operation",
+      "kind": "attribute-access",
+      "line": 2885,
+      "path": "src/sage/rings/lazy_species.py",
+      "pilotDynamicDisposition": "unobserved-in-completed-workflow",
+      "pilotEvidenceAuthority": "module-provider-level-not-static-line-proof",
+      "providerId": "gap",
+      "reason": "The clue is in a different lazy-species algorithm and is not called by the selected arithmetic-product workflow."
+    }
+  ],
+  "workPackages": [
+    {
+      "benchmarkPlan": "Degree ladders [6, 16, 64, 256], two warmups and seven measurements, with exact coefficients verified before recording median/MAD and peak RSS.",
+      "deliverable": "Ordinary CPython-parseable lazy completion elements and memoized coefficient streams with valuation, indexing, truncation, and parent identity.",
+      "dependsOn": [],
+      "effortBandPersonDays": [
+        6,
+        10
+      ],
+      "exitCriteria": "Differential fixtures cover finite and infinite streams, cache behavior, coefficient exceptions, valuation, truncation order, and parent preservation without native or provider dependencies.",
+      "id": "wp-003390-lazy-completion",
+      "kind": "prerequisite",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oraclePlan": "Pinned Sage 10.9 stream/completion fixtures plus CPython generator, caching, exception, and memory invariants.",
+      "platformPlan": "Source-identical dynamic Python on Linux x64/arm64, native Windows x64, and macOS arm64; no alternate fallback.",
+      "resourceEnvelope": "4 CPUs, 8 GiB RSS, 10 GiB persistent scratch during development; 2 CPUs, 4 GiB RSS, 2 GiB scratch, and 10 minutes per platform validation job.",
+      "title": "Implement the lazy species completion and coefficient-stream substrate"
+    },
+    {
+      "benchmarkPlan": "Term-count ladders [1, 8, 64, 512] and degrees [6, 16, 32], with exact canonical order checked before seven-repeat timing.",
+      "deliverable": "Canonical molecular species monomials, sums, coefficients, group-labelled basis values, and stable Sage-compatible rendering over exact base rings.",
+      "dependsOn": [],
+      "effortBandPersonDays": [
+        8,
+        14
+      ],
+      "exitCriteria": "Pinned E_n, C_n, Pb_4, P_6, products, sums, equality, hashing, coercion, and ordering fixtures agree with Sage and remain deterministic across hash seeds.",
+      "id": "wp-003390-polynomial-species",
+      "kind": "prerequisite",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oraclePlan": "Sage 10.9 molecular-basis fixtures, independent permutation-isomorphism invariants, and serialization round trips.",
+      "platformPlan": "Ordinary Python on all four targets with deterministic ordering independent of architecture and hash seed.",
+      "resourceEnvelope": "4 CPUs, 12 GiB RSS, 12 GiB persistent scratch; 2 CPUs, 6 GiB RSS, 2 GiB scratch, and 15 minutes per platform job.",
+      "title": "Implement molecular PolynomialSpecies values and canonical rendering"
+    },
+    {
+      "benchmarkPlan": "Construction/restriction degree ladders [6, 16, 64, 256] with one cold sample, two warmups, seven measured runs, and peak RSS.",
+      "deliverable": "The public univariate parent, preparser generator boundary, SetSpecies, CycleSpecies, and RestrictedSpeciesElement used by the selected occurrences.",
+      "dependsOn": [
+        "wp-003390-lazy-completion",
+        "wp-003390-polynomial-species"
+      ],
+      "effortBandPersonDays": [
+        4,
+        7
+      ],
+      "exitCriteria": "The first five selected statements have exact types, parents, representations, identity/coercion behavior, and degree ladders; multisort behavior remains explicit.",
+      "id": "wp-003390-basic-species",
+      "kind": "prerequisite",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oraclePlan": "Pinned selected assignments plus constructor identity, base-ring coercion, restriction-bound, and fresh-session fixtures.",
+      "platformPlan": "Same ordinary Python source on all targets; Sage-only APIs remain isolated from Python mode.",
+      "resourceEnvelope": "4 CPUs, 8 GiB RSS, 10 GiB persistent scratch; 2 CPUs, 4 GiB RSS, 2 GiB scratch, and 10 minutes per platform job.",
+      "title": "Publish LazyCombinatorialSpecies, Sets, Cycles, and restriction"
+    },
+    {
+      "benchmarkPlan": "Degree pairs [(1,1),(2,3),(4,4),(6,6),(8,8)] and generator counts [1,2,4], with operation-count caps, seven-repeat median/MAD, and peak RSS.",
+      "deliverable": "Portable finite permutation direct products, cartesian actions, action homomorphisms, image groups, triviality, and canonical stabilizer-to-molecular conversion sufficient for arithmetic products.",
+      "dependsOn": [
+        "wp-003390-polynomial-species"
+      ],
+      "effortBandPersonDays": [
+        8,
+        14
+      ],
+      "exitCriteria": "Exhaustive small-degree and randomized differential cases match Sage/GAP offline fixtures while runtime dependency scans prove GAP absent; canonical molecular results are generator-order invariant.",
+      "id": "wp-003390-permutation-actions",
+      "kind": "prerequisite",
+      "occurrenceIds": [],
+      "operationIds": [],
+      "oraclePlan": "Versioned offline Sage 10.9 fixtures for degrees 0-8 plus independent closure, orbit, homomorphism, order, and relabeling invariants.",
+      "platformPlan": "Portable ordinary Python required on all four targets; native acceleration may only be added later behind a tested identical dynamic fallback.",
+      "resourceEnvelope": "8 CPUs, 16 GiB RSS, 20 GiB persistent scratch for oracle generation; 2 CPUs, 8 GiB RSS, 4 GiB scratch, and 20 minutes per platform job.",
+      "title": "Replace GAP stabilizer action and image-group operations"
+    },
+    {
+      "benchmarkPlan": "The three selected products at precisions [6,12,24] with two warmups, seven measurements, median/MAD and peak RSS; exact outputs are checked before timing.",
+      "deliverable": "A lazy arithmetic-product coefficient stream using portable divisor enumeration and permutation actions, with exact Sage parent/coercion/error semantics.",
+      "dependsOn": [
+        "wp-003390-basic-species",
+        "wp-003390-permutation-actions"
+      ],
+      "effortBandPersonDays": [
+        4,
+        7
+      ],
+      "exitCriteria": "All seven occurrences, three full outputs, 21 coefficients, commutativity invariants, X^2 arithmetic X^2, multisort error, and provider-absence gates pass.",
+      "id": "wp-003390-arithmetic-product",
+      "kind": "selected-operation",
+      "occurrenceIds": [
+        "198154689d948e30a367e500a6b2e1277af548cbc01e7f288dedecab44003768",
+        "78921d21ea0be6f5c327565bf00eb851f758ba5211d16fd2bac984c694b517e5",
+        "7e74b6730e5256dbfd8e8c0c558ae7ec76b95b25035e40cb5a9144df5bf9ef09",
+        "9626b46224f55cc799b6c989a8c307812d9f3d5c04a557c128c41c5914ad5eca",
+        "9c59534bafab895a0eec302403b6435c9019e2afef9502b29ddcd897190ae830",
+        "a726368ed95d5c3e8202136738adde0160224db37091e3bdaade5bedeeb5ba39",
+        "cd0ec077af71b6e92d165618172ae4cdc0233b3e1ec84b6c87956bf6c4970c8a"
+      ],
+      "operationIds": [
+        "op-ae864bd3c24fb9e95ad6cd22"
+      ],
+      "oraclePlan": "Pinned oracle in sage-10.9-oracle.json plus degree 0-12 randomized species fixtures and independent combinatorial action invariants.",
+      "platformPlan": "Dynamic ordinary Python on Linux x64/arm64, native Windows x64, and macOS arm64; the source-identical path is mandatory fallback.",
+      "resourceEnvelope": "8 CPUs, 16 GiB RSS, 20 GiB persistent scratch; 2 CPUs, 8 GiB RSS, 4 GiB scratch, and 20 minutes per platform job.",
+      "title": "Implement LazyCombinatorialSpeciesElement.arithmetic_product"
+    },
+    {
+      "benchmarkPlan": "Record cross-platform telemetry without asserting equal timings; enforce only platform-specific regression ceilings derived after correct implementations exist.",
+      "deliverable": "Accepted exact-scope, dynamic fallback, provider-absence, benchmark, and Linux x64/arm64, Windows x64, and macOS arm64 receipts.",
+      "dependsOn": [
+        "wp-003390-arithmetic-product"
+      ],
+      "effortBandPersonDays": [
+        3,
+        5
+      ],
+      "exitCriteria": "Independent review accepts exact 1/1 operation and 7/7 occurrence coverage; all four platform jobs pass from clean checkouts with no whole-CAS dependency.",
+      "id": "wp-003390-acceptance",
+      "kind": "acceptance",
+      "occurrenceIds": [
+        "198154689d948e30a367e500a6b2e1277af548cbc01e7f288dedecab44003768",
+        "78921d21ea0be6f5c327565bf00eb851f758ba5211d16fd2bac984c694b517e5",
+        "7e74b6730e5256dbfd8e8c0c558ae7ec76b95b25035e40cb5a9144df5bf9ef09",
+        "9626b46224f55cc799b6c989a8c307812d9f3d5c04a557c128c41c5914ad5eca",
+        "9c59534bafab895a0eec302403b6435c9019e2afef9502b29ddcd897190ae830",
+        "a726368ed95d5c3e8202136738adde0160224db37091e3bdaade5bedeeb5ba39",
+        "cd0ec077af71b6e92d165618172ae4cdc0233b3e1ec84b6c87956bf6c4970c8a"
+      ],
+      "operationIds": [
+        "op-ae864bd3c24fb9e95ad6cd22"
+      ],
+      "oraclePlan": "Re-run the pinned oracle differential fixture and adversarial invariants on each target; compare canonical JSON receipts and source hashes.",
+      "platformPlan": "One required clean native job for each of Linux x64, Linux arm64, Windows x64, and macOS arm64; no WSL/MSYS/MinGW substitution.",
+      "resourceEnvelope": "Four independent jobs, each 2 CPUs, 8 GiB RSS, 4 GiB scratch, and 30 minutes; retain under 1 GiB compressed oracle/receipt artifacts.",
+      "title": "Close differential, fallback, resource, and four-platform receipts"
+    }
+  ]
+}

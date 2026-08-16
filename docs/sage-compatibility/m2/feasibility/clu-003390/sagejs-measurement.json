@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-clu-003390-gap-measurement",
+  "clusterId": "clu-003390",
+  "target": {
+    "sagejsCommit": "670b4d7dc4a643712dd32448fe797f8995ce32bb",
+    "node": "v26.5.1"
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "machine": "x64",
+    "logicalCpus": 60,
+    "cpuModel": "AMD EPYC 7B13",
+    "kernel": "6.17.0-1022-gcp"
+  },
+  "probes": [
+    {
+      "id": "integer-divisors",
+      "sourceSha256": "da84ecbfcf109c125d7ed26feecfbe09979997be33e7cf191e18d009e09084f6",
+      "status": "passed",
+      "repr": "[1, 2, 3, 6]",
+      "reprSha256": "69afd2bc0c2a896f16adc54bde0c2494b5b199c417fda9375d477b9a1c2aa729",
+      "errorClass": null,
+      "wallNanoseconds": 53421130,
+      "userCpuMicroseconds": 1252923,
+      "systemCpuMicroseconds": 11261
+    },
+    {
+      "id": "permutation-group",
+      "sourceSha256": "fcbaebfda9aa0628409d449683853945bbc9e6d68cb3fb3d5f6f0c3a09baaf36",
+      "status": "passed",
+      "repr": "(3, 3)",
+      "reprSha256": "89274fc6d8d6e3864b90500aeb82f76719a006d11ac2787d67bac8245a5e8e46",
+      "errorClass": null,
+      "wallNanoseconds": 42033119,
+      "userCpuMicroseconds": 51855,
+      "systemCpuMicroseconds": 2598
+    },
+    {
+      "id": "rational-field",
+      "sourceSha256": "a276e0fe24b90b56088c59d42650197dfa09737627012c9468d1055e6e3ed93e",
+      "status": "passed",
+      "repr": "(1/3, Rational Field)",
+      "reprSha256": "99fff28ce38e4c2b81633b0636ed694d397ea7c1596fc6a04575432f7dd417c3",
+      "errorClass": null,
+      "wallNanoseconds": 35762320,
+      "userCpuMicroseconds": 46060,
+      "systemCpuMicroseconds": 32
+    },
+    {
+      "id": "exact-module-import",
+      "sourceSha256": "df3c3ca996b7f434afd6944fd6fc72b7cad21581bede2234d56db9cca200c355",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ImportError",
+      "errorMessageSha256": "810e6e8f891a9ea7451cce69484d5204998d152d0c027da667e7693c31a11c6e",
+      "wallNanoseconds": 39366190,
+      "userCpuMicroseconds": 40545,
+      "systemCpuMicroseconds": 1911
+    },
+    {
+      "id": "public-constructor",
+      "sourceSha256": "295954f7b320f657dcc9386763b8c24a7e13862ad93bdf752bcbce864d84f3c3",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "79d8b67157dee3945ba06d3dd69848e9a3fffda88143fad5f00b1299e7a24938",
+      "wallNanoseconds": 33773540,
+      "userCpuMicroseconds": 35459,
+      "systemCpuMicroseconds": 1320
+    },
+    {
+      "id": "selected-workflow",
+      "sourceSha256": "4976aed772c2b9002016546f12ed14b95343e106ba526024354f44cf60b69946",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "79d8b67157dee3945ba06d3dd69848e9a3fffda88143fad5f00b1299e7a24938",
+      "wallNanoseconds": 71437589,
+      "userCpuMicroseconds": 95058,
+      "systemCpuMicroseconds": 4888
+    }
+  ],
+  "sourceScan": {
+    "roots": [
+      "src",
+      "packages"
+    ],
+    "excludedDirectories": [
+      "node_modules",
+      "dist",
+      "build",
+      "generated"
+    ],
+    "fileCount": 2007,
+    "terms": {
+      "class LazyCombinatorialSpecies": [],
+      "class LazyCombinatorialSpeciesElement": [],
+      "class ArithmeticProductSpeciesElement": [],
+      "def arithmetic_product": [],
+      "class PolynomialSpecies": [],
+      "class Stream_function": [],
+      "def permutation_group": [],
+      "def DirectProduct": [],
+      "def ActionHomomorphism": []
+    }
+  },
+  "dependencyScan": {
+    "manifestPaths": [
+      "package.json",
+      "packages/fflas/package.json",
+      "packages/flint-wasm/package.json",
+      "packages/flint/package.json",
+      "packages/graph/package.json",
+      "packages/m4ri/package.json",
+      "packages/native-darwin-arm64/package.json",
+      "packages/native-linux-arm64/package.json",
+      "packages/native-linux-x64/package.json",
+      "packages/native-win32-x64/package.json"
+    ],
+    "dependencyNames": [
+      "@astral-sh/ruff-wasm-nodejs",
+      "@cortex-js/compute-engine",
+      "@cowasm/memfs",
+      "@sagemath/sagejs-darwin-arm64",
+      "@sagemath/sagejs-fflas",
+      "@sagemath/sagejs-flint",
+      "@sagemath/sagejs-graph",
+      "@sagemath/sagejs-linux-arm64",
+      "@sagemath/sagejs-linux-x64",
+      "@sagemath/sagejs-m4ri",
+      "@sagemath/sagejs-win32-x64",
+      "@types/node",
+      "assert",
+      "buffer",
+      "esbuild",
+      "events",
+      "fflate",
+      "node-gyp",
+      "numpy-ts",
+      "path-browserify",
+      "playwright-core",
+      "plotly.js-dist-min",
+      "prismjs",
+      "process",
+      "pyright",
+      "stream-browserify",
+      "tree-sitter-cli",
+      "tree-sitter-macaulay2",
+      "tree-sitter-python",
+      "typescript",
+      "util",
+      "wasi-js",
+      "web-tree-sitter",
+      "zeromq"
+    ]
+  },
+  "resourceObservation": {
+    "userCPUTime": 4381070,
+    "systemCPUTime": 430086,
+    "maxRSS": 208528,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 128321,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 48,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 3476,
+    "involuntaryContextSwitches": 382,
+    "qualifier": "Node process RUSAGE_SELF only"
+  },
+  "gates": {
+    "exactModuleAbsent": true,
+    "publicConstructorAbsent": true,
+    "selectedWorkflowFailsClosed": true,
+    "selectedRepresentationsAbsent": true,
+    "boundedArithmeticPrerequisitesPresent": true,
+    "forbiddenGapDependencyAbsent": true
+  }
+}
