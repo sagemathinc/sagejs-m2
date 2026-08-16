@@ -39,9 +39,15 @@ def main() -> int:
         variety = J0(level)
         actions = {
             "cuspidal-lattice": lambda v=variety: v.cuspidal_subgroup().lattice(),
-            "rational-cusp-lattice": lambda v=variety: v.rational_cusp_subgroup().lattice(),
-            "rational-cuspidal-lattice": lambda v=variety: v.rational_cuspidal_subgroup().lattice(),
-            "ambient-cuspidal-subgroup": lambda v=variety: v._ambient_cuspidal_subgroup(),
+            "rational-cusp-lattice": lambda v=variety: (
+                v.rational_cusp_subgroup().lattice()
+            ),
+            "rational-cuspidal-lattice": lambda v=variety: (
+                v.rational_cuspidal_subgroup().lattice()
+            ),
+            "ambient-cuspidal-subgroup": lambda v=variety: (
+                v._ambient_cuspidal_subgroup()
+            ),
         }
         for family, action in actions.items():
             ladders.append(measure(family, level, action))

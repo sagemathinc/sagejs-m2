@@ -78,19 +78,29 @@ def generate(repo: Path) -> dict[str, Any]:
                 if row[key] in output:
                     raise ValueError(f"duplicate authority: {row[key]}")
                 output[row[key]] = row
-    if set(operations) != operation_ids or set(occurrences) != occurrence_ids or set(assignments) != occurrence_ids:
+    if (
+        set(operations) != operation_ids
+        or set(occurrences) != occurrence_ids
+        or set(assignments) != occurrence_ids
+    ):
         raise ValueError("incomplete canonical frame")
-    if {item for row in operations.values() for item in row["occurrenceIds"]} != occurrence_ids:
+    if {
+        item for row in operations.values() for item in row["occurrenceIds"]
+    } != occurrence_ids:
         raise ValueError("operation/occurrence relation drift")
     if {row["module"] for row in operations.values()} != MODULES:
         raise ValueError("module boundary drift")
 
     candidates_path = corpus / "public-symbol-candidates.jsonl"
     candidates = [json.loads(line) for line in candidates_path.read_text().splitlines()]
-    source_authority = [only(candidates, "module", module) for module in sorted(MODULES)]
+    source_authority = [
+        only(candidates, "module", module) for module in sorted(MODULES)
+    ]
     source_paths = {row["path"] for row in source_authority}
     selection_path = m2 / "pilot-selection.json"
-    selection = only(json.loads(selection_path.read_text())["clusters"], "clusterId", CLUSTER_ID)
+    selection = only(
+        json.loads(selection_path.read_text())["clusters"], "clusterId", CLUSTER_ID
+    )
     workflow_path = m2 / "generated/workflows/pilot-workflows.jsonl.gz"
     workflow = only(rows(workflow_path), "clusterId", CLUSTER_ID)
     workflow_id = workflow["workflowId"]
@@ -99,17 +109,27 @@ def generate(repo: Path) -> dict[str, Any]:
     assessment_path = m2 / "generated/assessments/pilot-cluster-assessments.jsonl.gz"
     initial = only(rows(assessment_path), "clusterId", CLUSTER_ID)
     historical_path = m2 / "generated/workflows/pilot-static-historical-clues.jsonl.gz"
-    historical = [row for row in rows(historical_path) if CLUSTER_ID in row["clusterIds"]]
+    historical = [
+        row for row in rows(historical_path) if CLUSTER_ID in row["clusterIds"]
+    ]
     backend_path = corpus / "backend-attribution/backend-clues.jsonl.gz"
-    source_clues = [row for row in rows(backend_path) if row.get("path") in source_paths]
+    source_clues = [
+        row for row in rows(backend_path) if row.get("path") in source_paths
+    ]
     provider_path = m2 / "generated/traces/native-provider-calls.jsonl.gz"
-    provider_rows = [row for row in rows(provider_path) if row["workflowId"] == workflow_id]
+    provider_rows = [
+        row for row in rows(provider_path) if row["workflowId"] == workflow_id
+    ]
     process_path = m2 / "generated/traces/process-events.jsonl.gz"
-    process_rows = [row for row in rows(process_path) if row["workflowId"] == workflow_id]
+    process_rows = [
+        row for row in rows(process_path) if row["workflowId"] == workflow_id
+    ]
     selected_counts: dict[str, int] = {}
     initialization: dict[str, int] = {}
     for row in provider_rows:
-        target = initialization if row["tracePhase"] == "initialization" else selected_counts
+        target = (
+            initialization if row["tracePhase"] == "initialization" else selected_counts
+        )
         target[row["providerId"]] = target.get(row["providerId"], 0) + row["count"]
     gates = {
         "exactReviewedCluster": len(reviewed_rows) == 1,
@@ -173,10 +193,16 @@ def generate(repo: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[5])
-    parser.add_argument("--output", type=Path, default=Path(__file__).with_name("scope.json"))
+    parser.add_argument(
+        "--repo-root", type=Path, default=Path(__file__).resolve().parents[5]
+    )
+    parser.add_argument(
+        "--output", type=Path, default=Path(__file__).with_name("scope.json")
+    )
     args = parser.parse_args()
-    encoded = json.dumps(generate(args.repo_root.resolve()), indent=2, sort_keys=True) + "\n"
+    encoded = (
+        json.dumps(generate(args.repo_root.resolve()), indent=2, sort_keys=True) + "\n"
+    )
     if args.check:
         if not args.output.is_file() or args.output.read_text() != encoded:
             raise SystemExit(f"stale scope: {args.output}")

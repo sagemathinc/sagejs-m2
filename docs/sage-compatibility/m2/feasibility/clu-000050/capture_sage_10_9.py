@@ -201,9 +201,9 @@ def main() -> int:
             "sage.modular.abvar.abvar.ModularAbelianVariety_abstract.rational_cuspidal_subgroup"
         ]["reprPreview"]
         == "Finite subgroup with invariants [3] over QQ of Abelian variety J0(27) of dimension 1",
-        "truthinessExact": by_name[
-            "sage.modular.abvar.cuspidal_subgroup.bool"
-        ]["reprPreview"]
+        "truthinessExact": by_name["sage.modular.abvar.cuspidal_subgroup.bool"][
+            "reprPreview"
+        ]
         == "True",
     }
     if len(cases) != 15 or len(invariants) != 9 or not all(invariants.values()):

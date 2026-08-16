@@ -126,8 +126,7 @@ def generate(repo: Path) -> dict[str, object]:
                 "paths": paths,
                 "available": available,
                 "evidence": [
-                    {"path": path, "sha256": digest(repo / path)}
-                    for path in existing
+                    {"path": path, "sha256": digest(repo / path)} for path in existing
                 ],
                 "note": note,
             }
@@ -160,7 +159,9 @@ def main() -> int:
         default=Path(__file__).with_name("prerequisite-audit.json"),
     )
     args = parser.parse_args()
-    encoded = json.dumps(generate(args.repo_root.resolve()), indent=2, sort_keys=True) + "\n"
+    encoded = (
+        json.dumps(generate(args.repo_root.resolve()), indent=2, sort_keys=True) + "\n"
+    )
     if args.check:
         if not args.output.is_file() or args.output.read_text() != encoded:
             raise SystemExit(f"stale prerequisite audit: {args.output}")
