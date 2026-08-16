@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - agent/sage-compatibility-m2-pilot
+    paths:
+      - .github/workflows/m2-arrow.yml
+      - src/baselib/graphics.py
+      - src/baselib/graphics3d.py
+      - test/graphics.cjs
+      - docs/sage-compatibility/m2/capture-arrow-sagejs-figures.cjs
+      - docs/sage-compatibility/m2/fixtures/arrow-sage-10.9.json
+      - docs/sage-compatibility/m2/generated/implementations/clu-000876/arrow-sagejs-plotly.json
   workflow_dispatch:
 
 permissions:
