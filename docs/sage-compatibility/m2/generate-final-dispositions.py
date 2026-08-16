@@ -36,6 +36,7 @@ ROOTS = (
 # candidate and an accepted independent review.
 FINALIZED_BOUNDED_FEASIBILITY = (
     "clu-000001",
+    "clu-000050",
     "clu-000075",
     "clu-000260",
     "clu-000291",
@@ -47,13 +48,18 @@ FINALIZED_BOUNDED_FEASIBILITY = (
     "clu-000906",
     "clu-001011",
     "clu-001054",
+    "clu-001063",
     "clu-001090",
     "clu-001160",
+    "clu-001790",
     "clu-001909",
     "clu-002001",
     "clu-002045",
+    "clu-002048",
     "clu-002178",
     "clu-002264",
+    "clu-002493",
+    "clu-002719",
     "clu-003110",
     "clu-003290",
     "clu-003390",
@@ -123,10 +129,12 @@ def review_accepted(value: Any) -> bool:
 
 def bounded_candidate(value: Any) -> bool:
     for key, item in walk(value):
+        if key == "artifactKind" and item == "sagejs-m2-bounded-feasibility-assessment":
+            return True
         if key == "finalDisposition" and item == "bounded-feasibility-candidate":
             return True
         if (
-            key in {"disposition", "dispositionCandidate"}
+            key in {"decision", "disposition", "dispositionCandidate"}
             and isinstance(item, str)
             and item.startswith("bounded-feasibility")
         ):
