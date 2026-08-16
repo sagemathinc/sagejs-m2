@@ -176,6 +176,7 @@ def worker(args: argparse.Namespace) -> int:
 
     if args.worker_mode == "probe":
         source = PROBES[args.probe]
+        modules_before = set(sys.modules)
         stdout = io.StringIO()
         stderr = io.StringIO()
         started = time.perf_counter_ns()
@@ -202,6 +203,12 @@ def worker(args: argparse.Namespace) -> int:
                 "stderrSha256": sha256(stderr.getvalue().encode()),
                 "errorType": error_type,
                 "errorMessageSha256": error_sha256,
+                "maximaModulesImported": sorted(
+                    module
+                    for module in set(sys.modules) - modules_before
+                    if module == "sage.interfaces.maxima_lib"
+                    or module.startswith("sage.interfaces.maxima_lib.")
+                ),
                 "maxRssKilobytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                 "monotonicNs": time.monotonic_ns(),
             },
@@ -467,6 +474,9 @@ def run_case(
     ticks_per_second = os.sysconf("SC_CLK_TCK")
     execs = read_execs(trace_prefix, sage_prefix)
     checkpoints_rows = load_checkpoints(checkpoints)
+    worker_max_rss = max(
+        (row.get("maxRssKilobytes", 0) for row in checkpoints_rows), default=0
+    )
     return {
         "caseId": case_id,
         "workerMode": worker_mode,
@@ -475,7 +485,8 @@ def run_case(
         "returnCode": return_code,
         "wallNanoseconds": wall_nanoseconds,
         "sampledCpuNanoseconds": int(last_cpu_ticks / ticks_per_second * 1_000_000_000),
-        "peakTreeRssKilobytes": peak_rss,
+        "peakTreeRssKilobytes": max(peak_rss, worker_max_rss),
+        "workerMaxRssKilobytes": worker_max_rss,
         "peakTreeThreads": peak_threads,
         "limits": {
             "wallSeconds": wall_seconds,
@@ -563,6 +574,39 @@ def controller(args: argparse.Namespace) -> int:
             "sageVersion": "10.9",
             "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
             "sagePrefix": "$SAGE_PREFIX",
+            "sagejsCommit": subprocess.check_output(
+                ["git", "rev-parse", "HEAD^{commit}"],
+                cwd=repo_root,
+                text=True,
+                encoding="utf-8",
+            ).strip(),
+        },
+        "inputs": {
+            "runner": {
+                "path": script.relative_to(repo_root).as_posix(),
+                "bytes": script.stat().st_size,
+                "sha256": sha256(script.read_bytes()),
+            },
+            "workflow": {
+                "path": workflow.relative_to(repo_root).as_posix(),
+                "bytes": workflow.stat().st_size,
+                "sha256": sha256(workflow.read_bytes()),
+            },
+            "legacyProfiler": {
+                "path": "docs/sage-compatibility/m2/sage-trace-worker.py",
+                "bytes": (
+                    repo_root / "docs/sage-compatibility/m2/sage-trace-worker.py"
+                ).stat().st_size,
+                "sha256": sha256(
+                    (
+                        repo_root
+                        / "docs/sage-compatibility/m2/sage-trace-worker.py"
+                    ).read_bytes()
+                ),
+            },
+            "probeSourceSha256": {
+                name: sha256(source.encode()) for name, source in sorted(PROBES.items())
+            },
         },
         "host": {
             "hostname": platform.node(),
@@ -595,8 +639,17 @@ def controller(args: argparse.Namespace) -> int:
             "providerFreeProbeDidNotExecuteMaxima": not next(
                 row for row in probe_results if row["probe"] == "provider-free-adapters"
             )["maximaProcessExecuted"],
-            "defaultMaximaProbesExecutedMaxima": all(
-                row["maximaProcessExecuted"]
+            "defaultMaximaProbesEnteredMaximaPythonBoundary": all(
+                any(
+                    checkpoint.get("maximaModulesImported")
+                    for checkpoint in row["checkpoints"]
+                    if checkpoint["event"] == "probe-result"
+                )
+                for row in probe_results
+                if row["probe"].startswith("maxima-")
+            ),
+            "defaultMaximaProbesDidNotSpawnMaximaProcess": all(
+                not row["maximaProcessExecuted"]
                 for row in probe_results
                 if row["probe"].startswith("maxima-")
             ),
