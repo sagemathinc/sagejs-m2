@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/sage-compatibility/package-decisions.schema.json",
+  "title": "Sage 10.9 package decision seed record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "package",
+    "source",
+    "priority",
+    "functionalRole",
+    "taxonomyPortfolios",
+    "featureTags",
+    "licenseAssessment",
+    "platformAssessment",
+    "proposedSagejsRoute",
+    "review",
+    "unresolved"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact", "recordSha256"],
+      "properties": {
+        "artifact": { "const": "generated/sage-10.9/package-manifests.jsonl" },
+        "recordSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "priority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "mathMarked", "forbiddenDependencyPath"],
+      "properties": {
+        "tier": { "enum": ["P0-forbidden-path", "P1-mathematics", "P2-support"] },
+        "mathMarked": { "type": "boolean" },
+        "forbiddenDependencyPath": { "type": "boolean" }
+      }
+    },
+    "functionalRole": { "$ref": "#/$defs/scalarDecision" },
+    "taxonomyPortfolios": { "$ref": "#/$defs/listDecision" },
+    "featureTags": { "$ref": "#/$defs/listDecision" },
+    "licenseAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdxIdentifiers", "redistribution", "rawDeclaration", "declarationClassification", "expressionFlags", "clearance", "status", "evidence", "reviewer", "unresolvedReasons"],
+      "properties": {
+        "spdxIdentifiers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "AGPL-3.0-only",
+              "AGPL-3.0-or-later",
+              "Apache-2.0",
+              "BSD-2-Clause",
+              "BSD-3-Clause",
+              "CC0-1.0",
+              "GPL-2.0-only",
+              "GPL-2.0-or-later",
+              "GPL-3.0-only",
+              "GPL-3.0-or-later",
+              "ISC",
+              "LGPL-2.0-only",
+              "LGPL-2.0-or-later",
+              "LGPL-2.1-only",
+              "LGPL-2.1-or-later",
+              "LGPL-3.0-only",
+              "LGPL-3.0-or-later",
+              "MIT",
+              "MPL-2.0"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "redistribution": { "enum": ["review-required", "restricted-review-required", "unknown"] },
+        "rawDeclaration": { "type": ["string", "null"] },
+        "declarationClassification": { "enum": ["absent", "spdx-single-candidate", "compound-or-multiple", "custom-or-ambiguous"] },
+        "expressionFlags": {
+          "type": "array",
+          "items": { "enum": ["compound", "custom-token", "multiple-spdx-candidates", "unrecognized"] },
+          "uniqueItems": true
+        },
+        "clearance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "evidence"],
+          "properties": {
+            "status": { "enum": ["not-provided", "cleared", "rejected"] },
+            "evidence": { "$ref": "#/$defs/evidenceList" }
+          }
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "unresolvedReasons": { "$ref": "#/$defs/reasonList" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "reviewed" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "clearance": {
+                "properties": {
+                  "status": { "const": "cleared" },
+                  "evidence": { "minItems": 1 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "platformAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nativeWindows", "browserWasm", "portableFallback", "distributionMaps", "wheelPlatforms", "status", "evidence", "reviewer", "unresolvedReasons"],
+      "properties": {
+        "nativeWindows": { "type": "string" },
+        "browserWasm": { "type": "string" },
+        "portableFallback": { "type": "string" },
+        "distributionMaps": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "wheelPlatforms": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "unresolvedReasons": { "$ref": "#/$defs/reasonList" }
+      }
+    },
+    "proposedSagejsRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["route", "disposition", "detail", "forbiddenDependencyRemoval", "status", "evidence", "reviewer", "unresolvedReasons"],
+      "properties": {
+        "route": {
+          "enum": [
+            "use-focused-library",
+            "evaluate-focused-library-or-port",
+            "evaluate-data-import",
+            "port-sage-or-literature-algorithms",
+            "fork-remove-forbidden-dependency",
+            "replace-forbidden-dependent-package",
+            "offline-oracle-and-source-study-only",
+            "evaluate-external-interoperability",
+            "exclude-sage-build-runtime",
+            "unresolved"
+          ]
+        },
+        "disposition": { "enum": ["accepted", "evaluate", "blocked", "rejected", "not-applicable", "unresolved"] },
+        "detail": { "type": "string", "minLength": 1 },
+        "forbiddenDependencyRemoval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "status", "evidence"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "status": { "enum": ["not-required", "not-evidenced", "evidenced"] },
+            "evidence": { "$ref": "#/$defs/evidenceList" }
+          }
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "unresolvedReasons": { "$ref": "#/$defs/reasonList" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overallStatus", "reviewer", "reviewedFields"],
+      "properties": {
+        "overallStatus": { "enum": ["policy-reviewed", "partially-reviewed", "proposed", "unresolved"] },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "reviewedFields": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "unresolved": { "$ref": "#/$defs/reasonList" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "status": { "enum": ["reviewed", "proposed", "unresolved"] },
+    "reviewer": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "kind", "date"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "kind": { "type": "string", "minLength": 1 },
+            "date": { "type": "string", "format": "date" }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "evidenceList": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "code", "detail"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "code": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "reasonList": { "type": "array", "items": { "$ref": "#/$defs/reason" } },
+    "scalarDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "status", "evidence", "reviewer", "unresolvedReasons"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "unresolvedReasons": { "$ref": "#/$defs/reasonList" }
+      }
+    },
+    "listDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["values", "status", "evidence", "reviewer", "unresolvedReasons"],
+      "properties": {
+        "values": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidenceList" },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "unresolvedReasons": { "$ref": "#/$defs/reasonList" }
+      }
+    }
+  }
+}
