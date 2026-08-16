@@ -17,6 +17,12 @@ const strictTopLevelBaselibModules = strictBaselibModules.filter((path) =>
 );
 const verbatimExpression =
   /(?<!['"])\bv(?:'[^']*'|"[^"]*"|'''[\s\S]*?'''|"""[\s\S]*?""")/;
+const pythonStringOrComment =
+  /'''[\s\S]*?'''|"""[\s\S]*?"""|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|#.*$/gm;
+
+function executablePython(source) {
+  return source.replace(pythonStringOrComment, "");
+}
 
 assert.match("answer = v'nativeCall()'", verbatimExpression);
 assert.doesNotMatch("answer = {'v': 'triangle-down'}", verbatimExpression);
@@ -48,7 +54,7 @@ for (const relativePath of strictModules) {
     /^#\s*globals:/m,
     `${relativePath} must not declare implicit globals`,
   );
-  if (source.includes("runtime.")) {
+  if (/(^|\W)runtime\./m.test(executablePython(source))) {
     assert.match(
       source,
       /^import sagejs\.runtime as _?runtime$/m,
