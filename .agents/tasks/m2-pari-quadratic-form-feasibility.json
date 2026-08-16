@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-pari-quadratic-form-feasibility",
+  "title": "M2 PARI quadratic-form feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Deliver a reviewed provider-free implementation or rigorous bounded-feasibility disposition for selected cluster clu-005784, binding every operation, occurrence, workflow, source, and PARI clue to deterministic oracle and finite replacement receipts",
+  "base_commit": "0acf243f828f6d5685af7a1dc4b7b3a63eb07f7e",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005784/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 exact offline oracle on compute-vm",
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "docs/sage-compatibility/m2/generated/workflows/",
+    "docs/sage-compatibility/m2/generated/traces/"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Pinned Sage 10.9 differential oracle plus independent arithmetic invariants and certificates"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "not-applicable",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
