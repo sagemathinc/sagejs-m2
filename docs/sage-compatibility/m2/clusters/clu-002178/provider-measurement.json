@@ -1,0 +1,56 @@
+{
+  "authority": "Sage 10.9 focused process/import observation",
+  "childProcesses": [
+    {
+      "argv": [
+        ". \"/home/user/opt/sage-10.9/lib/gap/sysinfo.gap\" && echo \":$GAP_VERSION:$GAParch\""
+      ],
+      "phase": "initialization"
+    },
+    {
+      "argv": [
+        "uname",
+        "-p"
+      ],
+      "phase": "initialization"
+    }
+  ],
+  "inProcessProviderCallsMeasured": false,
+  "interpretation": "Sage initialization launched GAP sysinfo and uname; after the explicit workload boundary, no child process was observed. Import observation does not instrument or exclude in-process provider calls.",
+  "observedProviderChildProcesses": [],
+  "providerImports": [
+    "cypari2",
+    "cypari2.closure",
+    "cypari2.convert",
+    "cypari2.gen",
+    "cypari2.handle_error",
+    "cypari2.pari_instance",
+    "cypari2.stack",
+    "cypari2.string_utils",
+    "sage.interfaces",
+    "sage.interfaces.abc",
+    "sage.interfaces.all",
+    "sage.interfaces.expect",
+    "sage.interfaces.gap",
+    "sage.interfaces.gap_workspace",
+    "sage.interfaces.interface",
+    "sage.interfaces.magma",
+    "sage.interfaces.process",
+    "sage.interfaces.r",
+    "sage.interfaces.singular",
+    "sage.interfaces.tab_completion",
+    "sage.interfaces.tachyon",
+    "sage.libs.gap.element",
+    "sage.libs.gap.libgap",
+    "sage.libs.gap.util",
+    "sage.libs.singular.function",
+    "sage.libs.singular.polynomial",
+    "sage.libs.singular.ring",
+    "sage.libs.singular.singular",
+    "sage.libs.singular.standard_options"
+  ],
+  "schemaVersion": 1,
+  "selectedWorkloadChildProcesses": [],
+  "selectedWorkloadPassed": true,
+  "traceScriptSha256": "cf94f7d0113a528317179ad11fafee67939f77bf1fb0c4fa6d7563872025d180"
+}

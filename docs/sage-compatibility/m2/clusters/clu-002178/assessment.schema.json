@@ -1,0 +1,797 @@
+{
+  "$id": "https://sagejs.org/schemas/m2/clu-002178-bounded-feasibility.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "acceptedLimitations": {
+      "items": false,
+      "maxItems": 3,
+      "minItems": 3,
+      "prefixItems": [
+        {
+          "const": "The oracle and benchmark use a deterministic unit-circle map and small helper arrays, not difficult or multiply connected regions."
+        },
+        {
+          "const": "The benchmark measures Sage 10.9 Linux x64 only; implementation platform receipts remain a later gate."
+        },
+        {
+          "const": "The provider observation cannot exclude in-process PARI, GAP, or Singular calls."
+        }
+      ],
+      "type": "array"
+    },
+    "clusterId": {
+      "const": "clu-002178"
+    },
+    "decision": {
+      "const": "not-a-sound-portable-leaf"
+    },
+    "disposition": {
+      "const": "bounded-feasibility"
+    },
+    "gates": {
+      "additionalProperties": false,
+      "properties": {
+        "all15SignaturesCaptured": {
+          "const": true
+        },
+        "benchmarkBounded": {
+          "const": true
+        },
+        "exactFrozenScope": {
+          "const": true
+        },
+        "independentInvariantsPass": {
+          "const": true
+        },
+        "operationPartitionExact": {
+          "const": true
+        },
+        "packageDependenciesClosed": {
+          "const": true
+        },
+        "partialImplementationRejected": {
+          "const": true
+        },
+        "prerequisiteGapDerived": {
+          "const": true
+        },
+        "providerLimitationExplicit": {
+          "const": true
+        },
+        "sageSourcePinned": {
+          "const": true
+        }
+      },
+      "required": [
+        "exactFrozenScope",
+        "sageSourcePinned",
+        "all15SignaturesCaptured",
+        "independentInvariantsPass",
+        "benchmarkBounded",
+        "providerLimitationExplicit",
+        "prerequisiteGapDerived",
+        "operationPartitionExact",
+        "packageDependenciesClosed",
+        "partialImplementationRejected"
+      ],
+      "type": "object"
+    },
+    "generatorReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment.source.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 5241
+            },
+            "path": {
+              "const": "assessment.source.json"
+            },
+            "sha256": {
+              "const": "bd8e6a656af12c60baa9653585595d292cbd0cb37d188c82c181cd9bc6cac228"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "audit_prerequisites.py": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1865
+            },
+            "path": {
+              "const": "audit_prerequisites.py"
+            },
+            "sha256": {
+              "const": "a86a17a623574daaf0738dc00a47b7dd4bff2f8b0a285e31033083b114bb3522"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "benchmark_sage_10_9.py": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1885
+            },
+            "path": {
+              "const": "benchmark_sage_10_9.py"
+            },
+            "sha256": {
+              "const": "e743eb9ab2c91609fcff3cdbddb13e21cad490a10b92cbe85d95e53436ac96c7"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "capture_sage_10_9.py": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 4984
+            },
+            "path": {
+              "const": "capture_sage_10_9.py"
+            },
+            "sha256": {
+              "const": "ec8b33fa837056ba7591280a31d157eb0931e3e8009a6d08a5803c39c19d74ff"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "generate_scope.py": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2917
+            },
+            "path": {
+              "const": "generate_scope.py"
+            },
+            "sha256": {
+              "const": "a47db59b2a99e24a250029a489deec5b47ba096c3f6a285b7a1e5ae496b23402"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "measure_providers.py": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2278
+            },
+            "path": {
+              "const": "measure_providers.py"
+            },
+            "sha256": {
+              "const": "cf94f7d0113a528317179ad11fafee67939f77bf1fb0c4fa6d7563872025d180"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "generate_scope.py",
+        "capture_sage_10_9.py",
+        "benchmark_sage_10_9.py",
+        "measure_providers.py",
+        "audit_prerequisites.py",
+        "assessment.source.json"
+      ],
+      "type": "object"
+    },
+    "measurementReceipts": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark-sage-10.9.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2003
+            },
+            "path": {
+              "const": "benchmark-sage-10.9.json"
+            },
+            "sha256": {
+              "const": "5c67787abe660deba3606a5c22707154e2ec09e1c271e27b4601a1cba80fb5a8"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "prerequisite-audit.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1047
+            },
+            "path": {
+              "const": "prerequisite-audit.json"
+            },
+            "sha256": {
+              "const": "7ce435d84f48e470a199f6f80e6b48838c7e70b7636bc8149fd2b7c52ef6f564"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "provider-measurement.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 1716
+            },
+            "path": {
+              "const": "provider-measurement.json"
+            },
+            "sha256": {
+              "const": "1d85c5caf0b3a8dd09a48786000d29ff6f1637b089a508e896e74cac0bfa36b0"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sage-10.9-oracle.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 4184
+            },
+            "path": {
+              "const": "sage-10.9-oracle.json"
+            },
+            "sha256": {
+              "const": "107e9b558d6eea26239439b85245f8d6c6861556b698981334e402cd3f2e42b7"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "sage-10.9-oracle.json",
+        "benchmark-sage-10.9.json",
+        "provider-measurement.json",
+        "prerequisite-audit.json"
+      ],
+      "type": "object"
+    },
+    "providerConclusion": {
+      "const": "No provider child process was observed. In-process provider calls were not measured, so provider independence remains unresolved."
+    },
+    "resourceConclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "largestCollocationPoints": {
+          "const": 64
+        },
+        "largestMaximumNanoseconds": {
+          "const": 1179240
+        },
+        "processMaximumRssKiB": {
+          "const": 232644
+        }
+      },
+      "required": [
+        "largestCollocationPoints",
+        "largestMaximumNanoseconds",
+        "processMaximumRssKiB"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "scopeReceipt": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "const": 14000
+        },
+        "path": {
+          "const": "scope.json"
+        },
+        "sha256": {
+          "const": "ac1f9096559565c081b30269b71f57bc2909a1af5f31fd93ada44fff73cd02ae"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "summary": {
+      "const": "The 15-operation Cython/Numpy Riemann-map surface is numerically tractable but cannot be implemented faithfully as a leaf: Sage.js lacks the canonical calculus module, a compatible multidimensional dense-array contract, numerical quadrature and spline prerequisites, and the selected plotting object protocol."
+    },
+    "workPackages": {
+      "items": false,
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "array grids 8x8 through 512x512"
+                },
+                {
+                  "const": "dense complex solves of order 8 through 256"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Canonical multidimensional complex/float arrays, slicing, broadcasting, dot/solve, derivative grids, quadrature, spline, and calculus publication contracts."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 4
+                },
+                {
+                  "const": 8
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Native Windows x64, Linux x64/arm64, and macOS arm64 pass array layout, linear solve, quadrature, and spline differential fixtures without a whole-CAS runtime."
+            },
+            "id": {
+              "const": "portable-array-calculus-foundation"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python semantic fallback on every host; optional acceleration must retain the same tested path."
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "platformAndFallback",
+            "benchmarkLadder"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "3x3, 32x32, 256x256, 1024x1024 complex grids"
+                },
+                {
+                  "const": "ellipse series lengths 1, 10, 100, 1000"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Derivative, RGB/spiderweb, ellipse boundary, Cauchy-kernel, and analytic-interior helpers with exact validation and array semantics."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "portable-array-calculus-foundation"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 3
+                },
+                {
+                  "const": 6
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All helper signatures, representative errors, numeric tolerances, shapes, dtypes, and independent range/analyticity invariants match Sage 10.9."
+            },
+            "id": {
+              "const": "analytic-and-color-helpers"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "op-1e1b62316cc3e05468055b2e"
+                },
+                {
+                  "const": "op-24a1347c5b6108a06d4f4e22"
+                },
+                {
+                  "const": "op-42c027445ae8b9ece0a72380"
+                },
+                {
+                  "const": "op-863d9d6ea51f84442f2e9747"
+                },
+                {
+                  "const": "op-c0e7c43273293a2b15c0c3fb"
+                },
+                {
+                  "const": "op-fc897875de38bc712084f727"
+                }
+              ],
+              "type": "array"
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python loops and arrays are the portable fallback; no required native dependency."
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "platformAndFallback",
+            "benchmarkLadder"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "collocation N=8,16,32,64,128,256"
+                },
+                {
+                  "const": "one, two, and four boundary components"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Szeg\u0151-kernel construction, theta correspondence, forward/inverse mapping, and grid evaluation for interior, exterior, and multiply connected domains."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "portable-array-calculus-foundation"
+                },
+                {
+                  "const": "analytic-and-color-helpers"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 8
+                },
+                {
+                  "const": 16
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Constructor validation, cached state, boundary orientation, interior/exterior and Ahlfors cases, round trips, and accuracy ladders agree with Sage 10.9."
+            },
+            "id": {
+              "const": "riemann-map-numerical-core"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 6,
+              "minItems": 6,
+              "prefixItems": [
+                {
+                  "const": "op-6d04945cdea098fc97f85d91"
+                },
+                {
+                  "const": "op-df51d478204714617eea8e9b"
+                },
+                {
+                  "const": "op-8163fab752240141f60fa779"
+                },
+                {
+                  "const": "op-c2dc9d932627e33875c0e515"
+                },
+                {
+                  "const": "op-36ad664b62b20d246bc02993"
+                },
+                {
+                  "const": "op-f23e34525a1c686863ccaee5"
+                }
+              ],
+              "type": "array"
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python reference implementation over the portable array/solve contract; accelerated kernels remain optional."
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "platformAndFallback",
+            "benchmarkLadder"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "plot grids 12, 50, 100, 400"
+                },
+                {
+                  "const": "spokes/circles 4/2 through 32/8"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Boundary, colored, and spiderweb plot methods using canonical Sage.js graphics primitives and option semantics."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "const": "riemann-map-numerical-core"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 3
+                },
+                {
+                  "const": 7
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "Primitive counts, ranges, colors, options, multiply-connected behavior, and exterior restrictions match frozen Sage fixtures."
+            },
+            "id": {
+              "const": "riemann-plot-integration"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "const": "op-0f1216da1744e1696690b8db"
+                },
+                {
+                  "const": "op-10bc7c209ad6e527f471832a"
+                },
+                {
+                  "const": "op-368d754d6a1ef2f1777984a4"
+                }
+              ],
+              "type": "array"
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python graphics-object construction with the existing renderer fallback on supported hosts."
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "platformAndFallback",
+            "benchmarkLadder"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "benchmarkLadder": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "fresh-process cold plus seven warm samples"
+                },
+                {
+                  "const": "all supported native platforms"
+                }
+              ],
+              "type": "array"
+            },
+            "deliverable": {
+              "const": "Canonical registration, strict typing, full differential oracle, deterministic resource receipts, and platform capability evidence."
+            },
+            "dependsOn": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": "riemann-map-numerical-core"
+                },
+                {
+                  "const": "riemann-plot-integration"
+                }
+              ],
+              "type": "array"
+            },
+            "effortBandPersonDays": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 3
+                },
+                {
+                  "const": 6
+                }
+              ],
+              "type": "array"
+            },
+            "exitCriteria": {
+              "const": "All 15 operations pass exact/toleranced Sage oracles and resource caps on native Windows x64, Linux x64/arm64, and macOS arm64."
+            },
+            "id": {
+              "const": "cross-platform-differential-integration"
+            },
+            "operationIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "type": "array"
+            },
+            "platformAndFallback": {
+              "const": "Ordinary Python remains mandatory; unavailable acceleration is a named capability with tested correct fallback."
+            }
+          },
+          "required": [
+            "id",
+            "operationIds",
+            "dependsOn",
+            "effortBandPersonDays",
+            "deliverable",
+            "exitCriteria",
+            "platformAndFallback",
+            "benchmarkLadder"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "clusterId",
+    "disposition",
+    "decision",
+    "summary",
+    "providerConclusion",
+    "acceptedLimitations",
+    "workPackages",
+    "scopeReceipt",
+    "measurementReceipts",
+    "generatorReceipts",
+    "resourceConclusion",
+    "gates"
+  ],
+  "type": "object"
+}

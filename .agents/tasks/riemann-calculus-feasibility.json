@@ -1,0 +1,43 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "riemann-calculus-feasibility",
+  "title": "Riemann Calculus Feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve every frozen clu-002178 Sage calculus Riemann operation with pinned Sage 10.9 semantic, provider, deterministic workload, and resource evidence; implement only if the complete surface is correct and portable, otherwise deliver a fail-closed bounded-feasibility assessment partitioned into finite closed work packages",
+  "base_commit": "77089a2187e9f36b807d51acc33e0451849894d3",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-002178/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 frozen clu-002178 corpus and sage.calculus.riemann"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned Sage 10.9 exact API and deterministic behavior",
+      "Independent mathematical invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

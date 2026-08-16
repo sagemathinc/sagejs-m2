@@ -1,0 +1,199 @@
+{
+  "acceptedLimitations": [
+    "The oracle and benchmark use a deterministic unit-circle map and small helper arrays, not difficult or multiply connected regions.",
+    "The benchmark measures Sage 10.9 Linux x64 only; implementation platform receipts remain a later gate.",
+    "The provider observation cannot exclude in-process PARI, GAP, or Singular calls."
+  ],
+  "clusterId": "clu-002178",
+  "decision": "not-a-sound-portable-leaf",
+  "disposition": "bounded-feasibility",
+  "gates": {
+    "all15SignaturesCaptured": true,
+    "benchmarkBounded": true,
+    "exactFrozenScope": true,
+    "independentInvariantsPass": true,
+    "operationPartitionExact": true,
+    "packageDependenciesClosed": true,
+    "partialImplementationRejected": true,
+    "prerequisiteGapDerived": true,
+    "providerLimitationExplicit": true,
+    "sageSourcePinned": true
+  },
+  "generatorReceipts": {
+    "assessment.source.json": {
+      "bytes": 5241,
+      "path": "assessment.source.json",
+      "sha256": "bd8e6a656af12c60baa9653585595d292cbd0cb37d188c82c181cd9bc6cac228"
+    },
+    "audit_prerequisites.py": {
+      "bytes": 1865,
+      "path": "audit_prerequisites.py",
+      "sha256": "a86a17a623574daaf0738dc00a47b7dd4bff2f8b0a285e31033083b114bb3522"
+    },
+    "benchmark_sage_10_9.py": {
+      "bytes": 1885,
+      "path": "benchmark_sage_10_9.py",
+      "sha256": "e743eb9ab2c91609fcff3cdbddb13e21cad490a10b92cbe85d95e53436ac96c7"
+    },
+    "capture_sage_10_9.py": {
+      "bytes": 4984,
+      "path": "capture_sage_10_9.py",
+      "sha256": "ec8b33fa837056ba7591280a31d157eb0931e3e8009a6d08a5803c39c19d74ff"
+    },
+    "generate_scope.py": {
+      "bytes": 2917,
+      "path": "generate_scope.py",
+      "sha256": "a47db59b2a99e24a250029a489deec5b47ba096c3f6a285b7a1e5ae496b23402"
+    },
+    "measure_providers.py": {
+      "bytes": 2278,
+      "path": "measure_providers.py",
+      "sha256": "cf94f7d0113a528317179ad11fafee67939f77bf1fb0c4fa6d7563872025d180"
+    }
+  },
+  "measurementReceipts": {
+    "benchmark-sage-10.9.json": {
+      "bytes": 2003,
+      "path": "benchmark-sage-10.9.json",
+      "sha256": "5c67787abe660deba3606a5c22707154e2ec09e1c271e27b4601a1cba80fb5a8"
+    },
+    "prerequisite-audit.json": {
+      "bytes": 1047,
+      "path": "prerequisite-audit.json",
+      "sha256": "7ce435d84f48e470a199f6f80e6b48838c7e70b7636bc8149fd2b7c52ef6f564"
+    },
+    "provider-measurement.json": {
+      "bytes": 1716,
+      "path": "provider-measurement.json",
+      "sha256": "1d85c5caf0b3a8dd09a48786000d29ff6f1637b089a508e896e74cac0bfa36b0"
+    },
+    "sage-10.9-oracle.json": {
+      "bytes": 4184,
+      "path": "sage-10.9-oracle.json",
+      "sha256": "107e9b558d6eea26239439b85245f8d6c6861556b698981334e402cd3f2e42b7"
+    }
+  },
+  "providerConclusion": "No provider child process was observed. In-process provider calls were not measured, so provider independence remains unresolved.",
+  "resourceConclusion": {
+    "largestCollocationPoints": 64,
+    "largestMaximumNanoseconds": 1179240,
+    "processMaximumRssKiB": 232644
+  },
+  "schemaVersion": 1,
+  "scopeReceipt": {
+    "bytes": 14000,
+    "path": "scope.json",
+    "sha256": "ac1f9096559565c081b30269b71f57bc2909a1af5f31fd93ada44fff73cd02ae"
+  },
+  "summary": "The 15-operation Cython/Numpy Riemann-map surface is numerically tractable but cannot be implemented faithfully as a leaf: Sage.js lacks the canonical calculus module, a compatible multidimensional dense-array contract, numerical quadrature and spline prerequisites, and the selected plotting object protocol.",
+  "workPackages": [
+    {
+      "benchmarkLadder": [
+        "array grids 8x8 through 512x512",
+        "dense complex solves of order 8 through 256"
+      ],
+      "deliverable": "Canonical multidimensional complex/float arrays, slicing, broadcasting, dot/solve, derivative grids, quadrature, spline, and calculus publication contracts.",
+      "dependsOn": [],
+      "effortBandPersonDays": [
+        4,
+        8
+      ],
+      "exitCriteria": "Native Windows x64, Linux x64/arm64, and macOS arm64 pass array layout, linear solve, quadrature, and spline differential fixtures without a whole-CAS runtime.",
+      "id": "portable-array-calculus-foundation",
+      "operationIds": [],
+      "platformAndFallback": "Ordinary Python semantic fallback on every host; optional acceleration must retain the same tested path."
+    },
+    {
+      "benchmarkLadder": [
+        "3x3, 32x32, 256x256, 1024x1024 complex grids",
+        "ellipse series lengths 1, 10, 100, 1000"
+      ],
+      "deliverable": "Derivative, RGB/spiderweb, ellipse boundary, Cauchy-kernel, and analytic-interior helpers with exact validation and array semantics.",
+      "dependsOn": [
+        "portable-array-calculus-foundation"
+      ],
+      "effortBandPersonDays": [
+        3,
+        6
+      ],
+      "exitCriteria": "All helper signatures, representative errors, numeric tolerances, shapes, dtypes, and independent range/analyticity invariants match Sage 10.9.",
+      "id": "analytic-and-color-helpers",
+      "operationIds": [
+        "op-1e1b62316cc3e05468055b2e",
+        "op-24a1347c5b6108a06d4f4e22",
+        "op-42c027445ae8b9ece0a72380",
+        "op-863d9d6ea51f84442f2e9747",
+        "op-c0e7c43273293a2b15c0c3fb",
+        "op-fc897875de38bc712084f727"
+      ],
+      "platformAndFallback": "Ordinary Python loops and arrays are the portable fallback; no required native dependency."
+    },
+    {
+      "benchmarkLadder": [
+        "collocation N=8,16,32,64,128,256",
+        "one, two, and four boundary components"
+      ],
+      "deliverable": "Szeg\u0151-kernel construction, theta correspondence, forward/inverse mapping, and grid evaluation for interior, exterior, and multiply connected domains.",
+      "dependsOn": [
+        "portable-array-calculus-foundation",
+        "analytic-and-color-helpers"
+      ],
+      "effortBandPersonDays": [
+        8,
+        16
+      ],
+      "exitCriteria": "Constructor validation, cached state, boundary orientation, interior/exterior and Ahlfors cases, round trips, and accuracy ladders agree with Sage 10.9.",
+      "id": "riemann-map-numerical-core",
+      "operationIds": [
+        "op-6d04945cdea098fc97f85d91",
+        "op-df51d478204714617eea8e9b",
+        "op-8163fab752240141f60fa779",
+        "op-c2dc9d932627e33875c0e515",
+        "op-36ad664b62b20d246bc02993",
+        "op-f23e34525a1c686863ccaee5"
+      ],
+      "platformAndFallback": "Ordinary Python reference implementation over the portable array/solve contract; accelerated kernels remain optional."
+    },
+    {
+      "benchmarkLadder": [
+        "plot grids 12, 50, 100, 400",
+        "spokes/circles 4/2 through 32/8"
+      ],
+      "deliverable": "Boundary, colored, and spiderweb plot methods using canonical Sage.js graphics primitives and option semantics.",
+      "dependsOn": [
+        "riemann-map-numerical-core"
+      ],
+      "effortBandPersonDays": [
+        3,
+        7
+      ],
+      "exitCriteria": "Primitive counts, ranges, colors, options, multiply-connected behavior, and exterior restrictions match frozen Sage fixtures.",
+      "id": "riemann-plot-integration",
+      "operationIds": [
+        "op-0f1216da1744e1696690b8db",
+        "op-10bc7c209ad6e527f471832a",
+        "op-368d754d6a1ef2f1777984a4"
+      ],
+      "platformAndFallback": "Ordinary Python graphics-object construction with the existing renderer fallback on supported hosts."
+    },
+    {
+      "benchmarkLadder": [
+        "fresh-process cold plus seven warm samples",
+        "all supported native platforms"
+      ],
+      "deliverable": "Canonical registration, strict typing, full differential oracle, deterministic resource receipts, and platform capability evidence.",
+      "dependsOn": [
+        "riemann-map-numerical-core",
+        "riemann-plot-integration"
+      ],
+      "effortBandPersonDays": [
+        3,
+        6
+      ],
+      "exitCriteria": "All 15 operations pass exact/toleranced Sage oracles and resource caps on native Windows x64, Linux x64/arm64, and macOS arm64.",
+      "id": "cross-platform-differential-integration",
+      "operationIds": [],
+      "platformAndFallback": "Ordinary Python remains mandatory; unavailable acceleration is a named capability with tested correct fallback."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-002178",
+  "disposition": "bounded-feasibility",
+  "decision": "not-a-sound-portable-leaf",
+  "summary": "The 15-operation Cython/Numpy Riemann-map surface is numerically tractable but cannot be implemented faithfully as a leaf: Sage.js lacks the canonical calculus module, a compatible multidimensional dense-array contract, numerical quadrature and spline prerequisites, and the selected plotting object protocol.",
+  "providerConclusion": "No provider child process was observed. In-process provider calls were not measured, so provider independence remains unresolved.",
+  "acceptedLimitations": [
+    "The oracle and benchmark use a deterministic unit-circle map and small helper arrays, not difficult or multiply connected regions.",
+    "The benchmark measures Sage 10.9 Linux x64 only; implementation platform receipts remain a later gate.",
+    "The provider observation cannot exclude in-process PARI, GAP, or Singular calls."
+  ],
+  "workPackages": [
+    {
+      "id": "portable-array-calculus-foundation",
+      "operationIds": [],
+      "dependsOn": [],
+      "effortBandPersonDays": [4, 8],
+      "deliverable": "Canonical multidimensional complex/float arrays, slicing, broadcasting, dot/solve, derivative grids, quadrature, spline, and calculus publication contracts.",
+      "exitCriteria": "Native Windows x64, Linux x64/arm64, and macOS arm64 pass array layout, linear solve, quadrature, and spline differential fixtures without a whole-CAS runtime.",
+      "platformAndFallback": "Ordinary Python semantic fallback on every host; optional acceleration must retain the same tested path.",
+      "benchmarkLadder": ["array grids 8x8 through 512x512", "dense complex solves of order 8 through 256"]
+    },
+    {
+      "id": "analytic-and-color-helpers",
+      "operationIds": ["op-1e1b62316cc3e05468055b2e", "op-24a1347c5b6108a06d4f4e22", "op-42c027445ae8b9ece0a72380", "op-863d9d6ea51f84442f2e9747", "op-c0e7c43273293a2b15c0c3fb", "op-fc897875de38bc712084f727"],
+      "dependsOn": ["portable-array-calculus-foundation"],
+      "effortBandPersonDays": [3, 6],
+      "deliverable": "Derivative, RGB/spiderweb, ellipse boundary, Cauchy-kernel, and analytic-interior helpers with exact validation and array semantics.",
+      "exitCriteria": "All helper signatures, representative errors, numeric tolerances, shapes, dtypes, and independent range/analyticity invariants match Sage 10.9.",
+      "platformAndFallback": "Ordinary Python loops and arrays are the portable fallback; no required native dependency.",
+      "benchmarkLadder": ["3x3, 32x32, 256x256, 1024x1024 complex grids", "ellipse series lengths 1, 10, 100, 1000"]
+    },
+    {
+      "id": "riemann-map-numerical-core",
+      "operationIds": ["op-6d04945cdea098fc97f85d91", "op-df51d478204714617eea8e9b", "op-8163fab752240141f60fa779", "op-c2dc9d932627e33875c0e515", "op-36ad664b62b20d246bc02993", "op-f23e34525a1c686863ccaee5"],
+      "dependsOn": ["portable-array-calculus-foundation", "analytic-and-color-helpers"],
+      "effortBandPersonDays": [8, 16],
+      "deliverable": "Szegő-kernel construction, theta correspondence, forward/inverse mapping, and grid evaluation for interior, exterior, and multiply connected domains.",
+      "exitCriteria": "Constructor validation, cached state, boundary orientation, interior/exterior and Ahlfors cases, round trips, and accuracy ladders agree with Sage 10.9.",
+      "platformAndFallback": "Ordinary Python reference implementation over the portable array/solve contract; accelerated kernels remain optional.",
+      "benchmarkLadder": ["collocation N=8,16,32,64,128,256", "one, two, and four boundary components"]
+    },
+    {
+      "id": "riemann-plot-integration",
+      "operationIds": ["op-0f1216da1744e1696690b8db", "op-10bc7c209ad6e527f471832a", "op-368d754d6a1ef2f1777984a4"],
+      "dependsOn": ["riemann-map-numerical-core"],
+      "effortBandPersonDays": [3, 7],
+      "deliverable": "Boundary, colored, and spiderweb plot methods using canonical Sage.js graphics primitives and option semantics.",
+      "exitCriteria": "Primitive counts, ranges, colors, options, multiply-connected behavior, and exterior restrictions match frozen Sage fixtures.",
+      "platformAndFallback": "Ordinary Python graphics-object construction with the existing renderer fallback on supported hosts.",
+      "benchmarkLadder": ["plot grids 12, 50, 100, 400", "spokes/circles 4/2 through 32/8"]
+    },
+    {
+      "id": "cross-platform-differential-integration",
+      "operationIds": [],
+      "dependsOn": ["riemann-map-numerical-core", "riemann-plot-integration"],
+      "effortBandPersonDays": [3, 6],
+      "deliverable": "Canonical registration, strict typing, full differential oracle, deterministic resource receipts, and platform capability evidence.",
+      "exitCriteria": "All 15 operations pass exact/toleranced Sage oracles and resource caps on native Windows x64, Linux x64/arm64, and macOS arm64.",
+      "platformAndFallback": "Ordinary Python remains mandatory; unavailable acceleration is a named capability with tested correct fallback.",
+      "benchmarkLadder": ["fresh-process cold plus seven warm samples", "all supported native platforms"]
+    }
+  ]
+}

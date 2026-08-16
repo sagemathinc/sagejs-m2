@@ -1,0 +1,136 @@
+{
+  "authority": {
+    "captureScriptSha256": "ec8b33fa837056ba7591280a31d157eb0931e3e8009a6d08a5803c39c19d74ff",
+    "python": "3.12.13",
+    "release": "Sage 10.9",
+    "sourceBytes": 59262,
+    "sourcePath": "/home/user/repos/sage-10.9/src/sage/calculus/riemann.pyx",
+    "sourceSha256": "ed0a8d5ae6143cb6ba59c3d56ae4e010d74924c3c1a7a33a52a5db1c349b4b6b"
+  },
+  "constructionNanoseconds": 741720,
+  "independentInvariants": {
+    "all15Signatures": true,
+    "derivativeShapesShrinkByTwo": true,
+    "inverseRoundTripBelow5eMinus3": true,
+    "rgbInUnitCube": true,
+    "thetaMonotone": true,
+    "unitCircleMapBelow5eMinus3": true
+  },
+  "outputs": {
+    "analyticBoundary": 0.11321792206163855,
+    "analyticInterior": [
+      0.1234394874781899,
+      0.23868353435699802
+    ],
+    "cauchyKernel": [
+      -0.5841364059971198,
+      0.5948650858950795
+    ],
+    "derivatives": {
+      "dr": {
+        "dtype": "float64",
+        "maximum": 1.1687697241971349,
+        "minimum": 0.707202452403826,
+        "sha256Rounded12": "64844025e6507c0ff436578564bb061e6ebcaddb146cf0184563b515a9545eda",
+        "shape": [
+          7,
+          7
+        ]
+      },
+      "dtheta": {
+        "dtype": "float64",
+        "maximum": 25534.432160570246,
+        "minimum": 0.9606655569802347,
+        "sha256Rounded12": "4c83f0ded0f1fd497a571cbca0d198b4c099a2074df20a815ecfe285c2848241",
+        "shape": [
+          7,
+          7
+        ]
+      }
+    },
+    "grid": {
+      "dtype": "complex128",
+      "maximum": 8.37925939959102,
+      "minimum": -8.430366205713621,
+      "sha256Rounded12": "8f17ae600998eee5c2a32d2d976888d5402f511d327013dd554a6231c9e6cd83",
+      "shape": [
+        9,
+        9
+      ]
+    },
+    "inverseRiemannMap": [
+      0.2500101073218232,
+      0.10001399451590413
+    ],
+    "plotPrimitiveCounts": {
+      "boundaries": 1,
+      "colored": 1,
+      "spiderweb": 7
+    },
+    "repr": "<sage.calculus.riemann.Riemann_Map object at 0x70123e3fb030>",
+    "rgb": {
+      "dtype": "float64",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "sha256Rounded12": "eb8b6215a6b5a9fc67c5339a5b4ebfebb4a1ccfaf9bf1645fcaf7ccd058317c5",
+      "shape": [
+        3,
+        3,
+        3
+      ]
+    },
+    "riemannMap": [
+      0.2500100705825391,
+      0.10001399504827936
+    ],
+    "spiderweb": {
+      "dtype": "float64",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "sha256Rounded12": "fcd8814c427d5a046bbb8a9b77fa8ce63ad0bb001c5cc208e0e5ff75acc8d523",
+      "shape": [
+        3,
+        3,
+        3
+      ]
+    },
+    "szego": {
+      "dtype": "complex128",
+      "maximum": 5.890548725480862,
+      "minimum": 1.953124999684317e-06,
+      "sha256Rounded12": "974c4892689812bb4cd822050b663e4e07ce88050961b40e16ebaa96976ba453",
+      "shape": [
+        16,
+        2
+      ]
+    },
+    "theta": {
+      "dtype": "float64",
+      "maximum": 6.2832478071795865,
+      "minimum": 6.25e-05,
+      "sha256Rounded12": "44ef45d7e170d8d5cf66d5b34a8664de4b59e2161770b2a43df3083bfb90876f",
+      "shape": [
+        17,
+        2
+      ]
+    }
+  },
+  "schemaVersion": 1,
+  "signatures": {
+    "Riemann_Map": "(fs, fprimes, a, N=500, ncorners=4, opp=False, exterior=False)",
+    "Riemann_Map.compute_on_grid": "(self, plot_range, x_points)",
+    "Riemann_Map.get_szego": "(self, boundary=-1, absolute_value=False)",
+    "Riemann_Map.get_theta_points": "(self, boundary=-1)",
+    "Riemann_Map.inverse_riemann_map": "(self, pt)",
+    "Riemann_Map.plot_boundaries": "(self, plotjoined=True, rgbcolor=None, thickness=1)",
+    "Riemann_Map.plot_colored": "(self, plot_range=None, plot_points=100, **options)",
+    "Riemann_Map.plot_spiderweb": "(self, spokes=16, circles=4, pts=32, linescale=0.99, rgbcolor=None, thickness=1, plotjoined=True, withcolor=False, plot_points=200, min_mag=0.001, **options)",
+    "Riemann_Map.riemann_map": "(self, pt)",
+    "analytic_boundary": "(t, n, epsilon)",
+    "analytic_interior": "(z, n, epsilon)",
+    "cauchy_kernel": "(t, args)",
+    "complex_to_rgb": "(z_values)",
+    "complex_to_spiderweb": "(z_values, dr, dtheta, spokes, circles, rgbcolor, thickness, withcolor, min_mag)",
+    "get_derivatives": "(z_values, xstep, ystep)"
+  }
+}
