@@ -31,6 +31,35 @@ def main() -> int:
         schema, format_checker=jsonschema.FormatChecker()
     ).validate(receipt)
 
+    acceptance_review = json.loads((HERE / "acceptance-review.json").read_text())
+    acceptance_schema = json.loads((HERE / "acceptance-review.schema.json").read_text())
+    jsonschema.Draft202012Validator(acceptance_schema).validate(acceptance_review)
+    reviewed_tip = acceptance_review["reviewedTip"]
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", reviewed_tip, "HEAD"],
+        cwd=REPO,
+        check=True,
+    )
+    expected_review_paths = {
+        "docs/sage-compatibility/m2/implementations/clu-001307/check-platform-ci.py",
+        "docs/sage-compatibility/m2/implementations/clu-001307/platform-ci.json",
+        "docs/sage-compatibility/m2/implementations/clu-001307/platform-ci.schema.json",
+        "docs/sage-compatibility/m2/implementations/clu-001307/evidence.json",
+    }
+    review_paths = [item["path"] for item in acceptance_review["artifactReceipts"]]
+    if set(review_paths) != expected_review_paths or len(review_paths) != len(
+        set(review_paths)
+    ):
+        raise RuntimeError("acceptance review artifact set differs")
+    for item in acceptance_review["artifactReceipts"]:
+        data = git("show", f"{reviewed_tip}:{item['path']}", binary=True)
+        if len(data) != item["bytes"]:
+            raise RuntimeError(f"acceptance-review byte count differs: {item['path']}")
+        if hashlib.sha256(data).hexdigest() != item["sha256"]:
+            raise RuntimeError(f"acceptance-review SHA-256 differs: {item['path']}")
+        if git("rev-parse", f"{reviewed_tip}:{item['path']}") != item["gitBlob"]:
+            raise RuntimeError(f"acceptance-review Git blob differs: {item['path']}")
+
     expected_times = {
         "createdAt": "2026-08-16T15:32:49Z",
         "startedAt": "2026-08-16T15:32:49Z",

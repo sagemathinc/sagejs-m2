@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-plot-misc-acceptance-review-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "decision", "reviewer", "reviewedTip", "platformRunId", "mutationTests", "findings", "artifactReceipts"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "artifactKind": {"const": "sagejs-m2-independent-acceptance-review"},
+    "clusterId": {"const": "clu-001307"},
+    "decision": {"const": "approved"},
+    "reviewer": {"const": "/root/review_plot_acceptance"},
+    "reviewedTip": {"const": "98a90c670f1a444c90b4ad1cc20a5bd5cf39621f"},
+    "platformRunId": {"const": 31955976046},
+    "mutationTests": {"const": 40},
+    "findings": {"type": "array", "maxItems": 0},
+    "artifactReceipts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/receipt"}
+    }
+  },
+  "$defs": {
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "gitBlob": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    }
+  }
+}
