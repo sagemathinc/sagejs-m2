@@ -39,6 +39,13 @@ test("Feature and PythonModule match the Sage 10.9 cache and mask protocol", asy
       reprString(oracle.facts.pythonModule.missingReason),
     );
     assert.equal(
+      await repr(
+        session,
+        "PythonModule('m2_missing_parent.m2_missing_child').is_present().reason",
+      ),
+      reprString(oracle.facts.pythonModule.dottedMissingReason),
+    );
+    assert.equal(
       await repr(session, "PythonModule('sys') is PythonModule('sys')"),
       "True",
     );
@@ -270,6 +277,39 @@ test("named interface features and Regina join match the complete M2 oracle", as
       ),
       "False",
     );
+  } finally {
+    await session.close();
+  }
+});
+
+test("JoinFeature inherits unambiguous metadata and rejects ambiguity", async () => {
+  const session = await createSage({ mode: "python" });
+  try {
+    await session.evaluate(
+      [
+        "m2_join_inherited = JoinFeature('m2_join_inherited', (Feature('m2_join_child', spkg='m2-spkg', url='https://example.invalid/m2-join'),))",
+        "m2_join_same = JoinFeature('m2_join_same_metadata', (Feature('m2_join_same_a', spkg='same-spkg', url='same-url'), Feature('m2_join_same_b', spkg='same-spkg', url='same-url')))",
+        "try:",
+        "    JoinFeature('m2_join_conflicting_spkg', (Feature('m2_join_spkg_a', spkg='spkg-a'), Feature('m2_join_spkg_b', spkg='spkg-b')))",
+        "except ValueError as error:",
+        "    m2_join_spkg_error = str(error)",
+        "try:",
+        "    JoinFeature('m2_join_conflicting_url', (Feature('m2_join_url_a', url='url-a'), Feature('m2_join_url_b', url='url-b')))",
+        "except ValueError as error:",
+        "    m2_join_url_error = str(error)",
+        "m2_join_explicit = JoinFeature('m2_join_explicit', (Feature('m2_join_explicit_a', spkg='spkg-a', url='url-a'), Feature('m2_join_explicit_b', spkg='spkg-b', url='url-b')), spkg='join-spkg', url='join-url')",
+      ].join("\n"),
+    );
+
+    const facts = oracle.facts.joinMetadata;
+    assert.equal(await repr(session, "m2_join_inherited.spkg"), reprString(facts.inheritedSpkg));
+    assert.equal(await repr(session, "m2_join_inherited.url"), reprString(facts.inheritedUrl));
+    assert.equal(await repr(session, "m2_join_same.spkg"), reprString(facts.sameSpkg));
+    assert.equal(await repr(session, "m2_join_same.url"), reprString(facts.sameUrl));
+    assert.equal(await repr(session, "m2_join_spkg_error"), reprString(facts.conflictingSpkgError));
+    assert.equal(await repr(session, "m2_join_url_error"), reprString(facts.conflictingUrlError));
+    assert.equal(await repr(session, "m2_join_explicit.spkg"), reprString(facts.explicitSpkg));
+    assert.equal(await repr(session, "m2_join_explicit.url"), reprString(facts.explicitUrl));
   } finally {
     await session.close();
   }

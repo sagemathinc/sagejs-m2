@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-interface-feature-benchmark",
+  "clusterId": "clu-003998",
+  "host": "compute-vm",
+  "platform": "linux-x64",
+  "nodeVersion": "v26.5.1",
+  "workload": {
+    "operation": "cached PythonModule('sys').is_present()",
+    "samplesPerRung": 5,
+    "rungs": [
+      {
+        "repetitions": 1,
+        "samplesNanoseconds": [
+          27356490,
+          12814349,
+          10120660,
+          9502190,
+          9902180
+        ],
+        "medianNanoseconds": 10120660,
+        "allPresent": true
+      },
+      {
+        "repetitions": 10,
+        "samplesNanoseconds": [
+          9309040,
+          9003180,
+          9221470,
+          9931460,
+          8495570
+        ],
+        "medianNanoseconds": 9221470,
+        "allPresent": true
+      },
+      {
+        "repetitions": 100,
+        "samplesNanoseconds": [
+          9155230,
+          9138970,
+          10755020,
+          10152160,
+          10259060
+        ],
+        "medianNanoseconds": 10152160,
+        "allPresent": true
+      },
+      {
+        "repetitions": 1000,
+        "samplesNanoseconds": [
+          15050799,
+          13895660,
+          16518630,
+          15431160,
+          13314870
+        ],
+        "medianNanoseconds": 15050799,
+        "allPresent": true
+      },
+      {
+        "repetitions": 10000,
+        "samplesNanoseconds": [
+          53016899,
+          51926209,
+          49325089,
+          49695460,
+          49588779
+        ],
+        "medianNanoseconds": 49695460,
+        "allPresent": true
+      }
+    ]
+  },
+  "invariantSha256": "67fe8e2d206816574a5f783a6f5fccade533cc65686104f300d863bd7ce3a937",
+  "processMaxRssBytes": 241180672
+}
