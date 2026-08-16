@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-puiseux-platform-ci-receipt",
+  "clusterId": "clu-004868",
+  "provider": "github-actions",
+  "repository": "sagemathinc/sagejs",
+  "workflowPath": ".github/workflows/m2-puiseux-series.yml",
+  "apiEvidence": {
+    "run": "https://api.github.com/repos/sagemathinc/sagejs/actions/runs/31968592435",
+    "jobs": "https://api.github.com/repos/sagemathinc/sagejs/actions/runs/31968592435/jobs"
+  },
+  "run": {
+    "id": 31968592435,
+    "number": 4,
+    "event": "push",
+    "headBranch": "agent/sage-compatibility-m2-pilot",
+    "headSha": "3677a6fe3041d471cee8e817f0b3a2c2ac9c1591",
+    "name": "M2 Puiseux series platform validation",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435",
+    "createdAt": "2026-08-16T19:46:47Z",
+    "startedAt": "2026-08-16T19:46:47Z",
+    "updatedAt": "2026-08-16T19:55:50Z"
+  },
+  "semanticReview": {
+    "reviewerRole": "independent-implementation-reviewer",
+    "decision": "accepted",
+    "reviewedTip": "810859b76eaec2d8a46810a6724a10a0fb124f56",
+    "reviewReceiptCommit": "d6a1ca434d06472f5638221a53e57480fe0163e2",
+    "reviewReceiptPath": "docs/sage-compatibility/m2/feasibility/clu-004868/review-receipt.json"
+  },
+  "integration": {
+    "integratedImplementationCommit": "b5629189bf2082d955358fdb7ff551cabad96176",
+    "runHeadCommit": "3677a6fe3041d471cee8e817f0b3a2c2ac9c1591",
+    "integrationTip": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931"
+  },
+  "platformAcceptance": {
+    "decision": "accepted",
+    "reviewer": "/root/m2_clu_002494",
+    "reviewedCandidate": "778c2ab26e62f98d3b908afeaf636f9bed30912e",
+    "verdict": "APPROVE corrected Puiseux platform-acceptance candidate exact SHA 778c2ab26e62f98d3b908afeaf636f9bed30912e. Exact delta only removes the two flagged EOF blank lines and adds repo-root test import hardening; receipt/schema parsed semantics unchanged. Checker passes; both repo-root and discovery unittests 7/7; full f6ff66fe..tip diff-check and parallel:check pass. Prior substantive live run, tuple, ancestry/immutability, schema/FormatChecker, and adversarial review remains valid; no blockers."
+  },
+  "jobs": [
+    {
+      "platform": "linux-arm64",
+      "runnerLabel": "ubuntu-24.04-arm",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "id": 95217418403,
+      "name": "Puiseux series (linux-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418403",
+      "startedAt": "2026-08-16T19:46:51Z",
+      "completedAt": "2026-08-16T19:52:08Z",
+      "requiredSteps": [
+        {
+          "number": 11,
+          "name": "Build current source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:47:56Z",
+          "completedAt": "2026-08-16T19:51:29Z"
+        },
+        {
+          "number": 12,
+          "name": "Validate strict mathematical source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:51:29Z",
+          "completedAt": "2026-08-16T19:51:44Z"
+        },
+        {
+          "number": 13,
+          "name": "Run Puiseux and power-series differential tests",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:51:44Z",
+          "completedAt": "2026-08-16T19:51:57Z"
+        },
+        {
+          "number": 14,
+          "name": "Verify exact Puiseux evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:51:57Z",
+          "completedAt": "2026-08-16T19:52:01Z"
+        },
+        {
+          "number": 15,
+          "name": "Verify package ownership and architecture budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:52:01Z",
+          "completedAt": "2026-08-16T19:52:06Z"
+        }
+      ]
+    },
+    {
+      "platform": "linux-x64",
+      "runnerLabel": "ubuntu-24.04",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "id": 95217418383,
+      "name": "Puiseux series (linux-x64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418383",
+      "startedAt": "2026-08-16T19:46:50Z",
+      "completedAt": "2026-08-16T19:52:48Z",
+      "requiredSteps": [
+        {
+          "number": 11,
+          "name": "Build current source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:48:00Z",
+          "completedAt": "2026-08-16T19:52:02Z"
+        },
+        {
+          "number": 12,
+          "name": "Validate strict mathematical source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:52:02Z",
+          "completedAt": "2026-08-16T19:52:18Z"
+        },
+        {
+          "number": 13,
+          "name": "Run Puiseux and power-series differential tests",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:52:18Z",
+          "completedAt": "2026-08-16T19:52:34Z"
+        },
+        {
+          "number": 14,
+          "name": "Verify exact Puiseux evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:52:34Z",
+          "completedAt": "2026-08-16T19:52:38Z"
+        },
+        {
+          "number": 15,
+          "name": "Verify package ownership and architecture budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:52:38Z",
+          "completedAt": "2026-08-16T19:52:44Z"
+        }
+      ]
+    },
+    {
+      "platform": "macos-arm64",
+      "runnerLabel": "macos-14",
+      "labels": [
+        "macos-14"
+      ],
+      "id": 95217418342,
+      "name": "Puiseux series (macos-arm64)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418342",
+      "startedAt": "2026-08-16T19:46:50Z",
+      "completedAt": "2026-08-16T19:51:13Z",
+      "requiredSteps": [
+        {
+          "number": 11,
+          "name": "Build current source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:47:47Z",
+          "completedAt": "2026-08-16T19:50:39Z"
+        },
+        {
+          "number": 12,
+          "name": "Validate strict mathematical source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:50:39Z",
+          "completedAt": "2026-08-16T19:50:52Z"
+        },
+        {
+          "number": 13,
+          "name": "Run Puiseux and power-series differential tests",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:50:52Z",
+          "completedAt": "2026-08-16T19:51:03Z"
+        },
+        {
+          "number": 14,
+          "name": "Verify exact Puiseux evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:51:03Z",
+          "completedAt": "2026-08-16T19:51:06Z"
+        },
+        {
+          "number": 15,
+          "name": "Verify package ownership and architecture budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:51:06Z",
+          "completedAt": "2026-08-16T19:51:09Z"
+        }
+      ]
+    },
+    {
+      "platform": "windows-x64-native",
+      "runnerLabel": "windows-2025",
+      "labels": [
+        "windows-2025"
+      ],
+      "id": 95217418407,
+      "name": "Puiseux series (windows-x64-native)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418407",
+      "startedAt": "2026-08-16T19:46:49Z",
+      "completedAt": "2026-08-16T19:55:49Z",
+      "requiredSteps": [
+        {
+          "number": 11,
+          "name": "Build current source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:50:07Z",
+          "completedAt": "2026-08-16T19:54:29Z"
+        },
+        {
+          "number": 12,
+          "name": "Validate strict mathematical source",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:54:29Z",
+          "completedAt": "2026-08-16T19:54:46Z"
+        },
+        {
+          "number": 13,
+          "name": "Run Puiseux and power-series differential tests",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:54:46Z",
+          "completedAt": "2026-08-16T19:55:03Z"
+        },
+        {
+          "number": 14,
+          "name": "Verify exact Puiseux evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:55:03Z",
+          "completedAt": "2026-08-16T19:55:09Z"
+        },
+        {
+          "number": 15,
+          "name": "Verify package ownership and architecture budgets",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-08-16T19:55:09Z",
+          "completedAt": "2026-08-16T19:55:16Z"
+        }
+      ]
+    }
+  ],
+  "requiredSteps": [
+    {
+      "number": 11,
+      "name": "Build current source"
+    },
+    {
+      "number": 12,
+      "name": "Validate strict mathematical source"
+    },
+    {
+      "number": 13,
+      "name": "Run Puiseux and power-series differential tests"
+    },
+    {
+      "number": 14,
+      "name": "Verify exact Puiseux evidence"
+    },
+    {
+      "number": 15,
+      "name": "Verify package ownership and architecture budgets"
+    }
+  ],
+  "testedFileReceipts": [
+    {
+      "path": ".github/workflows/m2-puiseux-series.yml",
+      "bytes": 3777,
+      "sha256": "bc0f22dd184300ff8dbc36b4ac7909a0154f7f0e9298d0b43f96c34d551ad5f6",
+      "gitBlob": "56fd7c8459fbe8e09905c4290b5594a056b82d48"
+    },
+    {
+      "path": "architecture/package-graph.json",
+      "bytes": 13328,
+      "sha256": "d12d196523d9d7339687554fa1a4980a839c0d4929676632fe8b7c4a4939b508",
+      "gitBlob": "304baf044a8b980516177f5b28ffc573037b40d8"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/README.md",
+      "bytes": 1650,
+      "sha256": "2b9e1064c882bc03061e8aa794e126afc1eee11456413553afbc141adb89110a",
+      "gitBlob": "f5dba0baff77e76f2d5e9bdc1874743f75c1de0a"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/assessment.json",
+      "bytes": 26042,
+      "sha256": "e27966f8714a3bc3551c7b93c20189d86a37db4b578202467cdd6d049fbc0852",
+      "gitBlob": "50ac5e36ef67ebd5c93e4c2440e2ee5e1ad89786"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/assessment.schema.json",
+      "bytes": 49696,
+      "sha256": "c05e1bc6fb8db8a9d3b3e370aa1d7798e6376fc39cec12fdfe140145ba556e6a",
+      "gitBlob": "9039cb2f92842a361bd5cfb9a4413f428ccc54ee"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/benchmark_sage.py",
+      "bytes": 2039,
+      "sha256": "e05f1390a90e669f7ee2c857f9a0f31aa829c64095897c236e0a4f347c0bc449",
+      "gitBlob": "734f4610e6e3aac247602c208e775953030f64e9"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/benchmark_workload.py",
+      "bytes": 2422,
+      "sha256": "e9555e5013db29716cd7120c728fe819ffe5bf97174174cbe360f865474fb536",
+      "gitBlob": "8cdaefe9bcc58b062b432227ef81f295a99e5347"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/generate_assessment.py",
+      "bytes": 28340,
+      "sha256": "b9d6249626e020d7d1ae6ccb92394af41906806d041606863128db88ca2fb5b3",
+      "gitBlob": "af791ba302c16738cdf19583529f394ffadb61c3"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/generate_scope.py",
+      "bytes": 8556,
+      "sha256": "c4a40b8a0c2297a49ddd617c5efa1e319421db7874564fa776f39430f879bef5",
+      "gitBlob": "9463ddec04668549bd8fdb606f078311077ee081"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/measure_sage.py",
+      "bytes": 4250,
+      "sha256": "017a88a4bcfeb91afb28d8da0c689485f4441692d902d99c33a8c4d21eac6b81",
+      "gitBlob": "421cb8bef750a87e6080b505ef7d345b23d0bdd2"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/measure_sagejs.cjs",
+      "bytes": 8312,
+      "sha256": "300efffacaed86b98596393b6b1a695b63954000e9d60cbcbb6c151dd4194d31",
+      "gitBlob": "718ca3270c2f5df39141ed210f51693242516f91"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/probe_case.py",
+      "bytes": 7361,
+      "sha256": "da367569b2f684c50121ab22940e18bf434dcd5337226e7f7391eb9fd4ee7225",
+      "gitBlob": "19a44af1228eef5493d40b9687bd9b82e51d0a3a"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/review-receipt.json",
+      "bytes": 3015,
+      "sha256": "b3fd52829104313de0cc2e41cec58b5adf743dff80aef8f54c09d4672aa5e9c4",
+      "gitBlob": "985ddf91f058809b56e08cad14fde8f130bbf17f"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sage-benchmark.json",
+      "bytes": 1502,
+      "sha256": "9dde7e3bb810c0a5a18770e53bb27d28f5d23b8b833a349d3b285060c7734cd5",
+      "gitBlob": "1478ef5696c194916847d5fb47f1a9134784c67d"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sage-measurement.json",
+      "bytes": 5196,
+      "sha256": "704dbe6621e96e3fe09e4e1202b5404c12f16554b8cb8745589caf98f3270809",
+      "gitBlob": "a310aa5121cec9b597557ed3046e79011a9a53ff"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sagejs-measurement.json",
+      "bytes": 26278,
+      "sha256": "400adb7ce72706ba98403e4a230f9a4c7e64fd1245dd2f3d054cbe5a3516237e",
+      "gitBlob": "1c8845aec690449079a5a0ecbb025dce4d678442"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/sagejs-time.txt",
+      "bytes": 880,
+      "sha256": "d668e7de9a6214f87a5c92952c1493a59dbd485c2be4b6421a9e463e226e526c",
+      "gitBlob": "afd39c900f5d28d87b41ea5d0783ebdfd15a34ed"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/scope.json",
+      "bytes": 32149,
+      "sha256": "cbd64d69632c8272100bea35038179fc74bb0782a98e5720a23ee7ee0c00bdec",
+      "gitBlob": "b512fd38be17d62d97739d34960ac70298c0870f"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/semantic-cases.json",
+      "bytes": 2668,
+      "sha256": "e889a4bb1e5084b02c561e97ab57e60a562c879ca035f1608f0fbdb83d3c422d",
+      "gitBlob": "531e9b0cc8568fb33e891fde1d4da317f751fe56"
+    },
+    {
+      "path": "docs/sage-compatibility/m2/feasibility/clu-004868/test_implementation.py",
+      "bytes": 4323,
+      "sha256": "1eb8b0358e1292743cca463984fa5855a87134a4e842bc393a5df19fd5e335ce",
+      "gitBlob": "a4223a0a0c12b3e28d60d7baa32b6e29414d26f1"
+    },
+    {
+      "path": "pyrightconfig.json",
+      "bytes": 5244,
+      "sha256": "82238c48c8d0f1ed697726e67b5da480e07b123c5306a05b69e4152d5bb26656",
+      "gitBlob": "f97493eebbb98b6e01032515f79ae5dd122f6575"
+    },
+    {
+      "path": "src/baselib/series.py",
+      "bytes": 35565,
+      "sha256": "1944d34ba76c9770181191c237913bacc48cb259aac69746ec0cb666d2f9acbb",
+      "gitBlob": "5d367fb6d861fa9fec63756fd57bf33cd575e188"
+    },
+    {
+      "path": "src/lib/sage/rings/puiseux_series_ring.py",
+      "bytes": 23218,
+      "sha256": "fad303ceabc4e85721da5035fd8eec5fc8a5ec65d0b1ca50de90eb1b28585863",
+      "gitBlob": "e018560290c4b835a2063b67180324176f620c29"
+    },
+    {
+      "path": "test/series.cjs",
+      "bytes": 15228,
+      "sha256": "f7dba1c95793c7ee556619da3f8d6f7fe5b22e1891a50f9bb1877779464ef57a",
+      "gitBlob": "c0be16748610c54db634cd451920761e7616c4a3"
+    }
+  ]
+}
