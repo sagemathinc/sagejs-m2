@@ -28,9 +28,9 @@ def main() -> int:
     ).validate(receipt)
 
     expected_times = {
-        "createdAt": "2026-08-16T14:56:27Z",
-        "startedAt": "2026-08-16T14:56:27Z",
-        "updatedAt": "2026-08-16T15:04:57Z",
+        "createdAt": "2026-08-16T15:32:49Z",
+        "startedAt": "2026-08-16T15:32:49Z",
+        "updatedAt": "2026-08-16T15:44:46Z",
     }
     if any(receipt["run"][key] != value for key, value in expected_times.items()):
         raise RuntimeError("platform CI run timestamps differ")
@@ -87,14 +87,24 @@ def main() -> int:
 
     expected_jobs = {
         "Plot misc semantics (linux-x64)": {
-            "id": 95182141648,
-            "startedAt": "2026-08-16T14:56:45Z",
-            "completedAt": "2026-08-16T15:02:21Z",
+            "id": 95186562824,
+            "startedAt": "2026-08-16T15:32:51Z",
+            "completedAt": "2026-08-16T15:38:10Z",
         },
         "Plot misc semantics (windows-x64-native)": {
-            "id": 95182141650,
-            "startedAt": "2026-08-16T14:56:45Z",
-            "completedAt": "2026-08-16T15:04:56Z",
+            "id": 95186562863,
+            "startedAt": "2026-08-16T15:32:55Z",
+            "completedAt": "2026-08-16T15:41:50Z",
+        },
+        "Plot misc semantics (linux-arm64)": {
+            "id": 95186562911,
+            "startedAt": "2026-08-16T15:32:54Z",
+            "completedAt": "2026-08-16T15:44:46Z",
+        },
+        "Plot misc semantics (macos-arm64)": {
+            "id": 95186563043,
+            "startedAt": "2026-08-16T15:32:52Z",
+            "completedAt": "2026-08-16T15:44:11Z",
         },
     }
     expected_steps = {
@@ -126,7 +136,9 @@ def main() -> int:
     evidence = json.loads((HERE / "evidence.json").read_text())
     platform = evidence["platformValidation"]
     linux = platform["linux-x64"]
+    linux_arm = platform["linux-arm64"]
     windows = platform["windows-x64"]
+    macos = platform["macos-arm64"]
     expected_commands = [
         "pnpm test:baselib:strict",
         "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs",
@@ -143,20 +155,29 @@ def main() -> int:
         or windows["jobId"]
         != expected_jobs["Plot misc semantics (windows-x64-native)"]["id"]
         or windows["headCommit"] != head
+        or linux_arm["runId"] != receipt["run"]["id"]
+        or linux_arm["jobId"]
+        != expected_jobs["Plot misc semantics (linux-arm64)"]["id"]
+        or linux_arm["headCommit"] != head
+        or macos["runId"] != receipt["run"]["id"]
+        or macos["jobId"] != expected_jobs["Plot misc semantics (macos-arm64)"]["id"]
+        or macos["headCommit"] != head
     ):
         raise RuntimeError("evidence platform mappings differ from the CI receipt")
     if (
-        platform["linux-arm64"]["status"] != "pending-ci"
-        or platform["macos-arm64"]["status"] != "pending-ci"
-        or evidence["finalDisposition"] != "pending"
-        or evidence["compatibilityAccepted"] is not False
+        linux_arm["status"] != "passed-github-actions"
+        or macos["status"] != "passed-github-actions"
+        or evidence["finalDisposition"] != "accepted-implementation"
+        or evidence["compatibilityAccepted"] is not True
         or evidence["gates"]["exactPlatformCiReceipt"] is not True
         or evidence["gates"]["independentReviewApproved"] is not True
-        or evidence["gates"]["eligibleForFinalDisposition"] is not False
+        or evidence["gates"]["eligibleForFinalDisposition"] is not True
     ):
-        raise RuntimeError("pending platform/final-disposition state differs")
+        raise RuntimeError("accepted platform/final-disposition state differs")
 
-    print("PlotMisc platform CI receipt passed: Linux x64 and native Windows x64")
+    print(
+        "PlotMisc platform CI receipt passed: Linux x64/ARM64, native Windows x64, and macOS ARM64"
+    )
     return 0
 
 

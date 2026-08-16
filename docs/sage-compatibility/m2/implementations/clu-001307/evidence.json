@@ -10,9 +10,9 @@
     "occurrenceCount": 4,
     "workflowId": "workflow-6d937c971a3cb90b7d86f7cb"
   },
-  "progressDisposition": "implementation-complete-platform-validation-pending",
-  "finalDisposition": "pending",
-  "compatibilityAccepted": false,
+  "progressDisposition": "accepted-implementation",
+  "finalDisposition": "accepted-implementation",
+  "compatibilityAccepted": true,
   "implementation": {
     "commit": "a211674cff1b7e03728663e2c2365cdd92ae7494",
     "source": {
@@ -251,11 +251,11 @@
     "required": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64"],
     "linux-x64": {
       "status": "passed-github-actions",
-      "commit": "306c7cb284b383876e44d316c466968033a475d0",
+      "commit": "8c972f21b0c114e024c3c9235739c8a4e0533ad5",
       "host": "GitHub Actions ubuntu-24.04",
-      "runId": 31954166662,
-      "jobId": 95182141648,
-      "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662",
+      "runId": 31955976046,
+      "jobId": 95186562824,
+      "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31955976046",
       "commands": [
         "pnpm test:baselib:strict",
         "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs",
@@ -264,24 +264,26 @@
       ]
     },
     "linux-arm64": {
-      "status": "pending-ci",
-      "runId": null,
-      "runUrl": null,
-      "headCommit": null
+      "status": "passed-github-actions",
+      "runId": 31955976046,
+      "jobId": 95186562911,
+      "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31955976046",
+      "headCommit": "8c972f21b0c114e024c3c9235739c8a4e0533ad5"
     },
     "windows-x64": {
       "status": "passed-native-github-actions",
       "nativeWindowsRequired": true,
-      "runId": 31954166662,
-      "jobId": 95182141650,
-      "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662",
-      "headCommit": "306c7cb284b383876e44d316c466968033a475d0"
+      "runId": 31955976046,
+      "jobId": 95186562863,
+      "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31955976046",
+      "headCommit": "8c972f21b0c114e024c3c9235739c8a4e0533ad5"
     },
     "macos-arm64": {
-      "status": "pending-ci",
-      "runId": null,
-      "runUrl": null,
-      "headCommit": null
+      "status": "passed-github-actions",
+      "runId": 31955976046,
+      "jobId": 95186563043,
+      "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31955976046",
+      "headCommit": "8c972f21b0c114e024c3c9235739c8a4e0533ad5"
     }
   },
   "validation": {
@@ -317,6 +319,6 @@
     "benchmarkTimingComparable": false,
     "exactPlatformCiReceipt": true,
     "independentReviewApproved": true,
-    "eligibleForFinalDisposition": false
+    "eligibleForFinalDisposition": true
   }
 }
