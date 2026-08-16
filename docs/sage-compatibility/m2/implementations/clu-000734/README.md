@@ -35,23 +35,27 @@ polynomial representation.
 | `polynomial` | 3 | implemented |
 | `list` | 3 | implemented |
 | `degree` | 4 | implemented |
-| `valuation` | 5 | implemented, including `+Infinity` for exact zero |
+| `valuation` | 5 | implemented, returning the canonical runtime `Infinity` for exact zero |
 
-The cluster is therefore a bounded partial implementation, not an accepted
-full-compatibility claim. Its remaining gates are explicit: mutable native
-series state, symbolic big-O representation, nested coefficient rings, and
-singular Padé reconstruction. The focused test binds all implemented
-behavior to the Sage 10.9 fixture and asserts the two deliberate bounded
-failures rather than silently dropping information.
+The cluster therefore has the pilot-valid `bounded-feasibility` disposition,
+not an accepted full-compatibility claim. Its remaining gates are explicit,
+finite packages: mutable native series state, symbolic big-O representation,
+nested coefficient rings, 60 singular Padé cube cases, and the non-Linux
+platform matrix. The focused tests bind implemented behavior to Sage 10.9,
+including an exhaustive 243-case Padé fixture, and assert deliberate bounds
+rather than silently dropping information.
 
 ## Reproduction
 
 ```sh
 /path/to/sage-10.9/bin/python capture-sage-10.9.py \
   --check sage-10.9-oracle.json
+/path/to/sage-10.9/bin/python capture-pade-cube-sage-10.9.py \
+  --check pade-cube-sage-10.9.json
 python generate-scope.py --check scope.json
 pnpm build
 node --test test/series.cjs
+node benchmark-reverse.cjs
 pnpm test:baselib:strict
 pnpm test:native
 ```
