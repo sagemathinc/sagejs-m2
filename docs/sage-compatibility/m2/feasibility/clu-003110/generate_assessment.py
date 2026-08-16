@@ -124,6 +124,7 @@ def generate() -> dict[str, Any]:
         for bound in ("low", "high")
     }
     result = dict(source)
+    result["artifactKind"] = "sagejs-m2-bounded-feasibility-assessment"
     result["evidenceReceipts"] = {
         name: receipt(filename)
         for name, filename in {
