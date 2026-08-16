@@ -1,0 +1,2175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2/clu-004868-platform-ci.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "provider",
+    "repository",
+    "workflowPath",
+    "apiEvidence",
+    "run",
+    "semanticReview",
+    "integration",
+    "platformAcceptance",
+    "jobs",
+    "requiredSteps",
+    "testedFileReceipts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "artifactKind": {
+      "type": "string",
+      "const": "sagejs-m2-puiseux-platform-ci-receipt"
+    },
+    "clusterId": {
+      "type": "string",
+      "const": "clu-004868"
+    },
+    "provider": {
+      "type": "string",
+      "const": "github-actions"
+    },
+    "repository": {
+      "type": "string",
+      "const": "sagemathinc/sagejs"
+    },
+    "workflowPath": {
+      "type": "string",
+      "const": ".github/workflows/m2-puiseux-series.yml"
+    },
+    "apiEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run",
+        "jobs"
+      ],
+      "properties": {
+        "run": {
+          "type": "string",
+          "const": "https://api.github.com/repos/sagemathinc/sagejs/actions/runs/31968592435",
+          "format": "uri"
+        },
+        "jobs": {
+          "type": "string",
+          "const": "https://api.github.com/repos/sagemathinc/sagejs/actions/runs/31968592435/jobs",
+          "format": "uri"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number",
+        "event",
+        "headBranch",
+        "headSha",
+        "name",
+        "status",
+        "conclusion",
+        "url",
+        "createdAt",
+        "startedAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "const": 31968592435
+        },
+        "number": {
+          "type": "integer",
+          "const": 4
+        },
+        "event": {
+          "type": "string",
+          "const": "push"
+        },
+        "headBranch": {
+          "type": "string",
+          "const": "agent/sage-compatibility-m2-pilot"
+        },
+        "headSha": {
+          "type": "string",
+          "const": "3677a6fe3041d471cee8e817f0b3a2c2ac9c1591",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "name": {
+          "type": "string",
+          "const": "M2 Puiseux series platform validation"
+        },
+        "status": {
+          "type": "string",
+          "const": "completed"
+        },
+        "conclusion": {
+          "type": "string",
+          "const": "success"
+        },
+        "url": {
+          "type": "string",
+          "const": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "const": "2026-08-16T19:46:47Z",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "const": "2026-08-16T19:46:47Z",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "const": "2026-08-16T19:55:50Z",
+          "format": "date-time"
+        }
+      }
+    },
+    "semanticReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewerRole",
+        "decision",
+        "reviewedTip",
+        "reviewReceiptCommit",
+        "reviewReceiptPath"
+      ],
+      "properties": {
+        "reviewerRole": {
+          "type": "string",
+          "const": "independent-implementation-reviewer"
+        },
+        "decision": {
+          "type": "string",
+          "const": "accepted"
+        },
+        "reviewedTip": {
+          "type": "string",
+          "const": "810859b76eaec2d8a46810a6724a10a0fb124f56",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "reviewReceiptCommit": {
+          "type": "string",
+          "const": "d6a1ca434d06472f5638221a53e57480fe0163e2",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "reviewReceiptPath": {
+          "type": "string",
+          "const": "docs/sage-compatibility/m2/feasibility/clu-004868/review-receipt.json"
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "integratedImplementationCommit",
+        "runHeadCommit",
+        "integrationTip"
+      ],
+      "properties": {
+        "integratedImplementationCommit": {
+          "type": "string",
+          "const": "b5629189bf2082d955358fdb7ff551cabad96176",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "runHeadCommit": {
+          "type": "string",
+          "const": "3677a6fe3041d471cee8e817f0b3a2c2ac9c1591",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "integrationTip": {
+          "type": "string",
+          "const": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "platformAcceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "reviewer",
+        "reviewedCandidate",
+        "verdict"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "const": "pending-independent-review"
+        },
+        "reviewer": {
+          "type": "null"
+        },
+        "reviewedCandidate": {
+          "type": "null"
+        },
+        "verdict": {
+          "type": "null"
+        }
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform",
+            "runnerLabel",
+            "labels",
+            "id",
+            "name",
+            "status",
+            "conclusion",
+            "url",
+            "startedAt",
+            "completedAt",
+            "requiredSteps"
+          ],
+          "properties": {
+            "platform": {
+              "type": "string",
+              "const": "linux-arm64"
+            },
+            "runnerLabel": {
+              "type": "string",
+              "const": "ubuntu-24.04-arm"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "const": "ubuntu-24.04-arm"
+                }
+              ],
+              "items": false
+            },
+            "id": {
+              "type": "integer",
+              "const": 95217418403
+            },
+            "name": {
+              "type": "string",
+              "const": "Puiseux series (linux-arm64)"
+            },
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "conclusion": {
+              "type": "string",
+              "const": "success"
+            },
+            "url": {
+              "type": "string",
+              "const": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418403",
+              "format": "uri"
+            },
+            "startedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:46:51Z",
+              "format": "date-time"
+            },
+            "completedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:52:08Z",
+              "format": "date-time"
+            },
+            "requiredSteps": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 11
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Build current source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:47:56Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:29Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 12
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Validate strict mathematical source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:29Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:44Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 13
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Run Puiseux and power-series differential tests"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:44Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:57Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 14
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify exact Puiseux evidence"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:57Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:01Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 15
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify package ownership and architecture budgets"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:01Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:06Z",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              ],
+              "items": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform",
+            "runnerLabel",
+            "labels",
+            "id",
+            "name",
+            "status",
+            "conclusion",
+            "url",
+            "startedAt",
+            "completedAt",
+            "requiredSteps"
+          ],
+          "properties": {
+            "platform": {
+              "type": "string",
+              "const": "linux-x64"
+            },
+            "runnerLabel": {
+              "type": "string",
+              "const": "ubuntu-24.04"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "const": "ubuntu-24.04"
+                }
+              ],
+              "items": false
+            },
+            "id": {
+              "type": "integer",
+              "const": 95217418383
+            },
+            "name": {
+              "type": "string",
+              "const": "Puiseux series (linux-x64)"
+            },
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "conclusion": {
+              "type": "string",
+              "const": "success"
+            },
+            "url": {
+              "type": "string",
+              "const": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418383",
+              "format": "uri"
+            },
+            "startedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:46:50Z",
+              "format": "date-time"
+            },
+            "completedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:52:48Z",
+              "format": "date-time"
+            },
+            "requiredSteps": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 11
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Build current source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:48:00Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:02Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 12
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Validate strict mathematical source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:02Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:18Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 13
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Run Puiseux and power-series differential tests"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:18Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:34Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 14
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify exact Puiseux evidence"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:34Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:38Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 15
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify package ownership and architecture budgets"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:38Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:52:44Z",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              ],
+              "items": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform",
+            "runnerLabel",
+            "labels",
+            "id",
+            "name",
+            "status",
+            "conclusion",
+            "url",
+            "startedAt",
+            "completedAt",
+            "requiredSteps"
+          ],
+          "properties": {
+            "platform": {
+              "type": "string",
+              "const": "macos-arm64"
+            },
+            "runnerLabel": {
+              "type": "string",
+              "const": "macos-14"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "const": "macos-14"
+                }
+              ],
+              "items": false
+            },
+            "id": {
+              "type": "integer",
+              "const": 95217418342
+            },
+            "name": {
+              "type": "string",
+              "const": "Puiseux series (macos-arm64)"
+            },
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "conclusion": {
+              "type": "string",
+              "const": "success"
+            },
+            "url": {
+              "type": "string",
+              "const": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418342",
+              "format": "uri"
+            },
+            "startedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:46:50Z",
+              "format": "date-time"
+            },
+            "completedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:51:13Z",
+              "format": "date-time"
+            },
+            "requiredSteps": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 11
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Build current source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:47:47Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:50:39Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 12
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Validate strict mathematical source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:50:39Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:50:52Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 13
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Run Puiseux and power-series differential tests"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:50:52Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:03Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 14
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify exact Puiseux evidence"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:03Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:06Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 15
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify package ownership and architecture budgets"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:06Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:51:09Z",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              ],
+              "items": false
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform",
+            "runnerLabel",
+            "labels",
+            "id",
+            "name",
+            "status",
+            "conclusion",
+            "url",
+            "startedAt",
+            "completedAt",
+            "requiredSteps"
+          ],
+          "properties": {
+            "platform": {
+              "type": "string",
+              "const": "windows-x64-native"
+            },
+            "runnerLabel": {
+              "type": "string",
+              "const": "windows-2025"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "const": "windows-2025"
+                }
+              ],
+              "items": false
+            },
+            "id": {
+              "type": "integer",
+              "const": 95217418407
+            },
+            "name": {
+              "type": "string",
+              "const": "Puiseux series (windows-x64-native)"
+            },
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "conclusion": {
+              "type": "string",
+              "const": "success"
+            },
+            "url": {
+              "type": "string",
+              "const": "https://github.com/sagemathinc/sagejs/actions/runs/31968592435/job/95217418407",
+              "format": "uri"
+            },
+            "startedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:46:49Z",
+              "format": "date-time"
+            },
+            "completedAt": {
+              "type": "string",
+              "const": "2026-08-16T19:55:49Z",
+              "format": "date-time"
+            },
+            "requiredSteps": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 11
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Build current source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:50:07Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:54:29Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 12
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Validate strict mathematical source"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:54:29Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:54:46Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 13
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Run Puiseux and power-series differential tests"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:54:46Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:55:03Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 14
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify exact Puiseux evidence"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:55:03Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:55:09Z",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "number",
+                    "name",
+                    "status",
+                    "conclusion",
+                    "startedAt",
+                    "completedAt"
+                  ],
+                  "properties": {
+                    "number": {
+                      "type": "integer",
+                      "const": 15
+                    },
+                    "name": {
+                      "type": "string",
+                      "const": "Verify package ownership and architecture budgets"
+                    },
+                    "status": {
+                      "type": "string",
+                      "const": "completed"
+                    },
+                    "conclusion": {
+                      "type": "string",
+                      "const": "success"
+                    },
+                    "startedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:55:09Z",
+                      "format": "date-time"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "const": "2026-08-16T19:55:16Z",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              ],
+              "items": false
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "requiredSteps": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "name"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer",
+              "const": 11
+            },
+            "name": {
+              "type": "string",
+              "const": "Build current source"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "name"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer",
+              "const": 12
+            },
+            "name": {
+              "type": "string",
+              "const": "Validate strict mathematical source"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "name"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer",
+              "const": 13
+            },
+            "name": {
+              "type": "string",
+              "const": "Run Puiseux and power-series differential tests"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "name"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer",
+              "const": 14
+            },
+            "name": {
+              "type": "string",
+              "const": "Verify exact Puiseux evidence"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "number",
+            "name"
+          ],
+          "properties": {
+            "number": {
+              "type": "integer",
+              "const": 15
+            },
+            "name": {
+              "type": "string",
+              "const": "Verify package ownership and architecture budgets"
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "testedFileReceipts": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": ".github/workflows/m2-puiseux-series.yml"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 3777
+            },
+            "sha256": {
+              "type": "string",
+              "const": "bc0f22dd184300ff8dbc36b4ac7909a0154f7f0e9298d0b43f96c34d551ad5f6",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "56fd7c8459fbe8e09905c4290b5594a056b82d48",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "architecture/package-graph.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 13328
+            },
+            "sha256": {
+              "type": "string",
+              "const": "d12d196523d9d7339687554fa1a4980a839c0d4929676632fe8b7c4a4939b508",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "304baf044a8b980516177f5b28ffc573037b40d8",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/README.md"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 1650
+            },
+            "sha256": {
+              "type": "string",
+              "const": "2b9e1064c882bc03061e8aa794e126afc1eee11456413553afbc141adb89110a",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "f5dba0baff77e76f2d5e9bdc1874743f75c1de0a",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/assessment.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 26042
+            },
+            "sha256": {
+              "type": "string",
+              "const": "e27966f8714a3bc3551c7b93c20189d86a37db4b578202467cdd6d049fbc0852",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "50ac5e36ef67ebd5c93e4c2440e2ee5e1ad89786",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/assessment.schema.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 49696
+            },
+            "sha256": {
+              "type": "string",
+              "const": "c05e1bc6fb8db8a9d3b3e370aa1d7798e6376fc39cec12fdfe140145ba556e6a",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "9039cb2f92842a361bd5cfb9a4413f428ccc54ee",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/benchmark_sage.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 2039
+            },
+            "sha256": {
+              "type": "string",
+              "const": "e05f1390a90e669f7ee2c857f9a0f31aa829c64095897c236e0a4f347c0bc449",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "734f4610e6e3aac247602c208e775953030f64e9",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/benchmark_workload.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 2422
+            },
+            "sha256": {
+              "type": "string",
+              "const": "e9555e5013db29716cd7120c728fe819ffe5bf97174174cbe360f865474fb536",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "8cdaefe9bcc58b062b432227ef81f295a99e5347",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/generate_assessment.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 28340
+            },
+            "sha256": {
+              "type": "string",
+              "const": "b9d6249626e020d7d1ae6ccb92394af41906806d041606863128db88ca2fb5b3",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "af791ba302c16738cdf19583529f394ffadb61c3",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/generate_scope.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 8556
+            },
+            "sha256": {
+              "type": "string",
+              "const": "c4a40b8a0c2297a49ddd617c5efa1e319421db7874564fa776f39430f879bef5",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "9463ddec04668549bd8fdb606f078311077ee081",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/measure_sage.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 4250
+            },
+            "sha256": {
+              "type": "string",
+              "const": "017a88a4bcfeb91afb28d8da0c689485f4441692d902d99c33a8c4d21eac6b81",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "421cb8bef750a87e6080b505ef7d345b23d0bdd2",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/measure_sagejs.cjs"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 8312
+            },
+            "sha256": {
+              "type": "string",
+              "const": "300efffacaed86b98596393b6b1a695b63954000e9d60cbcbb6c151dd4194d31",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "718ca3270c2f5df39141ed210f51693242516f91",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/probe_case.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 7361
+            },
+            "sha256": {
+              "type": "string",
+              "const": "da367569b2f684c50121ab22940e18bf434dcd5337226e7f7391eb9fd4ee7225",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "19a44af1228eef5493d40b9687bd9b82e51d0a3a",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/review-receipt.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 3015
+            },
+            "sha256": {
+              "type": "string",
+              "const": "b3fd52829104313de0cc2e41cec58b5adf743dff80aef8f54c09d4672aa5e9c4",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "985ddf91f058809b56e08cad14fde8f130bbf17f",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/sage-benchmark.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 1502
+            },
+            "sha256": {
+              "type": "string",
+              "const": "9dde7e3bb810c0a5a18770e53bb27d28f5d23b8b833a349d3b285060c7734cd5",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "1478ef5696c194916847d5fb47f1a9134784c67d",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/sage-measurement.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 5196
+            },
+            "sha256": {
+              "type": "string",
+              "const": "704dbe6621e96e3fe09e4e1202b5404c12f16554b8cb8745589caf98f3270809",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "a310aa5121cec9b597557ed3046e79011a9a53ff",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/sagejs-measurement.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 26278
+            },
+            "sha256": {
+              "type": "string",
+              "const": "400adb7ce72706ba98403e4a230f9a4c7e64fd1245dd2f3d054cbe5a3516237e",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "1c8845aec690449079a5a0ecbb025dce4d678442",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/sagejs-time.txt"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 880
+            },
+            "sha256": {
+              "type": "string",
+              "const": "d668e7de9a6214f87a5c92952c1493a59dbd485c2be4b6421a9e463e226e526c",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "afd39c900f5d28d87b41ea5d0783ebdfd15a34ed",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/scope.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 32149
+            },
+            "sha256": {
+              "type": "string",
+              "const": "cbd64d69632c8272100bea35038179fc74bb0782a98e5720a23ee7ee0c00bdec",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "b512fd38be17d62d97739d34960ac70298c0870f",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/semantic-cases.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 2668
+            },
+            "sha256": {
+              "type": "string",
+              "const": "e889a4bb1e5084b02c561e97ab57e60a562c879ca035f1608f0fbdb83d3c422d",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "531e9b0cc8568fb33e891fde1d4da317f751fe56",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "docs/sage-compatibility/m2/feasibility/clu-004868/test_implementation.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 4323
+            },
+            "sha256": {
+              "type": "string",
+              "const": "1eb8b0358e1292743cca463984fa5855a87134a4e842bc393a5df19fd5e335ce",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "a4223a0a0c12b3e28d60d7baa32b6e29414d26f1",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "pyrightconfig.json"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 5244
+            },
+            "sha256": {
+              "type": "string",
+              "const": "82238c48c8d0f1ed697726e67b5da480e07b123c5306a05b69e4152d5bb26656",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "f97493eebbb98b6e01032515f79ae5dd122f6575",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "src/baselib/series.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 35565
+            },
+            "sha256": {
+              "type": "string",
+              "const": "1944d34ba76c9770181191c237913bacc48cb259aac69746ec0cb666d2f9acbb",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "5d367fb6d861fa9fec63756fd57bf33cd575e188",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "src/lib/sage/rings/puiseux_series_ring.py"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 23218
+            },
+            "sha256": {
+              "type": "string",
+              "const": "fad303ceabc4e85721da5035fd8eec5fc8a5ec65d0b1ca50de90eb1b28585863",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "e018560290c4b835a2063b67180324176f620c29",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "bytes",
+            "sha256",
+            "gitBlob"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "test/series.cjs"
+            },
+            "bytes": {
+              "type": "integer",
+              "const": 15228
+            },
+            "sha256": {
+              "type": "string",
+              "const": "f7dba1c95793c7ee556619da3f8d6f7fe5b22e1891a50f9bb1877779464ef57a",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "gitBlob": {
+              "type": "string",
+              "const": "c0be16748610c54db634cd451920761e7616c4a3",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        }
+      ],
+      "items": false
+    }
+  }
+}
+
+
