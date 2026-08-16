@@ -65,6 +65,7 @@ class FinalDispositionTests(unittest.TestCase):
                                 "HEAD",
                                 "--",
                                 path.parent.relative_to(REPO).as_posix(),
+                                ":(exclude)" + path.relative_to(REPO).as_posix(),
                             ],
                             cwd=REPO,
                             check=True,

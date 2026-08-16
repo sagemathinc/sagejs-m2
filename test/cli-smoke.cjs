@@ -336,6 +336,22 @@ const pythonRuntimeFailure = runFailure(
 assert.match(pythonRuntimeFailure.stderr, /piped Python failure/);
 const sageRuntimeFailure = runFailure([], "1/0\n");
 assert.match(sageRuntimeFailure.stderr, /rational division by zero/);
+const sequentialRebinding = spawnSync(process.execPath, [cli], {
+  cwd: root,
+  encoding: "utf8",
+  input: "i\ni = CC(i)\ni == CC.0\n",
+});
+assert.equal(sequentialRebinding.status, 0, sequentialRebinding.stderr);
+assert.equal(sequentialRebinding.stderr, "");
+assert.equal(sequentialRebinding.stdout.trim(), "I\nTrue");
+const comprehensionShadowing = spawnSync(process.execPath, [cli], {
+  cwd: root,
+  encoding: "utf8",
+  input: "x = var('x')\nprint([(x, x + 1) for x in range(2)])\nprint(x)\n",
+});
+assert.equal(comprehensionShadowing.status, 0, comprehensionShadowing.stderr);
+assert.equal(comprehensionShadowing.stderr, "");
+assert.equal(comprehensionShadowing.stdout.trim(), "[(0, 1), (1, 2)]\nx");
 const pythonCompileFailure = runFailure(
   ["--python"],
   "if True print('invalid')\n",

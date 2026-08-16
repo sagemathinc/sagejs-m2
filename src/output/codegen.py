@@ -1006,7 +1006,11 @@ def generate_code():
                             and output.module_control_flow_names[self.name]
                         )
                     ) and (
-                        resolution in ("module", "class-fallback")
+                        (
+                            is_node_type(scope, AST_Toplevel)
+                            and resolution not in ("local", "closure")
+                        )
+                        or resolution in ("module", "class-fallback")
                         or (
                             not resolution
                             and (
