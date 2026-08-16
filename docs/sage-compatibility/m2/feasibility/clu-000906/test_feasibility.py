@@ -46,12 +46,16 @@ class LinearCodePartTwoFeasibilityTests(unittest.TestCase):
         self.assertEqual({row["operationId"] for row in self.oracle["cases"]}, {row["id"] for row in self.scope["operations"]})
         self.assertTrue(all(row["directInvocation"] for row in self.oracle["cases"]))
         self.assertEqual({row["method"] for row in self.oracle["cases"]}, {row["publicName"].rsplit(".", 1)[-1] for row in self.scope["operations"]})
+        self.assertEqual(len(self.oracle["invariants"]), 9)
         self.assertTrue(all(self.oracle["invariants"].values()))
 
     def test_provider_evidence_is_qualified(self) -> None:
         self.assertEqual(self.provider["collector"]["coveredProviders"], ["gap", "pari", "singular"])
         self.assertEqual(self.provider["collector"]["uncoveredProviders"], ["maxima"])
-        self.assertEqual(self.provider["selectedProviderCalls"], {})
+        self.assertLessEqual(len("code-000906"), 15)
+        self.assertEqual(self.provider["traceToken"], "code-000906")
+        self.assertIn(self.provider["traceToken"], self.provider["observedTraceTokens"])
+        self.assertIn("gap", self.provider["selectedProviderCalls"])
 
     def test_prerequisites_force_bounded_result(self) -> None:
         self.assertEqual(self.prerequisites["summary"]["available"], 4)

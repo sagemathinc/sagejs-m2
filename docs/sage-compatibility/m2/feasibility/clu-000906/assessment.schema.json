@@ -105,7 +105,7 @@
           "additionalProperties": false,
           "properties": {
             "sha256": {
-              "const": "83f76e931d65efa981f4b341efb5f3ff35e5ac133f88a86904647cbd0b2ef65d"
+              "const": "6fde10e33e2d27695ce3b857e9df7b6f79338f32f0aab680cff83d72f4bd30b2"
             }
           },
           "required": [
@@ -117,7 +117,7 @@
           "additionalProperties": false,
           "properties": {
             "sha256": {
-              "const": "82ca7b55020c92c9b3086bfb65cf2b5bf663049b319477f8e18c35b127036744"
+              "const": "3339fb81e34c70a122b4a63378b8507739133c7ddb3e0921646fff244969d38f"
             }
           },
           "required": [
@@ -730,7 +730,7 @@
           "const": "GAP, Guava, PARI, Singular, and Maxima are forbidden runtime dependencies. Canonicalization, automorphisms, covering radius, and related behavior require ordinary-Python algorithms or explicit tested capability failures. Maxima is unmeasured by the ELF collector."
         },
         "traces": {
-          "const": "Both the initial selected workflow and focused 24-case oracle record zero selected ELF calls; focused imports record GAP, PARI, and Singular initialization. Zero selected calls do not negate explicit GAP/Guava branches or workloads outside the bounded representatives."
+          "const": "The initial selected workflow records zero selected ELF calls. The focused 24-case oracle records 9,870 GAP and 90 Singular selected calls after an exact native-token round trip, plus 33 PARI and 12 Singular initialization calls. This bounded trace confirms direct provider activity but is not exhaustive for every input family."
         }
       },
       "required": [

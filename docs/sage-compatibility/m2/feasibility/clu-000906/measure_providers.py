@@ -39,7 +39,7 @@ def main() -> int:
         symbols = {row["symbolId"]: row for row in json.loads((interposer / "provider-symbols.json").read_text())}
         raw = temporary / "native.tsv"
         oracle = temporary / "oracle.json"
-        token = "linear-code-part2"
+        token = "code-000906"
         process = subprocess.run(
             [str(prefix / "bin/python"), str(probe), str(oracle), str(args.scope.resolve())],
             cwd=repo,
@@ -53,9 +53,11 @@ def main() -> int:
             raise RuntimeError(process.stderr.decode(errors="replace")[-4000:])
         calls = {"initialization": Counter(), "selected": Counter()}
         functions: Counter[tuple[str, str]] = Counter()
+        observed_tokens: set[str] = set()
         for path in sorted(temporary.glob("native.tsv.*")):
             for line in path.read_text().splitlines():
                 case_token, symbol_id, _caller, _offset, count_text = line.split("\t")
+                observed_tokens.add(case_token)
                 symbol = symbols[int(symbol_id)]
                 phase = "selected" if case_token == token else "initialization"
                 provider = symbol["providerId"]
@@ -63,6 +65,8 @@ def main() -> int:
                 calls[phase][provider] += count
                 if phase == "selected":
                     functions[(provider, symbol["symbol"])] += count
+        if len(token.encode("ascii")) > 15 or token not in observed_tokens:
+            raise RuntimeError(f"selected trace token did not round-trip: {token!r} not in {sorted(observed_tokens)!r}")
         result = {
             "schemaVersion": 1,
             "artifactKind": "sagejs-m2-focused-provider-receipt",
@@ -72,6 +76,8 @@ def main() -> int:
             "collector": {"architecture": manifest["architecture"], "symbolCount": manifest["symbolCount"], "symbolsByProvider": manifest["symbolsByProvider"], "symbolFrameSha256": manifest["symbolFrameSha256"], "coveredProviders": sorted(manifest["symbolsByProvider"]), "uncoveredProviders": ["maxima"], "zeroSemantics": "Omitted covered providers have zero interposed selected-case calls; Maxima is unmeasured."},
             "initializationProviderCalls": dict(sorted(calls["initialization"].items())),
             "selectedProviderCalls": dict(sorted(calls["selected"].items())),
+            "traceToken": token,
+            "observedTraceTokens": sorted(observed_tokens),
             "selectedNativeFunctions": [{"providerId": provider, "function": function, "count": count} for (provider, function), count in sorted(functions.items())],
             "oracleSha256": sha256(oracle),
             "oracleCaseDigest": json.loads(oracle.read_text())["caseDigest"],

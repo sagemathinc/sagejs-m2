@@ -7,7 +7,7 @@ feasibility. It does not publish a partial coding API.
 The scope binds every canonical operation and assignment, the single set of 28
 GAP clues appearing in both historical and source-local views, and the initial
 provider trace. Pinned Sage 10.9 evidence directly invokes every method and
-checks five invariants, four bounded benchmark ladders, and focused ELF evidence.
+checks nine substantive invariants, four bounded benchmark ladders, and focused ELF evidence.
 The prerequisite audit identifies twelve missing implementation families.
 
 The assessment partitions all selected methods into a closed six-package DAG

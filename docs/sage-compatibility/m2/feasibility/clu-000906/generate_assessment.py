@@ -70,11 +70,11 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
     paths = {bound: critical(source["packages"], bound) for bound in ("minimum", "maximum")}
     if totals != source["estimate"]["totalPersonDays"] or paths != source["estimate"]["criticalPathPersonDays"]:
         raise RuntimeError("estimate arithmetic drifted")
-    if len(oracle["cases"]) != 24 or not all(oracle["invariants"].values()) or len(benchmark["ladders"]) != 16:
+    if len(oracle["cases"]) != 24 or len(oracle["invariants"]) != 9 or not all(oracle["invariants"].values()) or not all(row["directInvocation"] and row["signature"] for row in oracle["cases"]) or len(benchmark["ladders"]) != 16:
         raise RuntimeError("Sage evidence incomplete")
     if prerequisites["summary"]["missing"] != 12 or prerequisites["summary"]["completeSelectedSurfaceImplementableInClaim"]:
         raise RuntimeError("prerequisite decision drifted")
-    if provider["status"] != "passed" or provider["collector"]["uncoveredProviders"] != ["maxima"]:
+    if provider["status"] != "passed" or provider["collector"]["uncoveredProviders"] != ["maxima"] or provider["traceToken"] != "code-000906" or provider["traceToken"] not in provider["observedTraceTokens"] or "gap" not in provider["selectedProviderCalls"]:
         raise RuntimeError("provider qualification drifted")
     if review["currentDecision"] == "accepted":
         if review["reviewedCommit"] is None or review["findings"]:

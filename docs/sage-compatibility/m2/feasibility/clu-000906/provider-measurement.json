@@ -21,24 +21,197 @@
     "zeroSemantics": "Omitted covered providers have zero interposed selected-case calls; Maxima is unmeasured."
   },
   "initializationProviderCalls": {
-    "gap": 9861,
     "pari": 33,
-    "singular": 102
+    "singular": 12
   },
   "inputs": {
     "interposerBuilderSha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2",
     "probeSha256": "5d6604e0d4059dff7319a714784413ba43177769b96771efcfae76627dd262f5",
-    "runnerSha256": "232439cb1631ac84b58687f56ac9a590aeda174e30aec9c43efb32850c86c255",
+    "runnerSha256": "48e9e1ecbadb77050a61b819ebe509fc42f6b2f49ebdd47345251b0e39ca99d2",
     "scopeSha256": "9f28a9f8c0968b38ad914eba02e56f1f27ba9cb3771cc94a4257932537bae33e"
   },
+  "observedTraceTokens": [
+    "code-000906",
+    "initialization"
+  ],
   "oracleCaseDigest": "d066be5c40d7c55c639e24293a7e181176dede171084ddf20f058c28f51f7543",
   "oracleSha256": "82ca7b55020c92c9b3086bfb65cf2b5bf663049b319477f8e18c35b127036744",
   "schemaVersion": 1,
-  "selectedNativeFunctions": [],
-  "selectedProviderCalls": {},
+  "selectedNativeFunctions": [
+    {
+      "count": 319,
+      "function": "GAP_AssList",
+      "providerId": "gap"
+    },
+    {
+      "count": 5,
+      "function": "GAP_CSTR_STRING",
+      "providerId": "gap"
+    },
+    {
+      "count": 178,
+      "function": "GAP_CallFunc1Args",
+      "providerId": "gap"
+    },
+    {
+      "count": 27,
+      "function": "GAP_CallFunc2Args",
+      "providerId": "gap"
+    },
+    {
+      "count": 3,
+      "function": "GAP_CallFunc3Args",
+      "providerId": "gap"
+    },
+    {
+      "count": 13,
+      "function": "GAP_CallFuncList",
+      "providerId": "gap"
+    },
+    {
+      "count": 13,
+      "function": "GAP_EQ",
+      "providerId": "gap"
+    },
+    {
+      "count": 1020,
+      "function": "GAP_ElmList",
+      "providerId": "gap"
+    },
+    {
+      "count": 1396,
+      "function": "GAP_EnterStack_",
+      "providerId": "gap"
+    },
+    {
+      "count": 1394,
+      "function": "GAP_Error_Prejmp_",
+      "providerId": "gap"
+    },
+    {
+      "count": 347,
+      "function": "GAP_EvalString",
+      "providerId": "gap"
+    },
+    {
+      "count": 891,
+      "function": "GAP_GetReadJmpError",
+      "providerId": "gap"
+    },
+    {
+      "count": 1,
+      "function": "GAP_Initialize",
+      "providerId": "gap"
+    },
+    {
+      "count": 319,
+      "function": "GAP_IsChar",
+      "providerId": "gap"
+    },
+    {
+      "count": 416,
+      "function": "GAP_IsInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 319,
+      "function": "GAP_IsList",
+      "providerId": "gap"
+    },
+    {
+      "count": 319,
+      "function": "GAP_IsMacFloat",
+      "providerId": "gap"
+    },
+    {
+      "count": 262,
+      "function": "GAP_IsRecord",
+      "providerId": "gap"
+    },
+    {
+      "count": 84,
+      "function": "GAP_IsSmallInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 319,
+      "function": "GAP_IsString",
+      "providerId": "gap"
+    },
+    {
+      "count": 13,
+      "function": "GAP_LT",
+      "providerId": "gap"
+    },
+    {
+      "count": 1396,
+      "function": "GAP_LeaveStack_",
+      "providerId": "gap"
+    },
+    {
+      "count": 507,
+      "function": "GAP_LenList",
+      "providerId": "gap"
+    },
+    {
+      "count": 111,
+      "function": "GAP_MakeObjInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 65,
+      "function": "GAP_NewPlist",
+      "providerId": "gap"
+    },
+    {
+      "count": 4,
+      "function": "GAP_POW",
+      "providerId": "gap"
+    },
+    {
+      "count": 18,
+      "function": "GAP_PROD",
+      "providerId": "gap"
+    },
+    {
+      "count": 11,
+      "function": "GAP_ValueGlobalVariable",
+      "providerId": "gap"
+    },
+    {
+      "count": 97,
+      "function": "GAP_ValueInt",
+      "providerId": "gap"
+    },
+    {
+      "count": 3,
+      "function": "NEW_STRING",
+      "providerId": "gap"
+    },
+    {
+      "count": 5,
+      "function": "_Z12singclap_gcdP8spolyrecS0_P8ip_sring",
+      "providerId": "singular"
+    },
+    {
+      "count": 82,
+      "function": "_Z15rChangeCurrRingP8ip_sring",
+      "providerId": "singular"
+    },
+    {
+      "count": 3,
+      "function": "_Z22fast_map_common_subexpP10sip_sidealP8ip_sringS0_S2_",
+      "providerId": "singular"
+    }
+  ],
+  "selectedProviderCalls": {
+    "gap": 9870,
+    "singular": 90
+  },
   "status": "passed",
   "target": {
     "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
     "sageVersion": "10.9"
-  }
+  },
+  "traceToken": "code-000906"
 }
