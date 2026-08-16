@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-conway-implementation-receipt.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifactKind", "schemaVersion", "clusterId", "status", "scope", "implementation", "correctness", "performance", "resources", "effort", "portability", "review", "remainingIntegration"],
+  "properties": {
+    "artifactKind": { "const": "sagejs-m2-conway-implementation-receipt" },
+    "schemaVersion": { "const": 1 },
+    "clusterId": { "const": "clu-000073" },
+    "status": { "enum": ["implementation-complete-platform-ci-and-independent-review-pending", "accepted"] },
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "operationCount", "occurrenceCount", "runnableOccurrenceCount", "scopeSha256"],
+      "properties": {
+        "source": { "const": "src/sage/databases/conway.py" },
+        "operationCount": { "const": 15 }, "occurrenceCount": { "const": 42 }, "runnableOccurrenceCount": { "const": 42 },
+        "scopeSha256": { "$ref": "#/$defs/sha" }
+      }
+    },
+    "implementation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sources", "preferredSourceBytes", "preferredSourceSha256", "architecture", "fallback", "nativeDependencies", "networkDependencies", "compressedRuntimeDependencies", "externalProviders", "licenses"],
+      "properties": {
+        "sources": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+        "preferredSourceBytes": { "const": 1328858 }, "preferredSourceSha256": { "$ref": "#/$defs/sha" },
+        "architecture": { "const": "ordinary-cpython-parseable-dynamic-python" },
+        "fallback": { "const": "deterministic-no-filesystem-capability-error" },
+        "nativeDependencies": { "$ref": "#/$defs/empty" }, "networkDependencies": { "$ref": "#/$defs/empty" },
+        "compressedRuntimeDependencies": { "$ref": "#/$defs/empty" }, "externalProviders": { "$ref": "#/$defs/empty" },
+        "licenses": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "correctness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scopeSha256", "provenanceSha256", "sageOracleSha256", "baselineGapSha256", "invariantsSha256", "benchmarkSha256", "canonicalDigest", "focusedTest", "validation"],
+      "properties": {
+        "scopeSha256": { "$ref": "#/$defs/sha" }, "provenanceSha256": { "$ref": "#/$defs/sha" },
+        "sageOracleSha256": { "$ref": "#/$defs/sha" }, "baselineGapSha256": { "$ref": "#/$defs/sha" },
+        "invariantsSha256": { "$ref": "#/$defs/sha" }, "benchmarkSha256": { "$ref": "#/$defs/sha" },
+        "canonicalDigest": { "const": "c4548b660375b0a465a1be20dceac7a3b5c8d7c9df5e04f5beab991c8f73cb23" },
+        "focusedTest": { "const": "test/conway-polynomials.cjs" },
+        "validation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["cpythonParse", "directPyright", "baselibStrict", "focusedRuntime", "architectureCheck", "nativeSuite"],
+          "properties": {
+            "cpythonParse": { "type": "string" }, "directPyright": { "type": "string" }, "baselibStrict": { "type": "string" },
+            "focusedRuntime": { "type": "string" }, "architectureCheck": { "type": "string" }, "nativeSuite": { "type": "string" }
+          }
+        }
+      }
+    },
+    "performance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benchmark", "coldRepetitions", "warmSamplesPerRung", "scanSamplesPerRung", "warmLadder", "scanLadder", "interpretation"],
+      "properties": {
+        "benchmark": { "const": "benchmark.json" }, "coldRepetitions": { "const": 11 }, "warmSamplesPerRung": { "const": 5 },
+        "scanSamplesPerRung": { "const": [3, 3, 3, 3, 1] },
+        "warmLadder": { "const": [1, 10, 100, 1000] }, "scanLadder": { "const": [1, 100, 1000, 10000, 47090] },
+        "interpretation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": ["host", "cpu", "logicalCpuCount", "memoryBytes", "swapBytes", "homeFilesystemBytes", "homeFilesystemAvailableBytes", "worktreeBytesAfterBuild", "packageSourceBytes", "benchmarkProcessPeakRssKiB", "minimumRecommended"],
+      "properties": {
+        "host": { "const": "compute-vm" }, "cpu": { "type": "string" }, "logicalCpuCount": { "type": "integer", "minimum": 1 },
+        "memoryBytes": { "type": "integer", "minimum": 1 }, "swapBytes": { "type": "integer", "minimum": 0 },
+        "homeFilesystemBytes": { "type": "integer", "minimum": 1 }, "homeFilesystemAvailableBytes": { "type": "integer", "minimum": 1 },
+        "worktreeBytesAfterBuild": { "type": "integer", "minimum": 1 }, "packageSourceBytes": { "type": "integer", "minimum": 1 },
+        "benchmarkProcessPeakRssKiB": { "type": "integer", "minimum": 1 },
+        "minimumRecommended": {
+          "type": "object", "additionalProperties": false, "required": ["cpuCount", "memoryBytes", "freeDiskBytesForFocusedValidation", "note"],
+          "properties": { "cpuCount": { "type": "integer", "minimum": 1 }, "memoryBytes": { "type": "integer", "minimum": 1 }, "freeDiskBytesForFocusedValidation": { "type": "integer", "minimum": 1 }, "note": { "type": "string" } }
+        }
+      }
+    },
+    "effort": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agentModel", "reasoningEffort", "estimatedHumanEquivalentPersonDays", "failedApproaches"],
+      "properties": {
+        "agentModel": { "type": "string" }, "reasoningEffort": { "type": "string" },
+        "estimatedHumanEquivalentPersonDays": { "type": "string" },
+        "failedApproaches": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "portability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["policy", "sameSourcePlatforms", "linuxX64", "nativeWindowsX64", "browserAndSea"],
+      "properties": {
+        "policy": { "const": "native-windows-x64-first-class" }, "sameSourcePlatforms": { "type": "array", "minItems": 4, "items": { "type": "string" } },
+        "linuxX64": { "$ref": "#/$defs/platform" }, "nativeWindowsX64": { "$ref": "#/$defs/platform" }, "browserAndSea": { "$ref": "#/$defs/platform" }
+      }
+    },
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["feasibilityReview", "finalIndependentReview"],
+      "properties": { "feasibilityReview": { "type": "string", "minLength": 1 }, "finalIndependentReview": { "type": "string", "minLength": 1 } }
+    },
+    "remainingIntegration": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "empty": { "type": "array", "maxItems": 0 },
+    "platform": {
+      "type": "object", "additionalProperties": false, "required": ["status", "detail"],
+      "properties": { "status": { "type": "string", "minLength": 1 }, "detail": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

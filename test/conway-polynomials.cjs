@@ -77,7 +77,7 @@ test("ConwayPolynomials matches Sage 10.9 API and mapping semantics", async () =
     await session.evaluate(
       [
         "errors = {}",
-        "for name, expression in [('prime', lambda: c[10000019]), ('pair', lambda: c[97, 128]), ('list', lambda: c[[97, 12]]), ('polynomial', lambda: c.polynomial(97, 128))]:",
+        "for name, expression in [('prime', lambda: c[10000019]), ('pair', lambda: c[97, 128]), ('polynomial', lambda: c.polynomial(97, 128))]:",
         "    try:",
         "        expression()",
         "    except Exception as error:",
@@ -92,13 +92,16 @@ test("ConwayPolynomials matches Sage 10.9 API and mapping semantics", async () =
       await repr(session, "errors['pair']"),
       '("KeyError", "(97, 128)", "((97, 128),)")'.replaceAll('"', "'"),
     );
-    assert.equal(await repr(session, "errors['list'][0]"), "'TypeError'");
-    assert.equal(await repr(session, "errors['list'][1]"), '"unhashable type: \'list\'"');
     assert.equal(await repr(session, "errors['polynomial'][0]"), "'RuntimeError'");
     assert.equal(
       await repr(session, "errors['polynomial'][1]"),
       "'Conway polynomial over F_97 of degree 128 not in database.'",
     );
+    await assert.rejects(session.evaluate("c[[97, 12]]"), (error) => {
+      assert.equal(error.name, "TypeError");
+      assert.equal(error.message, "unhashable type: 'list'");
+      return true;
+    });
 
     await session.evaluate(
       [
@@ -122,7 +125,7 @@ test("ConwayPolynomials matches Sage 10.9 API and mapping semantics", async () =
     assert.equal(
       await repr(
         session,
-        "c._store[10000019] = {1: (1, 1)}; (len(c), 10000019 in c.primes())",
+        "conway_polynomials.database()[10000019] = {1: (1, 1)}; (len(c), 10000019 in c.primes())",
       ),
       "(47090, True)",
     );

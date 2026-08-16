@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Validate the deterministic Conway authority and implementation evidence."""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import statistics
+import subprocess
+from pathlib import Path
+
+import jsonschema
+
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[4]
+DATA = REPO / "src/lib/conway_polynomials/CPimport.txt"
+ARTIFACTS = (
+    ("scope.json", "scope.schema.json"),
+    ("upstream-provenance.json", "provenance.schema.json"),
+    ("sage-measurement.json", "sage-measurement.schema.json"),
+    ("sagejs-measurement.json", "sagejs-measurement.schema.json"),
+    ("invariants.json", "invariants.schema.json"),
+    ("benchmark.json", "benchmark.schema.json"),
+    ("implementation-receipt.json", "implementation-receipt.schema.json"),
+)
+
+
+def load(name: str) -> dict[str, object]:
+    return json.loads((HERE / name).read_text(encoding="utf-8"))
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> int:
+    subprocess.run(
+        ["python3", str(HERE / "generate_scope.py"), "--check"],
+        cwd=REPO,
+        check=True,
+    )
+    subprocess.run(
+        [
+            "python3",
+            str(HERE / "verify_invariants.py"),
+            "--data",
+            str(DATA),
+            "--check",
+        ],
+        cwd=REPO,
+        check=True,
+    )
+
+    for artifact_name, schema_name in ARTIFACTS:
+        schema = load(schema_name)
+        jsonschema.Draft202012Validator.check_schema(schema)
+        jsonschema.Draft202012Validator(schema).validate(load(artifact_name))
+
+    scope = load("scope.json")
+    if scope["coverage"] != {
+        "allOccurrencesRunnable": True,
+        "occurrenceCount": 42,
+        "operationCount": 15,
+        "reviewedAssignmentCount": 42,
+    }:
+        raise RuntimeError(
+            "scope is not the exact 15-operation/42-occurrence authority"
+        )
+    operation_ids = [
+        binding["operation"]["id"] for binding in scope["operationBindings"]
+    ]
+    occurrence_ids = [
+        occurrence["id"]
+        for binding in scope["operationBindings"]
+        for occurrence in binding["occurrences"]
+    ]
+    if len(set(operation_ids)) != 15 or len(set(occurrence_ids)) != 42:
+        raise RuntimeError(
+            "scope contains duplicate operation or occurrence identities"
+        )
+    if scope["staticProviderClues"]["count"] != 0:
+        raise RuntimeError("unexpected native/provider clue entered the cluster")
+
+    provenance = load("upstream-provenance.json")
+    if not all(provenance["integrityGates"].values()):
+        raise RuntimeError("upstream provenance has a failed integrity gate")
+    if digest(DATA) != provenance["data"]["uncompressedSha256"]:
+        raise RuntimeError("packaged preferred source differs from pinned provenance")
+
+    invariants = load("invariants.json")
+    if not all(invariants["gates"].values()):
+        raise RuntimeError("independent mathematical oracle has a failed gate")
+    if invariants["recordCount"] != 47090 or invariants["primeCount"] != 10453:
+        raise RuntimeError("independent parser counts changed")
+
+    benchmark = load("benchmark.json")
+    if [row["count"] for row in benchmark["ladders"]["warm"]] != [
+        1,
+        10,
+        100,
+        1000,
+    ]:
+        raise RuntimeError("warm benchmark ladder changed")
+    if [row["count"] for row in benchmark["ladders"]["scan"]] != [
+        1,
+        100,
+        1000,
+        10000,
+        47090,
+    ]:
+        raise RuntimeError("scan benchmark ladder changed")
+    for row in (
+        [benchmark["ladders"]["cold"]]
+        + benchmark["ladders"]["warm"]
+        + benchmark["ladders"]["scan"]
+    ):
+        if (
+            not row["minimumMilliseconds"]
+            <= row["medianMilliseconds"]
+            <= row["maximumMilliseconds"]
+        ):
+            raise RuntimeError("benchmark order statistic is inconsistent")
+    if not all(benchmark["gates"].values()):
+        raise RuntimeError("benchmark has a failed resource or stability gate")
+
+    receipt = load("implementation-receipt.json")
+    expected_hashes = {
+        "scopeSha256": digest(HERE / "scope.json"),
+        "provenanceSha256": digest(HERE / "upstream-provenance.json"),
+        "sageOracleSha256": digest(HERE / "sage-measurement.json"),
+        "baselineGapSha256": digest(HERE / "sagejs-measurement.json"),
+        "invariantsSha256": digest(HERE / "invariants.json"),
+        "benchmarkSha256": digest(HERE / "benchmark.json"),
+    }
+    for name, expected in expected_hashes.items():
+        if receipt["correctness"][name] != expected:
+            raise RuntimeError(f"stale implementation receipt field {name}")
+
+    imports: set[str] = set()
+    for relative in (
+        "src/lib/conway_polynomials/__init__.py",
+        "src/lib/sage/databases/conway.py",
+    ):
+        source = REPO / relative
+        tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imports.update(alias.name.split(".")[0] for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                imports.add(node.module.split(".")[0])
+    forbidden = {"ctypes", "cffi", "lzma", "socket", "subprocess", "urllib"}
+    if imports & forbidden:
+        raise RuntimeError(
+            "native, compressed, process, or network dependency entered source"
+        )
+
+    cold = benchmark["ladders"]["cold"]
+    if (
+        statistics.median(
+            [
+                cold["minimumMilliseconds"],
+                cold["medianMilliseconds"],
+                cold["maximumMilliseconds"],
+            ]
+        )
+        != cold["medianMilliseconds"]
+    ):
+        raise RuntimeError("cold benchmark summary is inconsistent")
+    print("Conway evidence passed: 15 operations, 42 occurrences, 47,090 records")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

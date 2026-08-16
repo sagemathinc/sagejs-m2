@@ -8,7 +8,13 @@ The separately packaged table and loader retain their GPL-3.0-or-later notice.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Iterator
+from typing import Any, Iterator, cast
+
+
+def _database() -> dict[int, dict[int, tuple[int, ...]]]:
+    import conway_polynomials
+
+    return conway_polynomials.database()
 
 
 class DictInMapping(Mapping[Any, Any]):
@@ -19,6 +25,9 @@ class DictInMapping(Mapping[Any, Any]):
 
     def __getitem__(self, key: Any) -> Any:
         return self._store[key]
+
+    def __setitem__(self, key: Any, value: Any) -> None:
+        raise TypeError("'DictInMapping' object does not support item assignment")
 
     def __len__(self) -> int:
         return len(self._store)
@@ -56,28 +65,25 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
     """The complete pinned Conway polynomial coefficient database."""
 
     def __init__(self) -> None:
-        import conway_polynomials
-
-        # Load eagerly like Sage, but keep the large shared table in its module.
-        # A session-level ``ConwayPolynomials`` value then stays lightweight.
-        conway_polynomials.database()
-
-    @property
-    def _store(self) -> dict[int, dict[int, tuple[int, ...]]]:
-        import conway_polynomials
-
-        return conway_polynomials.database()
+        # Load eagerly like Sage, but keep the 47,090 records module-owned so
+        # session synchronization never copies the whole table between cells.
+        _database()
 
     def __repr__(self) -> str:
         return "Frank Lübeck's database of Conway polynomials"
 
     def __getitem__(self, key: Any) -> Any:
+        if isinstance(key, list) and not isinstance(key, tuple):
+            # CPython dictionaries reject list keys before Sage's KeyError
+            # fallback can interpret a two-item sequence.
+            raise TypeError("unhashable type: 'list'")
+        store = _database()
         try:
-            return DictInMapping(self._store[key])
+            return DictInMapping(store[cast(int, key)])
         except KeyError as original_error:
             try:
                 if isinstance(key, (tuple, list)) and len(key) == 2:
-                    return self._store[key[0]][key[1]]
+                    return store[key[0]][key[1]]
             except KeyError:
                 pass
             raise original_error
@@ -87,11 +93,11 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
             return self._len
         except AttributeError:
             pass
-        self._len = sum(len(degrees) for degrees in self._store.values())
+        self._len = sum(len(degrees) for degrees in _database().values())
         return self._len
 
     def __iter__(self) -> Iterator[tuple[int, int]]:
-        for prime, degrees in self._store.items():
+        for prime, degrees in _database().items():
             for degree in degrees:
                 yield prime, degree
 
@@ -111,7 +117,7 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, ConwayPolynomials):
             return False
-        return self._store == other._store
+        return _database() == _database()
 
     def polynomial(self, p: Any, n: Any) -> tuple[int, ...]:
         """Return coefficients, or raise Sage's exact missing-entry error."""
@@ -126,15 +132,31 @@ class ConwayPolynomials(Mapping[tuple[int, int], tuple[int, ...]]):
         return (p, n) in self
 
     def primes(self) -> Any:
-        return self._store.keys()
+        return _database().keys()
 
     def degrees(self, p: Any) -> list[int]:
-        if p not in self._store:
+        store = _database()
+        if p not in store:
             return []
-        return list(self._store[p])
+        return list(store[p])
 
     def __reduce__(self) -> tuple[Any, tuple[()]]:
         return ConwayPolynomials, ()
+
+    def __reduce_ex__(self, protocol: Any) -> tuple[Any, tuple[()]]:
+        # Sage's result is independent of the pickle protocol.  Declaring the
+        # hook directly also avoids a compiled-runtime detour through the large
+        # Mapping state before it reaches ``__reduce__``.
+        return self.__reduce__()
+
+    def __getstate__(self) -> dict[Any, Any]:
+        # Sage.js's compact pickle format uses explicit state hooks rather than
+        # CPython's reduction protocol.  The database is immutable package data
+        # from the object's perspective, so no per-instance state is needed.
+        return {}
+
+    def __setstate__(self, state: dict[Any, Any]) -> None:
+        _database()
 
 
 __all__ = ["ConwayPolynomials", "DictInMapping"]

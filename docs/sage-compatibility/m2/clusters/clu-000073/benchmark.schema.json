@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-conway-benchmark.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifactKind", "schemaVersion", "clusterId", "runtime", "package", "ladders", "processPeakRssKiB", "gates"],
+  "properties": {
+    "artifactKind": { "const": "sagejs-m2-conway-benchmark" },
+    "schemaVersion": { "const": 1 },
+    "clusterId": { "const": "clu-000073" },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node", "platform", "arch", "cpuModel", "logicalCpuCount", "memoryBytes"],
+      "properties": {
+        "node": { "type": "string", "minLength": 1 },
+        "platform": { "type": "string", "minLength": 1 },
+        "arch": { "type": "string", "minLength": 1 },
+        "cpuModel": { "type": "string", "minLength": 1 },
+        "logicalCpuCount": { "type": "integer", "minimum": 1 },
+        "memoryBytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preferredSourceBytes", "preferredSourceSha256", "nativeDependencies", "networkDependencies", "compressedRuntimeDependencies"],
+      "properties": {
+        "preferredSourceBytes": { "const": 1328858 },
+        "preferredSourceSha256": { "const": "fb8938b43c1a988c70ed1638a31bb86f571a7af363852513e839b4f172b2f108" },
+        "nativeDependencies": { "type": "array", "maxItems": 0 },
+        "networkDependencies": { "type": "array", "maxItems": 0 },
+        "compressedRuntimeDependencies": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "ladders": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cold", "warm", "scan"],
+      "properties": {
+        "cold": { "$ref": "#/$defs/rung" },
+        "warm": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/countRung" }
+        },
+        "scan": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/countRung" }
+        }
+      }
+    },
+    "processPeakRssKiB": { "type": "integer", "minimum": 1 },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exactColdOutput", "repeatedOutputsStable", "completeScanReached", "preferredSourceUnderTwoMiB", "everyCaseUnderSixtySeconds", "peakRssUnderOneGiB"],
+      "properties": {
+        "exactColdOutput": { "const": true },
+        "repeatedOutputsStable": { "const": true },
+        "completeScanReached": { "const": true },
+        "preferredSourceUnderTwoMiB": { "const": true },
+        "everyCaseUnderSixtySeconds": { "const": true },
+        "peakRssUnderOneGiB": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "rung": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repetitions", "medianMilliseconds", "madMilliseconds", "minimumMilliseconds", "maximumMilliseconds", "outputSha256"],
+      "properties": {
+        "repetitions": { "type": "integer", "minimum": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "medianMilliseconds": { "type": "number", "minimum": 0 },
+        "madMilliseconds": { "type": "number", "minimum": 0 },
+        "minimumMilliseconds": { "type": "number", "minimum": 0 },
+        "maximumMilliseconds": { "type": "number", "minimum": 0 },
+        "outputSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "countRung": {
+      "allOf": [
+        { "$ref": "#/$defs/rung" },
+        {
+          "type": "object",
+          "required": ["count"],
+          "properties": { "count": { "type": "integer", "minimum": 1 } }
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Portable loader for Frank Lübeck's Conway polynomial database.
 
-This module is derived from ``conway-polynomials`` 0.10, copyright
+This module is derived from `conway-polynomials` 0.10, copyright
 2023 The Sage Developers and distributed under GPL-3.0-or-later.  The
 preferred-source database and complete notices are shipped beside this file.
 """

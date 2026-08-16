@@ -1,0 +1,113 @@
+{
+  "artifactKind": "sagejs-m2-conway-implementation-receipt",
+  "schemaVersion": 1,
+  "clusterId": "clu-000073",
+  "status": "implementation-complete-platform-ci-and-independent-review-pending",
+  "scope": {
+    "source": "src/sage/databases/conway.py",
+    "operationCount": 15,
+    "occurrenceCount": 42,
+    "runnableOccurrenceCount": 42,
+    "scopeSha256": "7f2bfd564f0a46786385bae00573907993064de715df43134c6da472da6a6492"
+  },
+  "implementation": {
+    "sources": [
+      "src/lib/conway_polynomials/",
+      "src/lib/sage/databases/"
+    ],
+    "preferredSourceBytes": 1328858,
+    "preferredSourceSha256": "fb8938b43c1a988c70ed1638a31bb86f571a7af363852513e839b4f172b2f108",
+    "architecture": "ordinary-cpython-parseable-dynamic-python",
+    "fallback": "deterministic-no-filesystem-capability-error",
+    "nativeDependencies": [],
+    "networkDependencies": [],
+    "compressedRuntimeDependencies": [],
+    "externalProviders": [],
+    "licenses": [
+      "GPL-3.0-or-later preferred-source data and loader",
+      "GPL-2.0-or-later Sage database adapter"
+    ]
+  },
+  "correctness": {
+    "scopeSha256": "7f2bfd564f0a46786385bae00573907993064de715df43134c6da472da6a6492",
+    "provenanceSha256": "069196b299026c114ae8237bb8ca91263dce9c3c78673daaaf94142e897df65a",
+    "sageOracleSha256": "db840ab2e68474b2836d0fd1c84f23b28ac92a896dac9b444fd69466609accb3",
+    "baselineGapSha256": "818f425dd9088c246d9ae8f311069308361fd5909f9b010bd6a201c6a0774231",
+    "invariantsSha256": "329d73c676a5f6511aaddf3ea4498bf3009ab7a203515303638b0aa7746eb674",
+    "benchmarkSha256": "5f5797282953190b4d98025a88b33abbf32f7c54f648a1720d9b20433c8f366f",
+    "canonicalDigest": "c4548b660375b0a465a1be20dceac7a3b5c8d7c9df5e04f5beab991c8f73cb23",
+    "focusedTest": "test/conway-polynomials.cjs",
+    "validation": {
+      "cpythonParse": "passed",
+      "directPyright": "passed-zero-errors",
+      "baselibStrict": "passed-102-modules-zero-errors",
+      "focusedRuntime": "passed-3-tests-on-compute-vm",
+      "architectureCheck": "blocked-only-by-shared-package-graph-owner",
+      "nativeSuite": "pending-final-integration; implementation-adds-no-native-dependency"
+    }
+  },
+  "performance": {
+    "benchmark": "benchmark.json",
+    "coldRepetitions": 11,
+    "warmSamplesPerRung": 5,
+    "scanSamplesPerRung": [3, 3, 3, 3, 1],
+    "warmLadder": [1, 10, 100, 1000],
+    "scanLadder": [1, 100, 1000, 10000, 47090],
+    "interpretation": "The full 47,090-record source scan completed in 342 ms; repeated API lookups are a deterministic regression baseline and expose current interpreted exception-path overhead rather than a native-performance claim."
+  },
+  "resources": {
+    "host": "compute-vm",
+    "cpu": "AMD EPYC 7B13",
+    "logicalCpuCount": 60,
+    "memoryBytes": 253325811712,
+    "swapBytes": 0,
+    "homeFilesystemBytes": 527295578112,
+    "homeFilesystemAvailableBytes": 493897998336,
+    "worktreeBytesAfterBuild": 1858230912,
+    "packageSourceBytes": 1389910,
+    "benchmarkProcessPeakRssKiB": 392956,
+    "minimumRecommended": {
+      "cpuCount": 2,
+      "memoryBytes": 2147483648,
+      "freeDiskBytesForFocusedValidation": 2147483648,
+      "note": "The runtime package adds about 1.39 MB of source and notices; the larger disk figure covers a complete Sage.js build and focused validation."
+    }
+  },
+  "effort": {
+    "agentModel": "Codex, GPT-5 family",
+    "reasoningEffort": "inherited from orchestration; exact setting not exposed to this lane",
+    "estimatedHumanEquivalentPersonDays": "2-4 including provenance, mathematical oracle, implementation, and review",
+    "failedApproaches": [
+      "A feasibility-only disposition was rejected after provenance proved the complete database is a finite redistributable GPL snapshot.",
+      "The compressed XZ payload was rejected because the preferred source is only 1.33 MB and raw packaging avoids a native or decompression dependency.",
+      "importlib.resources was rejected after the compiled runtime exposed an undefined-anchor closure; ordinary __file__ plus open preserves CPython and native-platform portability.",
+      "Storing the complete table on each session-visible object was rejected because live scope synchronization traversed all records; the shared table remains module-owned.",
+      "Sage.js tuple/list representation and compact-pickle differences required explicit CPython-compatible guards and state hooks while preserving Sage's reduction result."
+    ]
+  },
+  "portability": {
+    "policy": "native-windows-x64-first-class",
+    "sameSourcePlatforms": ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"],
+    "linuxX64": {
+      "status": "passed",
+      "detail": "Linux 6.17.0-1022-gcp x86_64, Node v26.5.1, focused tests and benchmark gates passed on compute-vm."
+    },
+    "nativeWindowsX64": {
+      "status": "ci-receipt-pending",
+      "detail": "The same os.path/open parser has no native dependency; native Windows CI remains an integration receipt."
+    },
+    "browserAndSea": {
+      "status": "fallback-passed",
+      "detail": "A runtime without the host filesystem raises the exact deterministic capability error and performs no network fetch."
+    }
+  },
+  "review": {
+    "feasibilityReview": "APPROVE implementation as a finite core-runtime plus content-only data package; provenance and platform gates were incorporated.",
+    "finalIndependentReview": "pending on exact pushed implementation tip"
+  },
+  "remainingIntegration": [
+    "Assign src/lib/conway_polynomials/ and src/lib/sage/databases/ to one shared architecture package owner.",
+    "Record native Windows x64, Linux arm64, and macOS arm64 CI receipts.",
+    "Complete final independent review and integration-lane merge."
+  ]
+}
