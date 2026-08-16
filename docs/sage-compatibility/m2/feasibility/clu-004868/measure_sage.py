@@ -26,11 +26,12 @@ def run_once(python: Path, case: str) -> tuple[dict, int, int, int]:
     usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.perf_counter_ns()
     completed = subprocess.run(
-        [str(python), str(HERE / "probe_case.py"), case],
+        [str(python), str(HERE / "probe_case.py")],
         check=False,
         text=True,
         capture_output=True,
         timeout=60,
+        env={**os.environ, "SAGEJS_PUISEUX_CASE": case},
     )
     wall = time.perf_counter_ns() - start
     usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -57,12 +58,8 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=5)
     args = parser.parse_args()
     python = args.sage_prefix / "bin/python"
-    cases = [
-        "parent-surface",
-        "coefficient-changes",
-        "finite-field-and-sparse",
-        "rational-exponents",
-    ]
+    case_contract = json.loads((HERE / "semantic-cases.json").read_text())
+    cases = [row["caseId"] for row in case_contract["cases"]]
     results = []
     for case in cases:
         samples = [run_once(python, case) for _ in range(args.runs)]
@@ -99,7 +96,12 @@ def main() -> None:
         },
         "policy": {"processIsolation": "one fresh process per sample", "runs": args.runs, "timeoutSeconds": 60},
         "inputs": {
+            "runner": {"path": "measure_sage.py", "sha256": sha256(Path(__file__))},
             "probe": {"path": "probe_case.py", "sha256": sha256(HERE / "probe_case.py")},
+            "caseContract": {
+                "path": "semantic-cases.json",
+                "sha256": sha256(HERE / "semantic-cases.json"),
+            },
             "sageParentSource": {"bytes": source.stat().st_size, "sha256": sha256(source)},
             "sageElementSource": {"bytes": element.stat().st_size, "sha256": sha256(element)},
         },

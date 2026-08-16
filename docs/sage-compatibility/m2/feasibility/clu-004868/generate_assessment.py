@@ -11,6 +11,18 @@ from typing import Any
 
 
 CLUSTER = "clu-004868"
+EXPECTED_CASE_CONTRACT_SHA256 = (
+    "e889a4bb1e5084b02c561e97ab57e60a562c879ca035f1608f0fbdb83d3c422d"
+)
+EXPECTED_SAGE_VERSION = "SageMath version 10.9, Release Date: 2026-05-04"
+EXPECTED_SAGE_PARENT_SOURCE = {
+    "bytes": 16237,
+    "sha256": "b559fddf66081ca88baf51730c1911758c4178bc179be9a7210bcf7981aedcee",
+}
+EXPECTED_SAGE_ELEMENT_SOURCE = {
+    "bytes": 31363,
+    "sha256": "8be2de5aa239f5f72a56045ef31abd9429da9c7cadf6d43170f6756c7bbde12b",
+}
 
 
 def sha256(data: bytes) -> str:
@@ -26,6 +38,22 @@ def receipt(root: Path, path: Path) -> dict[str, Any]:
     }
 
 
+def canonical(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def require_input(received: dict[str, Any], root: Path, path: Path) -> None:
+    data = path.read_bytes()
+    require(received["sha256"] == sha256(data), f"stale input hash: {path}")
+    if "bytes" in received:
+        require(received["bytes"] == len(data), f"stale input size: {path}")
+
+
 def build(root: Path) -> dict[str, Any]:
     here = Path(__file__).resolve().parent
     paths = {
@@ -37,11 +65,18 @@ def build(root: Path) -> dict[str, Any]:
         "implementation": root / "src/lib/sage/rings/puiseux_series_ring.py",
         "bootstrapFactory": root / "src/baselib/series.py",
         "focusedTest": root / "test/series.cjs",
+        "semanticCaseContract": here / "semantic-cases.json",
+        "semanticProbe": here / "probe_case.py",
+        "sageMeasurementRunner": here / "measure_sage.py",
+        "sageBenchmarkRunner": here / "benchmark_sage.py",
+        "sageJsMeasurementRunner": here / "measure_sagejs.cjs",
+        "benchmarkWorkload": here / "benchmark_workload.py",
     }
     scope = json.loads(paths["scope"].read_text())
     sage = json.loads(paths["sageMeasurement"].read_text())
     sage_benchmark = json.loads(paths["sageBenchmark"].read_text())
     sagejs = json.loads(paths["sageJsMeasurement"].read_text())
+    case_contract = json.loads(paths["semanticCaseContract"].read_text())
     sagejs_time = paths["sageJsTime"].read_text()
     sagejs_max_rss = int(
         next(
@@ -51,6 +86,150 @@ def build(root: Path) -> dict[str, Any]:
         )
     )
     occurrences = {item["name"]: item["id"] for item in scope["occurrences"]}
+    operation_names = {item["publicName"] for item in scope["operations"]}
+    require(
+        sha256(paths["semanticCaseContract"].read_bytes())
+        == EXPECTED_CASE_CONTRACT_SHA256,
+        "reviewed semantic case mapping changed",
+    )
+    require(sage["sageVersion"] == EXPECTED_SAGE_VERSION, "Sage authority drift")
+    require(
+        sage["inputs"]["sageParentSource"] == EXPECTED_SAGE_PARENT_SOURCE,
+        "Sage parent source authority drift",
+    )
+    require(
+        sage["inputs"]["sageElementSource"] == EXPECTED_SAGE_ELEMENT_SOURCE,
+        "Sage element source authority drift",
+    )
+    declared_case_ids = [row["caseId"] for row in case_contract["cases"]]
+    sage_case_ids = [row["caseId"] for row in sage["results"]]
+    require(len(declared_case_ids) == len(set(declared_case_ids)), "duplicate case id")
+    require(set(declared_case_ids) == set(sage_case_ids), "Sage case set drift")
+    require(len(sage_case_ids) == len(set(sage_case_ids)), "duplicate Sage case")
+    mapped_operations: set[str] = set()
+    cases_by_operation: dict[str, list[str]] = {
+        name: [] for name in operation_names
+    }
+    for case in case_contract["cases"]:
+        names = case["operationPublicNames"]
+        require(len(names) == len(set(names)), f"duplicate operation in {case['caseId']}")
+        require(set(names) <= operation_names, f"unknown operation in {case['caseId']}")
+        for name in names:
+            mapped_operations.add(name)
+            cases_by_operation[name].append(case["caseId"])
+    require(mapped_operations == operation_names, "not every selected operation is targeted")
+
+    require_input(sage["inputs"]["runner"], root, paths["sageMeasurementRunner"])
+    require_input(sage["inputs"]["probe"], root, paths["semanticProbe"])
+    require_input(
+        sage["inputs"]["caseContract"], root, paths["semanticCaseContract"]
+    )
+    require_input(
+        sage_benchmark["inputs"]["runner"], root, paths["sageBenchmarkRunner"]
+    )
+    require_input(
+        sage_benchmark["inputs"]["workload"], root, paths["benchmarkWorkload"]
+    )
+    require_input(sagejs["inputs"]["runner"], root, paths["sageJsMeasurementRunner"])
+    require_input(
+        sagejs["inputs"]["semanticCaseContract"],
+        root,
+        paths["semanticCaseContract"],
+    )
+    require_input(
+        sagejs["inputs"]["semanticProbe"], root, paths["semanticProbe"]
+    )
+    require_input(
+        sagejs["inputs"]["benchmarkWorkload"], root, paths["benchmarkWorkload"]
+    )
+    require_input(
+        sagejs["inputs"]["implementation"], root, paths["implementation"]
+    )
+
+    sage_outputs = {row["caseId"]: row["semanticOutput"] for row in sage["results"]}
+    require(
+        all(
+            row["status"] == "passed"
+            and row["samples"] == 5
+            and len(row["wallNanoseconds"]) == row["samples"]
+            and len(row["cpuNanoseconds"]) == row["samples"]
+            for row in sage["results"]
+        ),
+        "incomplete pinned Sage semantic samples",
+    )
+    modes = {row["mode"]: row for row in sagejs["modes"]}
+    require(set(modes) == {"normal", "forced-dynamic"}, "mode set drift")
+    mode_outputs: dict[str, dict[str, Any]] = {}
+    for mode_name, mode in modes.items():
+        ids = [row["caseId"] for row in mode["cases"]]
+        require(len(ids) == len(set(ids)), f"duplicate {mode_name} case")
+        require(set(ids) == set(declared_case_ids), f"{mode_name} case set drift")
+        mode_outputs[mode_name] = {
+            row["caseId"]: row["semanticOutput"] for row in mode["cases"]
+        }
+        require(
+            all(
+                row["samples"] == 5
+                and len(row["wallNanoseconds"]) == row["samples"]
+                for row in mode["cases"]
+            ),
+            f"incomplete {mode_name} samples",
+        )
+    case_matches = {
+        case_id: canonical(sage_outputs[case_id])
+        == canonical(mode_outputs["normal"][case_id])
+        == canonical(mode_outputs["forced-dynamic"][case_id])
+        for case_id in declared_case_ids
+    }
+    require(all(case_matches.values()), "cross-runtime semantic mismatch")
+
+    benchmark_names = {"parentSurface", "rationalArithmetic", "denominatorLadder"}
+    require(set(sage_benchmark["results"]) == benchmark_names, "Sage benchmark set drift")
+    require(set(sagejs["benchmark"]["results"]) == benchmark_names, "Sage.js benchmark set drift")
+    expected_sage_policy = {
+        "warmupRuns": 1,
+        "measuredRuns": 7,
+        "parentIterations": 20000,
+        "arithmeticIterations": 1000,
+        "denominators": [2, 3, 5, 7, 11],
+    }
+    require(sage_benchmark["policy"] == expected_sage_policy, "Sage benchmark policy drift")
+    require(
+        {key: sagejs["benchmark"]["policy"][key] for key in expected_sage_policy}
+        == expected_sage_policy,
+        "Sage.js benchmark policy drift",
+    )
+    benchmark_matches: dict[str, bool] = {}
+    for name in benchmark_names:
+        sage_row = sage_benchmark["results"][name]
+        sagejs_row = sagejs["benchmark"]["results"][name]
+        sage_hash = sha256(sage_row["answer"].encode())
+        sagejs_hash = sha256(sagejs_row["answer"].encode())
+        benchmark_matches[name] = (
+            sage_row["answer"] == sagejs_row["answer"]
+            and sage_row["outputSha256"] == sage_hash
+            and sagejs_row["outputSha256"] == sagejs_hash
+            and sagejs_row["sageOutputSha256"] == sage_hash
+            and sagejs_row["sageAnswer"] == sage_row["answer"]
+            and sage_row["samples"] == 7
+            and len(sage_row["wallNanoseconds"]) == sage_row["samples"]
+            and sagejs_row["samples"] == 7
+            and len(sagejs_row["wallNanoseconds"]) == sagejs_row["samples"]
+        )
+    require(all(benchmark_matches.values()), "cross-runtime benchmark mismatch")
+    semantic_modes_identical = all(
+        canonical(mode_outputs["normal"][case_id])
+        == canonical(mode_outputs["forced-dynamic"][case_id])
+        for case_id in declared_case_ids
+    )
+    implementation_text = paths["implementation"].read_text()
+    ordinary_python_fallback = not any(
+        marker in implementation_text for marker in ["@native", "# globals", "verbatim"]
+    )
+    provider_free_runtime = not any(
+        marker in implementation_text
+        for marker in ["import subprocess", "import ctypes", "import cypari", "import singular"]
+    )
     coverage = [
         {
             "operationId": operation["id"],
@@ -58,7 +237,7 @@ def build(root: Path) -> dict[str, Any]:
             "occurrenceIds": [occurrences[operation["publicName"]]],
             "implementationPath": "src/lib/sage/rings/puiseux_series_ring.py",
             "focusedTestPath": "test/series.cjs",
-            "oracleCaseIds": [row["caseId"] for row in sage["results"]],
+            "oracleCaseIds": cases_by_operation[operation["publicName"]],
             "status": "implemented-and-differentially-tested",
         }
         for operation in scope["operations"]
@@ -80,18 +259,20 @@ def build(root: Path) -> dict[str, Any]:
         "receipts": {name: receipt(root, path) for name, path in paths.items()},
         "semanticBoundary": {
             "parent": "Unique cached PuiseuxSeriesRing parent over an exact coefficient ring and one Laurent-series backing parent.",
-            "representation": "A Laurent series plus a positive integer ramification index e; hidden exponent n represents public exponent n/e.",
+            "representation": "A valid element is a Laurent series plus a positive integer ramification index e; hidden exponent n represents public exponent n/e. Sage's transient list- or series-backed e=0 construction state is reproduced separately.",
             "normalization": "After construction and arithmetic, the gcd of ramification, every nonzero support exponent, and finite precision is divided out.",
             "binaryArithmetic": "Operands inflate to the lcm of ramification indices before Laurent addition, subtraction, multiplication, or division.",
             "precision": "Finite public absolute precision is the underlying Laurent precision divided by ramification; add_bigoh truncates at the greatest representable exponent below the requested bound, matching Sage 10.9.",
             "rationalPowers": "Exact rational powers are supported for monomials; nonmonomial rational powers raise Sage's selected ValueError.",
-            "coefficientRings": "ZZ, QQ, finite prime fields, and Zmod parents use existing exact Sage.js coefficient coercions; field, residue, uniformizer, and fraction-field behavior follows the measured Sage contract.",
+            "coefficientRings": "ZZ, QQ, and GF(p) support exact Puiseux elements and arithmetic through the portable Laurent payload. Zmod is parent-only in this slice: the measured non-domain classification and fraction_field error are exact, while composite-residue element payloads are excluded.",
+            "zeroRamification": "For list- or series-backed e=0 construction, Sage and Sage.js both materialize an invalid intermediate with ramification_index() equal to zero and raise ZeroDivisionError only on exponent-dependent observation such as repr. Existing Puiseux and coefficient elements ignore e exactly as Sage does.",
             "sparseContract": "Sparse construction and parent metadata are preserved; coefficient storage currently shares the exact dense Laurent fallback.",
             "nonGoals": [
                 "algebraic closure or arbitrary roots of nonmonomial series",
                 "multivariate Puiseux series",
                 "a distinct sparse coefficient-storage engine",
                 "native acceleration specific to Puiseux arithmetic",
+                "Puiseux element arithmetic over composite Zmod coefficient rings",
             ],
         },
         "operationCoverage": coverage,
@@ -107,7 +288,7 @@ def build(root: Path) -> dict[str, Any]:
                 "all existing power-series regression and exhaustive Pade cases",
             ],
             "invariants": [
-                "ramification is positive and normalized",
+                "valid arithmetic results have positive normalized ramification; Sage's transient e=0 constructor state is preserved until exponent-dependent observation",
                 "all public exponents and finite precision are exact rationals",
                 "binary arithmetic uses the exact lcm denominator",
                 "normal and forced-dynamic semantic frames are identical",
@@ -209,6 +390,10 @@ def build(root: Path) -> dict[str, Any]:
                 "risk": "Lazy module loading differs on a native Windows host.",
                 "mitigation": "No OS or path branch exists; native Windows CI and forced-dynamic frame comparison are mandatory promotion gates.",
             },
+            {
+                "risk": "Sage exposes a transient invalid e=0 list-backed element before representation fails.",
+                "mitigation": "Sage.js reproduces the staged invalid element, its zero ramification and Laurent/list observations, and the later representation failure; accepted e=0 Puiseux and coefficient inputs are tested separately.",
+            },
         ],
         "dispositionRationale": "All 14 selected operations and 14 reviewed occurrences have a complete provider-free implementation. Exact Sage 10.9 semantic cases, focused normal and forced-dynamic regressions, canonical rational invariants, unchanged power-series regressions, bounded resources, and an ordinary Python fallback support an accepted-implementation candidate; independent review and non-Linux-x64 CI remain promotion gates.",
         "gates": {
@@ -220,20 +405,30 @@ def build(root: Path) -> dict[str, Any]:
             == 14,
             "everyOperationDifferentiallyTested": all(
                 item["status"] == "implemented-and-differentially-tested"
+                and len(item["oracleCaseIds"]) > 0
+                and all(case_matches[case_id] for case_id in item["oracleCaseIds"])
                 for item in coverage
             ),
-            "allSageCasesPassed": all(
-                row["status"] == "passed" for row in sage["results"]
-            ),
+            "allSageCasesPassed": all(case_matches.values()),
+            "reviewedCaseMappingPinned": sha256(
+                paths["semanticCaseContract"].read_bytes()
+            )
+            == EXPECTED_CASE_CONTRACT_SHA256,
+            "sageAuthorityPinned": sage["sageVersion"] == EXPECTED_SAGE_VERSION
+            and sage["inputs"]["sageParentSource"] == EXPECTED_SAGE_PARENT_SOURCE
+            and sage["inputs"]["sageElementSource"] == EXPECTED_SAGE_ELEMENT_SOURCE,
             "zeroProviderClues": scope["counts"]["focusedProviderClues"] == 0
             and scope["counts"]["historicalProviderClues"] == 0,
             "zeroWorkflowProviderCalls": not scope["representativeWorkflow"][
                 "nativeCallsByProvider"
             ],
-            "semanticModesIdentical": sagejs["gates"]["semanticModesIdentical"],
-            "deterministicBenchmarkComplete": sagejs["gates"]["benchmarkComplete"],
-            "ordinaryPythonFallback": sagejs["gates"]["ordinaryPythonSource"],
-            "providerFreeRuntime": sagejs["gates"]["noWholeCasProvider"],
+            "semanticModesIdentical": semantic_modes_identical,
+            "deterministicBenchmarkComplete": all(
+                benchmark_matches.values()
+            ),
+            "benchmarkOutputsEquivalent": all(benchmark_matches.values()),
+            "ordinaryPythonFallback": ordinary_python_fallback,
+            "providerFreeRuntime": provider_free_runtime,
             "nativeWindowsRequired": True,
             "resourceEnvelopeComplete": True,
             "finiteIntegrationWork": True,
@@ -249,10 +444,13 @@ TRUE_GATES = {
     "allOccurrencesImplemented",
     "everyOperationDifferentiallyTested",
     "allSageCasesPassed",
+    "reviewedCaseMappingPinned",
+    "sageAuthorityPinned",
     "zeroProviderClues",
     "zeroWorkflowProviderCalls",
     "semanticModesIdentical",
     "deterministicBenchmarkComplete",
+    "benchmarkOutputsEquivalent",
     "ordinaryPythonFallback",
     "providerFreeRuntime",
     "nativeWindowsRequired",
@@ -308,6 +506,10 @@ def main() -> int:
     args = parser.parse_args()
     root = args.repo_root.resolve()
     assessment = build(root)
+    require(
+        all(assessment["gates"][name] for name in TRUE_GATES),
+        "one or more required assessment gates failed",
+    )
     schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": "assessment.schema.json",

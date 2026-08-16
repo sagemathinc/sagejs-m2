@@ -5,6 +5,8 @@ positive integer ramification index records that integer exponent `n` in the
 Laurent series denotes exponent `n/e` in the public Puiseux variable.  Every
 operation normalizes the common divisor of the support, precision, and
 ramification index, so equal series have a canonical rational-exponent scale.
+The sole exception is Sage's deliberately reproduced transient `e=0`
+construction state, which raises on exponent-dependent observation.
 
 This module is ordinary Python and is loaded only when `PuiseuxSeriesRing` is
 first requested.  The arithmetic itself uses the portable Laurent-series
@@ -537,15 +539,25 @@ class PuiseuxSeriesRingParent(sage.Parent):
             answer = self._from_laurent(self._laurent_series_ring(value))
         elif _is_series_element(value):
             if int(e) == 0:
-                raise ZeroDivisionError("rational division by zero")
-            answer = self._from_laurent(
-                _convert_laurent(self._laurent_series_ring, value),
-                e,
-            )
+                converted = _convert_laurent(self._laurent_series_ring, value)
+                answer = PuiseuxSeriesElement(self, converted, 0)
+            else:
+                answer = self._from_laurent(
+                    _convert_laurent(self._laurent_series_ring, value),
+                    e,
+                )
         else:
             if int(e) == 0:
-                raise ZeroDivisionError("rational division by zero")
-            answer = self._from_laurent(self._laurent_series_ring(value), e)
+                # Sage permits this invalid intermediate and reports the zero
+                # denominator only when an exponent-dependent observation
+                # (such as repr or valuation) divides by the ramification.
+                answer = PuiseuxSeriesElement(
+                    self,
+                    self._laurent_series_ring(value),
+                    0,
+                )
+            else:
+                answer = self._from_laurent(self._laurent_series_ring(value), e)
         if prec is not None:
             return answer.add_bigoh(prec)
         return answer

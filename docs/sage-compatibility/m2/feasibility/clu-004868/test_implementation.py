@@ -53,9 +53,20 @@ class PuiseuxImplementationEvidenceTest(unittest.TestCase):
                 self.assertTrue(value, name)
         self.assertFalse(gates["reviewedImplementationCandidate"])
         self.assertEqual(self.scope["providerClueResolutions"], [])
+        declared_cases = {
+            row["caseId"]
+            for row in json.loads((HERE / "semantic-cases.json").read_text())["cases"]
+        }
+        mode_outputs = []
+        for mode in self.sagejs["modes"]:
+            outputs = {
+                row["caseId"]: row["semanticOutput"] for row in mode["cases"]
+            }
+            self.assertEqual(set(outputs), declared_cases)
+            mode_outputs.append(outputs)
         self.assertEqual(
-            self.sagejs["modes"][0]["semanticOutput"],
-            self.sagejs["modes"][1]["semanticOutput"],
+            mode_outputs[0],
+            mode_outputs[1],
         )
 
     def test_schema_is_closed_and_pins_identity(self) -> None:

@@ -7,7 +7,9 @@ normal and forced-dynamic Sage.js execution, resource measurements, platform
 requirements, and the finite integration work that remains.
 
 The implementation stores a Puiseux element as a Laurent series plus a
-positive ramification index. Binary arithmetic inflates operands to the least
+positive ramification index. Sage's transient invalid `e=0` construction state
+is also reproduced and fails on exponent-dependent observation. Binary
+arithmetic inflates valid operands to the least
 common multiple of their indices, and every result divides out the common
 divisor of support, precision, and ramification. This makes rational exponents
 exact and canonical while reusing the existing portable coefficient engine.

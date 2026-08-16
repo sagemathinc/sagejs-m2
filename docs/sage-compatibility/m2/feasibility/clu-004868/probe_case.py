@@ -119,6 +119,14 @@ def rational_exponents():
 def element_lattice_and_construction():
     ring = PuiseuxSeriesRing(QQ, "y")
     y = ring.gen()
+    # Sage materializes an invalid e=0 list-backed intermediate and reports
+    # the zero denominator only during exponent-dependent observation.
+    invalid_zero_ramification = ring([0, 1], e=0)
+    zero_ramification_repr = error(lambda: repr(invalid_zero_ramification))
+    existing_zero_ramification = repr(ring(y, e=0))
+    rational_zero_ramification = repr(ring(QQ(1) / 2, e=0))
+    one_zero_ramification = repr(ring(1, e=0))
+    zero_zero_ramification = repr(ring(0, e=0))
     value = 1 + y ** (QQ(1) / 2)
     third = value.shift(QQ(1) / 3)
     half = value.shift(QQ(1) / 2)
@@ -148,11 +156,14 @@ def element_lattice_and_construction():
         "approximationDifferenceIsZero": bool(
             (approximation - y ** (QQ(1) / 3)).is_zero()
         ),
-        "zeroRamification": error(lambda: ring([0, 1], e=0)),
-        "existingPuiseuxZeroRamification": repr(ring(y, e=0)),
-        "rationalZeroRamification": repr(ring(QQ(1) / 2, e=0)),
-        "oneZeroRamification": repr(ring(1, e=0)),
-        "zeroZeroRamification": repr(ring(0, e=0)),
+        "zeroRamificationIndex": int(invalid_zero_ramification.ramification_index()),
+        "zeroRamificationLaurent": repr(invalid_zero_ramification.laurent_part()),
+        "zeroRamificationList": repr(invalid_zero_ramification.list()),
+        "zeroRamificationRepr": zero_ramification_repr,
+        "existingPuiseuxZeroRamification": existing_zero_ramification,
+        "rationalZeroRamification": rational_zero_ramification,
+        "oneZeroRamification": one_zero_ramification,
+        "zeroZeroRamification": zero_zero_ramification,
         "negativeRamification": repr(ring([0, 1], e=-1)),
     }
 
