@@ -258,10 +258,9 @@
       "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31954166662",
       "commands": [
         "pnpm test:baselib:strict",
-        "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs test/graphics.cjs",
-        "python3 docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
-        "pnpm architecture:check",
-        "exact Sage 10.9 oracle capture --check"
+        "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs",
+        "python -m unittest docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+        "pnpm architecture:check"
       ]
     },
     "linux-arm64": {

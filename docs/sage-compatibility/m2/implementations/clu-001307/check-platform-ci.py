@@ -23,7 +23,17 @@ def git(*args: str, binary: bool = False) -> bytes | str:
 def main() -> int:
     receipt = json.loads((HERE / "platform-ci.json").read_text())
     schema = json.loads((HERE / "platform-ci.schema.json").read_text())
-    jsonschema.Draft202012Validator(schema).validate(receipt)
+    jsonschema.Draft202012Validator(
+        schema, format_checker=jsonschema.FormatChecker()
+    ).validate(receipt)
+
+    expected_times = {
+        "createdAt": "2026-08-16T14:56:27Z",
+        "startedAt": "2026-08-16T14:56:27Z",
+        "updatedAt": "2026-08-16T15:04:57Z",
+    }
+    if any(receipt["run"][key] != value for key, value in expected_times.items()):
+        raise RuntimeError("platform CI run timestamps differ")
 
     head = receipt["run"]["headSha"]
     expected_paths = {
@@ -76,8 +86,16 @@ def main() -> int:
             raise RuntimeError(f"reviewed evidence blob differs: {path}")
 
     expected_jobs = {
-        "Plot misc semantics (linux-x64)": 95182141648,
-        "Plot misc semantics (windows-x64-native)": 95182141650,
+        "Plot misc semantics (linux-x64)": {
+            "id": 95182141648,
+            "startedAt": "2026-08-16T14:56:45Z",
+            "completedAt": "2026-08-16T15:02:21Z",
+        },
+        "Plot misc semantics (windows-x64-native)": {
+            "id": 95182141650,
+            "startedAt": "2026-08-16T14:56:45Z",
+            "completedAt": "2026-08-16T15:04:56Z",
+        },
     }
     expected_steps = {
         "Build current source": 12,
@@ -89,10 +107,13 @@ def main() -> int:
     jobs = {job["name"]: job for job in receipt["jobs"]}
     if set(jobs) != set(expected_jobs):
         raise RuntimeError("platform CI job set differs")
-    for name, job_id in expected_jobs.items():
+    for name, expected_job in expected_jobs.items():
         job = jobs[name]
+        job_id = expected_job["id"]
         if job["id"] != job_id:
             raise RuntimeError(f"platform CI job ID differs: {name}")
+        if any(job[key] != expected_job[key] for key in ("startedAt", "completedAt")):
+            raise RuntimeError(f"platform CI job timestamps differ: {name}")
         expected_url = f"{receipt['run']['url']}/job/{job_id}"
         if job["url"] != expected_url:
             raise RuntimeError(f"platform CI job URL differs: {name}")
@@ -101,6 +122,39 @@ def main() -> int:
             raise RuntimeError(f"platform CI step set differs: {name}")
         if any(steps[key]["number"] != value for key, value in expected_steps.items()):
             raise RuntimeError(f"platform CI step number differs: {name}")
+
+    evidence = json.loads((HERE / "evidence.json").read_text())
+    platform = evidence["platformValidation"]
+    linux = platform["linux-x64"]
+    windows = platform["windows-x64"]
+    expected_commands = [
+        "pnpm test:baselib:strict",
+        "node --test docs/sage-compatibility/m2/implementations/clu-001307/test-sagejs.cjs",
+        "python -m unittest docs/sage-compatibility/m2/implementations/clu-001307/test-scope.py",
+        "pnpm architecture:check",
+    ]
+    if linux["commands"] != expected_commands:
+        raise RuntimeError("Linux CI command claims differ from the workflow")
+    if (
+        linux["runId"] != receipt["run"]["id"]
+        or linux["jobId"] != expected_jobs["Plot misc semantics (linux-x64)"]["id"]
+        or linux["commit"] != head
+        or windows["runId"] != receipt["run"]["id"]
+        or windows["jobId"]
+        != expected_jobs["Plot misc semantics (windows-x64-native)"]["id"]
+        or windows["headCommit"] != head
+    ):
+        raise RuntimeError("evidence platform mappings differ from the CI receipt")
+    if (
+        platform["linux-arm64"]["status"] != "pending-ci"
+        or platform["macos-arm64"]["status"] != "pending-ci"
+        or evidence["finalDisposition"] != "pending"
+        or evidence["compatibilityAccepted"] is not False
+        or evidence["gates"]["exactPlatformCiReceipt"] is not True
+        or evidence["gates"]["independentReviewApproved"] is not True
+        or evidence["gates"]["eligibleForFinalDisposition"] is not False
+    ):
+        raise RuntimeError("pending platform/final-disposition state differs")
 
     print("PlotMisc platform CI receipt passed: Linux x64 and native Windows x64")
     return 0
