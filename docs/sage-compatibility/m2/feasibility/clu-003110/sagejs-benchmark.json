@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-clu-003110-sagejs-benchmark",
+  "clusterId": "clu-003110",
+  "target": {
+    "sagejsCommit": "434797e0b23623c872b61586214e4556289ffc0b",
+    "node": "v26.7.0"
+  },
+  "host": {
+    "hostname": "project-52d00914-04c1-4c7a-83d6-69240c2570f1",
+    "machine": "x64",
+    "logicalCpus": 16,
+    "cpuModel": "AMD EPYC 7B13"
+  },
+  "policy": {
+    "scope": "session evaluation of construction plus one public operation",
+    "performanceClaim": "calibration-only; compilation/evaluation overhead is included and no Sage speed ratio is inferred"
+  },
+  "results": [
+    {
+      "caseId": "transpose-64x96",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        10990269,
+        11130099,
+        9924730,
+        9338440,
+        8986660,
+        9001639,
+        11941239
+      ],
+      "medianWallNanoseconds": 9924730,
+      "outputSha256": "8e8bc1920cd1ec2b012bc12f1de2aa8b17359d773214a0635904040f680bea6a"
+    },
+    {
+      "caseId": "charpoly-16x16",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        2713320,
+        3370020,
+        3864810,
+        5007519,
+        2592640,
+        3425959,
+        2576260
+      ],
+      "medianWallNanoseconds": 3370020,
+      "outputSha256": "89af6bc898aa106c89b4be9b57c67749b2c84560ebcd37b7d3c68872d1a30661"
+    },
+    {
+      "caseId": "smith-10x12",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        3537310,
+        2898930,
+        2997840,
+        3060940,
+        3264600,
+        2810340,
+        4005220
+      ],
+      "medianWallNanoseconds": 3060940,
+      "outputSha256": "d07d0b632288f242184b5259c533cfe63e695770088c202c691cb6d15eb427bc"
+    },
+    {
+      "caseId": "inverse-unit-16x16",
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "wallNanoseconds": [
+        3087590,
+        2784069,
+        2519140,
+        3712290,
+        2550800,
+        2607199,
+        2523780
+      ],
+      "medianWallNanoseconds": 2607199,
+      "outputSha256": "01a960c7b4cc8ab92f714892f2ebf5bfd52f93f1c7b491e9734859e3e78613d7"
+    }
+  ],
+  "resourceObservation": {
+    "userCPUTime": 26828276,
+    "systemCPUTime": 589489,
+    "maxRSS": 780564,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 190749,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 72,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 3629,
+    "involuntaryContextSwitches": 4241
+  }
+}

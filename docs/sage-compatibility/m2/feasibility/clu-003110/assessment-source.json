@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment-source",
+  "clusterId": "clu-003110",
+  "dispositionCandidate": "bounded-feasibility",
+  "compatibilityGap": {
+    "status": "preserved-not-implemented",
+    "reason": "The selected surface combines already accelerated core matrix operations with absent lattice, saturation, module-decomposition, primitivity, and integer-valued-polynomial families. Two present methods also have measured Sage-semantic gaps. Implementing a convenient subset would not complete the frozen 17-operation cluster."
+  },
+  "architectureDecision": {
+    "result": "reuse-existing-matrix-flint-infrastructure-with-finite-additions",
+    "existingReusableCapabilities": [
+      "canonical owned FLINT fmpz_mat matrix storage",
+      "declared FLINT transpose, HNF, SNF-with-transform, characteristic-polynomial, minimal-polynomial, determinant, rank, and pivot paths",
+      "ordinary CPython-parseable unified Matrix implementation",
+      "native Windows x64 FLINT package and dynamic fallback policy"
+    ],
+    "notReusableAsRuntime": [
+      "PARI whole-CAS matrix and HNF/SNF calls",
+      "Singular whole-CAS polynomial/ideal calls",
+      "Sage's NTL or fpylll wrappers without an explicit cross-platform dependency decision"
+    ],
+    "duplicationDecision": "Do not create a second integer-matrix representation or handwritten native mathematical implementation. Add ordinary Python algorithms over the public Matrix contract, declared focused library boundaries where mature algorithms are required, and source-identical dynamic fallbacks."
+  },
+  "measuredBlockers": [
+    {
+      "id": "missing-eight-methods",
+      "summary": "Sage.js exposes 9 of the 17 method names; BKZ, decomposition, index_in_saturation, integer_valued_polynomials_generators, is_LLL_reduced, is_primitive, p_minimal_polynomials, and saturation are absent."
+    },
+    {
+      "id": "present-method-semantic-gaps",
+      "summary": "inverse_of_unit returns a Rational Field matrix instead of an Integer Ring matrix, and smith_form(transformation=False) returns the full transformation tuple instead of only the Smith matrix."
+    },
+    {
+      "id": "forbidden-provider-crossings",
+      "summary": "Exact selected-case tracing observes 237 PARI and 56 Singular native calls. PARI appears in Smith, saturation, decomposition, and integer-valued cases; Singular appears in the integer-valued case."
+    },
+    {
+      "id": "lattice-provider-boundary",
+      "summary": "BKZ and the default LLL predicate use fpylll/fplll; the alternative BKZ route uses NTL. A Sage.js solution needs a reviewed native Windows dependency or a correct ordinary-Python fallback, not a platform shell or whole-CAS substitution."
+    },
+    {
+      "id": "integer-valued-prerequisites",
+      "summary": "The J-ideal operations require modular minimal-polynomial chains, polynomial ideal generators, divisibility certificates, and provider-free replacements beyond the existing charpoly/minpoly primitives."
+    }
+  ],
+  "providerPolicy": {
+    "forbiddenWholeCas": ["pari", "singular", "gap", "maxima"],
+    "runtimeDecision": "reject-forbidden-whole-cas-runtime-and-fallback",
+    "offlineOraclePolicy": "Pinned Sage 10.9 may generate fixtures and certificates only.",
+    "focusedProviders": {
+      "flint": "reuse through existing declared FFI and generated resource wrappers",
+      "gmp": "transitive arithmetic primitive only; no new direct surface",
+      "fplll": "eligible only after native Windows packaging and capability-off fallback receipts",
+      "ntl": "oracle and optional focused provider pending a separate cross-platform dependency decision",
+      "linbox": "offline oracle/static provenance only for this cluster; no dynamically referenced shared-library symbols were available to trace"
+    }
+  },
+  "workPackages": [
+    {
+      "id": "clu-003110-wp1-core-conformance",
+      "title": "Close the present core matrix semantic surface",
+      "operations": ["charpoly", "column", "insert_row", "inverse_of_unit", "minpoly", "pivots", "row", "smith_form", "transpose"],
+      "dependsOn": [],
+      "estimateImplementerDays": {"low": 4, "high": 7},
+      "deliverables": [
+        "exact module/public-symbol exposure decision",
+        "integer-parent inverse_of_unit result and errors",
+        "Smith transformation/integral option semantics",
+        "differential fixtures for algorithms, empty/rectangular matrices, indexing, and subdivisions"
+      ]
+    },
+    {
+      "id": "clu-003110-wp2-saturation",
+      "title": "Provider-free row-lattice saturation and index",
+      "operations": ["index_in_saturation", "saturation"],
+      "dependsOn": ["clu-003110-wp1-core-conformance"],
+      "estimateImplementerDays": {"low": 2, "high": 4},
+      "deliverables": [
+        "ordinary Python saturation algorithm over FLINT-backed HNF/determinant primitives",
+        "prime-local and full saturation modes",
+        "HNF membership and determinant-index certificates"
+      ]
+    },
+    {
+      "id": "clu-003110-wp3-primitivity",
+      "title": "Nonnegative matrix primitivity predicate",
+      "operations": ["is_primitive"],
+      "dependsOn": ["clu-003110-wp1-core-conformance"],
+      "estimateImplementerDays": {"low": 1, "high": 2},
+      "deliverables": [
+        "ordinary Python boolean-support power algorithm",
+        "Wielandt-bound and graph-period certificates",
+        "negative, nonsquare, periodic, and extremal fixtures"
+      ]
+    },
+    {
+      "id": "clu-003110-wp4-lattice-reduction",
+      "title": "BKZ and LLL-reduced predicate",
+      "operations": ["BKZ", "is_LLL_reduced"],
+      "dependsOn": ["clu-003110-wp1-core-conformance"],
+      "estimateImplementerDays": {"low": 5, "high": 9},
+      "deliverables": [
+        "Sage-compatible parameter validation and reduction result contracts",
+        "reviewed fplll or equivalent declared provider boundary",
+        "correct ordinary-Python Gram-Schmidt/LLL predicate and capability-off BKZ fallback",
+        "native Windows x64 build and forced-fallback receipts"
+      ]
+    },
+    {
+      "id": "clu-003110-wp5-decomposition",
+      "title": "Integral invariant-module decomposition",
+      "operations": ["decomposition"],
+      "dependsOn": ["clu-003110-wp1-core-conformance", "clu-003110-wp2-saturation"],
+      "estimateImplementerDays": {"low": 5, "high": 8},
+      "deliverables": [
+        "factor-ordered rational invariant subspaces",
+        "saturated integral intersections",
+        "irreducibility/multiplicity decisions and independent invariant-submodule certificates"
+      ]
+    },
+    {
+      "id": "clu-003110-wp6-integer-valued-polynomials",
+      "title": "p-minimal and integer-valued polynomial generators",
+      "operations": ["integer_valued_polynomials_generators", "p_minimal_polynomials"],
+      "dependsOn": ["clu-003110-wp1-core-conformance", "clu-003110-wp2-saturation"],
+      "estimateImplementerDays": {"low": 7, "high": 12},
+      "deliverables": [
+        "provider-free p-adic minimal-polynomial chain",
+        "J-ideal and integer-valued generator construction",
+        "divisibility, annihilation, integrality, and minimal-degree certificates",
+        "explicit zero PARI/Singular runtime audit"
+      ]
+    },
+    {
+      "id": "clu-003110-wp7-acceptance",
+      "title": "Cluster differential, provider, resource, and platform closure",
+      "operations": [],
+      "dependsOn": [
+        "clu-003110-wp2-saturation",
+        "clu-003110-wp3-primitivity",
+        "clu-003110-wp4-lattice-reduction",
+        "clu-003110-wp5-decomposition",
+        "clu-003110-wp6-integer-valued-polynomials"
+      ],
+      "estimateImplementerDays": {"low": 3, "high": 5},
+      "deliverables": [
+        "all 17 operation and occurrence differential receipt",
+        "Linux x64 and native Windows x64 receipts",
+        "capability-off dynamic fallback receipt",
+        "zero forbidden whole-CAS dependency and runtime-call audit",
+        "benchmark and sustained native allocation receipts"
+      ]
+    }
+  ],
+  "packagePolicy": {
+    "benchmarkLadder": {
+      "dimensions": [2, 4, 8, 16, 32, 64],
+      "coefficientBits": [4, 16, 64, 256],
+      "fixedSeed": 3110,
+      "warmupRuns": 1,
+      "measuredRuns": 7,
+      "metrics": ["wallNanoseconds", "cpuNanoseconds", "peakRssBytes", "outputSha256", "certificateSha256"]
+    },
+    "resourceEnvelopePerLargestCase": {
+      "elapsedSeconds": 600,
+      "cpuCores": 8,
+      "rssMiB": 8192,
+      "diskMiB": 4096
+    },
+    "platformPolicy": {
+      "linuxX64": "required",
+      "nativeWindowsX64": "required",
+      "dynamicFallback": "required and forced off in tests",
+      "forbiddenFallbacks": ["PARI", "Singular", "whole Sage", "subprocess CAS", "WSL", "MSYS2", "MinGW"]
+    }
+  }
+}
