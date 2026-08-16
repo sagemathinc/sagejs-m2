@@ -197,6 +197,11 @@ class ComplexIntervalFeasibilityTest(unittest.TestCase):
             cwd=REPO,
             check=True,
         )
+        subprocess.run(
+            [sys.executable, str(HERE / "generate_differential.py"), "--check"],
+            cwd=REPO,
+            check=True,
+        )
         spec = importlib.util.spec_from_file_location(
             "clu_002045_assessment", HERE / "generate_assessment.py"
         )

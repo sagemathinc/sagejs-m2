@@ -93,7 +93,10 @@ def derive_gates(
     measurement: dict[str, Any],
     boundary: dict[str, Any],
     review: dict[str, Any],
+    differential: dict[str, Any] | None = None,
 ) -> dict[str, bool]:
+    if differential is None:
+        differential = load("differential.json")
     operation_ids = {row["id"] for row in scope["operations"]}
     case_status = {row["caseId"]: row["status"] for row in measurement["results"]}
     expected_cases = {
@@ -168,6 +171,8 @@ def derive_gates(
         and boundary["sageJsMpmathInterval"]["publicIvContext"]
         and boundary["sageJsMpmathInterval"]["directedEndpointArithmetic"]
         and boundary["sageJsMpmathInterval"]["rectangularComplexType"],
+        "portableFallbackDifferential": differential["allOverlap"]
+        and len(differential["rows"]) == 7,
         "providerFrameClosed": not source["providerPolicy"]["historicalClues"]
         and not source["providerPolicy"]["focusedClues"]
         and not source["providerPolicy"]["representativeWorkflowForbiddenProviderCalls"]
@@ -206,7 +211,8 @@ def build() -> dict[str, Any]:
     measurement = load("measurement.json")
     boundary = load("boundary.json")
     review = load("review-receipt.json")
-    gates = derive_gates(source, scope, measurement, boundary, review)
+    differential = load("differential.json")
+    gates = derive_gates(source, scope, measurement, boundary, review, differential)
     result = {
         **source,
         "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
@@ -214,7 +220,11 @@ def build() -> dict[str, Any]:
         "reviewState": (
             "independently-reviewed-awaiting-integration"
             if gates["reviewedDispositionCandidate"]
-            else "pending-independent-review"
+            else (
+                "independent-review-blocked"
+                if review["currentDecision"] == "blocked"
+                else "pending-independent-review"
+            )
         ),
         "evidenceAuthority": {
             "sageSemantics": "pinned Sage 10.9 offline oracle on compute-vm",
@@ -237,6 +247,11 @@ def build() -> dict[str, Any]:
             "undefinedArithmeticSymbols": boundary[
                 "complexIntervalUndefinedArithmeticSymbols"
             ]["count"],
+        },
+        "differentialReceipt": {
+            **file_receipt("differential.json"),
+            "rows": len(differential["rows"]),
+            "allOverlap": differential["allOverlap"],
         },
         "reviewReceipt": {
             **file_receipt("review-receipt.json"),

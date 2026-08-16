@@ -17,6 +17,7 @@
     "workPackages",
     "effort",
     "pilotResourceEnvelope",
+    "platformValidationPlans",
     "risks",
     "nonClaims",
     "assessmentContract",
@@ -25,6 +26,7 @@
     "scopeReceipt",
     "measurementReceipt",
     "boundaryReceipt",
+    "differentialReceipt",
     "reviewReceipt",
     "gates"
   ],
@@ -63,7 +65,7 @@
           "const": "A complex interval is an axis-aligned Cartesian product of two independently outward-rounded real endpoint intervals at a declared bit precision. It is not a point-valued MPC number and is not automatically equivalent to an Arb/ACB midpoint-radius ball."
         },
         "providerBoundary": {
-          "const": "Pinned Sage implements the element in Cython over MPFI/MPFR/GMP and directly links MPFI. Sage.js has MPFR/MPC point storage rounded to nearest and bundled FLINT Arb/ACB internals, but exposes no endpoint interval primitive. MPFI and Arb/ACB are focused numerical libraries, not forbidden whole-CAS providers; either still requires a reviewed cross-platform representation contract."
+          "const": "Pinned Sage implements the element in Cython over MPFI/MPFR/GMP and directly links MPFI. Sage.js has MPFR/MPC point storage and no Sage-compatible interval API, but it also ships source-owned mpmath.iv 1.3.0 with directed endpoint rounding and rectangular complex intervals that execute in Sage.js. That portable layer is the primary fallback/adaptation route; MPFI and Arb/ACB remain optional acceleration candidates requiring reviewed conversion contracts."
         }
       },
       "additionalProperties": false
@@ -82,7 +84,7 @@
           "const": "preserved-not-implemented"
         },
         "reason": {
-          "const": "No complete portable implementation can be correct within the evidence-only lane because the current runtime cannot request directed MPFR rounding or retain interval endpoints. Point rounding cannot certify containment, and ball-to-box conversion has not been specified or exposed."
+          "const": "The compatibility surface is not implemented, but a portable foundation exists: bundled mpmath.iv provides directed endpoint arithmetic, rectangular complex boxes, pi/sin/cos enclosures, and zero-containing division in Sage.js. Missing work is a Sage-compatible parent/element/coercion/printing adapter, validation of semantic edge cases, and performance engineering; the measured 10,000-step 53-bit chain takes about 10 seconds."
         },
         "measuredSageBehavior": {
           "type": "array",
@@ -115,10 +117,10 @@
           "maxItems": 3,
           "prefixItems": [
             {
-              "const": "outward-rounded real intervals with signed infinities, NaN/empty-state policy, endpoints, diameter, overlap, containment, and scientific printing"
+              "const": "Sage-compatible outward-rounded real interval parent/element APIs over the existing mpmath.iv endpoint representation, including signed infinities, NaN/empty-state policy, endpoints, diameter, overlap, containment, and scientific printing"
             },
             {
-              "const": "rectangular complex intervals with independent real/imaginary endpoint storage, construction and coercion, arithmetic, endpoints, and zero containment"
+              "const": "Sage-compatible rectangular complex interval parent/element APIs over iv.mpc, including construction/coercion, endpoints, and zero containment"
             },
             {
               "const": "precision-aware parent caching and coercion between interval fields, exact parents, and existing point fields"
@@ -131,10 +133,10 @@
           "maxItems": 3,
           "prefixItems": [
             {
-              "const": "directed-rounding endpoint kernels for arithmetic and conversion"
+              "const": "differential qualification and, where needed, correction of the existing mpmath.iv endpoint kernels"
             },
             {
-              "const": "certified pi, sine, and cosine enclosures needed by pi() and zeta(n)"
+              "const": "Sage-compatible wrappers for the existing certified pi, sine, and cosine enclosures needed by pi() and zeta(n)"
             },
             {
               "const": "Sage-compatible interval formatting, including question-mark uncertainty and per-real-field scientific-notation state"
@@ -477,7 +479,7 @@
               "const": "wp-real-interval-core"
             },
             "title": {
-              "const": "Directed rounding and real interval representation"
+              "const": "Qualify mpmath.iv and adapt the real interval representation"
             },
             "dependsOn": {
               "type": "array",
@@ -490,7 +492,7 @@
               "maxItems": 3,
               "prefixItems": [
                 {
-                  "const": "ordinary Python RealIntervalField parent and element API backed by an explicit directed-rounding runtime capability"
+                  "const": "ordinary Python RealIntervalField parent and element API backed by bundled source-owned mpmath.iv"
                 },
                 {
                   "const": "endpoint, empty/NaN/infinity, containment, overlap, diameter, arithmetic, coercion, and precision contracts"
@@ -517,10 +519,10 @@
               ],
               "properties": {
                 "minimum": {
-                  "const": 8
+                  "const": 3
                 },
                 "maximum": {
-                  "const": 13
+                  "const": 5
                 }
               },
               "additionalProperties": false
@@ -615,10 +617,10 @@
               ],
               "properties": {
                 "minimum": {
-                  "const": 7
+                  "const": 5
                 },
                 "maximum": {
-                  "const": 12
+                  "const": 8
                 }
               },
               "additionalProperties": false
@@ -1168,10 +1170,10 @@
           ],
           "properties": {
             "minimum": {
-              "const": 34
+              "const": 27
             },
             "maximum": {
-              "const": 56
+              "const": 44
             }
           },
           "additionalProperties": false
@@ -1184,10 +1186,10 @@
           ],
           "properties": {
             "minimum": {
-              "const": 27
+              "const": 20
             },
             "maximum": {
-              "const": 45
+              "const": 33
             }
           },
           "additionalProperties": false
@@ -1300,6 +1302,130 @@
         },
         "largeArtifactsPolicy": {
           "const": "reproducible caches may remain on compute-vm; measurements, fixtures, receipts, and source must be committed and pushed"
+        }
+      },
+      "additionalProperties": false
+    },
+    "platformValidationPlans": {
+      "type": "object",
+      "required": [
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "macos-arm64"
+      ],
+      "properties": {
+        "linux-x64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "native plus forced mpmath.iv fallback"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 45
+            }
+          },
+          "additionalProperties": false
+        },
+        "linux-arm64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "source-owned mpmath.iv fallback mandatory; native acceleration optional"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "windows-x64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "native Windows build plus forced mpmath.iv fallback"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 30
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
+        },
+        "macos-arm64": {
+          "type": "object",
+          "required": [
+            "mode",
+            "cpuCores",
+            "ramGiB",
+            "diskGiB",
+            "wallMinutes"
+          ],
+          "properties": {
+            "mode": {
+              "const": "source-owned mpmath.iv fallback mandatory; native acceleration optional"
+            },
+            "cpuCores": {
+              "const": 8
+            },
+            "ramGiB": {
+              "const": 16
+            },
+            "diskGiB": {
+              "const": 20
+            },
+            "wallMinutes": {
+              "const": 60
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -1417,7 +1543,7 @@
       "const": "sagejs-m2-bounded-feasibility-v1"
     },
     "reviewState": {
-      "const": "pending-independent-review"
+      "const": "independent-review-blocked"
     },
     "evidenceAuthority": {
       "type": "object",
@@ -1555,16 +1681,44 @@
           "const": "boundary.json"
         },
         "bytes": {
-          "const": 6767
+          "const": 7499
         },
         "sha256": {
-          "const": "d1156de4714ff69ede39dfca4018fbba383297484185ea2b2dd09b71a7253b0d"
+          "const": "994648de1e7e995fa21412b9980eb948ef2b974db6406aebda86c44d5f9ec1d6"
         },
         "measuredCommit": {
-          "const": "30774a1675f6f5dae553fa1fb52ca3527e8fc677"
+          "const": "c0e06faa12236d2eb150a704929c184ec9b160f1"
         },
         "undefinedArithmeticSymbols": {
           "const": 54
+        }
+      },
+      "additionalProperties": false
+    },
+    "differentialReceipt": {
+      "type": "object",
+      "required": [
+        "path",
+        "bytes",
+        "sha256",
+        "rows",
+        "allOverlap"
+      ],
+      "properties": {
+        "path": {
+          "const": "differential.json"
+        },
+        "bytes": {
+          "const": 1486
+        },
+        "sha256": {
+          "const": "bf154752d00aeeaadf6e86553e47fb21108571a9a1e56dad372d8417a9e8760d"
+        },
+        "rows": {
+          "const": 7
+        },
+        "allOverlap": {
+          "const": true
         }
       },
       "additionalProperties": false
@@ -1585,22 +1739,22 @@
           "const": "review-receipt.json"
         },
         "bytes": {
-          "const": 443
+          "const": 904
         },
         "sha256": {
-          "const": "6c94240f09056b5e1271ac3eb62a28c940762f547e6c7489ca67152e856dd109"
+          "const": "c23e4744022c6ac568ee323d966d3ff88ddd8a2b26b360207e4d12b57829ad5d"
         },
         "decision": {
-          "const": "pending"
+          "const": "blocked"
         },
         "reviewer": {
-          "type": "null"
+          "const": "/root/review_complex_interval"
         },
         "reviewedCommit": {
-          "type": "null"
+          "const": "86a1d1c26bb0ff8c34f31043664345a06da7408c"
         },
         "reviewedEvidenceCommit": {
-          "type": "null"
+          "const": "86a1d1c26bb0ff8c34f31043664345a06da7408c"
         }
       },
       "additionalProperties": false
@@ -1612,6 +1766,7 @@
         "sageOracleComplete",
         "everyOperationHasSemanticCase",
         "representationBoundaryMeasured",
+        "portableFallbackDifferential",
         "providerFrameClosed",
         "workPackagesClosed",
         "resourceAndPlatformPlansComplete",
@@ -1629,6 +1784,9 @@
           "const": true
         },
         "representationBoundaryMeasured": {
+          "const": true
+        },
+        "portableFallbackDifferential": {
           "const": true
         },
         "providerFrameClosed": {

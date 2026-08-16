@@ -8,11 +8,11 @@
     "decision": "retain-reviewed-cluster",
     "rationale": "The 16 selected names are one parent surface, but Element, gen, pi, zeta, random_element, construction, and scientific_notation are semantically inseparable from Sage's outward-rounded RealIntervalField and rectangular ComplexIntervalFieldElement representations. Implementing only the constant-returning wrappers would create an API-shaped placeholder rather than compatible behavior.",
     "representation": "A complex interval is an axis-aligned Cartesian product of two independently outward-rounded real endpoint intervals at a declared bit precision. It is not a point-valued MPC number and is not automatically equivalent to an Arb/ACB midpoint-radius ball.",
-    "providerBoundary": "Pinned Sage implements the element in Cython over MPFI/MPFR/GMP and directly links MPFI. Sage.js has MPFR/MPC point storage rounded to nearest and bundled FLINT Arb/ACB internals, but exposes no endpoint interval primitive. MPFI and Arb/ACB are focused numerical libraries, not forbidden whole-CAS providers; either still requires a reviewed cross-platform representation contract."
+    "providerBoundary": "Pinned Sage implements the element in Cython over MPFI/MPFR/GMP and directly links MPFI. Sage.js has MPFR/MPC point storage and no Sage-compatible interval API, but it also ships source-owned mpmath.iv 1.3.0 with directed endpoint rounding and rectangular complex intervals that execute in Sage.js. That portable layer is the primary fallback/adaptation route; MPFI and Arb/ACB remain optional acceleration candidates requiring reviewed conversion contracts."
   },
   "compatibilityGap": {
     "status": "preserved-not-implemented",
-    "reason": "No complete portable implementation can be correct within the evidence-only lane because the current runtime cannot request directed MPFR rounding or retain interval endpoints. Point rounding cannot certify containment, and ball-to-box conversion has not been specified or exposed.",
+    "reason": "The compatibility surface is not implemented, but a portable foundation exists: bundled mpmath.iv provides directed endpoint arithmetic, rectangular complex boxes, pi/sin/cos enclosures, and zero-containing division in Sage.js. Missing work is a Sage-compatible parent/element/coercion/printing adapter, validation of semantic edge cases, and performance engineering; the measured 10,000-step 53-bit chain takes about 10 seconds.",
     "measuredSageBehavior": [
       "ComplexIntervalField caches live parents by precision; the optional names argument does not alter identity.",
       "The Element attribute names sage.rings.complex_interval.ComplexIntervalFieldElement, whose real and imaginary components are independently initialized MPFI intervals.",
@@ -22,13 +22,13 @@
       "zeta(0) and negative n currently raise UnboundLocalError in pinned Sage 10.9; compatibility work must decide whether to preserve that observable bug or document an intentional incompatibility."
     ],
     "missingSageJsRepresentation": [
-      "outward-rounded real intervals with signed infinities, NaN/empty-state policy, endpoints, diameter, overlap, containment, and scientific printing",
-      "rectangular complex intervals with independent real/imaginary endpoint storage, construction and coercion, arithmetic, endpoints, and zero containment",
+      "Sage-compatible outward-rounded real interval parent/element APIs over the existing mpmath.iv endpoint representation, including signed infinities, NaN/empty-state policy, endpoints, diameter, overlap, containment, and scientific printing",
+      "Sage-compatible rectangular complex interval parent/element APIs over iv.mpc, including construction/coercion, endpoints, and zero containment",
       "precision-aware parent caching and coercion between interval fields, exact parents, and existing point fields"
     ],
     "missingSageJsAlgorithms": [
-      "directed-rounding endpoint kernels for arithmetic and conversion",
-      "certified pi, sine, and cosine enclosures needed by pi() and zeta(n)",
+      "differential qualification and, where needed, correction of the existing mpmath.iv endpoint kernels",
+      "Sage-compatible wrappers for the existing certified pi, sine, and cosine enclosures needed by pi() and zeta(n)",
       "Sage-compatible interval formatting, including question-mark uncertainty and per-real-field scientific-notation state"
     ]
   },
@@ -116,10 +116,10 @@
   "workPackages": [
     {
       "id": "wp-real-interval-core",
-      "title": "Directed rounding and real interval representation",
+      "title": "Qualify mpmath.iv and adapt the real interval representation",
       "dependsOn": [],
       "deliverables": [
-        "ordinary Python RealIntervalField parent and element API backed by an explicit directed-rounding runtime capability",
+        "ordinary Python RealIntervalField parent and element API backed by bundled source-owned mpmath.iv",
         "endpoint, empty/NaN/infinity, containment, overlap, diameter, arithmetic, coercion, and precision contracts",
         "inspectable endpoint certificates and an exact-rational slow oracle"
       ],
@@ -127,8 +127,8 @@
       "benchmark": "precisions 10/53/100/256/1024; scalar construction and 10^2/10^3/10^4 mixed arithmetic operations; five warm repetitions after one warmup",
       "windowsPolicy": "The same ordinary Python API must use a native Windows x64 directed-rounding capability; an exact dyadic fallback must be tested if that capability is unavailable.",
       "effortImplementerDays": {
-        "minimum": 8,
-        "maximum": 13
+        "minimum": 3,
+        "maximum": 5
       },
       "resources": {
         "cpuCores": 16,
@@ -152,8 +152,8 @@
       "benchmark": "box construction and arithmetic at 53/256/1024 bits over 10^2/10^3/10^4 element ladders",
       "windowsPolicy": "identical public behavior on Linux x64 and native Windows x64; exact dyadic fallback exercises every correctness vector",
       "effortImplementerDays": {
-        "minimum": 7,
-        "maximum": 12
+        "minimum": 5,
+        "maximum": 8
       },
       "resources": {
         "cpuCores": 16,
@@ -293,12 +293,12 @@
   "effort": {
     "method": "implementer-day ranges are package-level engineering estimates based on the measured missing representation and required validation; total is the sum and critical path follows declared dependencies",
     "totalImplementerDays": {
-      "minimum": 34,
-      "maximum": 56
+      "minimum": 27,
+      "maximum": 44
     },
     "criticalPathImplementerDays": {
-      "minimum": 27,
-      "maximum": 45
+      "minimum": 20,
+      "maximum": 33
     },
     "criticalPath": [
       "wp-real-interval-core",
@@ -328,6 +328,36 @@
     },
     "oracleStorageGiB": 10,
     "largeArtifactsPolicy": "reproducible caches may remain on compute-vm; measurements, fixtures, receipts, and source must be committed and pushed"
+  },
+  "platformValidationPlans": {
+    "linux-x64": {
+      "mode": "native plus forced mpmath.iv fallback",
+      "cpuCores": 8,
+      "ramGiB": 16,
+      "diskGiB": 20,
+      "wallMinutes": 45
+    },
+    "linux-arm64": {
+      "mode": "source-owned mpmath.iv fallback mandatory; native acceleration optional",
+      "cpuCores": 8,
+      "ramGiB": 16,
+      "diskGiB": 20,
+      "wallMinutes": 60
+    },
+    "windows-x64": {
+      "mode": "native Windows build plus forced mpmath.iv fallback",
+      "cpuCores": 8,
+      "ramGiB": 16,
+      "diskGiB": 30,
+      "wallMinutes": 60
+    },
+    "macos-arm64": {
+      "mode": "source-owned mpmath.iv fallback mandatory; native acceleration optional",
+      "cpuCores": 8,
+      "ramGiB": 16,
+      "diskGiB": 20,
+      "wallMinutes": 60
+    }
   },
   "risks": [
     {
@@ -359,7 +389,7 @@
     "No Sage, MPFI, PARI, Singular, GAP, or Maxima runtime fallback is authorized."
   ],
   "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
-  "reviewState": "pending-independent-review",
+  "reviewState": "independent-review-blocked",
   "evidenceAuthority": {
     "sageSemantics": "pinned Sage 10.9 offline oracle on compute-vm",
     "scope": "frozen M1 reviewed cluster, canonical operations, and authoritative public-symbol occurrences",
@@ -393,25 +423,33 @@
   },
   "boundaryReceipt": {
     "path": "boundary.json",
-    "bytes": 6767,
-    "sha256": "d1156de4714ff69ede39dfca4018fbba383297484185ea2b2dd09b71a7253b0d",
-    "measuredCommit": "30774a1675f6f5dae553fa1fb52ca3527e8fc677",
+    "bytes": 7499,
+    "sha256": "994648de1e7e995fa21412b9980eb948ef2b974db6406aebda86c44d5f9ec1d6",
+    "measuredCommit": "c0e06faa12236d2eb150a704929c184ec9b160f1",
     "undefinedArithmeticSymbols": 54
+  },
+  "differentialReceipt": {
+    "path": "differential.json",
+    "bytes": 1486,
+    "sha256": "bf154752d00aeeaadf6e86553e47fb21108571a9a1e56dad372d8417a9e8760d",
+    "rows": 7,
+    "allOverlap": true
   },
   "reviewReceipt": {
     "path": "review-receipt.json",
-    "bytes": 443,
-    "sha256": "6c94240f09056b5e1271ac3eb62a28c940762f547e6c7489ca67152e856dd109",
-    "decision": "pending",
-    "reviewer": null,
-    "reviewedCommit": null,
-    "reviewedEvidenceCommit": null
+    "bytes": 904,
+    "sha256": "c23e4744022c6ac568ee323d966d3ff88ddd8a2b26b360207e4d12b57829ad5d",
+    "decision": "blocked",
+    "reviewer": "/root/review_complex_interval",
+    "reviewedCommit": "86a1d1c26bb0ff8c34f31043664345a06da7408c",
+    "reviewedEvidenceCommit": "86a1d1c26bb0ff8c34f31043664345a06da7408c"
   },
   "gates": {
     "exactScopeBound": true,
     "sageOracleComplete": true,
     "everyOperationHasSemanticCase": true,
     "representationBoundaryMeasured": true,
+    "portableFallbackDifferential": true,
     "providerFrameClosed": true,
     "workPackagesClosed": true,
     "resourceAndPlatformPlansComplete": true,
