@@ -177,20 +177,54 @@ class NumberFieldEmbeddingFeasibilityTest(unittest.TestCase):
         self.assertIsNotNone(spec.loader)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        forged = {
-            **self.review,
-            "currentDecision": "accepted",
-            "reviewer": "forged",
-            "reviewedCommit": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
-            ).strip(),
-            "reviewedFileSha256": {name: "0" * 64 for name in module.REVIEWED_FILES},
-            "acceptedLimitations": [
-                {"id": name, "status": "accepted-qualified-limitation"}
-                for name in module.EXPECTED_LIMITATIONS
-            ],
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
+        ).strip()
+        hashes = {
+            name: hashlib.sha256(
+                subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=REPO)
+            ).hexdigest()
+            for name in module.REVIEWED_FILES
         }
-        self.assertFalse(module.review_is_current(forged))
+        valid = {
+            "schemaVersion": 1,
+            "artifactKind": "sagejs-m2-independent-review-receipt",
+            "clusterId": "clu-002719",
+            "disposition": "bounded-feasibility",
+            "currentDecision": "accepted",
+            "reviewer": module.EXPECTED_REVIEWER,
+            "reviewerRole": module.EXPECTED_REVIEWER_ROLE,
+            "reviewedCommit": commit,
+            "verdict": "APPROVE",
+            "reviewedFileSha256": hashes,
+            "acceptedLimitations": list(module.EXPECTED_LIMITATIONS),
+            "findings": [],
+        }
+        self.assertTrue(module.review_is_current(valid))
+
+        def rejects(mutator) -> None:
+            mutated = copy.deepcopy(valid)
+            mutator(mutated)
+            self.assertFalse(module.review_is_current(mutated))
+
+        rejects(lambda row: row.__setitem__("reviewer", "self"))
+        rejects(lambda row: row.__setitem__("reviewerRole", "implementation-owner"))
+        rejects(lambda row: row.__setitem__("verdict", "APPROVE-ish"))
+        rejects(lambda row: row.__setitem__("reviewedCommit", "0" * 40))
+        rejects(lambda row: row.__setitem__("reviewedCommit", commit[:12]))
+        rejects(lambda row: row["acceptedLimitations"].pop())
+        rejects(lambda row: row["acceptedLimitations"].reverse())
+        rejects(lambda row: row.__setitem__("findings", [{"status": "open"}]))
+        rejects(
+            lambda row: row["reviewedFileSha256"].pop(
+                next(iter(row["reviewedFileSha256"]))
+            )
+        )
+        rejects(
+            lambda row: row["reviewedFileSha256"].__setitem__(
+                next(iter(row["reviewedFileSha256"])), "0" * 64
+            )
+        )
         if self.review["currentDecision"] == "pending":
             self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
         else:

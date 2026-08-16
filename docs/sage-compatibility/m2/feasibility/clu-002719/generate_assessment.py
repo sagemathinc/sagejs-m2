@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import statistics
 import subprocess
 from collections import Counter, defaultdict
@@ -15,31 +16,36 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
-EXPECTED_LIMITATIONS = {
+EXPECTED_LIMITATIONS = (
     "implementation-platform-receipts-pending",
     "native-symbol-frame-limited",
     "no-sagejs-performance-comparison",
     "post1-oracle-versus-frozen-source",
-}
-REVIEWED_FILES = {
-    "README.md",
-    "assessment.source.json",
-    "capture_sage.py",
-    "capture_source_authority.py",
-    "generate_assessment.py",
-    "generate_scope.py",
-    "measure_providers.py",
-    "probe_sagejs.py",
-    "provider-measurement.json",
-    "run_sage_repetitions.py",
-    "run_sagejs_probe.py",
-    "sage-oracle.json",
-    "sage-repetitions.json",
-    "sagejs-baseline.json",
-    "scope.json",
-    "source-authority.json",
-    "test_feasibility.py",
-}
+)
+REVIEWED_FILES = tuple(
+    f"docs/sage-compatibility/m2/feasibility/clu-002719/{name}"
+    for name in (
+        "README.md",
+        "assessment.source.json",
+        "capture_sage.py",
+        "capture_source_authority.py",
+        "generate_assessment.py",
+        "generate_scope.py",
+        "measure_providers.py",
+        "probe_sagejs.py",
+        "provider-measurement.json",
+        "run_sage_repetitions.py",
+        "run_sagejs_probe.py",
+        "sage-oracle.json",
+        "sage-repetitions.json",
+        "sagejs-baseline.json",
+        "scope.json",
+        "source-authority.json",
+        "test_feasibility.py",
+    )
+)
+EXPECTED_REVIEWER = "/root/review_cremona_final/review_designs_002493"
+EXPECTED_REVIEWER_ROLE = "independent-feasibility-reviewer"
 
 
 def load(name: str) -> Any:
@@ -101,9 +107,36 @@ def forecast(packages: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def git(*args: str, binary: bool = False) -> bytes | str:
+    result = subprocess.run(["git", *args], cwd=REPO, check=True, capture_output=True)
+    return result.stdout if binary else result.stdout.decode().strip()
+
+
 def review_is_current(review: dict[str, Any]) -> bool:
+    if review.get("currentDecision") != "accepted":
+        return False
+    if review.get("reviewer") != EXPECTED_REVIEWER:
+        return False
+    if review.get("reviewerRole") != EXPECTED_REVIEWER_ROLE:
+        return False
+    if review.get("verdict") != "APPROVE":
+        return False
+    if review.get("clusterId") != "clu-002719" or review.get("disposition") != "bounded-feasibility":
+        return False
     commit = review.get("reviewedCommit")
-    if not isinstance(commit, str) or len(commit) != 40:
+    if not isinstance(commit, str) or re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+        return False
+    if review.get("acceptedLimitations") != list(EXPECTED_LIMITATIONS):
+        return False
+    findings = review.get("findings")
+    if not isinstance(findings, list) or any(
+        not isinstance(finding, dict)
+        or finding.get("status") not in {"resolved", "accepted-limitation"}
+        for finding in findings
+    ):
+        return False
+    hashes = review.get("reviewedFileSha256")
+    if not isinstance(hashes, dict) or set(hashes) != set(REVIEWED_FILES):
         return False
     try:
         subprocess.run(
@@ -113,21 +146,13 @@ def review_is_current(review: dict[str, Any]) -> bool:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
-    except subprocess.CalledProcessError:
+        for path in REVIEWED_FILES:
+            data = git("show", f"{commit}:{path}", binary=True)
+            if hashes[path] != hashlib.sha256(data).hexdigest():
+                return False
+    except (KeyError, subprocess.CalledProcessError):
         return False
-    hashes = review.get("reviewedFileSha256")
-    limitations = review.get("acceptedLimitations", [])
-    return (
-        review.get("currentDecision") == "accepted"
-        and review.get("disposition") == "bounded-feasibility"
-        and bool(review.get("reviewer"))
-        and isinstance(hashes, dict)
-        and set(hashes) == REVIEWED_FILES
-        and all(hashes[name] == sha256(HERE / name) for name in REVIEWED_FILES)
-        and {row.get("id") for row in limitations} == EXPECTED_LIMITATIONS
-        and all(row.get("status") == "accepted-qualified-limitation" for row in limitations)
-        and all(row.get("status") == "resolved" for row in review.get("findings", []))
-    )
+    return True
 
 
 def exact_schema(value: Any) -> dict[str, Any]:
@@ -160,6 +185,8 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
     sagejs = load("sagejs-baseline.json")
     authority = load("source-authority.json")
     review = load("review-receipt.json")
+    if review.get("currentDecision") == "accepted" and not review_is_current(review):
+        raise ValueError("accepted independent-review receipt is invalid")
     operations = {row["publicName"]: row for row in scope["operations"]}
     operation_ids = {row["id"] for row in operations.values()}
     occurrence_ids = {row["id"] for row in scope["occurrences"]}
