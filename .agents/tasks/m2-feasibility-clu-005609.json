@@ -1,0 +1,40 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-feasibility-clu-005609",
+  "title": "M2 Feasibility Clu 005609",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Produce a bounded, evidence-backed feasibility disposition for M2 hard-timeout cluster clu-005609 (p-adic number-field elements and embeddings), including deterministic capped reproductions, representation/provider blocker analysis, oracle and certificate requirements, prerequisites, and finite work packages without broad implementation",
+  "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-005609/"
+  ],
+  "dependencies": [],
+  "references": [],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Sage 10.9 exact workflow outputs and capped execution receipts"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
