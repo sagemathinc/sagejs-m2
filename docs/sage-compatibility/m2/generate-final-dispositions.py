@@ -42,6 +42,7 @@ FINALIZED_BOUNDED_FEASIBILITY = (
     "clu-000694",
     "clu-000734",
     "clu-000777",
+    "clu-001011",
     "clu-001054",
     "clu-001090",
     "clu-001160",
@@ -97,6 +98,10 @@ def review_accepted(value: Any) -> bool:
             return True
         if key in {"status", "decision"} and item in {"approved", "accepted"}:
             return True
+        if key == "verdict" and isinstance(item, str) and item.startswith(
+            ("accept-", "accepted-", "approve-")
+        ):
+            return True
     return False
 
 
@@ -104,7 +109,11 @@ def bounded_candidate(value: Any) -> bool:
     for key, item in walk(value):
         if key == "finalDisposition" and item == "bounded-feasibility-candidate":
             return True
-        if key in {"disposition", "dispositionCandidate"} and item == "bounded-feasibility":
+        if (
+            key in {"disposition", "dispositionCandidate"}
+            and isinstance(item, str)
+            and item.startswith("bounded-feasibility")
+        ):
             return True
     return False
 
