@@ -1,7 +1,6 @@
 # Sage compatibility survey
 
-Status: M1 census and reviewed cluster schedule complete; final acceptance
-audit pending, 2026-08-16
+Status: M1 complete and accepted as a planning authority, 2026-08-16
 
 This directory defines how Sage.js will measure and plan functional
 compatibility with Sage. It is deliberately isolated from the Sage.js 0.2.0
@@ -48,6 +47,14 @@ The survey consists of:
 - [`m1-audit/`](m1-audit/): deterministic sample planning, immutable review
   receipts, exact statistical bounds, and synthetic tests for the final M1
   acceptance audit;
+- [`m1-closure.json`](m1-closure.json): the content-addressed M1 acceptance
+  closure, binding the frozen census, independent audit, public-symbol scope,
+  and drift evidence;
+- [`m1-baseline-descriptor.json`](m1-baseline-descriptor.json),
+  [`m1-artifact-contracts.json`](m1-artifact-contracts.json), and
+  [`m1-release-comparison.json`](m1-release-comparison.json): the immutable
+  drift baseline, fact identities/change classes, and later-release comparison
+  status;
 - [`index.html`](index.html): the dependency-free seed-ledger viewer, and
   [`m1-viewer.html`](m1-viewer.html): the searchable, paginated human viewer
   over generated manifests and sharded census data;
@@ -185,10 +192,39 @@ of a focused eclib fork with its PARI dependency removed.
 
 The generated frames, native parser corpus, public-export validation, frozen
 Sage.js mapper, package decision layer, reviewed clustering, dependency SCCs,
-static backend clues, drift tooling, and human viewer are complete. The final
-predeclared exact-frame/statistical acceptance audit is still pending. Until
-that independent round passes, M1 must not be described as an accepted
-planning authority or used to publish an error-rate claim.
+static backend clues, drift tooling, and human viewer are complete. The
+independent [`m1-final-002` acceptance round](generated/m1-audit-sage-10.9/m1-final-002/)
+passed with 10,251 judgments: 3,788 `correct` and 6,463 `explained`, with zero
+critical, material, or minor defects and an empty failure ledger. It reviewed
+515 census items, 3,030 statistical samples, 243 risk supplements, and all
+6,463 typed doctest-frame differences. Six independent frames reconciled
+exactly. The doctest frame's 6,463 independently observed omissions were all
+reviewed and explained as 317 comment-only prompts, 4,660 marker-comment
+prompts, and 1,486 unparsed non-comment prompts. For each of the six sampled
+populations, zero observed defects gives the predeclared simultaneous
+one-sided Clopper-Pearson upper bound `0.009999518`, below 1%.
+
+The content-addressed [`M1 closure`](m1-closure.json) binds root census
+manifest SHA-256
+`5d1045d7a3d92ef88377db632ddb98c7034330f0af9d0259857f5e59ef50e30d`
+and has SHA-256
+`43c9ba9e8ab54c37598f57444269afb0989e1f3de1876ea8c269d7d619b023f9`.
+The committed [`drift self-check`](generated/m1-drift-selfcheck/manifest.json)
+compares 4,445,068 facts across 70 fact types and reports zero changes and zero
+move hints under the contracts in
+[`m1-artifact-contracts.json`](m1-artifact-contracts.json) and frozen
+[`m1-baseline-descriptor.json`](m1-baseline-descriptor.json). A later stable
+release comparison is explicitly
+[`not applicable`](m1-release-comparison.json) until a separately pinned later
+Sage stable release exists; the self-check is not such a comparison.
+
+Acceptance makes this frozen M1 census a planning authority, not a claim of
+functional compatibility or pinned-source public-symbol semantic
+completeness. `pinnedPublicSymbolAuthority` remains explicitly `false`; all
+15,940 public-symbol evidence gaps are reviewed unresolved records, not
+resolved capabilities. Static backend clues also remain non-transitive; M2
+must dynamically trace representative workflows before they become algorithm
+replacement DAGs.
 
 ## Validate
 
@@ -215,6 +251,7 @@ committed seed, including unique identities, taxonomy ownership, dependency
 and provider references, evidence-grade consistency, pinned snapshot totals,
 and the size, row count, and digest of every generated M1 artifact.
 The JSON Schemas remain the contract for generated census records. Structural
-validation and deterministic regeneration do not prove the factual judgments
-in the ledger; the final acceptance audit and later executable mathematical
-evidence provide those independent checks.
+validation and deterministic regeneration do not prove mathematical
+compatibility. The accepted independent M1 audit establishes the stated census
+and planning bounds; later executable mathematical evidence must establish
+capability correctness, performance, and platform support.

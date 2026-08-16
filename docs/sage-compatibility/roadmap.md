@@ -207,10 +207,14 @@ crossings, sparse/dense cases, and each long pole so estimates reflect reality.
 
 ### M1 — exhaustive generated census
 
-Current checkpoint: the census, reviewed cluster partition, sparse dependency
-schedule, static backend attribution, drift tooling, and human viewer are
-complete. The final predeclared acceptance audit remains open before M1 can
-exit.
+Status: complete and accepted, 2026-08-16. The census, reviewed cluster
+partition, sparse dependency schedule, static backend attribution, drift
+tooling, human viewer, and predeclared acceptance audit satisfy the M1 exit
+contract. The content-addressed [`M1 closure`](m1-closure.json) binds root
+manifest SHA-256
+`5d1045d7a3d92ef88377db632ddb98c7034330f0af9d0259857f5e59ef50e30d`;
+the closure's SHA-256 is
+`43c9ba9e8ab54c37598f57444269afb0989e1f3de1876ea8c269d7d619b023f9`.
 
 The base generator froze and content-hashed all 78 reference areas, 2,361
 documented module targets, 4,180 tracked `src/sage` files, 13,549 lexical
@@ -250,6 +254,31 @@ runtime tracing is an M2 deliverable. The package decision layer covers all
 current forbidden dependency paths, and leaves every unproved license,
 platform, taxonomy, and final route field visibly unresolved.
 
+The independent
+[`m1-final-002` acceptance round](generated/m1-audit-sage-10.9/m1-final-002/)
+passed with 10,251 judgments—3,788 `correct` and 6,463 `explained`—and zero
+critical, material, or minor defects or failures. It covers 515 census items,
+3,030 statistical samples, 243 risk supplements, and 6,463 frame-difference
+reviews. Six frames reconcile exactly. The doctest frame retains 6,463 typed
+independent omissions, all reviewed and explained: 317 comment-only prompts,
+4,660 marker-comment prompts, and 1,486 unparsed non-comment prompts. Each of
+the six sampled populations had zero observed defects and a predeclared
+simultaneous one-sided Clopper-Pearson upper bound of `0.009999518`, below 1%.
+
+This is acceptance of the frozen census as a planning authority, not closure
+of implementation gaps. `pinnedPublicSymbolAuthority` remains `false`, and
+the 15,940 public-symbol evidence gaps remain reviewed unresolved assignments.
+Representative dynamic backend tracing remains an M2 deliverable.
+
+The [`drift self-check`](generated/m1-drift-selfcheck/manifest.json) compares
+4,445,068 facts across 70 fact types under
+[`m1-artifact-contracts.json`](m1-artifact-contracts.json) and the frozen
+[`m1-baseline-descriptor.json`](m1-baseline-descriptor.json), with zero changes
+and zero move hints. The
+[`release comparison`](m1-release-comparison.json) is explicitly not
+applicable until a separately pinned later Sage stable release is available;
+the self-check does not substitute for that comparison.
+
 - Classify 78/78 reference areas and connect 2,361/2,361 documented module
   targets to source records.
 - Inventory 2,999/2,999 `.py`/`.pyx` files, all `sage.all` and recursive
@@ -267,9 +296,9 @@ platform, taxonomy, and final route field visibly unresolved.
   capability cluster or a visible unresolved bucket; report zero orphan
   generated facts before claiming census closure.
 - Make regeneration deterministic and content-hashed. Exact independent-frame
-  reconciliation plus the predeclared audit in `audit-plan.json` must pass
-  before the census becomes a planning authority; sampling alone cannot detect
-  omitted records.
+  reconciliation plus the predeclared audit in `audit-plan.json` passed before
+  the census became a planning authority; sampling alone cannot detect omitted
+  records.
 - Extract every package's type, source form, exact version, `math` marker,
   functional role, dependencies, feature tags, license/redistribution notes,
   platforms, and proposed Sage.js route. The 61 standard and 94 optional
@@ -279,10 +308,10 @@ platform, taxonomy, and final route field visibly unresolved.
   exists, record the release comparison as not applicable; never fabricate a
   nonempty report or move the baseline silently.
 - Complete the immutable independent acceptance round declared by
-  `audit-plan.json`. Exact-frame reconciliation, all independent sample
-  judgments, zero critical defects, root-cause repair of every observed
-  defect, and the predeclared simultaneous error bounds must pass before M1 is
-  an accepted planning authority.
+  `audit-plan.json`. The accepted `m1-final-002` round records exact-frame
+  reconciliation, all independent sample and typed-difference judgments, zero
+  critical defects, no observed defects requiring repair, and the predeclared
+  simultaneous error bounds.
 
 ### M2 — six-week calibrated pilot
 

@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, join, relative, resolve, sep } from "node:path";
 
 const comparatorVersion = 2;
@@ -14,10 +14,12 @@ const finalM1Families = [
   "core-source",
   "dependency-graph",
   "dependency-scc",
+  "backend-attribution",
   "export",
   "independent-audit",
   "native-doctest",
   "package",
+  "public-symbol",
   "sagejs-mapping",
   "sphinx",
 ];
@@ -69,13 +71,55 @@ function parseArguments(argv) {
   for (const name of ["baseline", "candidate", "output", "baselineDescriptor", "baselineContracts", "candidateContracts"]) {
     if (!options[name]) fail(`missing --${name.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`);
   }
-  if (isWithin(options.baseline, options.output) || isWithin(options.candidate, options.output)) fail("output must not be an input directory or a descendant of one");
+  const physicalOutput = physicalPath(options.output);
+  if (isWithin(realpathSync(options.baseline), physicalOutput) || isWithin(realpathSync(options.candidate), physicalOutput)) fail("output must not be an input directory or a descendant of one");
   return options;
+}
+
+function physicalPath(path) {
+  const suffix = [];
+  let existing = path;
+  while (!existsSync(existing)) {
+    const parent = resolve(existing, "..");
+    if (parent === existing) fail(`cannot resolve output path ${path}`);
+    suffix.unshift(basename(existing));
+    existing = parent;
+  }
+  return resolve(realpathSync(existing), ...suffix);
 }
 
 function isWithin(parent, child) {
   const path = relative(parent, child);
   return path === "" || (!path.startsWith(`..${sep}`) && path !== "..");
+}
+
+function validateArtifactPath(value, context) {
+  requireString(value, context);
+  if (value.includes("\\") || value.startsWith("/") || value.split("/").some((part) => !part || part === "." || part === "..")) {
+    fail(`${context} must be a normalized relative POSIX path`);
+  }
+  return value;
+}
+
+function validateExternalDirectory(value, context) {
+  requireString(value, context);
+  if (value === ".") return value;
+  if (value.includes("\\") || value.startsWith("/") || value.endsWith("/") || value.includes("//")) {
+    fail(`${context} must be a normalized relative POSIX directory`);
+  }
+  const parts = value.split("/");
+  if (parts.some((part) => !part || part === ".") || parts.slice(1).includes("..") || (parts[0] === ".." && parts.length !== 2)) {
+    fail(`${context} may name a snapshot subdirectory or one explicitly scoped sibling`);
+  }
+  return value;
+}
+
+function validateRegularArtifact(root, path, context) {
+  if (!existsSync(path)) fail(`${context}: missing artifact`);
+  if (!lstatSync(path).isFile()) fail(`${context}: artifact must be a regular file, not a symlink or special file`);
+  const realRoot = realpathSync(root);
+  const realPath = realpathSync(path);
+  if (!isWithin(realRoot, realPath)) fail(`${context}: artifact escapes its declared root`);
 }
 
 function readJsonFile(path, context) {
@@ -167,25 +211,48 @@ function validateContractDescriptor(path) {
     if (!(typeof tool.version === "string" || Number.isSafeInteger(tool.version))) fail(`${tool.id}: invalid tooling version`);
     requireDigest(tool.sha256, `${tool.id} contract digest`);
   }
+  const externalSetIds = new Set();
+  for (const [index, set] of requireArray(descriptor.externalArtifactSets ?? [], "externalArtifactSets").entries()) {
+    requireString(set.id, `external artifact set ${index} id`);
+    if (externalSetIds.has(set.id)) fail(`duplicate external artifact set ${set.id}`);
+    externalSetIds.add(set.id);
+    validateExternalDirectory(set.directory, `external artifact set ${set.id} directory`);
+    if (typeof set.includeArtifacts !== "boolean") fail(`external artifact set ${set.id} includeArtifacts must be boolean`);
+    if (typeof set.includeUnflattened !== "boolean") fail(`external artifact set ${set.id} includeUnflattened must be boolean`);
+  }
   validateFullRootSchema(descriptor.manifestSchema, "manifestSchema");
   const artifacts = requireArray(descriptor.artifacts, "artifact contracts");
   const families = new Set();
   for (const [index, contract] of artifacts.entries()) {
     const context = `artifact contract ${index}`;
     if ((typeof contract.name === "string") === (typeof contract.namePattern === "string")) fail(`${context}: specify exactly one of name or namePattern`);
-    if (contract.name && basename(contract.name) !== contract.name) fail(`${context}: artifact name must be a basename`);
+    if (contract.name) validateArtifactPath(contract.name, `${context} artifact name`);
     if (contract.namePattern) new RegExp(contract.namePattern);
     requireString(contract.family, `${context} family`);
     families.add(contract.family);
-    if (!["json", "jsonl", "jsonl-gzip"].includes(contract.format)) fail(`${context}: unsupported format ${contract.format}`);
+    if (!["json", "jsonl", "jsonl-gzip", "opaque"].includes(contract.format)) fail(`${context}: unsupported format ${contract.format}`);
     if (!toolingIds.has(contract.toolingContractId)) fail(`${context}: unknown toolingContractId ${contract.toolingContractId}`);
     validateFullRootSchema(contract.recordSchema, `${context} recordSchema`);
     if (!contract.artifactMetadata || typeof contract.artifactMetadata !== "object") fail(`${context}: missing artifactMetadata pointers`);
     for (const field of ["rows", "bytes", "sha256"]) requireString(contract.artifactMetadata[field], `${context} artifactMetadata.${field}`);
-    for (const [factIndex, factContract] of requireArray(contract.facts, `${context} facts`).entries()) validateFactContract(factContract, `${context} fact ${factIndex}`);
+    const facts = requireArray(contract.facts, `${context} facts`);
+    for (const [factIndex, factContract] of facts.entries()) validateFactContract(factContract, `${context} fact ${factIndex}`);
+    if (contract.artifactFact) validateArtifactFact(contract.artifactFact, `${context} artifactFact`);
+    if (!facts.length && !contract.artifactFact) fail(`${context}: must expose row facts or an artifact receipt fact`);
   }
   if (descriptor.scope === "final-m1") {
-    for (const family of finalM1Families) if (!families.has(family)) fail(`final-m1 contract is missing required family ${family}`);
+    if (!descriptor.manifestFact) fail("final-m1 contract must expose a manifest fact");
+    for (const contract of artifacts) {
+      if (["jsonl", "jsonl-gzip"].includes(contract.format) && contract.facts.length === 0) {
+        fail("final-m1 JSONL artifact contracts must expose row-level semantic facts");
+      }
+    }
+    for (const family of finalM1Families) {
+      if (!families.has(family)) fail(`final-m1 contract is missing required family ${family}`);
+      if (!artifacts.some((contract) => contract.family === family && contract.facts.length > 0)) {
+        fail(`final-m1 contract family ${family} has no row-level fact contract`);
+      }
+    }
     const exportBindingFact = artifacts
       .filter(({ family }) => family === "export")
       .flatMap(({ facts }) => facts)
@@ -198,9 +265,20 @@ function validateContractDescriptor(path) {
     requireString(check.manifestPointer, `count check ${index} manifestPointer`);
     requireString(check.artifactPattern, `count check ${index} artifactPattern`);
     new RegExp(check.artifactPattern);
-    if (!["rows", "bytes", "facts"].includes(check.measure)) fail(`count check ${index}: unsupported measure ${check.measure}`);
+    if (!["rows", "bytes", "facts", "rowFacts"].includes(check.measure)) fail(`count check ${index}: unsupported measure ${check.measure}`);
   }
+  if (descriptor.manifestFact) validateArtifactFact(descriptor.manifestFact, "manifestFact");
   return { descriptor, bytes, sha256: sha256(bytes), path };
+}
+
+function validateArtifactFact(contract, context) {
+  requireString(contract.factType, `${context} factType`);
+  requireString(contract.identityPrefix, `${context} identityPrefix`);
+  for (const mapping of contract.changeClasses ?? []) {
+    requireString(mapping.pointerPattern, `${context} change-class pattern`);
+    requireString(mapping.class, `${context} change class`);
+    new RegExp(mapping.pointerPattern);
+  }
 }
 
 function validateFullRootSchema(schema, context) {
@@ -255,6 +333,7 @@ function validateFactContract(contract, context) {
   for (const field of contract.identity.fields) {
     if (!['row', 'record'].includes(field.scope)) fail(`${context}: identity scope must be row or record`);
     requireString(field.pointer, `${context} identity pointer`);
+    if (field.canonical !== undefined && typeof field.canonical !== "boolean") fail(`${context}: identity canonical flag must be boolean`);
   }
   if (contract.payload !== "row" && contract.payload !== "record") fail(`${context}: payload must be row or record`);
   if (contract.where) {
@@ -262,6 +341,7 @@ function validateFactContract(contract, context) {
     if (!("equals" in contract.where)) fail(`${context}: where must declare equals`);
   }
   for (const pointer of contract.setLikeFields ?? []) requireString(pointer, `${context} set-like pointer`);
+  for (const pointer of contract.omitFields ?? []) requireString(pointer, `${context} omitted-field pointer`);
   for (const field of contract.moveFingerprint ?? []) {
     if (!["row", "record"].includes(field.scope)) fail(`${context}: move-fingerprint scope must be row or record`);
     requireString(field.pointer, `${context} move-fingerprint pointer`);
@@ -300,6 +380,11 @@ function artifactMetric(entry, pointer, context) {
 
 function loadRecords(path, contract, expectedRows, entry) {
   const compressed = readFileSync(path);
+  if (contract.format === "opaque") {
+    const record = { name: basename(path), bytes: compressed.byteLength, sha256: sha256(compressed) };
+    validateSchema(record, contract.recordSchema, `${path} record 0`);
+    return [record];
+  }
   const uncompressed = contract.format === "jsonl-gzip" ? gunzipSync(compressed) : compressed;
   if (contract.artifactMetadata.uncompressedBytes) {
     const expected = artifactMetric(entry, contract.artifactMetadata.uncompressedBytes, path);
@@ -325,30 +410,91 @@ function loadRecords(path, contract, expectedRows, entry) {
   return records;
 }
 
-function loadSnapshot(directory, label, contractBundle) {
+function snapshotArtifactEntries(manifest, directory, label, contractBundle) {
+  const entries = requireArray(manifest.artifacts, `${label} manifest artifacts`).map((entry) => ({ entry, name: entry.name, root: directory }));
+  const rootEntries = new Map(entries.map((located) => [located.name, located.entry]));
+  const external = manifest.externalArtifactSets ?? {};
+  if (external === null || typeof external !== "object" || Array.isArray(external)) fail(`${label}: externalArtifactSets must be an object`);
+  const declared = new Map((contractBundle.descriptor.externalArtifactSets ?? []).map((set) => [set.id, set]));
+  if (canonicalJson([...Object.keys(external)].sort(compareText)) !== canonicalJson([...declared.keys()].sort(compareText))) {
+    fail(`${label}: external artifact set scopes do not match descriptor`);
+  }
+  for (const [setId, set] of Object.entries(external)) {
+    if (set === null || typeof set !== "object" || Array.isArray(set)) fail(`${label}: external artifact set ${setId} must be an object`);
+    const prefix = validateExternalDirectory(set.directory, `${label} external artifact set ${setId} directory`);
+    const scope = declared.get(setId);
+    if (prefix !== scope.directory) fail(`${label}: external artifact set ${setId} directory does not match descriptor`);
+    const base = resolve(directory, prefix);
+    if (!isWithin(resolve(directory, ".."), base)) fail(`${label}: external artifact set ${setId} escapes the snapshot parent`);
+    if (!existsSync(base) || !lstatSync(base).isDirectory() || !isWithin(realpathSync(resolve(directory, "..")), realpathSync(base))) {
+      fail(`${label}: external artifact set ${setId} real path escapes the snapshot parent`);
+    }
+    const receipt = set.receipt ?? set.manifest ?? set.summary;
+    if (!receipt) fail(`${label}: external artifact set ${setId} must declare a receipt`);
+    for (const alias of [set.manifest, set.summary].filter((value) => value !== undefined)) {
+      if (canonicalJson(alias) !== canonicalJson(receipt)) fail(`${label}: external artifact set ${setId} receipt aliases differ`);
+    }
+    const add = (entry, receipt = false) => {
+      if (entry === null || typeof entry !== "object" || Array.isArray(entry)) fail(`${label}: invalid receipt in external artifact set ${setId}`);
+      const leaf = validateArtifactPath(entry.name, `${label} external artifact set ${setId} artifact name`);
+      if (leaf.includes("/")) fail(`${label}: external artifact set ${setId} artifact names must be basenames`);
+      const name = `${setId}/${leaf}`;
+      entries.push({ entry: receipt ? { ...entry, rows: 1 } : entry, name, path: resolve(base, leaf), root: base });
+    };
+    const artifacts = requireArray(set.artifacts, `${label} external artifact set ${setId} artifacts`);
+    if (scope.includeArtifacts) {
+      add(receipt, true);
+      for (const entry of artifacts) add(entry);
+    } else {
+      for (const entry of [receipt, ...artifacts]) {
+        const leaf = validateArtifactPath(entry.name, `${label} external artifact set ${setId} artifact name`);
+        if (leaf.includes("/")) fail(`${label}: external artifact set ${setId} artifact names must be basenames`);
+        const rootName = prefix === "." ? entry.name : `${prefix}/${entry.name}`;
+        const flattened = rootEntries.get(rootName);
+        if (!flattened) {
+          if (!scope.includeUnflattened) fail(`${label}: external artifact set ${setId} is missing flattened artifact ${rootName}`);
+          add(entry, entry === receipt);
+        } else {
+          if (flattened.name !== rootName) fail(`${label}: external artifact set ${setId} flattened name mismatch for ${rootName}`);
+          for (const key of Object.keys(entry).filter((key) => key !== "name")) {
+            if (canonicalJson(flattened[key]) !== canonicalJson(entry[key])) fail(`${label}: external artifact set ${setId} disagrees with flattened artifact ${rootName} at ${key}`);
+          }
+        }
+      }
+    }
+  }
+  return entries;
+}
+
+function loadSnapshot(directory, label, contractBundle, retainPayload = true) {
   const manifestPath = join(directory, "manifest.json");
-  if (!existsSync(manifestPath)) fail(`${label}: missing manifest.json`);
+  validateRegularArtifact(directory, manifestPath, `${label}: manifest.json`);
   const { value: manifest, bytes: manifestBytes } = readJsonFile(manifestPath, `${label} manifest`);
   validateSchema(manifest, contractBundle.descriptor.manifestSchema, `${label} manifest`);
   const expectedTools = canonicalJson(contractBundle.descriptor.toolingContracts);
   if (canonicalJson(manifest.toolingContracts) !== expectedTools) fail(`${label}: extractor/parser tooling contracts do not match descriptor`);
-  const entries = requireArray(manifest.artifacts, `${label} manifest artifacts`);
+  const entries = snapshotArtifactEntries(manifest, directory, label, contractBundle);
   const names = new Set();
   const facts = new Map();
   const metrics = new Map();
   const matchedContracts = new Set();
-  for (const entry of entries) {
-    const name = requireString(entry.name, `${label} artifact name`);
-    if (basename(name) !== name) fail(`${label}: artifact name must be a basename`);
+  for (const located of entries) {
+    const entry = located.entry;
+    const name = validateArtifactPath(located.name, `${label} artifact name`);
     if (names.has(name)) fail(`${label}: duplicate artifact ${name}`);
     names.add(name);
     const contract = matchArtifactContract(name, contractBundle.descriptor.artifacts);
+    if (entry.format !== undefined) {
+      const expectedFormat = contract.format === "jsonl-gzip" ? "jsonl-gzip" : contract.format;
+      const opaqueAlias = expectedFormat === "opaque" && !["json", "jsonl", "jsonl-gzip"].includes(entry.format);
+      if (entry.format !== expectedFormat && !opaqueAlias) fail(`${label}: ${name} format does not match contract`);
+    }
     matchedContracts.add(contract);
     const rows = artifactMetric(entry, contract.artifactMetadata.rows, `${label} ${name}`);
     const bytesExpected = artifactMetric(entry, contract.artifactMetadata.bytes, `${label} ${name}`);
     const digestExpected = requireDigest(pointerValue(entry, contract.artifactMetadata.sha256, `${label} ${name}`), `${label} ${name} digest`);
-    const path = join(directory, name);
-    if (!existsSync(path)) fail(`${label}: missing ${name}`);
+    const path = located.path ?? join(directory, name);
+    validateRegularArtifact(located.root ?? directory, path, `${label}: ${name}`);
     const artifactBytes = readFileSync(path);
     if (artifactBytes.byteLength !== bytesExpected) fail(`${label}: ${name} byte count mismatch`);
     if (sha256(artifactBytes) !== digestExpected) fail(`${label}: ${name} digest mismatch`);
@@ -356,41 +502,78 @@ function loadSnapshot(directory, label, contractBundle) {
     let artifactFacts = 0;
     for (const row of records) {
       for (const factContract of contract.facts) {
-        for (const expanded of expandFacts(row, factContract, contract)) {
+        for (const expanded of expandFacts(row, factContract, contract, retainPayload)) {
           const key = `${expanded.factType}\0${expanded.identity}`;
           if (facts.has(key)) fail(`${label}: duplicate identity ${expanded.factType} ${expanded.identity}`);
-          facts.set(key, expanded);
+          facts.set(key, retainPayload ? expanded : { factType: expanded.factType });
           artifactFacts += 1;
         }
       }
     }
-    metrics.set(name, { rows, bytes: bytesExpected, facts: artifactFacts });
+    const rowFacts = artifactFacts;
+    metrics.set(name, { rows, bytes: bytesExpected, facts: artifactFacts, rowFacts });
+    if (contract.artifactFact) {
+      const identity = `${contract.artifactFact.identityPrefix}:${encodeURIComponent(name)}`;
+      const key = `${contract.artifactFact.factType}\0${identity}`;
+      if (facts.has(key)) fail(`${label}: duplicate identity ${contract.artifactFact.factType} ${identity}`);
+      const payload = canonicalize({ name, ...entry });
+      facts.set(key, retainPayload ? {
+        factType: contract.artifactFact.factType,
+        identity,
+        payload,
+        moveFingerprint: null,
+        changeClassMappings: contract.artifactFact.changeClasses ?? [],
+      } : { factType: contract.artifactFact.factType });
+      artifactFacts += 1;
+      metrics.set(name, { rows, bytes: bytesExpected, facts: artifactFacts, rowFacts });
+    }
   }
   for (const contract of contractBundle.descriptor.artifacts) if (!matchedContracts.has(contract)) fail(`${label}: artifact contract matches no manifest artifact`);
   validateCountChecks(manifest, metrics, contractBundle.descriptor.countChecks, label);
+  if (contractBundle.descriptor.manifestFact) {
+    const contract = contractBundle.descriptor.manifestFact;
+    const identity = `${contract.identityPrefix}:manifest`;
+    const key = `${contract.factType}\0${identity}`;
+    if (facts.has(key)) fail(`${label}: duplicate identity ${contract.factType} ${identity}`);
+    facts.set(key, retainPayload ? {
+      factType: contract.factType,
+      identity,
+      payload: canonicalize(manifest),
+      moveFingerprint: null,
+      changeClassMappings: contract.changeClasses ?? [],
+    } : { factType: contract.factType });
+  }
   return { manifest, manifestSha256: sha256(manifestBytes), facts, contractSha256: contractBundle.sha256 };
 }
 
-function expandFacts(row, contract, artifactContract) {
+function expandFacts(row, contract, artifactContract, retainPayload = true) {
   if (contract.where && canonicalJson(optionalPointer(row, contract.where.pointer)) !== canonicalJson(contract.where.equals)) return [];
   const records = contract.source === "row" ? [row] : requireArray(pointerValue(row, contract.source.arrayPointer, contract.factType), `${contract.factType} nested records`);
   const baseCounts = new Map();
   return records.map((record) => {
     const fields = contract.identity.fields.map((field) => pointerValue(field.scope === "row" ? row : record, field.pointer, `${contract.factType} identity`));
-    if (fields.some((field) => field !== null && !["string", "number", "boolean"].includes(typeof field))) fail(`${contract.factType}: identity fields must be scalar`);
-    let identity = `${contract.identity.prefix}:${fields.map((field) => encodeURIComponent(String(field))).join(":")}`;
+    for (let index = 0; index < fields.length; index += 1) {
+      const field = fields[index];
+      if (!contract.identity.fields[index].canonical && field !== null && !["string", "number", "boolean"].includes(typeof field)) fail(`${contract.factType}: identity fields must be scalar unless declared canonical`);
+    }
+    let identity = `${contract.identity.prefix}:${fields.map((field, index) => encodeURIComponent(contract.identity.fields[index].canonical ? canonicalJson(field) : String(field))).join(":")}`;
     if (contract.identity.occurrence) {
       const occurrence = baseCounts.get(identity) ?? 0;
       baseCounts.set(identity, occurrence + 1);
       identity = `${identity}:${occurrence}`;
     }
-    const payload = contract.payload === "row" ? row : record;
-    const setLikePointers = new Set(contract.setLikeFields ?? artifactContract.setLikeFields ?? []);
-    const canonicalPayload = canonicalize(payload, setLikePointers);
-    const fingerprintValues = (contract.moveFingerprint ?? []).map((field) => optionalPointer(field.scope === "row" ? row : record, field.pointer));
-    const moveFingerprint = fingerprintValues.length && fingerprintValues.every((value) => value !== undefined)
-      ? canonicalJson(fingerprintValues)
-      : null;
+    let canonicalPayload;
+    let moveFingerprint = null;
+    if (retainPayload) {
+      const payload = structuredClone(contract.payload === "row" ? row : record);
+      for (const pointer of contract.omitFields ?? []) deletePointer(payload, pointer);
+      const setLikePointers = new Set(contract.setLikeFields ?? artifactContract.setLikeFields ?? []);
+      canonicalPayload = canonicalize(payload, setLikePointers);
+      const fingerprintValues = (contract.moveFingerprint ?? []).map((field) => optionalPointer(field.scope === "row" ? row : record, field.pointer));
+      moveFingerprint = fingerprintValues.length && fingerprintValues.every((value) => value !== undefined)
+        ? canonicalJson(fingerprintValues)
+        : null;
+    }
     return {
       factType: contract.factType,
       identity,
@@ -399,6 +582,17 @@ function expandFacts(row, contract, artifactContract) {
       changeClassMappings: contract.changeClasses ?? [],
     };
   });
+}
+
+function deletePointer(value, pointer) {
+  if (typeof pointer !== "string" || !pointer.startsWith("/") || pointer === "/") fail(`invalid omitted-field pointer ${pointer}`);
+  const tokens = pointer.slice(1).split("/").map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~"));
+  let current = value;
+  for (const token of tokens.slice(0, -1)) {
+    if (current === null || typeof current !== "object" || !(token in current)) return;
+    current = current[token];
+  }
+  if (current !== null && typeof current === "object") delete current[tokens.at(-1)];
 }
 
 function validateCountChecks(manifest, metrics, checks, label) {
@@ -463,6 +657,17 @@ function classifyChanges(pointers, mappings) {
 }
 
 function compareSnapshots(baseline, candidate) {
+  if (baseline === candidate) {
+    const totals = new Map();
+    for (const { factType } of baseline.facts.values()) {
+      const counts = totals.get(factType) ?? { baseline: 0, candidate: 0, unchanged: 0, added: 0, removed: 0, modified: 0 };
+      counts.baseline += 1;
+      counts.candidate += 1;
+      counts.unchanged += 1;
+      totals.set(factType, counts);
+    }
+    return { changes: [], moveHints: [], totals: Object.fromEntries([...totals].sort(([left], [right]) => compareText(left, right))) };
+  }
   const keys = [...new Set([...baseline.facts.keys(), ...candidate.facts.keys()])].sort(compareText);
   const changes = [];
   const totals = new Map();
@@ -547,6 +752,17 @@ function snapshotDescription(snapshot) {
 }
 
 function writeOrCheck(outputs, output, check) {
+  const expectedNames = new Set(outputs.keys());
+  if (existsSync(output)) {
+    if (!lstatSync(output).isDirectory() || lstatSync(output).isSymbolicLink()) fail(`comparison output must be a real directory: ${output}`);
+    const actualNames = readdirSync(output);
+    const extras = actualNames.filter((name) => !expectedNames.has(name));
+    if (extras.length) fail(`comparison output contains unexpected artifacts: ${extras.sort(compareText).join(", ")}`);
+    for (const name of actualNames) {
+      const path = join(output, name);
+      if (!lstatSync(path).isFile() || lstatSync(path).isSymbolicLink()) fail(`comparison output artifact must be a regular file: ${path}`);
+    }
+  } else if (check) fail(`missing comparison output directory ${output}`);
   if (check) {
     for (const [name, expected] of outputs) {
       const path = join(output, name);
@@ -557,7 +773,11 @@ function writeOrCheck(outputs, output, check) {
     return;
   }
   mkdirSync(output, { recursive: true });
-  for (const [name, content] of outputs) writeFileSync(join(output, name), content, { encoding: "utf8", flag: "w" });
+  for (const [name, content] of outputs) {
+    const path = join(output, name);
+    if (existsSync(path) && (!lstatSync(path).isFile() || lstatSync(path).isSymbolicLink())) fail(`comparison output artifact must be a regular file: ${path}`);
+    writeFileSync(path, content, { encoding: "utf8", flag: "w" });
+  }
   process.stdout.write(`Wrote ${outputs.size} deterministic M1 drift artifacts to ${output}\n`);
 }
 
@@ -567,8 +787,11 @@ function main() {
   const candidateContracts = validateContractDescriptor(options.candidateContracts);
   const baselineDescriptor = validateBaselineDescriptor(options.baselineDescriptor, baselineContracts);
   if (!options.toolingDrift && baselineContracts.sha256 !== candidateContracts.sha256) fail("artifact/tooling contracts differ; use --tooling-drift for an explicit tooling comparison");
-  const baseline = loadSnapshot(options.baseline, "baseline", baselineContracts);
-  const candidate = loadSnapshot(options.candidate, "candidate", candidateContracts);
+  const exactSelfInput = options.baseline === options.candidate && baselineContracts.sha256 === candidateContracts.sha256;
+  const baseline = loadSnapshot(options.baseline, "baseline", baselineContracts, !exactSelfInput);
+  const candidate = exactSelfInput
+    ? baseline
+    : loadSnapshot(options.candidate, "candidate", candidateContracts);
   validatePinnedBaseline(baseline, baselineDescriptor);
   if (!options.toolingDrift && baseline.manifest.taxonomySha256 !== candidate.manifest.taxonomySha256) {
     fail("taxonomy contracts differ; use --tooling-drift for an explicit tooling comparison");

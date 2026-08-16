@@ -34,32 +34,100 @@
   },
   "validation": [
     "node docs/sage-compatibility/validate.mjs",
-    "node --check docs/sage-compatibility/validate.mjs",
-    "node --check docs/sage-compatibility/generate-m1.mjs",
-    "node docs/sage-compatibility/extract-m1-packages.mjs --sage-source /home/user/sage-upstream-10.9-survey --self-test",
-    "node docs/sage-compatibility/extract-m1-sagejs.mjs --check",
-    "python3 docs/sage-compatibility/test_extract_m1_doctests.py",
-    "python3 docs/sage-compatibility/extract-m1-doctests.py --sage-source /home/user/sage-upstream-10.9-survey --output docs/sage-compatibility/generated/sage-10.9/native-doctests --check --jobs 8",
-    "python3 -m py_compile docs/sage-compatibility/extract-m1-exports.py",
-    "/opt/cocalc-webdev-python/bin/python docs/sage-compatibility/validate-m1-exports-runtime.py --sage-source /home/user/sage-upstream-10.9-survey --artifact docs/sage-compatibility/generated/sage-10.9/public-export-candidates.jsonl --output docs/sage-compatibility/generated/sage-10.9/public-export-runtime-validation.json --check",
+    "node docs/sage-compatibility/generate-m1.mjs --sage-source /home/user/sage-upstream-10.9-survey --check",
+    "node docs/sage-compatibility/m1-audit/test-audit-m1.mjs",
+    "node docs/sage-compatibility/test-compare-m1.mjs",
+    "node docs/sage-compatibility/finalize-m1-closure.mjs --check",
+    "python3 docs/sage-compatibility/m1-audit/independent-frames/generate.py --sage-source /home/user/sage-upstream-10.9-survey --check",
+    "node docs/sage-compatibility/test-m1-viewer.mjs",
     "pnpm docs:check",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "node docs/sage-compatibility/validate.mjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 22.117,
+      "started_at": "2026-08-16T06:29:01.479Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/generate-m1.mjs --sage-source /home/user/sage-upstream-10.9-survey --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 2.176,
+      "started_at": "2026-08-16T06:29:24.248Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/m1-audit/test-audit-m1.mjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.544,
+      "started_at": "2026-08-16T06:29:27.085Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/test-compare-m1.mjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.738,
+      "started_at": "2026-08-16T06:29:36.272Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/finalize-m1-closure.mjs --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 189.559,
+      "started_at": "2026-08-16T06:29:38.661Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m1-audit/independent-frames/generate.py --sage-source /home/user/sage-upstream-10.9-survey --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 76.371,
+      "started_at": "2026-08-16T06:32:48.868Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "node docs/sage-compatibility/test-m1-viewer.mjs",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.097,
+      "started_at": "2026-08-16T06:34:05.856Z",
+      "commit": "2ba39c300f0872bc6bcf4263a7e915e2ecdb330e",
+      "workspace_fingerprint": "31abfeedc0336ac9883bfc3ca64dbaa38e69cce74578fdd9885c13ef198d372a",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
-    "summary": "Published an independently reviewed Sage 10.9 survey baseline with a complete 78-area taxonomy, 23 portfolio seeds, a census schema, 42 library/oracle decisions, an advisory dependency map, serial and domain-local blockers, parallel work packages, benchmark contracts, milestone exit criteria, and a searchable static human viewer. The architecture and validator forbid PARI, Singular, GAP, and Maxima as runtime or distribution dependencies while retaining them as offline source/oracle records. Started M1 with a deterministic, content-hashed exact-commit generator covering reference areas, documented modules, all tracked src/sage files, lexical public-symbol candidates, doctest prompt locations, the complete 5,771-entry package Git tree, and a recursive static all.py export graph. A predeclared audit plan now requires exact independent-frame reconciliation plus reproducible samples with simultaneous material-error bounds below one percent.",
+    "summary": "Completed and independently reviewed the Sage 10.9 M1 compatibility census. The content-addressed closure binds 386 frozen artifacts, reviewed public-symbol gap accounting, 508,625 capability assignments, package decisions, static backend attribution, the human viewer, and a zero-change 4,445,068-fact drift self-check. Seven independent reviewers completed the 10,251-item acceptance round with 3,788 correct judgments, 6,463 typed doctest explanations, zero defects, zero failures, and the predeclared simultaneous material-defect bound below one percent. PARI, Singular, GAP, and Maxima remain forbidden runtime/distribution providers; focused libraries and explicit dependency-removing forks remain eligible.",
     "risks": [
-      "The M1 generator checkpoint is not yet the exhaustive method census: public exports, Sage-native doctest records, provider traces, reviewed clusters, SCCs, and an independent error sample remain pending.",
-      "The required docs and tutorial lane checks are not green at base 950f0134: generated reference documentation is already stale, and the tutorial run without bootstrapped native adapters produced 326 of 662 passes. No coverage claim in this checkpoint relies on those runs.",
+      "The accepted accounting frame is not pinned-source semantic completeness: pinnedPublicSymbolAuthority remains false and 15,940 public-symbol evidence gaps remain reviewed unresolved records.",
+      "A later stable Sage comparison is not applicable until a separately pinned later stable release exists; the committed self-check must not be presented as release drift.",
+      "Broad Sage.js unit and generated-reference checks still require the optional native FLINT/FFLAS adapters and a reference-doc regeneration; the M1-specific deterministic, audit, viewer, cluster, package, and closure suites pass independently of those environment gaps.",
       "Provider licensing and platform entries are engineering inventory, not legal or release approval; every shipped pin still requires notice, binary, and platform receipts."
     ],
     "next_steps": [
-      "Validate static sage.all candidates against a pinned Sage runtime, resolve the five non-all.py star imports, and preserve conditional/dynamic differences.",
-      "Parse doctests through Sage 10.9's native parser into stable records with tags, tolerances, and feature scopes.",
-      "Create a pinned Sage 10.9 offline oracle environment with method-level historical-backend tracing.",
-      "Convert each traced PARI, Singular, GAP, and Maxima call into an owned algorithm/data replacement record; never add those systems to the runtime graph.",
-      "Freeze the minimal object/coercion, lazy-registry, and serialization/worker contracts.",
-      "Select and estimate a 30-to-50-cluster pilot across the critical-path, breadth-value, and risk-burn-down queues."
+      "Begin M2 with representative dynamic backend tracing and convert observed PARI, Singular, GAP, and Maxima calls into owned algorithm/data replacement records.",
+      "Select and execute the calibrated pilot across critical-path, breadth-value, and risk-burn-down queues without treating M1's sparse dependency graph as proof of task independence.",
+      "Generate a separately pinned later-stable Sage snapshot and release comparison when such a release becomes available, without changing the frozen M1 baseline.",
+      "Keep unresolved license, redistribution, Windows, browser/Wasm, and public-symbol authority limitations visible until evidence closes them."
     ]
   }
 }

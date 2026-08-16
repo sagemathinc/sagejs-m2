@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 2,
+  "comparatorVersion": 2,
+  "comparisonKind": "selfCheck",
+  "baseline": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "manifestSha256": "5d1045d7a3d92ef88377db632ddb98c7034330f0af9d0259857f5e59ef50e30d",
+    "taxonomySha256": "25f0dd188299068a66aeb230d469cbd5acd6d014c6f4753583ec85eef9df4ff5",
+    "artifactContractsSha256": "a32776b7a78c10f6849e74e8b522a36f91c28f36c49f092ccd0956c1751ae52f",
+    "toolingContracts": [
+      {
+        "id": "m1-audit-tool",
+        "version": 2,
+        "sha256": "a99c07c408a7e6bb7c6454e0676c4e19d4de499517f68a3b4190fbfa63aa9190"
+      },
+      {
+        "id": "m1-backend-attribution-extractor",
+        "version": 1,
+        "sha256": "d743f81639e27022001529f59ad621237798f1dc6f98aff249f4eb08ffa13da6"
+      },
+      {
+        "id": "m1-cluster-generator",
+        "version": 1,
+        "sha256": "00bc51db74f683fbae2aaf9c0e4f92402803068cf394f2805083fe8cbcf09014"
+      },
+      {
+        "id": "m1-export-extractor",
+        "version": 1,
+        "sha256": "a2aebf7b6e588f82fabd799345acaa05e5e8f8efa824022892ed6cb65bd7a5f4"
+      },
+      {
+        "id": "m1-independent-frame-generator",
+        "version": 1,
+        "sha256": "3894ec31dc6646a81d3b1df31e0a840f1deb683b973013f6466b4149c4027358"
+      },
+      {
+        "id": "m1-native-doctest-extractor",
+        "version": 1,
+        "sha256": "d3ba2bf2f25f33f567033a8d306175e0978cb95a26b8d5a1027f92ad05740f32"
+      },
+      {
+        "id": "m1-package-decision-generator",
+        "version": 1,
+        "sha256": "1dcaceeed33cf6fccb605067c8469a1a97caf3bc1ade4a8e29afd3970905560c"
+      },
+      {
+        "id": "m1-package-extractor",
+        "version": 1,
+        "sha256": "e33425f6fe2a4e7b06309367132ccd2113875a5d4dc1505b6e13a9ec6a2055f8"
+      },
+      {
+        "id": "m1-package-audit-composite-generator",
+        "version": 1,
+        "sha256": "73b42877f61f3eb3f163b7323039fb7aa1a1ce5b575c5d0be68e07d0bfd23b43"
+      },
+      {
+        "id": "m1-package-audit-composite-schema",
+        "version": 1,
+        "sha256": "27edc9ced137f40c43d349d934010d6b0e6c813773883ea9fa48b708a42df6f6"
+      },
+      {
+        "id": "m1-public-symbol-accounting-generator",
+        "version": 1,
+        "sha256": "08e7ded5341c97c3b65843fe3b4ec8f14dc76ca4a74526853f84647de7a136e7"
+      },
+      {
+        "id": "m1-public-symbol-gap-review",
+        "version": 1,
+        "sha256": "f674da6211084829e83444bc65c103503938a0cbcaffbab736549837f263e058"
+      },
+      {
+        "id": "m1-reviewed-capability-accounting-generator",
+        "version": 1,
+        "sha256": "6b9e99824b1175d11e5d53b11911f7131074cdd1b87e889f960b5efc0b9a0614"
+      },
+      {
+        "id": "m1-root-generator",
+        "version": 1,
+        "sha256": "b27729f1e0ce4f2a97a6165a83c814631ab61b2092237d8215960d2f4d178666"
+      },
+      {
+        "id": "m1-sagejs-mapper",
+        "version": 1,
+        "sha256": "f18cbc4bb28e9a0ef2d7bdf9ff813217a391606e5f364795a25c1fd367bcf422"
+      },
+      {
+        "id": "m1-sphinx-extractor",
+        "version": 1,
+        "sha256": "346b279986ba6802239a4d7e8105e8407b9759037c3c8acc3f00523b42bc49eb"
+      }
+    ]
+  },
+  "candidate": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "manifestSha256": "5d1045d7a3d92ef88377db632ddb98c7034330f0af9d0259857f5e59ef50e30d",
+    "taxonomySha256": "25f0dd188299068a66aeb230d469cbd5acd6d014c6f4753583ec85eef9df4ff5",
+    "artifactContractsSha256": "a32776b7a78c10f6849e74e8b522a36f91c28f36c49f092ccd0956c1751ae52f",
+    "toolingContracts": [
+      {
+        "id": "m1-audit-tool",
+        "version": 2,
+        "sha256": "a99c07c408a7e6bb7c6454e0676c4e19d4de499517f68a3b4190fbfa63aa9190"
+      },
+      {
+        "id": "m1-backend-attribution-extractor",
+        "version": 1,
+        "sha256": "d743f81639e27022001529f59ad621237798f1dc6f98aff249f4eb08ffa13da6"
+      },
+      {
+        "id": "m1-cluster-generator",
+        "version": 1,
+        "sha256": "00bc51db74f683fbae2aaf9c0e4f92402803068cf394f2805083fe8cbcf09014"
+      },
+      {
+        "id": "m1-export-extractor",
+        "version": 1,
+        "sha256": "a2aebf7b6e588f82fabd799345acaa05e5e8f8efa824022892ed6cb65bd7a5f4"
+      },
+      {
+        "id": "m1-independent-frame-generator",
+        "version": 1,
+        "sha256": "3894ec31dc6646a81d3b1df31e0a840f1deb683b973013f6466b4149c4027358"
+      },
+      {
+        "id": "m1-native-doctest-extractor",
+        "version": 1,
+        "sha256": "d3ba2bf2f25f33f567033a8d306175e0978cb95a26b8d5a1027f92ad05740f32"
+      },
+      {
+        "id": "m1-package-decision-generator",
+        "version": 1,
+        "sha256": "1dcaceeed33cf6fccb605067c8469a1a97caf3bc1ade4a8e29afd3970905560c"
+      },
+      {
+        "id": "m1-package-extractor",
+        "version": 1,
+        "sha256": "e33425f6fe2a4e7b06309367132ccd2113875a5d4dc1505b6e13a9ec6a2055f8"
+      },
+      {
+        "id": "m1-package-audit-composite-generator",
+        "version": 1,
+        "sha256": "73b42877f61f3eb3f163b7323039fb7aa1a1ce5b575c5d0be68e07d0bfd23b43"
+      },
+      {
+        "id": "m1-package-audit-composite-schema",
+        "version": 1,
+        "sha256": "27edc9ced137f40c43d349d934010d6b0e6c813773883ea9fa48b708a42df6f6"
+      },
+      {
+        "id": "m1-public-symbol-accounting-generator",
+        "version": 1,
+        "sha256": "08e7ded5341c97c3b65843fe3b4ec8f14dc76ca4a74526853f84647de7a136e7"
+      },
+      {
+        "id": "m1-public-symbol-gap-review",
+        "version": 1,
+        "sha256": "f674da6211084829e83444bc65c103503938a0cbcaffbab736549837f263e058"
+      },
+      {
+        "id": "m1-reviewed-capability-accounting-generator",
+        "version": 1,
+        "sha256": "6b9e99824b1175d11e5d53b11911f7131074cdd1b87e889f960b5efc0b9a0614"
+      },
+      {
+        "id": "m1-root-generator",
+        "version": 1,
+        "sha256": "b27729f1e0ce4f2a97a6165a83c814631ab61b2092237d8215960d2f4d178666"
+      },
+      {
+        "id": "m1-sagejs-mapper",
+        "version": 1,
+        "sha256": "f18cbc4bb28e9a0ef2d7bdf9ff813217a391606e5f364795a25c1fd367bcf422"
+      },
+      {
+        "id": "m1-sphinx-extractor",
+        "version": 1,
+        "sha256": "346b279986ba6802239a4d7e8105e8407b9759037c3c8acc3f00523b42bc49eb"
+      }
+    ]
+  },
+  "totals": {
+    "all-module-export": {
+      "baseline": 171,
+      "candidate": 171,
+      "unchanged": 171,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-attribution": {
+      "baseline": 6326,
+      "candidate": 6326,
+      "unchanged": 6326,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-attribution-artifact-receipt": {
+      "baseline": 7,
+      "candidate": 7,
+      "unchanged": 7,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-file": {
+      "baseline": 1081,
+      "candidate": 1081,
+      "unchanged": 1081,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-module-summary": {
+      "baseline": 672,
+      "candidate": 672,
+      "unchanged": 672,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-portfolio-summary": {
+      "baseline": 24,
+      "candidate": 24,
+      "unchanged": 24,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-provider-summary": {
+      "baseline": 24,
+      "candidate": 24,
+      "unchanged": 24,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "backend-replacement-work": {
+      "baseline": 79,
+      "candidate": 79,
+      "unchanged": 79,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "canonical-operation": {
+      "baseline": 103344,
+      "candidate": 103344,
+      "unchanged": 103344,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "capability-assignment": {
+      "baseline": 492685,
+      "candidate": 492685,
+      "unchanged": 492685,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "capability-assignment-artifact-receipt": {
+      "baseline": 109,
+      "candidate": 109,
+      "unchanged": 109,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "capability-cluster": {
+      "baseline": 5893,
+      "candidate": 5893,
+      "unchanged": 5893,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "cluster-input-occurrence": {
+      "baseline": 492685,
+      "candidate": 492685,
+      "unchanged": 492685,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "core-reference-artifact-receipt": {
+      "baseline": 2,
+      "candidate": 2,
+      "unchanged": 2,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "core-source-artifact-receipt": {
+      "baseline": 2,
+      "candidate": 2,
+      "unchanged": 2,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "dependency-edge": {
+      "baseline": 27,
+      "candidate": 27,
+      "unchanged": 27,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "dependency-graph-artifact-receipt": {
+      "baseline": 2,
+      "candidate": 2,
+      "unchanged": 2,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "dependency-scc": {
+      "baseline": 5893,
+      "candidate": 5893,
+      "unchanged": 5893,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "dependency-scc-artifact-receipt": {
+      "baseline": 3,
+      "candidate": 3,
+      "unchanged": 3,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "documented-module": {
+      "baseline": 2361,
+      "candidate": 2361,
+      "unchanged": 2361,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "export-artifact-receipt": {
+      "baseline": 2,
+      "candidate": 2,
+      "unchanged": 2,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-audit-artifact-receipt": {
+      "baseline": 197,
+      "candidate": 197,
+      "unchanged": 197,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-cluster-assignment": {
+      "baseline": 508625,
+      "candidate": 508625,
+      "unchanged": 508625,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-doctest-discrepancy": {
+      "baseline": 6463,
+      "candidate": 6463,
+      "unchanged": 6463,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-doctest-prompt": {
+      "baseline": 448828,
+      "candidate": 448828,
+      "unchanged": 448828,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-doctest-prompt-union": {
+      "baseline": 455291,
+      "candidate": 455291,
+      "unchanged": 455291,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-documented-module": {
+      "baseline": 2382,
+      "candidate": 2382,
+      "unchanged": 2382,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-namespace-export": {
+      "baseline": 5002,
+      "candidate": 5002,
+      "unchanged": 5002,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-package": {
+      "baseline": 437,
+      "candidate": 437,
+      "unchanged": 437,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-public-gap": {
+      "baseline": 15940,
+      "candidate": 15940,
+      "unchanged": 15940,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-public-namespace": {
+      "baseline": 5002,
+      "candidate": 5002,
+      "unchanged": 5002,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-public-runtime": {
+      "baseline": 43857,
+      "candidate": 43857,
+      "unchanged": 43857,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-public-symbol": {
+      "baseline": 43857,
+      "candidate": 43857,
+      "unchanged": 43857,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-public-symbol-gap": {
+      "baseline": 15940,
+      "candidate": 15940,
+      "unchanged": 15940,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-reference-area": {
+      "baseline": 78,
+      "candidate": 78,
+      "unchanged": 78,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-semantic-gap-group": {
+      "baseline": 15548,
+      "candidate": 15548,
+      "unchanged": 15548,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "independent-source-file": {
+      "baseline": 4180,
+      "candidate": 4180,
+      "unchanged": 4180,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "m1-snapshot-manifest": {
+      "baseline": 1,
+      "candidate": 1,
+      "unchanged": 1,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "namespace-alias-exclusion": {
+      "baseline": 5002,
+      "candidate": 5002,
+      "unchanged": 5002,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "namespace-export-source": {
+      "baseline": 171,
+      "candidate": 171,
+      "unchanged": 171,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "native-doctest": {
+      "baseline": 448828,
+      "candidate": 448828,
+      "unchanged": 448828,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "native-doctest-artifact-receipt": {
+      "baseline": 24,
+      "candidate": 24,
+      "unchanged": 24,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "native-doctest-coverage": {
+      "baseline": 4308,
+      "candidate": 4308,
+      "unchanged": 4308,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "native-doctest-directive": {
+      "baseline": 5683,
+      "candidate": 5683,
+      "unchanged": 5683,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "package": {
+      "baseline": 437,
+      "candidate": 437,
+      "unchanged": 437,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "package-artifact-receipt": {
+      "baseline": 7,
+      "candidate": 7,
+      "unchanged": 7,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "package-audit-record": {
+      "baseline": 437,
+      "candidate": 437,
+      "unchanged": 437,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "package-decision": {
+      "baseline": 437,
+      "candidate": 437,
+      "unchanged": 437,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "proposed-cluster": {
+      "baseline": 5893,
+      "candidate": 5893,
+      "unchanged": 5893,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "proposed-cluster-assignment": {
+      "baseline": 492685,
+      "candidate": 492685,
+      "unchanged": 492685,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-surface-fact": {
+      "baseline": 64799,
+      "candidate": 64799,
+      "unchanged": 64799,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-symbol-artifact-receipt": {
+      "baseline": 28,
+      "candidate": 28,
+      "unchanged": 28,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-symbol-gap": {
+      "baseline": 15940,
+      "candidate": 15940,
+      "unchanged": 15940,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-symbol-gap-assignment": {
+      "baseline": 15940,
+      "candidate": 15940,
+      "unchanged": 15940,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-symbol-reconciliation": {
+      "baseline": 13549,
+      "candidate": 13549,
+      "unchanged": 13549,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-symbol-runtime-occurrence": {
+      "baseline": 43857,
+      "candidate": 43857,
+      "unchanged": 43857,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "public-symbol-source": {
+      "baseline": 3029,
+      "candidate": 3029,
+      "unchanged": 3029,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "reference-area": {
+      "baseline": 78,
+      "candidate": 78,
+      "unchanged": 78,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "reviewed-capability-assignment": {
+      "baseline": 508625,
+      "candidate": 508625,
+      "unchanged": 508625,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "reviewed-public-symbol-gap": {
+      "baseline": 15940,
+      "candidate": 15940,
+      "unchanged": 15940,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sage-all-export": {
+      "baseline": 1875,
+      "candidate": 1875,
+      "unchanged": 1875,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sagejs-mapping": {
+      "baseline": 6353,
+      "candidate": 6353,
+      "unchanged": 6353,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sagejs-mapping-artifact-receipt": {
+      "baseline": 5,
+      "candidate": 5,
+      "unchanged": 5,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "semantic-gap-group": {
+      "baseline": 15548,
+      "candidate": 15548,
+      "unchanged": 15548,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "source-file": {
+      "baseline": 4180,
+      "candidate": 4180,
+      "unchanged": 4180,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sphinx-artifact-receipt": {
+      "baseline": 4,
+      "candidate": 4,
+      "unchanged": 4,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sphinx-documented-module": {
+      "baseline": 2361,
+      "candidate": 2361,
+      "unchanged": 2361,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sphinx-domain-registration": {
+      "baseline": 42158,
+      "candidate": 42158,
+      "unchanged": 42158,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "sphinx-object": {
+      "baseline": 43857,
+      "candidate": 43857,
+      "unchanged": 43857,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "unassigned-package-tree-entry": {
+      "baseline": 10,
+      "candidate": 10,
+      "unchanged": 10,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    }
+  },
+  "artifacts": [
+    {
+      "name": "changes.jsonl",
+      "rows": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "move-hints.jsonl",
+      "rows": 0,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
