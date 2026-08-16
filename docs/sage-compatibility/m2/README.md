@@ -37,3 +37,54 @@ change is committed and pushed to `agent/sage-compatibility-m2-pilot` or a
 narrow child project branch. Large reproducible build caches may be discarded;
 accepted receipts and non-reproducible observations must also be copied into
 the backed-up project or Git history.
+
+## Frozen pilot frame and first dynamic trace
+
+[`pilot-selection.json`](pilot-selection.json) freezes 50 reviewed M1
+clusters spanning all 23 capability portfolios. The derived workflow frame in
+[`generated/workflows/`](generated/workflows/) contains 50 representative
+Sage sessions and 1,540 source-level historical-provider clues. Generation is
+receipt-bound and deterministic:
+
+```sh
+node docs/sage-compatibility/m2/generate-pilot-selection.mjs --check
+python3 docs/sage-compatibility/m2/generate-pilot-workflows.py --check
+```
+
+The first Linux x86-64 oracle trace is preserved in
+[`generated/traces/`](generated/traces/). Each workflow ran in a separate
+Sage process on the dedicated AMD EPYC worker, with at most eight concurrent
+workers, a 60-second Python-level statement alarm, and a hard 180-second OS
+process boundary. This isolation is deliberate: Python cannot raise an alarm
+until a long-running C/Cython call returns.
+
+The trace accounts for all 50 workflows: 46 completed and four retained an
+explicit hard timeout (symbolic calculus, two manifold workflows, and a
+fields/valuations workflow). The completed workflows contain 185 passing and
+six expected-exception statements. Exact raw output hashes match 172
+statements; 13 hashes differ and remain comparison work because raw `repr`
+capture does not implement Sage doctest's output normalization. No workflow
+has been declared Sage.js-compatible from this oracle-only result.
+
+At the native provider boundary, workflow execution observed 206,338 GAP,
+990 PARI, and 34 Singular calls, separately from 690 provider calls during
+Sage initialization. It also retained 62,216 Python boundary calls and 309
+workflow-linked `execve` events. Maxima was not executed by this workflow
+frame. These are replacement facts, not permission to depend on the four
+forbidden whole CAS providers.
+
+The interposer only wraps provider symbols referenced by the pinned Sage
+extension objects. It records aggregated symbol/caller-offset counts and
+preserves general-purpose and vector arguments before tail-jumping to the
+exact provider library. The runner retains a normalized raw trace, the exact
+1,287-symbol frame, the generated interposer receipt, and compressed and
+uncompressed hashes for every artifact. Validate the checked-in receipt with:
+
+```sh
+python3 docs/sage-compatibility/m2/validate-pilot-traces.py
+```
+
+This is the first M2 measurement layer, not pilot closure. The next authority
+layer resolves every one of the 1,540 static clues against this trace and
+turns each selected cluster into an implementation or bounded-feasibility
+work package.

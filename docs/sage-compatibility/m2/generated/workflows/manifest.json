@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-pilot-workflow-frame",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "platform": "linux-x86_64-offline-oracle"
+  },
+  "identityVersion": "m2-pilot-workflow-v1",
+  "inputs": {
+    "pilotSelection": {
+      "path": "docs/sage-compatibility/m2/pilot-selection.json",
+      "bytes": 122579,
+      "sha256": "c20ce7785e2c9b58e23d9172a32f965e96dfff7600fd99fac1532d36954d8e65"
+    },
+    "clusterManifest": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/clusters/manifest.json",
+      "bytes": 29771,
+      "sha256": "de8600a3ee38de288277cb000c930deef487ca79f832c3aaa46f3797af77c950"
+    },
+    "nativeDoctestSummary": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/native-doctests/native-doctest-summary.json",
+      "bytes": 9660,
+      "sha256": "4512fbcc4c3ee88c62351f3cde88dd62454e25d439817fcb5c3340887b9d1623"
+    },
+    "backendManifest": {
+      "path": "docs/sage-compatibility/generated/sage-10.9/backend-attribution/manifest.json",
+      "bytes": 12143,
+      "sha256": "bf44c62e4e033ce18c219ee4e4cc6aa67c897a2c1b15c49973356d9fa253e78a"
+    },
+    "generator": {
+      "path": "docs/sage-compatibility/m2/generate-pilot-workflows.py",
+      "bytes": 19918,
+      "sha256": "892e9ce297ddf09c1eefa6d11abd116a71c70b7bd607a061888a3bb806f73a6a"
+    }
+  },
+  "counts": {
+    "selectedClusters": 50,
+    "workflows": 50,
+    "workflowCoverage": {
+      "exact-selected-operation": 19,
+      "historical-clue-neighbor": 7,
+      "import-only": 11,
+      "selected-module-neighbor": 13
+    },
+    "staticHistoricalClues": 1540,
+    "staticCluesByProvider": {
+      "gap": 385,
+      "maxima": 12,
+      "pari": 174,
+      "singular": 969
+    }
+  },
+  "gates": {
+    "exactlyOneWorkflowPerSelectedCluster": true,
+    "allWorkflowSourcesReceiptBound": true,
+    "historicalStaticClueFrameExactForSelectedModules": true,
+    "forbiddenSystemsRemainOfflineOracleOnly": true
+  },
+  "artifacts": [
+    {
+      "name": "pilot-workflows.jsonl.gz",
+      "rows": 50,
+      "compressedBytes": 55395,
+      "compressedSha256": "e7c7fbef2d28c8cf21212bd0ac7870635ef64e09510a3029904b6aea62829f5a",
+      "uncompressedBytes": 178982,
+      "uncompressedSha256": "7ac898ab2d2231fd71732a67514690e847c7182386109f7ff1e455933eab0229",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    },
+    {
+      "name": "pilot-static-historical-clues.jsonl.gz",
+      "rows": 1540,
+      "compressedBytes": 75255,
+      "compressedSha256": "29395d1661943a6077e4df7fd6a2994be6b88da7490ba02c0d0dd86b9a7b865c",
+      "uncompressedBytes": 942776,
+      "uncompressedSha256": "035350c6d226881db5263dd5d22bb3c360d38d564c9df9072bc99e5e1f363d4e",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    }
+  ]
+}

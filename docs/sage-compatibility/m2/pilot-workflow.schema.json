@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-pilot-workflow.schema.json",
+  "title": "Sage.js M2 pilot workflow",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "workflowId",
+    "clusterId",
+    "portfolioId",
+    "selectionStratum",
+    "coverageKind",
+    "source",
+    "selectedOperationIds",
+    "historicalProvidersInCluster",
+    "nearbyStaticClueIds",
+    "traceStatus"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "workflowId": { "pattern": "^workflow-[0-9a-f]{24}$" },
+    "clusterId": { "pattern": "^clu-[0-9]{6}$" },
+    "portfolioId": { "type": "string", "minLength": 1 },
+    "selectionStratum": {
+      "enum": ["breadth", "long-pole-boundary", "risk-trace"]
+    },
+    "coverageKind": {
+      "enum": [
+        "exact-selected-operation",
+        "exact-selected-cluster-occurrence",
+        "historical-clue-neighbor",
+        "selected-module-neighbor",
+        "import-only"
+      ]
+    },
+    "source": { "$ref": "#/$defs/source" },
+    "selectedOperationIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "pattern": "^op-[0-9a-f]{24}$" }
+    },
+    "historicalProvidersInCluster": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["gap", "maxima", "pari", "singular"] }
+    },
+    "nearbyStaticClueIds": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "pattern": "^backend-clue:[0-9a-f]{24}$" }
+    },
+    "traceStatus": { "const": "pending" }
+  },
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableInteger": { "type": ["integer", "null"] },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exampleId",
+        "line",
+        "source",
+        "sourceSha256",
+        "preparsedSource",
+        "preparsedSourceSha256",
+        "expectedOutputSha256",
+        "expectedException"
+      ],
+      "properties": {
+        "exampleId": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "line": { "$ref": "#/$defs/nullableInteger" },
+        "source": { "type": "string", "minLength": 1 },
+        "sourceSha256": { "pattern": "^[0-9a-f]{64}$" },
+        "preparsedSource": { "type": "string", "minLength": 1 },
+        "preparsedSourceSha256": { "pattern": "^[0-9a-f]{64}$" },
+        "expectedOutputSha256": { "pattern": "^[0-9a-f]{64}$" },
+        "expectedException": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "path",
+        "sourceModule",
+        "doctestName",
+        "groupStartLine",
+        "language",
+        "statements"
+      ],
+      "properties": {
+        "kind": { "enum": ["native-doctest-group", "module-import"] },
+        "path": { "$ref": "#/$defs/nullableString" },
+        "sourceModule": { "$ref": "#/$defs/nullableString" },
+        "doctestName": { "$ref": "#/$defs/nullableString" },
+        "groupStartLine": { "$ref": "#/$defs/nullableInteger" },
+        "language": { "enum": ["python", "sage"] },
+        "statements": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": { "$ref": "#/$defs/statement" }
+        }
+      }
+    }
+  }
+}

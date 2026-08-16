@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-dynamic-sage-oracle-trace",
+  "traceContract": "sagejs-m2-dynamic-trace-v1",
+  "target": {
+    "sageVersion": "10.9",
+    "sageCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sagePrefix": "$SAGE_PREFIX",
+    "sagejsCommit": "03d728c9c32b6f4b67ab98cdd33326f294f8494b"
+  },
+  "host": {
+    "hostname": "cocalc-vm-e7046d2875ae42a0a6d5cfa5",
+    "machine": "x86_64",
+    "cpuModel": "AMD EPYC 7B13",
+    "logicalCpus": 60,
+    "kernel": "6.17.0-1022-gcp",
+    "python": "3.12.13",
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "strace": "strace -- version 6.8"
+  },
+  "inputs": {
+    "workflowManifest": {
+      "path": "docs/sage-compatibility/m2/generated/workflows/manifest.json",
+      "bytes": 2828,
+      "sha256": "0b8ed3b462a533f2b6e77ade47f39fdd593abbd20e39fabfad3e65098b188028"
+    },
+    "workflowArtifact": {
+      "path": "docs/sage-compatibility/m2/generated/workflows/pilot-workflows.jsonl.gz",
+      "bytes": 55395,
+      "sha256": "e7c7fbef2d28c8cf21212bd0ac7870635ef64e09510a3029904b6aea62829f5a"
+    },
+    "runner": {
+      "path": "docs/sage-compatibility/m2/run-pilot-traces.py",
+      "bytes": 25826,
+      "sha256": "86bcf79548fb79e225e40916f8ede84fa988b946a5caa4f3dd08ad01e0ec5f68"
+    },
+    "worker": {
+      "path": "docs/sage-compatibility/m2/sage-trace-worker.py",
+      "bytes": 15720,
+      "sha256": "6197cc436b9f2a832515da032246dbfbd79f8d7afc63d9330df40c8c439a6b36"
+    },
+    "interposerBuilder": {
+      "path": "docs/sage-compatibility/m2/build-provider-interposer.py",
+      "bytes": 12711,
+      "sha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2"
+    },
+    "interposerManifest": {
+      "path": "manifest.json",
+      "bytes": 911,
+      "sha256": "4b0e63b3120892b7652205f861575995ae73ccc480f0caa59aaf6dc7197b5fa2"
+    }
+  },
+  "counts": {
+    "workflows": 50,
+    "workflowStatus": {
+      "hard-timeout": 4,
+      "passed": 46
+    },
+    "statementStatus": {
+      "expected-exception-observed": 6,
+      "passed": 185
+    },
+    "statementOutputComparison": {
+      "exact-hash-match": 172,
+      "exact-hash-mismatch": 13,
+      "not-compared-exception": 6
+    },
+    "pythonBoundaryCalls": 62216,
+    "nativeFunctionRecords": 914,
+    "nativeFunctionCallsByProvider": {
+      "gap": 206338,
+      "pari": 990,
+      "singular": 34
+    },
+    "nativeInitializationCallsByProvider": {
+      "pari": 506,
+      "singular": 184
+    },
+    "processExecEvents": 309,
+    "nativeBoundarySymbolsByProvider": {
+      "gap": 51,
+      "pari": 1204,
+      "singular": 32
+    }
+  },
+  "nativeBoundarySymbolFrameSha256": "e1d026c1a65ec32e8cce9b867ab207d931e979d38365fd70e8610c806131dbf7",
+  "gates": {
+    "exactWorkflowFrameExecuted": true,
+    "elfNativeProviderBoundaryCaptureComplete": true,
+    "allInterposedProviderFamiliesObserved": true,
+    "processTreeCaptureComplete": true,
+    "forbiddenProvidersConfinedToOfflineOracle": true,
+    "workerProducedCompleteResults": true,
+    "hardWorkflowTimeoutsRetained": true
+  },
+  "workerExitCodes": {
+    "-9": 4,
+    "0": 46
+  },
+  "execution": {
+    "processIsolation": "one-sage-process-per-workflow",
+    "parallelWorkers": 8,
+    "initializationTimeoutSeconds": 300,
+    "workflowHardTimeoutSeconds": 180,
+    "statementSoftTimeoutSeconds": 60,
+    "namespacePrelude": "sage.all plus Sage default symbolic x"
+  },
+  "artifacts": [
+    {
+      "name": "workflow-results.jsonl.gz",
+      "compressedBytes": 28922,
+      "compressedSha256": "65ee0b7aee68a4d902101cd289c18f22383d63cff91e7e11994900afe50837df",
+      "uncompressedBytes": 299239,
+      "uncompressedSha256": "0dd01212f5e57c0c285697c2405a54151a7e8d73a5c0f43602c6924a2a2b0576",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "rows": 50
+    },
+    {
+      "name": "native-provider-calls.jsonl.gz",
+      "compressedBytes": 9616,
+      "compressedSha256": "0d839a9e93e1c52cd505f33454e7037d5596a374b08856bd59bb08e1111d41bc",
+      "uncompressedBytes": 407629,
+      "uncompressedSha256": "120f0c12cbbc96a15dc99addfa8b30af78409d1d1b028667ee186ac4d23b977a",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "rows": 914
+    },
+    {
+      "name": "process-events.jsonl.gz",
+      "compressedBytes": 2852,
+      "compressedSha256": "8f1175e867336b2c5a96becd526776e02662e9f07008486c85c6533cf3ca86aa",
+      "uncompressedBytes": 81845,
+      "uncompressedSha256": "d567873512753a2cd8cc6c8d735b4a4ec29a6312d87ce573ef475a740990a66b",
+      "compression": "gzip-level-9-mtime-0-empty-filename",
+      "rows": 309
+    },
+    {
+      "name": "raw-native-boundary.tsv.gz",
+      "compressedBytes": 5417,
+      "compressedSha256": "4940fe8bb9a8610a69c060d44aaecf2164a76bbdb87df59e9c67522335a0e61a",
+      "uncompressedBytes": 110636,
+      "uncompressedSha256": "d5e74214230d34209c19c7b5fdb80cba8e15e8cdf2be8b14892dfa58e88badb8",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    },
+    {
+      "name": "raw-strace.txt.gz",
+      "compressedBytes": 11492,
+      "compressedSha256": "00e9ebe064d85515d0992f65adf4ed4d3d5e330031b3999811d7826c7fde7112",
+      "uncompressedBytes": 475738,
+      "uncompressedSha256": "ff658a2258c9ec655cfe84378ccde26d9439d1c6c2e5f754b99419e79cd0cbc7",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    },
+    {
+      "name": "native-symbol-frame.json.gz",
+      "compressedBytes": 11157,
+      "compressedSha256": "5b4cf0ead37b66d03226547b276b1ac7a88b5ba2235852830637a2e02ae60a50",
+      "uncompressedBytes": 160329,
+      "uncompressedSha256": "2383fbef2eaebd66d0b72b8412b256cfb7d1749f5b0cb8371794ad8767280d70",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    },
+    {
+      "name": "native-interposer-manifest.json.gz",
+      "compressedBytes": 492,
+      "compressedSha256": "8450907e30c602e2dd9159db7c31d2cd3fff19393e553129b45f15778ad2aa79",
+      "uncompressedBytes": 911,
+      "uncompressedSha256": "4b0e63b3120892b7652205f861575995ae73ccc480f0caa59aaf6dc7197b5fa2",
+      "compression": "gzip-level-9-mtime-0-empty-filename"
+    }
+  ]
+}
