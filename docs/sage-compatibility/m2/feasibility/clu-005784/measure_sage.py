@@ -80,8 +80,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sage-source", type=Path, default=Path("/home/user/repos/sage-10.9/src/sage/lfunctions/pari.py"))
     parser.add_argument("--sage-root", type=Path, default=Path("/home/user/repos/sage-10.9"))
+    parser.add_argument("--sage-prefix", type=Path, default=Path("/home/user/opt/sage-10.9"))
     parser.add_argument("--pari-source", type=Path, default=Path("/home/user/src/pari-2.17.3/src/basemath/lfunutils.c"))
     parser.add_argument("--pari-root", type=Path, default=Path("/home/user/src/pari-2.17.3"))
+    parser.add_argument("--pari-tarball", type=Path, default=Path("/home/user/src/pari-2.17.3.tar.gz"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     started = time.time()
@@ -92,6 +94,9 @@ def main():
         raise RuntimeError("unexpected Sage source")
     sage_lines = args.sage_source.read_text().splitlines()
     pari_receipt = digest(args.pari_source)
+    pari_tarball_receipt = digest(args.pari_tarball)
+    if pari_tarball_receipt["sha256"] != PARI_TARBALL_SHA:
+        raise RuntimeError("unexpected PARI tarball")
     pari_lines = args.pari_source.read_text().splitlines()
 
     q = QuadraticForm(ZZ, 2, [2, 3, 4])
@@ -147,6 +152,12 @@ def main():
         ],
     }
 
+    storage = {
+        "sageSourceTreeBytes": directory_bytes(args.sage_root),
+        "sageInstalledPrefixBytes": directory_bytes(args.sage_prefix),
+        "pariSourceTreeBytes": directory_bytes(args.pari_root),
+        "pariTarball": pari_tarball_receipt,
+    }
     after_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     output = {
         "schemaVersion": 1,
@@ -165,6 +176,7 @@ def main():
         "sourceReceipts": {
             "sageWrapper": {**sage_receipt, "lineRange": [501, 517], "lineTextSha256": hashlib.sha256("\n".join(sage_lines[500:517]).encode()).hexdigest()},
             "pariAlgorithm": {**pari_receipt, "function": "lfunqf", "lineRange": [2669, 2711], "lineTextSha256": hashlib.sha256("\n".join(pari_lines[2668:2711]).encode()).hexdigest()},
+            "pariTarball": pari_tarball_receipt,
         },
         "wrapperBoundary": {"result": marker, "calls": calls},
         "selectedCase": {
@@ -176,6 +188,7 @@ def main():
             "parameters": str(pari.lfunparams(descriptor)),
             "coefficients1Through64": coefficients_64,
             "independentEnumeration1Through64": independently_enumerated,
+            "enumerationCompletenessProof": "Q=2*(x+3*y/4)^2+23*y^2/8; Q<=N bounds |y|<=sqrt(8N/23) and |x|<=sqrt(N/2)+3|y|/4, both within the enumerated [-N,N] box for integer N>=1 (the N=1 box is checked directly)",
             "values": {str(s): str(lfunction(s)) for s in [2, 3, 4]},
             "functionalEquationCheck": str(pari.lfuncheckfeq(descriptor)),
         },
@@ -192,8 +205,7 @@ def main():
             "measurementWallSeconds": time.time() - started,
             "measurementParentMaxRssKiBBefore": before_rss,
             "measurementParentMaxRssKiBAfter": after_rss,
-            "sageTreeBytes": directory_bytes(args.sage_root),
-            "pariSourceTreeBytes": directory_bytes(args.pari_root),
+            "storage": storage,
             "freeHomeBytesAfter": shutil.disk_usage(args.output.parent).free,
             "qualifier": "RUSAGE_SELF is the measurement parent only; no child/tree RSS claim is made",
         },
