@@ -52,14 +52,19 @@ def package(
     benchmark: str,
 ) -> dict[str, Any]:
     ids = operation_ids(scope, module)
+    selected_operations = [row for row in scope["operations"] if row["id"] in ids]
+    occurrence_ids = sorted(
+        occurrence["id"]
+        for operation in selected_operations
+        for occurrence in operation["occurrences"]
+    )
     return {
         "id": package_id,
         "title": title,
         "sourceModule": module,
         "operationIds": ids,
-        "occurrenceCount": sum(
-            row["occurrenceCount"] for row in scope["operations"] if row["id"] in ids
-        ),
+        "occurrenceIds": occurrence_ids,
+        "occurrenceCount": len(occurrence_ids),
         "providerFreeOutcome": outcome,
         "implementationStrategy": strategy,
         "dependencies": dependencies,
@@ -227,7 +232,8 @@ def build() -> dict[str, Any]:
                 "replacementWorkPackageId": module_package[module],
                 "resolutionAuthority": (
                     "Each clue is explicitly `observed` or `unobserved` in scope.json. `observed` means only that "
-                    "the same source module crossed the Singular boundary; stripped binaries provide no exact-line proof."
+                    "the same source module crossed the Singular boundary; `unobserved` means only unobserved in the "
+                    "completed selected workflow. Stripped binaries provide no exact-line proof."
                 ),
             }
         )
@@ -239,7 +245,7 @@ def build() -> dict[str, Any]:
         "clusterId": "clu-001909",
         "portfolioId": scope["portfolioId"],
         "dispositionCandidate": "bounded-feasibility",
-        "reviewState": "ready-for-review",
+        "reviewState": "lane-reviewed-awaiting-integration",
         "evidenceAuthority": {
             "selection": "frozen M2 pilot selection and reviewed M1 assignment",
             "operationsAndOccurrences": "canonical M1 operation and occurrence frames",

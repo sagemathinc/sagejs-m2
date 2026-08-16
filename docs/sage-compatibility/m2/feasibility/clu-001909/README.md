@@ -1,6 +1,6 @@
 # Singular interface bounded-feasibility result
 
-Status: ready for review as `bounded-feasibility`
+Status: lane-reviewed as `bounded-feasibility`, awaiting integration review
 
 This lane does not add Singular to Sage.js. It binds every selected M1 fact,
 measures the provider boundary on the dedicated compute worker, preserves the

@@ -35,7 +35,7 @@
     "clusterId": { "const": "clu-001909" },
     "portfolioId": { "const": "interfaces-distribution" },
     "dispositionCandidate": { "const": "bounded-feasibility" },
-    "reviewState": { "enum": ["draft", "ready-for-review", "reviewed"] },
+    "reviewState": { "enum": ["draft", "ready-for-review", "lane-reviewed-awaiting-integration", "reviewed"] },
     "evidenceAuthority": { "type": "object" },
     "scopeReceipt": {
       "type": "object",
@@ -82,7 +82,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "title", "sourceModule", "operationIds", "occurrenceCount", "providerFreeOutcome", "implementationStrategy", "dependencies", "oraclePlan", "benchmarkPlan", "platformPlan", "resourceEnvelope", "exitCriteria"]
+        "required": ["id", "title", "sourceModule", "operationIds", "occurrenceIds", "occurrenceCount", "providerFreeOutcome", "implementationStrategy", "dependencies", "oraclePlan", "benchmarkPlan", "platformPlan", "resourceEnvelope", "exitCriteria"]
       }
     },
     "resourceObservations": { "type": "object" },
