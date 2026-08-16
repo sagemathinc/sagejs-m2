@@ -1,0 +1,256 @@
+{
+  "artifactKind": "sagejs-m2-prerequisite-audit",
+  "clusterId": "clu-004988",
+  "requirements": [
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/builtins.py",
+          "sha256": "254ae42062f27d92d525d3be19ae485b49f3f5d80f2b2599ab8a1c3b14fe23ba"
+        }
+      ],
+      "id": "integer-rational-rings",
+      "note": "basic coefficient domains exist",
+      "paths": [
+        "src/baselib/builtins.py"
+      ],
+      "symbols": [
+        "ZZ",
+        "QQ"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/builtins.py",
+          "sha256": "254ae42062f27d92d525d3be19ae485b49f3f5d80f2b2599ab8a1c3b14fe23ba"
+        }
+      ],
+      "id": "integer-partitions",
+      "note": "integer partition enumeration exists",
+      "paths": [
+        "src/baselib/builtins.py"
+      ],
+      "symbols": [
+        "Partitions"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/groups.py",
+          "sha256": "b29f7d75320e30dd309adb7b2dead5611cf506b7306b849768e5372e67cc7e3e"
+        }
+      ],
+      "id": "basic-permutation-groups",
+      "note": "basic permutation objects exist but do not supply the full Sage species action protocol",
+      "paths": [
+        "src/baselib/groups.py"
+      ],
+      "symbols": [
+        "PermutationGroupElement",
+        "PermutationGroupParent"
+      ]
+    },
+    {
+      "available": true,
+      "evidence": [
+        {
+          "path": "src/baselib/graphs.py",
+          "sha256": "6a2a2d31ace9bd594c5e7a23bd614c484ea5cea99f5292e5bb9c5ed6ccd114c6"
+        }
+      ],
+      "id": "graph-core",
+      "note": "graph objects and generators exist",
+      "paths": [
+        "src/baselib/graphs.py"
+      ],
+      "symbols": [
+        "Graph",
+        "GraphGenerators"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "lazy-coefficient-streams",
+      "note": "canonical stream module and callable protocol are absent",
+      "paths": [
+        "src/lib/sage/data_structures/stream.py"
+      ],
+      "symbols": [
+        "Stream_zero",
+        "Stream_exact",
+        "Stream_truncated",
+        "Stream_function"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "lazy-series-elements",
+      "note": "lazy graded element hierarchy is absent",
+      "paths": [
+        "src/lib/sage/rings/lazy_series.py"
+      ],
+      "symbols": [
+        "LazyCompletionGradedAlgebraElement",
+        "LazyModuleElement"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "lazy-series-parents",
+      "note": "lazy series parent and completion protocols are absent",
+      "paths": [
+        "src/lib/sage/rings/lazy_series_ring.py"
+      ],
+      "symbols": [
+        "LazyCompletionGradedAlgebra",
+        "LazyPowerSeriesRing",
+        "LazySymmetricFunctions"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "polynomial-species",
+      "note": "polynomial species basis and label-action protocol are absent",
+      "paths": [
+        "src/lib/sage/rings/species.py"
+      ],
+      "symbols": [
+        "PolynomialSpecies",
+        "_SymmetricGroup",
+        "_label_sets"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "symmetric-functions",
+      "note": "power-sum, homogeneous, and cycle-index algebra is absent",
+      "paths": [
+        "src/lib/sage/combinat/sf/sf.py"
+      ],
+      "symbols": [
+        "SymmetricFunctions"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "set-partitions",
+      "note": "set-partition enumeration and objects are absent",
+      "paths": [
+        "src/lib/sage/combinat/set_partition.py"
+      ],
+      "symbols": [
+        "SetPartitions"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "integer-vectors-subsets",
+      "note": "weighted vector and subset combinatorics are absent",
+      "paths": [
+        "src/lib/sage/combinat/integer_vector.py",
+        "src/lib/sage/combinat/subset.py"
+      ],
+      "symbols": [
+        "IntegerVectors",
+        "subsets"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "named-permutation-groups",
+      "note": "named groups with canonical actions and conjugacy data are absent",
+      "paths": [
+        "src/lib/sage/groups/perm_gps/permgroup_named.py"
+      ],
+      "symbols": [
+        "AlternatingGroup",
+        "CyclicPermutationGroup",
+        "DihedralGroup",
+        "SymmetricGroup"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "gap-libgap",
+      "note": "forbidden runtime provider; ordinary-Python action/orbit fallback required",
+      "paths": [
+        "src/lib/sage/libs/gap/libgap.py"
+      ],
+      "symbols": [
+        "libgap"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "tensor-category",
+      "note": "tensor category construction is absent",
+      "paths": [
+        "src/lib/sage/categories/tensor.py"
+      ],
+      "symbols": [
+        "tensor"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "unique-representation",
+      "note": "canonical construction and pickling identity protocol is absent",
+      "paths": [
+        "src/lib/sage/structure/unique_representation.py"
+      ],
+      "symbols": [
+        "UniqueRepresentation"
+      ]
+    },
+    {
+      "available": false,
+      "evidence": [],
+      "id": "lazy-species-module",
+      "note": "selected canonical module is unpublished",
+      "paths": [
+        "src/lib/sage/rings/lazy_species.py"
+      ],
+      "symbols": [
+        "LazyCombinatorialSpeciesElement",
+        "LazyCombinatorialSpeciesMultivariate"
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "summary": {
+    "available": 4,
+    "canonicalModulePublished": false,
+    "completeSelectedSurfaceImplementableInClaim": false,
+    "missing": 12,
+    "missingIds": [
+      "lazy-coefficient-streams",
+      "lazy-series-elements",
+      "lazy-series-parents",
+      "polynomial-species",
+      "symmetric-functions",
+      "set-partitions",
+      "integer-vectors-subsets",
+      "named-permutation-groups",
+      "gap-libgap",
+      "tensor-category",
+      "unique-representation",
+      "lazy-species-module"
+    ]
+  }
+}
