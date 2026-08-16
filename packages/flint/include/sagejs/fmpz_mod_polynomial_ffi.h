@@ -468,8 +468,8 @@ static inline int sagejs_fmpz_mod_polynomial_xgcd_resource(
     sagejs_fmpz_mod_polynomial_init_result(gcd, left);
     sagejs_fmpz_mod_polynomial_init_result(left_coefficient, left);
     sagejs_fmpz_mod_polynomial_init_result(right_coefficient, left);
-    if (fmpz_mod_poly_is_zero(left->value, left->context) &&
-        fmpz_mod_poly_is_zero(right->value, right->context))
+    if (fmpz_mod_poly_length(left->value, left->context) == 0 &&
+        fmpz_mod_poly_length(right->value, right->context) == 0)
     {
         fmpz_mod_poly_one(result->left_coefficient.value,
             result->left_coefficient.context);
