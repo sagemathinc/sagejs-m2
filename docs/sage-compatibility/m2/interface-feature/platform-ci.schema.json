@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sage.js M2 InterfaceFeature platform CI receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "provider", "repository", "run", "jobs"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-interface-feature-platform-ci-receipt" },
+    "clusterId": { "const": "clu-003998" },
+    "provider": { "const": "github-actions" },
+    "repository": { "const": "sagemathinc/sagejs" },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "event", "headBranch", "headSha", "name", "status", "conclusion", "url", "createdAt", "startedAt", "updatedAt"],
+      "properties": {
+        "id": { "const": 31950964206 },
+        "number": { "const": 4 },
+        "event": { "const": "push" },
+        "headBranch": { "const": "agent/sage-compatibility-m2-pilot" },
+        "headSha": { "const": "bad19ab50501c5d330a40c3e6960763977eb4958" },
+        "name": { "const": "M2 InterfaceFeature platform validation" },
+        "status": { "const": "completed" },
+        "conclusion": { "const": "success" },
+        "url": { "const": "https://github.com/sagemathinc/sagejs/actions/runs/31950964206" },
+        "createdAt": { "$ref": "#/$defs/timestamp" },
+        "startedAt": { "$ref": "#/$defs/timestamp" },
+        "updatedAt": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "$ref": "#/$defs/job" }
+    }
+  },
+  "$defs": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "conclusion", "number"],
+      "properties": {
+        "name": { "enum": ["Build current source", "Validate strict mathematical source", "Run InterfaceFeature differential tests", "Verify exact InterfaceFeature evidence", "Verify package ownership and architecture budgets"] },
+        "status": { "const": "completed" },
+        "conclusion": { "const": "success" },
+        "number": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "conclusion", "url", "startedAt", "completedAt", "requiredSteps"],
+      "properties": {
+        "id": { "enum": [95174234973, 95174235103] },
+        "name": { "enum": ["InterfaceFeature semantics (linux-x64)", "InterfaceFeature semantics (windows-x64-native)"] },
+        "status": { "const": "completed" },
+        "conclusion": { "const": "success" },
+        "url": { "type": "string", "pattern": "^https://github\\.com/sagemathinc/sagejs/actions/runs/31950964206/job/[0-9]+$" },
+        "startedAt": { "$ref": "#/$defs/timestamp" },
+        "completedAt": { "$ref": "#/$defs/timestamp" },
+        "requiredSteps": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/step" } }
+      }
+    }
+  }
+}

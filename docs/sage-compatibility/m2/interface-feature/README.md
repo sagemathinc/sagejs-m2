@@ -62,6 +62,9 @@ The baselib build registers one implementation namespace as
 at `sage.features` and `sage.features.interfaces`, with a synthetic `sage`
 package parent. Focused tests require canonical imports to preserve the exact
 factory class and module identities rather than creating duplicate objects.
-Native Windows x64 and Linux x64 CI receipts remain the last platform gate
-before this candidate can be considered for an accepted implementation
-disposition.
+The implementation is accepted for the selected M2 surface. GitHub Actions run
+`31950964206` exercised the exact integrated commit on Linux x64 and native
+Windows x64: both jobs built current source and passed the focused differential,
+strict-source, authority, and architecture checks. `platform-ci.json` preserves
+the immutable run, job, workflow, and required-step receipts, and
+`check-evidence.py` rejects any disagreement with the integrated Git blobs.

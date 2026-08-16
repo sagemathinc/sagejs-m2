@@ -1,8 +1,10 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "artifactKind": "sagejs-m2-interface-feature-implementation-receipt",
   "clusterId": "clu-003998",
-  "status": "implementation-complete-shared-integration-and-platform-ci-pending",
+  "status": "accepted-implementation",
+  "finalDisposition": "accepted-implementation",
+  "compatibilityAccepted": true,
   "scope": {
     "selectionStratum": "breadth",
     "authority": "authority.json",
@@ -32,7 +34,7 @@
     "sageOracleSha256": "1b3bcfaeeb6167d2d9e261814858776f3fdc9aceb42a263cdf46115bfb0756d7",
     "authoritySha256": "a5108dd928ba286f86e869c33e11cce779f77d71bad3266426a4fe92bb54acf7",
     "focusedTestResult": {
-      "passed": 5,
+      "passed": 6,
       "failed": 0,
       "durationMilliseconds": 2458.698785,
       "maximumResidentSetKilobytes": 226420
@@ -40,10 +42,10 @@
     "validation": {
       "cpythonParse": "passed",
       "directPyright": "passed-zero-errors",
-      "baselibStrict": "passed-101-modules-zero-errors",
+      "baselibStrict": "passed-102-modules-zero-errors",
       "compilerSuite": "passed-15-runnable-17-historical-skipped",
       "integrationSuite": "426-passed-1-unrelated-flint-gcc-warning-failed-10-skipped",
-      "architectureCheck": "blocked-only-by-shared-package-graph-owner"
+      "architectureCheck": "passed-core-runtime-665609-of-670000-bytes"
     }
   },
   "performance": {
@@ -99,9 +101,12 @@
       "status": "passed"
     },
     "nativeWindowsX64": {
-      "status": "ci-receipt-pending",
+      "status": "passed",
       "expectedFallback": "same-source",
-      "nativeDependency": false
+      "nativeDependency": false,
+      "runId": 31950964206,
+      "jobId": 95174235103,
+      "jobUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31950964206/job/95174235103"
     }
   },
   "review": {
@@ -115,12 +120,32 @@
       ]
     },
     "resolution": "All implementation-local findings have differential cases and deterministic evidence at this revision.",
-    "secondIndependentReview": "pending"
+    "secondIndependentReview": {
+      "tip": "496120aaf0449b9974c4cc58789fcd4e16014826",
+      "verdict": "APPROVE",
+      "finding": "Canonical imports preserve identity; exact authority, strict source, architecture ownership, and clean bootstrap checks pass."
+    }
   },
-  "remainingIntegration": [
-    "Assign src/baselib/features.py to core-runtime in architecture/package-graph.json.",
-    "Add src/baselib/features.py to the shared pyrightconfig.json strict include.",
-    "Add the canonical sage.features.interfaces package alias through the shared package owner.",
-    "Record native Windows x64 and remaining platform CI receipts."
-  ]
+  "integration": {
+    "commit": "bad19ab50501c5d330a40c3e6960763977eb4958",
+    "receipts": [
+      { "path": "src/baselib/features.py", "bytes": 17592, "sha256": "cfbff9bf7b25d027b17c144f8cfd8e359c9a6622d9768c821549617b29c518d8", "gitBlob": "44644f101b26dcf6d2795ad743a6faa3514731ce" },
+      { "path": "tools/self.js", "bytes": 18975, "sha256": "acda0449206b977f307b373d9bc0c8ecb82e2e937b7c5db6402f020a326cfd3f", "gitBlob": "70c0820cd88e91aafc337321c43b513852eb70fa" },
+      { "path": "test/features.cjs", "bytes": 13673, "sha256": "9183b321879fdcfc65f39fd7724be174103f6e9fb0b9b219daf81c7674628d74", "gitBlob": "39bba3ed0a4be83d26f7fc74d56b72652b6ece6f" },
+      { "path": "architecture/package-graph.json", "bytes": 13027, "sha256": "6430f9b83dff2c2ef07b4e9310c4d4af02c45ac0a8a5dc5c0105b3b30261aa49", "gitBlob": "d8ac056166bcb7ba5a0022984dfc668a7df9e3f4" },
+      { "path": "pyrightconfig.json", "bytes": 4990, "sha256": "277ad8d05a53c8702850e5bbda976fdad4c4fbca42ef3d1997d36c15bcd0dd87", "gitBlob": "70291b69bee624d53b96e6c1adf0e320517310ad" }
+    ]
+  },
+  "platformCi": {
+    "receipt": "platform-ci.json",
+    "receiptSha256": "0ca8aa843571c130d6847e961469993875b5e0426798725007562ef19112369e",
+    "workflow": { "path": ".github/workflows/m2-interface-feature.yml", "bytes": 2211, "sha256": "dd68c58ed4701fe0126bec3eb511290cd48dea3093bd6df8f2d92edf26388b74", "gitBlob": "7e139bd46f0614a5a9a5121aa403215c484d9059" },
+    "runId": 31950964206,
+    "runUrl": "https://github.com/sagemathinc/sagejs/actions/runs/31950964206",
+    "headCommit": "bad19ab50501c5d330a40c3e6960763977eb4958",
+    "linuxJobId": 95174234973,
+    "windowsJobId": 95174235103,
+    "status": "passed"
+  },
+  "remainingIntegration": []
 }

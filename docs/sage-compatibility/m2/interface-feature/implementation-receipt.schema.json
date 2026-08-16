@@ -5,14 +5,17 @@
   "additionalProperties": false,
   "required": [
     "schemaVersion", "artifactKind", "clusterId", "status", "scope",
-    "implementation", "correctness", "performance", "resources", "effort",
-    "portability", "review", "remainingIntegration"
+    "finalDisposition", "compatibilityAccepted", "implementation",
+    "correctness", "performance", "resources", "effort", "portability",
+    "review", "integration", "platformCi", "remainingIntegration"
   ],
   "properties": {
-    "schemaVersion": { "const": 2 },
+    "schemaVersion": { "const": 3 },
     "artifactKind": { "const": "sagejs-m2-interface-feature-implementation-receipt" },
     "clusterId": { "const": "clu-003998" },
-    "status": { "const": "implementation-complete-shared-integration-and-platform-ci-pending" },
+    "status": { "const": "accepted-implementation" },
+    "finalDisposition": { "const": "accepted-implementation" },
+    "compatibilityAccepted": { "const": true },
     "scope": { "$ref": "#/$defs/scope" },
     "implementation": { "$ref": "#/$defs/implementation" },
     "correctness": { "$ref": "#/$defs/correctness" },
@@ -21,8 +24,10 @@
     "effort": { "$ref": "#/$defs/effort" },
     "portability": { "$ref": "#/$defs/portability" },
     "review": { "$ref": "#/$defs/review" },
+    "integration": { "$ref": "#/$defs/integration" },
+    "platformCi": { "$ref": "#/$defs/platformCi" },
     "remainingIntegration": {
-      "type": "array", "minItems": 4, "items": { "type": "string", "minLength": 1 }
+      "const": []
     }
   },
   "$defs": {
@@ -59,7 +64,7 @@
         "focusedTestResult": {
           "type": "object", "additionalProperties": false,
           "required": ["passed", "failed", "durationMilliseconds", "maximumResidentSetKilobytes"],
-          "properties": { "passed": { "const": 5 }, "failed": { "const": 0 }, "durationMilliseconds": { "type": "number", "exclusiveMinimum": 0 }, "maximumResidentSetKilobytes": { "type": "integer", "minimum": 1 } }
+          "properties": { "passed": { "const": 6 }, "failed": { "const": 0 }, "durationMilliseconds": { "type": "number", "exclusiveMinimum": 0 }, "maximumResidentSetKilobytes": { "type": "integer", "minimum": 1 } }
         },
         "validation": {
           "type": "object", "additionalProperties": false,
@@ -67,10 +72,10 @@
           "properties": {
             "cpythonParse": { "const": "passed" },
             "directPyright": { "const": "passed-zero-errors" },
-            "baselibStrict": { "const": "passed-101-modules-zero-errors" },
+            "baselibStrict": { "const": "passed-102-modules-zero-errors" },
             "compilerSuite": { "const": "passed-15-runnable-17-historical-skipped" },
             "integrationSuite": { "const": "426-passed-1-unrelated-flint-gcc-warning-failed-10-skipped" },
-            "architectureCheck": { "const": "blocked-only-by-shared-package-graph-owner" }
+            "architectureCheck": { "const": "passed-core-runtime-665609-of-670000-bytes" }
           }
         }
       }
@@ -120,7 +125,7 @@
       "properties": {
         "policy": { "const": "native-windows-x64-first-class" }, "fallbackSemantics": { "$ref": "#/$defs/nonempty" },
         "linuxX64": { "type": "object", "additionalProperties": false, "required": ["host", "kernel", "node", "status"], "properties": { "host": { "const": "compute-vm" }, "kernel": { "$ref": "#/$defs/nonempty" }, "node": { "$ref": "#/$defs/nonempty" }, "status": { "const": "passed" } } },
-        "nativeWindowsX64": { "type": "object", "additionalProperties": false, "required": ["status", "expectedFallback", "nativeDependency"], "properties": { "status": { "const": "ci-receipt-pending" }, "expectedFallback": { "const": "same-source" }, "nativeDependency": { "const": false } } }
+        "nativeWindowsX64": { "type": "object", "additionalProperties": false, "required": ["status", "expectedFallback", "nativeDependency", "runId", "jobId", "jobUrl"], "properties": { "status": { "const": "passed" }, "expectedFallback": { "const": "same-source" }, "nativeDependency": { "const": false }, "runId": { "const": 31950964206 }, "jobId": { "const": 95174235103 }, "jobUrl": { "const": "https://github.com/sagemathinc/sagejs/actions/runs/31950964206/job/95174235103" } } }
       }
     },
     "review": {
@@ -128,7 +133,29 @@
       "required": ["firstIndependentReview", "resolution", "secondIndependentReview"],
       "properties": {
         "firstIndependentReview": { "type": "object", "additionalProperties": false, "required": ["tip", "verdict", "findings"], "properties": { "tip": { "pattern": "^[0-9a-f]{40}$" }, "verdict": { "const": "BLOCK" }, "findings": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/nonempty" } } } },
-        "resolution": { "$ref": "#/$defs/nonempty" }, "secondIndependentReview": { "const": "pending" }
+        "resolution": { "$ref": "#/$defs/nonempty" },
+        "secondIndependentReview": { "type": "object", "additionalProperties": false, "required": ["tip", "verdict", "finding"], "properties": { "tip": { "const": "496120aaf0449b9974c4cc58789fcd4e16014826" }, "verdict": { "const": "APPROVE" }, "finding": { "$ref": "#/$defs/nonempty" } } }
+      }
+    },
+    "gitReceipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "bytes", "sha256", "gitBlob"],
+      "properties": { "path": { "$ref": "#/$defs/nonempty" }, "bytes": { "type": "integer", "minimum": 1 }, "sha256": { "$ref": "#/$defs/sha256" }, "gitBlob": { "type": "string", "pattern": "^[0-9a-f]{40}$" } }
+    },
+    "integration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commit", "receipts"],
+      "properties": { "commit": { "const": "bad19ab50501c5d330a40c3e6960763977eb4958" }, "receipts": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/gitReceipt" } } }
+    },
+    "platformCi": {
+      "type": "object", "additionalProperties": false,
+      "required": ["receipt", "receiptSha256", "workflow", "runId", "runUrl", "headCommit", "linuxJobId", "windowsJobId", "status"],
+      "properties": {
+        "receipt": { "const": "platform-ci.json" }, "receiptSha256": { "$ref": "#/$defs/sha256" },
+        "workflow": { "$ref": "#/$defs/gitReceipt" }, "runId": { "const": 31950964206 },
+        "runUrl": { "const": "https://github.com/sagemathinc/sagejs/actions/runs/31950964206" },
+        "headCommit": { "const": "bad19ab50501c5d330a40c3e6960763977eb4958" },
+        "linuxJobId": { "const": 95174234973 }, "windowsJobId": { "const": 95174235103 }, "status": { "const": "passed" }
       }
     }
   }

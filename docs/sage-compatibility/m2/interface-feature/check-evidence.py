@@ -16,7 +16,13 @@ import jsonschema
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-ARTIFACTS = ("authority", "sage-10.9", "benchmark", "implementation-receipt")
+ARTIFACTS = (
+    "authority",
+    "sage-10.9",
+    "benchmark",
+    "platform-ci",
+    "implementation-receipt",
+)
 
 
 def load(name: str) -> dict[str, object]:
@@ -25,6 +31,33 @@ def load(name: str) -> dict[str, object]:
 
 def sha256(name: str) -> str:
     return hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+
+
+def git_bytes(commit: str, path: str) -> bytes:
+    return subprocess.run(
+        ["git", "show", f"{commit}:{path}"],
+        cwd=REPO,
+        check=True,
+        capture_output=True,
+    ).stdout
+
+
+def check_git_receipt(commit: str, receipt: dict[str, object]) -> None:
+    path = str(receipt["path"])
+    content = git_bytes(commit, path)
+    blob = subprocess.run(
+        ["git", "rev-parse", f"{commit}:{path}"],
+        cwd=REPO,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if len(content) != receipt["bytes"]:
+        raise RuntimeError(f"stale byte count for {commit}:{path}")
+    if hashlib.sha256(content).hexdigest() != receipt["sha256"]:
+        raise RuntimeError(f"stale SHA-256 for {commit}:{path}")
+    if blob != receipt["gitBlob"]:
+        raise RuntimeError(f"stale Git blob for {commit}:{path}")
 
 
 def main() -> int:
@@ -77,6 +110,57 @@ def main() -> int:
             raise RuntimeError(f"stale implementation receipt field {field}")
     if receipt["performance"]["benchmarkSha256"] != sha256("benchmark.json"):
         raise RuntimeError("stale benchmark receipt hash")
+
+    integration = receipt["integration"]
+    for item in integration["receipts"]:
+        check_git_receipt(integration["commit"], item)
+
+    platform_ci = load("platform-ci.json")
+    platform = receipt["platformCi"]
+    if platform["receiptSha256"] != sha256("platform-ci.json"):
+        raise RuntimeError("stale platform CI receipt hash")
+    check_git_receipt(platform_ci["run"]["headSha"], platform["workflow"])
+    if platform_ci["run"]["id"] != platform["runId"]:
+        raise RuntimeError("platform CI run differs from implementation receipt")
+    if platform_ci["run"]["url"] != platform["runUrl"]:
+        raise RuntimeError("platform CI URL differs from implementation receipt")
+    if platform_ci["run"]["headSha"] != platform["headCommit"]:
+        raise RuntimeError("platform CI head differs from implementation receipt")
+    if platform["headCommit"] != integration["commit"]:
+        raise RuntimeError("platform CI did not test the receipted integration commit")
+
+    expected_jobs = {
+        "InterfaceFeature semantics (linux-x64)": platform["linuxJobId"],
+        "InterfaceFeature semantics (windows-x64-native)": platform["windowsJobId"],
+    }
+    expected_steps = {
+        "Build current source",
+        "Validate strict mathematical source",
+        "Run InterfaceFeature differential tests",
+        "Verify exact InterfaceFeature evidence",
+        "Verify package ownership and architecture budgets",
+    }
+    if platform_ci["run"]["status"] != "completed" or platform_ci["run"]["conclusion"] != "success":
+        raise RuntimeError("platform CI run did not complete successfully")
+    for job in platform_ci["jobs"]:
+        name = job["name"]
+        if name not in expected_jobs or job["id"] != expected_jobs[name]:
+            raise RuntimeError(f"unexpected platform CI job: {name}")
+        if job["status"] != "completed" or job["conclusion"] != "success":
+            raise RuntimeError(f"platform CI job failed: {name}")
+        steps = {step["name"]: step for step in job["requiredSteps"]}
+        if set(steps) != expected_steps:
+            raise RuntimeError(f"platform CI step set differs: {name}")
+        if any(
+            step["status"] != "completed" or step["conclusion"] != "success"
+            for step in steps.values()
+        ):
+            raise RuntimeError(f"required platform CI step failed: {name}")
+
+    if set(expected_jobs.values()) != {job["id"] for job in platform_ci["jobs"]}:
+        raise RuntimeError("platform CI jobs are incomplete")
+    if not receipt["compatibilityAccepted"] or receipt["remainingIntegration"]:
+        raise RuntimeError("accepted receipt retains unresolved integration work")
 
     source = REPO / "src/baselib/features.py"
     tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(source))
