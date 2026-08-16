@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schema/m2-bounded-feasibility-assessment-v1.json",
+  "title": "Sage.js M2 bounded feasibility assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "assessmentContract",
+    "clusterId",
+    "portfolioId",
+    "dispositionCandidate",
+    "reviewState",
+    "evidenceAuthority",
+    "scopeReceipt",
+    "measurementReceipt",
+    "semanticBoundary",
+    "compatibilityGap",
+    "measuredBlockers",
+    "historicalProviderResolution",
+    "providerPolicy",
+    "workPackages",
+    "resourceObservations",
+    "effort",
+    "risks",
+    "dispositionRationale",
+    "gates",
+    "assessmentFactSha256"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-bounded-feasibility-assessment" },
+    "assessmentContract": { "const": "sagejs-m2-bounded-feasibility-v1" },
+    "clusterId": { "const": "clu-001909" },
+    "portfolioId": { "const": "interfaces-distribution" },
+    "dispositionCandidate": { "const": "bounded-feasibility" },
+    "reviewState": { "enum": ["draft", "ready-for-review", "reviewed"] },
+    "evidenceAuthority": { "type": "object" },
+    "scopeReceipt": {
+      "type": "object",
+      "required": ["path", "sha256", "scopeFactSha256", "operationCount", "occurrenceCount", "historicalClueCount"]
+    },
+    "measurementReceipt": {
+      "type": "object",
+      "required": ["path", "sha256", "measurementFactSha256", "sageVersion", "sageSourceCommit", "cpuModel"]
+    },
+    "semanticBoundary": {
+      "type": "object",
+      "required": ["compatibleOutcomes", "excludedImplementationDetails", "correctedImplementationSplit", "splitRule"]
+    },
+    "compatibilityGap": {
+      "type": "object",
+      "required": ["status", "operationCount", "occurrenceCount", "unimplementedOperationIds", "statement"],
+      "properties": { "status": { "const": "preserved" } }
+    },
+    "measuredBlockers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object", "required": ["id", "kind", "measurement", "conclusion"] }
+    },
+    "historicalProviderResolution": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sourceModule", "providerId", "classification", "clueCount", "observed", "unobserved", "exactStaticCallsitesObserved", "clueIdsSha256", "replacementWorkPackageId", "resolutionAuthority"]
+      }
+    },
+    "providerPolicy": {
+      "type": "object",
+      "required": ["provider", "wholeCasRuntimeEligible", "runtimeDecision", "testDependencyDecision", "offlineOracleOnly", "allowedRoutes"],
+      "properties": {
+        "wholeCasRuntimeEligible": { "const": false },
+        "runtimeDecision": { "const": "rejected" },
+        "testDependencyDecision": { "const": "rejected" },
+        "offlineOracleOnly": { "const": true }
+      }
+    },
+    "workPackages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "sourceModule", "operationIds", "occurrenceCount", "providerFreeOutcome", "implementationStrategy", "dependencies", "oraclePlan", "benchmarkPlan", "platformPlan", "resourceEnvelope", "exitCriteria"]
+      }
+    },
+    "resourceObservations": { "type": "object" },
+    "effort": { "type": "object" },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "dispositionRationale": { "type": "string", "minLength": 1 },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exactClusterBound", "allOperationsAccounted", "allOccurrencesAccounted", "everyHistoricalClueResolved", "concreteMeasuredBlocker", "compatibilityGapPreserved", "finiteWorkPackages", "forbiddenWholeCasRejected", "deterministicEvidenceValidated", "reviewedDispositionCandidate"],
+      "properties": {
+        "exactClusterBound": { "const": true },
+        "allOperationsAccounted": { "const": true },
+        "allOccurrencesAccounted": { "const": true },
+        "everyHistoricalClueResolved": { "const": true },
+        "concreteMeasuredBlocker": { "const": true },
+        "compatibilityGapPreserved": { "const": true },
+        "finiteWorkPackages": { "const": true },
+        "forbiddenWholeCasRejected": { "const": true },
+        "deterministicEvidenceValidated": { "const": true },
+        "reviewedDispositionCandidate": { "const": true }
+      }
+    },
+    "assessmentFactSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

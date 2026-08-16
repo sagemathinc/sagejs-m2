@@ -1,0 +1,46 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "singular-interface-feasibility",
+  "title": "Singular Interface Feasibility",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Deliver a reviewed bounded-feasibility disposition for selected M2 cluster clu-001909, resolving every Singular clue and emitting finite provider-free implementation packages with oracle, benchmark, platform, and resource receipts",
+  "base_commit": "e8f5d5a6d6eadfff47ace94fca3c73e38a1089a8",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-001909/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 source tree at /home/user/repos/sage-10.9 on compute-vm",
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "docs/sage-compatibility/m2/generated/workflows/",
+    "docs/sage-compatibility/m2/generated/traces/",
+    "docs/sage-compatibility/m2/generated/assessments/"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Pinned Sage 10.9 offline differential oracle plus independent algebraic invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "not-applicable",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

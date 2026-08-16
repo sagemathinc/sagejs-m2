@@ -1,0 +1,480 @@
+{
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "assessmentFactSha256": "fd3eda88aae04a882b956ff83bd91cc80948eab4ccebe0bafd0a526a8aa0c897",
+  "clusterId": "clu-001909",
+  "compatibilityGap": {
+    "occurrenceCount": 218,
+    "operationCount": 25,
+    "statement": "The Sage 10.9 outcomes are not implemented by this feasibility lane. No provider-backed fallback or pointer-shaped compatibility shim was added, and final acceptance remains contingent on the finite packages.",
+    "status": "preserved",
+    "unimplementedOperationIds": [
+      "op-159d58c5ef3c705039645150",
+      "op-2c75089f38526a0bd14c6838",
+      "op-387a444e6d1769e7c2bd1581",
+      "op-490d1c4fe5fd06ee9cced53c",
+      "op-4bf11b3d27b70ccdfe358be6",
+      "op-4f60cc5607d7029468b3d552",
+      "op-566728226ae230535780c8a1",
+      "op-67942407b9743da4fec829ce",
+      "op-6aed77c3c4e1b93ab46e9c8b",
+      "op-72c6c268ab133278a248c254",
+      "op-74b21940ce0507937a8abc33",
+      "op-83a1db428c3b8455484333ed",
+      "op-8a89bf2069de15f72f7071a4",
+      "op-9117f38436b99ee5f55ab1e4",
+      "op-95bacc597b319156059bc74a",
+      "op-a2168d064f8d4612016a4270",
+      "op-a6fa9fa3daae6e8e7d270185",
+      "op-b2c90d08eb028d9962a8fd1d",
+      "op-c446c492caa9d8860e45ce31",
+      "op-c65519c4b34675cffc1b9085",
+      "op-cee8929b912a06353ec45afa",
+      "op-d1f9abf7481d11528b43e11b",
+      "op-d7a4160fd5100ea21dc102e0",
+      "op-eabce397b8f1df6b24d46816",
+      "op-f6b60b9b19f570e19b1df195"
+    ]
+  },
+  "dispositionCandidate": "bounded-feasibility",
+  "dispositionRationale": "`bounded-feasibility` is justified because the blocker is concrete and measured, every selected operation, occurrence, and historical clue is accounted, the compatibility gap is preserved, and four finite provider-free follow-up packages replace the forbidden whole-CAS route. This is ready for review, not an accepted implementation.",
+  "effort": {
+    "computeSeconds": 7.534,
+    "elapsedMeasurement": "bounded wall-clock estimate from lane creation through first complete assessment",
+    "failedApproaches": [
+      "The conda Sage launcher did not accept legacy `sage -t`; the equivalent `python -m sage.doctest` entry point was measured instead.",
+      "The first measurement serializer exposed Sage Integer values; the receipt now converts boundary values explicitly before JSON serialization."
+    ],
+    "implementerElapsedSeconds": 1200,
+    "integrationSeconds": 0,
+    "modelClass": "Codex delegated coding agent; exact service model not exposed to the child runtime",
+    "reasoningClass": "inherited parent setting; exact label not exposed to the child runtime",
+    "reviewCycles": 0
+  },
+  "evidenceAuthority": {
+    "dynamicTrace": "checked-in Linux x64 ELF interposition trace",
+    "operationsAndOccurrences": "canonical M1 operation and occurrence frames",
+    "oracle": "pinned Sage 10.9 source, semantic probes, and fixed-seed doctests",
+    "resourceMeasurement": "dedicated AMD EPYC compute-vm; raw observations retained in measurement.json",
+    "selection": "frozen M2 pilot selection and reviewed M1 assignment",
+    "staticClues": "one generated row per clue, preserving module-level rather than line-level trace authority"
+  },
+  "gates": {
+    "allOccurrencesAccounted": true,
+    "allOperationsAccounted": true,
+    "compatibilityGapPreserved": true,
+    "concreteMeasuredBlocker": true,
+    "deterministicEvidenceValidated": true,
+    "everyHistoricalClueResolved": true,
+    "exactClusterBound": true,
+    "finiteWorkPackages": true,
+    "forbiddenWholeCasRejected": true,
+    "reviewedDispositionCandidate": true
+  },
+  "historicalProviderResolution": [
+    {
+      "classification": "global-state-control",
+      "clueCount": 65,
+      "clueIdsSha256": "82adac04a7c1ec42f874f76b39391d39839381dbea2675a6e22020c9b0bd9b7a",
+      "exactStaticCallsitesObserved": 0,
+      "observed": 0,
+      "providerId": "singular",
+      "replacementWorkPackageId": "clu-001909-wp-options",
+      "resolutionAuthority": "Each clue is explicitly `observed` or `unobserved` in scope.json. `observed` means only that the same source module crossed the Singular boundary; stripped binaries provide no exact-line proof.",
+      "sourceModule": "sage.libs.singular.option",
+      "unobserved": 65
+    },
+    {
+      "classification": "representation-and-polynomial-arithmetic",
+      "clueCount": 117,
+      "clueIdsSha256": "7feb0015fefcd7b599ab33ee76de34b9693646cc16e58053f10f8636b1630294",
+      "exactStaticCallsitesObserved": 0,
+      "observed": 117,
+      "providerId": "singular",
+      "replacementWorkPackageId": "clu-001909-wp-polynomial",
+      "resolutionAuthority": "Each clue is explicitly `observed` or `unobserved` in scope.json. `observed` means only that the same source module crossed the Singular boundary; stripped binaries provide no exact-line proof.",
+      "sourceModule": "sage.libs.singular.polynomial",
+      "unobserved": 0
+    },
+    {
+      "classification": "representation-ownership-and-term-order",
+      "clueCount": 101,
+      "clueIdsSha256": "dc040e12887ed06f5c4e53510d49c5d00d5063722c8b4f1bdda83450c504e7ce",
+      "exactStaticCallsitesObserved": 0,
+      "observed": 101,
+      "providerId": "singular",
+      "replacementWorkPackageId": "clu-001909-wp-ring",
+      "resolutionAuthority": "Each clue is explicitly `observed` or `unobserved` in scope.json. `observed` means only that the same source module crossed the Singular boundary; stripped binaries provide no exact-line proof.",
+      "sourceModule": "sage.libs.singular.ring",
+      "unobserved": 0
+    },
+    {
+      "classification": "conversion-and-resource-boundary",
+      "clueCount": 15,
+      "clueIdsSha256": "0b6f55a7365778a4d461eee88c8eb233a0d2f362be969a4d69a00905fc14b41b",
+      "exactStaticCallsitesObserved": 0,
+      "observed": 0,
+      "providerId": "singular",
+      "replacementWorkPackageId": "clu-001909-wp-resource",
+      "resolutionAuthority": "Each clue is explicitly `observed` or `unobserved` in scope.json. `observed` means only that the same source module crossed the Singular boundary; stripped binaries provide no exact-line proof.",
+      "sourceModule": "sage.libs.singular.singular",
+      "unobserved": 15
+    }
+  ],
+  "measuredBlockers": [
+    {
+      "conclusion": "All seven selected source files fail CPython parsing and the four installed extensions directly link the forbidden `libSingular` stack. The sources cannot be migrated as ordinary mathematical Python or accepted as a Sage.js runtime dependency; a representation-level rewrite is required.",
+      "id": "clu-001909-blocker-source-boundary",
+      "kind": "architecture-and-provider-coupling",
+      "measurement": {
+        "cpythonParseableFiles": 0,
+        "directLinkedLibraries": 20,
+        "directLinkedLibraryBytes": 136775008,
+        "extensionModuleBytes": 625928,
+        "extensionModules": 4,
+        "sourceBytes": 140596,
+        "sourceFiles": 7,
+        "sourceLines": 4402
+      }
+    },
+    {
+      "conclusion": "The three-statement multiplication workflow observed five calls to one ring-switch function, while zero of 298 clues has exact-line proof and 80 clues were unobserved. It cannot select or validate a provider-free replacement for the 25-operation surface.",
+      "id": "clu-001909-blocker-trace-underdetermination",
+      "kind": "insufficient-dynamic-discrimination",
+      "measurement": {
+        "exactStaticClueCallsitesObserved": 0,
+        "historicalClues": 298,
+        "occurrences": 218,
+        "operations": 25,
+        "singularWorkflowCalls": 5,
+        "singularWorkflowFunctions": 1,
+        "unobservedClues": 80,
+        "workflowStatements": 3
+      }
+    },
+    {
+      "conclusion": "The selected doctests mix mathematical outcomes with raw pointer identity, global current-ring state, manual allocation, and provider resource paths. Passing 481 Sage doctests proves the oracle is healthy, not that those provider-owned representations are a valid Sage.js boundary.",
+      "id": "clu-001909-blocker-semantic-boundary",
+      "kind": "provider-owned-representation",
+      "measurement": {
+        "sageDoctestsPassed": 481,
+        "sourceModules": 4,
+        "uniqueStaticBindings": 114
+      }
+    }
+  ],
+  "measurementReceipt": {
+    "cpuModel": "AMD EPYC 7B13",
+    "measurementFactSha256": "4d11496c2381f8eec3ed27f80f587d090692363ad217752bc04cf915474441ba",
+    "path": "docs/sage-compatibility/m2/feasibility/clu-001909/measurement.json",
+    "sageSourceCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "sageVersion": "10.9",
+    "sha256": "e8b540ef66f2b9222f957899a7a03a5a3a7f43818094128010d0f3d3a42e9594"
+  },
+  "portfolioId": "interfaces-distribution",
+  "providerPolicy": {
+    "allowedRoutes": [
+      "ordinary CPython-parseable Sage.js mathematics",
+      "source-transparent native compilation after a correct dynamic implementation",
+      "an eligible focused library with explicit declaration, capability, platform, and fallback receipts"
+    ],
+    "offlineOracleOnly": true,
+    "provider": "Singular",
+    "runtimeDecision": "rejected",
+    "testDependencyDecision": "rejected",
+    "wholeCasRuntimeEligible": false
+  },
+  "resourceObservations": {
+    "benchmark": [
+      {
+        "evaluationAtOne": "100",
+        "inputTermsEach": 4,
+        "maximumNanoseconds": 1229,
+        "medianNanoseconds": 831,
+        "minimumNanoseconds": 760,
+        "outputTerms": 16,
+        "resultReprSha256": "333bfcb33c5a9240e08dc03456e503b851c933386e22a1a65f3b0316cd26a023",
+        "samplesNanoseconds": [
+          980,
+          1229,
+          951,
+          831,
+          809,
+          811,
+          760
+        ],
+        "totalDegree": 8
+      },
+      {
+        "evaluationAtOne": "18496",
+        "inputTermsEach": 16,
+        "maximumNanoseconds": 10560,
+        "medianNanoseconds": 3580,
+        "minimumNanoseconds": 3429,
+        "outputTerms": 256,
+        "resultReprSha256": "94e4e00b7660f8d2db9079015f836747335eee80ea9c95dc917654bdd7c19f24",
+        "samplesNanoseconds": [
+          7340,
+          10560,
+          3589,
+          3449,
+          3429,
+          3580,
+          3429
+        ],
+        "totalDegree": 32
+      },
+      {
+        "evaluationAtOne": "4326400",
+        "inputTermsEach": 64,
+        "maximumNanoseconds": 340720,
+        "medianNanoseconds": 252000,
+        "minimumNanoseconds": 247020,
+        "outputTerms": 4096,
+        "resultReprSha256": "af954d7bbfd0c7acac5cdb538d3e780d51eda4cb7a6c8f6269b0f0d8986a4de1",
+        "samplesNanoseconds": [
+          305520,
+          340720,
+          247430,
+          252000,
+          247020,
+          259110,
+          247249
+        ],
+        "totalDegree": 128
+      },
+      {
+        "evaluationAtOne": "68161536",
+        "inputTermsEach": 128,
+        "maximumNanoseconds": 1355751,
+        "medianNanoseconds": 1033430,
+        "minimumNanoseconds": 1027490,
+        "outputTerms": 16384,
+        "resultReprSha256": "6e040958205154cf56b9173513a2e8445450061243a0b80b6ee936da84f623d9",
+        "samplesNanoseconds": [
+          1177350,
+          1355751,
+          1032440,
+          1027490,
+          1032850,
+          1044550,
+          1033430
+        ],
+        "totalDegree": 256
+      }
+    ],
+    "followupEnvelope": {
+      "computeHours": 13.5,
+      "implementerDays": 12.5,
+      "interpretation": "planning upper bounds for four finite packages, not performance claims",
+      "peakDiskGiB": 5.0,
+      "peakMemoryGiB": 4.0
+    },
+    "measurementPeakRssKilobytes": 228192,
+    "measurementWallNanoseconds": 7534202743,
+    "oracleDoctestCount": 481,
+    "oracleDoctestWallNanoseconds": 7426249782
+  },
+  "reviewState": "ready-for-review",
+  "risks": [
+    "The M1 cluster is a low-level source neighborhood, so exact public compatibility may require intentionally rejecting pointer/debug operations rather than exposing them.",
+    "Coefficient-domain and term-order breadth may increase the polynomial and ring package estimates.",
+    "No Windows measurement exists yet; each implementation package requires native Windows x64 validation or a same-source fallback.",
+    "The checked-in trace has module-level but not exact static-line authority."
+  ],
+  "schemaVersion": 1,
+  "scopeReceipt": {
+    "historicalClueCount": 298,
+    "occurrenceCount": 218,
+    "operationCount": 25,
+    "path": "docs/sage-compatibility/m2/feasibility/clu-001909/scope.json",
+    "scopeFactSha256": "c3469bd0a8e56f28c757a2789ccadf060bf27ab411fd5827fcda713347a5f50c",
+    "sha256": "8b5a8b72dcab6aaa94ba2c102355ed6edd6f9248bc88458641713f72473de05a"
+  },
+  "semanticBoundary": {
+    "compatibleOutcomes": [
+      "option lookup, assignment, alias, default-reset, and scoped-restoration behavior",
+      "ring identity, equality, hashing, representation, coefficient-domain, and term-order behavior",
+      "polynomial arithmetic, comparison, substitution, coefficient/exponent access, string, and LaTeX outcomes",
+      "resource identifier result shapes where Sage.js independently owns the resource"
+    ],
+    "correctedImplementationSplit": [
+      "clu-001909-wp-options",
+      "clu-001909-wp-polynomial",
+      "clu-001909-wp-ring",
+      "clu-001909-wp-resource"
+    ],
+    "excludedImplementationDetails": [
+      "Singular `poly*`, `ring*`, `number*`, `ideal*`, and allocation APIs",
+      "process-global `currRing` and Singular option bitsets",
+      "raw memory addresses, provider reference counts, and provider data paths",
+      "Singular libraries, executable, resources, packages, or test-time fallback"
+    ],
+    "splitRule": "The frozen cluster remains fully accounted, while implementation follows four Sage.js-owned semantic boundaries rather than reproducing the four Cython extension modules."
+  },
+  "workPackages": [
+    {
+      "benchmarkPlan": "Nested context depths 1, 8, 64, and 256 with seven warm repetitions.",
+      "dependencies": [],
+      "exitCriteria": [
+        "every listed operation has a Sage 10.9 differential fixture",
+        "independent algebraic or state-restoration invariants pass",
+        "the deterministic size ladder records dynamic Sage.js, compiled Sage.js when applicable, and Sage 10.9 without a mismatched-boundary speed ratio",
+        "Linux x64 and native Windows x64 checks pass without Singular as runtime, fallback, package, or test dependency"
+      ],
+      "id": "clu-001909-wp-options",
+      "implementationStrategy": "ordinary CPython-parseable Python with context-local state",
+      "occurrenceCount": 31,
+      "operationIds": [
+        "op-95bacc597b319156059bc74a",
+        "op-d1f9abf7481d11528b43e11b"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 lookup, assignment, reset, alias, integer-bound, and nested-context fixtures",
+        "independent restoration invariant after normal and exceptional context exit"
+      ],
+      "platformPlan": {
+        "fallback": "A missing optional acceleration must retain the same ordinary-Python behavior.",
+        "linuxX64": "required",
+        "windowsX64": "required"
+      },
+      "providerFreeOutcome": "Implement the selected mapping, alias, integer-bound, default-reset, and nested-context behavior as Sage.js-owned state. Options that only tune Singular algorithms remain accepted no-ops or explicitly unsupported according to their differential fixture; no global Singular bitset exists.",
+      "resourceEnvelope": {
+        "computeHours": 1.0,
+        "implementerDays": 1.5,
+        "peakDiskGiB": 0.5,
+        "peakMemoryGiB": 1.0,
+        "reviewCycles": 1
+      },
+      "sourceModule": "sage.libs.singular.option",
+      "title": "Provider-free option state and scoped restoration"
+    },
+    {
+      "benchmarkPlan": "Sparse multiplication with 4, 16, 64, and 128 terms per input, seven warm repetitions, output-term/evaluation equivalence, and separately reported execution boundaries.",
+      "dependencies": [
+        "clu-001909-wp-ring"
+      ],
+      "exitCriteria": [
+        "every listed operation has a Sage 10.9 differential fixture",
+        "independent algebraic or state-restoration invariants pass",
+        "the deterministic size ladder records dynamic Sage.js, compiled Sage.js when applicable, and Sage 10.9 without a mismatched-boundary speed ratio",
+        "Linux x64 and native Windows x64 checks pass without Singular as runtime, fallback, package, or test dependency"
+      ],
+      "id": "clu-001909-wp-polynomial",
+      "implementationStrategy": "ordinary CPython-parseable Python over the existing polynomial value boundary, followed only by source-transparent @native compilation where the measured size ladder justifies it",
+      "occurrenceCount": 65,
+      "operationIds": [
+        "op-2c75089f38526a0bd14c6838",
+        "op-4bf11b3d27b70ccdfe358be6",
+        "op-72c6c268ab133278a248c254",
+        "op-74b21940ce0507937a8abc33",
+        "op-8a89bf2069de15f72f7071a4",
+        "op-a2168d064f8d4612016a4270",
+        "op-a6fa9fa3daae6e8e7d270185",
+        "op-c446c492caa9d8860e45ce31",
+        "op-cee8929b912a06353ec45afa",
+        "op-d7a4160fd5100ea21dc102e0",
+        "op-f6b60b9b19f570e19b1df195"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 fixtures for all selected doctest groups and coefficient domains",
+        "distributivity, zero absorption, repeated-power equality, exact-division, and term-order invariants"
+      ],
+      "platformPlan": {
+        "fallback": "A missing optional acceleration must retain the same ordinary-Python behavior.",
+        "linuxX64": "required",
+        "windowsX64": "required"
+      },
+      "providerFreeOutcome": "Implement the selected multiply, power, exact constant division, comparison, string, LaTeX, substitution, coefficient, and exponent outcomes over the Sage.js-owned sparse polynomial representation.",
+      "resourceEnvelope": {
+        "computeHours": 8.0,
+        "implementerDays": 6.0,
+        "peakDiskGiB": 5.0,
+        "peakMemoryGiB": 4.0,
+        "reviewCycles": 2
+      },
+      "sourceModule": "sage.libs.singular.polynomial",
+      "title": "Sparse polynomial compatibility primitives"
+    },
+    {
+      "benchmarkPlan": "Ring construction and context switching at 1, 10, 100, and 1000 rings.",
+      "dependencies": [],
+      "exitCriteria": [
+        "every listed operation has a Sage 10.9 differential fixture",
+        "independent algebraic or state-restoration invariants pass",
+        "the deterministic size ladder records dynamic Sage.js, compiled Sage.js when applicable, and Sage 10.9 without a mismatched-boundary speed ratio",
+        "Linux x64 and native Windows x64 checks pass without Singular as runtime, fallback, package, or test dependency"
+      ],
+      "id": "clu-001909-wp-ring",
+      "implementationStrategy": "ordinary CPython-parseable Python value objects with a tested dynamic-context fallback",
+      "occurrenceCount": 118,
+      "operationIds": [
+        "op-159d58c5ef3c705039645150",
+        "op-387a444e6d1769e7c2bd1581",
+        "op-490d1c4fe5fd06ee9cced53c",
+        "op-4f60cc5607d7029468b3d552",
+        "op-566728226ae230535780c8a1",
+        "op-67942407b9743da4fec829ce",
+        "op-83a1db428c3b8455484333ed",
+        "op-9117f38436b99ee5f55ab1e4",
+        "op-b2c90d08eb028d9962a8fd1d",
+        "op-c65519c4b34675cffc1b9085",
+        "op-eabce397b8f1df6b24d46816"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 ring construction, equality, hashing, repr, and term-order fixtures",
+        "independent identity, hash/equality, scoped-current-ring, concurrency, and cleanup invariants"
+      ],
+      "platformPlan": {
+        "fallback": "A missing optional acceleration must retain the same ordinary-Python behavior.",
+        "linuxX64": "required",
+        "windowsX64": "required"
+      },
+      "providerFreeOutcome": "Replace raw `ring*`, reference-count dictionaries, and process-global `currRing` with Sage.js ring values and scoped execution context. Preserve selected equality, hashing, repr, term-order, and debug-observation semantics without exposing an address or mutable foreign owner.",
+      "resourceEnvelope": {
+        "computeHours": 4.0,
+        "implementerDays": 4.0,
+        "peakDiskGiB": 2.0,
+        "peakMemoryGiB": 2.0,
+        "reviewCycles": 2
+      },
+      "sourceModule": "sage.libs.singular.ring",
+      "title": "Ring identity, term-order, and ownership boundary"
+    },
+    {
+      "benchmarkPlan": "Resource lookup hit/miss at 1, 100, 10000, and 100000 calls.",
+      "dependencies": [],
+      "exitCriteria": [
+        "every listed operation has a Sage 10.9 differential fixture",
+        "independent algebraic or state-restoration invariants pass",
+        "the deterministic size ladder records dynamic Sage.js, compiled Sage.js when applicable, and Sage 10.9 without a mismatched-boundary speed ratio",
+        "Linux x64 and native Windows x64 checks pass without Singular as runtime, fallback, package, or test dependency"
+      ],
+      "id": "clu-001909-wp-resource",
+      "implementationStrategy": "ordinary CPython-parseable Python resource registry and explicit capability result",
+      "occurrenceCount": 4,
+      "operationIds": [
+        "op-6aed77c3c4e1b93ab46e9c8b"
+      ],
+      "oraclePlan": [
+        "Sage 10.9 identifier/result-shape fixture with paths normalized to resource kinds",
+        "independent provider-absence test and package/dependency scan"
+      ],
+      "platformPlan": {
+        "fallback": "A missing optional acceleration must retain the same ordinary-Python behavior.",
+        "linuxX64": "required",
+        "windowsX64": "required"
+      },
+      "providerFreeOutcome": "Keep `get_resource` provider-free: return only independently owned Sage.js resources, return `None` for undefined identifiers, and raise a documented capability error for Singular-only assets. Do not ship Singular data or infer compatibility from its installation path.",
+      "resourceEnvelope": {
+        "computeHours": 0.5,
+        "implementerDays": 1.0,
+        "peakDiskGiB": 0.5,
+        "peakMemoryGiB": 0.5,
+        "reviewCycles": 1
+      },
+      "sourceModule": "sage.libs.singular.singular",
+      "title": "Explicit Singular-resource capability boundary"
+    }
+  ]
+}
