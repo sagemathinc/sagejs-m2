@@ -53,7 +53,32 @@
     "scanSamplesPerRung": [3, 3, 3, 3, 1],
     "warmLadder": [1, 10, 100, 1000],
     "scanLadder": [1, 100, 1000, 10000, 47090],
-    "interpretation": "The full 47,090-record source scan completed in 342 ms; repeated API lookups are a deterministic regression baseline and expose current interpreted exception-path overhead rather than a native-performance claim."
+    "interpretation": "The full 47,090-record source scan completed in 342 ms; repeated API lookups are a deterministic regression baseline and expose current interpreted exception-path overhead rather than a native-performance claim.",
+    "crossRuntimeColdGap": {
+      "status": "non-blocking-optimization-follow-up",
+      "sage": {
+        "samples": 11,
+        "medianMilliseconds": 192.600749,
+        "madMilliseconds": 1.30513,
+        "boundary": "A fresh already-started Sage worker starts its timer immediately before importing ConwayPolynomials, then constructs the database and runs the complete cold semantic, error, Mapping, and pickle probe. Python process startup is excluded."
+      },
+      "sagejs": {
+        "samples": 11,
+        "medianMilliseconds": 7100.834805999999,
+        "madMilliseconds": 50.06137000000308,
+        "boundary": "The benchmark starts its timer before createSage, then creates a fresh Python-mode session, imports ConwayPolynomials, constructs the database, and evaluates representative counts and one lookup."
+      },
+      "boundariesComparable": false,
+      "medianRatio": null,
+      "comparability": "Both are cold construction observations on the same host class, but their process/session startup and post-construction probe boundaries differ; no authoritative cross-runtime ratio is claimed.",
+      "humanSpotCheck": {
+        "sageMilliseconds": 128,
+        "sagejsMilliseconds": 8046.6,
+        "approximateRatio": 62.9,
+        "authority": "human-non-authoritative-single-observation"
+      },
+      "optimizationFollowUp": "pending-after-semantic-integration: separately profile createSage startup, module import, raw table parse, object materialization, and live-scope synchronization without changing semantic or platform acceptance gates"
+    }
   },
   "resources": {
     "host": "compute-vm",

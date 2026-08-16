@@ -24,6 +24,20 @@ Evidence is independently reproducible:
 - `bench/conway-polynomials.cjs --check` measures 11 cold loads and repeated
   warm lookup/full-scan ladders with stable output hashes.
 
+## Performance gap (non-blocking)
+
+Cold construction is currently much slower in Sage.js and remains an explicit
+optimization follow-up. On the recorded compute host, 11 Sage samples had a
+192.600749 ms median and 1.305130 ms MAD; 11 Sage.js samples had a
+7100.834806 ms median and 50.061370 ms MAD. These timings do not support an
+authoritative ratio: Sage excludes process startup and runs a broader semantic
+probe in an already-started worker, while Sage.js includes `createSage` session
+startup and runs a smaller result probe. A separate human spot-check observed
+8046.6 ms versus 128 ms (about 62.9x), but that is a non-authoritative single
+observation. Follow-up profiling will split session startup, import, parsing,
+materialization, and live-scope synchronization; this does not weaken or change
+the semantic and platform acceptance gates.
+
 The committed benchmark and implementation receipt record exact host, resource,
 effort, platform, review, and remaining-integration gates. The closed
 `review-receipt.json` records independent `APPROVE` of exact tip `f2c7d626`, so

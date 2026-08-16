@@ -52,12 +52,35 @@
     },
     "performance": {
       "type": "object", "additionalProperties": false,
-      "required": ["benchmark", "coldRepetitions", "warmSamplesPerRung", "scanSamplesPerRung", "warmLadder", "scanLadder", "interpretation"],
+      "required": ["benchmark", "coldRepetitions", "warmSamplesPerRung", "scanSamplesPerRung", "warmLadder", "scanLadder", "interpretation", "crossRuntimeColdGap"],
       "properties": {
         "benchmark": { "const": "benchmark.json" }, "coldRepetitions": { "const": 11 }, "warmSamplesPerRung": { "const": 5 },
         "scanSamplesPerRung": { "const": [3, 3, 3, 3, 1] },
         "warmLadder": { "const": [1, 10, 100, 1000] }, "scanLadder": { "const": [1, 100, 1000, 10000, 47090] },
-        "interpretation": { "type": "string", "minLength": 1 }
+        "interpretation": { "type": "string", "minLength": 1 },
+        "crossRuntimeColdGap": {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "sage", "sagejs", "boundariesComparable", "medianRatio", "comparability", "humanSpotCheck", "optimizationFollowUp"],
+          "properties": {
+            "status": { "const": "non-blocking-optimization-follow-up" },
+            "sage": { "$ref": "#/$defs/coldMeasurement" },
+            "sagejs": { "$ref": "#/$defs/coldMeasurement" },
+            "boundariesComparable": { "const": false },
+            "medianRatio": { "type": "null" },
+            "comparability": { "type": "string", "minLength": 1 },
+            "humanSpotCheck": {
+              "type": "object", "additionalProperties": false,
+              "required": ["sageMilliseconds", "sagejsMilliseconds", "approximateRatio", "authority"],
+              "properties": {
+                "sageMilliseconds": { "const": 128 },
+                "sagejsMilliseconds": { "const": 8046.6 },
+                "approximateRatio": { "const": 62.9 },
+                "authority": { "const": "human-non-authoritative-single-observation" }
+              }
+            },
+            "optimizationFollowUp": { "type": "string", "minLength": 1 }
+          }
+        }
       }
     },
     "resources": {
@@ -110,6 +133,16 @@
     "platform": {
       "type": "object", "additionalProperties": false, "required": ["status", "detail"],
       "properties": { "status": { "type": "string", "minLength": 1 }, "detail": { "type": "string", "minLength": 1 } }
+    },
+    "coldMeasurement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["samples", "medianMilliseconds", "madMilliseconds", "boundary"],
+      "properties": {
+        "samples": { "const": 11 },
+        "medianMilliseconds": { "type": "number", "exclusiveMinimum": 0 },
+        "madMilliseconds": { "type": "number", "minimum": 0 },
+        "boundary": { "type": "string", "minLength": 1 }
+      }
     }
   }
 }

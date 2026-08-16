@@ -128,6 +128,24 @@ def main() -> int:
     if not all(benchmark["gates"].values()):
         raise RuntimeError("benchmark has a failed resource or stability gate")
 
+    sage_measurement = load("sage-measurement.json")
+    gap = load("implementation-receipt.json")["performance"]["crossRuntimeColdGap"]
+    sage_cold = sage_measurement["summaries"]["cold-load"]
+    sagejs_cold = benchmark["ladders"]["cold"]
+    if (
+        gap["sage"]["samples"] != sage_cold["samples"]
+        or gap["sage"]["medianMilliseconds"]
+        != sage_cold["medianWallNanoseconds"] / 1_000_000
+        or gap["sage"]["madMilliseconds"]
+        != sage_cold["medianAbsoluteDeviationNanoseconds"] / 1_000_000
+        or gap["sagejs"]["samples"] != sagejs_cold["repetitions"]
+        or gap["sagejs"]["medianMilliseconds"] != sagejs_cold["medianMilliseconds"]
+        or gap["sagejs"]["madMilliseconds"] != sagejs_cold["madMilliseconds"]
+    ):
+        raise RuntimeError("stale cross-runtime cold-gap measurement")
+    if gap["boundariesComparable"] or gap["medianRatio"] is not None:
+        raise RuntimeError("incomparable cold timing boundaries claim a ratio")
+
     receipt = load("implementation-receipt.json")
     expected_hashes = {
         "scopeSha256": digest(HERE / "scope.json"),
