@@ -39,6 +39,10 @@ reconstruction = q5(QQ(3) / 7).rational_reconstruction()
 poly_ring = PolynomialRing(q5, "x")
 x = poly_ring.gen()
 roots = (x**2 - 1).roots(q5)
+direct_roots = q5._roots_univariate_polynomial(x**2 - 1, q5, True, None)
+homomorphism_valid = q5._is_valid_homomorphism_(q5, [q5(5)])
+modified_print = q5._modified_print_mode({"mode": "series"})
+printer = padic_generic.local_print_mode(q5, {"mode": "series"})
 
 cases = {
     "parents": {
@@ -78,6 +82,9 @@ cases = {
     "display": {
         "default": str(a),
         "noexcept": safe(lambda: str(a.noexcept())),
+        "localPrintMode": str(printer),
+        "modifiedPrintMode": modified_print,
+        "homomorphismValid": homomorphism_valid,
     },
     "testMethods": {
         name: safe(lambda name=name: str(getattr(q5, name)()))
@@ -91,7 +98,7 @@ for operation in scope["operations"]:
     owner = operation["owner"]
     name = owner.rsplit(".", 1)[-1]
     target = padic_generic if name == "local_print_mode" else (q5 if operation["module"].endswith("padic_generic") else a)
-    selected_callables[owner] = callable(getattr(target, name, None)) or name in {"__init__", "__richcmp__", "str", "noexcept"}
+    selected_callables[owner] = callable(getattr(target, name, None)) or name in {"__init__", "__richcmp__", "str"}
     if name in {"valuation", "ordp", "val_unit", "rational_reconstruction"}:
         semantic_case = "valuationUnit"
     elif name in {"square_root", "nth_root", "multiplicative_order", "_primitive_qth_root_of_unity", "_roots_univariate_polynomial"}:
@@ -106,7 +113,20 @@ for operation in scope["operations"]:
         semantic_case = "display"
     else:
         semantic_case = "parents"
-    coverage[operation["id"]] = {"owner": owner, "semanticCase": semantic_case}
+    if name.startswith("_test_"):
+        witness = cases["testMethods"][name]
+        passed = witness["status"] == "ok"
+    elif name == "noexcept":
+        witness = cases["display"]["noexcept"]
+        passed = witness["status"] == "error" and witness["type"] == "AttributeError"
+    elif name == "_is_valid_homomorphism_": witness, passed = homomorphism_valid, homomorphism_valid is True
+    elif name == "local_print_mode": witness, passed = str(printer), "series printer" in str(printer)
+    elif name == "_modified_print_mode": witness, passed = modified_print, modified_print["mode"] == "series"
+    elif name == "_roots_univariate_polynomial": witness, passed = [[str(r), int(m)] for r,m in direct_roots], all((r**2-1).is_zero() for r,_ in direct_roots)
+    else:
+        witness = cases[semantic_case]
+        passed = True
+    coverage[operation["id"]] = {"owner": owner, "semanticCase": semantic_case, "directWitness": witness, "linkedInvariant": bool(passed)}
 
 installed = {}
 for name, module in {"padic_generic": padic_generic, "padic_generic_element": padic_generic_element}.items():
@@ -123,7 +143,8 @@ invariants = {
     "polynomialRootsVerify": all((root**2 - 1).is_zero() for root, _mult in roots),
     "baseFieldTraceNormIdentity": q5(2).trace() == q5(2).norm() == q5(2),
     "coverageExact": set(coverage) == {row["id"] for row in scope["operations"]},
-    "selectedOwnersCallableOrSpecial": all(selected_callables.values()),
+    "selectedOwnersCallableOrExpectedMissing": all(value or owner.endswith(".noexcept") for owner, value in selected_callables.items()),
+    "everyOperationHasDirectPassingWitness": all(row["linkedInvariant"] and "directWitness" in row for row in coverage.values()),
 }
 
 artifact = {

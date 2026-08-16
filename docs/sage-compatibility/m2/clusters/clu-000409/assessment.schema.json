@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "clusterId", "disposition", "decision", "summary", "providerConclusion", "platformConclusion", "resourceConclusion", "workPackages", "gates"],
+  "required": ["schemaVersion", "clusterId", "disposition", "decision", "summary", "providerConclusion", "platformConclusion", "resourceConclusion", "workPackages", "operationPrerequisiteEdges", "gates"],
   "properties": {
     "schemaVersion": {"const": 1},
     "clusterId": {"const": "clu-000409"},
@@ -13,12 +13,13 @@
     "platformConclusion": {"type": "string", "minLength": 60},
     "resourceConclusion": {"type": "string", "minLength": 60},
     "workPackages": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/package"}},
+    "operationPrerequisiteEdges": {"type":"object","minProperties":30,"maxProperties":30,"patternProperties":{"^op-[0-9a-f]{24}$":{"type":"array","minItems":3,"uniqueItems":true,"items":{"type":"string"}}},"additionalProperties":false},
     "gates": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["frozenScopeExact", "allProviderRowsBound", "sageOracleBound", "independentInvariantsPass", "providerPolicyFailClosed", "benchmarkBounded", "platformCoverageHonest", "prerequisiteAuditDerived", "packagesPartitionExact", "packagesAcyclic", "resourcesAndEffortBounded", "completeSemanticOracle", "fourPlatformReceiptsComplete", "leafImplementationSound"],
+      "required": ["frozenScopeExact", "allProviderRowsBound", "sageOracleBound", "independentInvariantsPass", "providerPolicyFailClosed", "benchmarkBounded", "platformCoverageHonest", "prerequisiteAuditDerived", "packagesPartitionExact", "packagesAcyclic", "resourcesAndEffortBounded", "recursivePrerequisitesClosed", "completeSemanticOracle", "fourPlatformReceiptsComplete", "leafImplementationSound"],
       "properties": {
-        "frozenScopeExact": {"const": true}, "allProviderRowsBound": {"const": true}, "sageOracleBound": {"const": true}, "independentInvariantsPass": {"const": true}, "providerPolicyFailClosed": {"const": true}, "benchmarkBounded": {"const": true}, "platformCoverageHonest": {"const": true}, "prerequisiteAuditDerived": {"const": true}, "packagesPartitionExact": {"const": true}, "packagesAcyclic": {"const": true}, "resourcesAndEffortBounded": {"const": true}, "completeSemanticOracle": {"const": false}, "fourPlatformReceiptsComplete": {"const": false}, "leafImplementationSound": {"const": false}
+        "frozenScopeExact": {"const": true}, "allProviderRowsBound": {"const": true}, "sageOracleBound": {"const": true}, "independentInvariantsPass": {"const": true}, "providerPolicyFailClosed": {"const": true}, "benchmarkBounded": {"const": true}, "platformCoverageHonest": {"const": true}, "prerequisiteAuditDerived": {"const": true}, "packagesPartitionExact": {"const": true}, "packagesAcyclic": {"const": true}, "resourcesAndEffortBounded": {"const": true}, "recursivePrerequisitesClosed":{"const":true}, "completeSemanticOracle": {"const": false}, "fourPlatformReceiptsComplete": {"const": false}, "leafImplementationSound": {"const": false}
       }
     }
   },
@@ -46,11 +47,12 @@
     },
     "package": {
       "type": "object", "additionalProperties": false,
-      "required": ["id", "kind", "operationIds", "dependsOn", "deliverables", "exitCriteria", "providerPolicy", "platformPlan", "benchmarkLadder", "effortBounds", "resourceBounds", "uncertainty"],
+      "required": ["id", "kind", "operationIds", "dependsOn", "deliverables", "exitCriteria", "providerPolicy", "platformPlan", "benchmarkLadder", "effortBounds", "resourceBounds", "uncertainty", "providedPrerequisites"],
       "properties": {
         "id": {"enum": ["parent-print-coercion", "arithmetic-test-protocols", "valuation-reconstruction", "roots-orders-polynomials", "analytic-functions"]},
         "kind": {"const": "implementation"},
         "operationIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^op-[0-9a-f]{24}$"}},
+        "providedPrerequisites":{"type":"array","minItems":3,"uniqueItems":true,"items":{"type":"string"}},
         "dependsOn": {"type": "array", "items": {"type": "string"}},
         "deliverables": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 20}},
         "exitCriteria": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 30}},

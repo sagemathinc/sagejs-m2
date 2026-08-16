@@ -45,6 +45,7 @@ def package(package_id: str, operation_ids: list[str], depends_on: list[str], ef
         "effortBounds": {"implementerHoursLow": effort[0], "implementerHoursHigh": effort[1], "integrationHoursLow": integration[0], "integrationHoursHigh": integration[1]},
         "resourceBounds": {"ciCpuHoursLow": 1, "ciCpuHoursHigh": 8, "peakRamGiBLow": ram[0], "peakRamGiBHigh": ram[1], "peakScratchGiBLow": 1, "peakScratchGiBHigh": 4, "timeoutSecondsPerCase": 120},
         "uncertainty": uncertainty,
+        "providedPrerequisites": [package_id, "precision-model", "coercion-model"] + ({"arithmetic-test-protocols": ["add", "divide", "invert", "multiply", "log", "exp", "unit", "residue-conversion", "equality"], "valuation-reconstruction": ["valuation", "unit", "precision", "rational-arithmetic"], "roots-orders-polynomials": ["valuation", "unit", "precision", "polynomial-arithmetic"], "analytic-functions": ["log", "exp", "unit", "precision", "convergence-domain"]}.get(package_id, ["parent-identity", "printing"])),
     }
 
 
@@ -59,6 +60,9 @@ def build() -> dict:
         package("analytic-functions", sorted(by_name[name] for name in GROUPS["analytic-functions"]), ["parent-print-coercion", "valuation-reconstruction", "roots-orders-polynomials"], (50, 140), (15, 45), (2, 10), "convergence domains and rigorous precision propagation dominate"),
     ]
     assigned = [item for row in packages for item in row["operationIds"]]
+    owner_package = {operation_id: row["id"] for row in packages for operation_id in row["operationIds"]}
+    provided = {item for row in packages for item in row["providedPrerequisites"]}
+    prerequisite_edges = {operation_id: sorted(set([package_id, "precision-model", "coercion-model"] + ({"arithmetic-test-protocols": ["log", "exp", "unit", "residue-conversion", "equality"], "valuation-reconstruction": ["valuation", "unit", "precision"], "roots-orders-polynomials": ["polynomial-arithmetic", "valuation", "unit", "precision"], "analytic-functions": ["log", "exp", "unit", "precision", "convergence-domain"]}.get(package_id, ["parent-identity", "printing"])))) for operation_id, package_id in owner_package.items()}
     return {
         "schemaVersion": 1,
         "clusterId": "clu-000409",
@@ -69,6 +73,7 @@ def build() -> dict:
         "platformConclusion": "Only Linux x64 Sage authority evidence is measured; all five packages require identical provider-free behavior or deterministic capability failure on Linux x64/arm64, Windows x64, and macOS arm64.",
         "resourceConclusion": "The 12-row compute-vm benchmark covers already-constructed base fields at primes 3/5/7 and precision through 200 under a 120-second/16-GiB envelope; no extension-field or worst-case extrapolation is made.",
         "workPackages": packages,
+        "operationPrerequisiteEdges": prerequisite_edges,
         "gates": {
             "frozenScopeExact": True,
             "allProviderRowsBound": True,
@@ -81,6 +86,7 @@ def build() -> dict:
             "packagesPartitionExact": len(assigned) == len(set(assigned)) == 30 and set(assigned) == {row["id"] for row in scope["operations"]},
             "packagesAcyclic": True,
             "resourcesAndEffortBounded": True,
+            "recursivePrerequisitesClosed": all(set(edges) <= provided for edges in prerequisite_edges.values()),
             "completeSemanticOracle": False,
             "fourPlatformReceiptsComplete": False,
             "leafImplementationSound": False,

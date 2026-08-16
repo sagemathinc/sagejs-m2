@@ -37,7 +37,28 @@
     "pnpm test:baselib:strict",
     "pnpm test:tutorial"
   ],
-  "runs": [],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-000409/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 5.465,
+      "started_at": "2026-08-16T21:14:37.806Z",
+      "commit": "2e415d85c77a8536ad7a2a94f9726645fe92e0ba",
+      "workspace_fingerprint": "1e760a6909737be00dda0d099d59178234635ef8505f28940b02f189271221bf",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 19.046,
+      "started_at": "2026-08-16T21:14:44.061Z",
+      "commit": "2e415d85c77a8536ad7a2a94f9726645fe92e0ba",
+      "workspace_fingerprint": "1e760a6909737be00dda0d099d59178234635ef8505f28940b02f189271221bf",
+      "platform": "linux-x64"
+    }
+  ],
   "handoff": {
     "summary": "Fail-closed bounded-feasibility evidence for exact frozen clu-000409: 30 operations/336 occurrences, all four focused GMP clues and provider decision, Sage 10.9 source/runtime hashes and all-operation representative coverage, ten independent invariants, enforced compute-vm benchmark and Linux-x64 platform receipt, derived all-30 canonical prerequisite audit, and five exact closed provider-free work packages. Partial implementation is rejected.",
     "risks": [

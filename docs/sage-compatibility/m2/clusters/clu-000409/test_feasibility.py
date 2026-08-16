@@ -43,6 +43,7 @@ class PadicGenericFeasibilityTest(unittest.TestCase):
         self.assertEqual(oracle["authority"]["frozenSources"]["padic_generic"]["sha256"], scope["sourceAuthority"]["files"]["src/sage/rings/padics/padic_generic.py"])
         self.assertEqual(oracle["authority"]["frozenSources"]["padic_generic_element"]["sha256"], scope["sourceAuthority"]["files"]["src/sage/rings/padics/padic_generic_element.pyx"])
         self.assertEqual(set(oracle["operationCoverage"]), {row["id"] for row in scope["operations"]})
+        self.assertTrue(all("directWitness" in row and row["linkedInvariant"] for row in oracle["operationCoverage"].values()))
         self.assertEqual(set(oracle["selectedCallables"]), {row["owner"] for row in scope["operations"]})
         self.assertTrue(all(oracle["independentInvariants"].values()))
         self.assertEqual(set(oracle["authority"]["installedModules"]), {"padic_generic", "padic_generic_element"})
@@ -85,6 +86,9 @@ class PadicGenericFeasibilityTest(unittest.TestCase):
         assigned = [item for package in assessment["workPackages"] for item in package["operationIds"]]
         self.assertEqual(len(assigned), len(set(assigned)), 30)
         self.assertEqual(set(assigned), scope_ids)
+        self.assertEqual(set(assessment["operationPrerequisiteEdges"]), scope_ids)
+        provided = {item for package in assessment["workPackages"] for item in package["providedPrerequisites"]}
+        self.assertTrue(all(set(edges) <= provided for edges in assessment["operationPrerequisiteEdges"].values()))
         packages = {package["id"]: package for package in assessment["workPackages"]}
         self.assertTrue(all(dependency in packages for package in packages.values() for dependency in package["dependsOn"]))
         visiting = set()

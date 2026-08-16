@@ -1,8 +1,8 @@
 {
   "authority": {
-    "captureScriptSha256": "f2b2e6d8a27d40f72c9132df55405338e2e0097adb9f912c78b7bbd50c7c4f26",
-    "executable": "/home/user/opt/sage-10.9/bin/python",
-    "executableSha256": "baaf9371bba70608afac2745e901367990f58b45f08e0aa7eb51c2a116adfb6d",
+    "captureScriptSha256": "4f3ca6552ae074a55612ec7433d54cad427417848f1f78be569fb0c0464241a4",
+    "executable": "/opt/cocalc-webdev-python/bin/python3",
+    "executableSha256": "fa9796cd3a30878e11a2f40372f773d3fcd913fff35e5bee8dd9a036e22e93ab",
     "frozenSources": {
       "padic_generic": {
         "bytes": 64058,
@@ -16,16 +16,16 @@
     "installedModules": {
       "padic_generic": {
         "bytes": 64058,
-        "path": "/home/user/opt/sage-10.9/lib/python3.12/site-packages/sage/rings/padics/padic_generic.py",
+        "path": "/opt/cocalc-webdev-python/lib/python3.14/site-packages/sage/rings/padics/padic_generic.py",
         "sha256": "c328da14e44e61f011b81d01c517ed6f33051f4d2c2e5641b060c970ca0182ef"
       },
       "padic_generic_element": {
-        "bytes": 800416,
-        "path": "/home/user/opt/sage-10.9/lib/python3.12/site-packages/sage/rings/padics/padic_generic_element.cpython-312-x86_64-linux-gnu.so",
-        "sha256": "09148ebfb7b89362e602cc47ea0475f4a0c60cadba75731abc25321aeb7eb9fd"
+        "bytes": 819457,
+        "path": "/opt/cocalc-webdev-python/lib/python3.14/site-packages/sage/rings/padics/padic_generic_element.cpython-314-x86_64-linux-gnu.so",
+        "sha256": "565de23257120826f0090fd37c429616e42a42448b9ed0d09ca824ffc815365b"
       }
     },
-    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39"
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.43"
   },
   "cases": {
     "analytic": {
@@ -40,6 +40,21 @@
     },
     "display": {
       "default": "4*5^2 + 2*5^3 + 2*5^4 + 2*5^5 + 2*5^6 + 2*5^7 + 2*5^8 + 2*5^9 + 2*5^10 + 2*5^11 + 2*5^12 + 2*5^13 + 2*5^14 + 2*5^15 + 2*5^16 + 2*5^17 + 2*5^18 + 2*5^19 + 2*5^20 + 2*5^21 + O(5^22)",
+      "homomorphismValid": true,
+      "localPrintMode": "series printer for 5-adic Field with capped relative precision 20",
+      "modifiedPrintMode": {
+        "alphabet": [],
+        "max_ram_terms": -1,
+        "max_terse_terms": -1,
+        "max_unram_terms": -1,
+        "mode": "series",
+        "pos": true,
+        "ram_name": "5",
+        "sep": "|",
+        "show_prec": "bigoh",
+        "unram_name": null,
+        "var_name": "5"
+      },
       "noexcept": {
         "message": "'sage.rings.padics.padic_capped_relative_element.pAdicCappedRelativeElement' object has no attribute 'noexcept'",
         "status": "error",
@@ -126,133 +141,438 @@
   "independentInvariants": {
     "baseFieldTraceNormIdentity": true,
     "coverageExact": true,
+    "everyOperationHasDirectPassingWitness": true,
     "minusOneHasOrderTwo": true,
     "nthRootPowers": true,
     "polynomialRootsVerify": true,
     "rationalReconstructionExact": true,
-    "selectedOwnersCallableOrSpecial": true,
+    "selectedOwnersCallableOrExpectedMissing": true,
     "squareRootSquares": true,
     "unitHasZeroValuation": true,
     "valuationOrdAgreement": true
   },
   "operationCoverage": {
     "op-04dd69002e11e3618f850695": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_div",
       "semanticCase": "testMethods"
     },
     "op-08cbffc49bb3d4254a2f2460": {
+      "directWitness": {
+        "comparison": {
+          "differentPrime": false,
+          "same": true
+        },
+        "fractionFieldKey": "None",
+        "precisionCap": 20,
+        "prime": 5,
+        "q5": "5-adic Field with capped relative precision 20",
+        "z5": "5-adic Ring with capped relative precision 20"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric.__init__",
       "semanticCase": "parents"
     },
     "op-0a887680e072b2db1c37bdb5": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_log",
       "semanticCase": "testMethods"
     },
     "op-0d7b3362beee8bd3291d9b0f": {
+      "directWitness": true,
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._is_valid_homomorphism_",
       "semanticCase": "parents"
     },
     "op-16f0f2320e26bc2d397211d2": {
+      "directWitness": {
+        "cubeRoot": "2 + O(5^20)",
+        "cubeRootCubed": "3 + 5 + O(5^20)",
+        "minusOneOrder": 2,
+        "polynomialRoots": [
+          [
+            "4 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+            1
+          ],
+          [
+            "1 + O(5^20)",
+            1
+          ]
+        ],
+        "primitiveSecondRoot": "(1 + O(5^20), 0, (None, None))",
+        "squareRoot": "2 + O(5^20)",
+        "squareRootSquared": "4 + O(5^20)"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.nth_root",
       "semanticCase": "rootsAndOrder"
     },
     "op-1d934785a5f5e4c9c1ebdd2b": {
+      "directWitness": "series printer for 5-adic Field with capped relative precision 20",
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.local_print_mode",
       "semanticCase": "display"
     },
     "op-22e5ce0187cdae534e306697": {
+      "directWitness": {
+        "logUnitPartConstant": {
+          "status": "ok",
+          "value": "O(5^20)"
+        },
+        "polylog2At5": {
+          "status": "ok",
+          "value": "5 + 4*5^2 + 3*5^3 + 2*5^4 + 5^5 + 4*5^6 + 2*5^7 + 4*5^8 + 5^11 + 2*5^12 + 4*5^13 + 3*5^15 + 4*5^16 + O(5^17)"
+        }
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._log_unit_part_p",
       "semanticCase": "analytic"
     },
     "op-2fdfd98ccce0fd17eee0928d": {
+      "directWitness": {
+        "comparison": {
+          "differentPrime": false,
+          "same": true
+        },
+        "fractionFieldKey": "None",
+        "precisionCap": 20,
+        "prime": 5,
+        "q5": "5-adic Field with capped relative precision 20",
+        "z5": "5-adic Ring with capped relative precision 20"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._fraction_field_key",
       "semanticCase": "parents"
     },
     "op-37e828b901a7e7958414a5b5": {
+      "directWitness": {
+        "ordp": 2,
+        "reconstruction": "3/7",
+        "unitValuation": 0,
+        "valUnitValuation": 2,
+        "valuation": 2
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.val_unit",
       "semanticCase": "valuationUnit"
     },
     "op-3c8b4901fc69a5fb30ebbdf2": {
+      "directWitness": {
+        "minimalPolynomial": "(1 + O(5^20))*x + 3 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+        "norm": "2 + O(5^20)",
+        "trace": "2 + O(5^20)",
+        "xgcd": [
+          "1 + O(5^20)",
+          "1 + 4*5 + 4*5^3 + 4*5^5 + 4*5^7 + 4*5^9 + 4*5^11 + 4*5^13 + 4*5^15 + 4*5^17 + 4*5^19 + O(5^20)",
+          "0"
+        ]
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.norm",
       "semanticCase": "linearAndPolynomial"
     },
     "op-3f0895780f567d234740a36c": {
+      "directWitness": {
+        "ordp": 2,
+        "reconstruction": "3/7",
+        "unitValuation": 0,
+        "valUnitValuation": 2,
+        "valuation": 2
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.rational_reconstruction",
       "semanticCase": "valuationUnit"
     },
     "op-44e695aab94e996dfd5dca74": {
+      "directWitness": {
+        "alphabet": [],
+        "max_ram_terms": -1,
+        "max_terse_terms": -1,
+        "max_unram_terms": -1,
+        "mode": "series",
+        "pos": true,
+        "ram_name": "5",
+        "sep": "|",
+        "show_prec": "bigoh",
+        "unram_name": null,
+        "var_name": "5"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._modified_print_mode",
       "semanticCase": "display"
     },
     "op-4665bf6f4eeafc3d06d3803c": {
+      "directWitness": {
+        "message": "'sage.rings.padics.padic_capped_relative_element.pAdicCappedRelativeElement' object has no attribute 'noexcept'",
+        "status": "error",
+        "type": "AttributeError"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.noexcept",
       "semanticCase": "display"
     },
     "op-477d863cb87f35eac25e578a": {
+      "directWitness": {
+        "minimalPolynomial": "(1 + O(5^20))*x + 3 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+        "norm": "2 + O(5^20)",
+        "trace": "2 + O(5^20)",
+        "xgcd": [
+          "1 + O(5^20)",
+          "1 + 4*5 + 4*5^3 + 4*5^5 + 4*5^7 + 4*5^9 + 4*5^11 + 4*5^13 + 4*5^15 + 4*5^17 + 4*5^19 + O(5^20)",
+          "0"
+        ]
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.trace",
       "semanticCase": "linearAndPolynomial"
     },
     "op-485e4fd38a8f4d71efdf780f": {
+      "directWitness": {
+        "cubeRoot": "2 + O(5^20)",
+        "cubeRootCubed": "3 + 5 + O(5^20)",
+        "minusOneOrder": 2,
+        "polynomialRoots": [
+          [
+            "4 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+            1
+          ],
+          [
+            "1 + O(5^20)",
+            1
+          ]
+        ],
+        "primitiveSecondRoot": "(1 + O(5^20), 0, (None, None))",
+        "squareRoot": "2 + O(5^20)",
+        "squareRootSquared": "4 + O(5^20)"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.square_root",
       "semanticCase": "rootsAndOrder"
     },
     "op-4dda336c08365ed5116a24f7": {
+      "directWitness": {
+        "minimalPolynomial": "(1 + O(5^20))*x + 3 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+        "norm": "2 + O(5^20)",
+        "trace": "2 + O(5^20)",
+        "xgcd": [
+          "1 + O(5^20)",
+          "1 + 4*5 + 4*5^3 + 4*5^5 + 4*5^7 + 4*5^9 + 4*5^11 + 4*5^13 + 4*5^15 + 4*5^17 + 4*5^19 + O(5^20)",
+          "0"
+        ]
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.minimal_polynomial",
       "semanticCase": "linearAndPolynomial"
     },
     "op-520f0ec22e576739a092e966": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_mul",
       "semanticCase": "testMethods"
     },
     "op-552bd5aba60bcc428b0107f9": {
+      "directWitness": {
+        "comparison": {
+          "differentPrime": false,
+          "same": true
+        },
+        "fractionFieldKey": "None",
+        "precisionCap": 20,
+        "prime": 5,
+        "q5": "5-adic Field with capped relative precision 20",
+        "z5": "5-adic Ring with capped relative precision 20"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric.__richcmp__",
       "semanticCase": "parents"
     },
     "op-5a6e7276cbc0f9d3e4b3329f": {
+      "directWitness": {
+        "ordp": 2,
+        "reconstruction": "3/7",
+        "unitValuation": 0,
+        "valUnitValuation": 2,
+        "valuation": 2
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.valuation",
       "semanticCase": "valuationUnit"
     },
     "op-80d06f652bf0aea7c67b07f7": {
+      "directWitness": {
+        "cubeRoot": "2 + O(5^20)",
+        "cubeRootCubed": "3 + 5 + O(5^20)",
+        "minusOneOrder": 2,
+        "polynomialRoots": [
+          [
+            "4 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+            1
+          ],
+          [
+            "1 + O(5^20)",
+            1
+          ]
+        ],
+        "primitiveSecondRoot": "(1 + O(5^20), 0, (None, None))",
+        "squareRoot": "2 + O(5^20)",
+        "squareRootSquared": "4 + O(5^20)"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.multiplicative_order",
       "semanticCase": "rootsAndOrder"
     },
     "op-86d17429e947283e84bed677": {
+      "directWitness": {
+        "cubeRoot": "2 + O(5^20)",
+        "cubeRootCubed": "3 + 5 + O(5^20)",
+        "minusOneOrder": 2,
+        "polynomialRoots": [
+          [
+            "4 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+            1
+          ],
+          [
+            "1 + O(5^20)",
+            1
+          ]
+        ],
+        "primitiveSecondRoot": "(1 + O(5^20), 0, (None, None))",
+        "squareRoot": "2 + O(5^20)",
+        "squareRootSquared": "4 + O(5^20)"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._primitive_qth_root_of_unity",
       "semanticCase": "rootsAndOrder"
     },
     "op-97b7c8a673326d55157c479f": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_elements_eq_transitive",
       "semanticCase": "testMethods"
     },
     "op-a61734cc21162ca72a24822a": {
+      "directWitness": {
+        "minimalPolynomial": "(1 + O(5^20))*x + 3 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+        "norm": "2 + O(5^20)",
+        "trace": "2 + O(5^20)",
+        "xgcd": [
+          "1 + O(5^20)",
+          "1 + 4*5 + 4*5^3 + 4*5^5 + 4*5^7 + 4*5^9 + 4*5^11 + 4*5^13 + 4*5^15 + 4*5^17 + 4*5^19 + O(5^20)",
+          "0"
+        ]
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.xgcd",
       "semanticCase": "linearAndPolynomial"
     },
     "op-caa84ef26150312fb0cb50a6": {
+      "directWitness": [
+        [
+          "4 + 4*5 + 4*5^2 + 4*5^3 + 4*5^4 + 4*5^5 + 4*5^6 + 4*5^7 + 4*5^8 + 4*5^9 + 4*5^10 + 4*5^11 + 4*5^12 + 4*5^13 + 4*5^14 + 4*5^15 + 4*5^16 + 4*5^17 + 4*5^18 + 4*5^19 + O(5^20)",
+          1
+        ],
+        [
+          "1 + O(5^20)",
+          1
+        ]
+      ],
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._roots_univariate_polynomial",
       "semanticCase": "rootsAndOrder"
     },
     "op-cb37ebeea5ad407e931de1cf": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_invert",
       "semanticCase": "testMethods"
     },
     "op-d07cdd50aff282f75f2a51c5": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_convert_residue_field",
       "semanticCase": "testMethods"
     },
     "op-d2bb88411e16dab1454a7047": {
+      "directWitness": {
+        "logUnitPartConstant": {
+          "status": "ok",
+          "value": "O(5^20)"
+        },
+        "polylog2At5": {
+          "status": "ok",
+          "value": "5 + 4*5^2 + 3*5^3 + 2*5^4 + 5^5 + 4*5^6 + 2*5^7 + 4*5^8 + 5^11 + 2*5^12 + 4*5^13 + 3*5^15 + 4*5^16 + O(5^17)"
+        }
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.polylog",
       "semanticCase": "analytic"
     },
     "op-e2abc955585b9918ec9a3150": {
+      "directWitness": {
+        "ordp": 2,
+        "reconstruction": "3/7",
+        "unitValuation": 0,
+        "valUnitValuation": 2,
+        "valuation": 2
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.ordp",
       "semanticCase": "valuationUnit"
     },
     "op-e58dc81270f3a776f3289796": {
+      "directWitness": {
+        "status": "ok",
+        "value": "None"
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic.pAdicGeneric._test_add",
       "semanticCase": "testMethods"
     },
     "op-e61c9aec1f24d685d0292486": {
+      "directWitness": {
+        "default": "4*5^2 + 2*5^3 + 2*5^4 + 2*5^5 + 2*5^6 + 2*5^7 + 2*5^8 + 2*5^9 + 2*5^10 + 2*5^11 + 2*5^12 + 2*5^13 + 2*5^14 + 2*5^15 + 2*5^16 + 2*5^17 + 2*5^18 + 2*5^19 + 2*5^20 + 2*5^21 + O(5^22)",
+        "homomorphismValid": true,
+        "localPrintMode": "series printer for 5-adic Field with capped relative precision 20",
+        "modifiedPrintMode": {
+          "alphabet": [],
+          "max_ram_terms": -1,
+          "max_terse_terms": -1,
+          "max_unram_terms": -1,
+          "mode": "series",
+          "pos": true,
+          "ram_name": "5",
+          "sep": "|",
+          "show_prec": "bigoh",
+          "unram_name": null,
+          "var_name": "5"
+        },
+        "noexcept": {
+          "message": "'sage.rings.padics.padic_capped_relative_element.pAdicCappedRelativeElement' object has no attribute 'noexcept'",
+          "status": "error",
+          "type": "AttributeError"
+        }
+      },
+      "linkedInvariant": true,
       "owner": "sage.rings.padics.padic_generic_element.pAdicGenericElement.str",
       "semanticCase": "display"
     }
@@ -278,7 +598,7 @@
     "sage.rings.padics.padic_generic.pAdicGeneric._test_mul": true,
     "sage.rings.padics.padic_generic_element.pAdicGenericElement.minimal_polynomial": true,
     "sage.rings.padics.padic_generic_element.pAdicGenericElement.multiplicative_order": true,
-    "sage.rings.padics.padic_generic_element.pAdicGenericElement.noexcept": true,
+    "sage.rings.padics.padic_generic_element.pAdicGenericElement.noexcept": false,
     "sage.rings.padics.padic_generic_element.pAdicGenericElement.norm": true,
     "sage.rings.padics.padic_generic_element.pAdicGenericElement.nth_root": true,
     "sage.rings.padics.padic_generic_element.pAdicGenericElement.ordp": true,
