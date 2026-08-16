@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import subprocess
 import unittest
@@ -27,6 +28,16 @@ def oracle_digest(oracle) -> str:
             separators=(",", ":"),
         ).encode()
     ).hexdigest()
+
+
+def load_generator():
+    spec = importlib.util.spec_from_file_location(
+        "clu_002494_generate_assessment", HERE / "generate_assessment.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
 
 
 class PermutationGroupMapsActionsFeasibilityTest(unittest.TestCase):
@@ -146,8 +157,55 @@ class PermutationGroupMapsActionsFeasibilityTest(unittest.TestCase):
             Draft202012Validator(self.schema).validate(mutated)
 
     def test_review_and_all_other_gates(self) -> None:
-        self.assertEqual(self.assessment["gates"]["independentReviewAccepted"], self.review["currentDecision"] == "accepted")
+        generator = load_generator()
+        self.assertEqual(
+            self.assessment["gates"]["independentReviewAccepted"],
+            generator.review_is_current(self.review),
+        )
         self.assertTrue(all(value for key, value in self.assessment["gates"].items() if key != "independentReviewAccepted"))
+
+    def test_forged_reviews_fail_closed(self) -> None:
+        generator = load_generator()
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{commit}"], cwd=REPOSITORY, text=True
+        ).strip()
+        hashes = {}
+        for path in generator.REVIEWED_FILES:
+            data = subprocess.check_output(
+                ["git", "show", f"{commit}:{path}"], cwd=REPOSITORY
+            )
+            hashes[path] = hashlib.sha256(data).hexdigest()
+        valid = {
+            "schemaVersion": 1,
+            "artifactKind": "sagejs-m2-independent-review-receipt",
+            "clusterId": "clu-002494",
+            "disposition": "bounded-feasibility",
+            "currentDecision": "accepted",
+            "reviewer": generator.EXPECTED_REVIEWER,
+            "reviewerRole": generator.EXPECTED_REVIEWER_ROLE,
+            "reviewedCommit": commit,
+            "verdict": "APPROVE",
+            "reviewedFileSha256": hashes,
+            "findings": [],
+            "acceptedLimitations": list(generator.EXPECTED_LIMITATIONS),
+        }
+        self.assertTrue(generator.review_is_current(valid))
+
+        def rejects(mutator) -> None:
+            mutated = json.loads(json.dumps(valid))
+            mutator(mutated)
+            self.assertFalse(generator.review_is_current(mutated))
+
+        rejects(lambda row: row.__setitem__("reviewer", "self"))
+        rejects(lambda row: row.__setitem__("reviewerRole", "implementation-owner"))
+        rejects(lambda row: row.__setitem__("verdict", "APPROVE-ish"))
+        rejects(lambda row: row.__setitem__("reviewedCommit", "0" * 40))
+        rejects(lambda row: row.__setitem__("reviewedCommit", commit[:12]))
+        rejects(lambda row: row["acceptedLimitations"].pop())
+        rejects(lambda row: row["acceptedLimitations"].reverse())
+        rejects(lambda row: row.__setitem__("findings", [{"status": "open"}]))
+        rejects(lambda row: row["reviewedFileSha256"].pop(next(iter(row["reviewedFileSha256"]))))
+        rejects(lambda row: row["reviewedFileSha256"].__setitem__(next(iter(row["reviewedFileSha256"])), "0" * 64))
 
 
 if __name__ == "__main__":

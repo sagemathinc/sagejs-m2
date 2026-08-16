@@ -6,6 +6,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +22,26 @@ EVIDENCE = (
     "provider-measurement.json",
     "sagejs-baseline.json",
 )
+REVIEWED_FILES = (
+    "docs/sage-compatibility/m2/feasibility/clu-002494/assessment-source.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/assessment.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/assessment.schema.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/generate_assessment.py",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/prerequisite-audit.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/provider-measurement.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/sage-10.9-oracle.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/sagejs-baseline.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/scope.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/source-authority.json",
+    "docs/sage-compatibility/m2/feasibility/clu-002494/test_feasibility.py",
+)
+EXPECTED_LIMITATIONS = (
+    "one-direct-representative-per-selected-doctest-block-not-all-78-occurrences",
+    "linux-x64-elf-provider-and-resource-evidence-only",
+    "implementation-platform-receipts-pending",
+)
+EXPECTED_REVIEWER = "/root/m2_clu_002719"
+EXPECTED_REVIEWER_ROLE = "independent-feasibility-reviewer"
 
 
 def load(name: str) -> Any:
@@ -60,6 +82,55 @@ def oracle_result_digest(oracle: dict[str, Any]) -> str:
             separators=(",", ":"),
         ).encode()
     ).hexdigest()
+
+
+def git(*args: str, binary: bool = False) -> bytes | str:
+    result = subprocess.run(
+        ["git", *args], cwd=HERE.parents[4], check=True, capture_output=True
+    )
+    return result.stdout if binary else result.stdout.decode().strip()
+
+
+def review_is_current(review: dict[str, Any]) -> bool:
+    if review.get("currentDecision") != "accepted":
+        return False
+    if review.get("reviewer") != EXPECTED_REVIEWER:
+        return False
+    if review.get("reviewerRole") != EXPECTED_REVIEWER_ROLE:
+        return False
+    if review.get("verdict") != "APPROVE":
+        return False
+    if review.get("clusterId") != "clu-002494" or review.get("disposition") != "bounded-feasibility":
+        return False
+    commit = review.get("reviewedCommit")
+    if not isinstance(commit, str) or re.fullmatch(r"[0-9a-f]{40}", commit) is None:
+        return False
+    if review.get("acceptedLimitations") != list(EXPECTED_LIMITATIONS):
+        return False
+    findings = review.get("findings")
+    if not isinstance(findings, list) or any(
+        not isinstance(finding, dict)
+        or finding.get("status") not in {"resolved", "accepted-limitation"}
+        for finding in findings
+    ):
+        return False
+    hashes = review.get("reviewedFileSha256")
+    if not isinstance(hashes, dict) or set(hashes) != set(REVIEWED_FILES):
+        return False
+    try:
+        subprocess.run(
+            ["git", "merge-base", "--is-ancestor", commit, "HEAD"],
+            cwd=HERE.parents[4],
+            check=True,
+            capture_output=True,
+        )
+        for path in REVIEWED_FILES:
+            data = git("show", f"{commit}:{path}", binary=True)
+            if hashes[path] != hashlib.sha256(data).hexdigest():
+                return False
+    except (KeyError, subprocess.CalledProcessError):
+        return False
+    return True
 
 
 def generate() -> tuple[dict[str, Any], dict[str, Any]]:
@@ -152,9 +223,9 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
     if totals != source["estimate"]["totalPersonDays"] or paths != source["estimate"]["criticalPathPersonDays"]:
         raise RuntimeError("estimate arithmetic drifted")
 
-    independent_review = review["currentDecision"] == "accepted"
-    if independent_review and (not review["reviewedCommit"] or review["findings"]):
-        raise RuntimeError("accepted review is not fail-closed")
+    independent_review = review_is_current(review)
+    if review["currentDecision"] == "accepted" and not independent_review:
+        raise RuntimeError("accepted review is not current and fail-closed")
     assessment = {
         **{key: value for key, value in source.items() if key != "packages"},
         "artifactKind": "sagejs-m2-bounded-feasibility",
