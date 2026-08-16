@@ -49,3 +49,8 @@ to try in Sage.js. A reviewer can inspect `assessment.json`, especially
 and append observations to the M2 human-review ledger without blocking this lane.
 Future implementation packages must add concrete `./bin/sagejs` examples there
 only after their full selected operation set and platform/fallback receipts pass.
+
+The bounded assessment at candidate commit
+`2c91fea9fa392047cac6393035ec0b6e7566c058` received an independent read-only
+approval after a fresh 5×29 provider reproduction. `review-receipt.json` records
+the exact verdict and the earlier blocked single-count model it supersedes.

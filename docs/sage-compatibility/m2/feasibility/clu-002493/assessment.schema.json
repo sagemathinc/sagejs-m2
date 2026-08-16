@@ -179,6 +179,26 @@
           ],
           "type": "object"
         },
+        "independentReview": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "const": 2548
+            },
+            "path": {
+              "const": "review-receipt.json"
+            },
+            "sha256": {
+              "const": "28c797ede0e1de1e7716426c9b03ff81c4238851f84f6f7cb9a13979d7b16618"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
         "providerBuilder": {
           "additionalProperties": false,
           "properties": {
@@ -454,7 +474,8 @@
         "sagejsBaseline",
         "sagejsProbe",
         "sagejsRunner",
-        "assessmentSource"
+        "assessmentSource",
+        "independentReview"
       ],
       "type": "object"
     },
@@ -483,6 +504,9 @@
           "const": true
         },
         "higmanSimsAuthorityFailsClosed": {
+          "const": true
+        },
+        "independentlyReviewed": {
           "const": true
         },
         "operationsAccountedExactlyOnce": {
@@ -518,7 +542,8 @@
         "operationsAccountedExactlyOnce",
         "finitePackagesClosed",
         "forbiddenWholeCasRejected",
-        "compatibilityGapPreserved"
+        "compatibilityGapPreserved",
+        "independentlyReviewed"
       ],
       "type": "object"
     },
