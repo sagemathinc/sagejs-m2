@@ -149,7 +149,7 @@
       ],
       "oracle": "the field-properties and construction-and-middle Sage receipts plus parent/coercion invariants",
       "benchmark": "10^3/10^4/10^5 cached and uncached parent lookups at 53 and 256 bits",
-      "windowsPolicy": "ordinary Python behavior with no platform branch",
+      "windowsPolicy": "ordinary Python behavior with no platform branch must pass identical native Windows x64 tests",
       "effortImplementerDays": {"minimum": 4, "maximum": 6},
       "resources": {"cpuCores": 8, "ramGiB": 16, "diskGiB": 10, "wallHours": 8}
     },
@@ -164,7 +164,7 @@
       ],
       "oracle": "Sage 10.9 endpoints, MPFI, Arb containment, and exact roots-of-unity identities",
       "benchmark": "n in 1/2/3/5/17/257 and precisions 53/256/1024/4096 with five warm repetitions",
-      "windowsPolicy": "same certified enclosure algorithm or a capability-selected implementation whose outputs pass identical containment gates",
+      "windowsPolicy": "native Windows x64 must use the same certified enclosure algorithm or a capability-selected implementation whose outputs pass identical containment gates",
       "effortImplementerDays": {"minimum": 5, "maximum": 8},
       "resources": {"cpuCores": 16, "ramGiB": 32, "diskGiB": 20, "wallHours": 12}
     },
@@ -179,7 +179,7 @@
       ],
       "oracle": "Sage 10.9 fixed-seed receipts and exact endpoint/range invariants",
       "benchmark": "10^3/10^4 random elements and formatted outputs at 53/256 bits",
-      "windowsPolicy": "platform-independent seed protocol and golden semantic facts; no locale-dependent formatting",
+      "windowsPolicy": "native Windows x64 uses the same platform-independent seed protocol and golden semantic facts with no locale-dependent formatting",
       "effortImplementerDays": {"minimum": 3, "maximum": 5},
       "resources": {"cpuCores": 8, "ramGiB": 16, "diskGiB": 10, "wallHours": 8}
     },

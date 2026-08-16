@@ -28,7 +28,9 @@ def command(*args: str) -> str:
 def package_version(prefix: Path, package: str) -> dict[str, str]:
     matches = sorted((prefix / "conda-meta").glob(f"{package}-*.json"))
     if len(matches) != 1:
-        raise RuntimeError(f"expected one {package} package record, found {len(matches)}")
+        raise RuntimeError(
+            f"expected one {package} package record, found {len(matches)}"
+        )
     value = json.loads(matches[0].read_text(encoding="utf-8"))
     return {"name": value["name"], "version": value["version"], "build": value["build"]}
 
@@ -45,7 +47,9 @@ def main() -> int:
     complex_dso = next(rings.glob("complex_interval.cpython-*-x86_64-linux-gnu.so"))
     real_dso = next(rings.glob("real_mpfi.cpython-*-x86_64-linux-gnu.so"))
 
-    needed = re.findall(r"Shared library: \[([^]]+)\]", command("readelf", "-d", str(complex_dso)))
+    needed = re.findall(
+        r"Shared library: \[([^]]+)\]", command("readelf", "-d", str(complex_dso))
+    )
     ldd_paths: dict[str, Path] = {}
     for line in command("ldd", str(complex_dso)).splitlines():
         match = re.match(r"\s*(\S+) => (\S+) ", line)
@@ -60,7 +64,12 @@ def main() -> int:
             direct_dependencies.append(
                 {
                     "soname": name,
-                    **receipt(path, f"$SAGE_PREFIX/lib/{path.name}" if prefix in path.parents else str(path)),
+                    **receipt(
+                        path,
+                        f"$SAGE_PREFIX/lib/{path.name}"
+                        if prefix in path.parents
+                        else str(path),
+                    ),
                 }
             )
 
@@ -120,7 +129,9 @@ def main() -> int:
         "inputs": {
             "collectorPath": Path(__file__).relative_to(repo).as_posix(),
             "collectorSha256": sha256(Path(__file__)),
-            "sageJsCommit": command("git", "-C", str(repo), "rev-parse", "HEAD").strip(),
+            "sageJsCommit": command(
+                "git", "-C", str(repo), "rev-parse", "HEAD"
+            ).strip(),
         },
         "sagePackages": [
             package_version(prefix, "gmp"),
@@ -147,7 +158,8 @@ def main() -> int:
             "complexIntervalFieldAbsent": "ComplexIntervalField" not in source_text,
             "nativeRealIsMpfrPoint": "mpfr_t value" in native_text,
             "nativeComplexIsMpcPoint": "mpc_t value" in native_text,
-            "pointConstructionUsesRoundToNearest": "mpfr_set_str(real->value, text, 10, MPFR_RNDN)" in floating_text,
+            "pointConstructionUsesRoundToNearest": "mpfr_set_str(real->value, text, 10, MPFR_RNDN)"
+            in floating_text,
             "adapterIncludesArb": "#include <flint/arb.h>" in floating_text,
             "adapterIncludesAcb": "#include <flint/acb.h>" in floating_text,
             "publicIntervalBackendMethods": [],

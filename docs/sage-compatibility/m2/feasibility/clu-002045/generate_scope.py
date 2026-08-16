@@ -27,9 +27,11 @@ def sha256(data: bytes) -> str:
 
 def jsonl(path: Path) -> Iterable[dict[str, Any]]:
     opener = gzip.open if path.suffix == ".gz" else path.open
-    with opener(path, "rt", encoding="utf-8") if path.suffix == ".gz" else opener(
-        "rt", encoding="utf-8"
-    ) as stream:
+    with (
+        opener(path, "rt", encoding="utf-8")
+        if path.suffix == ".gz"
+        else opener("rt", encoding="utf-8") as stream
+    ):
         for line in stream:
             yield json.loads(line)
 
@@ -242,12 +244,17 @@ def main() -> int:
     parser.add_argument(
         "--repo-root", type=Path, default=Path(__file__).resolve().parents[5]
     )
-    parser.add_argument("--output", type=Path, default=Path(__file__).with_name("scope.json"))
+    parser.add_argument(
+        "--output", type=Path, default=Path(__file__).with_name("scope.json")
+    )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     output = json.dumps(generate(args.repo_root.resolve()), indent=2) + "\n"
     if args.check:
-        if not args.output.is_file() or args.output.read_text(encoding="utf-8") != output:
+        if (
+            not args.output.is_file()
+            or args.output.read_text(encoding="utf-8") != output
+        ):
             raise SystemExit(f"stale scope receipt: {args.output}")
     else:
         args.output.write_text(output, encoding="utf-8")
