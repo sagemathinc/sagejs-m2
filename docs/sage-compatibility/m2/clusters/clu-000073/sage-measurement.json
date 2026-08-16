@@ -1,0 +1,199 @@
+{
+  "artifactKind": "sagejs-conway-sage-measurement",
+  "caps": {
+    "ladderLimits": [
+      1,
+      100,
+      1000,
+      10000,
+      47090
+    ],
+    "lookupRounds": 20000,
+    "workerCount": 3,
+    "workerTimeoutSeconds": 30
+  },
+  "cases": [
+    {
+      "cpuNanoseconds": 192664816,
+      "id": "cold-load",
+      "maxRssKilobytesAfter": 45316,
+      "maxRssKilobytesBefore": 20332,
+      "result": {
+        "canonicalDigest": null,
+        "dictInMapping": {
+          "assignmentError": "'DictInMapping' object does not support item assignment",
+          "firstKey": 0,
+          "lengthAfterSourceMutation": 1,
+          "reprAfterSourceMutation": "{0: 1}",
+          "value": 1
+        },
+        "ladder": [],
+        "lookupAccumulator": 0,
+        "lookupCount": 0,
+        "missingError": "Conway polynomial over F_97 of degree 128 not in database.",
+        "primeCount": 10453,
+        "recordCount": 47090,
+        "representative": {
+          "firstSortedKey": [
+            2,
+            1
+          ],
+          "hasP60821n5": false,
+          "hasP97n12": true,
+          "length": 47090,
+          "missingDegrees": [],
+          "p3n21": [
+            1,
+            2,
+            0,
+            2,
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "p60821Degrees": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "p60859": {
+            "1": [
+              60856,
+              1
+            ],
+            "2": [
+              3,
+              60854,
+              1
+            ],
+            "3": [
+              60856,
+              8,
+              0,
+              1
+            ],
+            "4": [
+              3,
+              32881,
+              3,
+              0,
+              1
+            ]
+          },
+          "p60869n3": [
+            60867,
+            2,
+            0,
+            1
+          ],
+          "pickleRoundtripEqual": true,
+          "primesContain10000019": false,
+          "primesContain2": true,
+          "repr": "Frank L\u00fcbeck's database of Conway polynomials"
+        }
+      },
+      "resultSha256": "52945dfc35e2083f6b95da9223da4e7d0f6a1c3a11797a6a523730c97c96da19",
+      "status": "passed",
+      "wallNanoseconds": 192658867
+    },
+    {
+      "cpuNanoseconds": 125514051,
+      "id": "warm-lookups",
+      "maxRssKilobytesAfter": 32808,
+      "maxRssKilobytesBefore": 20332,
+      "result": {
+        "canonicalDigest": null,
+        "dictInMapping": null,
+        "ladder": [],
+        "lookupAccumulator": 440176000,
+        "lookupCount": 20000,
+        "lookupNanoseconds": 8508310,
+        "missingError": null,
+        "primeCount": 10453,
+        "recordCount": 47090,
+        "representative": null
+      },
+      "resultSha256": "5d33bb37629333ad19aaa0cb233657c3f3c69ad229616d86cee45118b732405f",
+      "status": "passed",
+      "wallNanoseconds": 125509139
+    },
+    {
+      "cpuNanoseconds": 208581300,
+      "id": "full-scan",
+      "maxRssKilobytesAfter": 34308,
+      "maxRssKilobytesBefore": 20332,
+      "result": {
+        "canonicalDigest": "c4548b660375b0a465a1be20dceac7a3b5c8d7c9df5e04f5beab991c8f73cb23",
+        "dictInMapping": null,
+        "ladder": [
+          {
+            "coefficients": 2,
+            "prefixSha256": "edea45fd4a30c821a35864dfbe7d89c24be92887f8250ac92dc6b4c85314055a",
+            "records": 1
+          },
+          {
+            "coefficients": 5170,
+            "prefixSha256": "47526be290dea909b0bd10f7ea25552aab10428d26332130e94684e96d8d580f",
+            "records": 100
+          },
+          {
+            "coefficients": 72050,
+            "prefixSha256": "094bad2114b6b8269d5243bf3fa7d12e3d6dea31a7096980de022398ed86254c",
+            "records": 1000
+          },
+          {
+            "coefficients": 136334,
+            "prefixSha256": "9a76f9ccc1b143c95a9e17a551b5b09284f306a3251be368935a979213c82ea4",
+            "records": 10000
+          },
+          {
+            "coefficients": 266767,
+            "prefixSha256": "c4548b660375b0a465a1be20dceac7a3b5c8d7c9df5e04f5beab991c8f73cb23",
+            "records": 47090
+          }
+        ],
+        "lookupAccumulator": 0,
+        "lookupCount": 0,
+        "missingError": null,
+        "primeCount": 10453,
+        "recordCount": 47090,
+        "representative": null
+      },
+      "resultSha256": "ae0e8ac540c1bc0cfa70e53501b18aa315ccb57c160164799d332501e3a8612e",
+      "status": "passed",
+      "wallNanoseconds": 208597818
+    }
+  ],
+  "clusterId": "clu-000073",
+  "gates": {
+    "allWorkersPassed": true,
+    "ladderIsComplete": true,
+    "noWorkerExceededCap": true,
+    "recordCountIs47090": true
+  },
+  "runtime": {
+    "executable": "/home/user/opt/sage-10.9/bin/python",
+    "machine": "x86_64",
+    "platform": "Linux",
+    "pythonVersion": "3.12.13",
+    "sageVersion": "10.9"
+  },
+  "schemaVersion": 1,
+  "totalControllerWallNanoseconds": 683575092
+}

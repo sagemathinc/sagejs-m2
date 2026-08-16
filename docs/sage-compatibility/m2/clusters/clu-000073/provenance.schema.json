@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sagejs-conway-upstream-provenance-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "package", "data", "license", "integrityGates"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-conway-upstream-provenance" },
+    "clusterId": { "const": "clu-000073" },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distribution", "version", "pythonModule", "repository", "tag", "tagCommit", "requiresPython", "moduleBytes", "moduleSha256"],
+      "properties": {
+        "distribution": { "const": "conway-polynomials" },
+        "version": { "const": "0.10" },
+        "pythonModule": { "const": "conway_polynomials" },
+        "repository": { "const": "https://github.com/sagemath/conway-polynomials" },
+        "tag": { "const": "0.10" },
+        "tagCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "requiresPython": { "type": "string", "minLength": 1 },
+        "moduleBytes": { "type": "integer", "minimum": 1 },
+        "moduleSha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "gitBlobOid", "compressedFormat", "compressedBytes", "compressedSha256", "uncompressedBytes", "uncompressedSha256", "primeCount", "recordCount", "coefficientCount", "minimumPrime", "maximumPrime"],
+      "properties": {
+        "resource": { "const": "src/conway_polynomials/CPimport.txt" },
+        "gitBlobOid": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "compressedFormat": { "const": "xz" },
+        "compressedBytes": { "const": 194476 },
+        "compressedSha256": { "$ref": "#/$defs/sha256" },
+        "uncompressedBytes": { "const": 1328858 },
+        "uncompressedSha256": { "$ref": "#/$defs/sha256" },
+        "primeCount": { "const": 10453 },
+        "recordCount": { "const": 47090 },
+        "coefficientCount": { "type": "integer", "minimum": 47090 },
+        "minimumPrime": { "const": 2 },
+        "maximumPrime": { "const": 109987 }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["upstreamSpdx", "sageJsSpdx", "compatibleBySelectingVersion3", "copyingBytes", "copyingSha256", "licenseBytes", "licenseSha256", "redistributionRequirements"],
+      "properties": {
+        "upstreamSpdx": { "const": "GPL-3.0-or-later" },
+        "sageJsSpdx": { "const": "GPL-3.0-only" },
+        "compatibleBySelectingVersion3": { "const": true },
+        "copyingBytes": { "const": 739 },
+        "copyingSha256": { "$ref": "#/$defs/sha256" },
+        "licenseBytes": { "const": 35149 },
+        "licenseSha256": { "$ref": "#/$defs/sha256" },
+        "redistributionRequirements": { "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": { "type": "string", "minLength": 20 } }
+      }
+    },
+    "integrityGates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versionIsPinned", "recordCountIs47090", "sourceDataMatchesTag", "copyingMatchesTag"],
+      "properties": {
+        "versionIsPinned": { "const": true },
+        "recordCountIs47090": { "const": true },
+        "sourceDataMatchesTag": { "const": true },
+        "copyingMatchesTag": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

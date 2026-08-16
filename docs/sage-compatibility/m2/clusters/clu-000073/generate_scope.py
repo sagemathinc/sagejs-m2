@@ -47,9 +47,7 @@ def file_receipt(path: Path) -> dict[str, Any]:
 
 
 def generate() -> dict[str, Any]:
-    workflows = read_jsonl_gz(
-        [M2_GENERATED / "workflows/pilot-workflows.jsonl.gz"]
-    )
+    workflows = read_jsonl_gz([M2_GENERATED / "workflows/pilot-workflows.jsonl.gz"])
     workflow = only(
         (row for row in workflows if row.get("clusterId") == CLUSTER_ID),
         "selected workflow",
@@ -92,9 +90,7 @@ def generate() -> dict[str, Any]:
     if reviewed_assignments != set(selected_occurrence_ids):
         raise RuntimeError("reviewed cluster assignments do not match operations")
 
-    source_candidates = read_jsonl_gz(
-        [GENERATED / "public-symbol-candidates.jsonl"]
-    )
+    source_candidates = read_jsonl_gz([GENERATED / "public-symbol-candidates.jsonl"])
     source = only(
         (row for row in source_candidates if row.get("path") == SOURCE_PATH),
         "source record",
@@ -110,9 +106,7 @@ def generate() -> dict[str, Any]:
     if static_clues or workflow["historicalProvidersInCluster"]:
         raise RuntimeError("unexpected provider clue in Conway source")
 
-    traces = read_jsonl_gz(
-        [M2_GENERATED / "traces/workflow-results.jsonl.gz"]
-    )
+    traces = read_jsonl_gz([M2_GENERATED / "traces/workflow-results.jsonl.gz"])
     trace = only(
         (row for row in traces if row.get("clusterId") == CLUSTER_ID),
         "workflow trace",
