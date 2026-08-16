@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
+  "clusterId": "clu-005817",
+  "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
+  "dispositionCandidate": "bounded-feasibility",
+  "reviewState": "candidate-awaiting-independent-review",
+  "semanticBoundary": {
+    "decision": "retain-reviewed-cluster",
+    "rationale": "All 28 public symbols share Sage's canonical graph-generator module and namespace contract, while their implementations divide into finite constructive families with shared Graph, data, finite-field, and publication prerequisites."
+  },
+  "providerPolicy": {
+    "historicalGapClues": 127,
+    "exactSelectedGapClues": 4,
+    "neighborScipyClues": 2,
+    "focusedNativeDisposition": "zero covered calls after selected token; 35328 GAP, 11 PARI, and 4 Singular initialization calls",
+    "qualification": "The ELF collector does not negate the selected AffineOrthogonalPolarGraph source's direct libgap dependency; GAP remains an offline oracle only and must be replaced by ordinary Python finite quadratic-form construction.",
+    "runtimeDecision": "GAP, PARI, Singular, Maxima, SciPy, Sage subprocesses, and whole-CAS fallbacks are forbidden for the delivered selected surface."
+  },
+  "effort": {
+    "implementationStatus": "blocked on unclaimed canonical modules, publication, data, binary-tree, Furer-gadget, and provider-free finite-geometry prerequisites",
+    "estimateBasis": "Source inspection, complete representative oracle, deterministic size ladders, existing Sage.js graph/finite-field capability audit, and six finite work packages."
+  },
+  "workPackages": [
+    {
+      "id": "wp-005817-canonical-core",
+      "kind": "shared-prerequisite",
+      "dependsOn": [],
+      "publicNames": [],
+      "effortBandPersonDays": [5, 8],
+      "deliverable": "Claim and publish the eight canonical generator modules, preserve function identity/signatures and the graphs namespace, and define immutable/result-shape conventions over the existing Graph core.",
+      "oracleAndInvariants": "Pinned signature/module/qualname fixtures, canonical import identity, namespace identity, Graph structural invariants, and mutable/immutable behavior.",
+      "benchmarkLadder": "Canonical import and construction dispatch counts [1, 100, 10000, 100000], two warmups and seven repetitions.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python on Linux x64, Linux arm64, native Windows x64, and macOS arm64; the same dynamic implementation is the fallback."
+    },
+    {
+      "id": "wp-005817-constructive-families",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-005817-canonical-core"],
+      "publicNames": [
+        "sage.graphs.generators.basic.BullGraph",
+        "sage.graphs.generators.basic.ButterflyGraph",
+        "sage.graphs.generators.chessboard.BishopGraph",
+        "sage.graphs.generators.chessboard.ChessboardGraphGenerator",
+        "sage.graphs.generators.families.AztecDiamondGraph",
+        "sage.graphs.generators.families.BarbellGraph",
+        "sage.graphs.generators.families.BiwheelGraph",
+        "sage.graphs.generators.families.BubbleSortGraph",
+        "sage.graphs.generators.families.CaiFurerImmermanGraph",
+        "sage.graphs.generators.trees.BalancedTree",
+        "sage.graphs.generators.trees.Caterpillar"
+      ],
+      "effortBandPersonDays": [10, 16],
+      "deliverable": "Eleven elementary, chessboard, tree, permutation, and CFI constructors with exact vertices, edges, positions, names, errors, and tuple-valued partition results.",
+      "oracleAndInvariants": "Exact structural hashes plus handshake, tree, permutation-adjacency, chess-move, CFI partition, connected-component, and deterministic labeling invariants.",
+      "benchmarkLadder": "Aztec, chessboard, balanced-tree, and bubble-sort ladders through 2112, 256, 8191, and 720 vertices, with invariant checks before timing.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 4 GiB scratch, 900 seconds per largest platform case.",
+      "platformAndFallback": "Ordinary Python primary and fallback on Linux x64, Linux arm64, native Windows x64, and macOS arm64; no provider path."
+    },
+    {
+      "id": "wp-005817-fixed-reference-graphs",
+      "kind": "selected-operations",
+      "dependsOn": ["wp-005817-canonical-core"],
+      "publicNames": [
+        "sage.graphs.generators.smallgraphs.Balaban10Cage",
+        "sage.graphs.generators.smallgraphs.Balaban11Cage",
+        "sage.graphs.generators.smallgraphs.BidiakisCube",
+        "sage.graphs.generators.smallgraphs.BiggsSmithGraph",
+        "sage.graphs.generators.smallgraphs.BlanusaFirstSnarkGraph",
+        "sage.graphs.generators.smallgraphs.BlanusaSecondSnarkGraph",
+        "sage.graphs.generators.smallgraphs.BrinkmannGraph",
+        "sage.graphs.generators.smallgraphs.BuckyBall",
+        "sage.graphs.generators.smallgraphs.Cell120",
+        "sage.graphs.generators.smallgraphs.Cell600"
+      ],
+      "effortBandPersonDays": [8, 14],
+      "deliverable": "Ten fixed named graphs with reviewed compact construction/reference data, exact embeddings where public, and provenance/license records.",
+      "oracleAndInvariants": "Exact edge/vertex hashes plus order, size, regularity, girth/cage, snark, and polytope incidence certificates against Sage 10.9.",
+      "benchmarkLadder": "Full fixed corpus [1, 10, 100, 1000] repeated construction batches, two warmups and seven repetitions.",
+      "resourceEnvelope": "4 CPUs, 4 GiB RSS, 2 GiB scratch, 600 seconds per platform job.",
+      "platformAndFallback": "Source-identical ordinary Python/data on Linux x64, Linux arm64, native Windows x64, and macOS arm64; checked-in bounded data is the fallback."
+    },
+    {
+      "id": "wp-005817-algebraic-geometries",
+      "kind": "selected-operations-and-provider-replacement",
+      "dependsOn": ["wp-005817-canonical-core"],
+      "publicNames": [
+        "sage.graphs.generators.classical_geometries.AffineOrthogonalPolarGraph",
+        "sage.graphs.generators.classical_geometries.AhrensSzekeresGeneralizedQuadrangleGraph",
+        "sage.graphs.generators.families.chang_graphs",
+        "sage.graphs.generators.smallgraphs.BrouwerHaemersGraph",
+        "sage.graphs.generators.smallgraphs.CameronGraph"
+      ],
+      "effortBandPersonDays": [18, 30],
+      "deliverable": "Five algebraic graphs with provider-free finite-field quadratic forms, exact switching/incidence constructions, and no GAP runtime.",
+      "oracleAndInvariants": "Pinned hashes and strongly-regular parameter certificates; quadratic-form type, finite-field basis independence, switching preservation, and cross-constructor isomorphism oracles.",
+      "benchmarkLadder": "Ahrens-Szekeres q=[3,5,7,9] plus affine dimensions/fields and switching sizes, with exact invariants before five or seven timings.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch, 1800 seconds per largest platform case.",
+      "platformAndFallback": "Ordinary CPython-parseable finite-field/graph code on Linux x64, Linux arm64, native Windows x64, and macOS arm64; GAP is offline oracle only and no whole-CAS fallback is allowed."
+    },
+    {
+      "id": "wp-005817-data-and-contour",
+      "kind": "selected-operations-and-data",
+      "dependsOn": ["wp-005817-canonical-core"],
+      "publicNames": [
+        "sage.graphs.generators.random.blossoming_contour",
+        "sage.graphs.generators.world_map.AfricaMap"
+      ],
+      "effortBandPersonDays": [5, 8],
+      "deliverable": "Seeded binary-tree blossoming contour semantics and reviewed Africa adjacency/metadata for both supported year/continental modes.",
+      "oracleAndInvariants": "Contour length/bud/leaf/index invariants and seed replay; map country set, adjacency symmetry, components, year deltas, and metadata provenance.",
+      "benchmarkLadder": "Binary-tree node counts [1,10,100,1000] and Africa mode/year matrix, with deterministic digests before timing.",
+      "resourceEnvelope": "2 CPUs, 2 GiB RSS, 1 GiB scratch, 300 seconds per platform job.",
+      "platformAndFallback": "Ordinary Python and bounded checked-in data on Linux x64, Linux arm64, native Windows x64, and macOS arm64; no SciPy or provider fallback."
+    },
+    {
+      "id": "wp-005817-integration",
+      "kind": "integration-acceptance",
+      "dependsOn": [
+        "wp-005817-constructive-families",
+        "wp-005817-fixed-reference-graphs",
+        "wp-005817-algebraic-geometries",
+        "wp-005817-data-and-contour"
+      ],
+      "publicNames": [],
+      "effortBandPersonDays": [5, 8],
+      "deliverable": "Close all 28 operations/occurrences, canonical imports, strict-source ownership, provider audit, documentation, and four-platform receipts.",
+      "oracleAndInvariants": "Full frozen Sage differential corpus, fixed-seed replay, exact package certificates, public identity tests, and fail-closed provider scan.",
+      "benchmarkLadder": "Full selected corpus batches [1,28,280,2800] plus every package maximum, two warmups and seven repetitions.",
+      "resourceEnvelope": "8 CPUs, 8 GiB RSS, 8 GiB scratch/evidence, 1800 seconds per platform job.",
+      "platformAndFallback": "Required acceptance on Linux x64, Linux arm64, native Windows x64, and macOS arm64; dynamic ordinary Python is the only fallback and WSL, MSYS2, MinGW, whole-CAS, and network routes are excluded."
+    }
+  ]
+}
