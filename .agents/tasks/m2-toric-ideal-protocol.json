@@ -4,7 +4,7 @@
   "id": "m2-toric-ideal-protocol",
   "title": "M2 toric ideal protocol calibrated pilot",
   "lane": "arithmetic-algebra",
-  "status": "active",
+  "status": "review",
   "owner": "user",
   "objective": "Resolve all 17 operations and 108 occurrences in frozen cluster clu-001790 with exact Sage 10.9 semantic/provider/resource evidence and either a complete portable implementation or independently reviewed bounded feasibility",
   "base_commit": "9612e32268f0a462113ba91cf3f9d02a6cac0287",
@@ -55,11 +55,50 @@
       "commit": "7339e29965ca0a22a5e871b71f419cc5f5cb690a",
       "workspace_fingerprint": "e7bd8b62a0ce38f587eb6f3e98ad429919d86f085d01167c793cf9dce4085824",
       "platform": "linux-x64"
+    },
+    {
+      "command": "python -m unittest docs/sage-compatibility/m2/feasibility/clu-001790/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 10.071,
+      "started_at": "2026-08-16T20:00:50.642Z",
+      "commit": "d9baf9ac67f8e0d1a3ed152fcadddc0965b8ae4e",
+      "workspace_fingerprint": "22177853515622464e9d36b4fa08a0319d333baf5ff99ac754c16fc87e62ee7d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.856,
+      "started_at": "2026-08-16T20:01:07.844Z",
+      "commit": "d9baf9ac67f8e0d1a3ed152fcadddc0965b8ae4e",
+      "workspace_fingerprint": "22177853515622464e9d36b4fa08a0319d333baf5ff99ac754c16fc87e62ee7d",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 842.432,
+      "started_at": "2026-08-16T20:01:37.961Z",
+      "commit": "d9baf9ac67f8e0d1a3ed152fcadddc0965b8ae4e",
+      "workspace_fingerprint": "22177853515622464e9d36b4fa08a0319d333baf5ff99ac754c16fc87e62ee7d",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently approved bounded feasibility for clu-001790: exact 17-operation/108-occurrence authority, complete Sage 10.9 oracle and selected replay, qualified provider/process evidence, seven invariant benchmarks, exact Sage.js prerequisite audit, and a closed seven-package 151-269 person-day plan with four-platform ordinary-Python fallback contracts.",
+    "risks": [
+      "Implementation receipts remain pending on Linux x64, Linux arm64, native Windows x64, and macOS arm64 because this lane delivers feasibility evidence, not runtime code.",
+      "The native symbol frame covers GAP, PARI, and Singular only; Python and internal-library boundaries outside that frame remain qualified.",
+      "Process phase attribution uses initialization-baseline subtraction and is not per-example callsite proof; two PALP and two shell executions remain measured replacement requirements.",
+      "Sage benchmark timings have no Sage.js implementation comparison and are informational baselines only."
+    ],
+    "next_steps": [
+      "Integrate the immutable branch range without squashing away the independent review receipt.",
+      "If implementation is funded, claim runtime paths and execute the seven closed packages in dependency order, preserving the exact 108-example oracle and provider/process bans.",
+      "Require source-identical ordinary Python fallback and fresh receipts on all four native platforms before any implementation disposition is accepted."
+    ]
   }
 }
