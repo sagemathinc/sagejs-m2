@@ -4,9 +4,9 @@
 
 Sage is a decades-long system built by hundreds of contributors. The frozen
 10.9 source has 78 reference areas, 2,361 documented module targets, 2,999
-Python/Cython implementation files, and over 435,000 `sage:` prompt lines in
-the main `src/sage` Python/Cython corpus. A flat function list would obscure
-both the enormous parallel surface and a small number of hard dependencies.
+Python/Cython implementation files, and 455,260 `sage:` prompt lines across
+the tracked source frame. A flat function list would obscure both the enormous
+parallel surface and a small number of hard dependencies.
 
 The unusually favorable part of this program is that mathematical work is
 observable. The goal of a cluster can be expressed by functions, examples,
@@ -64,7 +64,18 @@ PARI, Singular, GAP, and Maxima remain pinned offline oracles, benchmark
 competitors, and readable sources only. Their historical seams define concrete
 replacement programs: class groups and Galois groups, Groebner and module
 algorithms, broad finite-group algorithms, and symbolic calculus rules must be
-implemented over unified Sage.js-owned representations.
+supplied by Sage.js-owned implementations or eligible focused libraries over
+unified Sage.js-owned representations. A strong library implementation is a
+solution; a bridge to a second complete computer-algebra system is not.
+
+This rule permits ambitious maintenance choices. A focused eclib fork that
+removes its PARI dependency is a valid candidate, as is contributing missing
+functionality upstream. Cortex Compute Engine should be evaluated
+algorithm-by-algorithm for symbolic integration and related expression
+clusters before those algorithms are reimplemented. FLINT, igraph, msolve,
+numpy-ts, and similar focused C/C++ or JavaScript libraries remain eligible
+when their complete transitive dependency graph, Windows support, ownership
+boundary, correctness, and performance satisfy the provider contract.
 
 ## Work that can run in parallel
 
@@ -78,9 +89,10 @@ Recommended lanes are deliberately narrower than the portfolio records:
 
 1. **Ledger and inventory:** Sphinx/module/symbol/doctest import, drift reports,
    current Sage.js mapping, and coverage views.
-2. **Historical backend tracer:** instrumented Sage executions that attribute
-   actual algorithms, optional packages, and data use per workflow and turn
-   every broad-CAS call into a replacement work item.
+2. **Backend attribution:** the completed M1 static census identifies lexical
+   historical-system and focused-library clues; M2 instrumented Sage
+   executions attribute actual algorithms, optional packages, and data use per
+   representative workflow and refine broad-CAS clues into replacement work.
 3. **Semantic spine:** parent/coercion/map/category contracts and cross-domain
    integration, owned by one lane.
 4. **Representations:** sparse exact matrix, polynomial/ideal, graph,
@@ -119,6 +131,7 @@ versioned.
 | Current Sage.js mapper | None | Public symbols/tests/providers/platforms mapped to generated Sage facts | Honest current-state and gap views |
 | Human ledger viewer | Seed JSON | Searchable/filterable capability, library/oracle, readiness, and dependency views derived directly from JSON | Review and prioritization by humans |
 | Workflow corpus and priority evidence | None | Representative research/teaching workflows with privacy-reviewed usage evidence | User-value scores and release milestones |
+| Static backend clue census | Pinned Sage tree and Sphinx frame | Content-hashed lexical clues, exact historical-reference lower bounds, provider summaries, and typed replacement queue | M2 trace targets and provider-risk review |
 | Dynamic Sage historical-backend tracer | Exact Sage 10.9 environment | Method-level backend/data/algorithm traces mapped to sources, publications, representations, certificates, benchmarks, and replacement tasks | Long-pole algorithm DAGs |
 | Object/coercion contract | None | Versioned minimal Parent/Element/Map/Homset/Action/coercion interfaces and cross-domain fixtures | Most domain implementation lanes |
 | Serialization/worker contract | Minimal scalar/domain vocabulary | Canonical Sage.js values, lifecycle, limits, cancellation, hashes, and capability discovery | Native tasks, browser workers, focused kernels, and data portability |
@@ -135,6 +148,29 @@ plausible. After they stabilize and integration automation is measured, 10–18
 implementation/review lanes are a reasonable initial operating range. Larger
 agent counts should expand independent cluster coverage and independent review,
 not create multiple owners for the same semantic spine.
+
+### M1 dependency and parallelization result
+
+M1 reviewed 5,893 clusters and one concrete representative for 27 of the 28
+portfolio dependency seeds. The remaining interfaces/distribution to
+language/runtime seed was explicitly omitted because no single reviewed
+runtime cluster and provider expressed it honestly. The emitted graph has 7
+semantic, 6 representation, and 14 algorithm edges over 39 endpoint clusters.
+Tarjan analysis yields 5,893 singleton SCCs, no cyclic serial blockers, and
+three prerequisite-first layers containing 5,867, 19, and 7 clusters.
+
+That result confirms a very broad immediately claimable survey surface, but it
+does not establish that 5,867 implementation tasks are independent. The M1
+graph intentionally contains reviewed representative contracts rather than an
+inferred portfolio cross product. Missing edges mean “not established in M1,”
+not “no dependency.” The global object/coercion, namespace/registry, and
+serialization/worker contracts remain the shared serial spine. Within each
+domain, the polynomial, sparse-matrix, expression, permutation/group, and
+polyhedron representations are the main fan-out blockers; class/unit and
+Galois-group algorithms, Groebner/module algorithms, broad finite-group
+algorithms, and symbolic calculus remain the deepest algorithmic long poles.
+M2 tracing and the calibrated pilot must turn this structural lower bound into
+a realistic implementation DAG and measured concurrency forecast.
 
 ## Performance as a first-class contract
 
@@ -171,23 +207,48 @@ crossings, sparse/dense cases, and each long pole so estimates reflect reality.
 
 ### M1 — exhaustive generated census
 
-Current checkpoint: generator v1 has frozen and content-hashed all reference
-areas, documented module targets, tracked `src/sage` files, lexical public
-symbol candidates, doctest prompt locations, complete package Git-tree
-evidence, and the static recursive `all.py` export graph at the pinned Sage
-commit. The package frame assigns 5,761 entries to typed package roots and
-retains all ten entries outside those roots in a separate unassigned artifact,
-so its 5,771 tracked paths reconcile exactly. These are inventory inputs, not
-reviewed capability records. Static exports now have a content-hashed Linux
-runtime validation receipt, with conditional platform variants kept explicit.
-The Sage-native parser now reconciles the complete Git-tree doctest frame into
-content-hashed examples, directives, and coverage records with zero extraction
-failures. The frozen Sage.js mapper separately records its declared/candidate surface,
-all tracked test sources, provider/build declarations, and non-semantic joins
-to Sage while rejecting forbidden whole-CAS dependencies. Provider tracing,
-cluster
-assignment, SCC generation, and the independent sample error estimate remain
-open before M1 can exit.
+Current checkpoint: the census, reviewed cluster partition, sparse dependency
+schedule, static backend attribution, drift tooling, and human viewer are
+complete. The final predeclared acceptance audit remains open before M1 can
+exit.
+
+The base generator froze and content-hashed all 78 reference areas, 2,361
+documented module targets, 4,180 tracked `src/sage` files, 13,549 lexical
+public-symbol candidates, complete package Git-tree evidence, and the static
+recursive `all.py` export graph at the pinned Sage commit. The package frame
+assigns 5,761 entries to typed package roots and retains all ten entries
+outside those roots separately, so all 5,771 tracked paths reconcile exactly.
+Static exports have a content-hashed Linux runtime validation receipt, with
+conditional platform variants kept explicit. The frozen Sage.js mapper records
+its declared/candidate surface, every tracked test source, provider/build
+declarations, and non-semantic joins to Sage while rejecting forbidden
+whole-CAS dependencies.
+
+The Sage-native parser reconciles 4,308 eligible Git blobs into 448,828
+examples and 5,683 directives with zero extraction failures. Its coverage
+frame accounts for all 455,260 Sage prompt lines. The Sphinx frame covers all
+2,361 module directives and records 43,857 Python-domain object occurrences
+from 42,158 registrations. That object census is runtime-scoped: 31,615 of
+32,687 comparable definition sources match the pinned tree, while 29 worker
+modules and 264 autodoc imports failed and remain explicit evidence.
+
+The reviewed cluster layer covers all 492,685 Sphinx/doctest occurrences as
+103,344 canonical operations in 5,893 clusters: 488,619 occurrences are
+assigned to clusters, 4,066 have typed unresolved decisions, and none are
+unreviewed or orphaned. Twenty-seven reviewed hard dependencies yield 5,893
+singleton SCCs, zero cyclic serial blockers, and schedule layers of 5,867, 19,
+and 7. These are sparse representative edges and do not prove that unlinked
+clusters are implementation-independent.
+
+Static backend attribution records 6,326 conservative lexical clues in 1,081
+files—2,836 for PARI, Singular, GAP, or Maxima and 3,490 for focused
+libraries—and produces 79 replacement work items. It preserves literal
+reference lower bounds of 313 PARI/GP, 160 Singular, 194 GAP, and 21 Maxima
+files. This is not dynamic or transitive call attribution; representative
+runtime tracing is an M2 deliverable. The package decision layer covers all
+437 manifests, rejects the five whole-system package records, blocks all 24
+current forbidden dependency paths, and leaves every unproved license,
+platform, taxonomy, and final route field visibly unresolved.
 
 - Classify 78/78 reference areas and connect 2,361/2,361 documented module
   targets to source records.
@@ -217,6 +278,11 @@ open before M1 can exit.
 - Ship and test deterministic drift tooling. Until a later Sage stable release
   exists, record the release comparison as not applicable; never fabricate a
   nonempty report or move the baseline silently.
+- Complete the immutable independent acceptance round declared by
+  `audit-plan.json`. Exact-frame reconciliation, all independent sample
+  judgments, zero critical defects, root-cause repair of every observed
+  defect, and the predeclared simultaneous error bounds must pass before M1 is
+  an accepted planning authority.
 
 ### M2 — six-week calibrated pilot
 

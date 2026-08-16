@@ -46,6 +46,34 @@ function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
+async function verifyExternalArtifactSet(label, set) {
+  const directory = resolve(root, "generated/sage-10.9", set.directory);
+  const manifestContent = await readFile(resolve(directory, set.receipt.name));
+  assert(manifestContent.byteLength === set.receipt.bytes, `${label}: manifest byte count drift`);
+  assert(sha256(manifestContent) === set.receipt.sha256, `${label}: manifest digest drift`);
+  unique(set.artifacts.map(({ name }) => name), `${label} artifact names`);
+  for (const artifact of set.artifacts) {
+    const content = await readFile(resolve(directory, artifact.name));
+    if (artifact.compressedBytes !== undefined) {
+      assert(content.byteLength === artifact.compressedBytes, `${label}/${artifact.name}: compressed byte count drift`);
+      assert(sha256(content) === artifact.compressedSha256, `${label}/${artifact.name}: compressed hash drift`);
+      const decompressed = gunzipSync(content);
+      assert(decompressed.byteLength === artifact.uncompressedBytes, `${label}/${artifact.name}: uncompressed byte count drift`);
+      assert(sha256(decompressed) === artifact.uncompressedSha256, `${label}/${artifact.name}: uncompressed hash drift`);
+      const rows = decompressed.toString("utf8").trimEnd().split("\n").filter(Boolean).length;
+      assert(rows === artifact.rows, `${label}/${artifact.name}: row count drift`);
+    } else {
+      assert(content.byteLength === artifact.bytes, `${label}/${artifact.name}: byte count drift`);
+      assert(sha256(content) === artifact.sha256, `${label}/${artifact.name}: hash drift`);
+      if (artifact.rows !== undefined) {
+        const lines = content.toString("utf8").trimEnd().split("\n");
+        const rows = artifact.format === "json" ? 1 : artifact.format === "markdown" ? lines.length : lines.filter(Boolean).length;
+        assert(rows === artifact.rows, `${label}/${artifact.name}: row count drift`);
+      }
+    }
+  }
+}
+
 assert(baseline.schemaVersion === 1, "baseline schemaVersion must be 1");
 assert(baseline.sage.version === "10.9", "baseline must pin Sage 10.9");
 assert(baseline.sage.sourceCommit === "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50", "unexpected Sage source commit");
@@ -60,6 +88,27 @@ assert(Object.values(baseline.sagejs.nativeExports.dispositions).reduce((a, b) =
 assert(m1.schemaVersion === 1, "M1 manifest schemaVersion must be 1");
 assert(m1.generatorVersion === 1, "unexpected M1 generator version");
 assert(m1.sageCommit === baseline.sage.sourceCommit, "M1 and baseline Sage commits differ");
+const toolingPaths = new Map([
+  ["m1-audit-tool", { path: "m1-audit/audit-m1.mjs", version: 2 }],
+  ["m1-backend-attribution-extractor", { path: "backend-attribution/extract.py", version: 1 }],
+  ["m1-cluster-generator", { path: "cluster-m1.mjs", version: 1 }],
+  ["m1-export-extractor", { path: "extract-m1-exports.py", version: 1 }],
+  ["m1-independent-frame-generator", { path: "m1-audit/independent-frames/generate.py", version: 1 }],
+  ["m1-native-doctest-extractor", { path: "extract-m1-doctests.py", version: 1 }],
+  ["m1-package-decision-generator", { path: "generate-m1-package-decisions.mjs", version: 1 }],
+  ["m1-package-extractor", { path: "extract-m1-packages.mjs", version: 1 }],
+  ["m1-root-generator", { path: "generate-m1.mjs", version: 1 }],
+  ["m1-sagejs-mapper", { path: "extract-m1-sagejs.mjs", version: 1 }],
+  ["m1-sphinx-extractor", { path: "extract-m1-sphinx.py", version: 1 }],
+]);
+unique(m1.toolingContracts.map(({ id }) => id), "M1 tooling contract IDs");
+assert(m1.toolingContracts.length === toolingPaths.size, "M1 tooling contract set is incomplete");
+for (const tool of m1.toolingContracts) {
+  assert(toolingPaths.has(tool.id), `${tool.id}: unknown tooling contract`);
+  const expected = toolingPaths.get(tool.id);
+  assert(tool.version === expected.version, `${tool.id}: unexpected tooling contract version`);
+  assert(sha256(await readFile(resolve(root, expected.path))) === tool.sha256, `${tool.id}: tooling source digest drift`);
+}
 assert(m1.counts.referenceAreas === 78, "unexpected generated reference-area count");
 assert(m1.counts.documentedModules === 2361, "unexpected generated documented-module count");
 assert(m1.counts.trackedSourceFiles === 4180, "unexpected generated source-file count");
@@ -77,6 +126,23 @@ assert(m1.counts.nativeDoctests.examples === 448828, "unexpected native doctest 
 assert(m1.counts.nativeDoctests.lexicalSagePromptLines === 455260, "unexpected lexical Sage prompt count");
 assert(m1.counts.nativeDoctests.nativePythonExamplePromptLines === 31, "native Python prompts must remain explicit");
 assert(m1.counts.nativeDoctests.failures === 0, "native doctest extraction failures must be zero");
+assert(m1.counts.sphinx.documentedModules === 2361, "Sphinx frame must cover every documented module");
+assert(m1.counts.sphinx.pythonDomainOccurrences === 43857, "unexpected Sphinx Python-domain occurrence count");
+const sphinxLimitation = m1.knownLimitations.find(({ scope }) => scope === "sphinx-public-symbol-frame");
+assert(sphinxLimitation.authority.includes("not a complete pinned-source public API"), "Sphinx scope must not claim pinned-source API completeness");
+assert(sphinxLimitation.failedWorkerModules === 29, "unexpected Sphinx worker-failure gap");
+assert(sphinxLimitation.importFailureOccurrences === 264, "unexpected Sphinx import-failure gap");
+assert(sphinxLimitation.definitionSourceMismatches === 1072, "unexpected Sphinx pinned-source mismatch count");
+assert(m1.counts.clusters.occurrences === 492685, "cluster inputs must cover the Sphinx and doctest frames");
+assert(m1.counts.clusters.reviewedClusters === 5893, "unexpected reviewed capability-cluster count");
+assert(m1.counts.clusters.unreviewedOccurrences === 0, "reviewed cluster frame contains unreviewed occurrences");
+assert(m1.counts.clusters.orphanOccurrences === 0, "reviewed cluster frame contains orphan occurrences");
+assert(m1.counts.clusters.hardDependencyEdges === 27, "unexpected reviewed hard-dependency edge count");
+assert(m1.counts.clusters.cyclicSerialBlockerSccs === 0, "reviewed dependency graph contains a serial blocker cycle");
+assert(m1.counts.backendAttribution.clues === 6326, "unexpected static backend clue count");
+assert(m1.counts.backendAttribution.replacementWorkItems === 79, "unexpected backend replacement queue count");
+assert(m1.counts.packageDecisions.packages === 437, "package decisions must cover every package manifest");
+assert(m1.counts.sagejsMapper.surface.total === 2245, "root snapshot Sage.js mapper receipt has the wrong surface count");
 assert(m1.counts.packageManifests === 437, "unexpected generated package count");
 assert(m1.counts.packageEvidence.treeEntries === 5771, "package evidence must cover the complete Git tree");
 assert(m1.counts.packageEvidence.treeSymlinks === 38, "package evidence must retain every symlink");
@@ -99,17 +165,29 @@ assert(m1.authority.explicitlyPending.length > 0, "M1 must expose incomplete cen
 assert(auditPlan.planId === "sagejs-m1-audit-v1", "unexpected M1 audit plan");
 assert(auditPlan.target.sageCommit === baseline.sage.sourceCommit, "audit plan and baseline Sage commits differ");
 assert(auditPlan.exactFrameReconciliations.length === 7, "M1 must reconcile all seven generated populations");
-assert(auditPlan.sample.maximumRecordsPerNonCensusPopulation === 492, "unexpected M1 sample size");
+assert(auditPlan.sample.populations === 8, "M1 audit Bonferroni correction must cover all eight populations");
+assert(auditPlan.sample.bonferroniAlphaPerPopulation === 0.00625, "unexpected M1 per-population alpha");
+assert(auditPlan.sample.maximumRecordsPerNonCensusPopulation === 505, "unexpected M1 sample size");
+assert(auditPlan.sample.zeroDefectMaterialUpperBoundAt505 < 0.01, "zero-defect M1 material-error bound must be below one percent");
 assert(auditPlan.sample.materialErrorAcceptance.includes("0.01"), "M1 material-error threshold must be below one percent");
 assert(auditPlan.sample.criticalErrorAcceptance === "zero", "critical M1 errors must fail closure");
 unique(m1.artifacts.map(({ name }) => name), "M1 artifact names");
+for (const { name } of m1.artifacts) {
+  assert(!name.startsWith("/") && !name.split("/").includes(".."), `${name}: artifact path must remain within the Sage snapshot`);
+}
 for (const artifact of m1.artifacts) {
   const content = await readFile(resolve(root, "generated/sage-10.9", artifact.name));
-  const text = content.toString("utf8");
-  const rows = text ? text.trimEnd().split("\n").length : 0;
   assert(content.byteLength === artifact.bytes, `${artifact.name}: byte count drift`);
-  assert(rows === artifact.rows, `${artifact.name}: row count drift`);
   assert(sha256(content) === artifact.sha256, `${artifact.name}: digest drift`);
+  const uncompressed = artifact.format === "jsonl-gzip" ? gunzipSync(content) : content;
+  if (artifact.uncompressedBytes !== undefined) {
+    assert(uncompressed.byteLength === artifact.uncompressedBytes, `${artifact.name}: uncompressed byte count drift`);
+    assert(sha256(uncompressed) === artifact.uncompressedSha256, `${artifact.name}: uncompressed digest drift`);
+  }
+  const rows = artifact.format === "json"
+    ? 1
+    : uncompressed.toString("utf8").trimEnd().split("\n").filter(Boolean).length;
+  assert(rows === artifact.rows, `${artifact.name}: row count drift`);
 }
 for (const artifact of m1.externalArtifactSets.nativeDoctests.artifacts) {
   const content = await readFile(resolve(root, "generated/sage-10.9/native-doctests", artifact.name));
@@ -120,6 +198,37 @@ for (const artifact of m1.externalArtifactSets.nativeDoctests.artifacts) {
   assert(sha256(decompressed) === artifact.uncompressedSha256, `${artifact.name}: uncompressed hash drift`);
   assert(decompressed.toString("utf8").trimEnd().split("\n").filter(Boolean).length === artifact.rows, `${artifact.name}: native doctest row count drift`);
 }
+keysExact(
+  m1.externalArtifactSets,
+  ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "packageDecisions", "sagejsMapper"],
+  "M1 external artifact sets",
+);
+const externalDirectories = {
+  nativeDoctests: "native-doctests",
+  sphinx: "sphinx",
+  clusters: "clusters",
+  backendAttribution: "backend-attribution",
+  packageDecisions: ".",
+  sagejsMapper: "../sagejs-950f0134",
+};
+for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution", "packageDecisions", "sagejsMapper"]) {
+  assert(m1.externalArtifactSets[name].directory === externalDirectories[name], `${name}: unexpected artifact-set directory`);
+  await verifyExternalArtifactSet(name, m1.externalArtifactSets[name]);
+}
+const rootArtifactNames = new Set(m1.artifacts.map(({ name }) => name));
+for (const name of ["nativeDoctests", "sphinx", "clusters", "backendAttribution"]) {
+  const set = m1.externalArtifactSets[name];
+  for (const artifact of set.artifacts) {
+    assert(rootArtifactNames.has(`${set.directory}/${artifact.name}`), `${name}/${artifact.name}: missing root manifest binding`);
+  }
+  assert(rootArtifactNames.has(`${set.directory}/${set.receipt.name}`), `${name}: missing root manifest receipt binding`);
+}
+assert(rootArtifactNames.has("package-decisions.seed.jsonl"), "package decisions are missing from the root artifact frame");
+assert(rootArtifactNames.has("package-decisions.summary.json"), "package decision receipt is missing from the root artifact frame");
+const packageDecisionSummary = await json("generated/sage-10.9/package-decisions.summary.json");
+assert(packageDecisionSummary.acceptanceInvariants.exactPackageCoverage === true, "package decisions do not cover the package census");
+assert(packageDecisionSummary.acceptanceInvariants.acceptedForbiddenPathsWithoutRemovalEvidence === 0, "a forbidden dependency path was accepted without removal evidence");
+assert(packageDecisionSummary.counts.packagesWithAnyUnresolved === 437, "package decision review status must remain explicit");
 for (const artifact of m1Sagejs.artifacts) {
   const content = await readFile(resolve(root, "generated/sagejs-950f0134", artifact.name));
   const text = content.toString("utf8");

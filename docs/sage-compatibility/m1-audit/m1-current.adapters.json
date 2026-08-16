@@ -22,8 +22,10 @@
       "id": "reference-areas",
       "selection": "census",
       "authority": "authoritative",
+      "authorityScope": "exact generated reference-area accounting frame for the pinned Sage source",
       "source": {
         "artifact": "reference-areas.jsonl",
+        "expectedRecords": 78,
         "identity": { "prefix": "reference-area", "fields": [{ "scope": "row", "pointer": "/id" }] },
         "payload": "row"
       }
@@ -32,8 +34,10 @@
       "id": "packages",
       "selection": "census",
       "authority": "authoritative",
+      "authorityScope": "exact generated package-directory accounting frame for the pinned Sage source",
       "source": {
         "artifact": "package-manifests.jsonl",
+        "expectedRecords": 437,
         "identity": { "prefix": "package", "fields": [{ "scope": "row", "pointer": "/name" }] },
         "payload": "row"
       }
@@ -42,6 +46,7 @@
       "id": "documented-module-source-links",
       "selection": "sample",
       "authority": "preliminary",
+      "authorityScope": "lexical documented-module seed only; not the final Sphinx accounting frame",
       "reason": "The present artifact is the lexical M1 seed; the independent Sphinx inventory is not yet integrated into the root manifest.",
       "source": {
         "artifact": "documented-modules.jsonl",
@@ -61,8 +66,10 @@
       "id": "source-records-and-classifications",
       "selection": "sample",
       "authority": "authoritative",
+      "authorityScope": "exact tracked-source-file accounting frame and generated classifications for the pinned Git tree",
       "source": {
         "artifact": "source-files.jsonl",
+        "expectedRecords": 4180,
         "identity": { "prefix": "source-record", "fields": [{ "scope": "row", "pointer": "/path" }] },
         "payload": "row"
       }
@@ -71,6 +78,7 @@
       "id": "flattened-public-symbol-facts",
       "selection": "sample",
       "authority": "preliminary",
+      "authorityScope": "top-level lexical candidates only; not pinned public-symbol semantic completeness",
       "reason": "Top-level lexical candidates are not the reviewed public-symbol denominator.",
       "source": {
         "artifact": "public-symbol-candidates.jsonl",
@@ -90,6 +98,7 @@
       "id": "flattened-namespace-export-facts",
       "selection": "sample",
       "authority": "preliminary",
+      "authorityScope": "generated namespace-export evidence only; not the final reviewed export denominator",
       "reason": "The export graph is generated evidence; the final reviewed public-export denominator is not yet declared.",
       "source": {
         "artifact": "public-export-candidates.jsonl",
@@ -108,6 +117,7 @@
       "id": "native-parsed-doctest-examples-and-metadata",
       "selection": "sample",
       "authority": "pending",
+      "authorityScope": "no authority until Sage-native parsed doctest shards are integrated",
       "reason": "The Sage-native parsed doctest shards and their artifact contract are not yet integrated.",
       "source": {
         "artifact": "native-doctests.jsonl.gz",
@@ -119,6 +129,7 @@
       "id": "generated-fact-to-cluster-assignments",
       "selection": "sample",
       "authority": "pending",
+      "authorityScope": "no authority until reviewed cluster-assignment shards are integrated",
       "reason": "Reviewed one-primary-cluster-or-unresolved assignments do not exist yet.",
       "source": {
         "artifact": "reviewed-capability-assignments.jsonl",
@@ -135,6 +146,9 @@
     { "id": "doctests", "status": "pending", "reason": "Native parser reconciliation against prompt locations is not yet integrated." },
     { "id": "packages", "status": "pending", "reason": "The independent build/pkgs directory frame is not yet serialized as a separate contracted audit input." },
     { "id": "cluster-assignments", "status": "pending", "reason": "The generated fact universe and reviewed assignments do not exist yet." }
+  ],
+  "reviewers": [
+    { "id": "independent-m1-auditor", "excludedPopulationIds": [] }
   ],
   "riskSupplements": [
     {
@@ -155,6 +169,52 @@
         { "id": "math-marker", "scope": "row", "pointer": "/declared/markers/math" },
         { "id": "license-declaration-status", "scope": "row", "pointer": "/documentation/license/declarationStatus", "missingValue": "absent-document" }
       ]
+    }
+  ],
+  "riskStrataCoverage": [
+    {
+      "planStratum": "every reference area",
+      "status": "pending",
+      "reason": "Reference areas are a census population, but their explicit risk-supplement mapping is not yet declared.",
+      "mappings": []
+    },
+    {
+      "planStratum": "every source extension and classification",
+      "status": "ready",
+      "mappings": [
+        { "populationId": "source-records-and-classifications", "stratumId": "source-extension" },
+        { "populationId": "source-records-and-classifications", "stratumId": "source-classification" }
+      ]
+    },
+    {
+      "planStratum": "every public-symbol and export kind including lazy and conditional",
+      "status": "pending",
+      "reason": "The preliminary symbol-kind supplement does not yet include the final reviewed export-kind frame.",
+      "mappings": [
+        { "populationId": "flattened-public-symbol-facts", "stratumId": "symbol-kind" }
+      ]
+    },
+    {
+      "planStratum": "rst py pyx continuation tolerance exception optional random long and skipped doctests",
+      "status": "pending",
+      "reason": "Native doctest strata are not yet integrated.",
+      "mappings": []
+    },
+    {
+      "planStratum": "every package type math-marker source-form license and platform-route class",
+      "status": "pending",
+      "reason": "Package type, math marker, and license are mapped; source-form and platform-route supplements are not yet declared.",
+      "mappings": [
+        { "populationId": "packages", "stratumId": "package-type" },
+        { "populationId": "packages", "stratumId": "math-marker" },
+        { "populationId": "packages", "stratumId": "license-declaration-status" }
+      ]
+    },
+    {
+      "planStratum": "small large cross-area unresolved and SCC-member clusters",
+      "status": "pending",
+      "reason": "Reviewed cluster strata are not yet integrated.",
+      "mappings": []
     }
   ]
 }

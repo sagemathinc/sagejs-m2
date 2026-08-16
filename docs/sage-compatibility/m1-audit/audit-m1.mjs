@@ -12,7 +12,7 @@ import {
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { gunzipSync } from "node:zlib";
 
-const toolVersion = 1;
+const toolVersion = 2;
 const outputNames = [
   "audit-sample.jsonl",
   "audit-judgments.jsonl",
@@ -43,6 +43,10 @@ function canonicalJson(value) {
 
 function compareText(left, right) {
   return left < right ? -1 : left > right ? 1 : 0;
+}
+
+function compareUtf8Bytes(left, right) {
+  return Buffer.compare(Buffer.from(left, "utf8"), Buffer.from(right, "utf8"));
 }
 
 function readJson(path, context = path) {
@@ -175,13 +179,17 @@ function validatePlan(plan) {
   if (!Number.isSafeInteger(sample.maximumRecordsPerNonCensusPopulation) || sample.maximumRecordsPerNonCensusPopulation < 1) {
     fail("invalid maximum sample count");
   }
-  requireArray(sample.censusPopulations, "audit plan censusPopulations");
-  requireArray(sample.samplePopulations, "audit plan samplePopulations");
+  const censusPopulations = requireArray(sample.censusPopulations, "audit plan censusPopulations");
+  const samplePopulations = requireArray(sample.samplePopulations, "audit plan samplePopulations");
+  const populationIds = [...censusPopulations, ...samplePopulations];
+  for (const id of populationIds) requireString(id, "audit plan population id");
+  if (new Set(populationIds).size !== populationIds.length) fail("audit plan population IDs must be unique across census and sample lists");
+  if (sample.populations !== populationIds.length) fail("Bonferroni population count does not match the planned population IDs");
   sample.materialErrorThreshold = acceptanceThreshold(sample.materialErrorAcceptance, "materialErrorAcceptance");
   sample.minorFieldErrorThreshold = acceptanceThreshold(sample.minorFieldErrorAcceptance, "minorFieldErrorAcceptance");
   if (!(sample.materialErrorThreshold < sample.minorFieldErrorThreshold)) fail("material threshold must be stricter than minor threshold");
   const expectedZeroBound = clopperPearsonUpper(0, sample.maximumRecordsPerNonCensusPopulation, sample.bonferroniAlphaPerPopulation);
-  if (Math.abs(expectedZeroBound - sample.zeroDefectMaterialUpperBoundAt492) > 1e-7) fail("recorded zero-defect bound is inconsistent with the exact plan parameters");
+  if (Math.abs(expectedZeroBound - sample.zeroDefectMaterialUpperBoundAt505) > 1e-7) fail("recorded zero-defect bound is inconsistent with the exact plan parameters");
   return plan;
 }
 
@@ -212,6 +220,13 @@ function validateAdapters(adapters, plan) {
     if (censusIds.has(population.id) !== (population.selection === "census")) fail(`${population.id}: selection disagrees with the audit plan`);
     validateSource(population.source, `${population.id} source`);
     if (!["authoritative", "preliminary", "pending"].includes(population.authority)) fail(`${population.id}: invalid authority`);
+    requireString(population.authorityScope, `${population.id}: authorityScope`);
+    if (population.authority === "authoritative" && population.source.expectedRecords === undefined) {
+      fail(`${population.id}: authoritative source requires expectedRecords`);
+    }
+    if (population.authority === "authoritative" && population.source.expectedRecords < 1) {
+      fail(`${population.id}: authoritative population must be nonempty`);
+    }
   }
   for (const id of [...plan.sample.censusPopulations, ...plan.sample.samplePopulations]) {
     if (!ids.has(id)) fail(`missing adapter for planned population ${id}`);
@@ -234,33 +249,123 @@ function validateAdapters(adapters, plan) {
     }
     validateSource(reconciliation.generated, `${reconciliation.id} generated frame`);
     validateSource(reconciliation.independent, `${reconciliation.id} independent frame`);
+    if (reconciliation.generated.expectedRecords === undefined || reconciliation.independent.expectedRecords === undefined) {
+      fail(`${reconciliation.id}: ready frame sources require expectedRecords`);
+    }
+    if (reconciliation.generated.expectedRecords < 1 || reconciliation.independent.expectedRecords < 1) {
+      fail(`${reconciliation.id}: ready frame sources must be nonempty`);
+    }
+    const generatedArtifacts = new Set(sourceArtifacts(reconciliation.generated));
+    if (sourceArtifacts(reconciliation.independent).some((name) => generatedArtifacts.has(name))) {
+      fail(`${reconciliation.id}: generated and independent frame artifacts must be disjoint`);
+    }
     const comparison = requireObject(reconciliation.comparison, `${reconciliation.id} comparison`);
     if (comparison.mode !== "identity-and-selected-payload") fail(`${reconciliation.id}: unsupported comparison mode`);
-    for (const field of requireArray(comparison.payloadFields, `${reconciliation.id} payloadFields`)) {
+    const payloadFields = requireArray(comparison.payloadFields, `${reconciliation.id} payloadFields`);
+    if (!payloadFields.length) fail(`${reconciliation.id}: payloadFields must not be empty`);
+    for (const field of payloadFields) {
       if (!["row", "record"].includes(field.scope)) fail(`${reconciliation.id}: invalid payload field scope`);
       requireString(field.pointer, `${reconciliation.id} payload pointer`);
     }
     const allowed = requireArray(reconciliation.allowedReasonCodes, `${reconciliation.id} allowedReasonCodes`);
     if (new Set(allowed).size !== allowed.length) fail(`${reconciliation.id}: duplicate allowed reason code`);
     for (const code of allowed) requireString(code, `${reconciliation.id} allowed reason code`);
+    const reasonsByKind = requireObject(reconciliation.allowedReasonCodesByDifferenceKind, `${reconciliation.id} allowedReasonCodesByDifferenceKind`);
+    for (const kind of Object.keys(reasonsByKind)) {
+      if (!["addition", "omission", "payload-mismatch"].includes(kind)) fail(`${reconciliation.id}: unsupported explainable difference kind ${kind}`);
+      const codes = requireArray(reasonsByKind[kind], `${reconciliation.id} ${kind} reason codes`);
+      if (new Set(codes).size !== codes.length) fail(`${reconciliation.id}: duplicate ${kind} reason code`);
+      for (const code of codes) if (!allowed.includes(code)) fail(`${reconciliation.id}: ${kind} reason code is not in allowedReasonCodes: ${code}`);
+    }
   }
   for (const id of requiredFrames.keys()) if (!frameIds.has(id)) fail(`missing required frame reconciliation ${id}`);
+  const reviewableIds = new Set([...plannedIds, ...requiredFrames.keys()]);
+  const reviewerIds = new Set();
+  adapters.reviewerById = new Map();
+  for (const reviewer of requireArray(adapters.reviewers, "reviewers")) {
+    const id = requireString(reviewer.id, "reviewer id");
+    if (reviewerIds.has(id)) fail(`duplicate reviewer ${id}`);
+    reviewerIds.add(id);
+    const excluded = requireArray(reviewer.excludedPopulationIds, `${id} excludedPopulationIds`);
+    if (new Set(excluded).size !== excluded.length) fail(`${id}: duplicate excluded population`);
+    for (const populationId of excluded) {
+      requireString(populationId, `${id} excluded population`);
+      if (!reviewableIds.has(populationId)) fail(`${id}: exclusion references unknown population ${populationId}`);
+    }
+    adapters.reviewerById.set(id, new Set(excluded));
+  }
+  if (!reviewerIds.size) fail("at least one predeclared reviewer is required");
+  const supplementIds = new Set();
+  const actualStrata = new Set();
   for (const supplement of requireArray(adapters.riskSupplements ?? [], "riskSupplements")) {
     if (!ids.has(supplement.populationId)) fail(`risk supplement references unknown population ${supplement.populationId}`);
+    if (supplementIds.has(supplement.populationId)) fail(`duplicate risk supplement ${supplement.populationId}`);
+    supplementIds.add(supplement.populationId);
     for (const stratum of requireArray(supplement.strata, `${supplement.populationId} strata`)) {
       requireString(stratum.id, "stratum id");
+      const locator = `${supplement.populationId}/${stratum.id}`;
+      if (actualStrata.has(locator)) fail(`duplicate risk stratum ${locator}`);
+      actualStrata.add(locator);
       if (stratum.scope !== undefined && !["row", "record"].includes(stratum.scope)) fail(`${stratum.id}: invalid scope`);
       requireString(stratum.pointer, `${stratum.id} pointer`);
     }
   }
+  const promisedStrata = requireArray(plan.riskSupplements?.strata, "audit plan risk supplement strata");
+  const promisedSet = new Set(promisedStrata);
+  if (promisedSet.size !== promisedStrata.length) fail("audit plan risk supplement strata must be unique");
+  const coveredPromises = new Set();
+  const mappedActual = new Set();
+  adapters.pendingRiskCoverage = [];
+  for (const coverage of requireArray(adapters.riskStrataCoverage, "riskStrataCoverage")) {
+    const promise = requireString(coverage.planStratum, "risk coverage planStratum");
+    if (!promisedSet.has(promise)) fail(`risk coverage references unknown plan stratum: ${promise}`);
+    if (coveredPromises.has(promise)) fail(`duplicate risk coverage for plan stratum: ${promise}`);
+    coveredPromises.add(promise);
+    const mappings = requireArray(coverage.mappings ?? [], `${promise} mappings`);
+    for (const mapping of mappings) {
+      const populationId = requireString(mapping.populationId, `${promise} mapping populationId`);
+      const stratumId = requireString(mapping.stratumId, `${promise} mapping stratumId`);
+      const locator = `${populationId}/${stratumId}`;
+      if (!actualStrata.has(locator)) fail(`${promise}: mapping references unknown risk stratum ${locator}`);
+      mappedActual.add(locator);
+    }
+    if (coverage.status === "pending") {
+      requireString(coverage.reason, `${promise} pending reason`);
+      adapters.pendingRiskCoverage.push({ planStratum: promise, reason: coverage.reason });
+      continue;
+    }
+    if (coverage.status !== "ready") fail(`${promise}: invalid risk coverage status`);
+    if (!mappings.length) fail(`${promise}: ready risk coverage requires mappings`);
+  }
+  for (const promise of promisedStrata) if (!coveredPromises.has(promise)) fail(`missing risk coverage for plan stratum: ${promise}`);
+  for (const locator of actualStrata) if (!mappedActual.has(locator)) fail(`risk stratum is not mapped to the audit plan: ${locator}`);
   return adapters;
 }
 
 function validateSource(source, context) {
   requireObject(source, context);
-  requireString(source.artifact, `${context}.artifact`);
-  if (basename(source.artifact) !== source.artifact && source.artifact.includes("..")) fail(`${context}: unsafe artifact path`);
+  const hasArtifact = Object.hasOwn(source, "artifact");
+  const hasArtifacts = Object.hasOwn(source, "artifacts");
+  if (hasArtifact === hasArtifacts) fail(`${context} must declare exactly one of artifact or artifacts`);
+  if (hasArtifact) {
+    validateArtifactName(source.artifact, `${context}.artifact`);
+  } else {
+    const artifacts = requireArray(source.artifacts, `${context}.artifacts`);
+    if (!artifacts.length) fail(`${context}.artifacts must not be empty`);
+    const seen = new Set();
+    for (let index = 0; index < artifacts.length; index += 1) {
+      const name = validateArtifactName(artifacts[index], `${context}.artifacts[${index}]`);
+      if (seen.has(name)) fail(`${context}.artifacts contains duplicate artifact ${name}`);
+      seen.add(name);
+      if (index > 0 && compareUtf8Bytes(artifacts[index - 1], name) >= 0) {
+        fail(`${context}.artifacts must be in strictly increasing canonical order`);
+      }
+    }
+  }
   if (source.arrayPointer !== undefined) requireString(source.arrayPointer, `${context}.arrayPointer`);
+  if (source.expectedRecords !== undefined && (!Number.isSafeInteger(source.expectedRecords) || source.expectedRecords < 0)) {
+    fail(`${context}.expectedRecords must be a nonnegative safe integer`);
+  }
   const identity = requireObject(source.identity, `${context}.identity`);
   requireString(identity.prefix, `${context}.identity.prefix`);
   const fields = requireArray(identity.fields, `${context}.identity.fields`);
@@ -269,6 +374,19 @@ function validateSource(source, context) {
     if (!["row", "record"].includes(field.scope)) fail(`${context}: identity scope must be row or record`);
     requireString(field.pointer, `${context}: identity pointer`);
   }
+}
+
+function validateArtifactName(value, context) {
+  const name = requireString(value, context);
+  const parts = name.split("/");
+  if (name.includes("\\") || parts.some((part) => !part || part === "." || part === "..") || !isWithin("/snapshot", resolve("/snapshot", name))) {
+    fail(`${context}: unsafe artifact path`);
+  }
+  return name;
+}
+
+function sourceArtifacts(source) {
+  return source.artifacts ?? [source.artifact];
 }
 
 function loadSnapshot(snapshot, adapters, plan) {
@@ -280,7 +398,7 @@ function loadSnapshot(snapshot, adapters, plan) {
   if (manifest.sageCommit !== plan.target.sageCommit) fail("manifest Sage commit does not match audit target");
   const entries = new Map();
   for (const entry of requireArray(manifest.artifacts, "manifest artifacts")) {
-    requireString(entry.name, "manifest artifact name");
+    validateArtifactName(entry.name, "manifest artifact name");
     if (entries.has(entry.name)) fail(`duplicate manifest artifact ${entry.name}`);
     requireDigest(entry.sha256, `${entry.name} digest`);
     if (!Number.isSafeInteger(entry.bytes) || entry.bytes < 0) fail(`${entry.name}: invalid byte count`);
@@ -289,7 +407,7 @@ function loadSnapshot(snapshot, adapters, plan) {
   }
   const contracts = new Map();
   for (const contract of requireArray(adapters.artifactContracts, "artifactContracts")) {
-    requireString(contract.name, "artifact contract name");
+    validateArtifactName(contract.name, "artifact contract name");
     if (contracts.has(contract.name)) fail(`duplicate artifact contract ${contract.name}`);
     if (!["json", "jsonl", "jsonl-gzip"].includes(contract.format)) fail(`${contract.name}: unsupported format`);
     contracts.set(contract.name, contract);
@@ -306,7 +424,7 @@ function loadSnapshot(snapshot, adapters, plan) {
     if (sha256(bytes) !== entry.sha256) fail(`${name}: SHA-256 does not match manifest`);
     const contract = contracts.get(name);
     if (contract && contract.format.startsWith("jsonl")) {
-      const decoded = contract.format === "jsonl-gzip" ? gunzipSync(bytes) : bytes;
+      const decoded = contract.format === "jsonl-gzip" ? decodeGzipArtifact(bytes, entry, name) : bytes;
       const rows = parseJsonLines(decoded, name);
       if (rows.length !== entry.rows) fail(`${name}: row count does not match manifest`);
       cache.set(name, rows);
@@ -325,37 +443,55 @@ function artifactValue(loaded, name) {
   if (!contract) fail(`artifact has no versioned adapter contract: ${name}`);
   const bytes = readFileSync(join(loaded.snapshot, name));
   const value = contract.format === "jsonl" ? parseJsonLines(bytes, name)
-    : contract.format === "jsonl-gzip" ? parseJsonLines(gunzipSync(bytes), name)
+    : contract.format === "jsonl-gzip" ? parseJsonLines(decodeGzipArtifact(bytes, entry, name), name)
       : JSON.parse(bytes.toString("utf8"));
   loaded.cache.set(name, value);
   return value;
 }
 
+function decodeGzipArtifact(bytes, entry, name) {
+  requireDigest(entry.uncompressedSha256, `${name} uncompressed digest`);
+  if (!Number.isSafeInteger(entry.uncompressedBytes) || entry.uncompressedBytes < 0) {
+    fail(`${name}: invalid uncompressed byte count`);
+  }
+  let decoded;
+  try {
+    decoded = gunzipSync(bytes);
+  } catch (error) {
+    fail(`${name}: invalid gzip payload: ${error.message}`);
+  }
+  if (decoded.byteLength !== entry.uncompressedBytes) fail(`${name}: uncompressed byte count does not match manifest`);
+  if (sha256(decoded) !== entry.uncompressedSha256) fail(`${name}: uncompressed SHA-256 does not match manifest`);
+  return decoded;
+}
+
 function extractItems(source, loaded, populationId) {
-  const value = artifactValue(loaded, source.artifact);
-  const rows = Array.isArray(value) ? value : [value];
   const items = [];
-  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-    const row = rows[rowIndex];
-    const records = source.arrayPointer === undefined ? [row] : pointer(row, source.arrayPointer, `${source.artifact}:${rowIndex + 1}`);
-    if (!Array.isArray(records)) fail(`${source.artifact}:${rowIndex + 1}: arrayPointer did not select an array`);
-    for (let recordIndex = 0; recordIndex < records.length; recordIndex += 1) {
-      const record = records[recordIndex];
-      const values = source.identity.fields.map((field) => pointer(
-        field.scope === "row" ? row : record,
-        field.pointer,
-        `${populationId}:${rowIndex + 1}:${recordIndex}`,
-      ));
-      const canonicalItemId = `${source.identity.prefix}:${values.map((item) => canonicalJson(item)).join(":")}`;
-      const item = source.payload === "row" ? row : record;
-      items.push({
-        canonicalItemId,
-        item,
-        itemSha256: sha256(canonicalJson(item)),
-        locator: { artifact: source.artifact, row: rowIndex + 1, record: recordIndex },
-        row,
-        record,
-      });
+  for (const artifact of sourceArtifacts(source)) {
+    const value = artifactValue(loaded, artifact);
+    const rows = Array.isArray(value) ? value : [value];
+    for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
+      const row = rows[rowIndex];
+      const records = source.arrayPointer === undefined ? [row] : pointer(row, source.arrayPointer, `${artifact}:${rowIndex + 1}`);
+      if (!Array.isArray(records)) fail(`${artifact}:${rowIndex + 1}: arrayPointer did not select an array`);
+      for (let recordIndex = 0; recordIndex < records.length; recordIndex += 1) {
+        const record = records[recordIndex];
+        const values = source.identity.fields.map((field) => pointer(
+          field.scope === "row" ? row : record,
+          field.pointer,
+          `${populationId}:${artifact}:${rowIndex + 1}:${recordIndex}`,
+        ));
+        const canonicalItemId = `${source.identity.prefix}:${values.map((item) => canonicalJson(item)).join(":")}`;
+        const item = source.payload === "row" ? row : record;
+        items.push({
+          canonicalItemId,
+          item,
+          itemSha256: sha256(canonicalJson(item)),
+          locator: { artifact, row: rowIndex + 1, record: recordIndex },
+          row,
+          record,
+        });
+      }
     }
   }
   const seen = new Map();
@@ -399,6 +535,7 @@ function selectPopulation(population, extracted, plan, loaded, roundId) {
     selectionSeedSha256: seed,
     rankSha256: kind === "statistical" ? sha256(`${seed}\0${item.canonicalItemId}`) : null,
     authority: population.authority,
+    authorityScope: population.authorityScope,
     acceptableForFinalAudit: population.authority === "authoritative",
     reviewContractSha256: loaded.reviewContractSha256,
     canonicalItemId: item.canonicalItemId,
@@ -467,6 +604,18 @@ function reconcileFrames(adapters, loaded, roundId) {
     const generatedById = new Map(generated.items.map((item) => [item.canonicalItemId, item]));
     const independentById = new Map(independent.items.map((item) => [item.canonicalItemId, item]));
     const differences = [];
+    for (const [side, extracted, source] of [
+      ["generated", generated, reconciliation.generated],
+      ["independent", independent, reconciliation.independent],
+    ]) {
+      if (extracted.items.length !== source.expectedRecords) {
+        differences.push({
+          kind: `${side}-count-mismatch`,
+          id: "expected-records",
+          item: { expectedRecords: source.expectedRecords, extractedRecords: extracted.items.length },
+        });
+      }
+    }
     for (const [id, item] of generatedById) if (!independentById.has(id)) differences.push({ kind: "addition", id, item });
     for (const [id, item] of independentById) if (!generatedById.has(id)) differences.push({ kind: "omission", id, item });
     for (const [id, generatedItem] of generatedById) {
@@ -502,7 +651,7 @@ function reconcileFrames(adapters, loaded, roundId) {
         reviewContractSha256: loaded.reviewContractSha256,
         differenceKind: difference.kind,
         defaultSeverity: reconciliation.differenceSeverity ?? "critical",
-        allowedReasonCodes: reconciliation.allowedReasonCodes,
+        allowedReasonCodes: reconciliation.allowedReasonCodesByDifferenceKind[difference.kind] ?? [],
         canonicalItemId: item.canonicalItemId,
         itemSha256: item.itemSha256,
         locator: difference.item.locator ?? null,
@@ -517,6 +666,7 @@ function reconcileFrames(adapters, loaded, roundId) {
       additions: differences.filter(({ kind }) => kind === "addition").length,
       omissions: differences.filter(({ kind }) => kind === "omission").length,
       duplicates: generated.duplicates.length + independent.duplicates.length,
+      countMismatches: differences.filter(({ kind }) => kind.endsWith("-count-mismatch")).length,
     });
   }
   return { results, samples };
@@ -535,20 +685,27 @@ function buildPlan(options, plan, adapters, loaded) {
   const extractedByPopulation = new Map();
   const samples = [];
   const blockers = [];
+  for (const coverage of adapters.pendingRiskCoverage) {
+    blockers.push(failure("preaudit-risk-stratum-pending", "material", null, `${coverage.planStratum}: ${coverage.reason}`));
+  }
   for (const population of adapters.populations) {
     if (population.authority === "pending") {
-      populationResults.push({ id: population.id, authority: population.authority, status: "pending", reason: population.reason, populationSize: null, selected: 0 });
+      populationResults.push({ id: population.id, authority: population.authority, authorityScope: population.authorityScope, status: "pending", reason: population.reason, populationSize: null, selected: 0 });
       blockers.push(failure("preaudit-population-pending", "material", population.id, population.reason));
       continue;
     }
     const extracted = extractItems(population.source, loaded, population.id);
     extractedByPopulation.set(population.id, extracted);
+    if (population.source.expectedRecords !== undefined && extracted.items.length !== population.source.expectedRecords) {
+      blockers.push(failure("population-size-mismatch", "critical", population.id, `expected ${population.source.expectedRecords}, extracted ${extracted.items.length}`));
+    }
     for (const duplicate of extracted.duplicates) blockers.push(failure("duplicate-population-identity", "critical", population.id, canonicalJson(duplicate)));
     const selected = selectPopulation(population, extracted, plan, loaded, options.roundId);
     samples.push(...selected);
     populationResults.push({
       id: population.id,
       authority: population.authority,
+      authorityScope: population.authorityScope,
       status: population.authority === "authoritative" ? "ready-for-review" : "preliminary-not-acceptable",
       populationSize: extracted.items.length,
       selected: selected.length,
@@ -564,6 +721,8 @@ function buildPlan(options, plan, adapters, loaded) {
   for (const frame of frames.results) {
     if (frame.status === "pending") blockers.push(failure("preaudit-frame-pending", "material", frame.id, frame.reason));
     if (frame.status === "differences") blockers.push(failure("unexplained-frame-differences", "critical", frame.id, canonicalJson(frame)));
+    if (frame.countMismatches > 0) blockers.push(failure("frame-count-mismatch", "critical", frame.id, canonicalJson(frame)));
+    if (frame.duplicates > 0) blockers.push(failure("frame-duplicate-identity", "critical", frame.id, canonicalJson(frame)));
   }
   samples.sort((a, b) => compareText(a.selectionKind, b.selectionKind) || compareText(a.populationId, b.populationId) || compareText(a.sampleId, b.sampleId));
   blockers.sort(compareFailures);
@@ -578,7 +737,7 @@ function compareFailures(a, b) {
   return compareText(a.severity, b.severity) || compareText(a.code, b.code) || compareText(a.populationId ?? "", b.populationId ?? "") || compareText(a.sampleId ?? "", b.sampleId ?? "");
 }
 
-function parseJudgments(path, roundId, sampleById) {
+function parseJudgments(path, roundId, sampleById, adapters) {
   const judgments = parseJsonLines(readFileSync(path), path);
   const byId = new Map();
   for (const judgment of judgments) {
@@ -596,6 +755,14 @@ function parseJudgments(path, roundId, sampleById) {
     }
     requireString(judgment.reviewer, `${judgment.sampleId} reviewer`);
     requireString(judgment.reviewedAt, `${judgment.sampleId} reviewedAt`);
+    const reviewerExclusions = adapters.reviewerById.get(judgment.reviewer);
+    if (!reviewerExclusions) fail(`${judgment.sampleId}: reviewer was not predeclared`);
+    if (reviewerExclusions.has(sampleById.get(judgment.sampleId).populationId)) {
+      fail(`${judgment.sampleId}: reviewer is excluded from this population`);
+    }
+    if (Number.isNaN(Date.parse(judgment.reviewedAt)) || new Date(judgment.reviewedAt).toISOString() !== judgment.reviewedAt) {
+      fail(`${judgment.sampleId}: reviewedAt must be a canonical ISO-8601 UTC timestamp`);
+    }
     byId.set(judgment.sampleId, judgment);
   }
   return { judgments: [...byId.values()].sort((a, b) => compareText(a.sampleId, b.sampleId)), byId };
@@ -703,6 +870,23 @@ function writeOutputs(options, plan, adapters, loaded, build, judgments, phase, 
   writeFileSync(judgmentsPath, jsonLines(judgments));
   const failures = evaluation?.failures ?? build.blockers;
   writeFileSync(failuresPath, jsonLines(failures));
+  const judgmentById = new Map(judgments.map((judgment) => [judgment.sampleId, judgment]));
+  const frameReconciliations = build.frames.map((frame) => {
+    const frameSamples = build.samples.filter(({ selectionKind, populationId }) => selectionKind === "frame-difference" && populationId === frame.id);
+    const frameJudgments = frameSamples.map((sample) => judgmentById.get(sample.sampleId)).filter(Boolean);
+    const explanationsByReason = {};
+    for (const judgment of frameJudgments.filter(({ outcome }) => outcome === "explained")) {
+      explanationsByReason[judgment.reasonCode] = (explanationsByReason[judgment.reasonCode] ?? 0) + 1;
+    }
+    return {
+      ...frame,
+      reviewedDifferences: frameJudgments.length,
+      explainedDifferences: frameJudgments.filter(({ outcome }) => outcome === "explained").length,
+      defectDifferences: frameJudgments.filter(({ outcome }) => outcome === "defect").length,
+      missingJudgments: frameSamples.length - frameJudgments.length,
+      explanationsByReason: canonical(explanationsByReason),
+    };
+  });
   const summary = {
     schemaVersion: 1,
     toolVersion,
@@ -713,7 +897,7 @@ function writeOutputs(options, plan, adapters, loaded, build, judgments, phase, 
     roundId: options.roundId,
     target: plan.target,
     populations: evaluation?.populations ?? build.populationResults,
-    frameReconciliations: build.frames,
+    frameReconciliations,
     sampleCounts: Object.fromEntries(["census", "statistical", "risk-supplement", "frame-difference"].map((kind) => [kind, build.samples.filter(({ selectionKind }) => selectionKind === kind).length])),
     riskSupplements: {
       affectConfidenceCalculation: false,
@@ -742,6 +926,7 @@ function writeOutputs(options, plan, adapters, loaded, build, judgments, phase, 
     inputs: {
       plan: { path: basename(options.plan), ...digestFile(options.plan) },
       adapters: { path: basename(options.adapters), ...digestFile(options.adapters) },
+      tool: { path: basename(new URL(import.meta.url).pathname), ...loaded.toolReceipt },
       manifest: { path: adapters.manifest.file ?? "manifest.json", bytes: loaded.manifestBytes.byteLength, sha256: loaded.manifestSha256 },
       ...(options.judgments ? { suppliedJudgments: { path: basename(options.judgments), ...digestFile(options.judgments) } } : {}),
     },
@@ -762,7 +947,10 @@ function main() {
   const plan = validatePlan(readJson(options.plan));
   const adapters = validateAdapters(readJson(options.adapters), plan);
   const loaded = loadSnapshot(options.snapshot, adapters, plan);
+  const toolBytes = readFileSync(new URL(import.meta.url));
+  loaded.toolReceipt = { bytes: toolBytes.byteLength, sha256: sha256(toolBytes) };
   loaded.reviewContractSha256 = sha256(canonicalJson({
+    toolSha256: loaded.toolReceipt.sha256,
     planSha256: sha256(readFileSync(options.plan)),
     adapterSha256: sha256(readFileSync(options.adapters)),
     manifestSha256: loaded.manifestSha256,
@@ -774,7 +962,7 @@ function main() {
     return;
   }
   const sampleById = new Map(build.samples.map((sample) => [sample.sampleId, sample]));
-  const parsed = parseJudgments(options.judgments, options.roundId, sampleById);
+  const parsed = parseJudgments(options.judgments, options.roundId, sampleById, adapters);
   const evaluation = evaluate(build, parsed, plan);
   const summary = writeOutputs(options, plan, adapters, loaded, build, parsed.judgments, "acceptance-audit", evaluation);
   console.log(canonicalJson({ output: options.output, ...summary }));

@@ -1,6 +1,7 @@
 # Sage compatibility survey
 
-Status: survey design and seed inventory, 2026-08-15
+Status: M1 census and reviewed cluster schedule complete; final acceptance
+audit pending, 2026-08-16
 
 This directory defines how Sage.js will measure and plan functional
 compatibility with Sage. It is deliberately isolated from the Sage.js 0.2.0
@@ -22,7 +23,7 @@ this baseline.
 
 ## Deliverables
 
-The initial survey consists of:
+The survey consists of:
 
 - [`methodology.md`](methodology.md): scope, evidence model, capability unit,
   census procedure, and honest progress rules;
@@ -44,8 +45,16 @@ The initial survey consists of:
 - [`audit-plan.json`](audit-plan.json): predeclared exact-frame reconciliation,
   independent sampling, error thresholds, adjudication, and immutable failure
   rules for closing M1;
-- [`index.html`](index.html): a dependency-free searchable human viewer over
-  the committed ledger, provider, dependency, taxonomy, and baseline JSON;
+- [`m1-audit/`](m1-audit/): deterministic sample planning, immutable review
+  receipts, exact statistical bounds, and synthetic tests for the final M1
+  acceptance audit;
+- [`index.html`](index.html): the dependency-free seed-ledger viewer, and
+  [`m1-viewer.html`](m1-viewer.html): the searchable, paginated human viewer
+  over generated manifests and sharded census data;
+- [`cluster-m1-contract.md`](cluster-m1-contract.md): the occurrence,
+  operation, reviewed-cluster, dependency-edge, and scheduling contract;
+- [`backend-attribution/`](backend-attribution/): the conservative M1 static
+  historical-backend and focused-library clue extractor;
 - [`validate.mjs`](validate.mjs): structural and cross-reference validation for
   the committed machine-readable data.
 
@@ -75,12 +84,12 @@ packages such as numpy-ts, are eligible when they expose a narrow library API,
 compose with Sage.js-owned representations, have measurable value, and meet
 license, provenance, native Windows, portable fallback, and lifecycle tests.
 
-The seed ledger is intentionally coarse. The first program milestone expands
-it into an exhaustive, generated census of documented modules, public symbols,
-signatures, and doctests, then groups those facts into reviewed clusters of
-roughly 5–30 related operations. No percentage should be reported until the
-ledger version, denominator, weighting policy, exclusions, and evidence cutoff
-are named.
+The seed ledger is intentionally coarse. M1 expands it into a generated census
+of documented modules, public symbols, signatures, and doctests, then groups
+those facts into reviewed clusters, normally containing roughly 5–30 related
+operations. No compatibility percentage should be reported until the ledger
+version, denominator, weighting policy, exclusions, and evidence cutoff are
+named.
 
 The seed uses 23 portfolios rather than forcing an approximate 15–20 target.
 That small increase keeps user-visible plotting, optional data, distribution,
@@ -88,11 +97,11 @@ generic algebra, and the four long-pole domains from sharing incompatible
 scope, representation, provider, or oracle policies. Scheduling occurs at the
 smaller capability-cluster level, so portfolio count is not a concurrency cap.
 
-## M1 generated census
+## M1 generated census and reviewed schedule
 
-The first M1 checkpoint is committed under
-[`generated/sage-10.9`](generated/sage-10.9/). It is regenerated only from a
-clean checkout at the exact pinned Sage commit:
+The frozen M1 artifacts are committed under
+[`generated/sage-10.9`](generated/sage-10.9/). The base snapshot is regenerated
+only from a clean checkout at the exact pinned Sage commit:
 
 ```sh
 node docs/sage-compatibility/generate-m1.mjs \
@@ -102,13 +111,13 @@ node docs/sage-compatibility/generate-m1.mjs \
   --check
 ```
 
-[`manifest.json`](generated/sage-10.9/manifest.json) content-hashes every
-JSONL artifact and records the census boundary. The checkpoint covers all 78
+[`manifest.json`](generated/sage-10.9/manifest.json) records the root census
+boundary and content receipts; the Sphinx, native-doctest, cluster, and static
+backend-attribution directories carry their own content-hashed manifests. The
+base frame covers all 78
 reference areas, 2,361 documented module targets, 4,180 tracked `src/sage`
-files, 13,549 lexical public-symbol candidates, the initial 440,622-prompt
-sparse doctest checkpoint, 437 package manifests with all 5,771 tracked
-package-tree entries,
-and a static graph of 171 `all.py` modules.
+files, 13,549 lexical public-symbol candidates, 437 package manifests with all
+5,771 tracked package-tree entries, and a static graph of 171 `all.py` modules.
 That graph follows 125 star-import edges in source order, accounts for 85
 explicit deletions, and yields 1,875 `sage.all` public-name candidates through
 117 reachable `all.py` modules. All five star imports into non-`all.py` modules
@@ -135,17 +144,51 @@ candidate links to Sage. It classifies all 247 tracked test sources and checks
 PARI, Singular, GAP, or Maxima runtime dependency is present. Exact-name links
 remain candidates and never become semantic compatibility claims.
 
-The Sage-native parser corpus supersedes that sparse prompt checkpoint. It
-reads 4,308 regular blobs directly from the pinned Git tree, records 448,828
-unique examples, preserves all 31 Python prompts, and partitions all 455,260
-Sage prompt lines into examples, directives, comments, or explicit parser
-exclusions. Its 23 deterministic gzip shards are content-hashed in compressed
-and uncompressed form, and extraction has zero failures.
+The Sage-native parser corpus reads 4,308 regular blobs directly from the
+pinned Git tree, records 448,828 unique examples, preserves all 31 Python
+prompts, and partitions all 455,260 Sage prompt lines into examples,
+directives, comments, or explicit parser exclusions. Its 23 deterministic gzip
+shards are content-hashed in compressed and uncompressed form, and extraction
+has zero failures.
 
-This is the start of M1, not its completion. Reviewed public visibility,
-historical backend traces, capability
-clustering, dependency SCCs, and the independent error sample remain explicitly
-pending in the manifest.
+The Sphinx frame covers all 2,361 module directives and records 43,857
+Python-domain object occurrences from 42,158 registrations. This object frame
+is authoritative for the recorded Sage 10.9.post1/Sphinx 9.1.0 runtime, not an
+unqualified claim about the pinned source: 31,615 of 32,687 comparable
+definition sources match the pinned commit, 29 worker modules failed, and 264
+autodoc import failures are preserved as evidence. The pinned lexical module
+frame remains complete despite those runtime limitations.
+
+The reviewed cluster layer partitions all 492,685 input occurrences—43,857
+documented-symbol occurrences and 448,828 doctest occurrences—into 103,344
+canonical operations and 5,893 reviewed clusters. It assigns 488,619
+occurrences to clusters and sends the other 4,066 to typed unresolved records,
+with zero unreviewed occurrences and zero orphans. Its 27 reviewed hard edges
+produce 5,893 singleton strongly connected components, no cyclic serial
+blocker, and schedule layers of 5,867, 19, and 7 clusters. This is a sparse
+representative dependency review, not proof that every unlinked cluster is
+mathematically independent.
+
+M1 static backend attribution records 6,326 conservative lexical clues in
+1,081 source files: 2,836 clues for the four forbidden historical systems and
+3,490 for focused libraries, summarized into 79 replacement work items. It
+also retains the exact literal-reference lower bounds of 313 PARI/GP, 160
+Singular, 194 GAP, and 21 Maxima files. These clues do not prove runtime call
+paths: dynamic dispatch, provider selection, generated code, and transitive
+execution require the representative instrumented tracing scheduled for M2.
+
+Package decisions cover all 437 manifests and make every unresolved policy
+field visible. The five whole-system package records are rejected, and all 24
+packages whose current dependency graph reaches a forbidden system are
+blocked until removal is evidenced. This includes an explicit investigation
+of a focused eclib fork with its PARI dependency removed.
+
+The generated frames, native parser corpus, public-export validation, frozen
+Sage.js mapper, package decision layer, reviewed clustering, dependency SCCs,
+static backend clues, drift tooling, and human viewer are complete. The final
+predeclared exact-frame/statistical acceptance audit is still pending. Until
+that independent round passes, M1 must not be described as an accepted
+planning authority or used to publish an error-rate claim.
 
 ## Validate
 
@@ -162,15 +205,16 @@ To browse the human view locally:
 python3 -m http.server --directory docs/sage-compatibility 8000
 ```
 
-Then open `http://localhost:8000/`. The viewer reads the JSON files directly;
-it contains no copied capability or provider data.
+Then open `http://localhost:8000/m1-viewer.html`. The M1 viewer loads manifests
+at startup and reads selected JSON or gzip-compressed JSONL artifacts directly;
+it contains no copied census data. Open `http://localhost:8000/` for the smaller
+seed-ledger and provider viewer.
 
 The validator performs manual structural and cross-reference checks over the
 committed seed, including unique identities, taxonomy ownership, dependency
 and provider references, evidence-grade consistency, pinned snapshot totals,
 and the size, row count, and digest of every generated M1 artifact.
-The JSON Schemas remain the contract for generated census records; M1 should
-wire a standards-compliant JSON Schema validator into the generated-ledger
-pipeline.
-It does not prove the factual judgments in the seed ledger; those require the
-independent review and executable evidence described in the methodology.
+The JSON Schemas remain the contract for generated census records. Structural
+validation and deterministic regeneration do not prove the factual judgments
+in the ledger; the final acceptance audit and later executable mathematical
+evidence provide those independent checks.

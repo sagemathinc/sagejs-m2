@@ -179,6 +179,66 @@ function countsBy(values, field) {
   return Object.fromEntries(Object.entries(counts).sort(([left], [right]) => compareText(left, right)));
 }
 
+function receipt(path, name) {
+  const content = readFileSync(path);
+  return { name, format: "json", rows: 1, bytes: content.byteLength, sha256: sha256(content) };
+}
+
+function plainArtifact(path, name) {
+  const content = readFileSync(path);
+  const text = content.toString("utf8");
+  const format = name.endsWith(".jsonl") ? "jsonl" : name.endsWith(".json") ? "json" : "markdown";
+  return {
+    name,
+    format,
+    rows: format === "json" ? 1 : text ? text.trimEnd().split("\n").length : 0,
+    bytes: content.byteLength,
+    sha256: sha256(content),
+  };
+}
+
+function rootedArtifact(directory, artifact) {
+  const name = posix(join(directory, artifact.name));
+  if (artifact.compressedBytes !== undefined) {
+    return {
+      ...artifact,
+      name,
+      format: "jsonl-gzip",
+      bytes: artifact.compressedBytes,
+      sha256: artifact.compressedSha256,
+    };
+  }
+  return {
+    ...artifact,
+    name,
+    format: artifact.name.endsWith(".jsonl") ? "jsonl" : artifact.name.endsWith(".json") ? "json" : "markdown",
+    rows: artifact.rows ?? (artifact.name.endsWith(".json") ? 1 : undefined),
+  };
+}
+
+function loadManifestArtifactSet(directory, manifestName, label) {
+  const manifestPath = join(directory, manifestName);
+  if (!existsSync(manifestPath)) fail(`missing ${label} manifest ${manifestPath}`);
+  const manifestContent = readFileSync(manifestPath);
+  const manifest = JSON.parse(manifestContent);
+  for (const artifact of manifest.artifacts ?? []) {
+    const content = readFileSync(join(directory, artifact.name));
+    const expectedBytes = artifact.compressedBytes ?? artifact.bytes;
+    const expectedSha256 = artifact.compressedSha256 ?? artifact.sha256;
+    if (content.byteLength !== expectedBytes || sha256(content) !== expectedSha256) {
+      fail(`${label} artifact drift: ${artifact.name}`);
+    }
+  }
+  return {
+    manifest,
+    receipt: { name: manifestName, format: "json", rows: 1, bytes: manifestContent.byteLength, sha256: sha256(manifestContent) },
+  };
+}
+
+function toolingContract(id, path, version = 1) {
+  return { id, version, sha256: sha256(readFileSync(join(here, path))) };
+}
+
 function buildArtifacts(sageSource) {
   const taxonomy = JSON.parse(readFileSync(join(here, "taxonomy.json"), "utf8"));
   const sourceFiles = sourceInventory(sageSource);
@@ -208,6 +268,39 @@ function buildArtifacts(sageSource) {
       fail(`native doctest compressed artifact drift: ${artifact.name}`);
     }
   }
+  const snapshotDirectory = join(here, "generated/sage-10.9");
+  const sphinxSet = loadManifestArtifactSet(join(snapshotDirectory, "sphinx"), "sphinx-manifest.json", "Sphinx");
+  const clusterSet = loadManifestArtifactSet(join(snapshotDirectory, "clusters"), "manifest.json", "cluster");
+  const backendSet = loadManifestArtifactSet(join(snapshotDirectory, "backend-attribution"), "manifest.json", "backend attribution");
+  const packageDecisionSummaryPath = join(snapshotDirectory, "package-decisions.summary.json");
+  const packageDecisionSummaryContent = readFileSync(packageDecisionSummaryPath);
+  const packageDecisionSummary = JSON.parse(packageDecisionSummaryContent);
+  const packageDecisionArtifacts = [
+    plainArtifact(join(snapshotDirectory, "package-decisions.seed.jsonl"), "package-decisions.seed.jsonl"),
+    plainArtifact(join(snapshotDirectory, "package-decisions.summary.md"), "package-decisions.summary.md"),
+  ];
+  const sagejsDirectory = join(here, "generated/sagejs-950f0134");
+  const sagejsSet = loadManifestArtifactSet(sagejsDirectory, "manifest.json", "Sage.js mapper");
+
+  if (sphinxSet.manifest.sageCommit !== expectedSageCommit || sphinxSet.manifest.completeModuleFrame !== true) {
+    fail("Sphinx artifact set does not cover the pinned Sage module frame");
+  }
+  if (clusterSet.manifest.target?.sageCommit !== expectedSageCommit || clusterSet.manifest.gates?.m1ClusterGatePassed !== true) {
+    fail("cluster artifact set does not pass the pinned M1 cluster gate");
+  }
+  if (backendSet.manifest.target?.sageCommit !== expectedSageCommit
+      || !Object.values(backendSet.manifest.policyGates ?? {}).every(Boolean)) {
+    fail("backend-attribution artifact set does not pass its pinned policy gates");
+  }
+  if (packageDecisionSummary.output?.sha256 !== packageDecisionArtifacts[0].sha256
+      || packageDecisionSummary.output?.records !== packageDecisionArtifacts[0].rows
+      || packageDecisionSummary.acceptanceInvariants?.exactPackageCoverage !== true) {
+    fail("package-decision artifact set does not exactly cover the generated package census");
+  }
+  if (sagejsSet.manifest.sagejs?.commit !== "950f0134dd51ca66776dc3d6290a5807cf3fd77f"
+      || sagejsSet.manifest.sage?.commit !== expectedSageCommit) {
+    fail("Sage.js mapper does not bind the frozen Sage.js and Sage commits");
+  }
 
   if (reference.areas.length !== 78) fail(`expected 78 reference areas, found ${reference.areas.length}`);
   if (reference.modules.length !== 2361) fail(`expected 2361 documented modules, found ${reference.modules.length}`);
@@ -226,16 +319,41 @@ function buildArtifacts(sageSource) {
   ]);
   const inventory = [...artifacts].map(([name, content]) => ({
     name,
-    rows: content ? content.trimEnd().split("\n").length : 0,
+    format: name.endsWith(".jsonl") ? "jsonl" : "json",
+    rows: name.endsWith(".json") ? 1 : content ? content.trimEnd().split("\n").length : 0,
     bytes: Buffer.byteLength(content),
     sha256: sha256(content),
-  }));
+  })).concat(
+    nativeDoctestSummary.artifacts.map((artifact) => rootedArtifact("native-doctests", artifact)),
+    [rootedArtifact("native-doctests", receipt(nativeDoctestSummaryPath, "native-doctest-summary.json"))],
+    sphinxSet.manifest.artifacts.map((artifact) => rootedArtifact("sphinx", artifact)),
+    [rootedArtifact("sphinx", sphinxSet.receipt)],
+    clusterSet.manifest.artifacts.map((artifact) => rootedArtifact("clusters", artifact)),
+    [rootedArtifact("clusters", clusterSet.receipt)],
+    backendSet.manifest.artifacts.map((artifact) => rootedArtifact("backend-attribution", artifact)),
+    [rootedArtifact("backend-attribution", backendSet.receipt)],
+    [rootedArtifact(".", packageDecisionArtifacts[0])],
+    [rootedArtifact(".", receipt(packageDecisionSummaryPath, "package-decisions.summary.json"))],
+  );
   const manifest = {
     schemaVersion: 1,
     generatorVersion,
     sageVersion: "10.9",
     sageCommit: expectedSageCommit,
     taxonomySha256: sha256(readFileSync(join(here, "taxonomy.json"))),
+    toolingContracts: [
+      toolingContract("m1-audit-tool", "m1-audit/audit-m1.mjs", 2),
+      toolingContract("m1-backend-attribution-extractor", "backend-attribution/extract.py"),
+      toolingContract("m1-cluster-generator", "cluster-m1.mjs"),
+      toolingContract("m1-export-extractor", "extract-m1-exports.py"),
+      toolingContract("m1-independent-frame-generator", "m1-audit/independent-frames/generate.py"),
+      toolingContract("m1-native-doctest-extractor", "extract-m1-doctests.py"),
+      toolingContract("m1-package-decision-generator", "generate-m1-package-decisions.mjs"),
+      toolingContract("m1-package-extractor", "extract-m1-packages.mjs"),
+      toolingContract("m1-root-generator", "generate-m1.mjs"),
+      toolingContract("m1-sagejs-mapper", "extract-m1-sagejs.mjs"),
+      toolingContract("m1-sphinx-extractor", "extract-m1-sphinx.py"),
+    ],
     artifacts: inventory,
     counts: {
       referenceAreas: reference.areas.length,
@@ -255,23 +373,79 @@ function buildArtifacts(sageSource) {
       publicExportGraph: exports.summary,
       publicExportRuntimeValidation: exportRuntime.runtime,
       nativeDoctests: nativeDoctestSummary.counts,
+      sphinx: sphinxSet.manifest.sphinx.summary,
+      clusters: clusterSet.manifest.counts,
+      backendAttribution: backendSet.manifest.counts,
+      packageDecisions: packageDecisionSummary.counts,
+      sagejsMapper: sagejsSet.manifest.counts,
     },
     externalArtifactSets: {
       nativeDoctests: {
         directory: "native-doctests",
-        summary: {
-          name: "native-doctest-summary.json",
-          bytes: Buffer.byteLength(nativeDoctestSummaryContent),
-          sha256: sha256(nativeDoctestSummaryContent),
-        },
+        receipt: receipt(nativeDoctestSummaryPath, "native-doctest-summary.json"),
+        summary: receipt(nativeDoctestSummaryPath, "native-doctest-summary.json"),
         artifacts: nativeDoctestSummary.artifacts,
+      },
+      sphinx: {
+        directory: "sphinx",
+        receipt: sphinxSet.receipt,
+        artifacts: sphinxSet.manifest.artifacts,
+      },
+      clusters: {
+        directory: "clusters",
+        receipt: clusterSet.receipt,
+        artifacts: clusterSet.manifest.artifacts,
+      },
+      backendAttribution: {
+        directory: "backend-attribution",
+        receipt: backendSet.receipt,
+        artifacts: backendSet.manifest.artifacts,
+      },
+      packageDecisions: {
+        directory: ".",
+        receipt: {
+          name: "package-decisions.summary.json",
+          format: "json",
+          rows: 1,
+          bytes: packageDecisionSummaryContent.byteLength,
+          sha256: sha256(packageDecisionSummaryContent),
+        },
+        artifacts: packageDecisionArtifacts,
+      },
+      sagejsMapper: {
+        directory: "../sagejs-950f0134",
+        receipt: sagejsSet.receipt,
+        artifacts: sagejsSet.manifest.artifacts,
       },
     },
     authority: {
-      authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations", "Linux Sage runtime public-export comparison receipt"],
-      candidatesRequiringParserOrReview: ["public symbol visibility", "static all.py export candidates", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes"],
-      explicitlyPending: ["instrumented historical-backend traces", "reviewed capability clustering", "dependency SCCs", "independent sample error estimate"],
+      authoritative: ["tracked source paths", "file hashes and sizes", "reference area paths", "documented module targets and locations", "package metadata file bytes", "prompt-line locations", "Linux Sage runtime public-export comparison receipt", "reviewed capability clustering over exactly the recorded runtime-scoped Sphinx occurrences and native doctest examples", "reviewed hard dependency edges and SCC schedule", "static historical-backend lexical clues and replacement queue", "frozen Sage.js mapper receipt"],
+      candidatesRequiringParserOrReview: ["public symbol visibility outside the recorded Sphinx runtime", "static all.py export candidates", "doctest example IDs and metadata", "source classification heuristics", "package roles licenses platforms and Sage.js routes", "dynamic backend reachability"],
+      explicitlyPending: ["final independent statistical sample error estimate", "final cross-release drift descriptor"],
+      deferredToM2: ["representative dynamic historical-backend traces"],
     },
+    knownLimitations: [
+      {
+        scope: "sphinx-public-symbol-frame",
+        authority: "authoritative only for the recorded Sage 10.9.post1 Sphinx runtime, not a complete pinned-source public API",
+        failedWorkerModules: sphinxSet.manifest.sphinx.summary.failedWorkerModules,
+        importFailureOccurrences: sphinxSet.manifest.sphinx.summary.importFailures,
+        definitionSourcesCompared: sphinxSet.manifest.sphinx.summary.definitionSourcesCompared,
+        definitionSourcesMatchingPinned: sphinxSet.manifest.sphinx.summary.definitionSourcesMatchingPinned,
+        definitionSourceMismatches:
+          sphinxSet.manifest.sphinx.summary.definitionSourcesCompared
+          - sphinxSet.manifest.sphinx.summary.definitionSourcesMatchingPinned,
+      },
+      {
+        scope: "backend-attribution",
+        authority: "conservative static lexical evidence, not an executed or complete dynamic call graph",
+      },
+      {
+        scope: "package-decisions",
+        authority: "complete package coverage with proposed or unresolved human-review fields preserved",
+        packagesWithAnyUnresolved: packageDecisionSummary.counts.packagesWithAnyUnresolved,
+      },
+    ],
   };
   artifacts.set("manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
   return artifacts;

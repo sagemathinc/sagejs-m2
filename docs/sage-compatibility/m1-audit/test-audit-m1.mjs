@@ -6,6 +6,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync, gunzipSync } from "node:zlib";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const tool = join(here, "audit-m1.mjs");
@@ -43,20 +44,34 @@ function manifestEntry(path, name, rows) {
   return { name, rows, bytes: bytes.byteLength, sha256: sha256(bytes) };
 }
 
+function gzipManifestEntry(path, name, rows) {
+  const bytes = readFileSync(path);
+  const decoded = gunzipSync(bytes);
+  return {
+    name,
+    rows,
+    bytes: bytes.byteLength,
+    sha256: sha256(bytes),
+    uncompressedBytes: decoded.byteLength,
+    uncompressedSha256: sha256(decoded),
+  };
+}
+
 function syntheticPlan(path) {
   json(path, {
     schemaVersion: 1,
     planId,
     target: { sageVersion: "10.9", sageCommit },
+    riskSupplements: { strata: ["synthetic-risk-strata"] },
     exactFrameReconciliations: Array.from({ length: 7 }, (_, index) => ({ id: `frame-${index}`, acceptance: "synthetic exact frame" })),
     sample: {
       familywiseConfidence: 0.95,
-      populations: 7,
-      bonferroniAlphaPerPopulation: 1 / 140,
-      maximumRecordsPerNonCensusPopulation: 492,
+      populations: 8,
+      bonferroniAlphaPerPopulation: 1 / 160,
+      maximumRecordsPerNonCensusPopulation: 505,
       materialErrorAcceptance: "exact one-sided Clopper-Pearson upper confidence bound below 0.01 in every population",
       minorFieldErrorAcceptance: "exact one-sided Clopper-Pearson upper confidence bound below 0.03 in every population",
-      zeroDefectMaterialUpperBoundAt492: 0.0099937,
+      zeroDefectMaterialUpperBoundAt505: 0.009999518,
       censusPopulations: censusIds,
       samplePopulations: sampleIds,
     },
@@ -66,6 +81,7 @@ function syntheticPlan(path) {
 function source(artifact, prefix) {
   return {
     artifact,
+    expectedRecords: 600,
     identity: { prefix, fields: [{ scope: "row", pointer: "/id" }] },
     payload: "row",
   };
@@ -76,6 +92,7 @@ function syntheticAdapters(path, options = {}) {
     id,
     selection: censusIds.includes(id) ? "census" : "sample",
     authority: "authoritative",
+    authorityScope: "synthetic exact accounting frame",
     source: source("generated.jsonl", id),
   }));
   const frameReconciliations = Array.from({ length: 7 }, (_, index) => ({
@@ -85,6 +102,11 @@ function syntheticAdapters(path, options = {}) {
     independent: source("independent.jsonl", `frame-${index}`),
     comparison: { mode: "identity-and-selected-payload", payloadFields: [{ scope: "row", pointer: "/class" }] },
     allowedReasonCodes: ["predeclared-benign-difference"],
+    allowedReasonCodesByDifferenceKind: {
+      addition: ["predeclared-benign-difference"],
+      omission: ["predeclared-benign-difference"],
+      "payload-mismatch": ["predeclared-benign-difference"],
+    },
     differenceSeverity: "critical",
   }));
   json(path, {
@@ -97,17 +119,25 @@ function syntheticAdapters(path, options = {}) {
     ],
     populations,
     frameReconciliations,
+    reviewers: [{ id: "synthetic-independent-reviewer", excludedPopulationIds: [] }],
+    riskStrataCoverage: [{
+      planStratum: "synthetic-risk-strata",
+      status: "ready",
+      mappings: [{ populationId: sampleIds[0], stratumId: "class" }],
+    }],
     riskSupplements: [{ populationId: sampleIds[0], strata: [{ id: "class", scope: "row", pointer: "/class" }] }],
     ...options,
   });
 }
 
-function syntheticSnapshot(root, { duplicate = false, omission = false } = {}) {
+function syntheticSnapshot(root, { duplicate = false, omission = false, payloadMismatch = false } = {}) {
   const snapshot = join(root, "snapshot");
   mkdirSync(snapshot, { recursive: true });
   const generated = Array.from({ length: 600 }, (_, id) => ({ id: `item-${String(id).padStart(4, "0")}`, class: id % 2 ? "odd" : "even" }));
   if (duplicate) generated.push(generated[0]);
-  const independent = omission ? [...generated, { id: "omitted-item", class: "even" }] : generated;
+  const independent = generated.map((row) => ({ ...row }));
+  if (omission) independent.push({ id: "omitted-item", class: "even" });
+  if (payloadMismatch) independent[0].class = "changed-class";
   jsonl(join(snapshot, "generated.jsonl"), generated);
   jsonl(join(snapshot, "independent.jsonl"), independent);
   json(join(snapshot, "manifest.json"), {
@@ -121,6 +151,43 @@ function syntheticSnapshot(root, { duplicate = false, omission = false } = {}) {
     ],
   });
   return snapshot;
+}
+
+function syntheticShardedSnapshot(root, { crossShardDuplicate = false, drift = false } = {}) {
+  const snapshot = syntheticSnapshot(root);
+  const rows = Array.from({ length: 600 }, (_, id) => ({
+    id: `shard-${String(id).padStart(4, "0")}`,
+    class: id % 2 ? "odd" : "even",
+    ...(drift && id === 599 ? { changed: true } : {}),
+  }));
+  if (crossShardDuplicate) rows[300] = rows[0];
+  const shards = [rows.slice(0, 300), rows.slice(300)];
+  const names = ["shards/items-000.jsonl.gz", "shards/items-001.jsonl.gz"];
+  mkdirSync(join(snapshot, "shards"), { recursive: true });
+  for (let index = 0; index < shards.length; index += 1) {
+    const decoded = Buffer.from(shards[index].map((row) => `${JSON.stringify(row)}\n`).join(""));
+    writeFileSync(join(snapshot, names[index]), gzipSync(decoded, { level: 9, mtime: 0 }));
+  }
+  const manifestPath = join(snapshot, "manifest.json");
+  const manifest = JSON.parse(readFileSync(manifestPath));
+  manifest.artifacts.push(...names.map((name, index) => gzipManifestEntry(join(snapshot, name), name, shards[index].length)));
+  json(manifestPath, manifest);
+  return snapshot;
+}
+
+function shardedAdapters(path, originalAdapters, mutate = () => {}) {
+  const value = JSON.parse(readFileSync(originalAdapters));
+  const names = ["shards/items-000.jsonl.gz", "shards/items-001.jsonl.gz"];
+  value.artifactContracts.push(...names.map((name) => ({ name, format: "jsonl-gzip" })));
+  const population = value.populations.find(({ id }) => id === sampleIds[4]);
+  population.source = {
+    artifacts: names,
+    expectedRecords: 600,
+    identity: { prefix: "sharded-item", fields: [{ scope: "row", pointer: "/id" }] },
+    payload: "row",
+  };
+  mutate(population.source, value);
+  json(path, value);
 }
 
 function run(args, expectedStatus = 0) {
@@ -165,7 +232,7 @@ try {
   syntheticPlan(plan);
   syntheticAdapters(adapters);
 
-  // Zero defects: all 492 hash-ranked records in each sample population pass.
+  // Zero defects: all 505 hash-ranked records in each sample population pass.
   const snapshot = syntheticSnapshot(join(root, "zero"));
 
   // Adapters cannot weaken plan topology or manifest verification.
@@ -173,6 +240,11 @@ try {
     ["missing-frame", (value) => value.frameReconciliations.pop(), /missing required frame reconciliation/],
     ["demoted-census", (value) => { value.populations.find(({ id }) => id === censusIds[0]).selection = "sample"; }, /selection disagrees with the audit plan/],
     ["partial-hash-verification", (value) => { value.manifest.verifyAllArtifacts = false; }, /must verify every manifest artifact/],
+    ["empty-authoritative-population", (value) => { value.populations[0].source.expectedRecords = 0; }, /authoritative population must be nonempty/],
+    ["overlapping-frame-sources", (value) => { value.frameReconciliations[0].independent = structuredClone(value.frameReconciliations[0].generated); }, /frame artifacts must be disjoint/],
+    ["empty-frame-payload", (value) => { value.frameReconciliations[0].comparison.payloadFields = []; }, /payloadFields must not be empty/],
+    ["missing-reviewer-roster", (value) => { delete value.reviewers; }, /reviewers must be an array/],
+    ["missing-risk-coverage", (value) => { value.riskStrataCoverage = []; }, /missing risk coverage/],
   ]) {
     const value = JSON.parse(readFileSync(adapters));
     mutate(value);
@@ -181,13 +253,57 @@ try {
     expectRejected(["plan", ...common(plan, badAdapter, snapshot, join(root, `${label}-output`), label)], pattern, `${label} adapter was accepted`);
   }
 
+  for (const [label, mutate, pattern] of [
+    ["wrong-population-count", (value) => { value.sample.populations = 7; value.sample.bonferroniAlphaPerPopulation = 1 / 140; }, /population count does not match/],
+    ["duplicate-population-id", (value) => { value.sample.samplePopulations[0] = value.sample.censusPopulations[0]; }, /population IDs must be unique/],
+  ]) {
+    const value = JSON.parse(readFileSync(plan));
+    mutate(value);
+    const badPlan = join(root, `${label}.plan.json`);
+    json(badPlan, value);
+    expectRejected(["plan", ...common(badPlan, adapters, snapshot, join(root, `${label}-output`), label)], pattern, `${label} plan was accepted`);
+  }
+
+  // Multi-artifact sources are explicit, nonempty, duplicate-free, and canonically ordered.
+  const shardedSnapshot = syntheticShardedSnapshot(join(root, "sharded"));
+  for (const [label, mutate, pattern] of [
+    ["missing-shard-list", (source) => { delete source.artifacts; }, /exactly one of artifact or artifacts/],
+    ["empty-shard-list", (source) => { source.artifacts = []; }, /artifacts must not be empty/],
+    ["duplicate-shard-list", (source) => { source.artifacts.push(source.artifacts[0]); }, /contains duplicate artifact/],
+    ["reordered-shard-list", (source) => { source.artifacts.reverse(); }, /strictly increasing canonical order/],
+    ["utf16-not-bytewise-order", (source) => { source.artifacts = ["shards/𐀀.jsonl.gz", "shards/.jsonl.gz"]; }, /strictly increasing canonical order/],
+    ["ambiguous-shard-source", (source) => { source.artifact = source.artifacts[0]; }, /exactly one of artifact or artifacts/],
+  ]) {
+    const badAdapter = join(root, `${label}.json`);
+    shardedAdapters(badAdapter, adapters, mutate);
+    expectRejected(["plan", ...common(plan, badAdapter, shardedSnapshot, join(root, `${label}-output`), label)], pattern, `${label} adapter was accepted`);
+  }
+  const shardedAdapter = join(root, "sharded.adapters.json");
+  shardedAdapters(shardedAdapter, adapters);
+  const shardedPlan = join(root, "sharded-plan");
+  run(["plan", ...common(plan, shardedAdapter, shardedSnapshot, shardedPlan, "sharded")]);
+  const shardedSamples = readJsonl(join(shardedPlan, "audit-sample.jsonl"))
+    .filter(({ populationId, selectionKind }) => populationId === sampleIds[4] && selectionKind === "statistical");
+  assert(shardedSamples.length === 505, "sharded source produced the wrong sample size");
+  assert(shardedSamples.every(({ locator }) => locator.artifact.startsWith("shards/items-")), "sharded locator lost its artifact provenance");
+  const omittedShardAdapter = join(root, "omitted-shard.adapters.json");
+  shardedAdapters(omittedShardAdapter, adapters, (sourceValue) => { sourceValue.artifacts.pop(); });
+  const omittedShardPlan = join(root, "omitted-shard-plan");
+  run(["plan", ...common(plan, omittedShardAdapter, shardedSnapshot, omittedShardPlan, "omitted-shard")]);
+  assert(
+    readJsonl(join(omittedShardPlan, "audit-failures.jsonl")).some(({ code, severity }) => code === "population-size-mismatch" && severity === "critical"),
+    "omitting a shard from an exact source list did not trigger expectedRecords",
+  );
+
   const planned = join(root, "zero-plan");
   run(["plan", ...common(plan, adapters, snapshot, planned, "zero")]);
   const planSummary = JSON.parse(readFileSync(join(planned, "audit-summary.json")));
   assert(planSummary.phase === "pre-audit/sample-plan" && !planSummary.acceptanceClaim, "planning must never claim acceptance");
-  assert(planSummary.sampleCounts.statistical === 6 * 492, "wrong statistical sample count");
+  assert(planSummary.sampleCounts.statistical === 6 * 505, "wrong statistical sample count");
   assert(planSummary.sampleCounts.census === 2 * 600, "wrong census count");
   assert(planSummary.riskSupplements.affectConfidenceCalculation === false, "risk supplements entered confidence estimate");
+  const planReceipt = JSON.parse(readFileSync(join(planned, "audit-receipt.json")));
+  assert(planReceipt.inputs.tool.path === "audit-m1.mjs" && /^[0-9a-f]{64}$/.test(planReceipt.inputs.tool.sha256), "receipt did not bind the audit tool source");
   const repeatPlan = join(root, "zero-plan-repeat");
   run(["plan", ...common(plan, adapters, snapshot, repeatPlan, "zero")]);
   for (const name of ["audit-sample.jsonl", "audit-judgments.jsonl", "audit-summary.json", "audit-receipt.json", "audit-failures.jsonl"]) {
@@ -195,12 +311,36 @@ try {
   }
   const zeroJudgments = join(root, "zero-judgments.jsonl");
   judgmentsFor(planned, zeroJudgments);
+
+  // Reviewer identities and exclusions are fixed before sampling.
+  const unknownReviewerJudgments = join(root, "unknown-reviewer-judgments.jsonl");
+  const unknownReviewer = judgmentsFor(planned, unknownReviewerJudgments);
+  unknownReviewer[0].reviewer = "not-predeclared";
+  jsonl(unknownReviewerJudgments, unknownReviewer);
+  expectRejected(
+    ["finalize", ...common(plan, adapters, snapshot, join(root, "unknown-reviewer-final"), "zero"), "--judgments", unknownReviewerJudgments],
+    /reviewer was not predeclared/,
+    "unregistered reviewer was accepted",
+  );
+  const excludedReviewerAdapter = join(root, "excluded-reviewer.adapters.json");
+  const excludedReviewerValue = JSON.parse(readFileSync(adapters));
+  excludedReviewerValue.reviewers[0].excludedPopulationIds = [sampleIds[0]];
+  json(excludedReviewerAdapter, excludedReviewerValue);
+  const excludedReviewerPlan = join(root, "excluded-reviewer-plan");
+  run(["plan", ...common(plan, excludedReviewerAdapter, snapshot, excludedReviewerPlan, "excluded-reviewer")]);
+  const excludedReviewerJudgments = join(root, "excluded-reviewer-judgments.jsonl");
+  judgmentsFor(excludedReviewerPlan, excludedReviewerJudgments);
+  expectRejected(
+    ["finalize", ...common(plan, excludedReviewerAdapter, snapshot, join(root, "excluded-reviewer-final"), "excluded-reviewer"), "--judgments", excludedReviewerJudgments],
+    /reviewer is excluded from this population/,
+    "reviewer author-exclusion was not enforced",
+  );
   const zeroFinal = join(root, "zero-final");
   run(["finalize", ...common(plan, adapters, snapshot, zeroFinal, "zero"), "--judgments", zeroJudgments]);
   const zeroSummary = JSON.parse(readFileSync(join(zeroFinal, "audit-summary.json")));
   assert(zeroSummary.status === "passed" && zeroSummary.acceptanceClaim, "zero-defect audit did not pass");
   const bound = zeroSummary.populations.find(({ id }) => id === sampleIds[0]).estimate.materialUpperBound;
-  assert(Math.abs(bound - 0.0099937) < 0.000001, `unexpected zero-defect upper bound ${bound}`);
+  assert(Math.abs(bound - 0.009999518) < 0.000001, `unexpected zero-defect upper bound ${bound}`);
 
   // One observed minor defect is a repair-required failed round, with a nonzero bound.
   const nonzeroJudgments = join(root, "nonzero-judgments.jsonl");
@@ -240,6 +380,66 @@ try {
   assert(duplicateFailures.some(({ code, severity }) => code === "duplicate-population-identity" && severity === "critical"), "duplicate identity was not critical");
   const duplicateSamples = readJsonl(join(duplicatePlan, "audit-sample.jsonl"));
   assert(new Set(duplicateSamples.map(({ sampleId }) => sampleId)).size === duplicateSamples.length, "duplicate sample IDs were emitted");
+  assert(duplicateSamples.some(({ differenceKind }) => differenceKind === "generated-count-mismatch"), "generated frame expectedRecords mismatch escaped reconciliation");
+
+  // Identities must be unique across shard boundaries, not merely within each file.
+  const crossShardSnapshot = syntheticShardedSnapshot(join(root, "cross-shard-duplicate"), { crossShardDuplicate: true });
+  const crossShardPlan = join(root, "cross-shard-duplicate-plan");
+  run(["plan", ...common(plan, shardedAdapter, crossShardSnapshot, crossShardPlan, "cross-shard-duplicate")]);
+  const crossShardFailures = readJsonl(join(crossShardPlan, "audit-failures.jsonl"));
+  assert(
+    crossShardFailures.some(({ code, severity, detail }) => code === "duplicate-population-identity" && severity === "critical" && detail.includes("items-000") && detail.includes("items-001")),
+    "cross-shard duplicate identity was not a provenance-rich critical blocker",
+  );
+
+  // Gzip artifacts bind both their raw transport bytes and decoded JSONL bytes.
+  for (const [label, mutate, pattern] of [
+    ["gzip-raw-hash", (entry) => { entry.sha256 = "0".repeat(64); }, /SHA-256 does not match manifest/],
+    ["gzip-decoded-hash", (entry) => { entry.uncompressedSha256 = "0".repeat(64); }, /uncompressed SHA-256 does not match manifest/],
+    ["gzip-missing-decoded-hash", (entry) => { delete entry.uncompressedSha256; }, /uncompressed digest must be/],
+    ["gzip-missing-decoded-bytes", (entry) => { delete entry.uncompressedBytes; }, /invalid uncompressed byte count/],
+  ]) {
+    const badSnapshot = syntheticShardedSnapshot(join(root, label));
+    const manifestPath = join(badSnapshot, "manifest.json");
+    const manifest = JSON.parse(readFileSync(manifestPath));
+    mutate(manifest.artifacts.find(({ name }) => name === "shards/items-000.jsonl.gz"));
+    json(manifestPath, manifest);
+    expectRejected(["plan", ...common(plan, shardedAdapter, badSnapshot, join(root, `${label}-plan`), label)], pattern, `${label} tampering was accepted`);
+  }
+  const corruptGzipSnapshot = syntheticShardedSnapshot(join(root, "gzip-invalid-payload"));
+  const corruptGzipPath = join(corruptGzipSnapshot, "shards/items-000.jsonl.gz");
+  writeFileSync(corruptGzipPath, "not a gzip stream");
+  const corruptManifestPath = join(corruptGzipSnapshot, "manifest.json");
+  const corruptManifest = JSON.parse(readFileSync(corruptManifestPath));
+  const corruptEntry = corruptManifest.artifacts.find(({ name }) => name === "shards/items-000.jsonl.gz");
+  const corruptBytes = readFileSync(corruptGzipPath);
+  corruptEntry.bytes = corruptBytes.byteLength;
+  corruptEntry.sha256 = sha256(corruptBytes);
+  json(corruptManifestPath, corruptManifest);
+  expectRejected(
+    ["plan", ...common(plan, shardedAdapter, corruptGzipSnapshot, join(root, "gzip-invalid-payload-plan"), "gzip-invalid-payload")],
+    /invalid gzip payload/,
+    "corrupt gzip with a recomputed raw receipt was accepted",
+  );
+  const missingShardContract = join(root, "missing-shard-contract.adapters.json");
+  shardedAdapters(missingShardContract, adapters, (_source, value) => {
+    value.artifactContracts = value.artifactContracts.filter(({ name }) => name !== "shards/items-001.jsonl.gz");
+  });
+  expectRejected(
+    ["plan", ...common(plan, missingShardContract, shardedSnapshot, join(root, "missing-shard-contract-plan"), "missing-shard-contract")],
+    /artifact has no versioned adapter contract/,
+    "listed shard without an artifact contract was accepted",
+  );
+
+  // Any valid population-set drift changes the manifest-bound review contract.
+  const shardedJudgments = join(root, "sharded-judgments.jsonl");
+  judgmentsFor(shardedPlan, shardedJudgments);
+  const driftSnapshot = syntheticShardedSnapshot(join(root, "sharded-drift"), { drift: true });
+  expectRejected(
+    ["finalize", ...common(plan, shardedAdapter, driftSnapshot, join(root, "sharded-drift-final"), "sharded"), "--judgments", shardedJudgments],
+    /judgment references unknown sample/,
+    "population set drift retained the prior review-bound sample IDs",
+  );
 
   // A false omission is found by exact frame reconciliation even though hash samples could all be correct.
   const omissionSnapshot = syntheticSnapshot(join(root, "omission"), { omission: true });
@@ -247,6 +447,7 @@ try {
   run(["plan", ...common(plan, adapters, omissionSnapshot, omissionPlan, "omission")]);
   const omissionSamples = readJsonl(join(omissionPlan, "audit-sample.jsonl"));
   assert(omissionSamples.some(({ selectionKind, differenceKind }) => selectionKind === "frame-difference" && differenceKind === "omission"), "false omission escaped exact reconciliation");
+  assert(omissionSamples.some(({ differenceKind }) => differenceKind === "independent-count-mismatch"), "independent frame expectedRecords mismatch escaped reconciliation");
   const posthocJudgments = join(root, "posthoc-judgments.jsonl");
   const posthoc = judgmentsFor(omissionPlan, posthocJudgments);
   for (const judgment of posthoc) {
@@ -275,6 +476,28 @@ try {
   const omissionFinal = join(root, "omission-final");
   run(["finalize", ...common(plan, adapters, omissionSnapshot, omissionFinal, "omission"), "--judgments", omissionJudgments], 1);
   assert(JSON.parse(readFileSync(join(omissionFinal, "audit-summary.json"))).failures.critical > 0, "false omission did not fail critically");
+  assert(readJsonl(join(omissionFinal, "audit-failures.jsonl")).some(({ code }) => code === "frame-count-mismatch"), "frame expectedRecords mismatch was not an unconditional blocker");
+
+  // Predeclared explanations are explicit and counted by reason in the summary.
+  const payloadMismatchSnapshot = syntheticSnapshot(join(root, "payload-mismatch"), { payloadMismatch: true });
+  const payloadMismatchPlan = join(root, "payload-mismatch-plan");
+  run(["plan", ...common(plan, adapters, payloadMismatchSnapshot, payloadMismatchPlan, "payload-mismatch")]);
+  const payloadMismatchSamples = readJsonl(join(payloadMismatchPlan, "audit-sample.jsonl"));
+  const explainedJudgmentsPath = join(root, "explained-judgments.jsonl");
+  const explainedJudgments = judgmentsFor(payloadMismatchPlan, explainedJudgmentsPath);
+  for (const judgment of explainedJudgments) {
+    const sample = payloadMismatchSamples.find(({ sampleId }) => sampleId === judgment.sampleId);
+    if (sample?.selectionKind !== "frame-difference") continue;
+    judgment.outcome = "explained";
+    judgment.severity = null;
+    judgment.reasonCode = "predeclared-benign-difference";
+  }
+  jsonl(explainedJudgmentsPath, explainedJudgments);
+  const explainedFinal = join(root, "explained-final");
+  run(["finalize", ...common(plan, adapters, payloadMismatchSnapshot, explainedFinal, "payload-mismatch"), "--judgments", explainedJudgmentsPath]);
+  const explainedSummary = JSON.parse(readFileSync(join(explainedFinal, "audit-summary.json")));
+  const explainedFrame = explainedSummary.frameReconciliations.find(({ id }) => id === "frame-0");
+  assert(explainedFrame.explainedDifferences > 0 && explainedFrame.explanationsByReason["predeclared-benign-difference"] > 0, "summary omitted explained frame-difference accounting");
 
   // Existing nonempty rounds are immutable, including failed rounds.
   const overwrite = spawnSync(process.execPath, [tool, "plan", ...common(plan, adapters, snapshot, planned, "zero")], { encoding: "utf8" });
