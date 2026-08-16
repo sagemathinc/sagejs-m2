@@ -42,12 +42,12 @@
         "low": 3.5
       }
     },
-    "implementerElapsedMinutesApproximate": 180,
+    "implementerElapsedMinutesApproximate": 210,
     "integrationStatus": "pending coordinator integration review",
     "model": "Codex agent; exact deployment model identifier not exposed to this lane",
     "modelFamily": "GPT-5 Codex",
     "reasoningLevel": "high",
-    "reviewCycles": 2
+    "reviewCycles": 3
   },
   "evidenceAuthority": {
     "clusterScope": "frozen M1 reviewed workflow and authoritative seven-statement operation corpus",
@@ -69,6 +69,7 @@
     "providerEvidenceQualified": true,
     "reviewedDispositionCandidate": false,
     "sourceModeUnchanged": true,
+    "staticCluesExplicitlyResolved": true,
     "traceReceiptBound": true
   },
   "historicalProviderResolution": [
@@ -144,9 +145,9 @@
   ],
   "measurementReceipt": {
     "generator": {
-      "bytes": 14785,
+      "bytes": 17112,
       "path": "generate_assessment.py",
-      "sha256": "2b16c49d7eec588bf9795b557ef78116f1b278654ec4724a2b8930c3330deaff"
+      "sha256": "c0d0b7cf8010e4827f7083d7600109841e0c413943420c79c20711857ed90a67"
     },
     "processes": {
       "bytes": 2852,
@@ -180,9 +181,9 @@
       ]
     },
     "review": {
-      "bytes": 1192,
+      "bytes": 1310,
       "path": "review-receipt.json",
-      "sha256": "6d9093c7c64c807862d2f747cc6cc57b99c9b028838eb4acdef7a2ae7ff343cc"
+      "sha256": "eaff50dff6943cff456f2b93a98a07abe0835e621136464f6b1892ea6bedcaa9"
     },
     "sageOracle": {
       "bytes": 1663,
@@ -193,9 +194,9 @@
       "sha256": "d122ef463b286a0a06032c6ce9351848b1575d68ee404329a900448c7477ee25"
     },
     "source": {
-      "bytes": 15212,
+      "bytes": 15249,
       "path": "assessment.source.json",
-      "sha256": "b28137e694ca00632a6cbb9c17e9636a79051745c2944af06b80ce051c999b1e"
+      "sha256": "6f0ad1d7e77ce3dd4ec5897ad3155dcd65e191dc6c5c1636c02228bc40923ca0"
     },
     "traceManifest": {
       "bytes": 6089,
@@ -253,7 +254,7 @@
     "implementationBenchmarkRequired": false,
     "largeBuildArtifactsCommitted": false,
     "oracleTraceHost": "AMD EPYC 7B13 x86_64, 60 logical CPUs",
-    "persistentInputEvidenceBytes": 56046,
+    "persistentInputEvidenceBytes": 60742,
     "processExecEvents": 6,
     "sageEnvironmentBytes": 5412063225,
     "workflowCpuNanoseconds": 357227458,
@@ -323,6 +324,229 @@
     "path": "src/baselib/builtins.py",
     "pythonObjectMethodAbsent": true
   },
+  "staticClueResolutions": [
+    {
+      "binding": null,
+      "clueId": "backend-clue:0693994889e305b63399410f",
+      "column": 15,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 789,
+      "owner": "SageObject._gap_init_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "gap",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "gp",
+      "clueId": "backend-clue:0766eeb363d5b3b2c6b1cf0b",
+      "column": 13,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 1051,
+      "owner": "SageObject._pari_init_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "pari",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:33bdc958ef53ab07007f57cb",
+      "column": 12,
+      "disposition": "unreachable",
+      "kind": "module-reference",
+      "line": 1030,
+      "owner": "SageObject._singular_init_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "singular",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:59f8109f49db92dc791e2d81",
+      "column": 13,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 822,
+      "owner": "SageObject._libgap_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "gap",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:63a114f755aa9656abe43e20",
+      "column": 19,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 827,
+      "owner": "SageObject._gp_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "pari",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:65c80cad017b45fc22bc9a7b",
+      "column": 16,
+      "disposition": "unreachable",
+      "kind": "module-reference",
+      "line": 1025,
+      "owner": "SageObject._singular_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "singular",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "pari",
+      "clueId": "backend-clue:6cdc911ef28447bfb568df25",
+      "column": 13,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 1040,
+      "owner": "SageObject.__pari__",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "pari",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:70157c9ca3304faf77eb49bc",
+      "column": 16,
+      "disposition": "unreachable",
+      "kind": "module-reference",
+      "line": 828,
+      "owner": "SageObject._gp_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "pari",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "pari",
+      "clueId": "backend-clue:83220d05cbf74a39af0b11b5",
+      "column": 12,
+      "disposition": "unreachable",
+      "kind": "call",
+      "line": 1041,
+      "owner": "SageObject.__pari__",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "pari",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "maxima",
+      "clueId": "backend-clue:9ab5a116add6236774d4ab15",
+      "column": 17,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 880,
+      "owner": "SageObject._maxima_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "maxima",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:a11129361e3d9bf80d3cfbf7",
+      "column": 19,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 768,
+      "owner": "SageObject._gap_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "gap",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:b67ada6e8d1372c835302af8",
+      "column": 19,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 1024,
+      "owner": "SageObject._singular_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "singular",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:c1bbbe0f118d840136c03dd8",
+      "column": 15,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 1029,
+      "owner": "SageObject._singular_init_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "singular",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:dd7f98083c9e5e472f7582fb",
+      "column": 12,
+      "disposition": "unreachable",
+      "kind": "module-reference",
+      "line": 790,
+      "owner": "SageObject._gap_init_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "gap",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "maxima",
+      "clueId": "backend-clue:e5561fd64593518962cfdf07",
+      "column": 13,
+      "disposition": "unreachable",
+      "kind": "import",
+      "line": 885,
+      "owner": "SageObject._maxima_init_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "maxima",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+    },
+    {
+      "binding": null,
+      "clueId": "backend-clue:eb0bdad15550d8ac92f13628",
+      "column": 16,
+      "disposition": "unreachable",
+      "kind": "module-reference",
+      "line": 769,
+      "owner": "SageObject._gap_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "gap",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+    },
+    {
+      "binding": "libgap",
+      "clueId": "backend-clue:f99e310253d1d2c08952cc95",
+      "column": 15,
+      "disposition": "unreachable",
+      "kind": "attribute-access",
+      "line": 823,
+      "owner": "SageObject._libgap_",
+      "path": "src/sage/structure/sage_object.pyx",
+      "providerId": "gap",
+      "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+      "traceQualifier": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+    }
+  ],
   "workPackages": [
     {
       "benchmarkPlan": "Construction ladder [1, 100, 10000] with one cold sample, two warmups, seven warm repetitions, median/MAD, and exact type/API checks before timing.",

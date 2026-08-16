@@ -106,6 +106,31 @@ class FeasibilityAssessmentTest(unittest.TestCase):
             {"linux-x64", "linux-arm64", "windows-x64", "macos-arm64"},
         )
 
+    def test_every_static_clue_has_an_allowed_explicit_disposition(self) -> None:
+        allowed = {
+            "observed",
+            "unobserved",
+            "unreachable",
+            "data-only",
+            "optional",
+            "unresolved",
+        }
+        expected = set(self.assessment["scopeReceipt"]["historicalProviderClueIds"])
+        rows = self.assessment["staticClueResolutions"]
+        self.assertEqual(len(rows), 17)
+        self.assertEqual({row["clueId"] for row in rows}, expected)
+        self.assertTrue(all(row["disposition"] in allowed for row in rows))
+        self.assertTrue(all(row["disposition"] == "unreachable" for row in rows))
+        for row in rows:
+            self.assertEqual(row["path"], "src/sage/structure/sage_object.pyx")
+            self.assertGreater(row["line"], 633)
+            self.assertIn(
+                row["kind"], {"import", "module-reference", "call", "attribute-access"}
+            )
+            self.assertTrue(row["owner"].startswith("SageObject."))
+            self.assertIn("does not call its body", row["reason"])
+            self.assertTrue(row["traceQualifier"])
+
 
 if __name__ == "__main__":
     unittest.main()

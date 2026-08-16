@@ -17,6 +17,25 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[4]
 WORKFLOW_ID = "workflow-97942b211c9e5bb5e89f25d3"
 BASE_COMMIT = "47a645e78ae58c934b1c49d7d30d116f81923eac"
+CLUE_OWNER_BY_LINE = {
+    768: "SageObject._gap_",
+    769: "SageObject._gap_",
+    789: "SageObject._gap_init_",
+    790: "SageObject._gap_init_",
+    822: "SageObject._libgap_",
+    823: "SageObject._libgap_",
+    827: "SageObject._gp_",
+    828: "SageObject._gp_",
+    880: "SageObject._maxima_",
+    885: "SageObject._maxima_init_",
+    1024: "SageObject._singular_",
+    1025: "SageObject._singular_",
+    1029: "SageObject._singular_init_",
+    1030: "SageObject._singular_init_",
+    1040: "SageObject.__pari__",
+    1041: "SageObject.__pari__",
+    1051: "SageObject._pari_init_",
+}
 
 
 def canonical(value: Any) -> bytes:
@@ -200,6 +219,31 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
             "disposition": "no-numeric-dynamic-claim; static clues only",
         }
     )
+    static_clue_resolutions = []
+    for clue in sorted(clues, key=lambda row: row["clueId"]):
+        owner = CLUE_OWNER_BY_LINE.get(clue["line"])
+        if owner is None:
+            raise ValueError(f"unowned static clue line: {clue['line']}")
+        covered_provider = clue["providerId"] in covered
+        static_clue_resolutions.append(
+            {
+                "clueId": clue["clueId"],
+                "providerId": clue["providerId"],
+                "path": clue["path"],
+                "line": clue["line"],
+                "column": clue["column"],
+                "kind": clue["kind"],
+                "binding": clue["binding"],
+                "owner": owner,
+                "disposition": "unreachable",
+                "reason": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body.",
+                "traceQualifier": (
+                    f"The covered ELF frame records zero selected-workflow {clue['providerId']} calls; this supports but does not replace the source-control-flow disposition."
+                    if covered_provider
+                    else "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+                ),
+            }
+        )
 
     base_source = subprocess.run(
         ["git", "show", f"{BASE_COMMIT}:src/baselib/builtins.py"],
@@ -315,6 +359,10 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
         "compatibilityGapPreserved": source["compatibilityGap"]["status"]
         == "preserved-not-implemented",
         "finiteWorkPackageDag": forecast["dependencyIdsClosed"] and forecast["acyclic"],
+        "staticCluesExplicitlyResolved": len(static_clue_resolutions) == 17
+        and {row["clueId"] for row in static_clue_resolutions}
+        == {row["clueId"] for row in clues}
+        and all(row["disposition"] == "unreachable" for row in static_clue_resolutions),
         "sourceModeUnchanged": source_mode_receipt["byteIdentical"],
         "reviewedDispositionCandidate": review["currentDecision"] == "accepted",
     }
@@ -341,6 +389,7 @@ def generate() -> tuple[dict[str, Any], dict[str, Any]]:
         "compatibilityGap": source["compatibilityGap"],
         "measuredBlockers": source["measuredBlockers"],
         "historicalProviderResolution": provider_resolution,
+        "staticClueResolutions": static_clue_resolutions,
         "providerPolicy": source["providerPolicy"],
         "implementationReceipts": source["implementationReceipts"],
         "workPackages": packages,

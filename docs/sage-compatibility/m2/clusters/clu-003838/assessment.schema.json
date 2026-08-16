@@ -160,7 +160,7 @@
           "type": "object"
         },
         "implementerElapsedMinutesApproximate": {
-          "const": 180
+          "const": 210
         },
         "integrationStatus": {
           "const": "pending coordinator integration review"
@@ -175,7 +175,7 @@
           "const": "high"
         },
         "reviewCycles": {
-          "const": 2
+          "const": 3
         }
       },
       "required": [
@@ -260,6 +260,9 @@
         "sourceModeUnchanged": {
           "const": true
         },
+        "staticCluesExplicitlyResolved": {
+          "const": true
+        },
         "traceReceiptBound": {
           "const": true
         }
@@ -271,6 +274,7 @@
         "providerEvidenceQualified",
         "compatibilityGapPreserved",
         "finiteWorkPackageDag",
+        "staticCluesExplicitlyResolved",
         "sourceModeUnchanged",
         "reviewedDispositionCandidate"
       ],
@@ -570,13 +574,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 14785
+              "const": 17112
             },
             "path": {
               "const": "generate_assessment.py"
             },
             "sha256": {
-              "const": "2b16c49d7eec588bf9795b557ef78116f1b278654ec4724a2b8930c3330deaff"
+              "const": "c0d0b7cf8010e4827f7083d7600109841e0c413943420c79c20711857ed90a67"
             }
           },
           "required": [
@@ -714,13 +718,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 1192
+              "const": 1310
             },
             "path": {
               "const": "review-receipt.json"
             },
             "sha256": {
-              "const": "6d9093c7c64c807862d2f747cc6cc57b99c9b028838eb4acdef7a2ae7ff343cc"
+              "const": "eaff50dff6943cff456f2b93a98a07abe0835e621136464f6b1892ea6bedcaa9"
             }
           },
           "required": [
@@ -766,13 +770,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 15212
+              "const": 15249
             },
             "path": {
               "const": "assessment.source.json"
             },
             "sha256": {
-              "const": "b28137e694ca00632a6cbb9c17e9636a79051745c2944af06b80ce051c999b1e"
+              "const": "6f0ad1d7e77ce3dd4ec5897ad3155dcd65e191dc6c5c1636c02228bc40923ca0"
             }
           },
           "required": [
@@ -1002,7 +1006,7 @@
           "const": "AMD EPYC 7B13 x86_64, 60 logical CPUs"
         },
         "persistentInputEvidenceBytes": {
-          "const": 56046
+          "const": 60742
         },
         "processExecEvents": {
           "const": 6
@@ -1261,6 +1265,898 @@
         "pythonObjectMethodAbsent"
       ],
       "type": "object"
+    },
+    "staticClueResolutions": {
+      "items": false,
+      "maxItems": 17,
+      "minItems": 17,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:0693994889e305b63399410f"
+            },
+            "column": {
+              "const": 15
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 789
+            },
+            "owner": {
+              "const": "SageObject._gap_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "gp"
+            },
+            "clueId": {
+              "const": "backend-clue:0766eeb363d5b3b2c6b1cf0b"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1051
+            },
+            "owner": {
+              "const": "SageObject._pari_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:33bdc958ef53ab07007f57cb"
+            },
+            "column": {
+              "const": 12
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 1030
+            },
+            "owner": {
+              "const": "SageObject._singular_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "libgap"
+            },
+            "clueId": {
+              "const": "backend-clue:59f8109f49db92dc791e2d81"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 822
+            },
+            "owner": {
+              "const": "SageObject._libgap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:63a114f755aa9656abe43e20"
+            },
+            "column": {
+              "const": 19
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 827
+            },
+            "owner": {
+              "const": "SageObject._gp_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:65c80cad017b45fc22bc9a7b"
+            },
+            "column": {
+              "const": 16
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 1025
+            },
+            "owner": {
+              "const": "SageObject._singular_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "pari"
+            },
+            "clueId": {
+              "const": "backend-clue:6cdc911ef28447bfb568df25"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1040
+            },
+            "owner": {
+              "const": "SageObject.__pari__"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:70157c9ca3304faf77eb49bc"
+            },
+            "column": {
+              "const": 16
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 828
+            },
+            "owner": {
+              "const": "SageObject._gp_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "pari"
+            },
+            "clueId": {
+              "const": "backend-clue:83220d05cbf74a39af0b11b5"
+            },
+            "column": {
+              "const": 12
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "call"
+            },
+            "line": {
+              "const": 1041
+            },
+            "owner": {
+              "const": "SageObject.__pari__"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "pari"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow pari calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "maxima"
+            },
+            "clueId": {
+              "const": "backend-clue:9ab5a116add6236774d4ab15"
+            },
+            "column": {
+              "const": 17
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 880
+            },
+            "owner": {
+              "const": "SageObject._maxima_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "maxima"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:a11129361e3d9bf80d3cfbf7"
+            },
+            "column": {
+              "const": 19
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 768
+            },
+            "owner": {
+              "const": "SageObject._gap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:b67ada6e8d1372c835302af8"
+            },
+            "column": {
+              "const": 19
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1024
+            },
+            "owner": {
+              "const": "SageObject._singular_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:c1bbbe0f118d840136c03dd8"
+            },
+            "column": {
+              "const": 15
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 1029
+            },
+            "owner": {
+              "const": "SageObject._singular_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "singular"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow singular calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:dd7f98083c9e5e472f7582fb"
+            },
+            "column": {
+              "const": 12
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 790
+            },
+            "owner": {
+              "const": "SageObject._gap_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "maxima"
+            },
+            "clueId": {
+              "const": "backend-clue:e5561fd64593518962cfdf07"
+            },
+            "column": {
+              "const": 13
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "import"
+            },
+            "line": {
+              "const": 885
+            },
+            "owner": {
+              "const": "SageObject._maxima_init_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "maxima"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "Maxima is outside the ELF symbol frame, so the disposition is source-control-flow evidence only and makes no numeric dynamic-zero claim."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": null
+            },
+            "clueId": {
+              "const": "backend-clue:eb0bdad15550d8ac92f13628"
+            },
+            "column": {
+              "const": 16
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "module-reference"
+            },
+            "line": {
+              "const": 769
+            },
+            "owner": {
+              "const": "SageObject._gap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "const": "libgap"
+            },
+            "clueId": {
+              "const": "backend-clue:f99e310253d1d2c08952cc95"
+            },
+            "column": {
+              "const": 15
+            },
+            "disposition": {
+              "const": "unreachable"
+            },
+            "kind": {
+              "const": "attribute-access"
+            },
+            "line": {
+              "const": 823
+            },
+            "owner": {
+              "const": "SageObject._libgap_"
+            },
+            "path": {
+              "const": "src/sage/structure/sage_object.pyx"
+            },
+            "providerId": {
+              "const": "gap"
+            },
+            "reason": {
+              "const": "The clue is inside a later conversion-method body, outside the selected lines 607-633. The selected operation obtains that ordinary method as a bound attribute but does not call its body."
+            },
+            "traceQualifier": {
+              "const": "The covered ELF frame records zero selected-workflow gap calls; this supports but does not replace the source-control-flow disposition."
+            }
+          },
+          "required": [
+            "clueId",
+            "providerId",
+            "path",
+            "line",
+            "column",
+            "kind",
+            "binding",
+            "owner",
+            "disposition",
+            "reason",
+            "traceQualifier"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
     },
     "workPackages": {
       "items": false,
@@ -1744,6 +2640,7 @@
     "compatibilityGap",
     "measuredBlockers",
     "historicalProviderResolution",
+    "staticClueResolutions",
     "providerPolicy",
     "implementationReceipts",
     "workPackages",

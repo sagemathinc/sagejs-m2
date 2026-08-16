@@ -36,8 +36,11 @@ workflow made zero Python boundary calls and zero interposed GAP, PARI, or
 Singular calls. The trace separately records 11 PARI and four Singular calls
 during shared Sage initialization; none is attributed to this operation. The
 ELF symbol frame does not cover Maxima, so Maxima is recorded as unmeasured,
-not as a dynamic zero. These qualified facts and their compressed-artifact
-hashes are generated into the assessment.
+not as a dynamic zero. Each clue has its own generated provider, path, line,
+kind, owning conversion method, allowed `unreachable` disposition, reason, and
+trace qualifier. Accessing those ordinary methods produces bound attributes;
+the selected operation never calls their bodies. These qualified facts and
+their compressed-artifact hashes are generated into the assessment.
 
 ## Finite implementation plan
 

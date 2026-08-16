@@ -187,6 +187,32 @@ test("provider evidence separates the selected workflow from initialization", ()
   assert.match(maxima.disposition, /no-numeric-dynamic-claim/);
 });
 
+test("every static clue has an explicit allowed disposition", () => {
+  const allowed = new Set([
+    "observed",
+    "unobserved",
+    "unreachable",
+    "data-only",
+    "optional",
+    "unresolved",
+  ]);
+  const expected = new Set(
+    assessment.scopeReceipt.historicalProviderClueIds,
+  );
+  const rows = assessment.staticClueResolutions;
+  assert.equal(rows.length, 17);
+  assert.deepEqual(new Set(rows.map((row) => row.clueId)), expected);
+  for (const row of rows) {
+    assert.ok(allowed.has(row.disposition));
+    assert.equal(row.disposition, "unreachable");
+    assert.equal(row.path, "src/sage/structure/sage_object.pyx");
+    assert.ok(row.line > 633);
+    assert.match(row.owner, /^SageObject\./);
+    assert.match(row.reason, /does not call its body/);
+    assert.ok(row.traceQualifier);
+  }
+});
+
 test("finite implementation packages form a closed acyclic DAG", () => {
   const packages = new Map(
     assessment.workPackages.map((workPackage) => [workPackage.id, workPackage]),
