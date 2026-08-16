@@ -1,0 +1,191 @@
+{
+  "artifactKind": "sagejs-m2-pinned-sage-semantic-oracle",
+  "captureScriptSha256": "08c128ebbafac03aac3e9a70b407d66a82d9aaea5680f23be932aeefb405f3a1",
+  "caseContract": {
+    "comparisonAuthority": "exact status, normalized value or exact error type/message",
+    "oneCasePerSelectedOperation": true,
+    "timingsAreInformational": true
+  },
+  "cases": [
+    {
+      "case": "absolute-composite",
+      "cpuNanoseconds": 14205648,
+      "operationId": "op-d30b6941974fbfb78c207b1e",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.dict",
+        "value": {
+          "count": 1,
+          "rows": [
+            {
+              "degree": 4,
+              "generatorCoefficient": "-1",
+              "leftImage": "-1/2*c^3 + 9/2*c",
+              "polynomial": "x^4 - 10*x^2 + 1",
+              "rightImage": "-1/2*c^3 + 11/2*c"
+            }
+          ]
+        }
+      },
+      "wallNanoseconds": 16098019
+    },
+    {
+      "case": "relative-composite",
+      "cpuNanoseconds": 39899431,
+      "operationId": "op-861bf00ae4389ec3d5aa03f7",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.dict",
+        "value": {
+          "count": 1,
+          "rows": [
+            {
+              "absoluteDegree": 8,
+              "generatorCoefficient": null,
+              "leftGeneratorImages": [
+                "-9/66560*e^7 + 11/4160*e^5 - 241/4160*e^3 - 101/104*e",
+                "-21/166400*e^7 + 73/20800*e^5 - 779/10400*e^3 + 7/260*e"
+              ],
+              "polynomial": "x^8 - 24*x^6 + 464*x^4 + 3840*x^2 + 25600",
+              "rightGeneratorImages": [
+                "-9/66560*e^7 + 11/4160*e^5 - 241/4160*e^3 - 101/104*e",
+                "-3/25600*e^7 + 7/1600*e^5 - 147/1600*e^3 + 1/40*e"
+              ]
+            }
+          ]
+        }
+      },
+      "wallNanoseconds": 41275677
+    },
+    {
+      "case": "p-adic-lll-bound",
+      "cpuNanoseconds": 1802988072,
+      "operationId": "op-61479065df34cb43685a274a",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.int",
+        "value": 89
+      },
+      "wallNanoseconds": 516096282
+    },
+    {
+      "case": "p-adic-lll-bound-one-prime",
+      "cpuNanoseconds": 61706126,
+      "operationId": "op-df9e33cb5c868cc09e31d1ed",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.dict",
+        "value": {
+          "bound": 0,
+          "increasePrecision": true
+        }
+      },
+      "wallNanoseconds": 61704715
+    },
+    {
+      "case": "primitive-totally-real",
+      "cpuNanoseconds": 309480,
+      "operationId": "op-be1d1e9728a5f81dfece519f",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.list",
+        "value": [
+          [
+            5,
+            "x^2 - x - 1"
+          ],
+          [
+            8,
+            "x^2 - 2"
+          ]
+        ]
+      },
+      "wallNanoseconds": 308069
+    },
+    {
+      "case": "weed-totally-real",
+      "cpuNanoseconds": 360561,
+      "operationId": "op-b914a69ae03d24d1d02c5968",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.dict",
+        "value": {
+          "rows": [
+            [
+              5,
+              "x^2 - 3*x + 1"
+            ]
+          ],
+          "size": 1
+        }
+      },
+      "wallNanoseconds": 358300
+    },
+    {
+      "case": "relative-totally-real",
+      "cpuNanoseconds": 59494901,
+      "operationId": "op-58c7ddabde52c9026b680432",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.list",
+        "value": [
+          [
+            "9",
+            "6",
+            "5",
+            "0"
+          ],
+          [
+            [
+              "1600",
+              [
+                "4",
+                "0",
+                "-6",
+                "0",
+                "1"
+              ],
+              [
+                "-1",
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        ]
+      },
+      "wallNanoseconds": 59491026
+    },
+    {
+      "case": "all-totally-real",
+      "cpuNanoseconds": 196320,
+      "operationId": "op-22dbf15f1e4d92689f66bc17",
+      "outcome": {
+        "status": "returned",
+        "type": "builtins.list",
+        "value": [
+          [
+            5,
+            "x^2 - x - 1"
+          ],
+          [
+            8,
+            "x^2 - 2"
+          ]
+        ]
+      },
+      "wallNanoseconds": 194760
+    }
+  ],
+  "clusterId": "clu-002719",
+  "resources": {
+    "maxRssKilobytes": 250748
+  },
+  "runtime": {
+    "machine": "x86_64",
+    "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.43",
+    "pythonVersion": "3.14.4",
+    "sageVersion": "10.9.post1"
+  },
+  "schemaVersion": 1
+}
