@@ -1,0 +1,4016 @@
+{
+  "$id": "https://sagejs.org/schemas/m2-cremona-selected-scope-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "type": "string"
+    },
+    "clueConclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "allUnobservedInCompletedWorkflow": {
+          "type": "boolean"
+        },
+        "exactSelectedCallsitesObserved": {
+          "type": "integer"
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "providerIds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "selectedRows": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "selectedRows",
+        "providerIds",
+        "allUnobservedInCompletedWorkflow",
+        "exactSelectedCallsitesObserved",
+        "interpretation"
+      ],
+      "type": "object"
+    },
+    "clusterId": {
+      "type": "string"
+    },
+    "historicalClueDispositions": {
+      "items": false,
+      "maxItems": 4,
+      "minItems": 4,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "type": "string"
+            },
+            "clueId": {
+              "type": "string"
+            },
+            "clusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "column": {
+              "type": "integer"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "dynamicDisposition": {
+              "type": "string"
+            },
+            "dynamicDispositionClass": {
+              "type": "string"
+            },
+            "dynamicEvidenceAuthority": {
+              "type": "string"
+            },
+            "exactStaticClueCallsiteObserved": {
+              "type": "boolean"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "nativeCallsiteIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ownershipStatus": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "pilotClusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowRelation": {
+              "type": "string"
+            },
+            "providerId": {
+              "type": "string"
+            },
+            "pythonBoundaryWorkflowIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "sourceBlob": {
+              "additionalProperties": false,
+              "properties": {
+                "gitOid": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "gitOid",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sourceModule": {
+              "type": "string"
+            },
+            "staticInterpretation": {
+              "type": "string"
+            },
+            "workflowStatuses": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "binding",
+            "clueId",
+            "clusterIds",
+            "column",
+            "confidence",
+            "dynamicDisposition",
+            "dynamicDispositionClass",
+            "dynamicEvidenceAuthority",
+            "exactStaticClueCallsiteObserved",
+            "kind",
+            "line",
+            "nativeCallsiteIds",
+            "ownershipStatus",
+            "path",
+            "pilotClusterIds",
+            "pilotWorkflowIds",
+            "pilotWorkflowRelation",
+            "providerId",
+            "pythonBoundaryWorkflowIds",
+            "schemaVersion",
+            "sourceBlob",
+            "sourceModule",
+            "staticInterpretation",
+            "workflowStatuses"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "type": "string"
+            },
+            "clueId": {
+              "type": "string"
+            },
+            "clusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "column": {
+              "type": "integer"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "dynamicDisposition": {
+              "type": "string"
+            },
+            "dynamicDispositionClass": {
+              "type": "string"
+            },
+            "dynamicEvidenceAuthority": {
+              "type": "string"
+            },
+            "exactStaticClueCallsiteObserved": {
+              "type": "boolean"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "nativeCallsiteIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ownershipStatus": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "pilotClusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowRelation": {
+              "type": "string"
+            },
+            "providerId": {
+              "type": "string"
+            },
+            "pythonBoundaryWorkflowIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "sourceBlob": {
+              "additionalProperties": false,
+              "properties": {
+                "gitOid": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "gitOid",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sourceModule": {
+              "type": "string"
+            },
+            "staticInterpretation": {
+              "type": "string"
+            },
+            "workflowStatuses": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "binding",
+            "clueId",
+            "clusterIds",
+            "column",
+            "confidence",
+            "dynamicDisposition",
+            "dynamicDispositionClass",
+            "dynamicEvidenceAuthority",
+            "exactStaticClueCallsiteObserved",
+            "kind",
+            "line",
+            "nativeCallsiteIds",
+            "ownershipStatus",
+            "path",
+            "pilotClusterIds",
+            "pilotWorkflowIds",
+            "pilotWorkflowRelation",
+            "providerId",
+            "pythonBoundaryWorkflowIds",
+            "schemaVersion",
+            "sourceBlob",
+            "sourceModule",
+            "staticInterpretation",
+            "workflowStatuses"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "type": "string"
+            },
+            "clueId": {
+              "type": "string"
+            },
+            "clusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "column": {
+              "type": "integer"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "dynamicDisposition": {
+              "type": "string"
+            },
+            "dynamicDispositionClass": {
+              "type": "string"
+            },
+            "dynamicEvidenceAuthority": {
+              "type": "string"
+            },
+            "exactStaticClueCallsiteObserved": {
+              "type": "boolean"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "nativeCallsiteIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ownershipStatus": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "pilotClusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowRelation": {
+              "type": "string"
+            },
+            "providerId": {
+              "type": "string"
+            },
+            "pythonBoundaryWorkflowIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "sourceBlob": {
+              "additionalProperties": false,
+              "properties": {
+                "gitOid": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "gitOid",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sourceModule": {
+              "type": "string"
+            },
+            "staticInterpretation": {
+              "type": "string"
+            },
+            "workflowStatuses": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "binding",
+            "clueId",
+            "clusterIds",
+            "column",
+            "confidence",
+            "dynamicDisposition",
+            "dynamicDispositionClass",
+            "dynamicEvidenceAuthority",
+            "exactStaticClueCallsiteObserved",
+            "kind",
+            "line",
+            "nativeCallsiteIds",
+            "ownershipStatus",
+            "path",
+            "pilotClusterIds",
+            "pilotWorkflowIds",
+            "pilotWorkflowRelation",
+            "providerId",
+            "pythonBoundaryWorkflowIds",
+            "schemaVersion",
+            "sourceBlob",
+            "sourceModule",
+            "staticInterpretation",
+            "workflowStatuses"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "binding": {
+              "type": "string"
+            },
+            "clueId": {
+              "type": "string"
+            },
+            "clusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "column": {
+              "type": "integer"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "dynamicDisposition": {
+              "type": "string"
+            },
+            "dynamicDispositionClass": {
+              "type": "string"
+            },
+            "dynamicEvidenceAuthority": {
+              "type": "string"
+            },
+            "exactStaticClueCallsiteObserved": {
+              "type": "boolean"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "nativeCallsiteIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ownershipStatus": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "pilotClusterIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowIds": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "pilotWorkflowRelation": {
+              "type": "string"
+            },
+            "providerId": {
+              "type": "string"
+            },
+            "pythonBoundaryWorkflowIds": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "sourceBlob": {
+              "additionalProperties": false,
+              "properties": {
+                "gitOid": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "gitOid",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sourceModule": {
+              "type": "string"
+            },
+            "staticInterpretation": {
+              "type": "string"
+            },
+            "workflowStatuses": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "binding",
+            "clueId",
+            "clusterIds",
+            "column",
+            "confidence",
+            "dynamicDisposition",
+            "dynamicDispositionClass",
+            "dynamicEvidenceAuthority",
+            "exactStaticClueCallsiteObserved",
+            "kind",
+            "line",
+            "nativeCallsiteIds",
+            "ownershipStatus",
+            "path",
+            "pilotClusterIds",
+            "pilotWorkflowIds",
+            "pilotWorkflowRelation",
+            "providerId",
+            "pythonBoundaryWorkflowIds",
+            "schemaVersion",
+            "sourceBlob",
+            "sourceModule",
+            "staticInterpretation",
+            "workflowStatuses"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "inputReceipts": {
+      "items": false,
+      "maxItems": 7,
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "occurrences": {
+      "items": false,
+      "maxItems": 7,
+      "minItems": 7,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "explanation": {
+                          "type": "null"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "explanation",
+                        "name"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "ellipsisRestoration": {
+              "additionalProperties": false,
+              "properties": {
+                "exception": {
+                  "type": "boolean"
+                },
+                "want": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "exception",
+                "want"
+              ],
+              "type": "object"
+            },
+            "endLine": {
+              "type": "integer"
+            },
+            "exceptionMessage": {
+              "type": "null"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "indent": {
+              "type": "integer"
+            },
+            "language": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "logicalSourceSha256": {
+              "type": "string"
+            },
+            "markers": {
+              "additionalProperties": false,
+              "properties": {
+                "knownBug": {
+                  "type": "boolean"
+                },
+                "longTime": {
+                  "type": "boolean"
+                },
+                "notImplemented": {
+                  "type": "boolean"
+                },
+                "notTested": {
+                  "type": "boolean"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "knownBug",
+                "longTime",
+                "notImplemented",
+                "notTested",
+                "random"
+              ],
+              "type": "object"
+            },
+            "nativeDisposition": {
+              "type": "string"
+            },
+            "nativeOptionalTags": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "nativeProbedTags": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            },
+            "ordinal": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "preparsedSource": {
+              "type": "string"
+            },
+            "preparsedSourceSha256": {
+              "type": "string"
+            },
+            "promptKind": {
+              "type": "string"
+            },
+            "rawPromptLines": {
+              "items": false,
+              "maxItems": 1,
+              "minItems": 1,
+              "prefixItems": [
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array"
+            },
+            "sageSource": {
+              "type": "string"
+            },
+            "sageSourceSha256": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "integer"
+            },
+            "source": {
+              "type": "string"
+            },
+            "sourceSha256": {
+              "type": "string"
+            },
+            "stdlibOptions": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "tags": {
+              "additionalProperties": false,
+              "properties": {
+                "block": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "effective": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "file": {
+                  "items": false,
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "prefixItems": [],
+                  "type": "array"
+                },
+                "inline": {
+                  "items": false,
+                  "maxItems": 1,
+                  "minItems": 1,
+                  "prefixItems": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "explanation": {
+                          "type": "null"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "explanation",
+                        "name"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "type": "array"
+                }
+              },
+              "required": [
+                "block",
+                "effective",
+                "file",
+                "inline"
+              ],
+              "type": "object"
+            },
+            "tolerance": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "normalized": {
+                  "type": "null"
+                },
+                "random": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "kind",
+                "normalized",
+                "random"
+              ],
+              "type": "object"
+            },
+            "want": {
+              "type": "string"
+            },
+            "wantSha256": {
+              "type": "string"
+            },
+            "warnings": {
+              "items": false,
+              "maxItems": 0,
+              "minItems": 0,
+              "prefixItems": [],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "ellipsisRestoration",
+            "endLine",
+            "exceptionMessage",
+            "groupStartLine",
+            "id",
+            "indent",
+            "language",
+            "line",
+            "logicalSourceSha256",
+            "markers",
+            "nativeDisposition",
+            "nativeOptionalTags",
+            "nativeProbedTags",
+            "ordinal",
+            "path",
+            "preparsedSource",
+            "preparsedSourceSha256",
+            "promptKind",
+            "rawPromptLines",
+            "sageSource",
+            "sageSourceSha256",
+            "schemaVersion",
+            "source",
+            "sourceSha256",
+            "stdlibOptions",
+            "tags",
+            "tolerance",
+            "want",
+            "wantSha256",
+            "warnings"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "operation": {
+      "additionalProperties": false,
+      "properties": {
+        "doctestName": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "objectType": {
+          "type": "null"
+        },
+        "occurrenceIds": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "portfolioCandidates": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "referenceArea": {
+                  "type": "null"
+                },
+                "root": {
+                  "type": "string"
+                },
+                "semanticAffinity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "referenceArea",
+                "root",
+                "semanticAffinity"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "proposedDecomposition": {
+          "type": "string"
+        },
+        "proposedPortfolioId": {
+          "type": "string"
+        },
+        "publicName": {
+          "type": "null"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "doctestName",
+        "id",
+        "kind",
+        "module",
+        "objectType",
+        "occurrenceIds",
+        "owner",
+        "portfolioCandidates",
+        "proposedDecomposition",
+        "proposedPortfolioId",
+        "publicName",
+        "schemaVersion"
+      ],
+      "type": "object"
+    },
+    "pilotTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "clusterId": {
+          "type": "string"
+        },
+        "coverageKind": {
+          "type": "string"
+        },
+        "cpuNanoseconds": {
+          "type": "integer"
+        },
+        "maxRssKilobytesAfter": {
+          "type": "integer"
+        },
+        "maxRssKilobytesBefore": {
+          "type": "integer"
+        },
+        "portfolioId": {
+          "type": "string"
+        },
+        "profileCallbackErrors": {
+          "type": "integer"
+        },
+        "profileEdgeLimit": {
+          "type": "integer"
+        },
+        "profileEdgesDropped": {
+          "type": "integer"
+        },
+        "providerModulesImportedDuringWorkflow": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "pythonBoundaryCallCount": {
+          "type": "integer"
+        },
+        "pythonBoundaryCalls": {
+          "items": false,
+          "maxItems": 8,
+          "minItems": 8,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "callee": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "caller": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "function": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "module": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "function",
+                    "line",
+                    "module",
+                    "path"
+                  ],
+                  "type": "object"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "providerId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "callee",
+                "caller",
+                "count",
+                "event",
+                "providerId"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "statementResults": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "exactOutputHashMatch": {
+                  "type": "boolean"
+                },
+                "exampleId": {
+                  "type": "string"
+                },
+                "expectedOutputSha256": {
+                  "type": "string"
+                },
+                "observedException": {
+                  "type": "null"
+                },
+                "observedOutput": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "observedStderr": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "statementIndex": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "wallNanoseconds": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "exactOutputHashMatch",
+                "exampleId",
+                "expectedOutputSha256",
+                "observedException",
+                "observedOutput",
+                "observedStderr",
+                "statementIndex",
+                "status",
+                "wallNanoseconds"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "exactOutputHashMatch": {
+                  "type": "boolean"
+                },
+                "exampleId": {
+                  "type": "string"
+                },
+                "expectedOutputSha256": {
+                  "type": "string"
+                },
+                "observedException": {
+                  "type": "null"
+                },
+                "observedOutput": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "observedStderr": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bytes": {
+                      "type": "integer"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bytes",
+                    "sha256"
+                  ],
+                  "type": "object"
+                },
+                "statementIndex": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "wallNanoseconds": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "exactOutputHashMatch",
+                "exampleId",
+                "expectedOutputSha256",
+                "observedException",
+                "observedOutput",
+                "observedStderr",
+                "statementIndex",
+                "status",
+                "wallNanoseconds"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "statementTimeoutSeconds": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        },
+        "stderr": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "stdout": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "traceToken": {
+          "type": "string"
+        },
+        "wallNanoseconds": {
+          "type": "integer"
+        },
+        "workflowId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "clusterId",
+        "coverageKind",
+        "cpuNanoseconds",
+        "maxRssKilobytesAfter",
+        "maxRssKilobytesBefore",
+        "portfolioId",
+        "profileCallbackErrors",
+        "profileEdgeLimit",
+        "profileEdgesDropped",
+        "providerModulesImportedDuringWorkflow",
+        "pythonBoundaryCallCount",
+        "pythonBoundaryCalls",
+        "schemaVersion",
+        "statementResults",
+        "statementTimeoutSeconds",
+        "status",
+        "stderr",
+        "stdout",
+        "traceToken",
+        "wallNanoseconds",
+        "workflowId"
+      ],
+      "type": "object"
+    },
+    "pilotWorkflow": {
+      "additionalProperties": false,
+      "properties": {
+        "clusterId": {
+          "type": "string"
+        },
+        "coverageKind": {
+          "type": "string"
+        },
+        "historicalProvidersInCluster": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "nearbyStaticClueIds": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "portfolioId": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "selectedOperationIds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "selectionStratum": {
+          "type": "string"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "doctestName": {
+              "type": "string"
+            },
+            "groupStartLine": {
+              "type": "integer"
+            },
+            "kind": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sourceModule": {
+              "type": "string"
+            },
+            "statements": {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "exampleId": {
+                      "type": "string"
+                    },
+                    "expectedException": {
+                      "type": "null"
+                    },
+                    "expectedOutputSha256": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "preparsedSource": {
+                      "type": "string"
+                    },
+                    "preparsedSourceSha256": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "sourceSha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "exampleId",
+                    "expectedException",
+                    "expectedOutputSha256",
+                    "line",
+                    "preparsedSource",
+                    "preparsedSourceSha256",
+                    "source",
+                    "sourceSha256"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "exampleId": {
+                      "type": "string"
+                    },
+                    "expectedException": {
+                      "type": "null"
+                    },
+                    "expectedOutputSha256": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer"
+                    },
+                    "preparsedSource": {
+                      "type": "string"
+                    },
+                    "preparsedSourceSha256": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "sourceSha256": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "exampleId",
+                    "expectedException",
+                    "expectedOutputSha256",
+                    "line",
+                    "preparsedSource",
+                    "preparsedSourceSha256",
+                    "source",
+                    "sourceSha256"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "array"
+            }
+          },
+          "required": [
+            "doctestName",
+            "groupStartLine",
+            "kind",
+            "language",
+            "path",
+            "sourceModule",
+            "statements"
+          ],
+          "type": "object"
+        },
+        "traceStatus": {
+          "type": "string"
+        },
+        "workflowId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "clusterId",
+        "coverageKind",
+        "historicalProvidersInCluster",
+        "nearbyStaticClueIds",
+        "portfolioId",
+        "schemaVersion",
+        "selectedOperationIds",
+        "selectionStratum",
+        "source",
+        "traceStatus",
+        "workflowId"
+      ],
+      "type": "object"
+    },
+    "portfolioId": {
+      "type": "string"
+    },
+    "reviewedCluster": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptProposalIds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "occurrenceIds": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "portfolioId": {
+          "type": "string"
+        },
+        "review": {
+          "additionalProperties": false,
+          "properties": {
+            "notes": {
+              "type": "string"
+            },
+            "reviewedBy": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "notes",
+            "reviewedBy",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "sizeException": {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reason"
+          ],
+          "type": "object"
+        },
+        "splitFrom": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "supersedes": {
+          "items": false,
+          "maxItems": 0,
+          "minItems": 0,
+          "prefixItems": [],
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "acceptProposalIds",
+        "id",
+        "occurrenceIds",
+        "operationIds",
+        "portfolioId",
+        "review",
+        "sizeException",
+        "splitFrom",
+        "supersedes",
+        "title"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "selection": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "additionalProperties": false,
+          "properties": {
+            "occurrences": {
+              "type": "integer"
+            },
+            "operations": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "operations",
+            "occurrences"
+          ],
+          "type": "object"
+        },
+        "exitRequirement": {
+          "type": "string"
+        },
+        "occurrenceIds": {
+          "items": false,
+          "maxItems": 7,
+          "minItems": 7,
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "operationIds": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "stratum": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stratum",
+        "operationIds",
+        "occurrenceIds",
+        "counts",
+        "exitRequirement"
+      ],
+      "type": "object"
+    },
+    "title": {
+      "type": "string"
+    },
+    "workflowScopeFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "selectedDoctestGroupStartLine": {
+          "type": "integer"
+        },
+        "workflowDoctestGroupStartLine": {
+          "type": "integer"
+        },
+        "workflowExercisesSelectedOperation": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "selectedDoctestGroupStartLine",
+        "workflowDoctestGroupStartLine",
+        "workflowExercisesSelectedOperation",
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "artifactKind",
+    "schemaVersion",
+    "clusterId",
+    "portfolioId",
+    "title",
+    "selection",
+    "operation",
+    "occurrences",
+    "reviewedCluster",
+    "pilotWorkflow",
+    "pilotTrace",
+    "workflowScopeFinding",
+    "historicalClueDispositions",
+    "clueConclusion",
+    "inputReceipts"
+  ],
+  "type": "object"
+}

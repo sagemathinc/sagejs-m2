@@ -1,0 +1,424 @@
+{
+  "architecture": {
+    "classification": "external-library",
+    "forbidden": [
+      "no Sage subprocess or whole-CAS runtime",
+      "no online query as a semantic fallback",
+      "no partial hard-coded record table presented as a database",
+      "no PARI dependency for the selected lookup"
+    ],
+    "nativeCode": "No new handwritten native code.",
+    "optionalData": "Checksum-pinned user-installed SQLite database capability; never a required whole-CAS runtime.",
+    "runtime": "Use Node's read-only SQLite capability for installed databases and a source-transparent portable mini projection where SQLite/file access is unavailable.",
+    "standardData": "Checksum-pinned immutable mini-data projection generated from Sage's 0.8.1 database; ordinary Python source owns parsing and semantics."
+  },
+  "artifactKind": "sagejs-m2-cremona-bounded-feasibility-assessment",
+  "benchmarkPlan": {
+    "acceptance": "Output equivalence is checked before timing; report min, median, max and median absolute deviation.",
+    "metrics": [
+      "elapsedNanoseconds",
+      "maxRssKilobytes",
+      "outputSha256",
+      "databaseBytesRead"
+    ],
+    "modes": [
+      "standard-mini-data",
+      "full-optional-data",
+      "forced-portable-mini-fallback"
+    ],
+    "repetitions": 7,
+    "warmups": 2,
+    "workloads": [
+      {
+        "name": "cold-first-lookup",
+        "queries": 1
+      },
+      {
+        "name": "warm-small",
+        "queries": 10
+      },
+      {
+        "name": "warm-medium",
+        "queries": 100
+      },
+      {
+        "name": "warm-large",
+        "queries": 1000
+      }
+    ]
+  },
+  "clusterId": "clu-000577",
+  "derivedPlanning": {
+    "criticalPathHigh": [
+      "clu-000577-wp1-data-provenance",
+      "clu-000577-wp2-resource-loader",
+      "clu-000577-wp3-method-semantics",
+      "clu-000577-wp4-oracles-benchmarks",
+      "clu-000577-wp5-platform-acceptance"
+    ],
+    "criticalPathLow": [
+      "clu-000577-wp1-data-provenance",
+      "clu-000577-wp2-resource-loader",
+      "clu-000577-wp3-method-semantics",
+      "clu-000577-wp4-oracles-benchmarks",
+      "clu-000577-wp5-platform-acceptance"
+    ],
+    "criticalPathPersonDays": {
+      "high": 15,
+      "low": 8
+    },
+    "totalPersonDays": {
+      "high": 15,
+      "low": 8
+    }
+  },
+  "evidenceSummary": {
+    "freshRuns": 10,
+    "fullDatabase": {
+      "archiveBytes": 232476868,
+      "archiveSha256": "5d1d6aa35a95f9df123c87c1894791580d067444e1145bbd6ec20b4840f22053",
+      "classRows": 2164260,
+      "curveRows": 3064705,
+      "databaseBytes": 613924864,
+      "databaseSha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8"
+    },
+    "historicalCluesAtSelectedCallsite": 0,
+    "historicalPariClues": 4,
+    "miniDatabase": {
+      "bytes": 8392704,
+      "classRows": 38042,
+      "curveRows": 64687,
+      "sha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5"
+    },
+    "modes": [
+      "full-optional-data",
+      "standard-mini-data"
+    ],
+    "optionalSelectedResult": {
+      "ainvs": [
+        0,
+        0,
+        1,
+        0,
+        -93459427
+      ],
+      "containsGenerators": true,
+      "curve": "100467a2",
+      "rank": 1,
+      "torsionOrder": 1
+    },
+    "pilotWorkflowExercisesSelectedOperation": false,
+    "preloadedProviderModulesExplicitlyReported": true,
+    "providerCalls": 0,
+    "providerModulesImported": [],
+    "sageVersion": [
+      "10.9"
+    ],
+    "selectedResult": {
+      "conductor": 1953,
+      "cremona_label": "1953c1",
+      "rank": 1,
+      "torsion_order": 2
+    }
+  },
+  "finalDisposition": "bounded-feasibility-candidate",
+  "gates": {
+    "allHistoricalCluesDispositioned": true,
+    "bothDataModesObserved": true,
+    "databaseReceiptsConsistent": true,
+    "exactOccurrenceSet": true,
+    "exactOperationSet": true,
+    "finiteAcyclicWorkPackageDag": true,
+    "fiveFreshRunsPerDataMode": true,
+    "implementationPackagesCoverExactOccurrenceSet": true,
+    "miniLabelAbsenceSemanticsObserved": true,
+    "optionalGeneratorSemanticsConsistent": true,
+    "optionalLabelConstructorSemanticsConsistent": true,
+    "planningTotalsDerived": true,
+    "sageJsGapDemonstrated": true,
+    "selectedProviderBoundaryClean": true,
+    "selectedSemanticsConsistent": true
+  },
+  "implementationDecision": {
+    "estimatedCriticalPathPersonDays": {
+      "high": 15,
+      "low": 8
+    },
+    "estimatedTotalPersonDays": {
+      "high": 15,
+      "low": 8
+    },
+    "implementedInThisLane": false,
+    "reason": "The selected method is data-backed and implementable, but a correct change crosses shared runtime-resource, packaging, release, and elliptic-curve integration files that this narrow evidence lane does not own. The bounded plan closes those gates without adding a one-record or conductor-37 compatibility fiction."
+  },
+  "implementationGates": [
+    {
+      "closure": "Freeze notices, source instructions and byte-reproducible mini projection generation.",
+      "id": "data-license-and-regeneration",
+      "status": "open"
+    },
+    {
+      "closure": "Integrate checkout/npm/SEA resource accounting without colliding with graph and Conway resources.",
+      "id": "shared-resource-packaging",
+      "status": "open"
+    },
+    {
+      "closure": "Differentially prove a browser/file-capability-off mini lookup over all 64,687 rows.",
+      "id": "portable-mini-fallback",
+      "status": "open"
+    },
+    {
+      "closure": "Record Linux x64, Linux arm64, macOS arm64 and native Windows x64 acceptance.",
+      "id": "four-platform-receipts",
+      "status": "open"
+    }
+  ],
+  "platformPlan": {
+    "browser": "Portable mini projection required; installed SQLite optional data is a declared unavailable capability.",
+    "dynamicFallback": "The portable checksum-pinned mini projection is the fallback only for standard mode or auto mode when optional full data is absent. Configured corruption/checksum mismatch and every absent or corrupt explicit-full request fail closed with deterministic integrity/capability errors.",
+    "linuxArm64": "required standard and portable fallback; optional data smoke receipt",
+    "linuxX64": "required standard, portable fallback and optional-data receipts",
+    "macosArm64": "required standard and portable fallback; optional data smoke receipt",
+    "windowsX64Native": "required standard and portable fallback; optional data smoke receipt using native paths and Node, never WSL/MSYS2/MinGW"
+  },
+  "receipts": [
+    {
+      "bytes": 33204,
+      "path": "scope.json",
+      "sha256": "75eefa01a98c3be4628631114b7f319fc5b876639a673905d9c8d71103fef9ef"
+    },
+    {
+      "bytes": 106215,
+      "path": "scope.schema.json",
+      "sha256": "f41b37fd1d082258b880a8258e2e5cfcbc399f29bef65ec4d6622d6055cb7ed5"
+    },
+    {
+      "bytes": 45098,
+      "path": "sage-10.9.json",
+      "sha256": "3298607c1a49888c4e4d7a14148df0ad92cc4964f15a53d89e65de4c70905039"
+    },
+    {
+      "bytes": 4041,
+      "path": "data-source.json",
+      "sha256": "6f859d50b3bb9627ace2eeb4f3b7889e0e468ce214c8d03da64fb602808d898f"
+    },
+    {
+      "bytes": 1176,
+      "path": "sagejs-baseline.json",
+      "sha256": "0f2839a76aca936e0106ecef16cc05ad8273f5522b2a87506cb9e0d99338220c"
+    },
+    {
+      "bytes": 10902,
+      "path": "assessment-source.json",
+      "sha256": "41fc765400918d0214153bf3354c5f72a7a2eb08b6777ef73ac096a8b0d3651b"
+    },
+    {
+      "bytes": 7166,
+      "path": "probe_case.py",
+      "sha256": "2d4a092c613c719b813d1ca45e30a81ac7539b3a4024c2eac4968558f2a99bd4"
+    },
+    {
+      "bytes": 2912,
+      "path": "run_sage_probes.py",
+      "sha256": "11d8acf06ef9b08296c61e07c412f200cef9f3a32f4785146e59d0a9f6218b0c"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "occurrenceCount": 7,
+    "occurrenceIds": [
+      "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
+      "d3392c0f0a9d4d2605cd2d6271baeb0ebf4424de088fa643e9d5cd8948b52cfa",
+      "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
+      "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
+      "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+      "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
+      "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
+    ],
+    "operationCount": 1,
+    "operationIds": [
+      "op-fdb480a04a13a7808c84248d"
+    ]
+  },
+  "workPackages": [
+    {
+      "deliverable": "Deterministic standard mini-data projection plus source, checksum, license, row-count, schema and regeneration receipts; optional 20190911 installer manifest.",
+      "dependsOn": [],
+      "estimatePersonDays": {
+        "high": 3,
+        "low": 2
+      },
+      "exitCriteria": [
+        "all 64,687 mini curve rows and 38,042 class rows are represented exactly",
+        "equation lookup is injective under the pinned unique SQL constraint",
+        "license notices and source instructions pass repository license review",
+        "optional archive and database hashes match the Sage 10.9 package metadata"
+      ],
+      "id": "clu-000577-wp1-data-provenance",
+      "kind": "data",
+      "occurrenceIds": [
+        "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
+        "d3392c0f0a9d4d2605cd2d6271baeb0ebf4424de088fa643e9d5cd8948b52cfa",
+        "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
+        "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
+        "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
+        "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
+      ],
+      "operationIds": [
+        "op-fdb480a04a13a7808c84248d"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 2,
+        "peakRamMiB": 512,
+        "persistentCoreMiB": 9,
+        "scratchDiskMiB": 1600
+      }
+    },
+    {
+      "deliverable": "Lazy standard/optional resource discovery for checkout, npm and SEA layouts with immutable read-only handles and deterministic capability-off behavior.",
+      "dependsOn": [
+        "clu-000577-wp1-data-provenance"
+      ],
+      "estimatePersonDays": {
+        "high": 4,
+        "low": 2
+      },
+      "exitCriteria": [
+        "standard data is found in checkout, npm and SEA layouts",
+        "optional data is loaded only when its checksum-pinned capability is configured",
+        "auto mode falls back to standard mini only when optional full data is absent",
+        "configured optional data that is corrupt or checksum-mismatched fails closed with a deterministic integrity error",
+        "an explicit full-data request that is absent raises a deterministic capability error and one that is corrupt raises a deterministic integrity error; neither falls back to mini",
+        "forced file/SQLite capability-off mode uses portable mini semantics in auto/standard mode and raises the explicit-full capability error in full mode"
+      ],
+      "id": "clu-000577-wp2-resource-loader",
+      "kind": "implementation",
+      "occurrenceIds": [
+        "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42"
+      ],
+      "operationIds": [
+        "op-fdb480a04a13a7808c84248d"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 2,
+        "peakRamMiB": 512,
+        "persistentCoreMiB": 9,
+        "scratchDiskMiB": 1800
+      }
+    },
+    {
+      "deliverable": "Sage-compatible data_from_coefficients iterable normalization, exact dictionary fields, full-data extra fields, missing-equation exception, and label-to-a-invariants EllipticCurve constructor routing through the same configured mini/full resource loader.",
+      "dependsOn": [
+        "clu-000577-wp2-resource-loader"
+      ],
+      "estimatePersonDays": {
+        "high": 2,
+        "low": 1
+      },
+      "exitCriteria": [
+        "all seven frozen occurrences match Sage 10.9",
+        "list, tuple and one-shot generator inputs agree",
+        "mini mode returns the four base fields and full mode adds modular_degree, gens and db_extra",
+        "every label present in the configured mini or full database routes through EllipticCurve construction; in particular full data maps 100467a2 to [0,0,1,0,-93459427]",
+        "label construction inherits the resource loader's absence, explicit-full and integrity errors and never consults the hard-coded conductor-37 table as a semantic fallback",
+        "missing equations raise RuntimeError with the pinned message"
+      ],
+      "id": "clu-000577-wp3-method-semantics",
+      "kind": "implementation",
+      "occurrenceIds": [
+        "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
+        "d3392c0f0a9d4d2605cd2d6271baeb0ebf4424de088fa643e9d5cd8948b52cfa",
+        "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
+        "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
+        "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
+        "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
+      ],
+      "operationIds": [
+        "op-fdb480a04a13a7808c84248d"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 1,
+        "peakRamMiB": 256,
+        "persistentCoreMiB": 1,
+        "scratchDiskMiB": 700
+      }
+    },
+    {
+      "deliverable": "Pinned Sage fixtures, row/hash invariants, negative cases, provider audit and deterministic lookup benchmark ladder.",
+      "dependsOn": [
+        "clu-000577-wp3-method-semantics"
+      ],
+      "estimatePersonDays": {
+        "high": 2,
+        "low": 1
+      },
+      "exitCriteria": [
+        "frozen fixtures cover every selected occurrence in both applicable data modes",
+        "database row counts, conductor bounds, schemas and hashes match receipts",
+        "fresh mini/full Sage 10.9 fixtures pin 100467a2 label-constructor absence and success behavior",
+        "negative fixtures prove that configured corruption and explicit-full absence/corruption fail closed without mini fallback",
+        "PARI/cypari2 import and profiled-call counts remain zero",
+        "benchmark records cold lookup plus 1, 10, 100 and 1,000 warm queries with output hashes"
+      ],
+      "id": "clu-000577-wp4-oracles-benchmarks",
+      "kind": "verification",
+      "occurrenceIds": [
+        "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
+        "d3392c0f0a9d4d2605cd2d6271baeb0ebf4424de088fa643e9d5cd8948b52cfa",
+        "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
+        "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
+        "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
+        "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
+      ],
+      "operationIds": [
+        "op-fdb480a04a13a7808c84248d"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 4,
+        "peakRamMiB": 1024,
+        "persistentCoreMiB": 2,
+        "scratchDiskMiB": 1800
+      }
+    },
+    {
+      "deliverable": "Four-platform dynamic/capability-off receipts and npm/SEA packaging receipts.",
+      "dependsOn": [
+        "clu-000577-wp4-oracles-benchmarks"
+      ],
+      "estimatePersonDays": {
+        "high": 4,
+        "low": 2
+      },
+      "exitCriteria": [
+        "Linux x64, Linux arm64, macOS arm64 and native Windows x64 pass the exact corpus",
+        "every platform passes standard mini and auto optional-absent modes plus explicit-full absence and configured-corruption failure cases",
+        "an opt-in cached job validates the full 20190911 data pack without committing it",
+        "npm and SEA contents account for every bundled data byte"
+      ],
+      "id": "clu-000577-wp5-platform-acceptance",
+      "kind": "integration",
+      "occurrenceIds": [
+        "312bf195a7f40f30d5ac05fe060fe68c863a3c59d790baa40de4329d28e7acab",
+        "d3392c0f0a9d4d2605cd2d6271baeb0ebf4424de088fa643e9d5cd8948b52cfa",
+        "5f231eaa706da1f53a360920096bf110e0674594b07ba62152038596ac4cc916",
+        "a2e75bbed567a7455b39b5e2e920143025b97cbfe062144700fc51db68ef90cc",
+        "1095a0db6e79e2450a092dcebddd73e25c375ac26b26af5892917b34b9553834",
+        "90e11f0fe5cb4e509f0385a9311d58d2eaf1851ff2f1dbc2cb0da1caecf4dd42",
+        "cd85bb2cd6f4bca1a94c73c94c8055388482dafa83376d05b304f8cb60218b3c"
+      ],
+      "operationIds": [
+        "op-fdb480a04a13a7808c84248d"
+      ],
+      "resourceEnvelope": {
+        "cpuCores": 4,
+        "peakRamMiB": 1024,
+        "persistentCoreMiB": 10,
+        "scratchDiskMiB": 1800
+      }
+    }
+  ]
+}

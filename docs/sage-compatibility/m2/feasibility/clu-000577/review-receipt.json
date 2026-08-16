@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-independent-review-receipt",
+  "clusterId": "clu-000577",
+  "currentDecision": "accepted",
+  "reviewerTask": "/root/review_cremona_final",
+  "reviewerRole": "independent-non-owner",
+  "reviewedBranch": "agent/m2-cremona-database-000577",
+  "reviewedEvidenceCommit": "0b68ec248b83a17ce12233353f9858c1900632d5",
+  "decision": "approve-substantive-bounded-feasibility",
+  "findings": [],
+  "resolvedFinding": {
+    "id": "oracle-probe-byte-binding",
+    "status": "resolved",
+    "summary": "The stale pre-format probe binding was replaced by ten fresh Sage 10.9 runs from the committed 7166-byte probe, and a focused test now rejects any probe byte or SHA-256 mismatch."
+  },
+  "verifiedConclusions": [
+    "The regenerated oracle binds the current probe at 7166 bytes and SHA-256 2d4a092c613c719b813d1ca45e30a81ac7539b3a4024c2eac4968558f2a99bd4.",
+    "The focused feasibility suite passes 12 of 12 tests and reproduces the generated artifacts.",
+    "Optional-label routing, fail-closed integrity policies, the exact seven-occurrence scope, provider evidence, and the five-package DAG are substantively sound.",
+    "The plan covers all rows and labels rather than a one-record patch and preserves Sage mini/full semantics.",
+    "A bounded-feasibility disposition is justified by shared resource, npm and SEA packaging, cross-platform, licensing and provenance, and elliptic-constructor integration work."
+  ],
+  "validationReceipts": {
+    "commit": "0b68ec248b83a17ce12233353f9858c1900632d5",
+    "focused": "pass (12/12)",
+    "strictBaselib": "pass (0 errors)",
+    "native": "pass",
+    "ellipticBenchmark": "pass"
+  }
+}

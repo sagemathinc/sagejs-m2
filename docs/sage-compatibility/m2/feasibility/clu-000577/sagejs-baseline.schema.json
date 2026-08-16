@@ -1,0 +1,128 @@
+{
+  "$id": "https://sagejs.org/schemas/m2-cremona-baseline-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifactKind": {
+      "type": "string"
+    },
+    "clusterId": {
+      "type": "string"
+    },
+    "conclusion": {
+      "type": "string"
+    },
+    "observations": {
+      "additionalProperties": false,
+      "properties": {
+        "cremonaDatabaseClassPresent": {
+          "type": "boolean"
+        },
+        "currentBundledConductors": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "focusedTestExercisesCurvesAndAllcurves": {
+          "type": "boolean"
+        },
+        "focusedTestExercisesOptionalLabel100467a2": {
+          "type": "boolean"
+        },
+        "focusedTestExercisesSelectedMethod": {
+          "type": "boolean"
+        },
+        "labelConstructorUsesHardCodedTable": {
+          "type": "boolean"
+        },
+        "optionalLabel100467a2Bundled": {
+          "type": "boolean"
+        },
+        "selectedMethodPresent": {
+          "type": "boolean"
+        },
+        "sqliteResourcePresent": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cremonaDatabaseClassPresent",
+        "currentBundledConductors",
+        "focusedTestExercisesCurvesAndAllcurves",
+        "focusedTestExercisesOptionalLabel100467a2",
+        "focusedTestExercisesSelectedMethod",
+        "labelConstructorUsesHardCodedTable",
+        "optionalLabel100467a2Bundled",
+        "selectedMethodPresent",
+        "sqliteResourcePresent"
+      ],
+      "type": "object"
+    },
+    "receipts": {
+      "items": false,
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "type": "integer"
+            },
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "path",
+            "sha256"
+          ],
+          "type": "object"
+        }
+      ],
+      "type": "array"
+    },
+    "schemaVersion": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "artifactKind",
+    "clusterId",
+    "conclusion",
+    "observations",
+    "receipts",
+    "schemaVersion"
+  ],
+  "type": "object"
+}

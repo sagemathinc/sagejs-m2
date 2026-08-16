@@ -1,0 +1,84 @@
+{
+  "artifactKind": "sagejs-m2-cremona-data-source-facts",
+  "schemaVersion": 1,
+  "clusterId": "clu-000577",
+  "sageSource": {
+    "version": "10.9",
+    "gitCommit": "686dc1a8d420c2e0aabadd4f602d9a0aa4690c50",
+    "cremonaModuleSha256": "4cf944f1bdb652bcc5ba0b09f7f53a8411f53cb8f7b38a88d0c18c16faaabcc6"
+  },
+  "standardMiniData": {
+    "package": "elliptic_curves",
+    "version": "0.8.1",
+    "packageTarballSha256": "5fba5470d9d91f06282ed5edfc45bf0ea1c5f7c8d4837c46234b17be1481fd50",
+    "databaseBytes": 8392704,
+    "databaseSha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5",
+    "curveRows": 64687,
+    "classRows": 38042,
+    "conductorBounds": [11, 9999],
+    "licenseEvidence": [
+      {
+        "authority": "Sage 10.9 build/pkgs/elliptic_curves/SPKG.rst",
+        "finding": "The package names John Cremona and William Stein as data authors but contains no explicit license field."
+      },
+      {
+        "authority": "conda-forge sagemath-db-elliptic-curves 0.8.1 hecc5488_0 metadata",
+        "finding": "The binary package declares GPLv2+."
+      },
+      {
+        "authority": "Debian sagemath-database-elliptic-curves copyright",
+        "finding": "The historical allcurves.00000-09999 data is documented as GPL-2+."
+      }
+    ],
+    "portableProjectionMeasurement": {
+      "format": "tab-separated curve, equation, rank, torsion, conductor",
+      "uncompressedBytes": 2335047,
+      "gzip9Bytes": 669697,
+      "bzip2Bytes": 585409,
+      "xz9Bytes": 520376,
+      "interpretation": "A complete source-derived lookup projection is small, but a redistributable implementation must retain source/version/license receipts and deterministic regeneration."
+    }
+  },
+  "optionalFullData": {
+    "package": "database_cremona_ellcurve",
+    "version": "20190911",
+    "downloadUrl": "https://www-ftp.lip6.fr/pub/math/sagemath/spkg/upstream/database_cremona_ellcurve/database_cremona_ellcurve-20190911.tar.bz2",
+    "packageTarballBytes": 232476868,
+    "packageTarballSha256": "5d1d6aa35a95f9df123c87c1894791580d067444e1145bbd6ec20b4840f22053",
+    "databaseBytes": 613924864,
+    "databaseSha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8",
+    "curveRows": 3064705,
+    "classRows": 2164260,
+    "conductorBounds": [11, 499998],
+    "selectedOptionalRecord": {
+      "curve": "100467a2",
+      "ainvs": [0, 0, 1, 0, -93459427],
+      "rank": 1,
+      "torsionOrder": 1,
+      "containsGenerators": true
+    },
+    "licenseEvidence": [
+      {
+        "authority": "Sage 10.9 build/pkgs/database_cremona_ellcurve/SPKG.rst",
+        "finding": "The pinned optional package declares Public Domain."
+      },
+      {
+        "authority": "JohnCremona/ecdata LICENSE and README",
+        "finding": "The maintained upstream data repository declares Artistic-2.0."
+      }
+    ],
+    "packagingDecision": "Do not bundle the 613,924,864-byte optional database in the core package. Support it as a checksum-pinned, user-installed read-only capability. Only auto-mode absence falls back to standard mini; configured corruption and absent/corrupt explicit-full requests fail closed.",
+    "capabilityPolicy": {
+      "autoModeOptionalDataAbsent": "use-standard-mini",
+      "autoModeConfiguredDataCorruptOrHashMismatch": "fail-closed-integrity-error",
+      "explicitFullDataAbsent": "fail-closed-capability-error",
+      "explicitFullDataCorruptOrHashMismatch": "fail-closed-integrity-error",
+      "silentNetworkRecovery": "forbidden"
+    }
+  },
+  "licenseDisposition": {
+    "status": "implementation-gate",
+    "conservativePolicy": "Ship the standard data projection only with GPL-2.0-or-later provenance and include John Cremona/William Stein attribution; treat optional ecdata as Artistic-2.0 unless a release-specific legal receipt establishes a less restrictive grant.",
+    "reason": "Package-era metadata is not uniform. The licenses are compatible with Sage.js distribution, but exact notices and source instructions must be frozen before data is committed."
+  }
+}

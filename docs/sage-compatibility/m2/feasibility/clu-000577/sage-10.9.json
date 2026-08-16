@@ -1,0 +1,1535 @@
+{
+  "artifactKind": "sagejs-m2-cremona-sage-10.9-oracle",
+  "clusterId": "clu-000577",
+  "execution": {
+    "controllerPython": "3.12.13",
+    "host": {
+      "logicalCpus": 60,
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "release": "6.17.0-1022-gcp",
+      "system": "Linux"
+    },
+    "processIsolation": "fresh Sage process per mode and repetition",
+    "repetitionsPerMode": 5,
+    "timeoutSeconds": 120
+  },
+  "probe": {
+    "bytes": 7166,
+    "path": "probe_case.py",
+    "sha256": "2d4a092c613c719b813d1ca45e30a81ac7539b3a4024c2eac4968558f2a99bd4"
+  },
+  "runs": [
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 40660,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 193060,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 1611080,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 16059350,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 8392704,
+        "classRows": 38042,
+        "conductorBounds": [
+          11,
+          9999
+        ],
+        "curveRows": 64687,
+        "pathToken": "$SAGE_SHARE/cremona/cremona_mini.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, class TEXT PRIMARY KEY, conductor INTEGER)",
+          "CREATE TABLE t_curve(curve TEXT PRIMARY KEY, class TEXT, tors INTEGER, eqn TEXT UNIQUE)"
+        ],
+        "sha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5"
+      },
+      "databaseClass": "MiniCremonaDatabase",
+      "labelLookup": {
+        "ainvs": null,
+        "exception": {
+          "message": "There is no elliptic curve with label 100467a2 in the default database; try installing the optional package database_cremona_ellcurve which contains the complete Cremona database",
+          "type": "ValueError"
+        },
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 224108,
+      "mode": "standard-mini-data",
+      "optional": null,
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 0,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 148400,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 42840,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 169440,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 1606450,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 15910790,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 8392704,
+        "classRows": 38042,
+        "conductorBounds": [
+          11,
+          9999
+        ],
+        "curveRows": 64687,
+        "pathToken": "$SAGE_SHARE/cremona/cremona_mini.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, class TEXT PRIMARY KEY, conductor INTEGER)",
+          "CREATE TABLE t_curve(curve TEXT PRIMARY KEY, class TEXT, tors INTEGER, eqn TEXT UNIQUE)"
+        ],
+        "sha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5"
+      },
+      "databaseClass": "MiniCremonaDatabase",
+      "labelLookup": {
+        "ainvs": null,
+        "exception": {
+          "message": "There is no elliptic curve with label 100467a2 in the default database; try installing the optional package database_cremona_ellcurve which contains the complete Cremona database",
+          "type": "ValueError"
+        },
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 225332,
+      "mode": "standard-mini-data",
+      "optional": null,
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 1,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 129490,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 40430,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 170460,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 1616820,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 15670770,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 8392704,
+        "classRows": 38042,
+        "conductorBounds": [
+          11,
+          9999
+        ],
+        "curveRows": 64687,
+        "pathToken": "$SAGE_SHARE/cremona/cremona_mini.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, class TEXT PRIMARY KEY, conductor INTEGER)",
+          "CREATE TABLE t_curve(curve TEXT PRIMARY KEY, class TEXT, tors INTEGER, eqn TEXT UNIQUE)"
+        ],
+        "sha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5"
+      },
+      "databaseClass": "MiniCremonaDatabase",
+      "labelLookup": {
+        "ainvs": null,
+        "exception": {
+          "message": "There is no elliptic curve with label 100467a2 in the default database; try installing the optional package database_cremona_ellcurve which contains the complete Cremona database",
+          "type": "ValueError"
+        },
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 224052,
+      "mode": "standard-mini-data",
+      "optional": null,
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 2,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 124150,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 39270,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 216600,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 1617410,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 15954250,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 8392704,
+        "classRows": 38042,
+        "conductorBounds": [
+          11,
+          9999
+        ],
+        "curveRows": 64687,
+        "pathToken": "$SAGE_SHARE/cremona/cremona_mini.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, class TEXT PRIMARY KEY, conductor INTEGER)",
+          "CREATE TABLE t_curve(curve TEXT PRIMARY KEY, class TEXT, tors INTEGER, eqn TEXT UNIQUE)"
+        ],
+        "sha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5"
+      },
+      "databaseClass": "MiniCremonaDatabase",
+      "labelLookup": {
+        "ainvs": null,
+        "exception": {
+          "message": "There is no elliptic curve with label 100467a2 in the default database; try installing the optional package database_cremona_ellcurve which contains the complete Cremona database",
+          "type": "ValueError"
+        },
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 224060,
+      "mode": "standard-mini-data",
+      "optional": null,
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 3,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 126800,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 41750,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 168140,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 1596310,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 15743130,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 8392704,
+        "classRows": 38042,
+        "conductorBounds": [
+          11,
+          9999
+        ],
+        "curveRows": 64687,
+        "pathToken": "$SAGE_SHARE/cremona/cremona_mini.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, class TEXT PRIMARY KEY, conductor INTEGER)",
+          "CREATE TABLE t_curve(curve TEXT PRIMARY KEY, class TEXT, tors INTEGER, eqn TEXT UNIQUE)"
+        ],
+        "sha256": "ce8fa4a69d86541f717dc04dd93a661335e853c258445f955f7b2ebb3bff66c5"
+      },
+      "databaseClass": "MiniCremonaDatabase",
+      "labelLookup": {
+        "ainvs": null,
+        "exception": {
+          "message": "There is no elliptic curve with label 100467a2 in the default database; try installing the optional package database_cremona_ellcurve which contains the complete Cremona database",
+          "type": "ValueError"
+        },
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 223792,
+      "mode": "standard-mini-data",
+      "optional": null,
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 4,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 122120,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 69330,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 380420,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 3220750,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 31610969,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 613924864,
+        "classRows": 2164260,
+        "conductorBounds": [
+          11,
+          499998
+        ],
+        "curveRows": 3064705,
+        "pathToken": "$SAGE_SHARE/cremona/cremona.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, deg INTEGER, class TEXT PRIMARY KEY, conductor INTEGER, L REAL)",
+          "CREATE TABLE t_curve(reg REAL, om REAL, sha , tors INTEGER, eqn TEXT UNIQUE, cp INTEGER, curve TEXT PRIMARY KEY, class TEXT, gens TEXT)"
+        ],
+        "sha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8"
+      },
+      "databaseClass": "LargeCremonaDatabase",
+      "labelLookup": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "exception": null,
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 226752,
+      "mode": "full-optional-data",
+      "optional": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "containsGens": true,
+        "data": {
+          "conductor": 100467,
+          "cremona_label": "100467a2",
+          "db_extra": [
+            3,
+            0.11400604039439,
+            7.3379065859411,
+            21.454730411817,
+            1.0
+          ],
+          "gens": [
+            [
+              7465870518064287,
+              219103670535029299,
+              7758864174573
+            ]
+          ],
+          "modular_degree": 483120,
+          "rank": 1,
+          "torsion_order": 1
+        }
+      },
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 0,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "db_extra": [
+            4,
+            1.61404752623812,
+            2.13505030211825,
+            1.32279271050613,
+            1.0
+          ],
+          "gens": [
+            [
+              4,
+              15,
+              1
+            ]
+          ],
+          "modular_degree": 256,
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 295550,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 75160,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 387600,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 3405591,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 33434610,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 613924864,
+        "classRows": 2164260,
+        "conductorBounds": [
+          11,
+          499998
+        ],
+        "curveRows": 3064705,
+        "pathToken": "$SAGE_SHARE/cremona/cremona.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, deg INTEGER, class TEXT PRIMARY KEY, conductor INTEGER, L REAL)",
+          "CREATE TABLE t_curve(reg REAL, om REAL, sha , tors INTEGER, eqn TEXT UNIQUE, cp INTEGER, curve TEXT PRIMARY KEY, class TEXT, gens TEXT)"
+        ],
+        "sha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8"
+      },
+      "databaseClass": "LargeCremonaDatabase",
+      "labelLookup": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "exception": null,
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 227440,
+      "mode": "full-optional-data",
+      "optional": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "containsGens": true,
+        "data": {
+          "conductor": 100467,
+          "cremona_label": "100467a2",
+          "db_extra": [
+            3,
+            0.11400604039439,
+            7.3379065859411,
+            21.454730411817,
+            1.0
+          ],
+          "gens": [
+            [
+              7465870518064287,
+              219103670535029299,
+              7758864174573
+            ]
+          ],
+          "modular_degree": 483120,
+          "rank": 1,
+          "torsion_order": 1
+        }
+      },
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 1,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "db_extra": [
+            4,
+            1.61404752623812,
+            2.13505030211825,
+            1.32279271050613,
+            1.0
+          ],
+          "gens": [
+            [
+              4,
+              15,
+              1
+            ]
+          ],
+          "modular_degree": 256,
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 250880,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 104160,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 376240,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 3567750,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 33114680,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 613924864,
+        "classRows": 2164260,
+        "conductorBounds": [
+          11,
+          499998
+        ],
+        "curveRows": 3064705,
+        "pathToken": "$SAGE_SHARE/cremona/cremona.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, deg INTEGER, class TEXT PRIMARY KEY, conductor INTEGER, L REAL)",
+          "CREATE TABLE t_curve(reg REAL, om REAL, sha , tors INTEGER, eqn TEXT UNIQUE, cp INTEGER, curve TEXT PRIMARY KEY, class TEXT, gens TEXT)"
+        ],
+        "sha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8"
+      },
+      "databaseClass": "LargeCremonaDatabase",
+      "labelLookup": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "exception": null,
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 226344,
+      "mode": "full-optional-data",
+      "optional": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "containsGens": true,
+        "data": {
+          "conductor": 100467,
+          "cremona_label": "100467a2",
+          "db_extra": [
+            3,
+            0.11400604039439,
+            7.3379065859411,
+            21.454730411817,
+            1.0
+          ],
+          "gens": [
+            [
+              7465870518064287,
+              219103670535029299,
+              7758864174573
+            ]
+          ],
+          "modular_degree": 483120,
+          "rank": 1,
+          "torsion_order": 1
+        }
+      },
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 2,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "db_extra": [
+            4,
+            1.61404752623812,
+            2.13505030211825,
+            1.32279271050613,
+            1.0
+          ],
+          "gens": [
+            [
+              4,
+              15,
+              1
+            ]
+          ],
+          "modular_degree": 256,
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 285480,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 82690,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 400600,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 3298200,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 33477270,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 613924864,
+        "classRows": 2164260,
+        "conductorBounds": [
+          11,
+          499998
+        ],
+        "curveRows": 3064705,
+        "pathToken": "$SAGE_SHARE/cremona/cremona.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, deg INTEGER, class TEXT PRIMARY KEY, conductor INTEGER, L REAL)",
+          "CREATE TABLE t_curve(reg REAL, om REAL, sha , tors INTEGER, eqn TEXT UNIQUE, cp INTEGER, curve TEXT PRIMARY KEY, class TEXT, gens TEXT)"
+        ],
+        "sha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8"
+      },
+      "databaseClass": "LargeCremonaDatabase",
+      "labelLookup": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "exception": null,
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 227032,
+      "mode": "full-optional-data",
+      "optional": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "containsGens": true,
+        "data": {
+          "conductor": 100467,
+          "cremona_label": "100467a2",
+          "db_extra": [
+            3,
+            0.11400604039439,
+            7.3379065859411,
+            21.454730411817,
+            1.0
+          ],
+          "gens": [
+            [
+              7465870518064287,
+              219103670535029299,
+              7758864174573
+            ]
+          ],
+          "modular_degree": 483120,
+          "rank": 1,
+          "torsion_order": 1
+        }
+      },
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 3,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "db_extra": [
+            4,
+            1.61404752623812,
+            2.13505030211825,
+            1.32279271050613,
+            1.0
+          ],
+          "gens": [
+            [
+              4,
+              15,
+              1
+            ]
+          ],
+          "modular_degree": 256,
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 274160,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactKind": "sagejs-m2-cremona-sage-10.9-probe-run",
+      "benchmark": [
+        {
+          "elapsedNanoseconds": 67820,
+          "queries": 1
+        },
+        {
+          "elapsedNanoseconds": 367830,
+          "queries": 10
+        },
+        {
+          "elapsedNanoseconds": 3448290,
+          "queries": 100
+        },
+        {
+          "elapsedNanoseconds": 33503850,
+          "queries": 1000
+        }
+      ],
+      "clusterId": "clu-000577",
+      "database": {
+        "bytes": 613924864,
+        "classRows": 2164260,
+        "conductorBounds": [
+          11,
+          499998
+        ],
+        "curveRows": 3064705,
+        "pathToken": "$SAGE_SHARE/cremona/cremona.db",
+        "schema": [
+          "CREATE INDEX i_t_class_conductor ON t_class(conductor)",
+          "CREATE INDEX i_t_curve_class ON t_curve(class)",
+          "CREATE TABLE t_class(rank INTEGER, deg INTEGER, class TEXT PRIMARY KEY, conductor INTEGER, L REAL)",
+          "CREATE TABLE t_curve(reg REAL, om REAL, sha , tors INTEGER, eqn TEXT UNIQUE, cp INTEGER, curve TEXT PRIMARY KEY, class TEXT, gens TEXT)"
+        ],
+        "sha256": "751b4784e7ab4118fbef6b3409a05c975ec7ecb01e7237b11decff6be9eaaad8"
+      },
+      "databaseClass": "LargeCremonaDatabase",
+      "labelLookup": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "exception": null,
+        "label": "100467a2"
+      },
+      "maxRssKilobytes": 226384,
+      "mode": "full-optional-data",
+      "optional": {
+        "ainvs": [
+          0,
+          0,
+          1,
+          0,
+          -93459427
+        ],
+        "containsGens": true,
+        "data": {
+          "conductor": 100467,
+          "cremona_label": "100467a2",
+          "db_extra": [
+            3,
+            0.11400604039439,
+            7.3379065859411,
+            21.454730411817,
+            1.0
+          ],
+          "gens": [
+            [
+              7465870518064287,
+              219103670535029299,
+              7758864174573
+            ]
+          ],
+          "modular_degree": 483120,
+          "rank": 1,
+          "torsion_order": 1
+        }
+      },
+      "providerObservation": {
+        "profiledCalls": {},
+        "providerModulesImportedDuringSelection": [],
+        "providerModulesLoadedAfterSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ],
+        "providerModulesLoadedBeforeSelection": [
+          "cypari2",
+          "cypari2.closure",
+          "cypari2.convert",
+          "cypari2.custom_block",
+          "cypari2.gen",
+          "cypari2.handle_error",
+          "cypari2.pari_instance",
+          "cypari2.stack",
+          "cypari2.string_utils",
+          "sage.libs.pari",
+          "sage.libs.pari.all",
+          "sage.libs.pari.convert_flint",
+          "sage.libs.pari.convert_gmp",
+          "sage.libs.pari.convert_sage",
+          "sage.libs.pari.convert_sage_complex_double",
+          "sage.libs.pari.convert_sage_matrix",
+          "sage.libs.pari.convert_sage_real_mpfr"
+        ]
+      },
+      "pythonVersion": "3.12.13",
+      "repetition": 4,
+      "sageVersion": "10.9",
+      "schemaVersion": 1,
+      "selected": {
+        "completeData": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "db_extra": [
+            4,
+            1.61404752623812,
+            2.13505030211825,
+            1.32279271050613,
+            1.0
+          ],
+          "gens": [
+            [
+              4,
+              15,
+              1
+            ]
+          ],
+          "modular_degree": 256,
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "elapsedNanoseconds": 292600,
+        "fields": {
+          "conductor": 1953,
+          "cremona_label": "1953c1",
+          "rank": 1,
+          "torsion_order": 2
+        },
+        "generatorEquivalent": true,
+        "input": [
+          1,
+          -1,
+          1,
+          31,
+          128
+        ],
+        "missing": {
+          "message": "There is no elliptic curve with coefficients [0, 0, 0, 0, 0] in the database",
+          "type": "RuntimeError"
+        },
+        "tupleEquivalent": true
+      },
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schemaVersion": 1
+}
