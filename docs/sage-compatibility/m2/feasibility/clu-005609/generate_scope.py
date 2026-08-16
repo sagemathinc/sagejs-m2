@@ -179,6 +179,8 @@ def generate(repo_root: Path) -> dict[str, Any]:
             "workflowCanonicalSha256": sha256(canonical(workflow)),
             "traceCanonicalSha256": sha256(canonical(trace)),
             "initialAssessmentCanonicalSha256": sha256(canonical(initial_assessment)),
+            "backendCluesFileSha256": sha256(backend_clues_path.read_bytes()),
+            "focusedProviderCluesCanonicalSha256": sha256(canonical(focused_clues)),
         },
         "gates": {
             "exactClusterBound": True,

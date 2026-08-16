@@ -198,6 +198,14 @@ def main() -> int:
             "symbolsByProvider": manifest["symbolsByProvider"],
             "symbolFrameSha256": manifest["symbolFrameSha256"],
         },
+        "collectorCoverage": {
+            "coveredProviders": sorted(manifest["symbolsByProvider"]),
+            "uncoveredForbiddenProviders": sorted(
+                {"pari", "singular", "gap", "maxima"}
+                - set(manifest["symbolsByProvider"])
+            ),
+            "zeroSemantics": "An omitted covered provider has zero interposed calls for that phase. An uncovered provider has no numeric zero claim.",
+        },
         "execution": {
             "pythonBoundaryProfilerEnabled": False,
             "processIsolation": "one-sage-process-per-case",
