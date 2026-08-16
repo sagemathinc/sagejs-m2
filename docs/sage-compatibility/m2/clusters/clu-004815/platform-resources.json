@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-doctest-forker-platform-resources",
+  "clusterId": "clu-004815",
+  "observations": [
+    {"host": "compute-vm", "os": "Linux", "architecture": "x86_64", "logicalCpuCount": 60, "memoryBytes": 253325811712, "availableMemoryBytes": 245135638528, "freeDiskBytes": 21385220096, "sage109Probe": true},
+    {"host": "bench-arm", "os": "Linux", "architecture": "aarch64", "logicalCpuCount": 4, "memoryBytes": 16724393984, "availableMemoryBytes": 16206893056, "freeDiskBytes": 26197704704, "sage109Probe": false},
+    {"host": "windows", "os": "Windows Server 2022", "architecture": "x86_64", "memoryBytes": 34355912704, "availableMemoryBytes": 27858292736, "pythonVersion": "3.13.7", "capabilities": {"osName": "nt", "hasFork": false, "hasDup2": true, "hasTcsetpgrp": false, "hasWaitpid": true}, "sage109Probe": false}
+  ],
+  "reproductionEnvelope": {"minimumRamBytes": 2147483648, "minimumFreeDiskBytes": 10000000000, "recommendedCpuCount": 4},
+  "qualification": "Linux x64 ran the pinned Sage oracle and benchmark. Linux arm64 and native Windows x64 are boundary observations, not semantic implementation receipts; macOS arm64 remains unmeasured."
+}

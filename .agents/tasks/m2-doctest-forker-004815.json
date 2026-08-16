@@ -1,0 +1,117 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-doctest-forker-004815",
+  "title": "M2 Doctest Forker 004815",
+  "lane": "compiler-runtime",
+  "status": "review",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-004815 with exact Sage 10.9 semantics, provider/process/platform evidence, benchmarks and resources, and either a complete portable implementation or independently reviewed bounded feasibility",
+  "base_commit": "77089a2187e9f36b807d51acc33e0451849894d3",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-004815/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 doctest forker source and runtime",
+    "M2 pilot selection and reviewed canonical cluster corpus"
+  ],
+  "architecture": {
+    "strategy": "not-applicable",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Pinned Sage 10.9 differential semantics",
+      "Independent process and platform invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm build",
+    "pnpm test:compiler",
+    "pnpm test:integration",
+    "python3 docs/sage-compatibility/m2/clusters/clu-004815/generate_scope.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-004815/audit_prerequisites.py --check",
+    "python3 docs/sage-compatibility/m2/clusters/clu-004815/generate_assessment.py --check",
+    "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-004815/test_feasibility.py",
+    "pnpm parallel:check"
+  ],
+  "runs": [
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-004815/generate_scope.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 4.41,
+      "started_at": "2026-08-16T17:45:55.000Z",
+      "commit": "1bdf167c780ea177adc51e9cf49e9cdfa7ff0589",
+      "workspace_fingerprint": "9a8d4fb393846d557061637a1e9a29195e6202535399f49dcd0636795312312a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-004815/audit_prerequisites.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.263,
+      "started_at": "2026-08-16T17:46:00.052Z",
+      "commit": "1bdf167c780ea177adc51e9cf49e9cdfa7ff0589",
+      "workspace_fingerprint": "9a8d4fb393846d557061637a1e9a29195e6202535399f49dcd0636795312312a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/clusters/clu-004815/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.063,
+      "started_at": "2026-08-16T17:46:01.019Z",
+      "commit": "1bdf167c780ea177adc51e9cf49e9cdfa7ff0589",
+      "workspace_fingerprint": "9a8d4fb393846d557061637a1e9a29195e6202535399f49dcd0636795312312a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/clusters/clu-004815/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.193,
+      "started_at": "2026-08-16T17:46:01.721Z",
+      "commit": "1bdf167c780ea177adc51e9cf49e9cdfa7ff0589",
+      "workspace_fingerprint": "9a8d4fb393846d557061637a1e9a29195e6202535399f49dcd0636795312312a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm build",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 354.557,
+      "started_at": "2026-08-16T17:46:07.220Z",
+      "commit": "1bdf167c780ea177adc51e9cf49e9cdfa7ff0589",
+      "workspace_fingerprint": "9a8d4fb393846d557061637a1e9a29195e6202535399f49dcd0636795312312a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:compiler",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 51.468,
+      "started_at": "2026-08-16T17:52:46.611Z",
+      "commit": "1bdf167c780ea177adc51e9cf49e9cdfa7ff0589",
+      "workspace_fingerprint": "9a8d4fb393846d557061637a1e9a29195e6202535399f49dcd0636795312312a",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently reviewed bounded-feasibility result: exact 15/15 authority, pinned Sage 10.9 semantics and benchmark, Linux arm64/native Windows boundary observations, exact five-package DAG, and closed regression gates.",
+    "risks": [
+      "Only Linux x64 has a Sage 10.9 semantic/benchmark receipt; macOS arm64 is unmeasured.",
+      "The selected runner requires a designed native-Windows process/terminal abstraction before implementation."
+    ],
+    "next_steps": [
+      "Integrate the reviewed assessment without treating it as an implementation receipt.",
+      "Schedule the finite work packages if full doctest-runner compatibility becomes a priority."
+    ]
+  }
+}
