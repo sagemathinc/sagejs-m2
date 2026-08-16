@@ -4,7 +4,7 @@ const DEFAULT_MANIFESTS = [
   { id: "sage", label: "Sage 10.9", url: "generated/sage-10.9/manifest.json" },
   { id: "sagejs", label: "Sage.js", url: "generated/sagejs-950f0134/manifest.json" },
   { id: "sphinx", label: "Sphinx Python-domain", url: "generated/sage-10.9/sphinx/sphinx-manifest.json" },
-  { id: "clusters", label: "M1 clusters", url: "generated/m1-clusters/manifest.json" },
+  { id: "clusters", label: "M1 clusters", url: "generated/sage-10.9/clusters/manifest.json" },
 ];
 
 const COLUMN_SETS = {

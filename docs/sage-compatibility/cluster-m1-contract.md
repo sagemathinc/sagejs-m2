@@ -57,7 +57,7 @@ node docs/sage-compatibility/cluster-m1.mjs \
   --providers docs/sage-compatibility/providers.json \
   --sphinx-manifest docs/sage-compatibility/generated/sage-10.9/sphinx/sphinx-manifest.json \
   --doctest-summary docs/sage-compatibility/generated/sage-10.9/native-doctests/native-doctest-summary.json \
-  --review-overlay docs/sage-compatibility/cluster-m1.review.seed.json \
-  --output docs/sage-compatibility/generated/m1-clusters \
+  --review-overlay docs/sage-compatibility/cluster-m1.review.json \
+  --output docs/sage-compatibility/generated/sage-10.9/clusters \
   --check
 ```

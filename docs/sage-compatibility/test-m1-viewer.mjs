@@ -149,14 +149,14 @@ assert.equal(computedValue(actualDoctest, "$status"), actualDoctest.nativeDispos
 assert.equal(computedValue(actualDoctest, "$source"), actualDoctest.path);
 assert.equal(computedValue(actualDoctest, "$input"), actualDoctest.source);
 
-const actualOperation = await firstGzipRecord("generated/m1-clusters/canonical-operations-000.jsonl.gz");
+const actualOperation = await firstGzipRecord("generated/sage-10.9/clusters/canonical-operations-000.jsonl.gz");
 assert.equal(computedValue(actualOperation, "$identity"), actualOperation.publicName);
 assert.equal(computedValue(actualOperation, "$status"), "canonical-operation");
 assert.equal(computedValue(actualOperation, "$source"), actualOperation.module);
 assert.equal(computedValue(actualOperation, "$size"), actualOperation.occurrenceIds.length);
 
 const actualDoctestOperation = await firstGzipRecord(
-  "generated/m1-clusters/canonical-operations-000.jsonl.gz",
+  "generated/sage-10.9/clusters/canonical-operations-000.jsonl.gz",
   (record) => record.kind === "doctest-block",
 );
 assert.equal(computedValue(actualDoctestOperation, "$identity"), actualDoctestOperation.doctestName);
@@ -165,24 +165,24 @@ assert.equal(computedValue(actualDoctestOperation, "$status"), "canonical-operat
 assert.equal(computedValue(actualDoctestOperation, "$source"), actualDoctestOperation.module);
 assert.equal(computedValue(actualDoctestOperation, "$size"), actualDoctestOperation.occurrenceIds.length);
 
-const actualProposal = await firstGzipRecord("generated/m1-clusters/proposed-clusters-000.jsonl.gz");
+const actualProposal = await firstGzipRecord("generated/sage-10.9/clusters/proposed-clusters-000.jsonl.gz");
 assert.equal(computedValue(actualProposal, "$status"), actualProposal.status);
 assert.equal(computedValue(actualProposal, "$size"), actualProposal.operationCount);
 assert.equal(computedValue(actualProposal, "$source"), actualProposal.affinitySignals.sourceNeighborhood);
 
-const actualProposedAssignment = await firstGzipRecord("generated/m1-clusters/proposed-assignments-000.jsonl.gz");
+const actualProposedAssignment = await firstGzipRecord("generated/sage-10.9/clusters/proposed-assignments-000.jsonl.gz");
 assert.equal(computedValue(actualProposedAssignment, "$identity"), actualProposedAssignment.occurrenceId);
 assert.equal(computedValue(actualProposedAssignment, "$source"), actualProposedAssignment.proposalId);
 assert.equal(computedValue(actualProposedAssignment, "$status"), actualProposedAssignment.status);
 assert.equal(computedValue(actualProposedAssignment, "$objectType"), "proposed-assignment");
 
-const actualReviewedAssignment = await firstGzipRecord("generated/m1-clusters/reviewed-assignments-000.jsonl.gz");
+const actualReviewedAssignment = await firstGzipRecord("generated/sage-10.9/clusters/reviewed-assignments-000.jsonl.gz");
 assert.equal(computedValue(actualReviewedAssignment, "$identity"), actualReviewedAssignment.occurrenceId);
 assert.equal(computedValue(actualReviewedAssignment, "$status"), actualReviewedAssignment.disposition);
 assert.equal(computedValue(actualReviewedAssignment, "$reason"), actualReviewedAssignment.reasonCode);
 assert.equal(computedValue(actualReviewedAssignment, "$objectType"), "reviewed-assignment");
 
-const clusterManifest = JSON.parse(await readFile(new URL("generated/m1-clusters/manifest.json", import.meta.url), "utf8"));
+const clusterManifest = JSON.parse(await readFile(new URL("generated/sage-10.9/clusters/manifest.json", import.meta.url), "utf8"));
 assert.match(manifestIdentity({ id: "clusters", manifest: clusterManifest }), /M1 clusters · Sage [0-9a-f]{12} · Sage\.js [0-9a-f]{12}/);
 const actualCards = summaryCards({
   sage: { manifest: sageManifest },
