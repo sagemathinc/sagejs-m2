@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-super-tableau-003774",
+  "title": "M2 Super Tableau",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-003774 with exact selected-surface authority, pinned Sage 10.9 semantics and provider traces, and either a complete portable implementation or independently reviewed bounded feasibility",
+  "base_commit": "1aa389fe1d46ee2b9ac050b8bd97045eb52cb38f",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-003774/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 super tableau source and runtime",
+    "M2 pilot selection and reviewed canonical cluster corpus"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 differential semantics",
+      "Independent tableau combinatorial invariants"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
