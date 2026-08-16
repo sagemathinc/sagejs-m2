@@ -11,73 +11,74 @@
   ],
   "interpretation": "Child processes are phase-separated; in-process provider calls remain unresolved.",
   "policy": {
+    "boundary": "first call is reported as cold; following six calls form the warm median and may use Sage caches",
     "repetitions": 7,
     "scope": "bounded representative semantic blocks"
   },
   "release": "Sage 10.9",
   "rows": [
     {
-      "maximumNanoseconds": 13030710,
-      "medianNanoseconds": 89460,
+      "coldNanoseconds": 13182080,
+      "maximumNanoseconds": 13182080,
       "name": "Hamming-GF3",
-      "samplesNanoseconds": [
-        13030710,
-        99849,
-        89460,
-        80200,
-        74191,
-        74029,
-        90911
+      "warmMedianNanoseconds": 85489,
+      "warmSamplesNanoseconds": [
+        106240,
+        84349,
+        76549,
+        99820,
+        86629,
+        73231
       ],
       "witness": "(13, 10)"
     },
     {
-      "maximumNanoseconds": 712040,
-      "medianNanoseconds": 86231,
+      "coldNanoseconds": 705549,
+      "maximumNanoseconds": 705549,
       "name": "Golay-GF3",
-      "samplesNanoseconds": [
-        712040,
-        296520,
-        86231,
-        72489,
-        92820,
-        83849,
-        75460
+      "warmMedianNanoseconds": 84754,
+      "warmSamplesNanoseconds": [
+        331820,
+        95580,
+        81240,
+        79771,
+        88269,
+        76740
       ],
       "witness": "(12, 6)"
     },
     {
-      "maximumNanoseconds": 5275650,
-      "medianNanoseconds": 527771,
+      "coldNanoseconds": 5439520,
+      "maximumNanoseconds": 5439520,
       "name": "Hamming-weight-distribution",
-      "samplesNanoseconds": [
-        5275650,
-        719680,
-        527771,
-        542251,
-        511860,
-        515280,
-        495309
+      "warmMedianNanoseconds": 528751,
+      "warmSamplesNanoseconds": [
+        1510520,
+        561891,
+        529191,
+        528311,
+        514511,
+        515820
       ],
       "witness": "2048"
     },
     {
-      "maximumNanoseconds": 8530300,
-      "medianNanoseconds": 338620,
+      "coldNanoseconds": 7775349,
+      "maximumNanoseconds": 7775349,
       "name": "LFSR",
-      "samplesNanoseconds": [
-        8530300,
-        398480,
-        361689,
-        333640,
-        335620,
-        338620,
-        336670
+      "warmMedianNanoseconds": 334935,
+      "warmSamplesNanoseconds": [
+        377571,
+        336660,
+        333280,
+        317830,
+        318110,
+        336590
       ],
       "witness": "x^4 + x + 1"
     }
   ],
   "schemaVersion": 1,
-  "scriptSha256": "2929aa04470f1126f0c1fc117c46200e488d27f2395b810e617e12c59b606247",
+  "scriptSha256": "0567d8790b3a0808e54e85d9148e11d4d199d7185f838c3f54591840dbafc2fa",
   "selectedWorkloadChildren": []
 }
