@@ -101,10 +101,10 @@ Return a circular or elliptical arc over an angular sector.
 ## `arrow`
 
 ```sage
-arrow(tailpoint: Any, headpoint: Any, **options: Any) -> Graphics
+arrow(tailpoint: Any=None, headpoint: Any=None, **options: Any) -> Any
 ```
 
-Return a directed line segment from `tailpoint` to `headpoint`.
+Return a two- or three-dimensional arrow according to its points.
 
 ### Metadata
 
@@ -127,10 +127,10 @@ Return a directed line segment from `tailpoint` to `headpoint`.
 ## `arrow2d`
 
 ```sage
-arrow(tailpoint: Any, headpoint: Any, **options: Any) -> Graphics
+arrow2d(tailpoint: Any=None, headpoint: Any=None, path: Any=None, **options: Any) -> Graphics
 ```
 
-Return a directed line segment from `tailpoint` to `headpoint`.
+Return a two-dimensional straight or Bézier-path arrow.
 
 ### Metadata
 
