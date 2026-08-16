@@ -244,7 +244,7 @@
           "const": true
         },
         "reviewedDispositionCandidate": {
-          "const": false
+          "const": true
         },
         "sagejsGapStable": {
           "const": true
@@ -315,7 +315,183 @@
       "type": "object"
     },
     "independentReview": {
-      "const": null
+      "additionalProperties": false,
+      "properties": {
+        "acceptedLimitations": {
+          "items": false,
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "const": "implementation-platform-receipts-pending"
+            },
+            {
+              "const": "native-symbol-frame-limited"
+            },
+            {
+              "const": "no-sagejs-performance-comparison"
+            },
+            {
+              "const": "post1-oracle-versus-frozen-source"
+            }
+          ],
+          "type": "array"
+        },
+        "artifactKind": {
+          "const": "sagejs-m2-independent-review-receipt"
+        },
+        "clusterId": {
+          "const": "clu-002719"
+        },
+        "currentDecision": {
+          "const": "accepted"
+        },
+        "disposition": {
+          "const": "bounded-feasibility"
+        },
+        "findings": {
+          "items": false,
+          "maxItems": 1,
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "const": "review-receipt-gate-hardening"
+                },
+                "resolutionCommit": {
+                  "const": "11156535012c4685debf0de5cef144067dcbdd80"
+                },
+                "status": {
+                  "const": "resolved"
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "resolutionCommit"
+              ],
+              "type": "object"
+            }
+          ],
+          "type": "array"
+        },
+        "reviewedCommit": {
+          "const": "5afd320499b0113dea5d985799e0b1eac4e7ef18"
+        },
+        "reviewedFileSha256": {
+          "additionalProperties": false,
+          "properties": {
+            "docs/sage-compatibility/m2/feasibility/clu-002719/README.md": {
+              "const": "64883488a1dc9ef83e5b541b28073ff81f52c264678d738367407dda1fb0dc5a"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.json": {
+              "const": "bf9dae3f2900196af168a0d20ccba52634597dd1996f9a490e1c827202bbf4ac"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.schema.json": {
+              "const": "481c5283f1ac43b4cfe674fb40c26d316fd6c8838192fe7eaa065d8f00c450f7"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.source.json": {
+              "const": "1aef1305322e98287cefc4a3e9bac63d8d09ca023e41f48987f1ba5227f24c4f"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/capture_sage.py": {
+              "const": "08c128ebbafac03aac3e9a70b407d66a82d9aaea5680f23be932aeefb405f3a1"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/capture_source_authority.py": {
+              "const": "31b55d9aea6620473b78e9e966ec0ee8f3a60c19d653e938af854df6ab19bda5"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/generate_assessment.py": {
+              "const": "fb4feeeb1b2a7fdf9873c5aa5ac8289f7756bce8c0ab08137c0de00071de394f"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/generate_scope.py": {
+              "const": "fec9584ee053b45bb4419d8819b1301c3092893c8dc5247118c8b8ec23838249"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/measure_providers.py": {
+              "const": "3f950b88fa42576d81d66471bb06869c0f04063841354f1b830f5d0562064664"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/probe_sagejs.py": {
+              "const": "95aae4117ffc2be0c42431498db03bf0511da4c21f1b0bf124ac1c42f8d20890"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/provider-measurement.json": {
+              "const": "de814efc350a880729bd74383d3b30319d93108a916accc513bb2e8d222e3ee7"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/run_sage_repetitions.py": {
+              "const": "99c9aa3d286d65d54f4f140f672bee73272820e34ffda2dbadcd583589cf7e39"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/run_sagejs_probe.py": {
+              "const": "2349ab74a090ded3a36d517ea913f12c3df4c22aadb3acd99c8c564f0fe9ed76"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/sage-oracle.json": {
+              "const": "aaebfc3c599a909c7d5c72aa55eb76245caf667ddf7cd972e2b9e9a8e4aaaa6c"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/sage-repetitions.json": {
+              "const": "4ed05bd152a7dabb71bfc013fa5b19aa610d5a9e2ed475ce67f672b10e1a6426"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/sagejs-baseline.json": {
+              "const": "0c77fe49dcca02ade46d6d6298ae2ed88daf08978a73246daebd4a455015d1f9"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/scope.json": {
+              "const": "9b192b4f5cc3d24b1001f0232d14403d555586afe6234e17c41343977544c351"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/source-authority.json": {
+              "const": "46439a4726021fe5a4f4af817dc7cb56f3cdccd01d1289f93e72749f62db504a"
+            },
+            "docs/sage-compatibility/m2/feasibility/clu-002719/test_feasibility.py": {
+              "const": "1bd27364b84d4ec8bb96d78f0fe31b68a44364241f238e9952c9c855c31fa8ce"
+            }
+          },
+          "required": [
+            "docs/sage-compatibility/m2/feasibility/clu-002719/README.md",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.schema.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/assessment.source.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/capture_sage.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/capture_source_authority.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/generate_assessment.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/generate_scope.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/measure_providers.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/probe_sagejs.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/provider-measurement.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/run_sage_repetitions.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/run_sagejs_probe.py",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/sage-oracle.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/sage-repetitions.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/sagejs-baseline.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/scope.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/source-authority.json",
+            "docs/sage-compatibility/m2/feasibility/clu-002719/test_feasibility.py"
+          ],
+          "type": "object"
+        },
+        "reviewer": {
+          "const": "/root/review_cremona_final/review_designs_002493"
+        },
+        "reviewerRole": {
+          "const": "independent-feasibility-reviewer"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "verdict": {
+          "const": "APPROVE"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "artifactKind",
+        "clusterId",
+        "currentDecision",
+        "disposition",
+        "reviewer",
+        "reviewerRole",
+        "reviewedCommit",
+        "verdict",
+        "reviewedFileSha256",
+        "acceptedLimitations",
+        "findings"
+      ],
+      "type": "object"
     },
     "measuredFacts": {
       "additionalProperties": false,
@@ -2281,13 +2457,13 @@
           "additionalProperties": false,
           "properties": {
             "bytes": {
-              "const": 348
+              "const": 3545
             },
             "path": {
               "const": "review-receipt.json"
             },
             "sha256": {
-              "const": "22842d7fba4f2edb7dfb8e1d0d0d60d318404b6948c0062813d399fda1a20eb0"
+              "const": "37a02756ff469284c1f6fde439cf90a1bcced8c214d7885d246d641a62ed2ac8"
             }
           },
           "required": [
@@ -2562,7 +2738,7 @@
       "type": "object"
     },
     "reviewState": {
-      "const": "candidate-awaiting-independent-review"
+      "const": "independently-reviewed-awaiting-integration"
     },
     "schemaVersion": {
       "const": 1
