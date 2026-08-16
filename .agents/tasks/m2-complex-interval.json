@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-complex-interval",
+  "title": "M2 ComplexIntervalField feasibility",
+  "lane": "arithmetic-algebra",
+  "status": "active",
+  "owner": "user",
+  "objective": "Bind clu-002045 exact authority and deliver either a complete portable ComplexIntervalField implementation or a reviewed bounded-feasibility result with closed work packages",
+  "base_commit": "13c5a85b97e7d0242266487690a9eab1b8970f72",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-002045/"
+  ],
+  "dependencies": [],
+  "references": [
+    "docs/sage-compatibility/m2/pilot-selection.json",
+    "docs/sage-compatibility/cluster-m1.review.json",
+    "Sage 10.9 complex_interval_field.py"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 ComplexIntervalField semantics on compute-vm",
+      "Independent mpmath/decimal interval invariants where applicable"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
