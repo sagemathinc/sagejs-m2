@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -85,6 +86,7 @@ def main() -> int:
                 "M2_FEASIBILITY_TRACE_TOKEN": case_token,
                 "PYTHONHASHSEED": "0",
             }
+            started = time.monotonic_ns()
             process = subprocess.run(
                 [
                     str(sage_python),
@@ -139,6 +141,7 @@ def main() -> int:
                     "caseId": case_id,
                     "capSeconds": cap_seconds,
                     "status": "passed",
+                    "wallNanoseconds": time.monotonic_ns() - started,
                     "stdoutSha256": sha256(process.stdout),
                     "stderrSha256": sha256(process.stderr),
                     "providerCalls": dict(sorted(by_phase_provider["case"].items())),
