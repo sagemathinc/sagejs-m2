@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sagejs-m2-conway-scope-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "artifactKind",
+    "clusterId",
+    "portfolioId",
+    "selectionStratum",
+    "source",
+    "operationBindings",
+    "coverage",
+    "staticProviderClues",
+    "workflow",
+    "authorityReceipts"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-m2-conway-scope" },
+    "clusterId": { "const": "clu-000073" },
+    "portfolioId": { "const": "optional-data" },
+    "selectionStratum": { "const": "breadth" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "module", "sageVersion", "sageSourceCommit", "sha256"],
+      "properties": {
+        "path": { "const": "src/sage/databases/conway.py" },
+        "module": { "const": "sage.databases.conway" },
+        "sageVersion": { "const": "10.9" },
+        "sageSourceCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "operationBindings": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "occurrences"],
+        "properties": {
+          "operation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "doctestName", "owner", "module"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^op-[0-9a-f]{24}$" },
+              "kind": { "const": "doctest-block" },
+              "doctestName": { "type": "string", "minLength": 1 },
+              "owner": { "type": "string", "minLength": 1 },
+              "module": { "const": "sage.databases.conway" }
+            }
+          },
+          "occurrences": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "line", "endLine", "nativeDisposition", "sourceSha256"],
+              "properties": {
+                "id": { "$ref": "#/$defs/sha256" },
+                "kind": { "const": "native-doctest" },
+                "line": { "type": "integer", "minimum": 1 },
+                "endLine": { "type": "integer", "minimum": 1 },
+                "nativeDisposition": { "const": "runnable" },
+                "sourceSha256": { "$ref": "#/$defs/sha256" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operationCount", "occurrenceCount", "reviewedAssignmentCount", "allOccurrencesRunnable"],
+      "properties": {
+        "operationCount": { "const": 15 },
+        "occurrenceCount": { "const": 42 },
+        "reviewedAssignmentCount": { "const": 42 },
+        "allOccurrencesRunnable": { "const": true }
+      }
+    },
+    "staticProviderClues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "ids", "historicalProvidersInCluster", "nearbyStaticClueIds", "disposition"],
+      "properties": {
+        "count": { "const": 0 },
+        "ids": { "type": "array", "maxItems": 0 },
+        "historicalProvidersInCluster": { "type": "array", "maxItems": 0 },
+        "nearbyStaticClueIds": { "type": "array", "maxItems": 0 },
+        "disposition": { "const": "none-present" }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "coverageKind",
+        "traceToken",
+        "status",
+        "sourceDoctestName",
+        "sourceGroupStartLine",
+        "statementExampleIds",
+        "statementStatuses",
+        "pythonBoundaryCallCount",
+        "providerModulesImported",
+        "wallNanoseconds",
+        "cpuNanoseconds",
+        "maxRssKilobytes"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^workflow-[0-9a-f]{24}$" },
+        "coverageKind": { "const": "exact-selected-operation" },
+        "traceToken": { "const": "m2c000073" },
+        "status": { "const": "passed" },
+        "sourceDoctestName": { "const": "sage.databases.conway.DictInMapping.__init__" },
+        "sourceGroupStartLine": { "const": 22 },
+        "statementExampleIds": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/sha256" } },
+        "statementStatuses": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "enum": ["passed", "expected-exception-observed"] } },
+        "pythonBoundaryCallCount": { "const": 6 },
+        "providerModulesImported": { "type": "array", "maxItems": 0 },
+        "wallNanoseconds": { "type": "integer", "minimum": 1 },
+        "cpuNanoseconds": { "type": "integer", "minimum": 1 },
+        "maxRssKilobytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "authorityReceipts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pilotSelection", "canonicalOperationDirectory", "reviewRevision"],
+      "properties": {
+        "pilotSelection": { "$ref": "#/$defs/fileReceipt" },
+        "canonicalOperationDirectory": { "const": "docs/sage-compatibility/generated/sage-10.9/clusters" },
+        "reviewRevision": { "const": "c7ebc850/23e12e2a" }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fileReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

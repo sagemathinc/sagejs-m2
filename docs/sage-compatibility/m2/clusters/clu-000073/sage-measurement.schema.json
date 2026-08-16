@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sagejs-conway-sage-measurement-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "artifactKind", "clusterId", "runtime", "caps", "cases", "summaries", "totalControllerWallNanoseconds", "gates"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artifactKind": { "const": "sagejs-conway-sage-measurement" },
+    "clusterId": { "const": "clu-000073" },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sageVersion", "pythonVersion", "platform", "machine", "executable", "osRelease", "cpuCount"],
+      "properties": {
+        "sageVersion": { "const": "10.9" },
+        "pythonVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" },
+        "platform": { "type": "string", "minLength": 1 },
+        "machine": { "type": "string", "minLength": 1 },
+        "executable": { "type": "string", "minLength": 1 },
+        "osRelease": { "type": "string", "minLength": 1 },
+        "cpuCount": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workerTimeoutSeconds", "workerCount", "caseRepetitions", "lookupRounds", "ladderLimits"],
+      "properties": {
+        "workerTimeoutSeconds": { "const": 30 },
+        "workerCount": { "const": 25 },
+        "caseRepetitions": { "const": { "cold-load": 11, "warm-lookups": 7, "full-scan": 7 } },
+        "lookupRounds": { "const": 20000 },
+        "ladderLimits": { "const": [1, 100, 1000, 10000, 47090] }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 25,
+      "maxItems": 25,
+      "items": { "$ref": "#/$defs/case" }
+    },
+    "summaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cold-load", "warm-lookups", "full-scan"],
+      "properties": {
+        "cold-load": { "$ref": "#/$defs/summary" },
+        "warm-lookups": { "$ref": "#/$defs/summary" },
+        "full-scan": { "$ref": "#/$defs/summary" }
+      }
+    },
+    "totalControllerWallNanoseconds": { "type": "integer", "minimum": 1 },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allWorkersPassed", "recordCountIs47090", "ladderIsComplete", "sampleKeysAreUnique", "caseCountsAreExact", "resultsAreStable", "noWorkerExceededCap"],
+      "properties": {
+        "allWorkersPassed": { "const": true },
+        "recordCountIs47090": { "const": true },
+        "ladderIsComplete": { "const": true },
+        "sampleKeysAreUnique": { "const": true },
+        "caseCountsAreExact": { "const": true },
+        "resultsAreStable": { "const": true },
+        "noWorkerExceededCap": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "ladderRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records", "coefficients", "prefixSha256"],
+      "properties": {
+        "records": { "type": "integer", "minimum": 1 },
+        "coefficients": { "type": "integer", "minimum": 1 },
+        "prefixSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "representative": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["repr", "length", "firstSortedKey", "p3n21", "p60869n3", "p60821Degrees", "missingDegrees", "hasP97n12", "hasP60821n5", "primesContain2", "primesContain10000019", "p60859", "pickleRoundtripEqual"],
+      "properties": {
+        "repr": { "const": "Frank Lübeck's database of Conway polynomials" },
+        "length": { "const": 47090 },
+        "firstSortedKey": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
+        "p3n21": { "type": "array", "minItems": 22, "maxItems": 22, "items": { "type": "integer" } },
+        "p60869n3": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "integer" } },
+        "p60821Degrees": { "const": [1, 2, 3, 4] },
+        "missingDegrees": { "const": [] },
+        "hasP97n12": { "const": true },
+        "hasP60821n5": { "const": false },
+        "primesContain2": { "const": true },
+        "primesContain10000019": { "const": false },
+        "p60859": { "type": "object", "minProperties": 4, "maxProperties": 4, "additionalProperties": { "type": "array", "items": { "type": "integer" } } },
+        "pickleRoundtripEqual": { "const": true }
+      }
+    },
+    "dictInMapping": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["reprAfterSourceMutation", "lengthAfterSourceMutation", "firstKey", "value", "assignmentError"],
+      "properties": {
+        "reprAfterSourceMutation": { "const": "{0: 1}" },
+        "lengthAfterSourceMutation": { "const": 1 },
+        "firstKey": { "const": 0 },
+        "value": { "const": 1 },
+        "assignmentError": { "type": "string", "minLength": 1 }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recordCount", "primeCount", "lookupCount", "lookupAccumulator", "ladder", "canonicalDigest", "representative", "dictInMapping", "missingError"],
+      "properties": {
+        "recordCount": { "const": 47090 },
+        "primeCount": { "const": 10453 },
+        "lookupCount": { "type": "integer", "minimum": 0 },
+        "lookupAccumulator": { "type": "integer", "minimum": 0 },
+        "ladder": { "type": "array", "maxItems": 5, "items": { "$ref": "#/$defs/ladderRow" } },
+        "canonicalDigest": { "$ref": "#/$defs/sha256" },
+        "representative": { "$ref": "#/$defs/representative" },
+        "dictInMapping": { "$ref": "#/$defs/dictInMapping" },
+        "missingError": { "type": ["string", "null"] }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sampleIndex", "status", "wallNanoseconds", "cpuNanoseconds", "maxRssKilobytesBefore", "maxRssKilobytesAfter", "resultSha256", "result"],
+      "properties": {
+        "id": { "enum": ["cold-load", "warm-lookups", "full-scan"] },
+        "sampleIndex": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "status": { "const": "passed" },
+        "wallNanoseconds": { "type": "integer", "minimum": 1 },
+        "cpuNanoseconds": { "type": "integer", "minimum": 1 },
+        "maxRssKilobytesBefore": { "type": "integer", "minimum": 1 },
+        "maxRssKilobytesAfter": { "type": "integer", "minimum": 1 },
+        "resultSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "result": { "$ref": "#/$defs/result" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["samples", "minimumWallNanoseconds", "medianWallNanoseconds", "medianAbsoluteDeviationNanoseconds", "maximumWallNanoseconds", "maximumRssKilobytes", "resultSha256"],
+      "properties": {
+        "samples": { "enum": [7, 11] },
+        "minimumWallNanoseconds": { "type": "integer", "minimum": 1 },
+        "medianWallNanoseconds": { "type": "integer", "minimum": 1 },
+        "medianAbsoluteDeviationNanoseconds": { "type": "integer", "minimum": 0 },
+        "maximumWallNanoseconds": { "type": "integer", "minimum": 1 },
+        "maximumRssKilobytes": { "type": "integer", "minimum": 1 },
+        "resultSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

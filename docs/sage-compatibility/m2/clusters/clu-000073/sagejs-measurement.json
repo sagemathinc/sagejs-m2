@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-conway-current-gap-measurement",
+  "clusterId": "clu-000073",
+  "runtime": {
+    "nodeVersion": "v26.5.1",
+    "platform": "linux",
+    "architecture": "x64",
+    "gitCommit": "088b520d69859ae975e9e0ce9571604f4fabcf9d"
+  },
+  "caps": {
+    "caseCount": 4,
+    "caseTimeoutMilliseconds": 10000
+  },
+  "inventory": {
+    "trackedSourceFileCount": 478,
+    "conwayDataOrModuleFiles": [],
+    "conwayPolynomialsSymbolFiles": []
+  },
+  "cases": [
+    {
+      "id": "runtime-control",
+      "sourceSha256": "b53eca06fe3326a9bb1c12c9faf41e2bbb086ee6e87217514f2d84ac2f0d49f1",
+      "wallNanoseconds": 40718050,
+      "rssBytesBefore": 185769984,
+      "rssBytesAfter": 138199040,
+      "observation": {
+        "status": "passed",
+        "repr": "3",
+        "error": null
+      },
+      "observationSha256": "52d7e1be0902f1826135d94b2fd27b0811b64606f214b5ac11da9ab6341fdee9"
+    },
+    {
+      "id": "canonical-import",
+      "sourceSha256": "87ced6f27ae01e3502725c45dff24bdfc2f5fe0a7384e94f0c19db0dfd27310b",
+      "wallNanoseconds": 52205719,
+      "rssBytesBefore": 207663104,
+      "rssBytesAfter": 121311232,
+      "observation": {
+        "status": "error",
+        "repr": null,
+        "error": {
+          "name": "ImportError",
+          "message": "No module named 'sage.databases'"
+        }
+      },
+      "observationSha256": "04e7f9e5ab1e2a7b07811e78e827485557cec115f54d9c9782b2a993fd3179bb"
+    },
+    {
+      "id": "upstream-data-import",
+      "sourceSha256": "ad3f00f5f972f9e7b14f322db6fa83e212f448b1345ca3bbdfd47fe5d0efe4aa",
+      "wallNanoseconds": 43142210,
+      "rssBytesBefore": 207486976,
+      "rssBytesAfter": 121581568,
+      "observation": {
+        "status": "error",
+        "repr": null,
+        "error": {
+          "name": "ImportError",
+          "message": "No module named 'conway_polynomials'"
+        }
+      },
+      "observationSha256": "0a06a6d7735fa2b8b6ce685a9d936f94dcee0adaf19ece464903572f65631c84"
+    },
+    {
+      "id": "historical-facade-name",
+      "sourceSha256": "1ea2d245139a4be48187ec517a900c0950287d62cf21530787b023b183d59ebe",
+      "wallNanoseconds": 39199070,
+      "rssBytesBefore": 183500800,
+      "rssBytesAfter": 122335232,
+      "observation": {
+        "status": "error",
+        "repr": null,
+        "error": {
+          "name": "ReferenceError",
+          "message": "name 'ConwayPolynomials' is not defined"
+        }
+      },
+      "observationSha256": "68f7d04f461ed847a4aa02712c8da340303fb1ac81dd3116f7ed75030b69beae"
+    }
+  ],
+  "processMaximumResidentSetBytes": 209453056,
+  "gates": {
+    "controlPassed": true,
+    "canonicalImportAbsent": true,
+    "upstreamDataPackageAbsent": true,
+    "facadeNameAbsent": true,
+    "noTrackedImplementationOrData": true
+  }
+}

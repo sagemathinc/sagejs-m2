@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sagejs.org/schemas/m2-conway-independent-review.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactKind",
+    "schemaVersion",
+    "clusterId",
+    "state",
+    "reviewedTip",
+    "reviewerTask",
+    "verdict",
+    "disposition",
+    "accepted",
+    "scope",
+    "coverage",
+    "reviewerReproductions",
+    "freshLaneReceipts",
+    "remainingIntegration"
+  ],
+  "properties": {
+    "artifactKind": { "const": "sagejs-m2-conway-independent-review" },
+    "schemaVersion": { "const": 1 },
+    "clusterId": { "const": "clu-000073" },
+    "state": { "const": "closed" },
+    "reviewedTip": { "const": "f2c7d626f1c08bb6c4d787c4e8ac727df2da68b6" },
+    "reviewerTask": { "const": "/root/review_conway_polynomials" },
+    "verdict": { "const": "APPROVE" },
+    "disposition": { "const": "independently-reviewed-awaiting-integration" },
+    "accepted": { "const": false },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operationCount", "occurrenceCount", "runnableOccurrenceCount", "scopeSha256"],
+      "properties": {
+        "operationCount": { "const": 15 },
+        "occurrenceCount": { "const": 42 },
+        "runnableOccurrenceCount": { "const": 42 },
+        "scopeSha256": { "$ref": "#/$defs/sha" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frozenScopeAndHashes",
+        "upstreamTagCommitBlobPypiAndLicenses",
+        "structuralCanonicalAndFiniteFieldInvariants",
+        "selectedAndInheritedMappingSemantics",
+        "errorsPickleLiveViewsAndEquality",
+        "deterministicNoFilesystemFallback",
+        "ordinaryPythonAndDependencyBoundary",
+        "benchmarkAndResourceReceipt"
+      ],
+      "properties": {
+        "frozenScopeAndHashes": { "$ref": "#/$defs/pass" },
+        "upstreamTagCommitBlobPypiAndLicenses": { "$ref": "#/$defs/pass" },
+        "structuralCanonicalAndFiniteFieldInvariants": { "$ref": "#/$defs/pass" },
+        "selectedAndInheritedMappingSemantics": { "$ref": "#/$defs/pass" },
+        "errorsPickleLiveViewsAndEquality": { "$ref": "#/$defs/pass" },
+        "deterministicNoFilesystemFallback": { "$ref": "#/$defs/pass" },
+        "ordinaryPythonAndDependencyBoundary": { "$ref": "#/$defs/pass" },
+        "benchmarkAndResourceReceipt": { "$ref": "#/$defs/pass" }
+      }
+    },
+    "reviewerReproductions": {
+      "type": "array",
+      "minItems": 7,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "freshLaneReceipts": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "result", "seconds", "validatedCommit"],
+        "properties": {
+          "command": { "type": "string", "minLength": 1 },
+          "result": { "const": "pass" },
+          "seconds": { "type": "number", "exclusiveMinimum": 0 },
+          "validatedCommit": { "const": "bfd3bdeb187d49580934be52b48f890c5d595ffc" }
+        }
+      }
+    },
+    "remainingIntegration": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate", "status"],
+        "properties": {
+          "gate": {
+            "enum": [
+              "shared-package-graph-ownership",
+              "native-windows-x64-ci",
+              "linux-arm64-ci",
+              "macos-arm64-ci"
+            ]
+          },
+          "status": { "const": "pending" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "pass": { "const": "passed" }
+  }
+}
