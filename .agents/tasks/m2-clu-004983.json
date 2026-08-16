@@ -1,0 +1,92 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "m2-clu-004983",
+  "title": "M2 clu-004983",
+  "lane": "arithmetic-algebra",
+  "status": "review",
+  "owner": "user",
+  "objective": "Resolve frozen M2 cluster clu-004983 exactly with pinned Sage 10.9 authority, semantic, provider, prerequisite, benchmark, resource, and four-platform evidence; implement only if the complete selected surface is correct and portable, otherwise deliver an independently reviewed closed bounded-feasibility result",
+  "base_commit": "f6ff66fe5399b0ff0ac7009c54b9c7108c557931",
+  "claims": [
+    "docs/sage-compatibility/m2/feasibility/clu-004983/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 commit 686dc1a8d420c2e0aabadd4f602d9a0aa4690c50"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Pinned Sage 10.9 runtime"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "python3 docs/sage-compatibility/m2/feasibility/clu-004983/test_feasibility.py",
+    "pnpm test:baselib:strict",
+    "pnpm test:native"
+  ],
+  "runs": [
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.445,
+      "started_at": "2026-08-16T21:15:01.218Z",
+      "commit": "f383afd2b8ab4fdc6697cd9275360c108fb399f0",
+      "workspace_fingerprint": "0adb744eacca5f15e78f02e11c346d1c64eb0912aa75597fbda14eb740a7ee81",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-004983/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 1.636,
+      "started_at": "2026-08-16T21:43:44.504Z",
+      "commit": "918093ff238716809b725255987fa9f68a605d89",
+      "workspace_fingerprint": "b3820822132c6a42ec9830fe44198c613422a692f5b29e4ced64dd92cadb7c85",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 18.757,
+      "started_at": "2026-08-16T21:44:10.863Z",
+      "commit": "918093ff238716809b725255987fa9f68a605d89",
+      "workspace_fingerprint": "b3820822132c6a42ec9830fe44198c613422a692f5b29e4ced64dd92cadb7c85",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:native",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 840.239,
+      "started_at": "2026-08-16T21:44:58.553Z",
+      "commit": "918093ff238716809b725255987fa9f68a605d89",
+      "workspace_fingerprint": "b3820822132c6a42ec9830fe44198c613422a692f5b29e4ced64dd92cadb7c85",
+      "platform": "linux-x64"
+    }
+  ],
+  "handoff": {
+    "summary": "Independently accepted bounded-feasibility disposition for the exact frozen 29-operation/29-occurrence modular-form surface across nine source modules. The evidence binds pinned Sage 10.9 outputs and nine invariants, historical and source-local provider clues, focused native traces, bounded resource ladders, eight available prerequisites and ten missing higher-level families, and a closed six-package implementation DAG estimated at 51–85 person-days (39–65 critical path).",
+    "risks": [
+      "The focused provider trace is representative rather than exhaustive over every weight, level, character, and precision.",
+      "Maxima is not observable through the ELF interposer, so the assessment explicitly does not claim it was absent from every Sage execution path.",
+      "Implementation acceptance still requires four-platform receipts; this lane closes feasibility and deliberately publishes no partial canonical modular-form API."
+    ],
+    "next_steps": [
+      "Implement the six finite packages in dependency order, beginning with canonical constructors/cuspidal spaces and q-expansion kernels.",
+      "Preserve ordinary-Python correctness fallbacks and use FLINT/GMP only through the portable Sage.js provider boundary; never substitute whole-CAS delegation.",
+      "Add differential, resource, forbidden-provider, and native Windows x64/Linux x64+arm64/macOS arm64 receipts before accepting any implementation."
+    ]
+  }
+}
