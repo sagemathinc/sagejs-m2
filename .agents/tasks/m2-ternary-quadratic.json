@@ -85,11 +85,70 @@
       "commit": "77e81644f7df7281fd20e1335cb2d278f64e93cb",
       "workspace_fingerprint": "5b91fddda34e613a50e82d253a9b8ff88eb6b61c652d834fdc3c1a7fe4b7d825",
       "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_scope.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 6.249,
+      "started_at": "2026-08-16T15:14:37.189Z",
+      "commit": "6609010c91567cb742dacaa27521fba44875b418",
+      "workspace_fingerprint": "32b88fabe1d2e0e72dffeafde3986ada44f7a13e5d094759cad499ae5e07524a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 docs/sage-compatibility/m2/feasibility/clu-003679/generate_assessment.py --check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 0.912,
+      "started_at": "2026-08-16T15:14:45.411Z",
+      "commit": "6609010c91567cb742dacaa27521fba44875b418",
+      "workspace_fingerprint": "32b88fabe1d2e0e72dffeafde3986ada44f7a13e5d094759cad499ae5e07524a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python3 -m unittest docs/sage-compatibility/m2/feasibility/clu-003679/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 8.777,
+      "started_at": "2026-08-16T15:14:47.391Z",
+      "commit": "6609010c91567cb742dacaa27521fba44875b418",
+      "workspace_fingerprint": "32b88fabe1d2e0e72dffeafde3986ada44f7a13e5d094759cad499ae5e07524a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:changed",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 451.993,
+      "started_at": "2026-08-16T15:15:02.562Z",
+      "commit": "6609010c91567cb742dacaa27521fba44875b418",
+      "workspace_fingerprint": "32b88fabe1d2e0e72dffeafde3986ada44f7a13e5d094759cad499ae5e07524a",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:baselib:strict",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 37.984,
+      "started_at": "2026-08-16T15:22:42.363Z",
+      "commit": "6609010c91567cb742dacaa27521fba44875b418",
+      "workspace_fingerprint": "32b88fabe1d2e0e72dffeafde3986ada44f7a13e5d094759cad499ae5e07524a",
+      "platform": "linux-x64"
     }
   ],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Independently reviewed bounded-feasibility disposition for frozen cluster clu-003679. The evidence binds all 15 operations and 111 unique occurrences to pinned Sage 10.9 source; records Sage/provider/source/Sage.js probes, semantic certificates, benchmark and storage envelopes; proves that a helper-only implementation would be incomplete without the missing TernaryQF value type; and partitions the complete scope into seven closed dependency packages with derived 18-31 day critical, 26-46 day total implementer, 8-17 day integration, and 70-210 hour compute envelopes. Reviewer /root/m2_indexed_free_groups approved exact evidence tip c93312df6609b671cb74973c3f7f595bc0eef446 with no remaining findings, and commit 6609010c91567cb742dacaa27521fba44875b418 records the exact artifact-bound acceptance receipt and const-leaf schema.",
+    "risks": [
+      "This lane is a bounded-feasibility result, not a partial implementation: Sage.js still lacks the TernaryQF value type/module required to preserve the selected public and helper semantics.",
+      "The provider-free ELF trace covered GAP, PARI, and Singular but could not activate Maxima; the evidence therefore labels Maxima explicitly unmeasured rather than inferring absence.",
+      "The fresh repository-wide test:changed run failed only in unclaimed integration paths: src/baselib/features.py lacks the required readable runtime namespace, and test/features.cjs plus test/series.cjs are absent from the host runner manifest. Focused feasibility checks and test:baselib:strict pass.",
+      "The final standalone test:native run was stopped during its rebuild at integration-owner request after the repository-wide failure had already been recorded; no current native pass receipt is claimed."
+    ],
+    "next_steps": [
+      "On the integrated branch, resolve or absorb the two unrelated repository-wide failures, rerun test:changed and test:native, then promote this task contract to review without changing the reviewed evidence artifacts.",
+      "If implementation is authorized, execute the seven assessment packages in dependency order, retaining ordinary CPython fallbacks and native Windows x64 support and replacing the sole Zn_issquare provider call with an Euler-criterion or existing finite-field square test.",
+      "Keep Sage 10.9 as an offline differential oracle and preserve the committed exact occurrence partition, certificates, benchmark ladders, and resource caps as package acceptance gates."
+    ]
   }
 }
