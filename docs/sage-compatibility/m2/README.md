@@ -222,3 +222,20 @@ changed final disposition. Reproduce and validate it with:
 python3 docs/sage-compatibility/m2/generate-implementation-receipt.py --check
 python3 -m unittest docs/sage-compatibility/m2/test_implementation_receipts.py
 ```
+
+Cluster `clu-000734`, the 15-operation power-series polynomial surface, is
+also integrated as a reviewed partial implementation with a bounded-feasibility
+candidate for the remaining semantics. The implemented exact-coefficient path
+adds canonical zero valuation, polynomial/list/dict/truncation views, strict
+integer antiderivatives, Newton reversion, and Padé reconstruction by reusing
+the existing series, polynomial, and matrix solvers. Its focused tests cover
+all 136 selected occurrences; an exhaustive 243-case rational Padé cube checks
+183 produced answers against Sage and an independent algebraic invariant.
+
+This is not a final accepted implementation. Sixty degenerate Padé systems,
+symbolic big-O conversion, unsafe mutation, nested coefficient rings, and the
+remaining native-platform matrix are assigned to five closed follow-up
+packages. The measured arithmetic package is `630,494 / 635,000` bytes after
+integration, and warm reversion medians for sizes 40/50/60 remain below the
+250 ms regression envelope. The candidate can become a final M2 disposition
+only through the pilot-wide overlay and review.
