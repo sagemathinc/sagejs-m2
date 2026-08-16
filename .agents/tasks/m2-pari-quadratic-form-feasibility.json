@@ -4,7 +4,7 @@
   "id": "m2-pari-quadratic-form-feasibility",
   "title": "M2 PARI quadratic-form feasibility",
   "lane": "documentation-compat",
-  "status": "review",
+  "status": "active",
   "owner": "user",
   "objective": "Deliver a reviewed provider-free implementation or rigorous bounded-feasibility disposition for selected cluster clu-005784, binding every operation, occurrence, workflow, source, and PARI clue to deterministic oracle and finite replacement receipts",
   "base_commit": "0acf243f828f6d5685af7a1dc4b7b3a63eb07f7e",
@@ -29,7 +29,7 @@
   "platforms": {
     "linux-x64": "required",
     "linux-arm64": "required",
-    "windows-x64": "not-applicable",
+    "windows-x64": "required",
     "macos-arm64": "required"
   },
   "validation": [
@@ -45,6 +45,46 @@
       "started_at": "2026-08-16T12:51:11.201Z",
       "commit": "8741d07caff6795dc888d3c2d171c06020ab3c3c",
       "workspace_fingerprint": "b04415c0009a8eb88b6ad2f5d0d8d094e43ebc565578211aa9e081f4c240e797",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python docs/sage-compatibility/m2/feasibility/clu-005784/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 10.094,
+      "started_at": "2026-08-16T12:56:31.337Z",
+      "commit": "8f1ec8e139f20cfb4cdd53f3f0e4874f6bcbf4a0",
+      "workspace_fingerprint": "a65a1644ed34b9e173d40f6451d33c4fac41f129925bb2f1ea85c8471e775cad",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm docs:check",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 307.618,
+      "started_at": "2026-08-16T13:02:52.083Z",
+      "commit": "8f1ec8e139f20cfb4cdd53f3f0e4874f6bcbf4a0",
+      "workspace_fingerprint": "455d534e8b597b3668bc25f7997fc126c3b7b234fe7f9ceb9814fe2471ae3fbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "pnpm test:tutorial",
+      "result": "fail",
+      "exit_code": 1,
+      "seconds": 287.687,
+      "started_at": "2026-08-16T13:08:07.609Z",
+      "commit": "8f1ec8e139f20cfb4cdd53f3f0e4874f6bcbf4a0",
+      "workspace_fingerprint": "455d534e8b597b3668bc25f7997fc126c3b7b234fe7f9ceb9814fe2471ae3fbc",
+      "platform": "linux-x64"
+    },
+    {
+      "command": "python docs/sage-compatibility/m2/feasibility/clu-005784/test_feasibility.py",
+      "result": "pass",
+      "exit_code": 0,
+      "seconds": 9.464,
+      "started_at": "2026-08-16T13:13:07.358Z",
+      "commit": "8f1ec8e139f20cfb4cdd53f3f0e4874f6bcbf4a0",
+      "workspace_fingerprint": "455d534e8b597b3668bc25f7997fc126c3b7b234fe7f9ceb9814fe2471ae3fbc",
       "platform": "linux-x64"
     }
   ],
