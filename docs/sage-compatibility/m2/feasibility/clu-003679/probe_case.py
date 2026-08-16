@@ -49,14 +49,14 @@ def primitive_case(sage: Any, ternary: Any) -> dict[str, Any]:
             for a, b in ((0, 3), (-5, 100), (5, -100), (7, 13))
         ],
         "primitivize": [
-            list(ternary.primitivize(*row))
+            [int(item) for item in ternary.primitivize(*row)]
             for row in ((12, 13, 14, 5), (12, 13, 15, 5), (10, 15, 25, 7))
         ],
         "evaluate": int(ternary.evaluate(1, 2, 3, -1, 0, 0, (1, -1, 19))),
         "basicLemma": int(ternary._basic_lemma(5, 2, 3, -1, 0, 0, 5)),
-        "basicLemmaVector": list(
-            ternary._basic_lemma_vec(5, 2, 3, -1, 0, 0, 5)
-        ),
+        "basicLemmaVector": [
+            int(item) for item in ternary._basic_lemma_vec(5, 2, 3, -1, 0, 0, 5)
+        ],
         "extend": extend_rows,
     }
 
@@ -116,10 +116,13 @@ def zeros_case(sage: Any, ternary: Any) -> dict[str, Any]:
     expanded = ternary._find_zeros_mod_p_odd(*form, 1009, seed)
     return {
         "cases": rows,
-        "oddSeed": list(seed),
+        "oddSeed": [int(item) for item in seed],
         "oddSeedIsZero": bool(ternary.evaluate(*form, seed) % 1009 == 0),
         "expandedCount": len(expanded),
-        "mod2Exact": [list(row) for row in ternary._find_zeros_mod_p_2(*form)],
+        "mod2Exact": [
+            [int(item) for item in row]
+            for row in ternary._find_zeros_mod_p_2(*form)
+        ],
     }
 
 
@@ -170,7 +173,7 @@ def neighbor_case(sage: Any, ternary: Any) -> dict[str, Any]:
         target = sage.TernaryQF(reduced)
         neighbors.append(
             {
-                "vector": list(vector),
+                "vector": [int(item) for item in vector],
                 "coefficients": coefficients(reduced),
                 "reduced": bool(target.is_eisenstein_reduced()),
                 "discriminant": int(target.disc()),
@@ -238,7 +241,7 @@ def benchmark_case(sage: Any, ternary: Any) -> dict[str, Any]:
             {
                 "coefficientScale": scale,
                 **timed(
-                    lambda values=coefficients_scaled: list(
+                    lambda values=coefficients_scaled: coefficients(
                         ternary._reduced_ternary_form_eisenstein_without_matrix(*values)
                     ),
                     9,
