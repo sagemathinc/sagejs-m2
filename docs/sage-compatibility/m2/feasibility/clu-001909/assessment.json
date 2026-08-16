@@ -1,7 +1,7 @@
 {
   "artifactKind": "sagejs-m2-bounded-feasibility-assessment",
   "assessmentContract": "sagejs-m2-bounded-feasibility-v1",
-  "assessmentFactSha256": "f9c802f8ffaa73099ecb66a7354d7875c27e0a220433504e27e341873edc81b9",
+  "assessmentFactSha256": "001f6fd49ac44d612e8101347274fba562f9c0b08f99f7be6e4c928f2a51ecbc",
   "clusterId": "clu-001909",
   "compatibilityGap": {
     "occurrenceCount": 218,
@@ -39,17 +39,21 @@
   "dispositionCandidate": "bounded-feasibility",
   "dispositionRationale": "`bounded-feasibility` is justified because the blocker is concrete and measured, every selected operation, occurrence, and historical clue is accounted, the compatibility gap is preserved, and four finite provider-free follow-up packages replace the forbidden whole-CAS route. This is ready for review, not an accepted implementation.",
   "effort": {
-    "computeSeconds": 7.534,
-    "elapsedMeasurement": "bounded wall-clock estimate from lane creation through first complete assessment",
+    "computeAccounting": "Includes the pinned measurement, preliminary Sage doctest/footprint probes, remote worktree setup, native-cache restoration, two documentation attempts, two tutorial attempts, and the focused rerun.",
+    "computeSecondsApproximate": 845,
+    "elapsedMeasurement": "task-file birth timestamp through lane validation handoff, rounded up to 100 seconds",
     "failedApproaches": [
       "The conda Sage launcher did not accept legacy `sage -t`; the equivalent `python -m sage.doctest` entry point was measured instead.",
-      "The first measurement serializer exposed Sage Integer values; the receipt now converts boundary values explicitly before JSON serialization."
+      "The first measurement serializer exposed Sage Integer values; the receipt now converts boundary values explicitly before JSON serialization.",
+      "The first remote documentation run lacked initialized parser submodules; the pinned submodules were initialized before rerunning.",
+      "The first tutorial run used deferred native adapters and failed 336 examples; restoring all four content-addressed adapter families reduced this to six pre-existing ring-scope failures."
     ],
-    "implementerElapsedSeconds": 1200,
+    "implementerElapsedSeconds": 2100,
     "integrationSeconds": 0,
     "modelClass": "Codex delegated coding agent; exact service model not exposed to the child runtime",
+    "oracleMeasurementSeconds": 7.534,
     "reasoningClass": "inherited parent setting; exact label not exposed to the child runtime",
-    "reviewCycles": 0
+    "reviewCycles": 1
   },
   "evidenceAuthority": {
     "dynamicTrace": "checked-in Linux x64 ELF interposition trace",
@@ -280,7 +284,8 @@
     "The M1 cluster is a low-level source neighborhood, so exact public compatibility may require intentionally rejecting pointer/debug operations rather than exposing them.",
     "Coefficient-domain and term-order breadth may increase the polynomial and ring package estimates.",
     "No Windows measurement exists yet; each implementation package requires native Windows x64 validation or a same-source fallback.",
-    "The checked-in trace has module-level but not exact static-line authority."
+    "The checked-in trace has module-level but not exact static-line authority.",
+    "Required lane-wide validation is not green on base e8f5d5a6: generated API documentation is stale and the otherwise complete tutorial has six unrelated complex-ring local-scope failures."
   ],
   "schemaVersion": 1,
   "scopeReceipt": {

@@ -382,16 +382,25 @@ def build() -> dict[str, Any]:
             },
         },
         "effort": {
-            "implementerElapsedSeconds": 1200,
-            "elapsedMeasurement": "bounded wall-clock estimate from lane creation through first complete assessment",
-            "computeSeconds": round(measurement["resourceObservations"]["wallNanoseconds"] / 1e9, 3),
+            "implementerElapsedSeconds": 2100,
+            "elapsedMeasurement": "task-file birth timestamp through lane validation handoff, rounded up to 100 seconds",
+            "computeSecondsApproximate": 845,
+            "computeAccounting": (
+                "Includes the pinned measurement, preliminary Sage doctest/footprint probes, remote worktree setup, "
+                "native-cache restoration, two documentation attempts, two tutorial attempts, and the focused rerun."
+            ),
+            "oracleMeasurementSeconds": round(
+                measurement["resourceObservations"]["wallNanoseconds"] / 1e9, 3
+            ),
             "modelClass": "Codex delegated coding agent; exact service model not exposed to the child runtime",
             "reasoningClass": "inherited parent setting; exact label not exposed to the child runtime",
-            "reviewCycles": 0,
+            "reviewCycles": 1,
             "integrationSeconds": 0,
             "failedApproaches": [
                 "The conda Sage launcher did not accept legacy `sage -t`; the equivalent `python -m sage.doctest` entry point was measured instead.",
                 "The first measurement serializer exposed Sage Integer values; the receipt now converts boundary values explicitly before JSON serialization.",
+                "The first remote documentation run lacked initialized parser submodules; the pinned submodules were initialized before rerunning.",
+                "The first tutorial run used deferred native adapters and failed 336 examples; restoring all four content-addressed adapter families reduced this to six pre-existing ring-scope failures.",
             ],
         },
         "risks": [
@@ -399,6 +408,7 @@ def build() -> dict[str, Any]:
             "Coefficient-domain and term-order breadth may increase the polynomial and ring package estimates.",
             "No Windows measurement exists yet; each implementation package requires native Windows x64 validation or a same-source fallback.",
             "The checked-in trace has module-level but not exact static-line authority.",
+            "Required lane-wide validation is not green on base e8f5d5a6: generated API documentation is stale and the otherwise complete tutorial has six unrelated complex-ring local-scope failures.",
         ],
         "dispositionRationale": (
             "`bounded-feasibility` is justified because the blocker is concrete and measured, every selected operation, "
