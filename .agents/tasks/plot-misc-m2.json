@@ -1,0 +1,44 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "plot-misc-m2",
+  "title": "Sage plot misc compatibility cluster",
+  "lane": "graphics",
+  "status": "active",
+  "owner": "user",
+  "objective": "Implement Sage-compatible FastCallablePlotWrapper, get_matplotlib_linestyle, setup_for_eval_on_grid, and unify_arguments with exact oracle, focused regressions, and implementation evidence",
+  "base_commit": "12475b48172922b3c2c6b2c33d4f01650dc0e75d",
+  "claims": [
+    "src/baselib/graphics.py",
+    "test/graphics-plot-misc.cjs",
+    "docs/sage-compatibility/m2/implementations/clu-001307/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.plot.misc source and doctests"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "same-source",
+    "oracles": [
+      "Exact Sage 10.9 interpreter fixture captured on compute-vm"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:integration"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}

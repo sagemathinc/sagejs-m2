@@ -1,0 +1,231 @@
+{
+  "artifactKind": "sagejs-m2-sage-oracle",
+  "clusterId": "clu-001307",
+  "facts": {
+    "grid": {
+      "constant": {
+        "ranges": [
+          [
+            0.0,
+            2.0,
+            1.0
+          ]
+        ],
+        "valueAtQuarter": 5.0
+      },
+      "errors": {
+        "duplicateVariables": {
+          "message": "range variables should be distinct, but there are duplicates",
+          "type": "ValueError"
+        },
+        "mixedRangeForms": {
+          "message": "Some variable ranges specify variables while others do not",
+          "type": "ValueError"
+        },
+        "overlongRange": {
+          "message": "At least one variable range has more than 3 entries: each should either have 2 or 3 entries, with one of the forms (xmin, xmax) or (x, xmin, xmax)",
+          "type": "ValueError"
+        },
+        "plotPointsLength": {
+          "message": "plot_points must be either an integer or a list of integers, one for each range",
+          "type": "ValueError"
+        },
+        "zeroRange": {
+          "message": "plot start point and end point must be different",
+          "type": "ValueError"
+        }
+      },
+      "explicit": {
+        "ranges": [
+          [
+            -1.0,
+            1.0,
+            0.6666666666666666
+          ],
+          [
+            -1.0,
+            1.0,
+            0.25
+          ]
+        ],
+        "valueAtQuarter": 0.5,
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      "mixed": {
+        "ranges": [
+          [
+            -1.0,
+            1.0,
+            0.25
+          ]
+        ],
+        "typeNames": [
+          "function",
+          "FastCallablePlotWrapper"
+        ],
+        "valuesAtQuarter": [
+          0.0625,
+          0.9689124217106447
+        ]
+      },
+      "reversed": {
+        "ranges": [
+          [
+            -1.0,
+            1.0,
+            0.5
+          ],
+          [
+            -1.0,
+            1.0,
+            0.5
+          ]
+        ],
+        "valueAtQuarter": 0.5,
+        "variables": [
+          "y",
+          "x"
+        ]
+      }
+    },
+    "invalidStyle": {
+      "message": "WARNING: Unrecognized linestyle 'isthissage'. Possible linestyle options are:\n{'solid', 'dashed', 'dotted', dashdot', 'None'}, respectively {'-', '--', ':', '-.', ''}",
+      "type": "ValueError"
+    },
+    "styles": [
+      {
+        "linestyle": ":",
+        "result": ":",
+        "returnType": "short"
+      },
+      {
+        "linestyle": ":",
+        "result": "dotted",
+        "returnType": "long"
+      },
+      {
+        "linestyle": "",
+        "result": "",
+        "returnType": "short"
+      },
+      {
+        "linestyle": "",
+        "result": "None",
+        "returnType": "long"
+      },
+      {
+        "linestyle": null,
+        "result": null,
+        "returnType": "short"
+      },
+      {
+        "linestyle": "default",
+        "result": "",
+        "returnType": "short"
+      },
+      {
+        "linestyle": "defaultdashed",
+        "result": "--",
+        "returnType": "long"
+      },
+      {
+        "linestyle": "steps--",
+        "result": "steps--",
+        "returnType": "short"
+      },
+      {
+        "linestyle": "steps-predashed",
+        "result": "steps-pre--",
+        "returnType": "long"
+      },
+      {
+        "linestyle": "steps-middotted",
+        "result": "steps-mid:",
+        "returnType": "long"
+      },
+      {
+        "linestyle": "steps-post-.",
+        "result": "steps-post-.",
+        "returnType": "short"
+      },
+      {
+        "linestyle": "solid",
+        "result": null,
+        "returnType": "bad"
+      }
+    ],
+    "unifyArguments": [
+      {
+        "freeVariables": [
+          "z"
+        ],
+        "name": "callable-and-free",
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      {
+        "freeVariables": [],
+        "name": "callable-only",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "freeVariables": [
+          "z"
+        ],
+        "name": "callable-plus-symbol",
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      {
+        "freeVariables": [
+          "x",
+          "y"
+        ],
+        "name": "plain-expressions",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "freeVariables": [
+          "x",
+          "y"
+        ],
+        "name": "single-expression",
+        "variables": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "freeVariables": [],
+        "name": "constant",
+        "variables": []
+      }
+    ],
+    "wrapper": {
+      "largeImaginaryIsNaN": true,
+      "negativeSquareRootIsNaN": true,
+      "real": 1.0,
+      "smallImaginary": 0.0
+    }
+  },
+  "factsSha256": "543f08c0df65758c777ac7f0919bdc4eb34ae4f2031fefb5bf1b708ebc9165ce",
+  "sageVersion": "10.9",
+  "schemaVersion": 1,
+  "source": "src/sage/plot/misc.py",
+  "sourceSha256": "b3612ffbb1eb4ac8841e2c5b93ff4e19350a68e070dcea7920700c6c52665b41"
+}
