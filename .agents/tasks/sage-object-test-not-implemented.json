@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "sage-object-test-not-implemented",
+  "title": "Sage Object Test Not Implemented",
+  "lane": "documentation-compat",
+  "status": "active",
+  "owner": "user",
+  "objective": "Implement and validate Sage-compatible SageObject._test_not_implemented_methods behavior for M2 cluster clu-003838, with Sage 10.9 differential and independent invariant/adversarial evidence",
+  "base_commit": "47a645e78ae58c934b1c49d7d30d116f81923eac",
+  "claims": [
+    "src/baselib/builtins.py",
+    "test/sage-object-not-implemented.cjs",
+    "docs/sage-compatibility/m2/clusters/clu-003838"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 sage.structure.sage_object.SageObject._test_not_implemented_methods"
+  ],
+  "architecture": {
+    "strategy": "dynamic-python",
+    "fallback": "not-applicable",
+    "oracles": [
+      "Exact Sage 10.9 differential fixture for representative and adversarial classes",
+      "Independent invariants for method discovery, exclusions, tester reporting, and failure propagation"
+    ],
+    "exceptions": []
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm docs:check",
+    "pnpm test:tutorial"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
