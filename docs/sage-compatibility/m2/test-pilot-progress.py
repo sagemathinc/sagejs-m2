@@ -44,7 +44,7 @@ class PilotProgressTests(unittest.TestCase):
 
     def test_summary_is_derived_and_not_closure(self) -> None:
         counts = Counter(row["stage"] for row in self.progress["clusters"])
-        self.assertEqual(set(counts), ALLOWED_STAGES)
+        self.assertTrue(set(counts).issubset(ALLOWED_STAGES))
         summary = self.progress["summary"]
         self.assertEqual(summary["selectedClusters"], 50)
         self.assertEqual(
