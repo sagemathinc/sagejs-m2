@@ -143,7 +143,11 @@ class GraphGeneratorFeasibilityTest(unittest.TestCase):
             ],
         }
         self.assertFalse(module.review_is_current(forged))
-        self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
+        if self.review["currentDecision"] == "pending":
+            self.assertFalse(self.assessment["gates"]["reviewedDispositionCandidate"])
+        else:
+            self.assertTrue(module.review_is_current(self.review))
+            self.assertTrue(self.assessment["gates"]["reviewedDispositionCandidate"])
 
     def test_all_measurement_receipts_match(self) -> None:
         for value in self.assessment["measurementReceipts"].values():
