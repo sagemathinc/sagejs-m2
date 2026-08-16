@@ -1,0 +1,1764 @@
+{
+  "artifactKind": "sagejs-m2-designs-provider-measurement",
+  "clusterId": "clu-002493",
+  "evidenceKind": "linux-elf-symbol-interposition-boundary-count",
+  "inputs": {
+    "builderAdapter": {
+      "bytes": 798,
+      "path": "build_provider_interposer.py",
+      "sha256": "500e5fcb5cb431c9b344cdded0804384b7b0af60ba8ecc353962fefb4c3a720b"
+    },
+    "probe": {
+      "bytes": 25704,
+      "path": "probe_case.py",
+      "sha256": "0cf0b609303006977f983dbfcfe3c9b592dfe4d0ad6b57a3e8a40a8874c5183e"
+    },
+    "runner": {
+      "bytes": 5248,
+      "path": "run_provider_probes.py",
+      "sha256": "3c5dfdee5a5a21abf2927a11adf4bd422af1dbf611f33929e4eb65f35ea306d4"
+    },
+    "scope": {
+      "bytes": 137572,
+      "path": "scope.json",
+      "sha256": "f76a918eaf9aee4f3ae7e59352e5b9e92e8fc5039b9969bd97a4d1c338d7ef0a"
+    },
+    "sharedBuilder": {
+      "bytes": 12711,
+      "path": "build-provider-interposer.py",
+      "sha256": "4a1cf0f3bd88f7a6428e540dea650b99d8aa3be797023090c400d0bb35b746a2"
+    }
+  },
+  "interposer": {
+    "architecture": "x86_64-sysv-elf",
+    "artifactKind": "sagejs-m2-native-provider-interposer",
+    "files": {
+      "libm2-provider-trace.so": {
+        "bytes": 786584,
+        "sha256": "f9c3f8053e858605509b832a811922da72d4d4cd9b4bb7afd4ca2587868512a3"
+      },
+      "provider-interposer.S": {
+        "bytes": 1945844,
+        "sha256": "92bad7cff1cce6e910eba6da746e8404866572128a0efaa0a9a51601396cd769"
+      },
+      "provider-interposer.c": {
+        "bytes": 166156,
+        "sha256": "f9740d81fe0a3f468c843efe4e033b7dac7d9489d8d56c5c4f8bd587be74b96a"
+      },
+      "provider-symbols.json": {
+        "bytes": 272293,
+        "sha256": "5e53bc1635c4a33963321b4ef11f0b1bd0db5c47679b9cc61cbf3c477fedf5fd"
+      }
+    },
+    "schemaVersion": 1,
+    "symbolCount": 2089,
+    "symbolFrameSha256": "d2b9eab1d595c8f2ba5dfb9b9b982bdeface4abc59643389195d5ad1489445ab",
+    "symbolsByProvider": {
+      "gap": 51,
+      "gmp": 182,
+      "mpfr": 184,
+      "ntl": 436,
+      "pari": 1204,
+      "singular": 32
+    }
+  },
+  "results": [
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.MOLS_handbook_data.lower_bound",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "60dafdbf2a301ec616ec6cdafb9f6afc9f7097e6ed24459c53c3e9d1ebb9dd1a"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 2
+      },
+      "publicName": "sage.combinat.designs.covering_array.Kleitman_Spencer_Katona",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "56a767c25c354fddd4106319245e44c41218ff6f6eece52860626233cb6fa83a"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 1,
+          "function": "GAP_AssList",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "GAP_CSTR_STRING",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_CallFunc1Args",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_CallFunc2Args",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "GAP_CallFunc3Args",
+          "providerId": "gap"
+        },
+        {
+          "count": 15,
+          "function": "GAP_ElmList",
+          "providerId": "gap"
+        },
+        {
+          "count": 18,
+          "function": "GAP_EnterStack_",
+          "providerId": "gap"
+        },
+        {
+          "count": 18,
+          "function": "GAP_Error_Prejmp_",
+          "providerId": "gap"
+        },
+        {
+          "count": 6,
+          "function": "GAP_EvalString",
+          "providerId": "gap"
+        },
+        {
+          "count": 17,
+          "function": "GAP_GetReadJmpError",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "GAP_Initialize",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_IsChar",
+          "providerId": "gap"
+        },
+        {
+          "count": 4,
+          "function": "GAP_IsInt",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_IsList",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_IsMacFloat",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_IsRecord",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_IsString",
+          "providerId": "gap"
+        },
+        {
+          "count": 18,
+          "function": "GAP_LeaveStack_",
+          "providerId": "gap"
+        },
+        {
+          "count": 5,
+          "function": "GAP_LenList",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "GAP_MakeObjInt",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "GAP_MakeStringWithLen",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "GAP_NewPlist",
+          "providerId": "gap"
+        },
+        {
+          "count": 3,
+          "function": "GAP_ValueGlobalVariable",
+          "providerId": "gap"
+        },
+        {
+          "count": 1,
+          "function": "NEW_STRING",
+          "providerId": "gap"
+        },
+        {
+          "count": 5,
+          "function": "__gmpn_get_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gap": 133,
+        "gmp": 8
+      },
+      "publicName": "sage.combinat.designs.database.HigmanSimsDesign",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "54b8440726239dbd1f36bd4c8b6c638a963b9765f7ea7f419ef18c2cd3e9d9e1"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.database.MOLS_10_2",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "03aa1bd30b58fb004000fdba79c1b818167aa55d0b1d32064ad9625f4e643bd8"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.database.MOLS_12_5",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "4a179df0a9f86d92169b82d5e5aecaf1bc6faabcba6c32175a541ac9b762b393"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.designs_pyx.is_covering_array",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "3a66988b9d58972a05ea98aacd1bef09b67aeccaab5569bd1f25e5fa12847256"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 5,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 10
+      },
+      "publicName": "sage.combinat.designs.designs_pyx.is_difference_matrix",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "9d231bb88fc67d7a091f794504859fe5c42f0c6be6ae0bfee83af9289dd1ccd4"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.designs_pyx.is_group_divisible_design",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e86712c720d8954086d2882ac3d366245ae225b78bcfc46baadd702ba0b8915e"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 5,
+          "function": "__gmpn_popcount",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 5
+      },
+      "publicName": "sage.combinat.designs.designs_pyx.is_orthogonal_array",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "ba6de900b8b274dde29a54e292821d62a89650dd4c5ac95b278199dfb6122d0c"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.designs_pyx.is_pairwise_balanced_design",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "de0148fc9edfdfb33ef75fcea49ee563f5924b4cb48f7d5abf34742457274d3d"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.designs_pyx.is_projective_plane",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "99b12f93b0c1ad8c7333b0a3d99dbcfa656db0e0a04d0573633def2b0abbf8cb"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 3,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 6
+      },
+      "publicName": "sage.combinat.designs.designs_pyx.is_quasi_difference_matrix",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "ae583613638bd9289477793bae4c3738e7743b4df88588974f88e7a96a19bd6e"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 97,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 97,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 194
+      },
+      "publicName": "sage.combinat.designs.difference_family.hadamard_difference_set_product",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "b5b92bd9ec0f0416c53d454b2e75f4d9eef08295737cdd5c65851b9a7a1c9237"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 8,
+          "function": "__gmpn_popcount",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 31,
+          "function": "__gmpz_add_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 141,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 121,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 27,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_divexact",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_fdiv_q",
+          "providerId": "gmp"
+        },
+        {
+          "count": 10,
+          "function": "__gmpz_fdiv_r",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_fdiv_r_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 92,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_gcd",
+          "providerId": "gmp"
+        },
+        {
+          "count": 88,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 135,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 90,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 7,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 40,
+          "function": "__gmpz_init_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_init_set_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 11,
+          "function": "__gmpz_mod",
+          "providerId": "gmp"
+        },
+        {
+          "count": 78,
+          "function": "__gmpz_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_pow_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 105,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 20,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_set_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpz_sizeinbase",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_sqrtrem",
+          "providerId": "gmp"
+        },
+        {
+          "count": 62,
+          "function": "__gmpz_sub",
+          "providerId": "gmp"
+        },
+        {
+          "count": 19,
+          "function": "__gmpz_swap",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_tdiv_q",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_tdiv_q_2exp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 10,
+          "function": "__gmpz_tdiv_qr",
+          "providerId": "gmp"
+        },
+        {
+          "count": 21,
+          "function": "__gmpz_tdiv_r",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "_ZN3NTL10RightShiftERNS_4GF2XERKS0_l",
+          "providerId": "ntl"
+        },
+        {
+          "count": 129,
+          "function": "_ZN3NTL10WordVectorD1Ev",
+          "providerId": "ntl"
+        },
+        {
+          "count": 21,
+          "function": "_ZN3NTL10WordVectoraSERKS0_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 11,
+          "function": "_ZN3NTL11GF2XModulusC1Ev",
+          "providerId": "ntl"
+        },
+        {
+          "count": 3,
+          "function": "_ZN3NTL13GF2XFromBytesERNS_4GF2XEPKhl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL13IterIrredTestERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL3GCDERNS_4GF2XERKS0_S3_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 10,
+          "function": "_ZN3NTL3IsXERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 12,
+          "function": "_ZN3NTL3addERNS_4GF2XERKS0_S3_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 78,
+          "function": "_ZN3NTL3degERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 12,
+          "function": "_ZN3NTL3mulERNS_4GF2XERKS0_S3_",
+          "providerId": "ntl"
+        },
+        {
+          "count": 4,
+          "function": "_ZN3NTL3remERNS_4GF2XERKS0_RKNS_11GF2XModulusE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 12,
+          "function": "_ZN3NTL4convERNS_4GF2XEl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL5IsOneERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL5buildERNS_11GF2XModulusERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 37,
+          "function": "_ZN3NTL5coeffERKNS_4GF2XEl",
+          "providerId": "ntl"
+        },
+        {
+          "count": 2,
+          "function": "_ZN3NTL5truncERNS_4GF2XERKS0_l",
+          "providerId": "ntl"
+        },
+        {
+          "count": 17,
+          "function": "_ZN3NTL6IsZeroERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 2,
+          "function": "_ZN3NTL6MulModERNS_4GF2XERKS0_S3_RKNS_11GF2XModulusE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 2,
+          "function": "_ZN3NTL6SqrModERNS_4GF2XERKS0_RKNS_11GF2XModulusE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL6weightERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 1,
+          "function": "_ZN3NTL9ConstTermERKNS_4GF2XE",
+          "providerId": "ntl"
+        },
+        {
+          "count": 10,
+          "function": "_ZN3NTL9LeftShiftERNS_4GF2XERKS0_l",
+          "providerId": "ntl"
+        },
+        {
+          "count": 2,
+          "function": "divisorsu",
+          "providerId": "pari"
+        },
+        {
+          "count": 2,
+          "function": "uisprimepower",
+          "providerId": "pari"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 1173,
+        "ntl": 370,
+        "pari": 4
+      },
+      "publicName": "sage.combinat.designs.difference_family.hadamard_difference_set_product_parameters",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "aaf00c88beff5f7487d8bd9a344e4a72b44ead82c3b41d75a6a780d81d3fa280"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 6,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 12
+      },
+      "publicName": "sage.combinat.designs.difference_family.is_difference_family",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "b0db926f0b9f043114a72d3429db80007d4a15331b06447d55d5d642e5179fd4"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 14,
+          "function": "__gmpq_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 140,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpq_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 140,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpq_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 70,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 28,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 70,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 47,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 28,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_fdiv_r",
+          "providerId": "gmp"
+        },
+        {
+          "count": 100,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 42,
+          "function": "__gmpz_gcd",
+          "providerId": "gmp"
+        },
+        {
+          "count": 100,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 16,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 78,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 77,
+          "function": "__gmpz_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 232,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 226,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 28,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_swap",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_tdiv_r",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 1534
+      },
+      "publicName": "sage.combinat.designs.difference_family.is_fixed_relative_difference_set",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "ac2f7fa2a939a87a68264c48b2e05dd8246aa73bcb091d37fa10bbb720ce4c52"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 4,
+          "function": "__gmpn_get_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpq_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 266,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15,
+          "function": "__gmpq_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpq_cmp_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8,
+          "function": "__gmpq_equal",
+          "providerId": "gmp"
+        },
+        {
+          "count": 266,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_inv",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpq_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 138,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 56,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 17,
+          "function": "__gmpz_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 101,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 72,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 42,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_fdiv_r",
+          "providerId": "gmp"
+        },
+        {
+          "count": 161,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 36,
+          "function": "__gmpz_gcd",
+          "providerId": "gmp"
+        },
+        {
+          "count": 161,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_get_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 34,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 105,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 64,
+          "function": "__gmpz_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 326,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 308,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 109,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_sizeinbase",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "__gmpz_sub",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_swap",
+          "providerId": "gmp"
+        },
+        {
+          "count": 14,
+          "function": "__gmpz_tdiv_r",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "glength",
+          "providerId": "pari"
+        },
+        {
+          "count": 1,
+          "function": "mathnf0",
+          "providerId": "pari"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 2394,
+        "pari": 2
+      },
+      "publicName": "sage.combinat.designs.difference_family.is_relative_difference_set",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "d06a9108e7184c10cab2d46b8c291c656d0fdd5bf6ada476f2c22fb5e7c0ff41"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 4
+      },
+      "publicName": "sage.combinat.designs.difference_family.is_supplementary_difference_set",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "dcacea3eb7225517fc760af536b5bebb8c056d93785442104f3f2ee2b42d2ec5"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 100,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 83,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3,
+          "function": "__gmpz_divisible_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 21,
+          "function": "__gmpz_fdiv_r",
+          "providerId": "gmp"
+        },
+        {
+          "count": 51,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5,
+          "function": "__gmpz_gcd",
+          "providerId": "gmp"
+        },
+        {
+          "count": 56,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 80,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 100,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 90,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 22,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 26,
+          "function": "__gmpz_swap",
+          "providerId": "gmp"
+        },
+        {
+          "count": 21,
+          "function": "__gmpz_tdiv_r",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 663
+      },
+      "publicName": "sage.combinat.designs.difference_family.mcfarland_1973_construction",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "655f3bbd148e07422aaac9d57f02a0cb752e603dec2e8b343be55582b4fd6702"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 444,
+          "function": "__gmpn_scan1",
+          "providerId": "gmp"
+        },
+        {
+          "count": 186,
+          "function": "__gmpn_zero",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1215,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1216,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1216,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1620,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3240,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 9140
+      },
+      "publicName": "sage.combinat.designs.gen_quadrangles_with_spread.is_GQ_with_spread",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "0f2fb2db6b1c9250fc923940e2a95b5018da07d3166d7b58d07442acf30f745f"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "c74c70893282e2d5eed8b3f9a29f88347ac3cd6fc768ae661fc1c9c453df814d"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.group_divisible_designs.GroupDivisibleDesign.groups",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "c2932e6c0b3fba33ad08a3785ccef4981826bea9d86eebf2e865a861be632833"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 2,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 16,
+          "function": "__gmpz_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 25,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 16,
+          "function": "__gmpz_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 73,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 24,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 32,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 201
+      },
+      "publicName": "sage.combinat.designs.latin_squares.latin_square_product",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "f1e12025d04d4ac3d1016b7947842019582c14aa6f6794e76adebc5fce8f1b10"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 6,
+          "function": "__gmpn_popcount",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_canonicalize",
+          "providerId": "gmp"
+        },
+        {
+          "count": 378,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 74,
+          "function": "__gmpq_div",
+          "providerId": "gmp"
+        },
+        {
+          "count": 19,
+          "function": "__gmpq_equal",
+          "providerId": "gmp"
+        },
+        {
+          "count": 396,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 91,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 18,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 18,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 126,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 7,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 13,
+          "function": "__gmpz_add_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 228,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 137,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 31,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 32,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 56,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 7,
+          "function": "__gmpz_gcd",
+          "providerId": "gmp"
+        },
+        {
+          "count": 88,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 221,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 166,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 62,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 54,
+          "function": "__gmpz_lcm",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4,
+          "function": "__gmpz_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 411,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 71,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 156,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 7,
+          "function": "__gmpz_set_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 24,
+          "function": "__gmpz_set_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12,
+          "function": "__gmpz_sub",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1,
+          "function": "__gmpz_swap",
+          "providerId": "gmp"
+        },
+        {
+          "count": 6,
+          "function": "gclone",
+          "providerId": "pari"
+        },
+        {
+          "count": 18,
+          "function": "gclone_refc",
+          "providerId": "pari"
+        },
+        {
+          "count": 18,
+          "function": "gcopy",
+          "providerId": "pari"
+        },
+        {
+          "count": 6,
+          "function": "glength",
+          "providerId": "pari"
+        },
+        {
+          "count": 24,
+          "function": "gunclone_deep",
+          "providerId": "pari"
+        },
+        {
+          "count": 6,
+          "function": "qfsolve",
+          "providerId": "pari"
+        },
+        {
+          "count": 18,
+          "function": "simplify",
+          "providerId": "pari"
+        },
+        {
+          "count": 6,
+          "function": "type_name",
+          "providerId": "pari"
+        },
+        {
+          "count": 11,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 6,
+          "function": "_Z9maMapPolyP8spolyrecP8ip_sringP10sip_sidealS2_PFP7snumberS6_P9n_Procs_sS8_E",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 2916,
+        "pari": 102,
+        "singular": 17
+      },
+      "publicName": "sage.combinat.designs.orthogonal_arrays.incomplete_orthogonal_array",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "32ecd22a6b516cb6a39ea15c9739b9c0724126c164698656e087eef5a0971396"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 3,
+          "function": "__gmpn_popcount",
+          "providerId": "gmp"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 3
+      },
+      "publicName": "sage.combinat.designs.orthogonal_arrays.is_transversal_design",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "b2adf59b172d4cbacc3f253968702ef5fb6ede8d56bacb2850cc3648ee8cc5b1"
+    },
+    {
+      "nativeFunctions": [
+        {
+          "count": 167,
+          "function": "__gmpn_popcount",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2,
+          "function": "__gmpq_canonicalize",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12484,
+          "function": "__gmpq_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2560,
+          "function": "__gmpq_div",
+          "providerId": "gmp"
+        },
+        {
+          "count": 542,
+          "function": "__gmpq_equal",
+          "providerId": "gmp"
+        },
+        {
+          "count": 12508,
+          "function": "__gmpq_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2575,
+          "function": "__gmpq_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 618,
+          "function": "__gmpq_set_den",
+          "providerId": "gmp"
+        },
+        {
+          "count": 618,
+          "function": "__gmpq_set_num",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3997,
+          "function": "__gmpq_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 207,
+          "function": "__gmpq_set_z",
+          "providerId": "gmp"
+        },
+        {
+          "count": 67,
+          "function": "__gmpz_add",
+          "providerId": "gmp"
+        },
+        {
+          "count": 327,
+          "function": "__gmpz_add_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 10955,
+          "function": "__gmpz_clear",
+          "providerId": "gmp"
+        },
+        {
+          "count": 28730,
+          "function": "__gmpz_cmp",
+          "providerId": "gmp"
+        },
+        {
+          "count": 933,
+          "function": "__gmpz_cmp_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1466,
+          "function": "__gmpz_cmp_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 20,
+          "function": "__gmpz_divexact",
+          "providerId": "gmp"
+        },
+        {
+          "count": 479,
+          "function": "__gmpz_fdiv_q",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5922,
+          "function": "__gmpz_fits_slong_p",
+          "providerId": "gmp"
+        },
+        {
+          "count": 371,
+          "function": "__gmpz_gcd",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5864,
+          "function": "__gmpz_get_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 9381,
+          "function": "__gmpz_import",
+          "providerId": "gmp"
+        },
+        {
+          "count": 8406,
+          "function": "__gmpz_init",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2549,
+          "function": "__gmpz_init_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 1854,
+          "function": "__gmpz_lcm",
+          "providerId": "gmp"
+        },
+        {
+          "count": 4908,
+          "function": "__gmpz_mul",
+          "providerId": "gmp"
+        },
+        {
+          "count": 43,
+          "function": "__gmpz_mul_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 134,
+          "function": "__gmpz_mul_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 15380,
+          "function": "__gmpz_realloc",
+          "providerId": "gmp"
+        },
+        {
+          "count": 2541,
+          "function": "__gmpz_set",
+          "providerId": "gmp"
+        },
+        {
+          "count": 5356,
+          "function": "__gmpz_set_si",
+          "providerId": "gmp"
+        },
+        {
+          "count": 207,
+          "function": "__gmpz_set_str",
+          "providerId": "gmp"
+        },
+        {
+          "count": 3721,
+          "function": "__gmpz_set_ui",
+          "providerId": "gmp"
+        },
+        {
+          "count": 369,
+          "function": "__gmpz_sub",
+          "providerId": "gmp"
+        },
+        {
+          "count": 479,
+          "function": "__gmpz_swap",
+          "providerId": "gmp"
+        },
+        {
+          "count": 479,
+          "function": "__gmpz_tdiv_qr",
+          "providerId": "gmp"
+        },
+        {
+          "count": 435,
+          "function": "divisorsu",
+          "providerId": "pari"
+        },
+        {
+          "count": 163,
+          "function": "gclone",
+          "providerId": "pari"
+        },
+        {
+          "count": 489,
+          "function": "gclone_refc",
+          "providerId": "pari"
+        },
+        {
+          "count": 489,
+          "function": "gcopy",
+          "providerId": "pari"
+        },
+        {
+          "count": 163,
+          "function": "glength",
+          "providerId": "pari"
+        },
+        {
+          "count": 652,
+          "function": "gunclone_deep",
+          "providerId": "pari"
+        },
+        {
+          "count": 229,
+          "function": "maxprime",
+          "providerId": "pari"
+        },
+        {
+          "count": 206,
+          "function": "qfsolve",
+          "providerId": "pari"
+        },
+        {
+          "count": 489,
+          "function": "simplify",
+          "providerId": "pari"
+        },
+        {
+          "count": 249,
+          "function": "type_name",
+          "providerId": "pari"
+        },
+        {
+          "count": 69,
+          "function": "uisprimepower",
+          "providerId": "pari"
+        },
+        {
+          "count": 168,
+          "function": "_Z15rChangeCurrRingP8ip_sring",
+          "providerId": "singular"
+        },
+        {
+          "count": 163,
+          "function": "_Z9maMapPolyP8spolyrecP8ip_sringP10sip_sidealS2_PFP7snumberS6_P9n_Procs_sS8_E",
+          "providerId": "singular"
+        }
+      ],
+      "providerCalls": {
+        "gmp": 147219,
+        "pari": 3633,
+        "singular": 331
+      },
+      "publicName": "sage.combinat.designs.orthogonal_arrays.largest_available_k",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e4a58cb9a1d2c1b372d73aee293ce757247436700d1b6f76f41fad546a513c18"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.orthogonal_arrays_find_recursive.int_as_sum",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "82412b00b1cf69433f12d67f1cafd8753427ad4316fcfefa0e948521106079aa"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.resolvable_bibd.kirkman_triple_system",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "d20540ddb1b879eb05d41b35868a63703229d3b7b94a1b38a0b952d6c049e932"
+    },
+    {
+      "nativeFunctions": [],
+      "providerCalls": {},
+      "publicName": "sage.combinat.designs.twographs.is_twograph",
+      "status": "passed",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e713e8e4a0a5ea5a0d544b71e43723095e4836127090d3b1649571094dc5b938"
+    }
+  ],
+  "schemaVersion": 1
+}
