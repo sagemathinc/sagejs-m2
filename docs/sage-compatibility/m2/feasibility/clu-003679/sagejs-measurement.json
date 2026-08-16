@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "sagejs-m2-clu-003679-gap-measurement",
+  "clusterId": "clu-003679",
+  "target": {
+    "sagejsCommit": "55bf93670c41b96ee977bd1d40e46baac77d81d0",
+    "node": "v26.7.0"
+  },
+  "host": {
+    "hostname": "project-52d00914-04c1-4c7a-83d6-69240c2570f1",
+    "machine": "x64",
+    "logicalCpus": 16,
+    "cpuModel": "AMD EPYC 7B13",
+    "kernel": "6.17.0-1022-gcp"
+  },
+  "probes": [
+    {
+      "id": "exact-module-import",
+      "sourceSha256": "1b6725373645363ef79af024059a643eff347654ae5faf20006ac10a67b2191d",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ImportError",
+      "errorMessageSha256": "47e1c0e062e5cd87b887113ecb56e2eca5de112344a59ef3bcd4c9f1ee77b920",
+      "wallNanoseconds": 36074377,
+      "userCpuMicroseconds": 36775,
+      "systemCpuMicroseconds": 1809
+    },
+    {
+      "id": "global-TernaryQF",
+      "sourceSha256": "092e9d701ab7e8cf99d441f1b830ebdba590e67a7d6bec23dc84cc8d7b19ea48",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ReferenceError",
+      "errorMessageSha256": "fe10df566749be7827b927557ecbdd18d5c8af3cacf57acc2acd0ed7c8c867ef",
+      "wallNanoseconds": 11186769,
+      "userCpuMicroseconds": 11821,
+      "systemCpuMicroseconds": 0
+    },
+    {
+      "id": "selected-workflow",
+      "sourceSha256": "d7d7b542da6018e84a5d70c1de10b3a05619894e4002d71f0cf1571c28524c55",
+      "status": "exception",
+      "repr": null,
+      "reprSha256": null,
+      "errorClass": "ImportError",
+      "errorMessageSha256": "47e1c0e062e5cd87b887113ecb56e2eca5de112344a59ef3bcd4c9f1ee77b920",
+      "wallNanoseconds": 61938736,
+      "userCpuMicroseconds": 67544,
+      "systemCpuMicroseconds": 7740
+    },
+    {
+      "id": "existing-xgcd",
+      "sourceSha256": "d33ee48180793adbbeb2973340fb097fd866cef981057cf94476df8133429f86",
+      "status": "passed",
+      "repr": "(3, -1, 1)",
+      "reprSha256": "688f12e31429788a40188aafa2941a5b6ce82f2c902bacedb3391c79bc501783",
+      "errorClass": null,
+      "wallNanoseconds": 10963849,
+      "userCpuMicroseconds": 9655,
+      "systemCpuMicroseconds": 952
+    },
+    {
+      "id": "existing-inverse-mod",
+      "sourceSha256": "fa88a8ce121565d7894ac08efac587d475325ddb89b1a096289bf8def9b659c9",
+      "status": "passed",
+      "repr": "2667",
+      "reprSha256": "8793bd5319f8d066921e5ac23d5269d20d84f9bf25d45de5174fca12a6c009fb",
+      "errorClass": null,
+      "wallNanoseconds": 12552389,
+      "userCpuMicroseconds": 8841,
+      "systemCpuMicroseconds": 1414
+    },
+    {
+      "id": "existing-matrix-determinant",
+      "sourceSha256": "1ff8dad4906e203136cff330d782ff5b96ed3ab6fbe3ae53c93894c5d3d252d0",
+      "status": "passed",
+      "repr": "2",
+      "reprSha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "errorClass": null,
+      "wallNanoseconds": 103137822,
+      "userCpuMicroseconds": 398523,
+      "systemCpuMicroseconds": 25970
+    }
+  ],
+  "sourceScan": {
+    "roots": [
+      "src",
+      "packages"
+    ],
+    "excludedDirectories": [
+      "node_modules",
+      "dist",
+      "build",
+      "generated"
+    ],
+    "fileCount": 737,
+    "terms": {
+      "class TernaryQF": [],
+      "def _reduced_ternary_form_eisenstein_with_matrix": [],
+      "def _find_all_ternary_qf_by_level_disc": [],
+      "def _find_p_neighbor_from_vec": [],
+      "def xgcd": [
+        "src/baselib/builtins.py",
+        "src/baselib/polynomial.py"
+      ],
+      "def inverse_mod": [
+        "src/baselib/builtins.py"
+      ]
+    }
+  },
+  "dependencyScan": {
+    "manifestPaths": [
+      "package.json",
+      "packages/fflas/package.json",
+      "packages/flint-wasm/package.json",
+      "packages/flint/package.json",
+      "packages/graph/package.json",
+      "packages/m4ri/package.json",
+      "packages/native-darwin-arm64/package.json",
+      "packages/native-linux-arm64/package.json",
+      "packages/native-linux-x64/package.json",
+      "packages/native-win32-x64/package.json"
+    ],
+    "dependencyNames": [
+      "@astral-sh/ruff-wasm-nodejs",
+      "@cortex-js/compute-engine",
+      "@cowasm/memfs",
+      "@sagemath/sagejs-darwin-arm64",
+      "@sagemath/sagejs-fflas",
+      "@sagemath/sagejs-flint",
+      "@sagemath/sagejs-graph",
+      "@sagemath/sagejs-linux-arm64",
+      "@sagemath/sagejs-linux-x64",
+      "@sagemath/sagejs-m4ri",
+      "@sagemath/sagejs-win32-x64",
+      "@types/node",
+      "assert",
+      "buffer",
+      "esbuild",
+      "events",
+      "fflate",
+      "node-gyp",
+      "numpy-ts",
+      "path-browserify",
+      "playwright-core",
+      "plotly.js-dist-min",
+      "prismjs",
+      "process",
+      "pyright",
+      "stream-browserify",
+      "tree-sitter-cli",
+      "tree-sitter-macaulay2",
+      "tree-sitter-python",
+      "typescript",
+      "util",
+      "wasi-js",
+      "web-tree-sitter",
+      "zeromq"
+    ]
+  },
+  "resourceObservation": {
+    "userCPUTime": 2253974,
+    "systemCPUTime": 210225,
+    "maxRSS": 271808,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 61822,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 8,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 972,
+    "involuntaryContextSwitches": 3700,
+    "qualifier": "Node process RUSAGE_SELF only"
+  },
+  "gates": {
+    "exactModuleAbsent": true,
+    "publicTernaryQFAbsent": true,
+    "selectedWorkflowFailsClosed": true,
+    "selectedAlgorithmBodiesAbsent": true,
+    "selectedValueTypeAbsent": true,
+    "arithmeticPrerequisitesPresent": true,
+    "arithmeticPrerequisiteSourcesPresent": true,
+    "forbiddenWholeCasDependencyAbsent": true
+  }
+}
