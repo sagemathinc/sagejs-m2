@@ -1701,9 +1701,8 @@
             "measurementParentMaxRssKiBAfter",
             "measurementParentMaxRssKiBBefore",
             "measurementWallSeconds",
-            "pariSourceTreeBytes",
             "qualifier",
-            "sageTreeBytes"
+            "storage"
           ],
           "additionalProperties": false,
           "properties": {
@@ -1719,13 +1718,52 @@
               "type": "integer",
               "minimum": 0
             },
-            "sageTreeBytes": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "pariSourceTreeBytes": {
-              "type": "integer",
-              "minimum": 0
+            "storage": {
+              "type": "object",
+              "required": [
+                "pariSourceTreeBytes",
+                "pariTarball",
+                "sageInstalledPrefixBytes",
+                "sageSourceTreeBytes"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "sageSourceTreeBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sageInstalledPrefixBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pariSourceTreeBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "pariTarball": {
+                  "type": "object",
+                  "required": [
+                    "bytes",
+                    "path",
+                    "sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
             },
             "freeHomeBytesAfter": {
               "type": "integer",
