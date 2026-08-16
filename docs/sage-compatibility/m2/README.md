@@ -151,6 +151,21 @@ provider-free packages covering options, rings, polynomials, and resource
 semantics. As with the symbolic candidate, integration does not make this a
 final disposition until the pilot-wide overlay and closure review accept it.
 
+The two selected manifold clusters, `clu-001090` and `clu-003290`, also have
+independently reviewed bounded-feasibility candidates. Together they account
+for exactly 45 operations and 45 occurrences with no overlap. Direct Sage
+runs completed the representative workflows in roughly 0.3 seconds, whereas
+the original profiler completed no statement before its cap; a prefiltered
+profiler completed in roughly 3 seconds while retaining every selected call.
+The timeout was therefore instrumentation-induced, not a slow manifold
+calculation.
+
+The remaining compatibility gap is the absent Sage.js manifold representation
+stack. Fourteen closed, acyclic work packages preserve that gap with explicit
+oracles, benchmark ladders, native-platform/fallback requirements, and bounded
+effort and resource envelopes. Neither candidate is promoted to a final pilot
+disposition by this integration step.
+
 ## First implementation lane
 
 Implementation has started with plotting cluster `clu-000876`, the 15-operation
