@@ -44,6 +44,52 @@ jobs:
           node-version: 26.5.1
           cache: pnpm
 
+      - name: Install Python for node-gyp
+        if: runner.os == 'Windows'
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Ensure Visual Studio clang-cl is installed
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer"
+          $vswhere = Join-Path $installer "vswhere.exe"
+          $installation = & $vswhere -latest -products * -property installationPath
+          if (-not $installation) {
+            throw "Visual Studio Build Tools are required on the Windows runner"
+          }
+
+          $clangInstallation = & $vswhere -latest -products * `
+            -requires `
+              Microsoft.VisualStudio.Component.VC.Llvm.Clang `
+              Microsoft.VisualStudio.Component.VC.Llvm.ClangToolset `
+            -property installationPath
+          if (-not $clangInstallation) {
+            $setup = Join-Path $installer "setup.exe"
+            $arguments = 'modify --installPath "{0}" --add {1} --add {2} --quiet --norestart' -f `
+              $installation,
+              "Microsoft.VisualStudio.Component.VC.Llvm.Clang",
+              "Microsoft.VisualStudio.Component.VC.Llvm.ClangToolset"
+            $process = Start-Process -FilePath $setup `
+              -ArgumentList $arguments `
+              -Wait `
+              -PassThru
+            if ($process.ExitCode -notin 0, 3010) {
+              throw "Visual Studio clang-cl installation failed with exit code $($process.ExitCode)"
+            }
+          }
+
+          $clangInstallation = & $vswhere -latest -products * `
+            -requires `
+              Microsoft.VisualStudio.Component.VC.Llvm.Clang `
+              Microsoft.VisualStudio.Component.VC.Llvm.ClangToolset `
+            -property installationPath
+          if (-not $clangInstallation) {
+            throw "Visual Studio clang-cl installation did not register its MSBuild toolset"
+          }
+
       - name: Install the pinned dependency graph
         run: pnpm install --frozen-lockfile
 
