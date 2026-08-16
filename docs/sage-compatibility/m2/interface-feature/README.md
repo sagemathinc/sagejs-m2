@@ -59,6 +59,7 @@ without changing presence or masking semantics.
 
 The baselib build automatically registers the implementation as
 `sagejs._baselib.features` and publishes its unique public names through the
-current Sage facade. Creating a literal `sage.features.interfaces` package
-alias is a shared module-registry integration task and is intentionally not
-part of this narrow lane.
+current Sage facade. The canonical cluster owners require a literal
+`sage.features.interfaces` package alias. That alias is a shared
+module-registry integration task and is intentionally not part of this narrow
+lane.

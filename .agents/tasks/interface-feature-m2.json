@@ -39,8 +39,16 @@
   ],
   "runs": [],
   "handoff": {
-    "summary": "",
-    "risks": [],
-    "next_steps": []
+    "summary": "Implemented the complete clu-003998 InterfaceFeature surface in ordinary Python with a pinned Sage 10.9 oracle, synthetic adversarial probes, exact canonical coverage for all 15 operations and 43 occurrences, cached presence and hide/unhide behavior, Regina's joined modules, and no native or platform-specific dependency. Compute-vm validation passes the focused suite, build, compiler suite, direct Pyright, and CPython parsing.",
+    "risks": [
+      "The current compiler bypasses custom metaclass calls and has unhashable class objects, so shipped classes use explicit __new__ methods with a list-backed identity cache; third-party subclasses need the same allocator hook until the compiler supports inherited metaclass semantics.",
+      "The full compute-vm integration tier passes 426 tests and fails one unrelated existing FLINT C witness because GCC reports stringop-overread under -Werror.",
+      "Only Linux x64 has been executed; required Linux arm64, Windows x64, and macOS arm64 receipts remain CI work."
+    ],
+    "next_steps": [
+      "The integration lane must add src/baselib/features.py to core-runtime ownership in architecture/package-graph.json and to pyrightconfig.json.",
+      "The integration lane must publish the canonical sage.features.interfaces module alias through the shared registry.",
+      "After those shared changes, run required platform CI and fresh parallel validation receipts, then move this contract to review."
+    ]
   }
 }
