@@ -30,11 +30,12 @@ def declaration(line: str) -> tuple[int, str, str] | None:
 
 
 def boundary(
-    lines: list[str], public_name: str
+    lines: list[str], public_name: str, module: str
 ) -> tuple[int, int, str, list[dict[str, Any]]]:
     parts = public_name.split(".")
     selected_name = parts[-1]
-    owner = parts[-2] if len(parts) >= 2 and parts[-2][:1].isupper() else None
+    relative_parts = public_name.removeprefix(module + ".").split(".")
+    owner = relative_parts[-2] if len(relative_parts) > 1 else None
     declarations = [
         (index, *parsed)
         for index, line in enumerate(lines)
@@ -116,7 +117,7 @@ def collect(
         module = operation_modules[name]
         row = candidates[module]
         lines = texts[row["path"]]
-        start, end, kind, mentions = boundary(lines, name)
+        start, end, kind, mentions = boundary(lines, name, module)
         body = "".join(lines[start - 1 : end]).encode()
         definitions[name] = {
             "sourcePath": row["path"],
