@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "clusterId": "clu-001011",
+  "disposition": "bounded-feasibility-reject-implementation",
+  "summary": "The frozen 19-operation surface is not a sound implementation leaf over Sage.js's basic elliptic-curve layer. It requires five finite, separately ownable packages spanning finite-field enumeration/division, rational integral-point and torsion searches, CM/modular/Heegner computation, isogeny kernels, and p-adic/region machinery.",
+  "evidenceBounds": {
+    "scope": "Exact reviewed 19 operations and 187 runnable occurrences.",
+    "oracle": "Five representative Sage 10.9.post1 cases with five independent invariants; not a complete behavior oracle for all 19 operations.",
+    "providers": "Static reviewed clues record PARI 24 and eclib 4. No selected-workload child process was observed; in-process PARI/eclib calls remain unmeasured and provider independence is unresolved.",
+    "resources": "Three representative initialized-process workloads only. No worst-case, memory, process-cold, cross-runtime, or cross-platform conclusion."
+  },
+  "gates": {
+    "exactScope": true,
+    "representativeOracleOnly": true,
+    "providerIndependenceProven": false,
+    "completePortableSemantics": false,
+    "leafImplementationSound": false
+  },
+  "workPackages": [
+    {"name": "finite-field-curves", "operationIds": ["op-3878fb76c83617418fe142f6", "op-49d43065bd571065f4ebc865", "op-655ff7cef67ff9ca3a8dbb3f", "op-7ac0aa27743b7acdbe135984"]},
+    {"name": "rational-integral-points", "operationIds": ["op-185e28fac1feb8e87a281ef1", "op-229802ee7b5ddb4ba0ff1f40", "op-50dd8027857b9ab62dc3db55", "op-61f72fc9783b0b6e6ea0144a", "op-fd77b36167b1fd47b56f59cc"]},
+    {"name": "cm-and-modular", "operationIds": ["op-64d3e05381df43a8c21599f2", "op-79710ebf5cd2fd2f5f9af70f", "op-fa6a9645e7bb5de19f9b41fe"]},
+    {"name": "isogeny-kernels", "operationIds": ["op-acc4ee0775e230a384a7c7bb", "op-bf21d7a0f59e8af9959a76b6", "op-e73bf54dfef967daf8123544", "op-bfa8609189bda84708ea0a11"]},
+    {"name": "padic-and-regions", "operationIds": ["op-3d8c6f6250e7726a2111c3c9", "op-43743ddef95b7bd0d2b1f201", "op-4454845c2533ee49413bb0c3"]}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "../task.schema.json",
+  "schema_version": 2,
+  "id": "elliptic-curves-mixed-feasibility",
+  "title": "M2 clu-001011 elliptic-curves boundary",
+  "lane": "elliptic-curves",
+  "status": "active",
+  "owner": "codex-resume-conway",
+  "objective": "Resolve frozen cluster clu-001011 at its exact 19-operation boundary with Sage 10.9 semantic, provider, static-clue, and resource evidence; implement only if the complete surface is portable, otherwise deliver a fail-closed bounded-feasibility disposition with finite prerequisite packages.",
+  "base_commit": "4185547191f93270dce5af552f113efd4ec91826",
+  "claims": [
+    "docs/sage-compatibility/m2/clusters/clu-001011/"
+  ],
+  "dependencies": [],
+  "references": [
+    "Sage 10.9 installed authority and source tree"
+  ],
+  "architecture": {
+    "strategy": "mixed",
+    "fallback": "tested-capability",
+    "oracles": [
+      "Pinned Sage 10.9 executable captures plus independent elliptic-curve invariants"
+    ],
+    "exceptions": [
+      "Feasibility evidence must distinguish ordinary Python semantics, compiled Sage internals, and optional provider-backed operations before selecting an implementation architecture."
+    ]
+  },
+  "platforms": {
+    "linux-x64": "required",
+    "linux-arm64": "required",
+    "windows-x64": "required",
+    "macos-arm64": "required"
+  },
+  "validation": [
+    "pnpm test:baselib:strict",
+    "pnpm test:native",
+    "pnpm bench:elliptic-curves"
+  ],
+  "runs": [],
+  "handoff": {
+    "summary": "",
+    "risks": [],
+    "next_steps": []
+  }
+}
