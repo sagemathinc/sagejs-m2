@@ -70,10 +70,8 @@ def main() -> None:
         "policy": {
             "degrees": list(DEGREES),
             "repetitions": REPETITIONS,
-            "boundaries": ["first per-degree parent/provider access followed by six cache-hit cardinality calls", "first per-degree SymmetricGroup/order access followed by six cache-hit calls"],
-            "coldWarmPolicy": "sample zero is the first access for that degree in this process; samples one through six measure the documented cached path",
-            "timeoutSecondsPerProcess": 120,
-            "memoryLimitGiB": 16,
+            "boundaries": ["cardinality on an already-constructed TransitiveGroups parent", "order on an already-constructed SymmetricGroup parent"],
+            "coldWarmPolicy": "sample zero is the first method-cache miss for that degree; samples one through six are method-cache hits. Degree 4 also includes lazy GAP initialization; later degrees reuse the warm provider.",
             "extrapolation": "none beyond degree 12",
         },
         "peakResidentSetKiB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

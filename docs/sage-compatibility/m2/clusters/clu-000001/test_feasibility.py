@@ -38,6 +38,15 @@ class TransitiveGroupsFeasibilityTest(unittest.TestCase):
             self.assertEqual(oracle["authority"]["sources"][module]["bytes"], authority["bytes"])
             self.assertEqual(oracle["authority"]["sources"][module]["sha256"], authority["sha256"])
         self.assertEqual(set(oracle["operationCoverage"]), {row["id"] for row in scope["operations"]})
+        for references in oracle["operationCoverage"].values():
+            for reference in references:
+                root, key = reference.split(".", 1)
+                if root == "signatures":
+                    self.assertIn(key, oracle["signatures"])
+                else:
+                    value = oracle[root]
+                    for part in key.split("."):
+                        value = value[part]
         self.assertTrue(all(oracle["independentInvariants"].values()))
         self.assertEqual(oracle["cases"]["transitiveGroups"]["countsDegree0Through12"][-1], 301)
         self.assertEqual(oracle["cases"]["transitiveGroups"]["degree32Error"]["type"], "NotImplementedError")
@@ -57,10 +66,12 @@ class TransitiveGroupsFeasibilityTest(unittest.TestCase):
         self.assertEqual(benchmark["benchmarkScriptSha256"], digest("benchmark_sage_10_9.py"))
         self.assertEqual(benchmark["policy"]["degrees"], [4, 8, 10, 12])
         self.assertEqual(benchmark["policy"]["repetitions"], 7)
-        self.assertEqual(benchmark["policy"]["timeoutSecondsPerProcess"], 120)
+        self.assertTrue(benchmark["enforcedEnvelope"]["enforced"])
+        self.assertEqual(benchmark["enforcedEnvelope"]["timeoutSeconds"], 120)
+        self.assertEqual(benchmark["enforcedEnvelope"]["runnerScriptSha256"], digest("run_benchmark.py"))
         self.assertTrue(all(row["invariantsPassed"] for row in benchmark["rows"]))
         self.assertTrue(all(len(row["countTiming"]["samplesNanoseconds"]) == 7 for row in benchmark["rows"]))
-        self.assertLess(benchmark["peakResidentSetKiB"], benchmark["policy"]["memoryLimitGiB"] * 1024 * 1024)
+        self.assertLess(benchmark["peakResidentSetKiB"] * 1024, benchmark["enforcedEnvelope"]["addressSpaceLimitBytes"])
         platform_receipt = load("platform-resources.json")
         self.assertEqual(platform_receipt["scriptSha256"], digest("capture_platform.py"))
         self.assertEqual(platform_receipt["observation"]["sageRelease"], "10.9")

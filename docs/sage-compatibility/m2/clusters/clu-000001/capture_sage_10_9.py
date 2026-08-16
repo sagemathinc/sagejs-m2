@@ -46,6 +46,20 @@ def main() -> None:
     parsed = from_gap_list(c4, "[(1,2,3,4), (1,3)(2,4)]")
     action = generic_module.PermutationGroup_action(None, lambda x: (2 * x) % 7, range(7))
     direct = direct_product_permgroups([c4, s3])
+    load_hap_error = error(generic_module.load_hap)
+    original_load_hap = generic_module.load_hap
+    generic_module.load_hap = lambda: None
+
+    @generic_module.hap_decorator
+    def hap_probe(_self, n, p=0):
+        return [n, p]
+
+    hap_decorator_cases = {
+        "defaultPrime": hap_probe(None, 3),
+        "explicitPrime": hap_probe(None, 3, 5),
+        "compositeError": error(lambda: hap_probe(None, 3, 4)),
+    }
+    generic_module.load_hap = original_load_hap
     named = TransitiveGroups(4)
     counts = [int(TransitiveGroups(degree).cardinality()) for degree in range(13)]
     selected_names = {
@@ -91,7 +105,7 @@ def main() -> None:
         "operationCoverage": {
             "op-0c4727f0be1a02d23aacae8b": ["signatures._magma_init_", "cases.generic.a4Magma"],
             "op-1aa3eb69fc32973890f7faf1": ["signatures.from_gap_list", "cases.generic.parsed"],
-            "op-247616d13b4d0d44f4c11900": ["signatures.load_hap", "providerSourceClues.load_hap"],
+            "op-247616d13b4d0d44f4c11900": ["signatures.load_hap", "cases.generic.loadHapError"],
             "op-2c59cecd7b7eba4b3b0b56d7": ["signatures._order", "cases.generic.order"],
             "op-2ff4e36266e0de9d828cd886": ["signatures._coerce_map_from_", "cases.generic.coerceFromSelf"],
             "op-3516c44e42be70e26ecf41e1": ["signatures.direct_product_permgroups", "cases.generic.directProductOrder"],
@@ -101,12 +115,12 @@ def main() -> None:
             "op-589e911303989c1f69a0b8dd": ["signatures._domain_gap", "cases.generic.domainGapType"],
             "op-7080d7bbb8a6aace3ee80cd2": ["signatures.PermutationGroup_action", "cases.generic.actionOrbits"],
             "op-7317917b6480d03a6aac0d2c": ["signatures.__iter__", "cases.generic.iteration"],
-            "op-769e5e43d32dcb71e45834c8": ["signatures.hap_decorator", "providerSourceClues.load_hap"],
+            "op-769e5e43d32dcb71e45834c8": ["signatures.hap_decorator", "cases.generic.hapDecorator"],
             "op-7742b420b7244d7d6970db2f": ["signatures.are_conjugate", "cases.generic.conjugacyPositive"],
             "op-8816bdc02e2dc37f30de059e": ["signatures.TransitiveGroupsOfDegree", "cases.transitiveGroups.bool"],
             "op-8d1aec94215c0d91d96a272c": ["signatures.TransitiveGroupsOfDegree", "cases.transitiveGroups.degree4Representatives"],
             "op-91a96f635ea0488c80511144": ["signatures.__richcmp__", "cases.generic.copyEqual"],
-            "op-9385f41daa3dad3aaae19103": ["signatures._regular_subgroup_gap", "providerSourceClues.permgroup imports libgap"],
+            "op-9385f41daa3dad3aaae19103": ["signatures._regular_subgroup_gap", "cases.generic.regularSubgroupGap"],
             "op-93a1f560009d7a6fb15fe1e4": ["cases.generic.repr", "cases.generic.order"],
             "op-a8c2aca86891e430cf633de3": ["signatures._repr_", "cases.generic.repr"],
             "op-ab3d26589938ba935c4eccc8": ["signatures.PermutationGroup_action.__init__", "cases.generic.actionOrbits"],
@@ -138,6 +152,7 @@ def main() -> None:
                 "iteration": [str(item) for item in elements],
                 "copyEqual": copied == c4,
                 "copyDistinct": copied is not c4,
+                "copyHashEqual": hash(copied) == hash(c4),
                 "parsed": [str(item) for item in parsed],
                 "parsedParents": [item.parent() is c4 for item in parsed],
                 "elementConstructor": str(c4("(1,2,3,4)")),
@@ -150,6 +165,11 @@ def main() -> None:
                 "directProductDegree": int(direct.degree()),
                 "actionOrbits": [[int(x) for x in orbit] for orbit in action.orbits()],
                 "domainGapType": type(c4._domain_gap()).__name__,
+                "homsetType": type(c4.Hom(c4)).__name__,
+                "subgroupConstructorOrder": int(c4._subgroup_constructor(c4._libgap_()).order()),
+                "regularSubgroupGap": str(c4._regular_subgroup_gap()),
+                "loadHapError": load_hap_error,
+                "hapDecorator": hap_decorator_cases,
             },
         },
         "independentInvariants": {

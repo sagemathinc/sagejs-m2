@@ -20,9 +20,11 @@ individual in-process libgap calls. HAP remains an optional GAP package for its
 two selected bridge operations; `_magma_init_` only serializes a Magma command
 and does not call Magma.
 
-The bounded compute-vm ladder measures the first and six cached calls at
-degrees 4, 8, 10, and 12 under a 120-second/16-GiB process envelope. It records
-peak RSS and makes no claim beyond degree 12. Only Linux x64 is measured by
+The bounded compute-vm ladder measures a first method-cache miss and six cache
+hits on already-constructed parents at degrees 4, 8, 10, and 12. Degree 4 also
+includes lazy GAP initialization; later rows reuse that provider. The checked-in
+runner enforces a 120-second/16-GiB process envelope, records peak RSS, and makes
+no claim beyond degree 12. Only Linux x64 is measured by
 this feasibility lane; all four native platform receipts remain implementation
 gates.
 

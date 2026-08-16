@@ -3,19 +3,27 @@
     "python": "3.12.13",
     "release": "Sage 10.9"
   },
-  "benchmarkScriptSha256": "3c8a4457877abeaf8075d2a4810018645a05bdb6c3e14dbfd0b29f78207db0c3",
+  "benchmarkScriptSha256": "1e85139b175cb98de9c31d1c417b0fde62c7d551372fc968dc32026d20a431f1",
+  "enforcedEnvelope": {
+    "addressSpaceLimitBytes": 17179869184,
+    "elapsedNanoseconds": 1227616542,
+    "enforced": true,
+    "exitCode": 0,
+    "runnerScriptSha256": "a5fa10d9686cddd2bdd7678ffa237d4c740ff35bfa4d82d1bee0820ae4d5c5cd",
+    "timeoutSeconds": 120
+  },
   "host": {
     "machine": "x86_64",
     "platform": "Linux-6.17.0-1022-gcp-x86_64-with-glibc2.39",
     "processor": "x86_64"
   },
-  "peakResidentSetKiB": 316616,
+  "peakResidentSetKiB": 316608,
   "policy": {
     "boundaries": [
-      "first per-degree parent/provider access followed by six cache-hit cardinality calls",
-      "first per-degree SymmetricGroup/order access followed by six cache-hit calls"
+      "cardinality on an already-constructed TransitiveGroups parent",
+      "order on an already-constructed SymmetricGroup parent"
     ],
-    "coldWarmPolicy": "sample zero is the first access for that degree in this process; samples one through six measure the documented cached path",
+    "coldWarmPolicy": "sample zero is the first method-cache miss for that degree; samples one through six are method-cache hits. Degree 4 also includes lazy GAP initialization; later degrees reuse the warm provider.",
     "degrees": [
       4,
       8,
@@ -23,44 +31,42 @@
       12
     ],
     "extrapolation": "none beyond degree 12",
-    "memoryLimitGiB": 16,
-    "repetitions": 7,
-    "timeoutSecondsPerProcess": 120
+    "repetitions": 7
   },
   "rows": [
     {
       "countTiming": {
-        "maximumNanoseconds": 144370819,
-        "medianAbsoluteDeviationNanoseconds": 100,
+        "maximumNanoseconds": 141564979,
+        "medianAbsoluteDeviationNanoseconds": 220,
         "medianNanoseconds": 530,
-        "minimumNanoseconds": 350,
-        "p90Nanoseconds": 1740,
+        "minimumNanoseconds": 280,
+        "p90Nanoseconds": 1710,
         "samplesNanoseconds": [
-          144370819,
-          1740,
-          630,
-          490,
+          141564979,
+          1710,
+          750,
+          430,
           530,
-          440,
-          350
+          340,
+          280
         ]
       },
       "degree": 4,
       "invariantsPassed": true,
       "orderTiming": {
-        "maximumNanoseconds": 9182990,
-        "medianAbsoluteDeviationNanoseconds": 5030,
-        "medianNanoseconds": 26150,
-        "minimumNanoseconds": 21120,
-        "p90Nanoseconds": 62330,
+        "maximumNanoseconds": 8755070,
+        "medianAbsoluteDeviationNanoseconds": 4380,
+        "medianNanoseconds": 24570,
+        "minimumNanoseconds": 20190,
+        "p90Nanoseconds": 39390,
         "samplesNanoseconds": [
-          9182990,
-          62330,
-          33480,
-          24300,
-          26150,
-          21120,
-          23260
+          8755070,
+          39390,
+          31210,
+          23830,
+          24570,
+          20190,
+          22330
         ]
       },
       "symmetricGroupOrder": 24,
@@ -68,37 +74,37 @@
     },
     {
       "countTiming": {
-        "maximumNanoseconds": 1054340,
-        "medianAbsoluteDeviationNanoseconds": 130,
-        "medianNanoseconds": 530,
-        "minimumNanoseconds": 310,
-        "p90Nanoseconds": 780,
+        "maximumNanoseconds": 1043080,
+        "medianAbsoluteDeviationNanoseconds": 180,
+        "medianNanoseconds": 480,
+        "minimumNanoseconds": 290,
+        "p90Nanoseconds": 670,
         "samplesNanoseconds": [
-          1054340,
-          780,
-          530,
-          400,
-          590,
-          400,
-          310
+          1043080,
+          670,
+          480,
+          330,
+          610,
+          290,
+          300
         ]
       },
       "degree": 8,
       "invariantsPassed": true,
       "orderTiming": {
-        "maximumNanoseconds": 372220,
-        "medianAbsoluteDeviationNanoseconds": 6020,
-        "medianNanoseconds": 29120,
-        "minimumNanoseconds": 19720,
-        "p90Nanoseconds": 35140,
+        "maximumNanoseconds": 351090,
+        "medianAbsoluteDeviationNanoseconds": 6450,
+        "medianNanoseconds": 27810,
+        "minimumNanoseconds": 21140,
+        "p90Nanoseconds": 35330,
         "samplesNanoseconds": [
-          372220,
-          35140,
-          29120,
-          29630,
-          26220,
-          21210,
-          19720
+          351090,
+          35330,
+          27810,
+          21140,
+          25210,
+          30490,
+          21360
         ]
       },
       "symmetricGroupOrder": 40320,
@@ -106,37 +112,37 @@
     },
     {
       "countTiming": {
-        "maximumNanoseconds": 899580,
-        "medianAbsoluteDeviationNanoseconds": 80,
-        "medianNanoseconds": 370,
-        "minimumNanoseconds": 290,
-        "p90Nanoseconds": 690,
+        "maximumNanoseconds": 900010,
+        "medianAbsoluteDeviationNanoseconds": 90,
+        "medianNanoseconds": 380,
+        "minimumNanoseconds": 260,
+        "p90Nanoseconds": 760,
         "samplesNanoseconds": [
-          899580,
-          690,
-          530,
-          370,
-          290,
+          900010,
+          760,
+          470,
+          380,
+          330,
           300,
-          350
+          260
         ]
       },
       "degree": 10,
       "invariantsPassed": true,
       "orderTiming": {
-        "maximumNanoseconds": 338810,
-        "medianAbsoluteDeviationNanoseconds": 3150,
-        "medianNanoseconds": 23140,
-        "minimumNanoseconds": 19990,
-        "p90Nanoseconds": 33750,
+        "maximumNanoseconds": 310990,
+        "medianAbsoluteDeviationNanoseconds": 3870,
+        "medianNanoseconds": 22460,
+        "minimumNanoseconds": 18590,
+        "p90Nanoseconds": 32700,
         "samplesNanoseconds": [
-          338810,
-          33750,
-          27480,
-          21550,
-          19990,
-          23140,
-          20780
+          310990,
+          32700,
+          26590,
+          21330,
+          19980,
+          22460,
+          18590
         ]
       },
       "symmetricGroupOrder": 3628800,
@@ -144,37 +150,37 @@
     },
     {
       "countTiming": {
-        "maximumNanoseconds": 6927570,
-        "medianAbsoluteDeviationNanoseconds": 110,
-        "medianNanoseconds": 480,
-        "minimumNanoseconds": 370,
-        "p90Nanoseconds": 690,
+        "maximumNanoseconds": 6895470,
+        "medianAbsoluteDeviationNanoseconds": 170,
+        "medianNanoseconds": 490,
+        "minimumNanoseconds": 260,
+        "p90Nanoseconds": 860,
         "samplesNanoseconds": [
-          6927570,
-          690,
-          480,
-          380,
+          6895470,
+          860,
+          490,
           390,
-          600,
-          370
+          260,
+          660,
+          380
         ]
       },
       "degree": 12,
       "invariantsPassed": true,
       "orderTiming": {
-        "maximumNanoseconds": 469650,
-        "medianAbsoluteDeviationNanoseconds": 1560,
-        "medianNanoseconds": 23970,
-        "minimumNanoseconds": 22410,
-        "p90Nanoseconds": 34270,
+        "maximumNanoseconds": 427650,
+        "medianAbsoluteDeviationNanoseconds": 6440,
+        "medianNanoseconds": 27790,
+        "minimumNanoseconds": 21130,
+        "p90Nanoseconds": 35240,
         "samplesNanoseconds": [
-          469650,
-          34270,
-          29440,
-          22950,
-          23970,
-          22410,
-          22840
+          427650,
+          34230,
+          27790,
+          21820,
+          23240,
+          21130,
+          35240
         ]
       },
       "symmetricGroupOrder": 479001600,

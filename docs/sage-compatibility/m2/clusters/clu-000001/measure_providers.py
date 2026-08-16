@@ -45,11 +45,13 @@ selected_children = list(children)
 selected_imports = list(imports)
 provider_roots = ("cypari2", "sage.interfaces", "sage.libs.gap", "sage.libs.singular")
 generic_source = open(inspect.getsourcefile(generic_module), encoding="utf-8").read()
+regular_subgroup_source = inspect.getsource(generic_module.PermutationGroup_generic._regular_subgroup_gap.f)
 provider_source_clues = {
     "permgroup imports libgap": "from sage.libs.gap.libgap import libgap" in generic_source,
     "TransitiveGroupsOfDegree.cardinality": "libgap.NrTransitiveGroups" in inspect.getsource(named_module.TransitiveGroupsOfDegree),
     "direct_product_permgroups": "libgap" in inspect.getsource(generic_module.direct_product_permgroups),
     "load_hap": "libgap" in inspect.getsource(generic_module.load_hap),
+    "PermutationGroup_generic._regular_subgroup_gap": "libgap" in regular_subgroup_source,
 }
 print(
     json.dumps(

@@ -11,7 +11,7 @@
     "limitation": "The trace observes imports, source clues, runtime provider type, and child processes but does not instrument individual in-process libgap calls."
   },
   "platformConclusion": "Linux x64 Sage evidence is measured on compute-vm. A future ordinary-Python implementation must preserve a deterministic GAP capability boundary on Linux x64/arm64, native Windows x64, and macOS arm64; this evidence adds no native dependency and claims no unmeasured platform receipt.",
-  "resourceConclusion": "Seven calls at degrees 4, 8, 10, and 12 measure first-access and cached cardinality/order paths under a 120-second and 16-GiB process envelope. Peak RSS is recorded; no timing or database-size extrapolation beyond degree 12 is made.",
+  "resourceConclusion": "Seven calls at degrees 4, 8, 10, and 12 measure a first method-cache miss plus six cache hits on already-constructed parents. Degree 4 also includes lazy GAP initialization; later rows reuse it. The checked-in runner enforces a 120-second and 16-GiB address-space envelope. Peak RSS is recorded; no timing or database-size extrapolation beyond degree 12 is made.",
   "workPackages": [
     {
       "id": "permutation-foundation",

@@ -13,7 +13,17 @@
     "platformConclusion": {"type": "string"},
     "resourceConclusion": {"type": "string"},
     "workPackages": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/package"}},
-    "gates": {"type": "object", "minProperties": 10, "additionalProperties": {"const": true}}
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frozenScopeExact", "sageOracleBound", "independentInvariantsPass", "providerRequiredExplicit", "providerTraceLimitationExplicit", "benchmarkBounded", "platformCoverageHonest", "resourcesBounded", "packagesPartitionOperations", "partialImplementationRejected"],
+      "properties": {
+        "frozenScopeExact": {"const": true}, "sageOracleBound": {"const": true}, "independentInvariantsPass": {"const": true},
+        "providerRequiredExplicit": {"const": true}, "providerTraceLimitationExplicit": {"const": true}, "benchmarkBounded": {"const": true},
+        "platformCoverageHonest": {"const": true}, "resourcesBounded": {"const": true}, "packagesPartitionOperations": {"const": true},
+        "partialImplementationRejected": {"const": true}
+      }
+    }
   },
   "$defs": {
     "package": {

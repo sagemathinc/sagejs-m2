@@ -1,6 +1,6 @@
 {
   "authority": {
-    "captureScriptSha256": "f8e6a6975486f5965d7c3457604badb843d4dddd1c3e89fe40d48e9ef334d073",
+    "captureScriptSha256": "fd271e5a5ac0342b62eb669ee6640e251381fdf4a66fcf31ad575e086b7d9917",
     "python": "3.12.13",
     "release": "Sage 10.9",
     "sources": {
@@ -39,10 +39,26 @@
       "conjugacyPositive": true,
       "copyDistinct": false,
       "copyEqual": true,
+      "copyHashEqual": true,
       "directProductDegree": 7,
       "directProductOrder": 24,
       "domainGapType": "str",
       "elementConstructor": "(1,2,3,4)",
+      "hapDecorator": {
+        "compositeError": {
+          "message": "p must be 0 or prime",
+          "type": "ValueError"
+        },
+        "defaultPrime": [
+          3,
+          0
+        ],
+        "explicitPrime": [
+          3,
+          5
+        ]
+      },
+      "homsetType": "GroupHomset_libgap_with_category",
       "iteration": [
         "()",
         "(1,2,3,4)",
@@ -50,6 +66,10 @@
         "(1,4,3,2)"
       ],
       "latex": "\\langle (1,2,3,4) \\rangle",
+      "loadHapError": {
+        "message": "gap_package_hap is not available.\n`LoadPackage(\"hap\")` evaluated to `fail` in GAP.",
+        "type": "FeatureNotPresentError"
+      },
       "naturalDomain": true,
       "order": 4,
       "parsed": [
@@ -60,7 +80,9 @@
         true,
         true
       ],
+      "regularSubgroupGap": "ConjugacyClassSubgroups(Group( [ (1,2,3,4) ] ),Group( [ (1,3)(2,4), (1,2,3,4) ] ))",
       "repr": "Permutation Group with generators [(1,2,3,4)]",
+      "subgroupConstructorOrder": 4,
       "v4Order": 4
     },
     "transitiveGroups": {
@@ -122,7 +144,7 @@
     ],
     "op-247616d13b4d0d44f4c11900": [
       "signatures.load_hap",
-      "providerSourceClues.load_hap"
+      "cases.generic.loadHapError"
     ],
     "op-2c59cecd7b7eba4b3b0b56d7": [
       "signatures._order",
@@ -162,7 +184,7 @@
     ],
     "op-769e5e43d32dcb71e45834c8": [
       "signatures.hap_decorator",
-      "providerSourceClues.load_hap"
+      "cases.generic.hapDecorator"
     ],
     "op-7742b420b7244d7d6970db2f": [
       "signatures.are_conjugate",
@@ -182,7 +204,7 @@
     ],
     "op-9385f41daa3dad3aaae19103": [
       "signatures._regular_subgroup_gap",
-      "providerSourceClues.permgroup imports libgap"
+      "cases.generic.regularSubgroupGap"
     ],
     "op-93a1f560009d7a6fb15fe1e4": [
       "cases.generic.repr",
