@@ -156,6 +156,17 @@ class IdealProtocolFeasibilityTest(unittest.TestCase):
         )
         self.assertTrue(all(self.providers["gates"].values()))
 
+    def test_provider_rows_match_exact_package_ownership(self) -> None:
+        package_owner = {
+            clue: package["id"]
+            for package in self.assessment["workPackages"]
+            for clue in package["providerClueIds"]
+        }
+        self.assertEqual(len(package_owner), 581)
+        for row in self.providers["rows"]:
+            self.assertEqual(package_owner[row["clueId"]], row["ownerPackageId"])
+            self.assertIn(row["ownerPackageId"], row["disposition"])
+
     def test_current_sagejs_gap_and_prerequisites_are_reproduced(self) -> None:
         self.assertEqual(len(self.sagejs["runs"]), 5)
         self.assertEqual(len({row["resultSha256"] for row in self.sagejs["runs"]}), 1)

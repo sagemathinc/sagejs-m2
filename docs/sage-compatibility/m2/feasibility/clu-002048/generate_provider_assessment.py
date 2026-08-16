@@ -39,10 +39,15 @@ def build() -> dict[str, Any]:
                 "line": clue["line"],
                 "relationToSelectedSurface": "selected-module-neighbor-not-selected-doctest-line",
                 "evidenceAuthority": "static-lexical-clue-not-dynamic-call-proof",
-                "disposition": (
-                    "Singular replacement and capability-off correctness is owned by wp6; the clue remains a provider-risk input."
+                "ownerPackageId": (
+                    "clu-002048-wp8-provider-packaging"
                     if provider == "singular"
-                    else "msolve is an optional focused accelerator owned by wp7; missing capability must fail explicitly or use the complete provider-free route."
+                    else "clu-002048-wp7-weil-msolve"
+                ),
+                "disposition": (
+                    "Singular replacement and capability-off correctness is owned by clu-002048-wp8-provider-packaging; the clue remains a provider-risk input."
+                    if provider == "singular"
+                    else "msolve is an optional focused accelerator owned by clu-002048-wp7-weil-msolve; missing capability must fail explicitly or use the complete provider-free route."
                 ),
             }
         )
@@ -88,6 +93,15 @@ def build() -> dict[str, Any]:
             == {"singular": 577, "msolve": 4},
             "staticEvidenceNotPromoted": all(
                 row["evidenceAuthority"] == "static-lexical-clue-not-dynamic-call-proof"
+                for row in rows
+            ),
+            "rowOwnersExact": all(
+                row["ownerPackageId"]
+                == (
+                    "clu-002048-wp8-provider-packaging"
+                    if row["providerId"] == "singular"
+                    else "clu-002048-wp7-weil-msolve"
+                )
                 for row in rows
             ),
             "pilotEvidenceNarrow": scope["initialAssessment"]["nativeCallsByProvider"]
