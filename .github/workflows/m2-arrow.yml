@@ -1,0 +1,86 @@
+name: M2 Arrow platform validation
+
+on:
+  push:
+    branches:
+      - agent/sage-compatibility-m2-pilot
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sagejs-m2-arrow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arrow:
+    name: Arrow semantics (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            runner: ubuntu-24.04
+            cachePrefix: linux-x64
+          - platform: windows-x64-native
+            runner: windows-2025
+            cachePrefix: windows-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out Sage.js
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          version: 11.9.0
+
+      - name: Install Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26.5.1
+          cache: pnpm
+
+      - name: Install the pinned dependency graph
+        run: pnpm install --frozen-lockfile
+
+      - name: Install the Linux native toolchain
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake m4 xz-utils
+
+      - name: Cache the minimal FLINT runtime dependency
+        uses: actions/cache@v6
+        with:
+          path: |
+            packages/flint/.native/downloads
+            packages/flint/.native/prefix
+            packages/flint/.native/vcpkg
+            packages/flint/.native/vcpkg-installed
+          key: m2-arrow-${{ matrix.cachePrefix }}-flint-${{ hashFiles('packages/flint/vcpkg.json', 'packages/flint/scripts/build-deps.cjs', 'packages/flint/scripts/triplets/*.cmake', 'packages/flint/scripts/vcpkg-ports/**/*', 'packages/flint/binding.gyp') }}
+          restore-keys: |
+            ${{ matrix.cachePrefix }}-flint-
+            ${{ matrix.cachePrefix }}-native-
+
+      - name: Build the minimal host runtime dependency
+        env:
+          SAGEJS_BUILD_JOBS: "4"
+        run: >-
+          pnpm --dir packages/flint build:deps &&
+          pnpm --dir packages/flint build:addon
+
+      - name: Build current source
+        run: pnpm build
+
+      - name: Validate strict mathematical source
+        run: pnpm test:baselib:strict
+
+      - name: Reproduce the Arrow semantic figure frame
+        run: >-
+          node docs/sage-compatibility/m2/capture-arrow-sagejs-figures.cjs
+          --output docs/sage-compatibility/m2/generated/implementations/clu-000876/arrow-sagejs-plotly.json
+          --check

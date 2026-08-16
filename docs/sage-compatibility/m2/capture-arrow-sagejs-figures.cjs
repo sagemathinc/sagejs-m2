@@ -22,9 +22,12 @@ function canonical(value) {
 async function main() {
   const outputIndex = process.argv.indexOf("--output");
   if (outputIndex < 0 || !process.argv[outputIndex + 1]) {
-    throw new Error("usage: capture-arrow-sagejs-figures.cjs --output PATH");
+    throw new Error(
+      "usage: capture-arrow-sagejs-figures.cjs --output PATH [--check]",
+    );
   }
   const outputPath = path.resolve(process.argv[outputIndex + 1]);
+  const check = process.argv.includes("--check");
   const expressions = {
     curve2: "arrow(path=[[(0,0),(.5,1),(1,0)]],head=2)",
     head0: "arrow((0,0),(1,1),head=0)",
@@ -56,9 +59,17 @@ async function main() {
     figures: canonicalFigures,
     figuresSha256: crypto.createHash("sha256").update(figuresJson).digest("hex"),
   };
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, `${JSON.stringify(artifact, null, 2)}\n`);
-  process.stdout.write(`Sage.js Arrow figures written to ${outputPath}\n`);
+  const encoded = `${JSON.stringify(artifact, null, 2)}\n`;
+  if (check) {
+    if (!fs.existsSync(outputPath) || fs.readFileSync(outputPath, "utf8") !== encoded) {
+      throw new Error(`Sage.js Arrow figure artifact differs: ${outputPath}`);
+    }
+    process.stdout.write(`Sage.js Arrow figures are current: ${outputPath}\n`);
+  } else {
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, encoded);
+    process.stdout.write(`Sage.js Arrow figures written to ${outputPath}\n`);
+  }
 }
 
 main().catch((error) => {
